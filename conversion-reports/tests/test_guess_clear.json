@@ -2,16 +2,10 @@
  "source": "tests/test_guess_clear.py",
  "from": "python",
  "to": "rust",
- "total": 529,
- "full": 457,
- "partial": 29,
+ "total": 606,
+ "full": 518,
+ "partial": 43,
  "unsupported": [
-  {
-   "src": "tests/test_guess_clear.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction"
-  },
   {
    "src": "tests/test_guess_clear.py:26:0",
    "node": "Function",
@@ -25,10 +19,22 @@
    "reason": "function `sent_text` has unannotated parameter(s): entry"
   },
   {
-   "src": "tests/test_guess_clear.py:42:0",
+   "src": "tests/test_guess_clear.py:46:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_interaction` has unannotated parameter(s): bot"
+   "reason": "function `capture` has unannotated parameter(s): original"
+  },
+  {
+   "src": "tests/test_guess_clear.py:54:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `capture` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_guess_clear.py:55:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `capture` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_guess_clear.py:63:21",
@@ -37,10 +43,16 @@
    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
-   "src": "tests/test_guess_clear.py:69:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `set_balance` has unannotated parameter `balance`"
+   "src": "tests/test_guess_clear.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "tests/test_guess_clear.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
   },
   {
    "src": "tests/test_guess_clear.py:72:4",
@@ -51,8 +63,8 @@
   {
    "src": "tests/test_guess_clear.py:78:4",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `play` has unannotated parameter `bet`"
+   "rule": "py-fn-def",
+   "reason": "return type of `play` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_guess_clear.py:87:8",
@@ -199,10 +211,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_guess_clear.py:168:4",
-   "node": "Function",
+   "src": "tests/test_guess_clear.py:173:45",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "method `invoke` has unannotated parameter `amount`"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_guess_clear.py:179:8",
@@ -264,92 +276,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_guess_clear.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_guess_clear.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_guess_clear.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_guess_clear.py:12:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_guess_clear.py:18:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_guess_clear.py:19:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_guess_clear.py:66:19",
-   "node": "Call",
-   "rule": "py-discord-cog",
-   "reason": "discord.Intents not modelled (transport); registration container only"
-  },
-  {
-   "src": "tests/test_guess_clear.py:75:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `history` inferred as `Vec<Value>`"
-  },
-  {
-   "src": "tests/test_guess_clear.py:134:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_guess_clear.py:165:19",
-   "node": "Call",
-   "rule": "py-discord-cog",
-   "reason": "discord.Intents not modelled (transport); registration container only"
-  },
-  {
-   "src": "tests/test_guess_clear.py:200:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_guess_clear.py:13:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_guess_clear.py:14:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

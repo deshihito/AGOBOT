@@ -233,7 +233,7 @@ impl __XlateLogger {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `array` has no Rust mapping (core/vc/globalvc/chat.py:2:0)
+// import array (unused stdlib erased)
 
 // import asyncio (mapped)
 
@@ -274,7 +274,6 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::support::messages::room_not_found;
 pub use crate::core::support::messages::voice_connection_failed;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/globalvc/chat.py:21:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/chat.py:22:0)
 
@@ -305,7 +304,7 @@ impl ChatMixin {
     }
     // UNIMPLEMENTED: return type of `_chat_connect_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/chat.py:39:4)
     // UNIMPLEMENTED: return type of `_chat_disconnect_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/chat.py:94:4)
-    // UNIMPLEMENTED: function `_auto_link_text_chat` has unannotated parameter(s): guild, channel, room (core/vc/globalvc/chat.py:102:4)
+    // UNIMPLEMENTED: function `_auto_link_text_chat` has unannotated parameter(s): guild, channel (core/vc/globalvc/chat.py:102:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener("on_message")` is unsupported by default (core/vc/globalvc/chat.py:140:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/vc/globalvc/chat.py:140:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener("on_guild_channel_delete")` is unsupported by default (core/vc/globalvc/chat.py:203:4)

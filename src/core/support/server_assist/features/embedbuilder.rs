@@ -1192,8 +1192,8 @@ fn __xlate_parse_int_base(s: &str, base: i64) -> i64 {
     value as i64
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1304,17 +1304,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1465,12 +1465,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -4562,10 +4562,12 @@ pub fn parse_extra_lines(text: String) -> Value {
                             (
                                 ("inline").to_string(),
                                 serde_json::to_value(
-                                    &(((parts).len() as i64) >= 3
-                                        && ("inline".to_string(), "横並び".to_string()).contains(
-                                            &__xlate_index(&parts, 2 as i64).to_lowercase(),
-                                        )),
+                                    &(((parts).len() as i64) >= 3 && {
+                                        let __in_lhs =
+                                            __xlate_index(&parts, 2 as i64).to_lowercase();
+                                        let __in_t = ("inline".to_string(), "横並び".to_string());
+                                        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+                                    }),
                                 )
                                 .unwrap(),
                             ),

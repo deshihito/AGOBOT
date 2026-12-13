@@ -1,5 +1,13 @@
 //! ラウンド4の V2/ボタン上限/盤面画像の前提を検証する。
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -143,8 +151,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -255,17 +263,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -416,12 +424,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8565,7 +8573,8 @@ impl Round4RegistrationTest {
         }
     }
     pub fn test_party_genre_paginates(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GAME_GENRE_BY_GAME, game_select_pages (tests/test_game_v2.py:60:8)
+        use crate::core::game::hub::cog::game_select_pages;
+        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GAME_GENRE_BY_GAME (tests/test_game_v2.py:60:8)
         let mut party = (GAME_ORDER)
             .iter()
             .cloned()
@@ -8606,12 +8615,12 @@ impl Round4RegistrationTest {
             self.__base.long_message,
             None,
         );
-        let mut pages = game_select_pages(());
+        let mut pages = game_select_pages({ None });
         __xlate_assert_eq(
             __xlate_py_builtin(
                 "sum",
                 vec![__XlatePyVal::List(
-                    ((pages.into_iter().map(|p| ((p).len() as i64))).collect::<Vec<_>>())
+                    ((pages.iter().cloned().map(|p| __len(&p))).collect::<Vec<_>>())
                         .iter()
                         .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
                         .collect(),
@@ -8625,7 +8634,7 @@ impl Round4RegistrationTest {
             __xlate_py_builtin(
                 "all",
                 vec![__XlatePyVal::List(
-                    ((pages.into_iter().map(|p| ((p).len() as i64) <= 25)).collect::<Vec<_>>())
+                    ((pages.iter().cloned().map(|p| __len(&p) <= 25)).collect::<Vec<_>>())
                         .iter()
                         .map(|__pyv_24| __XlatePyVal::Bool(*(__pyv_24)))
                         .collect(),
@@ -8634,31 +8643,25 @@ impl Round4RegistrationTest {
             self.__base.long_message,
             None,
         );
-        let mut party_pages = game_select_pages("party");
+        let mut party_pages = game_select_pages(Some("party".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (party_pages
-                    .into_iter()
-                    .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>())
-                .iter()
-                .map(|__pyv_26| __XlatePyVal::Int((*(__pyv_26)) as i128))
-                .collect(),
+                (party_pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_26| __XlatePyVal::Int((*(__pyv_26)) as i128))
+                    .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((15) as i128)]),
             self.__base.long_message,
             None,
         );
-        let mut word_pages = game_select_pages("word");
+        let mut word_pages = game_select_pages(Some("word".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (word_pages
-                    .into_iter()
-                    .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>())
-                .iter()
-                .map(|__pyv_28| __XlatePyVal::Int((*(__pyv_28)) as i128))
-                .collect(),
+                (word_pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_28| __XlatePyVal::Int((*(__pyv_28)) as i128))
+                    .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((16) as i128)]),
             self.__base.long_message,

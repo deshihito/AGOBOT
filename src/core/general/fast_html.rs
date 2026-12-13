@@ -222,8 +222,8 @@ fn __xlate_slice_str(
         .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -334,17 +334,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -495,12 +495,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -3090,9 +3090,25 @@ pub fn fast_html_cdn_url_ok(url: Option<String>) -> bool {
 }
 
 pub fn _b64url_encode(raw: Vec<u8>) -> String {
-    __xlate_b64encode(&raw, true)
-        .rstrip(vec![61u8])
-        .decode("ascii")
+    {
+        let __b = &{
+            let __b: &[u8] = &__xlate_b64encode(&raw, true);
+            let __c: &[u8] = &vec![61u8];
+            let __e = __b
+                .iter()
+                .rposition(|__x| !__c.contains(__x))
+                .map(|__i| __i + 1)
+                .unwrap_or(0);
+            __b[..__e].to_vec()
+        };
+        if !__b.is_ascii() {
+            __xlate_raise(
+                "UnicodeDecodeError",
+                "'ascii' codec can't decode byte".to_string(),
+            );
+        }
+        String::from_utf8(__b.to_vec()).unwrap()
+    }
 }
 
 pub fn _fast_html_signing_key() -> Option<Vec<u8>> {
@@ -3150,11 +3166,16 @@ pub fn create_fast_html_token(cdn_url: String, now: Option<f64>) -> Option<(Stri
     let mut signature = __XlateHash {
         algo: "sha256".to_string(),
         data: Vec::new(),
-        precomputed: Some(__xlate_hmac_digest(
-            "sha256",
-            &key.clone().unwrap(),
-            &signing_input.encode("ascii"),
-        )),
+        precomputed: Some(__xlate_hmac_digest("sha256", &key.clone().unwrap(), &{
+            let __s = &signing_input;
+            if !__s.is_ascii() {
+                __xlate_raise(
+                    "UnicodeEncodeError",
+                    "'ascii' codec can't encode non-ascii character".to_string(),
+                );
+            }
+            __s.as_bytes().to_vec()
+        })),
     }
     .digest();
     Some((

@@ -118,6 +118,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -233,7 +247,7 @@ impl __XlateLogger {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `array` has no Rust mapping (core/vc/globalvc/manage.py:2:0)
+// import array (unused stdlib erased)
 
 // import asyncio (mapped)
 
@@ -276,7 +290,6 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::support::messages::room_not_found;
 pub use crate::core::support::messages::voice_connection_failed;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/globalvc/manage.py:22:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/manage.py:23:0)
 
@@ -329,32 +342,22 @@ impl ManageMixin {
         Self {}
     }
     // UNIMPLEMENTED: function `room_list_view` has unannotated parameter(s): guild (core/vc/globalvc/manage.py:47:4)
-    // UNIMPLEMENTED: function `_is_bot_admin` has unannotated parameter(s): user (core/vc/globalvc/manage.py:52:4)
-    // UNIMPLEMENTED: return type of `_room_create_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:66:4)
-    // UNIMPLEMENTED: return type of `_room_theme_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:153:4)
-    // UNIMPLEMENTED: return type of `_text_chat_toggle_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:189:4)
-    // UNIMPLEMENTED: return type of `_room_info_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:208:4)
-    // UNIMPLEMENTED: return type of `_lang_setting_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:251:4)
-    pub const MEMBERS_BOARD_MAX: i64 = 60;
-    // UNIMPLEMENTED: return type of `_members_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:295:4)
-    // UNIMPLEMENTED: return type of `_room_delete_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:342:4)
-    // UNIMPLEMENTED: return type of `_global_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:378:4)
-    // UNIMPLEMENTED: return type of `_join` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:385:4)
-    // UNIMPLEMENTED: return type of `_leave` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:436:4)
-}
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+    pub async fn _is_bot_admin(&self, user: ()) -> bool {
+        if config.BOT_ADMIN_IDS.contains(&{
+            let _ = &user;
+            ()
+        }) {
+            return true;
+        }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
+            let mut __try_ret_1: Option<bool> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/manage.py:26:4)
-                    None
-                }));
+            let __try_res_0 = __xlate_catch_future((async || -> Option<bool> {
+                return Some((self.bot.is_owner(user)).await);
+                None
+            })())
+            .await;
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -367,8 +370,12 @@ pub fn main() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
-                                    let mut np = ();
+                                || -> Option<bool> {
+                                    __data_logger().debug(&format!(
+                                        "{}",
+                                        "グローバルVC: Bot管理者チェックに失敗しました"
+                                    ));
+                                    return Some(false);
                                     None
                                 },
                             ));
@@ -392,6 +399,73 @@ pub fn main() {
                 std::panic::resume_unwind(__p);
             }
             if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        unreachable!();
+    }
+    // UNIMPLEMENTED: return type of `_room_create_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:66:4)
+    // UNIMPLEMENTED: return type of `_room_theme_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:153:4)
+    // UNIMPLEMENTED: return type of `_text_chat_toggle_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:189:4)
+    // UNIMPLEMENTED: return type of `_room_info_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:208:4)
+    // UNIMPLEMENTED: return type of `_lang_setting_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:251:4)
+    pub const MEMBERS_BOARD_MAX: i64 = 60;
+    // UNIMPLEMENTED: return type of `_members_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:295:4)
+    // UNIMPLEMENTED: return type of `_room_delete_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:342:4)
+    // UNIMPLEMENTED: return type of `_global_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:378:4)
+    // UNIMPLEMENTED: return type of `_join` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:385:4)
+    // UNIMPLEMENTED: return type of `_leave` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:436:4)
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/manage.py:26:4)
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let mut np = ();
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
                 return;
             }
         }

@@ -6686,7 +6686,8 @@ impl FlashRecordTest {
     }
     pub fn test_persistence(&mut self) {
         self.store.record_flash(1, 5, 1, 1.0, true);
-        self.store.record_guess(1, 100, true, 280);
+        self.store
+            .record_guess(&(serde_json::to_value(&(1)).unwrap()), 100, true, 280);
         self.store.flush();
         let mut loaded =
             crate::core::game::hub::game_records::GameRecordsStore::new(self.path, 20, 60.0);
@@ -6801,8 +6802,11 @@ impl GuessRecordTest {
         __errs
     }
     pub fn test_aggregation(&mut self) {
-        self.store.record_guess(7, 100, true, 280);
-        let mut stats = self.store.record_guess(7, 200, false, -300);
+        self.store
+            .record_guess(&(serde_json::to_value(&(7)).unwrap()), 100, true, 280);
+        let mut stats =
+            self.store
+                .record_guess(&(serde_json::to_value(&(7)).unwrap()), 200, false, -300);
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int(

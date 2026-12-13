@@ -448,7 +448,29 @@ pub fn stop_hint(feature: String) -> String {
 
 // UNIMPLEMENTED: function `_is_admin` has unannotated parameter(s): member (core/vc/voice_session.py:89:0)
 
-// UNIMPLEMENTED: function `_has_humans` has unannotated parameter(s): channel (core/vc/voice_session.py:97:0)
+pub fn _has_humans(channel: ()) -> bool {
+    let mut members = {
+        let __v = ({
+            let _ = &channel;
+            ()
+        })
+        .clone();
+        if {
+            let _ = (__v);
+            false
+        } {
+            __v
+        } else {
+            vec![]
+        }
+    };
+    members.iter().any(|m| {
+        !({
+            let _ = &(*m);
+            false
+        })
+    })
+}
 
 #[derive(Clone, Debug)]
 pub struct VoiceLease {

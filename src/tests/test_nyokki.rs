@@ -6478,7 +6478,16 @@ pub use crate::core::game::nyokki::nyokki::WINDOW_SECONDS;
 pub use crate::core::game::nyokki::cog::_Match;
 // UNIMPLEMENTED: project import `core.game.nyokki.cog` has unresolved symbol(s): Nyokki (tests/test_nyokki.py:24:0)
 
-// UNIMPLEMENTED: function `types_of` has unannotated parameter(s): events (tests/test_nyokki.py:27:0)
+pub fn types_of(events: Vec<Value>) -> Vec<Value> {
+    events
+        .iter()
+        .map(|e| {
+            (*e).get("type")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type")))
+                .clone()
+        })
+        .collect::<Vec<_>>()
+}
 
 pub fn make_session(
     players: &Value,
@@ -6734,29 +6743,45 @@ impl SessionResolutionTest {
             1,
             0.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(s.declare(1, 1, 0.0)))
+                    .iter()
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("first").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (s.tick(GRACE_SECONDS - 0.1))
                     .iter()
-                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(s.tick(GRACE_SECONDS)))
+                    .iter()
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("escape").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Int((1) as i128),
             __XlatePyVal::Set(
                 (s.escaped)
                     .iter()
-                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6785,13 +6810,24 @@ impl SessionResolutionTest {
         );
         s.declare(1, 1, 0.0);
         let mut events = s.declare(2, 1, GRACE_SECONDS - 0.5);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("collision").to_string()),
+                __XlatePyVal::Str(("round_end").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                    Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((1) as i128),
@@ -6803,7 +6839,7 @@ impl SessionResolutionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                    Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((2) as i128),
@@ -6840,13 +6876,25 @@ impl SessionResolutionTest {
         s.declare(1, 1, 0.0);
         s.tick(GRACE_SECONDS);
         let mut events = s.declare(2, 1, GRACE_SECONDS + 0.5);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("wrong_number").to_string()),
+                __XlatePyVal::Str(("last_one_out").to_string()),
+                __XlatePyVal::Str(("round_end").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
+                    Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((2) as i128),
@@ -6860,7 +6908,7 @@ impl SessionResolutionTest {
             __XlatePyVal::Set(
                 (s.round_out)
                     .iter()
-                    .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                    .map(|__pyv_28| __xlate_py_from_json((__pyv_28)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6869,7 +6917,7 @@ impl SessionResolutionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                    Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((3) as i128),
@@ -6898,13 +6946,21 @@ impl SessionResolutionTest {
             1,
             0.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(s.declare(1, 9, 0.0)))
+                    .iter()
+                    .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("wrong_number").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
+                    Some(__pyv_36) => __xlate_py_from_json((__pyv_36)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((1) as i128),
@@ -6920,13 +6976,25 @@ impl SessionResolutionTest {
         );
         s.declare(2, 1, 0.5);
         let mut events = s.tick(0.5 + GRACE_SECONDS);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_38| __xlate_py_from_json((__pyv_38)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("escape").to_string()),
+                __XlatePyVal::Str(("last_one_out").to_string()),
+                __XlatePyVal::Str(("round_end").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
+                    Some(__pyv_41) => __xlate_py_from_json((__pyv_41)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((3) as i128),
@@ -6951,13 +7019,25 @@ impl SessionResolutionTest {
         );
         s.declare(1, 1, 0.0);
         let mut events = s.tick(GRACE_SECONDS);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("escape").to_string()),
+                __XlatePyVal::Str(("last_one_out").to_string()),
+                __XlatePyVal::Str(("round_end").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
+                    Some(__pyv_46) => __xlate_py_from_json((__pyv_46)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((2) as i128),
@@ -6986,14 +7066,22 @@ impl SessionResolutionTest {
             1,
             0.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(s.tick(WINDOW_SECONDS)))
+                    .iter()
+                    .map(|__pyv_48| __xlate_py_from_json((__pyv_48)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("extended").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (s.tick(WINDOW_SECONDS * 2.0 - 0.1))
                     .iter()
-                    .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
+                    .map(|__pyv_50| __xlate_py_from_json((__pyv_50)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7001,8 +7089,19 @@ impl SessionResolutionTest {
             None,
         );
         let mut events = s.tick(WINDOW_SECONDS * 2.0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("forced_end").to_string()),
+                __XlatePyVal::Str(("round_end").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __xlate_py_builtin(
@@ -7010,7 +7109,7 @@ impl SessionResolutionTest {
                 vec![__XlatePyVal::List(
                     ((s.outs.values().into_iter().map(|v| v == 0)).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_37| __XlatePyVal::Bool(*(__pyv_37)))
+                        .map(|__pyv_55| __XlatePyVal::Bool(*(__pyv_55)))
                         .collect(),
                 )],
             ),
@@ -7035,8 +7134,16 @@ impl SessionResolutionTest {
         s.declare(1, 1, WINDOW_SECONDS - 1.0);
         s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS);
         let mut events = s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS + WINDOW_SECONDS);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_57| __xlate_py_from_json((__pyv_57)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("extended").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_ignored_declarations(&mut self) {
@@ -7059,7 +7166,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 2, 3.0))
                     .iter()
-                    .map(|__pyv_39| __xlate_py_from_json((__pyv_39)))
+                    .map(|__pyv_59| __xlate_py_from_json((__pyv_59)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7070,7 +7177,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(99, 2, 3.0))
                     .iter()
-                    .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
+                    .map(|__pyv_61| __xlate_py_from_json((__pyv_61)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7082,7 +7189,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(2, 2, 3.5))
                     .iter()
-                    .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
+                    .map(|__pyv_63| __xlate_py_from_json((__pyv_63)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7094,7 +7201,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(3, 2, 99.0))
                     .iter()
-                    .map(|__pyv_45| __xlate_py_from_json((__pyv_45)))
+                    .map(|__pyv_65| __xlate_py_from_json((__pyv_65)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7121,7 +7228,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 1, 0.5))
                     .iter()
-                    .map(|__pyv_47| __xlate_py_from_json((__pyv_47)))
+                    .map(|__pyv_67| __xlate_py_from_json((__pyv_67)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7132,7 +7239,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 2, 0.5))
                     .iter()
-                    .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
+                    .map(|__pyv_69| __xlate_py_from_json((__pyv_69)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7142,7 +7249,7 @@ impl SessionResolutionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
+                    Some(__pyv_72) => __xlate_py_from_json((__pyv_72)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((1) as i128),
@@ -7168,12 +7275,20 @@ impl SessionResolutionTest {
         );
         s.declare(1, 1, 0.0);
         let mut events = s.declare(2, 7, 0.5);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_74| __xlate_py_from_json((__pyv_74)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("wrong_number").to_string())]),
+            self.__base.long_message,
+            None,
         );
         {
             let __v = match &(s.pending) {
-                Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
+                Some(__pyv_76) => __xlate_py_from_json((__pyv_76)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -7185,13 +7300,25 @@ impl SessionResolutionTest {
             }
         };
         events = s.tick(GRACE_SECONDS);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_78| __xlate_py_from_json((__pyv_78)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("escape").to_string()),
+                __XlatePyVal::Str(("last_one_out").to_string()),
+                __XlatePyVal::Str(("round_end").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_57) => __xlate_py_from_json((__pyv_57)),
+                    Some(__pyv_81) => __xlate_py_from_json((__pyv_81)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((2) as i128),
@@ -7203,7 +7330,7 @@ impl SessionResolutionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(s.outs) {
-                    Some(__pyv_60) => __xlate_py_from_json((__pyv_60)),
+                    Some(__pyv_84) => __xlate_py_from_json((__pyv_84)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((3) as i128),
@@ -7297,13 +7424,23 @@ impl MatchOutcomeTest {
         s.declare(1, 5, 200.0);
         s.declare(2, 1, 200.5);
         let mut events = s.tick(200.5 + GRACE_SECONDS);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("round_end").to_string()),
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_86| __xlate_py_from_json((__pyv_86)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_in(
             __XlatePyVal::Int((1) as i128),
             __XlatePyVal::Set(
                 (s.eliminated)
                     .iter()
-                    .map(|__pyv_62| __xlate_py_from_json((__pyv_62)))
+                    .map(|__pyv_88| __xlate_py_from_json((__pyv_88)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -7316,7 +7453,17 @@ impl MatchOutcomeTest {
         );
         s.start_round(300.0);
         events = s.declare(2, 5, 300.0);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("match_end").to_string()),
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_90| __xlate_py_from_json((__pyv_90)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((s.finished)),
             self.__base.long_message,
@@ -7326,7 +7473,7 @@ impl MatchOutcomeTest {
             __XlatePyVal::List(
                 (s.champions)
                     .iter()
-                    .map(|__pyv_64| __xlate_py_from_json((__pyv_64)))
+                    .map(|__pyv_92| __xlate_py_from_json((__pyv_92)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((3) as i128)]),
@@ -7354,7 +7501,7 @@ impl MatchOutcomeTest {
         s.declare(1, 9, 100.0);
         __xlate_assert_eq(
             match &(s.outs) {
-                Some(__pyv_66) => __xlate_py_from_json((__pyv_66)),
+                Some(__pyv_94) => __xlate_py_from_json((__pyv_94)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![
@@ -7373,7 +7520,17 @@ impl MatchOutcomeTest {
         s.start_round(200.0);
         s.declare(1, 1, 200.0);
         let mut events = s.declare(2, 1, 200.5);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("match_end").to_string()),
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_96| __xlate_py_from_json((__pyv_96)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((s.finished)),
             self.__base.long_message,
@@ -7384,7 +7541,7 @@ impl MatchOutcomeTest {
             __XlatePyVal::List(
                 (s.champions)
                     .iter()
-                    .map(|__pyv_68| __xlate_py_from_json((__pyv_68)))
+                    .map(|__pyv_98| __xlate_py_from_json((__pyv_98)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7392,8 +7549,21 @@ impl MatchOutcomeTest {
             None,
         );
     }
-    pub fn _silent_round<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_silent_round` has unannotated parameter `s`")
+    pub fn _silent_round(&mut self, s: crate::core::game::nyokki::nyokki::NyokkiSession, t: f64) {
+        s.start_round(t);
+        s.tick(t + WINDOW_SECONDS);
+        let mut events = s.tick(t + WINDOW_SECONDS * 2.0);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("forced_end").to_string()),
+            __XlatePyVal::List(
+                (types_of(events))
+                    .iter()
+                    .map(|__pyv_100| __xlate_py_from_json((__pyv_100)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_round_limit_fewest_outs_wins(&mut self) {
         let mut s = make_session(
@@ -7430,7 +7600,7 @@ impl MatchOutcomeTest {
             __XlatePyVal::List(
                 (s.champions)
                     .iter()
-                    .map(|__pyv_70| __xlate_py_from_json((__pyv_70)))
+                    .map(|__pyv_102| __xlate_py_from_json((__pyv_102)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
@@ -7465,7 +7635,7 @@ impl MatchOutcomeTest {
             __xlate_py_sorted_of(__XlatePyVal::List(
                 (s.champions)
                     .iter()
-                    .map(|__pyv_73| __xlate_py_from_json((__pyv_73)))
+                    .map(|__pyv_105| __xlate_py_from_json((__pyv_105)))
                     .collect(),
             )),
             __XlatePyVal::List(vec![
@@ -7541,17 +7711,17 @@ impl CpuTest {
         let mut due = s.due_cpu(1000.0);
         __xlate_assert_true(
             __XlatePyVal::Bool({
-                let __pyc_78 = __xlate_py_set_of(__XlatePyVal::List(
+                let __pyc_110 = __xlate_py_set_of(__XlatePyVal::List(
                     (due)
                         .iter()
-                        .map(|__pyv_77| __xlate_py_from_json((__pyv_77)))
+                        .map(|__pyv_109| __xlate_py_from_json((__pyv_109)))
                         .collect(),
                 ));
-                let __pyc_79 = __XlatePyVal::Set(vec![
+                let __pyc_111 = __XlatePyVal::Set(vec![
                     __XlatePyVal::Int((2) as i128),
                     __XlatePyVal::Int((3) as i128),
                 ]);
-                __xlate_py_compare("<=", &__pyc_78, &__pyc_79)
+                __xlate_py_compare("<=", &__pyc_110, &__pyc_111)
             }),
             self.__base.long_message,
             None,
@@ -7560,7 +7730,7 @@ impl CpuTest {
             __XlatePyVal::List(
                 (s.due_cpu(1000.0))
                     .iter()
-                    .map(|__pyv_81| __xlate_py_from_json((__pyv_81)))
+                    .map(|__pyv_113| __xlate_py_from_json((__pyv_113)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7638,7 +7808,7 @@ impl CpuTest {
                 __XlatePyVal::List(
                     (s.champions)
                         .iter()
-                        .map(|__pyv_83| __xlate_py_from_json((__pyv_83)))
+                        .map(|__pyv_115| __xlate_py_from_json((__pyv_115)))
                         .collect(),
                 ),
                 self.__base.long_message,
@@ -7646,18 +7816,18 @@ impl CpuTest {
             );
             __xlate_assert_true(
                 __XlatePyVal::Bool({
-                    let __pyc_88 = __xlate_py_set_of(__XlatePyVal::List(
+                    let __pyc_120 = __xlate_py_set_of(__XlatePyVal::List(
                         (s.champions)
                             .iter()
-                            .map(|__pyv_87| __xlate_py_from_json((__pyv_87)))
+                            .map(|__pyv_119| __xlate_py_from_json((__pyv_119)))
                             .collect(),
                     ));
-                    let __pyc_89 = __XlatePyVal::Set(vec![
+                    let __pyc_121 = __XlatePyVal::Set(vec![
                         __XlatePyVal::Int((1) as i128),
                         __XlatePyVal::Int((2) as i128),
                         __XlatePyVal::Int((3) as i128),
                     ]);
-                    __xlate_py_compare("<=", &__pyc_88, &__pyc_89)
+                    __xlate_py_compare("<=", &__pyc_120, &__pyc_121)
                 }),
                 self.__base.long_message,
                 None,
@@ -7907,16 +8077,40 @@ impl CogMessageTest {
         self.r#match = _Match::new(self.channel, session);
         self.cog.matches[self.channel.id] = serde_json::to_value(&(self.r#match)).unwrap();
     }
-    pub async fn say<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `say` has unannotated parameter `uid`")
+    pub async fn say(
+        &mut self,
+        uid: i64,
+        text: String,
+        channel: Option<crate::tests::game_fakes::FakeChannel>,
+    ) -> ReactableMessage {
+        let mut message = ReactableMessage::new(
+            vec![
+                self.members
+                    .get(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                    .clone(),
+                {
+                    let __v = (channel).clone();
+                    if (__v).as_ref().is_some_and(|__x| true) {
+                        __v.unwrap()
+                    } else {
+                        self.channel
+                    }
+                },
+                serde_json::to_value(&(text)).unwrap(),
+            ],
+            HashMap::new(),
+        );
+        (self.cog.on_message(message)).await;
+        message
     }
     pub async fn test_first_declaration_reacts_sprout(&mut self) {
-        let mut message = (self.say(1, "1ニョッキ！", ())).await;
+        let mut message = (self.say(1, "1ニョッキ！".to_string(), { None })).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_91| __XlatePyVal::Str((__pyv_91).to_string()))
+                    .map(|__pyv_123| __XlatePyVal::Str((__pyv_123).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("🌱").to_string())]),
@@ -7926,7 +8120,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_94) => __xlate_py_from_json((__pyv_94)),
+                    Some(__pyv_126) => __xlate_py_from_json((__pyv_126)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -7941,12 +8135,13 @@ impl CogMessageTest {
         };
     }
     pub async fn test_chat_text_is_not_a_declaration(&mut self) {
-        let mut message = (self.say(1, "1ニョッキ！って言えばいいの？", ())).await;
+        let mut message =
+            (self.say(1, "1ニョッキ！って言えばいいの？".to_string(), { None })).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_96| __XlatePyVal::Str((__pyv_96).to_string()))
+                    .map(|__pyv_128| __XlatePyVal::Str((__pyv_128).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7956,7 +8151,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_99) => __xlate_py_from_json((__pyv_99)),
+                    Some(__pyv_131) => __xlate_py_from_json((__pyv_131)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -7987,7 +8182,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_102) => __xlate_py_from_json((__pyv_102)),
+                    Some(__pyv_134) => __xlate_py_from_json((__pyv_134)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -8000,12 +8195,12 @@ impl CogMessageTest {
                 );
             }
         };
-        message = (self.say(1, "1ニョッキ！", self.other_channel)).await;
+        message = (self.say(1, "1ニョッキ！".to_string(), Some(self.other_channel))).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_104| __XlatePyVal::Str((__pyv_104).to_string()))
+                    .map(|__pyv_136| __XlatePyVal::Str((__pyv_136).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8015,7 +8210,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_107) => __xlate_py_from_json((__pyv_107)),
+                    Some(__pyv_139) => __xlate_py_from_json((__pyv_139)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -8047,7 +8242,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_110) => __xlate_py_from_json((__pyv_110)),
+                    Some(__pyv_142) => __xlate_py_from_json((__pyv_142)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -8062,13 +8257,13 @@ impl CogMessageTest {
         };
     }
     pub async fn test_collision_reactions_and_announcement(&mut self) {
-        let mut first = (self.say(1, "1ニョッキ！", ())).await;
-        let mut second = (self.say(2, "1ニョッキ！", ())).await;
+        let mut first = (self.say(1, "1ニョッキ！".to_string(), { None })).await;
+        let mut second = (self.say(2, "1ニョッキ！".to_string(), { None })).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (first.reactions)
                     .iter()
-                    .map(|__pyv_112| __XlatePyVal::Str((__pyv_112).to_string()))
+                    .map(|__pyv_144| __XlatePyVal::Str((__pyv_144).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -8082,7 +8277,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (second.reactions)
                     .iter()
-                    .map(|__pyv_114| __XlatePyVal::Str((__pyv_114).to_string()))
+                    .map(|__pyv_146| __XlatePyVal::Str((__pyv_146).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("💥").to_string())]),
@@ -8092,7 +8287,7 @@ impl CogMessageTest {
         __xlate_assert_true(
             __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_117) => __xlate_py_from_json((__pyv_117)),
+                    Some(__pyv_149) => __xlate_py_from_json((__pyv_149)),
                     None => __XlatePyVal::Null,
                 },
                 "round_over",
@@ -8111,7 +8306,7 @@ impl CogMessageTest {
                         .map(|t| t.contains(&"カブり")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_120| __XlatePyVal::Bool(*(__pyv_120)))
+                    .map(|__pyv_152| __XlatePyVal::Bool(*(__pyv_152)))
                     .collect(),
                 )],
             ),
@@ -8120,14 +8315,14 @@ impl CogMessageTest {
         );
     }
     pub async fn test_late_same_number_is_wrong_number(&mut self) {
-        (self.say(1, "1ニョッキ！", ())).await;
+        (self.say(1, "1ニョッキ！".to_string(), { None })).await;
         self.clock[0 as usize] = GRACE_SECONDS + 0.5;
-        let mut message = (self.say(2, "1ニョッキ！", ())).await;
+        let mut message = (self.say(2, "1ニョッキ！".to_string(), { None })).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_122| __XlatePyVal::Str((__pyv_122).to_string()))
+                    .map(|__pyv_154| __XlatePyVal::Str((__pyv_154).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("❌").to_string())]),
@@ -8138,7 +8333,7 @@ impl CogMessageTest {
             __xlate_py_subscript(
                 __xlate_py_attr(
                     match &(self.session) {
-                        Some(__pyv_126) => __xlate_py_from_json((__pyv_126)),
+                        Some(__pyv_158) => __xlate_py_from_json((__pyv_158)),
                         None => __XlatePyVal::Null,
                     },
                     "outs",
@@ -8153,7 +8348,7 @@ impl CogMessageTest {
             __XlatePyVal::Int((1) as i128),
             __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_129) => __xlate_py_from_json((__pyv_129)),
+                    Some(__pyv_161) => __xlate_py_from_json((__pyv_161)),
                     None => __XlatePyVal::Null,
                 },
                 "escaped",
@@ -8283,7 +8478,7 @@ impl CogMatchFlowTest {
                 vec![__XlatePyVal::List(
                     ((texts.into_iter().map(|t| t.contains(&"最終結果"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_132| __XlatePyVal::Bool(*(__pyv_132)))
+                        .map(|__pyv_164| __XlatePyVal::Bool(*(__pyv_164)))
                         .collect(),
                 )],
             ),
@@ -8301,7 +8496,7 @@ impl CogMatchFlowTest {
                         .map(|m| m.content || !("").is_empty().contains(&"ニョッキ！")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_135| __XlatePyVal::Bool(*(__pyv_135)))
+                    .map(|__pyv_167| __XlatePyVal::Bool(*(__pyv_167)))
                     .collect(),
                 )],
             ),
@@ -8361,13 +8556,13 @@ impl CogMatchFlowTest {
         }
         __xlate_assert_not_in(
             match &(channel.id) {
-                Some(__pyv_137) => __xlate_py_from_json((__pyv_137)),
+                Some(__pyv_169) => __xlate_py_from_json((__pyv_169)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Set(
                 (cog.channels)
                     .iter()
-                    .map(|__pyv_139| __xlate_py_from_json((__pyv_139)))
+                    .map(|__pyv_171| __xlate_py_from_json((__pyv_171)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -8380,7 +8575,7 @@ impl CogMatchFlowTest {
                     ((channel.texts().into_iter().map(|t| t.contains(&"最終結果")))
                         .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_142| __XlatePyVal::Bool(*(__pyv_142)))
+                    .map(|__pyv_174| __XlatePyVal::Bool(*(__pyv_174)))
                     .collect(),
                 )],
             ),

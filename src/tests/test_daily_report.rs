@@ -882,6 +882,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1232,6 +1235,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -6863,8 +6896,15 @@ impl StoreTest {
         }
         __errs
     }
-    pub fn _store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `tmp`")
+    pub fn _store(
+        &mut self,
+        tmp: String,
+    ) -> crate::core::support::daily_report::store::DailyReportStore {
+        crate::core::support::daily_report::store::DailyReportStore::new(
+            std::path::PathBuf::from(tmp).join("daily_report.json"),
+            20,
+            60.0,
+        )
     }
     pub fn test_default_off_and_toggle(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
@@ -7259,7 +7299,7 @@ impl SendTest {
         __errs
     }
     pub fn _cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `users`")
     }
     pub fn test_sends_only_to_opted_in(&mut self) {
         let __td_15 = __XlateTempDir::new(None, None, None, false, true);

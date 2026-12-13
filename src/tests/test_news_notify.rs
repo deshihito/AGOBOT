@@ -1012,8 +1012,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1124,17 +1124,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1285,12 +1285,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2059,6 +2059,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2409,6 +2412,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -10755,11 +10788,41 @@ impl PollTest {
             (),
         );
     }
-    pub async fn _enable<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_enable` has unannotated parameter `seen`")
+    pub async fn _enable(&mut self, seen: Vec<String>) {
+        let mut store = crate::core::support::guild_settings::get_store();
+        (store.update(
+            777,
+            crate::core::support::guild_settings::NEWS_SECTION,
+            false,
+            (serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(4242)).unwrap(),
+                    ),
+                    (
+                        ("feeds").to_string(),
+                        serde_json::to_value(
+                            &(vec![serde_json::Value::String(("top").to_string())]),
+                        )
+                        .unwrap(),
+                    ),
+                    (("seen").to_string(), serde_json::to_value(&(seen)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .as_bool()
+            .unwrap(),
+        ))
+        .await;
     }
     pub async fn test_first_poll_seeds_only(&mut self) {
-        (self._enable(vec![])).await;
+        (self._enable(Vec::<String>::new())).await;
         let mut posted = (self.cog.poll_once()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int((posted) as i128),
@@ -12357,13 +12420,14 @@ impl CustomFeedPanelTest {
             (),
         );
     }
-    pub fn _view<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_view` has unannotated parameter `settings`")
-    }
+    // UNIMPLEMENTED: return type of `_view` cannot be determined uniquely from its return statements (tests/test_news_notify.py:441:4)
     // UNIMPLEMENTED: return type of `_edit_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:447:4)
     pub async fn test_modal_adds_feed(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedModal (tests/test_news_notify.py:455:8)
-        let mut view = self._view(());
+        let mut view = self._view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut modal = _CustomFeedModal(view);
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:458:8)
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:459:8)
@@ -12374,7 +12438,10 @@ impl CustomFeedPanelTest {
     }
     pub async fn test_modal_rejects_bad_url(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedModal (tests/test_news_notify.py:466:8)
-        let mut view = self._view(());
+        let mut view = self._view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut modal = _CustomFeedModal(view);
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:469:8)
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:470:8)
@@ -12385,27 +12452,29 @@ impl CustomFeedPanelTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_save_persists_custom_feeds(&mut self) {
-        let mut view = self._view(serde_json::Value::Object(
-            vec![(
-                ("custom_feeds").to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
-                            (
-                                ("url").to_string(),
-                                serde_json::to_value(&("https://a.example/f")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut view = self._view(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("custom_feeds").to_string(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::Object(
+                            vec![
+                                (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
+                                (
+                                    ("url").to_string(),
+                                    serde_json::to_value(&("https://a.example/f")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (view._on_save(self._edit_interaction())).await;
         let mut settings = crate::core::support::guild_settings::news_settings(777);
         __xlate_assert_eq(
@@ -12437,40 +12506,42 @@ impl CustomFeedPanelTest {
     }
     pub async fn test_remove_select_drops_feed(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedRemoveSelect (tests/test_news_notify.py:485:8)
-        let mut view = self._view(serde_json::Value::Object(
-            vec![(
-                ("custom_feeds").to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::Value::Object(
-                            vec![
-                                (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
-                                (
-                                    ("url").to_string(),
-                                    serde_json::to_value(&("https://a.example/f")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                        serde_json::Value::Object(
-                            vec![
-                                (("name").to_string(), serde_json::to_value(&("B")).unwrap()),
-                                (
-                                    ("url").to_string(),
-                                    serde_json::to_value(&("https://b.example/f")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                    ]),
-                )
-                .unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut view = self._view(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("custom_feeds").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("https://a.example/f")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("B")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("https://b.example/f")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                        ]),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut select = _CustomFeedRemoveSelect(view);
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_news_notify.py:490:8)
         (select.callback(self._edit_interaction())).await;

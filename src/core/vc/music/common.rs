@@ -1678,15 +1678,15 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateChoice {
-    name: String,
-    value: serde_json::Value,
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
 }
 impl __XlateChoice {
-    fn new(name: String, value: serde_json::Value) -> Self {
+    pub fn new(name: String, value: serde_json::Value) -> Self {
         Self { name, value }
     }
-    fn to_dict(&self) -> serde_json::Value {
+    pub fn to_dict(&self) -> serde_json::Value {
         serde_json::json!({ "name": self.name, "value": self.value })
     }
 }
@@ -2765,13 +2765,13 @@ pub use crate::core::support::messages::MUSIC_VC_REQUIRED;
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/common.py:15:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/common.py:17:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/common.py:18:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -2789,7 +2789,7 @@ pub use crate::core::support::messages::MUSIC_VC_REQUIRED;
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/common.py:27:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/common.py:28:0)
 

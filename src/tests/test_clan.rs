@@ -7425,8 +7425,12 @@ impl StoreTest {
         }
         __errs
     }
-    pub fn _store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `tmp`")
+    pub fn _store(&mut self, tmp: String) -> crate::core::game::clan::clan::ClanStore {
+        crate::core::game::clan::clan::ClanStore::new(
+            std::path::PathBuf::from(tmp).join("clans.json"),
+            20,
+            60.0,
+        )
     }
     pub fn test_create_join_leave_disband(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
@@ -7804,8 +7808,16 @@ impl CogTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+    pub fn _cog(&mut self, tmp: String, wallet: _Wallet) -> crate::core::game::clan::cog::ClanCog {
+        use crate::core::game::clan::cog::ClanCog;
+        ClanCog::new(
+            _Bot::new(serde_json::to_value(&(wallet)).unwrap()),
+            Some(crate::core::game::clan::clan::ClanStore::new(
+                std::path::PathBuf::from(tmp).join("clans.json"),
+                20,
+                60.0,
+            )),
+        )
     }
     pub fn test_create_charges_cost(&mut self) {
         let __td_28 = __XlateTempDir::new(None, None, None, false, true);
@@ -7817,7 +7829,12 @@ impl CogTest {
         ));
         let mut cog = self._cog(tmp, wallet);
         let mut message = __xlate_block_on(cog.create_clan(1, "出発団".to_string()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("作りました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -7835,7 +7852,12 @@ impl CogTest {
             None,
         );
         message = __xlate_block_on(cog.create_clan(1, "二つ目".to_string()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("すでに").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -7864,7 +7886,12 @@ impl CogTest {
         ));
         let mut cog = self._cog(tmp, wallet);
         let mut message = __xlate_block_on(cog.create_clan(1, "貧乏団".to_string()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("足りません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7884,7 +7911,12 @@ impl CogTest {
         let mut cog = self._cog(tmp, wallet);
         __xlate_block_on(cog.create_clan(1, "唯一団".to_string()));
         let mut message = __xlate_block_on(cog.create_clan(2, "唯一団".to_string()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("すでにあります").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {

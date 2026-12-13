@@ -8001,7 +8001,7 @@ impl LogicTest {
                     .map(|__x| serde_json::to_value(&(__x)).unwrap())
                     .collect::<Vec<Value>>()
             },
-            (),
+            { None },
             false,
             false,
         );
@@ -8094,7 +8094,7 @@ impl LogicTest {
                     .map(|__x| serde_json::to_value(&(__x)).unwrap())
                     .collect::<Vec<Value>>()
             },
-            ("S4".to_string(), "H4".to_string()),
+            Some(serde_json::to_value(&(("S4".to_string(), "H4".to_string()))).unwrap()),
             false,
             false,
         );
@@ -8148,7 +8148,7 @@ impl LogicTest {
                     .map(|__x| serde_json::to_value(&(__x)).unwrap())
                     .collect::<Vec<Value>>()
             },
-            ("S2".to_string(),),
+            Some(serde_json::to_value(&(("S2".to_string(),))).unwrap()),
             false,
             false,
         );
@@ -8173,7 +8173,7 @@ impl LogicTest {
                     .map(|__x| serde_json::to_value(&(__x)).unwrap())
                     .collect::<Vec<Value>>()
             },
-            ("SK".to_string(),),
+            Some(serde_json::to_value(&(("SK".to_string(),))).unwrap()),
             true,
             false,
         );
@@ -8827,9 +8827,7 @@ impl DaifugoFlowTest {
         .collect::<std::collections::HashMap<_, _>>();
         self.cog = crate::core::game::daifugo::cog::Daifugo::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
-    }
+    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_daifugo_flow.py:116:4)
     pub fn assert_no_emoji(&mut self) {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

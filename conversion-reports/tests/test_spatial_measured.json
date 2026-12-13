@@ -2,9 +2,9 @@
  "source": "tests/test_spatial_measured.py",
  "from": "python",
  "to": "rust",
- "total": 657,
- "full": 557,
- "partial": 22,
+ "total": 681,
+ "full": 574,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_spatial_measured.py:5:0",
@@ -97,10 +97,40 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_spatial_measured.py:115:4",
+   "src": "tests/test_spatial_measured.py:116:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:118:8",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (_types) and is not erased"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:120:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_types.ModuleType` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:120:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:124:12",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_make_src` has unannotated parameter `state`"
+   "rule": "py-fn-def",
+   "reason": "return type of `read` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:130:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_FakeSource` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_spatial_measured.py:151:8",
@@ -171,8 +201,8 @@
   {
    "src": "tests/test_spatial_measured.py:209:4",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_make_view` has unannotated parameter `state`"
+   "rule": "py-fn-def",
+   "reason": "return type of `_make_view` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_spatial_measured.py:235:12",
@@ -217,16 +247,10 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_spatial_measured.py:263:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_spatial_measured.py:268:4",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_make_src` has unannotated parameter `state`"
+   "rule": "py-fn-def",
+   "reason": "return type of `_make_src` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_spatial_measured.py:293:12",
@@ -474,122 +498,5 @@
    "rule": "py-pow-untyped",
    "reason": "`**` with untyped operands is unsupported in Rust"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_spatial_measured.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:21:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:49:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:109:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:133:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:140:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:142:19",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:159:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:161:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:229:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:234:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:286:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:307:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:309:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:327:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_make_src` inferred from same-module call sites/defaults: state: Value"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:327:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_make_src` inferred as `PythonSpatialAudioSource`"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:329:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

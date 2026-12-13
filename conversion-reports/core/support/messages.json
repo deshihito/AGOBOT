@@ -3,13 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 124,
- "full": 124,
- "partial": 0,
- "unsupported": [],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "full": 123,
+ "partial": 1,
+ "unsupported": []
 }

@@ -1,5 +1,15 @@
 //! 導線最適化ラウンド2（概念分散の表示整理・マネーパネル作法・/support公開化）の固定テスト。
 
+use serde_json::Value;
+
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -5823,7 +5833,6 @@ impl GlobalVcGenreTest {
     }
     pub fn test_global_actions_moved_to_gvc_rooms(&mut self) {
         use crate::core::vc::common::VOICE_GENRES;
-        // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tests/test_nav_opt_round2.py:14:8)
         __xlate_assert_not_in(
             __XlatePyVal::Str(("community").to_string()),
             __XlatePyVal::Dict(
@@ -5843,16 +5852,35 @@ impl GlobalVcGenreTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("community").to_string()),
+            __xlate_py_from_json(&(crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE())),
+            self.__base.long_message,
+            None,
         );
-        let mut rooms = VOICE_ACTIONS_BY_GENRE["gvc_rooms"]
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_l, v) = __comp_item.clone();
-                Some(v)
-            })
-            .collect::<Vec<_>>();
+        let mut rooms = {
+            let __v = ((crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE())
+                .get("gvc_rooms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gvc_rooms")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (_l, v) = __comp_item.clone();
+            Some(v)
+        })
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5882,10 +5910,11 @@ impl GlobalVcGenreTest {
             self.__base.long_message,
             None,
         );
-        let mut total = VOICE_ACTIONS_BY_GENRE
+        let mut total = crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE()
+            .as_object()
+            .unwrap()
             .values()
-            .into_iter()
-            .map(|items| ((items).len() as i64))
+            .map(|items| __len(&items))
             .sum::<i64>();
         __xlate_assert_eq(
             __XlatePyVal::Int((total) as i128),

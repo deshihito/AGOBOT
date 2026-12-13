@@ -10,6 +10,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -155,8 +157,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -267,17 +269,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -428,12 +430,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8533,7 +8535,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import discord (subset mapped)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CATEGORIES, MoneyPanelCog (tests/test_general_money_unification.py:25:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog (tests/test_general_money_unification.py:25:0)
 
 // project import `core.general` resolved via crate::
 
@@ -8801,7 +8803,7 @@ impl MoneyGenreDisplayTest {
                 .collect(),
             ),
             __XlatePyVal::List(
-                (CATEGORIES
+                (crate::core::general::money_panel::cog::__data_CATEGORIES()
                     .iter()
                     .filter_map(|__comp_item| {
                         let (value, _label) = __comp_item.clone();
@@ -8815,7 +8817,7 @@ impl MoneyGenreDisplayTest {
             self.__base.long_message,
             None,
         );
-        let mut panel_labels = CATEGORIES
+        let mut panel_labels = crate::core::general::money_panel::cog::__data_CATEGORIES()
             .into_iter()
             .collect::<std::collections::HashMap<_, _>>();
         for (label, value) in crate::core::general::panel::__data_MONEY_PANEL_ENTRIES() {
@@ -9218,8 +9220,11 @@ impl MoneyCategoryDispatchTest {
         }
         __errs
     }
-    pub fn _cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `panel_cog`")
+    pub fn _cog(&mut self, panel_cog: __XlateNamespace) -> crate::cogs::general::GeneralCog {
+        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_general_money_unification.py:149:8)
+        let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
+        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        cog
     }
     pub fn _interaction(&mut self) -> __XlateNamespace {
         __XlateNamespace::new(vec![
@@ -9275,14 +9280,28 @@ impl MoneyCategoryDispatchTest {
             )]
             .join(", ");
             let __ut_res_55 = __xlate_catch_future(async {
-                let mut calls = vec![];
+                let mut calls: Vec<&str> = Vec::new();
                 // UNIMPLEMENTED: function `show_panel` has unannotated parameter(s): interaction, category (tests/test_general_money_unification.py:173:16)
-                let mut panel_cog = __XlateNamespace::new(vec![("show_panel".to_string(), serde_json::to_value(&(show_panel)).unwrap())]);
+                let mut panel_cog = __XlateNamespace::new(vec![(
+                    "show_panel".to_string(),
+                    serde_json::to_value(&(show_panel)).unwrap(),
+                )]);
                 let mut cog = self._cog(panel_cog);
                 (cog.dispatch_general(self._interaction(), value.to_string())).await;
                 (_drain_background_records()).await;
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            }).await;
+                __xlate_assert_eq(
+                    __XlatePyVal::List(
+                        (calls)
+                            .iter()
+                            .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
+                            .collect(),
+                    ),
+                    __XlatePyVal::List(vec![__XlatePyVal::Str((category).to_string())]),
+                    self.__base.long_message,
+                    None,
+                );
+            })
+            .await;
             if let Err((__kind, __msg)) = __ut_res_55 {
                 if __kind == "AssertionError" {
                     self.__base
@@ -9393,8 +9412,27 @@ impl ShowPanelCategoryTest {
         }
         __errs
     }
-    pub fn _panel_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_panel_cog` has unannotated parameter `tmp`")
+    pub fn _panel_cog(&mut self, tmp: String) -> crate::cogs::general::MoneyPanelCog {
+        let mut prison_store = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
+        let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        MoneyPanelCog::new(
+            bot,
+            |uid| 100,
+            crate::core::general::money_panel::starter::StarterStore::new(
+                std::path::PathBuf::from(tmp).join("starter.json"),
+                20,
+                60.0,
+            ),
+            crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(
+                std::path::PathBuf::from(tmp).join("daily.json"),
+            )),
+            (),
+        )
     }
     pub fn _interaction(&mut self) -> __XlateNamespace {
         let mut response = __XlateNamespace::new(vec![
@@ -9454,8 +9492,16 @@ impl ShowPanelCategoryTest {
         interaction.set_attr("response_sent", response.get_attr("sent"));
         interaction
     }
-    pub fn _sent_panel<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_sent_panel` has unannotated parameter `interaction`")
+    pub fn _sent_panel(&mut self, interaction: __XlateNamespace) -> Value {
+        let (mut _args, mut kwargs) = (interaction.get_attr("response_sent"))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+        let mut view = (kwargs)
+            .get("view")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
+            .clone();
+        view.get("panel").cloned().unwrap_or(view)
     }
     pub async fn test_show_panel_opens_at_given_category(&mut self) {
         let __td_59 = __XlateTempDir::new(None, None, None, false, true);

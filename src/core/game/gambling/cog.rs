@@ -23,6 +23,8 @@
 //! （general:slot / general:double / general:blackjack / general:dice）
 //! だけ。いずれも AI tools の代理実行対象外（AI_BLOCKED_IDS）。
 
+use serde_json::Value;
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
@@ -1688,8 +1690,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1800,17 +1802,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1961,12 +1963,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -3648,13 +3650,18 @@ pub const _SLOT_EVENT_LINES: &[(&str, &str)] = &[
     ("kakuhen_end", "⚡ 確変終了..."),
 ];
 
+pub fn __data_GAMBLING_RULES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("slot").to_string(), serde_json::to_value(&(format!("7リールスロット。1回 **{} AGO** 固定で、回数（{}〜{}）分のベットを先払いして回します。\n同じ数字が揃うほど配当が伸び、7が3つ以上揃うと確変に入ります。連敗が続くと天井もあります。", __xlate_pyformat_i64(crate::core::game::gambling::gambling::SLOT_BET, ","), crate::core::game::gambling::gambling::SLOT_MIN_SPINS, crate::core::game::gambling::gambling::SLOT_MAX_SPINS))).unwrap()), (("double").to_string(), serde_json::to_value(&("ベットして、GOで倍率を伸ばすか、CASHOUTで確定するか選ぶゲーム。GO成功で倍率が伸び、失敗するとベットは失われます。成功率は内部状態で変動します。")).unwrap()), (("blackjack").to_string(), serde_json::to_value(&(format!("ディーラーとの対戦。ベットは {} AGO から。21に近い方が勝ち、超えるとバーストで負けです。ディーラーは17未満で引き続けます。", crate::core::game::gambling::gambling::BLACKJACK_MIN_BET))).unwrap()), (("dice").to_string(), serde_json::to_value(&(format!("1〜範囲（{}〜{}）の数字を1つ予想してベットし、出目が一致すれば賞金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DICE_MIN_MAX, crate::core::game::gambling::gambling::DICE_MAX_MAX, crate::core::game::gambling::gambling::DICE_MIN_BET))).unwrap()), (("bj_duel").to_string(), serde_json::to_value(&(format!("プレイヤー同士のブラックジャック対決。対決を作って同じ額をベットした相手が参加すると始まります。両者がヒット／スタンドを選び、バーストしたら負け、21に近い方が勝ちです。同点は引き分けで双方にベットが戻ります。対戦中の中断（タイムアウトを含む）は中断した側の敗北になります。募集の取り消しは返金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DUEL_MIN_BET))).unwrap())].into_iter().collect()))
+}
+
 pub const _SLOT_RISK_LINE: &str = "⚠️ 6が5つ以上揃うと所持コイン全額没収";
 
 pub fn _rules_embed(game: String, title: String) -> __XlateEmbed {
     __XlateEmbed::new(
         Some(format!("{}のルール", title)),
         Some(__str_of(
-            &(GAMBLING_RULES)
+            &(__data_GAMBLING_RULES())
                 .get(game.as_str())
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game.as_str())))
                 .clone(),
@@ -4280,19 +4287,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut GAMBLING_RULES = serde_json::Value::Object(vec![(("slot").to_string(), serde_json::to_value(&(format!("7リールスロット。1回 **{} AGO** 固定で、回数（{}〜{}）分のベットを先払いして回します。\n同じ数字が揃うほど配当が伸び、7が3つ以上揃うと確変に入ります。連敗が続くと天井もあります。", __xlate_pyformat_i64(crate::core::game::gambling::gambling::SLOT_BET, ","), crate::core::game::gambling::gambling::SLOT_MIN_SPINS, crate::core::game::gambling::gambling::SLOT_MAX_SPINS))).unwrap()), (("double").to_string(), serde_json::to_value(&("ベットして、GOで倍率を伸ばすか、CASHOUTで確定するか選ぶゲーム。GO成功で倍率が伸び、失敗するとベットは失われます。成功率は内部状態で変動します。")).unwrap()), (("blackjack").to_string(), serde_json::to_value(&(format!("ディーラーとの対戦。ベットは {} AGO から。21に近い方が勝ち、超えるとバーストで負けです。ディーラーは17未満で引き続けます。", crate::core::game::gambling::gambling::BLACKJACK_MIN_BET))).unwrap()), (("dice").to_string(), serde_json::to_value(&(format!("1〜範囲（{}〜{}）の数字を1つ予想してベットし、出目が一致すれば賞金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DICE_MIN_MAX, crate::core::game::gambling::gambling::DICE_MAX_MAX, crate::core::game::gambling::gambling::DICE_MIN_BET))).unwrap()), (("bj_duel").to_string(), serde_json::to_value(&(format!("プレイヤー同士のブラックジャック対決。対決を作って同じ額をベットした相手が参加すると始まります。両者がヒット／スタンドを選び、バーストしたら負け、21に近い方が勝ちです。同点は引き分けで双方にベットが戻ります。対戦中の中断（タイムアウトを含む）は中断した側の敗北になります。募集の取り消しは返金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DUEL_MIN_BET))).unwrap())].into_iter().collect());
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

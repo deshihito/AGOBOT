@@ -2,8 +2,8 @@
  "source": "tests/test_messages.py",
  "from": "python",
  "to": "rust",
- "total": 151,
- "full": 132,
+ "total": 150,
+ "full": 133,
  "partial": 10,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_messages.py:108:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): D1TestCog"
-  },
-  {
-   "src": "tests/test_messages.py:109:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): JudgeCommentCog"
   },
   {
    "src": "tests/test_messages.py:111:8",
@@ -60,62 +48,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_messages.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_messages.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_messages.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_messages.py:15:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_messages.py:86:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_messages.py:92:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_messages.py:16:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_messages.py:17:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

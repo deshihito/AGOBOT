@@ -1084,8 +1084,8 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1196,17 +1196,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1357,12 +1357,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -4290,7 +4290,7 @@ impl ClanView {
         }
     }
     // UNIMPLEMENTED: function `_refresh_panel` has unannotated parameter(s): interaction (core/game/clan/cog.py:143:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): interaction, coro (core/game/clan/cog.py:159:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): interaction (core/game/clan/cog.py:159:4)
     // UNIMPLEMENTED: function `_create` has unannotated parameter(s): interaction (core/game/clan/cog.py:169:4)
     // UNIMPLEMENTED: function `_join` has unannotated parameter(s): interaction (core/game/clan/cog.py:172:4)
     // UNIMPLEMENTED: function `_members` has unannotated parameter(s): interaction (core/game/clan/cog.py:181:4)
@@ -5148,7 +5148,7 @@ impl ClanCog {
         if debit.is_none() {
             return COIN_UPDATE_FAILED_UNCHANGED;
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:432:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:432:8)
         (self._record_history(
             uid,
             "clan".to_string(),
@@ -5159,15 +5159,15 @@ impl ClanCog {
         format!("🏳️ **クラン「{}」を作りました！**", clan["name"])
     }
     pub async fn join_clan(&self, user_id: i64, clan_id: String) -> String {
-        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:451:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:451:8)
         format!("🏳️ **クラン「{}」に参加しました！**", clan["name"])
     }
     pub async fn leave_clan(&self, user_id: i64) -> String {
-        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:458:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:458:8)
         format!("クラン「{}」を脱退しました。", clan["name"])
     }
     pub async fn join_clan_by_code(&self, user_id: i64, code: String) -> String {
-        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:466:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:466:8)
         format!("🏳️ **クラン「{}」に参加しました！**", clan["name"])
     }
     pub async fn rename_clan(&self, user_id: i64, mut name: String) -> String {
@@ -5213,7 +5213,7 @@ impl ClanCog {
         if debit.is_none() {
             return COIN_UPDATE_FAILED_UNCHANGED;
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:496:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (renamed) escape into enclosing scope (core/game/clan/cog.py:496:8)
         (self._record_history(
             uid,
             "clan".to_string(),
@@ -5224,7 +5224,7 @@ impl ClanCog {
         format!("🏳️ **クラン名を「{}」に変更しました！**", renamed["name"])
     }
     pub async fn kick_member(&self, leader_id: i64, target_id: String) -> String {
-        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:515:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:515:8)
         format!(
             "<@{}> をクラン「{}」から追放しました。",
             target_id, clan["name"]
@@ -5303,7 +5303,7 @@ impl ClanCog {
         ("🎁 **クランボーナスを受け取りました！** 宝箱×1").to_string()
     }
     pub async fn disband_clan(&self, user_id: i64) -> String {
-        // UNIMPLEMENTED: except handler for unmodeled exception `clan_core.ClanError` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/clan/cog.py:543:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:543:8)
         format!("クラン「{}」を解散しました。", clan["name"])
     }
     // UNIMPLEMENTED: function `open_manage` has unannotated parameter(s): interaction (core/game/clan/cog.py:550:4)

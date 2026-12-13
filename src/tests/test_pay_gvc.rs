@@ -6398,9 +6398,10 @@ pub fn __data_ROOT() -> &'static PathBuf {
     })
 }
 
+pub use crate::tests::test_all_commands::fake_interaction;
 pub use crate::tests::test_all_commands::FakeDBAPI;
 pub use crate::tests::test_all_commands::USER_ID;
-// UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_context, fake_interaction (tests/test_pay_gvc.py:19:0)
+// UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_context (tests/test_pay_gvc.py:19:0)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_pay_gvc.py:21:0)
 
@@ -6440,10 +6441,17 @@ impl ThreadSafeFakeDBAPI {
         __this.delay = 0.0;
         __this
     }
-    // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_pay_gvc.py:46:4)
+    pub fn table(&self, name: String) -> FakeQuery {
+        let mut query = self.__base.table(name);
+        let mut db = self;
+        let mut original = query.execute;
+        // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_pay_gvc.py:51:8)
+        query.execute = execute;
+        query
+    }
 }
 
-// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): bot, user_id (tests/test_pay_gvc.py:64:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): user_id (tests/test_pay_gvc.py:64:0)
 
 // UNIMPLEMENTED: function `user` has unannotated parameter(s): user_id (tests/test_pay_gvc.py:83:0)
 
@@ -6688,10 +6696,8 @@ impl PayTest {
     pub fn balance<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `balance` has unannotated parameter `user_id`")
     }
-    pub async fn pay(&mut self, receiver: __XlateMock, amount: i64, sender: i64) -> Value {
-        let mut interaction = make_interaction(self.bot, sender);
-        (self.cog.pay(interaction, receiver, amount)).await;
-        interaction.get_attr("_sent").clone()
+    pub async fn pay<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `pay` has unannotated parameter `receiver`")
     }
     pub fn test_successful_pay_moves_coins_and_records_history(&mut self) {
         self.set_balance(SENDER, 100);

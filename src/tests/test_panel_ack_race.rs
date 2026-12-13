@@ -175,8 +175,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -287,17 +287,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -448,12 +448,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8702,17 +8702,97 @@ impl ExpAckOrderTest {
         }
         __errs
     }
-    pub fn make_cog_and_interaction<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_cog_and_interaction` has unannotated parameter `events`")
+    pub fn make_cog_and_interaction(
+        &mut self,
+        events: Vec<String>,
+    ) -> (crate::cogs::general::GeneralCog, __XlateNamespace) {
+        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_panel_ack_race.py:152:8)
+        let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
+        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        async fn defer(kwargs: HashMap<String, Value>) {
+            events.push("defer".to_string());
+        }
+        async fn followup_send(kwargs: HashMap<String, Value>) {
+            events.push("followup".to_string());
+        }
+        let mut interaction = __XlateNamespace::new(vec![
+            (
+                "guild_id".to_string(),
+                serde_json::to_value(&(123)).unwrap(),
+            ),
+            ("guild".to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                "user".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(456)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "response".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("is_done".to_string(), serde_json::Value::Null),
+                        (
+                            "send_message".to_string(),
+                            serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+                        ),
+                        (
+                            "defer".to_string(),
+                            serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
+            ),
+            (
+                "followup".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "send".to_string(),
+                        serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+        ]);
+        (cog, interaction)
     }
-    pub async fn run_dispatch<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `run_dispatch` has unannotated parameter `value`")
+    pub async fn run_dispatch(&mut self, value: String, view_class_name: String) {
+        // project import `cogs.general` resolved via crate::
+        let mut events: Vec<String> = Vec::new();
+        // UNIMPLEMENTED: function `slow_load` has unannotated parameter(s): self (tests/test_panel_ack_race.py:180:8)
+        let (mut cog, mut interaction) = self.make_cog_and_interaction(events);
+        let mut view_class = getattr(general_module, view_class_name);
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_ack_race.py:185:8)
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (events)
+                    .iter()
+                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("defer").to_string()),
+                __XlatePyVal::Str(("load").to_string()),
+                __XlatePyVal::Str(("followup").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_not_awaited();
     }
     pub async fn test_exp_status_defers_before_loading(&mut self) {
-        (self.run_dispatch("exp_status", "ExpStatusView")).await;
+        (self.run_dispatch("exp_status".to_string(), "ExpStatusView".to_string())).await;
     }
     pub async fn test_exp_ranking_defers_before_loading(&mut self) {
-        (self.run_dispatch("exp_ranking", "ExpRankingView")).await;
+        (self.run_dispatch("exp_ranking".to_string(), "ExpRankingView".to_string())).await;
     }
 }
 
@@ -8786,7 +8866,7 @@ impl LotteryAckOrderTest {
     }
     pub async fn test_show_lottery_defers_before_settling(&mut self) {
         // project import `core.general.circulation.cog` resolved via crate::
-        let mut events = vec![];
+        let mut events: Vec<String> = Vec::new();
         let mut cog = circulation
             .CirculationCog
             .__new__(circulation.CirculationCog);
@@ -8842,8 +8922,19 @@ impl LotteryAckOrderTest {
             ),
         ]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_ack_race.py:225:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (events)
+                    .iter()
+                    .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("defer").to_string()),
+                __XlatePyVal::Str(("settle").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         interaction.get_attr("followup").send.assert_awaited_once();
     }
@@ -9035,17 +9126,17 @@ impl SlowCallbackRaceTest {
         async fn callback() {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_14: Option<()> = None;
-                let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_13 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_16: Option<()> = None;
+                let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
                     (cog.dispatch_general(interaction, "exp_ranking".to_string())).await;
                     None
                 })())
                 .await;
-                match __try_res_13 {
+                match __try_res_15 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_14 = __r;
+                            __try_ret_16 = __r;
                         } else {
                         }
                     }
@@ -9053,33 +9144,33 @@ impl SlowCallbackRaceTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_16 = __xlate_catch_future((async || -> Option<()> {
+                                let __h_res_18 = __xlate_catch_future((async || -> Option<()> {
                                     let error: String = __exc.msg.clone();
                                     (layout_view.on_error(interaction, error, ())).await;
                                     None
                                 })(
                                 ))
                                 .await;
-                                match __h_res_16 {
+                                match __h_res_18 {
                                     Ok(__hr) => {
-                                        __try_ret_14 = __hr;
+                                        __try_ret_16 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_15 = Some(__hp);
+                                        __try_pend_17 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_15 = Some(__payload);
+                                __try_pend_17 = Some(__payload);
                             }
                         } else {
-                            __try_pend_15 = Some(__payload);
+                            __try_pend_17 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_15 {
+                if let Some(__p) = __try_pend_17 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_14 {
+                if let Some(__v) = __try_ret_16 {
                     return;
                 }
             }

@@ -151,8 +151,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -263,17 +263,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -424,12 +424,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9349,8 +9349,13 @@ impl PanelV2MediaAndTruncationTest {
         }
         __errs
     }
-    pub fn _panel_with_embed<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_panel_with_embed` has unannotated parameter `embed`")
+    pub fn _panel_with_embed(&mut self, embed: __XlateEmbed) -> __XlateView {
+        let mut panel = {
+            let __ui_1 = Some(300 as f64);
+            __XlateView::new(__ui_1)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .embed attribute is unsupported (tests/test_panel_v2.py:134:8)
+        panel
     }
     pub fn test_panel_layout_keeps_embed_image_as_media_gallery(&mut self) {
         use crate::core::support::panel_v2::as_panel_v2;
@@ -9401,7 +9406,7 @@ impl PanelV2MediaAndTruncationTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -9430,7 +9435,7 @@ impl PanelV2MediaAndTruncationTest {
                     .map(|c| r#type(c).__name__)
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
+                .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("TextDisplay").to_string())]),
@@ -9512,27 +9517,27 @@ impl PanelV2MediaAndTruncationTest {
                 __XlatePyVal::Str(("attachments").to_string()),
             ),
             __XlatePyVal::List(vec![{
-                let __pyo_9 = &(file);
+                let __pyo_10 = &(file);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_9),
+                    format!("{:?}", __pyo_10),
                     "File".to_string(),
                     vec![
                         (
                             "filename".to_string(),
-                            __XlatePyVal::Str((__pyo_9.get_filename()).to_string()),
+                            __XlatePyVal::Str((__pyo_10.get_filename()).to_string()),
                         ),
                         (
                             "uri".to_string(),
-                            __XlatePyVal::Str((__pyo_9.get_uri()).to_string()),
+                            __XlatePyVal::Str((__pyo_10.get_uri()).to_string()),
                         ),
                         (
                             "spoiler".to_string(),
-                            __XlatePyVal::Bool((__pyo_9.get_spoiler())),
+                            __XlatePyVal::Bool((__pyo_10.get_spoiler())),
                         ),
                         (
                             "description".to_string(),
-                            match &(__pyo_9.get_description()) {
-                                Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()),
+                            match &(__pyo_10.get_description()) {
+                                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         ),
@@ -9553,8 +9558,8 @@ impl PanelV2MediaAndTruncationTest {
             serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
         )]);
         let mut view = {
-            let __ui_11 = None;
-            __XlateView::new_layout(__ui_11)
+            let __ui_12 = None;
+            __XlateView::new_layout(__ui_12)
         };
         let mut file = __XlateDiscordFile::from_bytesio(
             __XlateBytesIO::new(vec![112u8, 110u8, 103u8]),
@@ -9575,27 +9580,27 @@ impl PanelV2MediaAndTruncationTest {
                 __XlatePyVal::Str(("attachments").to_string()),
             ),
             __XlatePyVal::List(vec![{
-                let __pyo_16 = &(file);
+                let __pyo_17 = &(file);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_16),
+                    format!("{:?}", __pyo_17),
                     "File".to_string(),
                     vec![
                         (
                             "filename".to_string(),
-                            __XlatePyVal::Str((__pyo_16.get_filename()).to_string()),
+                            __XlatePyVal::Str((__pyo_17.get_filename()).to_string()),
                         ),
                         (
                             "uri".to_string(),
-                            __XlatePyVal::Str((__pyo_16.get_uri()).to_string()),
+                            __XlatePyVal::Str((__pyo_17.get_uri()).to_string()),
                         ),
                         (
                             "spoiler".to_string(),
-                            __XlatePyVal::Bool((__pyo_16.get_spoiler())),
+                            __XlatePyVal::Bool((__pyo_17.get_spoiler())),
                         ),
                         (
                             "description".to_string(),
-                            match &(__pyo_16.get_description()) {
-                                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                            match &(__pyo_17.get_description()) {
+                                Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         ),

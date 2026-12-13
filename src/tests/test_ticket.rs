@@ -150,8 +150,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -262,17 +262,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -423,12 +423,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9064,14 +9064,49 @@ impl CanOperateTests {
     pub fn _cog(&mut self) -> crate::core::support::ticket::cog::TicketCog {
         crate::core::support::ticket::cog::TicketCog::__xlate_placeholder()
     }
-    pub fn _interaction<__T0, __T1, __T2, __T3>(
+    pub fn _interaction(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `_interaction` has unannotated parameter `role_ids`")
+        user_id: i64,
+        role_ids: Vec<i64>,
+        admin: bool,
+        manage: bool,
+    ) -> __XlateNamespace {
+        let mut perms = __XlateNamespace::new(vec![
+            (
+                "administrator".to_string(),
+                serde_json::to_value(&(admin)).unwrap(),
+            ),
+            (
+                "manage_guild".to_string(),
+                serde_json::to_value(&(manage)).unwrap(),
+            ),
+        ]);
+        let mut user = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+            (
+                "guild_permissions".to_string(),
+                serde_json::to_value(&(perms)).unwrap(),
+            ),
+            (
+                "roles".to_string(),
+                serde_json::to_value(
+                    &(role_ids
+                        .iter()
+                        .map(|r| {
+                            __XlateNamespace::new(vec![(
+                                "id".to_string(),
+                                serde_json::to_value(&(*r)).unwrap(),
+                            )])
+                        })
+                        .collect::<Vec<_>>()),
+                )
+                .unwrap(),
+            ),
+        ]);
+        __XlateNamespace::new(vec![(
+            "user".to_string(),
+            serde_json::to_value(&(user)).unwrap(),
+        )])
     }
     pub fn _settings(&mut self, overrides: HashMap<String, Value>) -> Value {
         let mut base = serde_json::Value::Object(
@@ -9447,7 +9482,7 @@ impl InteractionDispatchTests {
         cog
     }
     pub fn _interaction<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_interaction` has unannotated parameter `custom_id`")
+        todo!("UNIMPLEMENTED: method `_interaction` has unannotated parameter `itype`")
     }
     pub async fn test_create_dispatch(&mut self) {
         let mut cog = self._cog();
@@ -9475,7 +9510,7 @@ impl InteractionDispatchTests {
     }
     pub async fn test_non_component_ignored(&mut self) {
         let mut cog = self._cog();
-        (cog.on_interaction(self._interaction("support_ticket:create", 2i64))).await;
+        (cog.on_interaction(self._interaction("support_ticket:create".to_string(), 2i64))).await;
         cog.create_ticket.assert_not_awaited();
     }
 }

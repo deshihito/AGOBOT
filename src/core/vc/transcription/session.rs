@@ -235,7 +235,7 @@ impl __XlateLogger {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/session.py:3:0)
+// import functools (unused stdlib erased)
 
 // import io (mapped)
 
@@ -247,7 +247,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/transcription/session.py:9:0)
+// import wave (unused stdlib erased)
 
 // import collections (mapped)
 
@@ -308,7 +308,7 @@ impl SessionMixin {
     }
     // UNIMPLEMENTED: function `_get_or_create_webhook` has unannotated parameter(s): channel (core/vc/transcription/session.py:40:4)
     // UNIMPLEMENTED: function `_transcribe_impl` has unannotated parameter(s): target_channel (core/vc/transcription/session.py:49:4)
-    // UNIMPLEMENTED: function `_build_sender` has unannotated parameter(s): webhook, notice_channel (core/vc/transcription/session.py:66:4)
+    // UNIMPLEMENTED: function `_build_sender` has unannotated parameter(s): webhook (core/vc/transcription/session.py:66:4)
     // UNIMPLEMENTED: function `_start` has unannotated parameter(s): target_channel (core/vc/transcription/session.py:109:4)
     // UNIMPLEMENTED: function `_start_once` has unannotated parameter(s): target_channel (core/vc/transcription/session.py:114:4)
     // UNIMPLEMENTED: return type of `_cleanup` cannot be determined uniquely from its return statements (core/vc/transcription/session.py:175:4)

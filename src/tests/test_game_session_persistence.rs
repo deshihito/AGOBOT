@@ -6430,17 +6430,17 @@ impl StoreTestCase {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store_path = std::path::PathBuf::from(self.tmp.name()).join("game_restore.json");
-        crate::core::game::hub::game_restore::reset_store(self.store_path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
     }
     pub fn tearDown(&mut self) {
-        crate::core::game::hub::game_restore::reset_store(
+        crate::core::game::hub::game_restore::reset_store(Some(
             std::path::PathBuf::from(self.tmp.name()).join("unused.json"),
-        );
+        ));
         self.tmp.cleanup();
     }
     pub fn reload_store_from_file(&mut self) {
         crate::core::game::hub::game_restore::flush_store();
-        crate::core::game::hub::game_restore::reset_store(self.store_path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
     }
     pub async fn wait_until<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `wait_until` has unannotated parameter `predicate`")
@@ -6579,7 +6579,7 @@ impl StoreBasicsTest {
             self.__base.long_message,
             None,
         );
-        crate::core::game::hub::game_restore::reset_store(self.store_path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
         let mut entries =
             crate::core::game::hub::game_restore::session_entries("shogi".to_string());
         __xlate_assert_eq(
@@ -6623,7 +6623,7 @@ impl StoreBasicsTest {
             std::fs::write(&self.store_path, __s).unwrap();
             __s.chars().count() as i64
         };
-        let mut store = crate::core::game::hub::game_restore::reset_store(self.store_path);
+        let mut store = crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
         __xlate_assert_eq(
             __xlate_py_from_json(&(store.section("shogi".to_string()))),
             __XlatePyVal::Dict(vec![]),
@@ -6634,17 +6634,17 @@ impl StoreBasicsTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store_path = std::path::PathBuf::from(self.tmp.name()).join("game_restore.json");
-        crate::core::game::hub::game_restore::reset_store(self.store_path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
     }
     pub fn tearDown(&mut self) {
-        crate::core::game::hub::game_restore::reset_store(
+        crate::core::game::hub::game_restore::reset_store(Some(
             std::path::PathBuf::from(self.tmp.name()).join("unused.json"),
-        );
+        ));
         self.tmp.cleanup();
     }
     pub fn reload_store_from_file(&mut self) {
         crate::core::game::hub::game_restore::flush_store();
-        crate::core::game::hub::game_restore::reset_store(self.store_path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
     }
     pub async fn wait_until<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `wait_until` has unannotated parameter `predicate`")

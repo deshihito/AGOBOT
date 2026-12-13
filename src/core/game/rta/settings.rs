@@ -1,141 +1,3 @@
-use serde_json::Value;
-
-#[derive(Debug, Clone)]
-struct __XlateExc {
-    kind: String,
-    msg: String,
-}
-impl std::fmt::Display for __XlateExc {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.msg)
-    }
-}
-fn __xlate_install_exc_hook() {
-    static ONCE: std::sync::Once = std::sync::Once::new();
-    ONCE.call_once(|| {
-        let prev = std::panic::take_hook();
-        std::panic::set_hook(std::boxed::Box::new(move |info| {
-            if info.payload().is::<__XlateExc>() {
-                return;
-            }
-            prev(info);
-        }));
-    });
-}
-fn __xlate_raise(kind: &str, msg: String) -> ! {
-    __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
-}
-fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
-    match kind {
-        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
-        "IndexError" | "KeyError" => Some("LookupError"),
-        "ModuleNotFoundError" => Some("ImportError"),
-        "UnboundLocalError" => Some("NameError"),
-        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
-        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
-        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
-        "Forbidden" | "NotFound" => Some("HTTPException"),
-        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
-        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
-        "DiscordException" => Some("Exception"),
-        "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
-        "CancelledError" => Some("BaseException"),
-        "ParseError" => Some("SyntaxError"),
-        "gaierror" => Some("OSError"),
-        "HTTPError" => Some("URLError"),
-        "URLError" => Some("OSError"),
-        "ZoneInfoNotFoundError" => Some("KeyError"),
-        "PackageNotFoundError" => Some("ModuleNotFoundError"),
-        "IndentationError" => Some("SyntaxError"),
-        "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
-        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
-        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
-        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
-        "IOError" | "EnvironmentError" => Some("OSError"),
-        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
-        "SubprocessError" => Some("Exception"),
-        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
-        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
-        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
-        "EvalError" | "RangeError" | "URIError" => Some("Error"),
-        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
-        _ => None,
-    }
-}
-fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
-    if expected.is_empty() {
-        return true;
-    }
-    expected.split('|').any(|target| {
-        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
-            return true;
-        }
-        let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
-        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
-        loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
-            if cur_norm == target_norm {
-                return true;
-            }
-            match __xlate_exc_parent(cur) {
-                Some(parent) => cur = parent,
-                None => return false,
-            }
-        }
-    })
-}
-fn __xlate_monotonic() -> f64 {
-    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
-    START
-        .get_or_init(std::time::Instant::now)
-        .elapsed()
-        .as_secs_f64()
-}
-fn __xlate_time_sleep(secs: f64) {
-    if secs < 0.0 {
-        __xlate_raise(
-            "ValueError",
-            "sleep length must be non-negative".to_string(),
-        );
-    }
-    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
-}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -257,21 +119,21 @@ impl __XlateLogger {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `socket` has no Rust mapping (core/game/rta/settings.py:5:0)
+// import socket (unused stdlib erased)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/game/rta/settings.py:6:0)
+// import struct (unused stdlib erased)
 
 // import time (mapped)
 
 // import collections (mapped)
 
-// UNIMPLEMENTED: import `concurrent.futures` has no Rust mapping (core/game/rta/settings.py:9:0)
+// import concurrent.futures (unused stdlib erased)
 
 // import dataclasses (mapped)
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `statistics` has no Rust mapping (core/game/rta/settings.py:12:0)
+// import statistics (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/settings.py:13:0)
 
@@ -310,10 +172,8 @@ impl SettingsMixin {
     }
     pub const SETTINGS_CACHE_TTL_SECONDS: f64 = 60.0;
     // UNIMPLEMENTED: function `_call` has unannotated parameter(s): fn (core/game/rta/settings.py:38:4)
-    // UNIMPLEMENTED: return type of `_cache_get` cannot be determined uniquely from its return statements (core/game/rta/settings.py:44:4)
-    pub fn _cache_put(&self, mut cache: &Value, gid: String, value: bool) {
-        cache[gid] = serde_json::to_value(&((value, __xlate_monotonic()))).unwrap();
-    }
+    // UNIMPLEMENTED: function `_cache_get` has unannotated parameter(s): cache (core/game/rta/settings.py:44:4)
+    // UNIMPLEMENTED: function `_cache_put` has unannotated parameter(s): cache, value (core/game/rta/settings.py:56:4)
     pub fn _enabled_cached(&self, guild_id: i64) -> bool {
         let mut entry = self._enabled_cache.get(format!("{}", guild_id));
         if entry.is_none() {
@@ -340,9 +200,9 @@ impl SettingsMixin {
         }
         format!("このサーバー {}", kind)
     }
-    // UNIMPLEMENTED: function `_rta_ranking_rows` has unannotated parameter(s): guild_id (core/game/rta/settings.py:123:4)
-    // UNIMPLEMENTED: function `_rta_me_embed` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:151:4)
-    // UNIMPLEMENTED: function `build_rta_board` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:197:4)
+    // UNIMPLEMENTED: return type of `_rta_ranking_rows` cannot be determined uniquely from its return statements (core/game/rta/settings.py:123:4)
+    // UNIMPLEMENTED: function `_rta_me_embed` has unannotated parameter(s): user_id, user_name (core/game/rta/settings.py:151:4)
+    // UNIMPLEMENTED: function `build_rta_board` has unannotated parameter(s): user_id, user_name (core/game/rta/settings.py:197:4)
     // UNIMPLEMENTED: return type of `leaderboard` cannot be determined uniquely from its return statements (core/game/rta/settings.py:244:4)
     // UNIMPLEMENTED: function `bumprta_command` has unannotated parameter(s): interaction (core/game/rta/settings.py:274:4)
 }

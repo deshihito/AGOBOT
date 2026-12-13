@@ -9341,7 +9341,7 @@ impl GmParseTest {
     pub fn test_fallback_resolution_shape(&mut self) {
         let mut session = _session("modern_mystery".to_string());
         let mut outcome =
-            crate::core::game::trpg::gm::fallback_resolution(session, session.declarations);
+            crate::core::game::trpg::gm::fallback_resolution(Some(session), session.declarations);
         for key in {
             let __t = ((
                 "narration".to_string(),
@@ -9372,7 +9372,7 @@ impl GmParseTest {
     pub fn test_resolve_context_hides_locked_clue_text_and_npc_secrets(&mut self) {
         let mut session = _session("modern_mystery".to_string());
         let mut messages = crate::core::game::trpg::gm::build_resolve_messages(
-            session,
+            Some(session),
             Vec::<serde_json::Value>::new(),
             Vec::<serde_json::Value>::new(),
         );

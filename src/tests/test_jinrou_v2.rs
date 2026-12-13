@@ -5,6 +5,8 @@
 //!   V2（RoleCheckView）で再描画され、境界どおり再開されること
 //! - 投票パネルは役割を終えたら削除されること（残留クリーンアップ）
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -160,8 +162,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -272,17 +274,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -433,12 +435,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8032,7 +8034,35 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 
 // UNIMPLEMENTED: function `view_text` has unannotated parameter(s): view (tests/test_jinrou_v2.py:37:0)
 
-// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): guild, channel (tests/test_jinrou_v2.py:43:0)
+pub fn make_game(
+    guild: crate::tests::game_fakes::FakeGuild,
+    channel: crate::tests::game_fakes::FakeChannel,
+    n: i64,
+) -> crate::core::game::jinrou::game::JinrouGame {
+    let mut game = JinrouGame::new();
+    game.game_channel = channel.clone();
+    game.players = (1..n + 1)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| {
+            FakeMember::new(serde_json::to_value(&(*i)).unwrap(), guild, {
+                let _ = (());
+                serde_json::Value::Null
+            })
+        })
+        .collect::<Vec<_>>();
+    game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
+    game.roles = (1..n + 1)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| ((*i), "一般通過あごむに"))
+        .collect::<std::collections::HashMap<_, _>>();
+    game.roles[1] = serde_json::to_value(&("人狼")).unwrap();
+    game.host_id = Some(serde_json::to_value(&(1)).unwrap());
+    game.day_count = 2;
+    game.is_running = true;
+    game
+}
 
 pub struct AllViewsAreV2Test {
     pub __base: __XlateTestCase,
@@ -8232,15 +8262,48 @@ impl RestoreRecoveryTest {
         }
         __errs
     }
-    pub async fn restore<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `restore` has unannotated parameter `boundary`")
+    pub async fn restore(
+        &mut self,
+        boundary: String,
+    ) -> (
+        bool,
+        __XlateMockPatcher,
+        crate::tests::game_fakes::FakeChannel,
+    ) {
+        let mut guild = FakeGuild::new(1);
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(900)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut src = make_game(guild, channel, 5);
+        let mut state = crate::core::game::jinrou::jinrou_snapshot::build_state(src, boundary);
+        {
+            let __v = match &(state) {
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        let mut cog = jinrou.JinrouCog.__new__(jinrou.JinrouCog);
+        cog.games = serde_json::Value::Object(vec![].into_iter().collect());
+        cog.bot = FakeBot::new(vec![channel]);
+        cog.get_game = |cid| cog.games.setdefault(cid, JinrouGame::new());
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_jinrou_v2.py:99:8)
+        (ok, resume, channel)
     }
     pub async fn test_restore_from_every_boundary_renders_v2_panel(&mut self) {
         for boundary in {
             let __t = (crate::core::game::jinrou::jinrou_snapshot::BOUNDARIES);
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            let (mut ok, mut resume, mut channel) = (self.restore(boundary)).await;
+            let (mut ok, mut resume, mut channel) = (self.restore(boundary.to_string())).await;
             __xlate_assert_true(
                 __XlatePyVal::Bool((ok)),
                 self.__base.long_message,
@@ -8254,7 +8317,7 @@ impl RestoreRecoveryTest {
                     vec![__XlatePyVal::List(
                         (channel.sent)
                             .iter()
-                            .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
+                            .map(|__pyv_4| __xlate_py_from_json((__pyv_4)))
                             .collect(),
                     )],
                 ),
@@ -8385,7 +8448,7 @@ impl VotePanelCleanupTest {
                 vec![__XlatePyVal::List(
                     (panel_messages)
                         .iter()
-                        .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                        .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                         .collect(),
                 )],
             ),
@@ -8399,7 +8462,7 @@ impl VotePanelCleanupTest {
                     __XlatePyVal::List(
                         (panel_messages)
                             .iter()
-                            .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                            .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),

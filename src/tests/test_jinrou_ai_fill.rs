@@ -996,6 +996,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -1979,6 +1994,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
@@ -8644,12 +8709,14 @@ impl OrchestrationFallbackTest {
         }
         for p in game.players {
             if crate::core::game::jinrou::ai_fill::is_ai(game, p.id) {
-                let mut voted = ((game.voted_count)
-                    .get((p.id) as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone() as i64);
+                let mut voted = __xlate_val_to_i64(
+                    &(game.voted_count)
+                        .get((p.id) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                );
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                 __xlate_assert_ne(
                     __XlatePyVal::Int((voted) as i128),

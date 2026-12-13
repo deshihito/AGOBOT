@@ -1373,7 +1373,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/restore.py:3:0)
+// import functools (unused stdlib erased)
 
 // import io (mapped)
 
@@ -1385,7 +1385,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/transcription/restore.py:9:0)
+// import wave (unused stdlib erased)
 
 // import collections (mapped)
 

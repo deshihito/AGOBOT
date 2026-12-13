@@ -1123,6 +1123,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
     let __digits = if __neg { &__int_part[1..] } else { __int_part };
@@ -1387,6 +1402,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 
 // ===== argparse runtime (CPython 3.12 semantics) =====
@@ -4800,22 +4865,22 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
 }
 
 pub fn suggest_constants(balance_dist: &Value, token_holders: i64) -> Value {
-    let mut total = ({
+    let mut total = __xlate_val_to_i64(&{
         let __v = (__get(&balance_dist, "total")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
-    let mut p90 = ({
+    });
+    let mut p90 = __xlate_val_to_i64(&{
         let __v = (__get(&balance_dist, "p90")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
+    });
     serde_json::Value::Object(vec![(("pool_seed_ago_cap").to_string(), serde_json::to_value(&(std::cmp::min(1000000, __floordiv(total, 10)))).unwrap()), (("starter_coins_guide").to_string(), serde_json::to_value(&(1400 + 3000)).unwrap()), (("clan_create_cost_range").to_string(), serde_json::to_value(&((serde_json::to_value(&(((p90 as f64) * 0.2 as i64))).unwrap(), serde_json::to_value(&(((p90 as f64) * 0.3 as i64))).unwrap()))).unwrap()), (("token_holders").to_string(), serde_json::to_value(&((token_holders as i64))).unwrap()), (("note").to_string(), serde_json::to_value(&("ガチャ単発の確定には中央値ユーザーの日次獲得額の実測が別途必要（このツールでは残高分布のみを測る）。")).unwrap())].into_iter().collect())
 }
 

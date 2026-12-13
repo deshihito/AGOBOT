@@ -1729,6 +1729,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2079,6 +2082,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -5445,8 +5478,16 @@ impl FakeGuild {
         __this.members = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
-    pub fn member<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `member` has unannotated parameter `user_id`")
+    pub fn member(&mut self, user_id: i64) -> FakeMember {
+        let __chain_0 = FakeMember::new(
+            serde_json::to_value(&(user_id)).unwrap(),
+            serde_json::to_value(&(self)).unwrap(),
+        );
+        let __chain_1 = __chain_0.clone();
+        let mut m = __chain_1;
+        self.members[user_id] = serde_json::to_value(&(__chain_0)).unwrap();
+        m.roles.push(self.role);
+        m
     }
     pub fn get_member<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
@@ -5676,8 +5717,24 @@ impl Base {
             (if (false) { 1.0 } else { 0.0 }),
         )
     }
-    pub fn cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `cog` has unannotated parameter `bot`")
+    pub fn cog(
+        &mut self,
+        bot: Option<FakeBot>,
+        client: String,
+    ) -> crate::core::support::muted::cog::Muted {
+        let mut cog = crate::core::support::muted::cog::Muted::new(
+            {
+                let __v = (bot).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    self.bot
+                }
+            },
+            Some(self.store(client)),
+        );
+        self.cogs.push(cog);
+        cog
     }
 }
 
@@ -5885,11 +5942,11 @@ impl LoopTest {
             __xlate_py_sorted_of(__XlatePyVal::List(
                 (done)
                     .iter()
-                    .map(|__pyv_4| {
-                        let __pyt_5 = (__pyv_4);
+                    .map(|__pyv_6| {
+                        let __pyt_7 = (__pyv_6);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_5.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_5.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_7.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_7.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -5907,14 +5964,14 @@ impl LoopTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_eq(__xlate_py_list_of(__XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_14, __pyv_15)| ({ let __pyt_16 = (__pyk_14); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_16.0)) as i128), __XlatePyVal::Int((*(&__pyt_16.1)) as i128)]) }, { let __pyo_17 = (__pyv_15); __XlatePyVal::Object(format!("{:?}", __pyo_17), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_17.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_17.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_17.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_17.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_17.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_17.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_17.microsecond as i128)), ("tzinfo".to_string(), match __pyo_17.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((99)) as i128)])]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_list_of(__XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_16, __pyv_17)| ({ let __pyt_18 = (__pyk_16); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_18.0)) as i128), __XlatePyVal::Int((*(&__pyt_18.1)) as i128)]) }, { let __pyo_19 = (__pyv_17); __XlatePyVal::Object(format!("{:?}", __pyo_19), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_19.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_19.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_19.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_19.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_19.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_19.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_19.microsecond as i128)), ("tzinfo".to_string(), match __pyo_19.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((99)) as i128)])]), self.__base.long_message, None);
         __xlate_assert_not_in(
             {
-                let __pyo_19 = &(self.guild.role);
+                let __pyo_21 = &(self.guild.role);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_19),
+                    format!("{:?}", __pyo_21),
                     "SimpleNamespace".to_string(),
-                    __pyo_19
+                    __pyo_21
                         .attrs
                         .iter()
                         .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -5925,7 +5982,7 @@ impl LoopTest {
             __XlatePyVal::List(
                 (a.roles)
                     .iter()
-                    .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
+                    .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -5933,11 +5990,11 @@ impl LoopTest {
         );
         __xlate_assert_not_in(
             {
-                let __pyo_23 = &(self.guild.role);
+                let __pyo_25 = &(self.guild.role);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_23),
+                    format!("{:?}", __pyo_25),
                     "SimpleNamespace".to_string(),
-                    __pyo_23
+                    __pyo_25
                         .attrs
                         .iter()
                         .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -5948,7 +6005,7 @@ impl LoopTest {
             __XlatePyVal::List(
                 (b.roles)
                     .iter()
-                    .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                    .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -5978,7 +6035,7 @@ impl LoopTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_30, __pyv_31)| ({ let __pyt_32 = (__pyk_30); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_32.0)) as i128), __XlatePyVal::Int((*(&__pyt_32.1)) as i128)]) }, { let __pyo_33 = (__pyv_31); __XlatePyVal::Object(format!("{:?}", __pyo_33), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_33.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_33.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_33.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_33.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_33.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_33.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_33.microsecond as i128)), ("tzinfo".to_string(), match __pyo_33.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_32, __pyv_33)| ({ let __pyt_34 = (__pyk_32); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_34.0)) as i128), __XlatePyVal::Int((*(&__pyt_34.1)) as i128)]) }, { let __pyo_35 = (__pyv_33); __XlatePyVal::Object(format!("{:?}", __pyo_35), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_35.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_35.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_35.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_35.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_35.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_35.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_35.microsecond as i128)), ("tzinfo".to_string(), match __pyo_35.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
     }
     pub async fn test_http_error_retries_later(&mut self) {
         let mut cog = self.cog((), "db".to_string());
@@ -5989,14 +6046,14 @@ impl LoopTest {
                 "HTTPException",
                 __xlate_py_repr(&__XlatePyVal::Tuple(vec![
                     {
-                        let __pyo_35 = &(__XlateNamespace::new(vec![
+                        let __pyo_37 = &(__XlateNamespace::new(vec![
                             ("status".to_string(), serde_json::to_value(&(500)).unwrap()),
                             ("reason".to_string(), serde_json::to_value(&("x")).unwrap()),
                         ]));
                         __XlatePyVal::Object(
-                            format!("{:?}", __pyo_35),
+                            format!("{:?}", __pyo_37),
                             "SimpleNamespace".to_string(),
-                            __pyo_35
+                            __pyo_37
                                 .attrs
                                 .iter()
                                 .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -6014,16 +6071,16 @@ impl LoopTest {
             ((__data_NOW()) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))),
         );
         __xlate_log_capture_begin(Some("cogs.muted".to_string()), 30i64);
-        let __ut_res_36 = __xlate_catch_future(async {
+        let __ut_res_38 = __xlate_catch_future(async {
             __xlate_assert_eq(
                 __XlatePyVal::List(
                     ((cog.unmute_expired(Some(__data_NOW()))).await)
                         .iter()
-                        .map(|__pyv_40| {
-                            let __pyt_41 = (__pyv_40);
+                        .map(|__pyv_42| {
+                            let __pyt_43 = (__pyv_42);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Int((*(&__pyt_41.0)) as i128),
-                                __XlatePyVal::Int((*(&__pyt_41.1)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_43.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_43.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -6034,16 +6091,16 @@ impl LoopTest {
             );
         })
         .await;
-        let __ut_records_37 = __xlate_log_capture_end();
+        let __ut_records_39 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_36,
-            __ut_records_37,
+            __ut_res_38,
+            __ut_records_39,
             "cogs.muted".to_string(),
             30i64,
             false,
             self.__base.long_message,
         );
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_46, __pyv_47)| ({ let __pyt_48 = (__pyk_46); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_48.0)) as i128), __XlatePyVal::Int((*(&__pyt_48.1)) as i128)]) }, { let __pyo_49 = (__pyv_47); __XlatePyVal::Object(format!("{:?}", __pyo_49), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_49.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_49.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_49.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_49.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_49.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_49.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_49.microsecond as i128)), ("tzinfo".to_string(), match __pyo_49.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_48, __pyv_49)| ({ let __pyt_50 = (__pyk_48); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_50.0)) as i128), __XlatePyVal::Int((*(&__pyt_50.1)) as i128)]) }, { let __pyo_51 = (__pyv_49); __XlatePyVal::Object(format!("{:?}", __pyo_51), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_51.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_51.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_51.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_51.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_51.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_51.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_51.microsecond as i128)), ("tzinfo".to_string(), match __pyo_51.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
     }
     pub async fn test_loop_body_never_raises(&mut self) {
         let mut cog = self.cog((), "db".to_string());
@@ -6063,11 +6120,11 @@ impl LoopTest {
             __XlatePyVal::List(
                 ((cog.unmute_expired(Some(__data_NOW()))).await)
                     .iter()
-                    .map(|__pyv_52| {
-                        let __pyt_53 = (__pyv_52);
+                    .map(|__pyv_54| {
+                        let __pyt_55 = (__pyv_54);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_53.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_53.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_55.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_55.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6079,7 +6136,7 @@ impl LoopTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_eq(__xlate_py_list_of(__XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_62, __pyv_63)| ({ let __pyt_64 = (__pyk_62); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_64.0)) as i128), __XlatePyVal::Int((*(&__pyt_64.1)) as i128)]) }, { let __pyo_65 = (__pyv_63); __XlatePyVal::Object(format!("{:?}", __pyo_65), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_65.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_65.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_65.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_65.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_65.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_65.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_65.microsecond as i128)), ("tzinfo".to_string(), match __pyo_65.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)])]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_list_of(__XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_64, __pyv_65)| ({ let __pyt_66 = (__pyk_64); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_66.0)) as i128), __XlatePyVal::Int((*(&__pyt_66.1)) as i128)]) }, { let __pyo_67 = (__pyv_65); __XlatePyVal::Object(format!("{:?}", __pyo_67), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_67.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_67.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_67.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_67.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_67.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_67.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_67.microsecond as i128)), ("tzinfo".to_string(), match __pyo_67.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)])]), self.__base.long_message, None);
     }
     pub async fn test_unknown_guild_kept_until_ready(&mut self) {
         let mut bot = FakeBot::new(
@@ -6095,11 +6152,11 @@ impl LoopTest {
             __XlatePyVal::List(
                 ((cog.unmute_expired(Some(__data_NOW()))).await)
                     .iter()
-                    .map(|__pyv_68| {
-                        let __pyt_69 = (__pyv_68);
+                    .map(|__pyv_70| {
+                        let __pyt_71 = (__pyv_70);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_69.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_69.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_71.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_71.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6113,11 +6170,11 @@ impl LoopTest {
             __XlatePyVal::List(
                 ((cog.unmute_expired(Some(__data_NOW()))).await)
                     .iter()
-                    .map(|__pyv_72| {
-                        let __pyt_73 = (__pyv_72);
+                    .map(|__pyv_74| {
+                        let __pyt_75 = (__pyv_74);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_73.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_73.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_75.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_75.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6178,8 +6235,24 @@ impl LoopTest {
             (if (false) { 1.0 } else { 0.0 }),
         )
     }
-    pub fn cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `cog` has unannotated parameter `bot`")
+    pub fn cog(
+        &mut self,
+        bot: Option<FakeBot>,
+        client: String,
+    ) -> crate::core::support::muted::cog::Muted {
+        let mut cog = crate::core::support::muted::cog::Muted::new(
+            {
+                let __v = (bot).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    self.bot
+                }
+            },
+            Some(self.store(client)),
+        );
+        self.cogs.push(cog);
+        cog
     }
 }
 
@@ -6408,28 +6481,31 @@ impl PersistenceTest {
     pub fn interaction<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `interaction` has unannotated parameter `user_perms`")
     }
-    pub async fn mute_via_command<__T0, __T1, __T2>(
+    pub async fn mute_via_command(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-    ) {
-        todo!("UNIMPLEMENTED: method `mute_via_command` has unannotated parameter `cog`")
+        cog: crate::core::support::muted::cog::Muted,
+        user_id: i64,
+        minutes: i64,
+    ) -> FakeMember {
+        let mut target = self.guild.member(user_id);
+        target.roles.clear();
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_muted.py:167:8)
+        target
     }
     pub async fn test_saved_to_supabase_and_survive_restart(&mut self) {
         let mut cog = self.cog((), "db".to_string());
         let mut target = (self.mute_via_command(cog, 10, 5)).await;
         (cog.muted_setting(
             self.interaction(()),
+            { None },
             (),
-            (),
-            __XlateNamespace::new(vec![
+            Some(__XlateNamespace::new(vec![
                 ("id".to_string(), serde_json::to_value(&(555)).unwrap()),
                 (
                     "mention".to_string(),
                     serde_json::to_value(&("@mod")).unwrap(),
                 ),
-            ]),
+            ])),
             (),
         ))
         .await;
@@ -6442,16 +6518,16 @@ impl PersistenceTest {
         );
         std::fs::remove_file(&self.path).unwrap();
         let mut restarted = self.cog((), "db".to_string());
-        __xlate_assert_eq(__XlatePyVal::Dict((restarted.mute_tasks).iter().map(|(__pyk_78, __pyv_79)| ({ let __pyt_80 = (__pyk_78); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_80.0)) as i128), __XlatePyVal::Int((*(&__pyt_80.1)) as i128)]) }, { let __pyo_81 = (__pyv_79); __XlatePyVal::Object(format!("{:?}", __pyo_81), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_81.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_81.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_81.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_81.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_81.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_81.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_81.microsecond as i128)), ("tzinfo".to_string(), match __pyo_81.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Dict((restarted.mute_tasks).iter().map(|(__pyk_80, __pyv_81)| ({ let __pyt_82 = (__pyk_80); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_82.0)) as i128), __XlatePyVal::Int((*(&__pyt_82.1)) as i128)]) }, { let __pyo_83 = (__pyv_81); __XlatePyVal::Object(format!("{:?}", __pyo_83), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_83.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_83.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_83.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_83.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_83.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_83.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_83.microsecond as i128)), ("tzinfo".to_string(), match __pyo_83.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
         (restarted.load_remote()).await;
         __xlate_assert_eq(
             __XlatePyVal::Dict(
                 (restarted.admin_roles)
                     .iter()
-                    .map(|(__pyk_84, __pyv_85)| {
+                    .map(|(__pyk_86, __pyv_87)| {
                         (
-                            __XlatePyVal::Int((*(__pyk_84)) as i128),
-                            __XlatePyVal::Int((*(__pyv_85)) as i128),
+                            __XlatePyVal::Int((*(__pyk_86)) as i128),
+                            __XlatePyVal::Int((*(__pyv_87)) as i128),
                         )
                     })
                     .collect(),
@@ -6470,39 +6546,39 @@ impl PersistenceTest {
             .clone();
         __xlate_assert_eq(
             {
-                let __pyo_87 = &(expire);
+                let __pyo_89 = &(expire);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_87),
+                    format!("{:?}", __pyo_89),
                     "datetime".to_string(),
                     vec![
                         (
                             "year".to_string(),
-                            __XlatePyVal::Int(__pyo_87.date.year as i128),
+                            __XlatePyVal::Int(__pyo_89.date.year as i128),
                         ),
                         (
                             "month".to_string(),
-                            __XlatePyVal::Int(__pyo_87.date.month as i128),
+                            __XlatePyVal::Int(__pyo_89.date.month as i128),
                         ),
                         (
                             "day".to_string(),
-                            __XlatePyVal::Int(__pyo_87.date.day as i128),
+                            __XlatePyVal::Int(__pyo_89.date.day as i128),
                         ),
-                        ("hour".to_string(), __XlatePyVal::Int(__pyo_87.hour as i128)),
+                        ("hour".to_string(), __XlatePyVal::Int(__pyo_89.hour as i128)),
                         (
                             "minute".to_string(),
-                            __XlatePyVal::Int(__pyo_87.minute as i128),
+                            __XlatePyVal::Int(__pyo_89.minute as i128),
                         ),
                         (
                             "second".to_string(),
-                            __XlatePyVal::Int(__pyo_87.second as i128),
+                            __XlatePyVal::Int(__pyo_89.second as i128),
                         ),
                         (
                             "microsecond".to_string(),
-                            __XlatePyVal::Int(__pyo_87.microsecond as i128),
+                            __XlatePyVal::Int(__pyo_89.microsecond as i128),
                         ),
                         (
                             "tzinfo".to_string(),
-                            match __pyo_87.offset_min {
+                            match __pyo_89.offset_min {
                                 Some(__m) => __XlatePyVal::Object(
                                     format!(
                                         "datetime.timezone(datetime.timedelta(minutes={}))",
@@ -6520,43 +6596,43 @@ impl PersistenceTest {
                 )
             },
             {
-                let __pyo_88 = &(cog
+                let __pyo_90 = &(cog
                     .mute_tasks
                     .get(&(1, 10))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (1, 10))))
                     .clone());
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_88),
+                    format!("{:?}", __pyo_90),
                     "datetime".to_string(),
                     vec![
                         (
                             "year".to_string(),
-                            __XlatePyVal::Int(__pyo_88.date.year as i128),
+                            __XlatePyVal::Int(__pyo_90.date.year as i128),
                         ),
                         (
                             "month".to_string(),
-                            __XlatePyVal::Int(__pyo_88.date.month as i128),
+                            __XlatePyVal::Int(__pyo_90.date.month as i128),
                         ),
                         (
                             "day".to_string(),
-                            __XlatePyVal::Int(__pyo_88.date.day as i128),
+                            __XlatePyVal::Int(__pyo_90.date.day as i128),
                         ),
-                        ("hour".to_string(), __XlatePyVal::Int(__pyo_88.hour as i128)),
+                        ("hour".to_string(), __XlatePyVal::Int(__pyo_90.hour as i128)),
                         (
                             "minute".to_string(),
-                            __XlatePyVal::Int(__pyo_88.minute as i128),
+                            __XlatePyVal::Int(__pyo_90.minute as i128),
                         ),
                         (
                             "second".to_string(),
-                            __XlatePyVal::Int(__pyo_88.second as i128),
+                            __XlatePyVal::Int(__pyo_90.second as i128),
                         ),
                         (
                             "microsecond".to_string(),
-                            __XlatePyVal::Int(__pyo_88.microsecond as i128),
+                            __XlatePyVal::Int(__pyo_90.microsecond as i128),
                         ),
                         (
                             "tzinfo".to_string(),
-                            match __pyo_88.offset_min {
+                            match __pyo_90.offset_min {
                                 Some(__m) => __XlatePyVal::Object(
                                     format!(
                                         "datetime.timezone(datetime.timedelta(minutes={}))",
@@ -6584,11 +6660,11 @@ impl PersistenceTest {
                 )))
                 .await)
                     .iter()
-                    .map(|__pyv_91| {
-                        let __pyt_92 = (__pyv_91);
+                    .map(|__pyv_95| {
+                        let __pyt_96 = (__pyv_95);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_92.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_92.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_96.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_96.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6602,11 +6678,11 @@ impl PersistenceTest {
         );
         __xlate_assert_not_in(
             {
-                let __pyo_94 = &(self.guild.role);
+                let __pyo_98 = &(self.guild.role);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_94),
+                    format!("{:?}", __pyo_98),
                     "SimpleNamespace".to_string(),
-                    __pyo_94
+                    __pyo_98
                         .attrs
                         .iter()
                         .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -6617,7 +6693,7 @@ impl PersistenceTest {
             __XlatePyVal::List(
                 (target.roles)
                     .iter()
-                    .map(|__pyv_96| __xlate_py_from_json((__pyv_96)))
+                    .map(|__pyv_100| __xlate_py_from_json((__pyv_100)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6678,11 +6754,11 @@ impl PersistenceTest {
             __XlatePyVal::List(
                 ((cog.unmute_expired(Some(__data_NOW()))).await)
                     .iter()
-                    .map(|__pyv_99| {
-                        let __pyt_100 = (__pyv_99);
+                    .map(|__pyv_103| {
+                        let __pyt_104 = (__pyv_103);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_100.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_100.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_104.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_104.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6696,11 +6772,11 @@ impl PersistenceTest {
         );
         __xlate_assert_not_in(
             {
-                let __pyo_102 = &(self.guild.role);
+                let __pyo_106 = &(self.guild.role);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_102),
+                    format!("{:?}", __pyo_106),
                     "SimpleNamespace".to_string(),
-                    __pyo_102
+                    __pyo_106
                         .attrs
                         .iter()
                         .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -6711,7 +6787,7 @@ impl PersistenceTest {
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_104| __xlate_py_from_json((__pyv_104)))
+                    .map(|__pyv_108| __xlate_py_from_json((__pyv_108)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6722,23 +6798,23 @@ impl PersistenceTest {
         self.db.error = missing_table_error();
         let mut cog = self.cog((), "db".to_string());
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
-        let __ut_res_105 = __xlate_catch_future(async {
+        let __ut_res_109 = __xlate_catch_future(async {
             (self.mute_via_command(cog, 10, 5)).await;
             (cog.load_remote()).await;
         })
         .await;
-        let __ut_records_106 = __xlate_log_capture_end();
+        let __ut_records_110 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_105,
-            __ut_records_106,
+            __ut_res_109,
+            __ut_records_110,
             "core.support.storage".to_string(),
             30i64,
             false,
             self.__base.long_message,
         );
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_111, __pyv_112)| ({ let __pyt_113 = (__pyk_111); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_113.0)) as i128), __XlatePyVal::Int((*(&__pyt_113.1)) as i128)]) }, { let __pyo_114 = (__pyv_112); __XlatePyVal::Object(format!("{:?}", __pyo_114), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_114.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_114.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_114.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_114.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_114.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_114.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_114.microsecond as i128)), ("tzinfo".to_string(), match __pyo_114.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_115, __pyv_116)| ({ let __pyt_117 = (__pyk_115); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_117.0)) as i128), __XlatePyVal::Int((*(&__pyt_117.1)) as i128)]) }, { let __pyo_118 = (__pyv_116); __XlatePyVal::Object(format!("{:?}", __pyo_118), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_118.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_118.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_118.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_118.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_118.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_118.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_118.microsecond as i128)), ("tzinfo".to_string(), match __pyo_118.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
         let mut restarted = self.cog((), "db".to_string());
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((restarted.mute_tasks).iter().map(|(__pyk_119, __pyv_120)| ({ let __pyt_121 = (__pyk_119); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_121.0)) as i128), __XlatePyVal::Int((*(&__pyt_121.1)) as i128)]) }, { let __pyo_122 = (__pyv_120); __XlatePyVal::Object(format!("{:?}", __pyo_122), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_122.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_122.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_122.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_122.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_122.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_122.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_122.microsecond as i128)), ("tzinfo".to_string(), match __pyo_122.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((restarted.mute_tasks).iter().map(|(__pyk_123, __pyv_124)| ({ let __pyt_125 = (__pyk_123); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_125.0)) as i128), __XlatePyVal::Int((*(&__pyt_125.1)) as i128)]) }, { let __pyo_126 = (__pyv_124); __XlatePyVal::Object(format!("{:?}", __pyo_126), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_126.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_126.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_126.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_126.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_126.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_126.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_126.microsecond as i128)), ("tzinfo".to_string(), match __pyo_126.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
     }
     pub async fn test_local_only_data_pushed_to_supabase(&mut self) {
         (self.store(()).set(
@@ -6760,10 +6836,10 @@ impl PersistenceTest {
             __XlatePyVal::Dict(
                 (cog.admin_roles)
                     .iter()
-                    .map(|(__pyk_125, __pyv_126)| {
+                    .map(|(__pyk_129, __pyv_130)| {
                         (
-                            __XlatePyVal::Int((*(__pyk_125)) as i128),
-                            __XlatePyVal::Int((*(__pyv_126)) as i128),
+                            __XlatePyVal::Int((*(__pyk_129)) as i128),
+                            __XlatePyVal::Int((*(__pyv_130)) as i128),
                         )
                     })
                     .collect(),
@@ -6815,28 +6891,28 @@ impl PersistenceTest {
         .await;
         let mut cog = self.cog((), "db".to_string());
         __xlate_log_capture_begin(Some("cogs.muted".to_string()), 30i64);
-        let __ut_res_127 = __xlate_catch_future(async {
+        let __ut_res_131 = __xlate_catch_future(async {
             (cog.load_remote()).await;
         })
         .await;
-        let __ut_records_128 = __xlate_log_capture_end();
+        let __ut_records_132 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_127,
-            __ut_records_128,
+            __ut_res_131,
+            __ut_records_132,
             "cogs.muted".to_string(),
             30i64,
             false,
             self.__base.long_message,
         );
-        __xlate_assert_eq(__xlate_py_list_of(__XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_137, __pyv_138)| ({ let __pyt_139 = (__pyk_137); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_139.0)) as i128), __XlatePyVal::Int((*(&__pyt_139.1)) as i128)]) }, { let __pyo_140 = (__pyv_138); __XlatePyVal::Object(format!("{:?}", __pyo_140), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_140.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_140.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_140.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_140.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_140.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_140.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_140.microsecond as i128)), ("tzinfo".to_string(), match __pyo_140.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((11)) as i128)])]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_list_of(__XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_141, __pyv_142)| ({ let __pyt_143 = (__pyk_141); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_143.0)) as i128), __XlatePyVal::Int((*(&__pyt_143.1)) as i128)]) }, { let __pyo_144 = (__pyv_142); __XlatePyVal::Object(format!("{:?}", __pyo_144), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_144.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_144.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_144.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_144.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_144.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_144.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_144.microsecond as i128)), ("tzinfo".to_string(), match __pyo_144.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((11)) as i128)])]), self.__base.long_message, None);
         __xlate_assert_eq(
             __XlatePyVal::Dict(
                 (cog.admin_roles)
                     .iter()
-                    .map(|(__pyk_143, __pyv_144)| {
+                    .map(|(__pyk_147, __pyv_148)| {
                         (
-                            __XlatePyVal::Int((*(__pyk_143)) as i128),
-                            __XlatePyVal::Int((*(__pyv_144)) as i128),
+                            __XlatePyVal::Int((*(__pyk_147)) as i128),
+                            __XlatePyVal::Int((*(__pyv_148)) as i128),
                         )
                     })
                     .collect(),
@@ -6900,8 +6976,24 @@ impl PersistenceTest {
             (if (false) { 1.0 } else { 0.0 }),
         )
     }
-    pub fn cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `cog` has unannotated parameter `bot`")
+    pub fn cog(
+        &mut self,
+        bot: Option<FakeBot>,
+        client: String,
+    ) -> crate::core::support::muted::cog::Muted {
+        let mut cog = crate::core::support::muted::cog::Muted::new(
+            {
+                let __v = (bot).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    self.bot
+                }
+            },
+            Some(self.store(client)),
+        );
+        self.cogs.push(cog);
+        cog
     }
 }
 

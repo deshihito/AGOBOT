@@ -2914,7 +2914,11 @@ pub fn parse_response(
         .unwrap();
     }
     let mut target = __get(&data, "target_name");
-    if ("night".to_string(), "vote".to_string()).contains(&scene) {
+    if {
+        let __in_lhs = scene;
+        let __in_t = ("night".to_string(), "vote".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         if __xlate_value_compare(
             "not-in",
             &(target).clone(),

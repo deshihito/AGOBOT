@@ -6491,8 +6491,13 @@ impl _MigrationBase {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     pub fn __classvar_module() -> () {
         static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
@@ -7388,8 +7393,13 @@ impl ItemsMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:193:4)
     pub const env_name: &'static str = "ITEMS_DATA_PATH";
@@ -7566,8 +7576,13 @@ impl MarketMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:237:4)
     pub const env_name: &'static str = "";
@@ -7732,8 +7747,13 @@ impl EconomyPoolMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:256:4)
     pub const env_name: &'static str = "";
@@ -7947,8 +7967,13 @@ impl GamblingMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:274:4)
     pub const env_name: &'static str = "";
@@ -8126,8 +8151,13 @@ impl EloMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:294:4)
     pub const env_name: &'static str = "";
@@ -8391,8 +8421,13 @@ impl GameRecordsMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:310:4)
     pub const env_name: &'static str = "";
@@ -8599,8 +8634,13 @@ impl GameRestoreMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:326:4)
     pub const env_name: &'static str = "";
@@ -8666,8 +8706,33 @@ impl LotteryMigrationTest {
         }
         __errs
     }
-    pub fn _history<__T0, __T1>(__arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_history` has unannotated parameter `drawn_at`")
+    pub fn _history(round_id: i64, drawn_at: String, pool: i64) -> Value {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("round_id").to_string(),
+                    serde_json::to_value(&(round_id)).unwrap(),
+                ),
+                (
+                    ("drawn_at").to_string(),
+                    serde_json::to_value(&(drawn_at)).unwrap(),
+                ),
+                (("pool").to_string(), serde_json::to_value(&(pool)).unwrap()),
+                (("payout").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (("burned").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (
+                    ("carryover").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (("boost").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (
+                    ("winners").to_string(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn test_both_paths_canonical_round_and_history_win(&mut self) {
         self.write(
@@ -8708,7 +8773,11 @@ impl LotteryMigrationTest {
                         serde_json::to_value(
                             &(vec![{
                                 let _ = &self;
-                                LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00", 100)
+                                LotteryMigrationTest::_history(
+                                    2,
+                                    "2026-11-06T21:00:00+09:00".to_string(),
+                                    100,
+                                )
                             }]),
                         )
                         .unwrap(),
@@ -8759,7 +8828,7 @@ impl LotteryMigrationTest {
                                     let _ = &self;
                                     LotteryMigrationTest::_history(
                                         1,
-                                        "2026-11-05T21:00:00+09:00",
+                                        "2026-11-05T21:00:00+09:00".to_string(),
                                         50,
                                     )
                                 },
@@ -8767,7 +8836,7 @@ impl LotteryMigrationTest {
                                     let _ = &self;
                                     LotteryMigrationTest::_history(
                                         2,
-                                        "2026-11-06T21:00:00+09:00",
+                                        "2026-11-06T21:00:00+09:00".to_string(),
                                         70,
                                     )
                                 },
@@ -8895,7 +8964,11 @@ impl LotteryMigrationTest {
                         serde_json::to_value(
                             &(vec![{
                                 let _ = &self;
-                                LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00", 100)
+                                LotteryMigrationTest::_history(
+                                    2,
+                                    "2026-11-06T21:00:00+09:00".to_string(),
+                                    100,
+                                )
                             }]),
                         )
                         .unwrap(),
@@ -8958,8 +9031,13 @@ impl LotteryMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:341:4)
     pub const env_name: &'static str = "";
@@ -9165,8 +9243,13 @@ impl MiningMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:382:4)
     pub const env_name: &'static str = "";
@@ -9377,8 +9460,13 @@ impl PrisonMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:396:4)
     pub const FUTURE: &'static str = "2999-01-01T00:00:00+09:00";
@@ -9749,8 +9837,13 @@ impl UsageStatsMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:413:4)
     pub const env_name: &'static str = "";
@@ -9954,8 +10047,13 @@ impl VoiceRestoreMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     // UNIMPLEMENTED: class variable `module` has no determinable type (tests/test_store_data_paths.py:454:4)
     pub const env_name: &'static str = "";
@@ -10051,40 +10149,71 @@ impl ZetaMigrationTest {
             };
         }
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `write` has unannotated parameter `payload`")
+    pub fn write(&mut self, path: &PathBuf, payload: &Value) {
+        path.parent.mkdir();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(path, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
-    pub fn _entry<__T0>(__arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_entry` has unannotated parameter `name`")
+    pub fn _entry(entry_id: String, name: String) -> Value {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&(entry_id)).unwrap(),
+                ),
+                (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("p")).unwrap(),
+                ),
+                (
+                    ("situation").to_string(),
+                    serde_json::to_value(&("s")).unwrap(),
+                ),
+                (
+                    ("first_message").to_string(),
+                    serde_json::to_value(&("f")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
         self.write(
             self.stray,
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("111").to_string(),
                     serde_json::to_value(
                         &(vec![{
                             let _ = &self;
-                            ZetaMigrationTest::_entry("aaa", "Stray")
+                            ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string())
                         }]),
                     )
                     .unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         self.write(
             self.canon,
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("111").to_string(),
                         serde_json::to_value(
                             &(vec![{
                                 let _ = &self;
-                                ZetaMigrationTest::_entry("bbb", "Canon")
+                                ZetaMigrationTest::_entry("bbb".to_string(), "Canon".to_string())
                             }]),
                         )
                         .unwrap(),
@@ -10094,7 +10223,7 @@ impl ZetaMigrationTest {
                         serde_json::to_value(
                             &(vec![{
                                 let _ = &self;
-                                ZetaMigrationTest::_entry("ccc", "Canon2")
+                                ZetaMigrationTest::_entry("ccc".to_string(), "Canon2".to_string())
                             }]),
                         )
                         .unwrap(),
@@ -10102,7 +10231,7 @@ impl ZetaMigrationTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
         __xlate_assert_eq(
@@ -10147,20 +10276,20 @@ impl ZetaMigrationTest {
     pub fn test_stray_only_is_loaded(&mut self) {
         self.write(
             self.stray,
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("111").to_string(),
                     serde_json::to_value(
                         &(vec![{
                             let _ = &self;
-                            ZetaMigrationTest::_entry("aaa", "Stray")
+                            ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string())
                         }]),
                     )
                     .unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
         __xlate_assert_eq(

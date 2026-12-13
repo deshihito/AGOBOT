@@ -3487,8 +3487,51 @@ impl WordWolfSessionsTest {
                 .unwrap() = __v;
         }
     }
-    pub async fn _start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_start` has unannotated parameter `channel`")
+    pub async fn _start(
+        &mut self,
+        channel: crate::tests::game_fakes::FakeChannel,
+        members: Vec<crate::tests::game_fakes::FakeMember>,
+    ) -> crate::core::game::wordwolf::cog::WordWolfSession {
+        let mut inter = FakeInteraction::new(
+            __xlate_index(&members, 0 as i64),
+            channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
+        (real_sleep(0.02)).await;
+        let mut view = inter.response.sent[0 as usize].view;
+        for member in members {
+            (press(
+                view,
+                "join",
+                FakeInteraction::new(
+                    member,
+                    channel,
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                ),
+            ))
+            .await;
+        }
+        (task).await;
+        self.cog
+            .sessions
+            .get(&channel.id)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", channel.id)))
+            .clone()
     }
     pub async fn test_two_channels_run_concurrently(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_wordwolf_sessions.py:51:8)

@@ -30,55 +30,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_levelup_card.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_levelup_card.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_levelup_card.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_levelup_card.py:30:29",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_levelup_card.py:35:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_levelup_card.py:10:15",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_levelup_card.py:11:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

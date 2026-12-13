@@ -64,7 +64,7 @@
    "src": "tests/test_translation_panel_v2.py:125:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
-   "reason": "method `assert_edit_is_v2_clean` has unannotated parameter `interaction`"
+   "reason": "method `assert_edit_is_v2_clean` has unannotated parameter `message_flags`"
   },
   {
    "src": "tests/test_translation_panel_v2.py:138:8",
@@ -138,122 +138,5 @@
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_translation_panel_v2.py:20:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:23:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:44:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_done` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:54:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `make_interaction` inferred from same-module call sites/defaults: user_id: i64, guild_id: i64"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:54:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:55:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:57:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:58:13",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:118:29",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:120:29",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:122:22",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:137:28",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:141:34",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:152:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:155:18",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:159:34",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:169:34",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

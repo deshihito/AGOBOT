@@ -121,8 +121,8 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
     })
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -233,17 +233,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -394,12 +394,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2433,7 +2433,7 @@ impl LogSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: return type of `show_activity_log_settings` cannot be determined uniquely from its return statements (core/support/logs.py:218:4)
+    // UNIMPLEMENTED: function `show_activity_log_settings` has unannotated parameter(s): interaction (core/support/logs.py:218:4)
     // UNIMPLEMENTED: function `_activity_target` has unannotated parameter(s): guild (core/support/logs.py:239:4)
     // UNIMPLEMENTED: function `_moderation_action_enabled` has unannotated parameter(s): guild (core/support/logs.py:270:4)
     // UNIMPLEMENTED: function `_send_activity` has unannotated parameter(s): guild (core/support/logs.py:277:4)
@@ -2442,7 +2442,7 @@ impl LogSupportMixin {
     }
     // UNIMPLEMENTED: function `message_edit_embed` has unannotated parameter(s): before, after (core/support/logs.py:294:4)
     // UNIMPLEMENTED: function `_recent_audit_entry` has unannotated parameter(s): guild, action (core/support/logs.py:324:4)
-    // UNIMPLEMENTED: function `moderation_embed` has unannotated parameter(s): target, entry (core/support/logs.py:338:4)
+    // UNIMPLEMENTED: function `moderation_embed` has unannotated parameter(s): target (core/support/logs.py:338:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/logs.py:359:4)
     // UNIMPLEMENTED: function `on_message_edit` has unannotated parameter(s): before, after (core/support/logs.py:359:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/logs.py:371:4)
@@ -2451,7 +2451,7 @@ impl LogSupportMixin {
     // UNIMPLEMENTED: function `on_member_remove` has unannotated parameter(s): member (core/support/logs.py:408:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/logs.py:437:4)
     // UNIMPLEMENTED: function `on_member_ban` has unannotated parameter(s): guild, user (core/support/logs.py:437:4)
-    // UNIMPLEMENTED: return type of `show_vc_log_settings` cannot be determined uniquely from its return statements (core/support/logs.py:449:4)
+    // UNIMPLEMENTED: function `show_vc_log_settings` has unannotated parameter(s): interaction (core/support/logs.py:449:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/logs.py:465:4)
     // UNIMPLEMENTED: function `on_voice_state_update` has unannotated parameter(s): member, before, after (core/support/logs.py:465:4)
 }

@@ -2,9 +2,9 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 598,
- "full": 547,
- "partial": 13,
+ "total": 687,
+ "full": 631,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/vc/radio.py:21:0",
@@ -76,7 +76,7 @@
    "src": "core/vc/radio.py:143:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_radio` has unannotated parameter(s): text_channel"
+   "reason": "function `start_radio` has unannotated parameter(s): guild, channel, user, text_channel"
   },
   {
    "src": "core/vc/radio.py:168:4",
@@ -205,12 +205,6 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/vc/radio.py:279:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
    "src": "core/vc/radio.py:287:4",
    "node": "Decorator",
    "rule": "py-decorator",
@@ -223,10 +217,16 @@
    "reason": "discord transport method .wait_until_ready() is unsupported"
   },
   {
-   "src": "core/vc/radio.py:291:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_panel_embed` has unannotated parameter(s): guild"
+   "src": "core/vc/radio.py:294:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/vc/radio.py:301:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/radio.py:332:0",
@@ -234,91 +234,5 @@
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/radio.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/radio.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/radio.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/radio.py:22:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/radio.py:30:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/radio.py:125:21",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "core/vc/radio.py:125:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/vc/radio.py:230:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/radio.py:251:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/vc/radio.py:253:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/radio.py:257:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/radio.py:66:36",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

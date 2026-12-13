@@ -46,27 +46,13 @@
    "src": "core/support/levelup.py:213:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `show_levelup_notify_settings` cannot be determined uniquely from its return statements"
+   "reason": "function `show_levelup_notify_settings` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/levelup.py:230:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `show_levelup_card_theme_settings` cannot be determined uniquely from its return statements"
+   "reason": "function `show_levelup_card_theme_settings` has unannotated parameter(s): interaction"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/levelup.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,8 +2,8 @@
  "source": "core/game/hub/game_records.py",
  "from": "python",
  "to": "rust",
- "total": 1718,
- "full": 1597,
+ "total": 1683,
+ "full": 1563,
  "partial": 100,
  "unsupported": [
   {
@@ -11,6 +11,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `__init__` has unannotated parameter(s): path"
+  },
+  {
+   "src": "core/game/hub/game_records.py:266:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_flash` has unannotated parameter(s): user_id"
   },
   {
    "src": "core/game/hub/game_records.py:311:4",
@@ -23,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `record_2048` has unannotated parameter(s): user_id"
-  },
-  {
-   "src": "core/game/hub/game_records.py:352:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_2048` has unannotated parameter(s): user_id"
   },
   {
    "src": "core/game/hub/game_records.py:358:4",
@@ -49,22 +49,10 @@
    "reason": "function `record_nonogram` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/game/hub/game_records.py:387:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_nonogram` has unannotated parameter(s): user_id"
-  },
-  {
    "src": "core/game/hub/game_records.py:393:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `record_twochoice` has unannotated parameter(s): user_id"
-  },
-  {
-   "src": "core/game/hub/game_records.py:407:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_twochoice` has unannotated parameter(s): user_id"
   },
   {
    "src": "core/game/hub/game_records.py:413:4",
@@ -89,6 +77,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `get_ito` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:607:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_flash_safely` has unannotated parameter(s): user_id"
   },
   {
    "src": "core/game/hub/game_records.py:616:0",
@@ -132,474 +126,5 @@
    "rule": "py-fn-def",
    "reason": "function `record_twochoice_safely` has unannotated parameter(s): user_id"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/hub/game_records.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `copy` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/game_records.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/game_records.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/game_records.py:19:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/game_records.py:20:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/game_records.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/game_records.py:22:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/game_records.py:27:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/hub/game_records.py:39:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "core/game/hub/game_records.py:49:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:50:48",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:51:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:55:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:71:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:75:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:91:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:95:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:109:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:110:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:111:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:123:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:124:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:125:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:140:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:144:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:158:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:159:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:160:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:173:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:174:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:175:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:177:32",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/hub/game_records.py:183:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:184:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/game_records.py:185:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/game_records.py:251:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "mkdir mode/permissions are not modelled"
-  },
-  {
-   "src": "core/game/hub/game_records.py:253:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-  },
-  {
-   "src": "core/game/hub/game_records.py:263:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/hub/game_records.py:266:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_flash` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:270:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:270:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:288:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_flash` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:295:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_guess` inferred from same-module call sites/defaults: user_id: String"
-  },
-  {
-   "src": "core/game/hub/game_records.py:298:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:327:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_highlow` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:379:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_sudoku` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:431:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_sweeper` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:469:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_guess` inferred from same-module call sites/defaults: user_id: Value"
-  },
-  {
-   "src": "core/game/hub/game_records.py:475:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_justone` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:478:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:490:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_justone` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:495:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_ito` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:498:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:511:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_hanabi` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:514:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:526:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_hanabi` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:532:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_wirecut` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:535:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:544:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_wirecut` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:549:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_yotsuba` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:552:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/game/hub/game_records.py:564:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_yotsuba` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:597:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/game/hub/game_records.py:607:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_flash_safely` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:612:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/hub/game_records.py:718:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_justone_safely` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:722:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/hub/game_records.py:726:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_ito_safely` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:730:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/hub/game_records.py:734:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_hanabi_safely` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:738:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/hub/game_records.py:742:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_wirecut_safely` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:746:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/hub/game_records.py:750:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_yotsuba_safely` inferred from same-module call sites/defaults: user_id: i64"
-  },
-  {
-   "src": "core/game/hub/game_records.py:754:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/hub/game_records.py:758:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_guess_safely` inferred from same-module call sites/defaults: user_id: String"
-  },
-  {
-   "src": "core/game/hub/game_records.py:763:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

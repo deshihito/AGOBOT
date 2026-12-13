@@ -135,15 +135,15 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
     .await
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateChoice {
-    name: String,
-    value: serde_json::Value,
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
 }
 impl __XlateChoice {
-    fn new(name: String, value: serde_json::Value) -> Self {
+    pub fn new(name: String, value: serde_json::Value) -> Self {
         Self { name, value }
     }
-    fn to_dict(&self) -> serde_json::Value {
+    pub fn to_dict(&self) -> serde_json::Value {
         serde_json::json!({ "name": self.name, "value": self.value })
     }
 }
@@ -1141,7 +1141,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/hub.py:7:0)
+// import shlex (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1190,7 +1190,7 @@ pub use crate::core::vc::common::GVC_ROOM_FORMS;
 pub use crate::core::vc::common::LAZY_EXTENSIONS;
 pub use crate::core::vc::common::VC_GENRE_ALIASES;
 pub use crate::core::vc::common::VOICE_GENRES;
-// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS, VOICE_ACTIONS_BY_GENRE (core/vc/hub.py:26:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS (core/vc/hub.py:26:0)
 
 // UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerManageView, VoiceTriggerRegisterView, _scan_recent_audios (core/vc/hub.py:27:0)
 

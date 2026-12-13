@@ -2,9 +2,9 @@
  "source": "tests/test_game_hub.py",
  "from": "python",
  "to": "rust",
- "total": 940,
- "full": 861,
- "partial": 23,
+ "total": 952,
+ "full": 872,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_game_hub.py:8:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_game_hub.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `embed_size_ok` has unannotated parameter(s): testcase, embed"
+   "reason": "function `embed_size_ok` has unannotated parameter(s): embed"
   },
   {
    "src": "tests/test_game_hub.py:78:14",
@@ -199,12 +199,6 @@
    "reason": "return type of `start_jinrou_for_end` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_game_hub.py:199:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `plain_member` has unannotated parameter `user_id`"
-  },
-  {
    "src": "tests/test_game_hub.py:213:22",
    "node": "Call",
    "rule": null,
@@ -342,151 +336,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_game_hub.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_game_hub.py:6:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_game_hub.py:73:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `open_hub` inferred as `FakeMessage`"
-  },
-  {
-   "src": "tests/test_game_hub.py:104:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:108:16",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:111:16",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:113:16",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:126:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:129:21",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_game_hub.py:131:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:135:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:136:21",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_game_hub.py:141:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:146:25",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_game_hub.py:162:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:164:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_game_hub.py:169:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_game_hub.py:178:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:180:18",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_game_hub.py:205:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:232:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game_hub.py:283:19",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_game_hub.py:302:8",
-   "node": "Delete",
-   "rule": "py-delete",
-   "reason": "deletion from a dynamic Value (object/array only)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

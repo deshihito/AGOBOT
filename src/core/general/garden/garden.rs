@@ -1116,6 +1116,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -2078,6 +2093,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -2188,6 +2253,70 @@ pub const WATER_FORM_POINTS: f64 = 2.0;
 
 pub const FORM_PASSIVE_PER_DAY: f64 = 1.0;
 
+pub fn __data_SPECIES() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("grass").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("name").to_string(), serde_json::to_value(&("草")).unwrap()),
+                            (
+                                ("mature_seconds").to_string(),
+                                serde_json::to_value(&(12 * 3600)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("tree").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (("name").to_string(), serde_json::to_value(&("木")).unwrap()),
+                            (
+                                ("mature_seconds").to_string(),
+                                serde_json::to_value(&(4 * 24 * 3600)).unwrap(),
+                            ),
+                            (
+                                ("fruit_cycle_seconds").to_string(),
+                                serde_json::to_value(&(24 * 3600)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("bonsai").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("盆栽")).unwrap(),
+                            ),
+                            (
+                                ("mature_seconds").to_string(),
+                                serde_json::to_value(&(7 * 24 * 3600)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub const STAGE_SEED: &str = "seed";
 
 pub const STAGE_SPROUT: &str = "sprout";
@@ -2195,6 +2324,17 @@ pub const STAGE_SPROUT: &str = "sprout";
 pub const STAGE_GROWING: &str = "growing";
 
 pub const STAGE_MATURE: &str = "mature";
+
+pub fn __data__STAGE_THRESHOLDS() -> &'static Vec<(f64, String)> {
+    static DATA: std::sync::OnceLock<Vec<(f64, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            (0.45, STAGE_GROWING.to_string()),
+            (0.12, STAGE_SPROUT.to_string()),
+            (0.0, STAGE_SEED.to_string()),
+        )
+    })
+}
 
 pub fn __data__STAGE_LABELS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
@@ -2265,7 +2405,7 @@ pub fn new_plant(species_id: String, now: i64, mut rng: Option<__XlateRandom>) -
     if __xlate_value_compare(
         "not-in",
         &serde_json::to_value(&(species_id)).unwrap(),
-        &SPECIES,
+        &__data_SPECIES(),
     ) {
         __xlate_raise(
             "ValueError",
@@ -2339,47 +2479,55 @@ pub fn new_plant(species_id: String, now: i64, mut rng: Option<__XlateRandom>) -
 }
 
 pub fn mature_seconds(plant: &Value) -> f64 {
-    (((SPECIES)
-        .get(
-            ((plant)
-                .get("species")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
-                .clone())
-            .as_str()
-            .unwrap_or(""),
-        )
-        .unwrap_or_else(|| {
-            __xlate_raise(
-                "KeyError",
-                format!(
-                    "'{}'",
-                    (plant)
-                        .get("species")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
-                        .clone()
-                ),
+    __xlate_val_to_f64(
+        &((__data_SPECIES())
+            .get(
+                ((plant)
+                    .get("species")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
             )
-        })
-        .clone())
-    .get("mature_seconds")
-    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mature_seconds")))
-    .clone() as f64)
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (plant)
+                            .get("species")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "species")
+                            ))
+                            .clone()
+                    ),
+                )
+            })
+            .clone())
+        .get("mature_seconds")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mature_seconds")))
+        .clone(),
+    )
 }
 
 pub fn effective_growth(plant: &Value, now: i64) -> f64 {
     let mut elapsed = std::cmp::max(
         0,
         (now as i64)
-            - ((plant)
-                .get("updated_at")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
-                .clone() as i64),
+            - __xlate_val_to_i64(
+                &(plant)
+                    .get("updated_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
+                    .clone(),
+            ),
     );
-    ((plant)
-        .get("growth")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
-        .clone() as f64)
-        + (elapsed as f64)
+    __xlate_val_to_f64(
+        &(plant)
+            .get("growth")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+            .clone(),
+    ) + (elapsed as f64)
 }
 
 pub fn stage_of(plant: &Value, now: i64) -> String {
@@ -2393,7 +2541,7 @@ pub fn stage_of(plant: &Value, now: i64) -> String {
     } else {
         1.0
     };
-    for (threshold, stage) in _STAGE_THRESHOLDS {
+    for (threshold, stage) in __data__STAGE_THRESHOLDS() {
         if ratio >= threshold {
             return stage;
         }
@@ -2426,14 +2574,18 @@ pub fn stage_label(plant: &Value, now: i64) -> String {
 pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
     let mut changed = false;
     now = (now as i64);
-    let mut old_growth = ((plant)
-        .get("growth")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
-        .clone() as f64);
-    let mut old_updated = ((plant)
-        .get("updated_at")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
-        .clone() as i64);
+    let mut old_growth = __xlate_val_to_f64(
+        &(plant)
+            .get("growth")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+            .clone(),
+    );
+    let mut old_updated = __xlate_val_to_i64(
+        &(plant)
+            .get("updated_at")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
+            .clone(),
+    );
     let mut growth = old_growth + (std::cmp::max(0, now - old_updated) as f64);
     let mut cap = mature_seconds(plant);
     if __xlate_value_compare("is", &(__get(&plant, "matured_at")).clone(), &{
@@ -2505,7 +2657,7 @@ pub fn can_water(plant: &Value, now: i64) -> bool {
     if __xlate_value_compare("is-not", &(last).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) && (now as i64) - (last as i64) < __data_WATER_COOLDOWN_SECONDS()
+    }) && (now as i64) - __xlate_val_to_i64(last) < __data_WATER_COOLDOWN_SECONDS()
     {
         return false;
     }
@@ -2534,7 +2686,7 @@ pub fn water_cooldown_left(plant: &Value, now: i64) -> i64 {
     }
     std::cmp::max(
         0,
-        __data_WATER_COOLDOWN_SECONDS() - ((now as i64) - (last as i64)),
+        __data_WATER_COOLDOWN_SECONDS() - ((now as i64) - __xlate_val_to_i64(last)),
     )
 }
 
@@ -2545,11 +2697,12 @@ pub fn apply_water(mut plant: &Value, now: i64) -> bool {
     let mut was_mature = stage_of(plant, now).as_str() == STAGE_MATURE;
     settle_plant(plant, now);
     plant["growth"] = serde_json::to_value(
-        &(((plant)
-            .get("growth")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
-            .clone() as f64)
-            + (__data_WATER_BOOST_SECONDS() as f64)),
+        &(__xlate_val_to_f64(
+            &(plant)
+                .get("growth")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+                .clone(),
+        ) + (__data_WATER_BOOST_SECONDS() as f64)),
     )
     .unwrap();
     plant["last_watered_at"] = serde_json::to_value(&(now as i64)).unwrap();
@@ -2563,11 +2716,12 @@ pub fn apply_water(mut plant: &Value, now: i64) -> bool {
     ) && was_mature
     {
         plant["form"] = serde_json::to_value(
-            &(((plant)
-                .get("form")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
-                .clone() as f64)
-                + WATER_FORM_POINTS),
+            &(__xlate_val_to_f64(
+                &(plant)
+                    .get("form")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
+                    .clone(),
+            ) + WATER_FORM_POINTS),
         )
         .unwrap();
     }
@@ -2586,10 +2740,12 @@ pub fn form_points(plant: &Value, now: i64) -> f64 {
     ) {
         return 0.0;
     }
-    let mut points = ((plant)
-        .get("form")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
-        .clone() as f64);
+    let mut points = __xlate_val_to_f64(
+        &(plant)
+            .get("form")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
+            .clone(),
+    );
     let mut growth = effective_growth(plant, now);
     let mut beyond = growth - mature_seconds(plant);
     if beyond > 0.0 {
@@ -2639,7 +2795,7 @@ pub fn can_prune(plant: &Value, now: i64) -> bool {
     __xlate_value_compare("is", &(last).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) || (now as i64) - (last as i64) >= __data_PRUNE_COOLDOWN_SECONDS()
+    }) || (now as i64) - __xlate_val_to_i64(last) >= __data_PRUNE_COOLDOWN_SECONDS()
 }
 
 pub fn prune_cooldown_left(plant: &Value, now: i64) -> i64 {
@@ -2652,7 +2808,7 @@ pub fn prune_cooldown_left(plant: &Value, now: i64) -> i64 {
     }
     std::cmp::max(
         0,
-        __data_PRUNE_COOLDOWN_SECONDS() - ((now as i64) - (last as i64)),
+        __data_PRUNE_COOLDOWN_SECONDS() - ((now as i64) - __xlate_val_to_i64(last)),
     )
 }
 
@@ -2662,11 +2818,12 @@ pub fn apply_prune(mut plant: &Value, now: i64) -> bool {
     }
     settle_plant(plant, now);
     plant["form"] = serde_json::to_value(
-        &(((plant)
-            .get("form")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
-            .clone() as f64)
-            + PRUNE_FORM_POINTS),
+        &(__xlate_val_to_f64(
+            &(plant)
+                .get("form")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form")))
+                .clone(),
+        ) + PRUNE_FORM_POINTS),
     )
     .unwrap();
     plant["last_prune_at"] = serde_json::to_value(&(now as i64)).unwrap();
@@ -2678,25 +2835,29 @@ pub fn _implied_matured_at(plant: &Value, now: i64) -> Option<i64> {
         let _ = (());
         serde_json::Value::Null
     }) {
-        return Some(
-            ((plant)
+        return Some(__xlate_val_to_i64(
+            &(plant)
                 .get("matured_at")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "matured_at")))
-                .clone() as i64),
-        );
+                .clone(),
+        ));
     }
     let mut cap = mature_seconds(plant);
     if effective_growth(plant, now) < cap {
         return { None };
     }
-    let mut growth = ((plant)
-        .get("growth")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
-        .clone() as f64);
-    let mut updated = ((plant)
-        .get("updated_at")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
-        .clone() as i64);
+    let mut growth = __xlate_val_to_f64(
+        &(plant)
+            .get("growth")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth")))
+            .clone(),
+    );
+    let mut updated = __xlate_val_to_i64(
+        &(plant)
+            .get("updated_at")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
+            .clone(),
+    );
     if growth >= cap {
         return Some(updated);
     }
@@ -2708,12 +2869,12 @@ pub fn _fruit_ready_at(plant: &Value, now: i64) -> Option<i64> {
         let _ = (());
         serde_json::Value::Null
     }) {
-        return Some(
-            ((plant)
+        return Some(__xlate_val_to_i64(
+            &(plant)
                 .get("fruit_ready_at")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fruit_ready_at")))
-                .clone() as i64),
-        );
+                .clone(),
+        ));
     }
     _implied_matured_at(plant, now)
 }
@@ -2757,13 +2918,15 @@ pub fn apply_pick_fruit(mut plant: &Value, now: i64) -> bool {
     if !(fruit_ready(plant, now)) {
         return false;
     }
-    let mut cycle = (((SPECIES)
-        .get("tree")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tree")))
-        .clone())
-    .get("fruit_cycle_seconds")
-    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fruit_cycle_seconds")))
-    .clone() as i64);
+    let mut cycle = __xlate_val_to_i64(
+        &((__data_SPECIES())
+            .get("tree")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tree")))
+            .clone())
+        .get("fruit_cycle_seconds")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fruit_cycle_seconds")))
+        .clone(),
+    );
     plant["fruit_ready_at"] = serde_json::to_value(&((now as i64) + cycle)).unwrap();
     true
 }
@@ -2940,7 +3103,7 @@ pub fn plant_status(plant: &Value, now: i64) -> PlantStatus {
     PlantStatus::new(
         __str_of(&(species)),
         __str_of(
-            &(((SPECIES)
+            &(((__data_SPECIES())
                 .get((species).as_str().unwrap_or(""))
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", species)))
                 .clone())
@@ -2964,33 +3127,60 @@ pub fn plant_status(plant: &Value, now: i64) -> PlantStatus {
     )
 }
 
-pub fn format_duration(mut seconds: Option<i64>) -> String {
-    seconds = Some((seconds as i64));
-    if seconds.unwrap() < 60 {
+pub fn format_duration(mut seconds: &Value) -> String {
+    seconds = __xlate_val_to_i64(seconds);
+    if __xlate_value_compare(
+        "<",
+        &(seconds).clone(),
+        &serde_json::to_value(&(60)).unwrap(),
+    ) {
         return "まもなく".to_string();
     }
-    if seconds.unwrap() < 3600 {
+    if __xlate_value_compare(
+        "<",
+        &(seconds).clone(),
+        &serde_json::to_value(&(3600)).unwrap(),
+    ) {
         return format!(
             "約{}分",
             std::cmp::max(
                 1,
-                __xlate_round_f64(__truediv((seconds.unwrap() as f64), 60.0), None) as i64
+                __xlate_round_f64(
+                    __xlate_value_binop(
+                        "/",
+                        &(seconds).clone(),
+                        &serde_json::to_value(&(60)).unwrap()
+                    ),
+                    None
+                ) as i64
             )
         );
     }
-    if seconds.unwrap() < 86400 {
-        let mut hours = __truediv((seconds.unwrap() as f64), 3600.0);
-        return if hours >= 2.0 {
-            format!("約{}時間", __xlate_pyformat_f64(hours, ".0f"))
+    if __xlate_value_compare(
+        "<",
+        &(seconds).clone(),
+        &serde_json::to_value(&(86400)).unwrap(),
+    ) {
+        let mut hours = __xlate_value_binop(
+            "/",
+            &(seconds).clone(),
+            &serde_json::to_value(&(3600)).unwrap(),
+        );
+        return if __xlate_value_compare(">=", &hours, &serde_json::to_value(&(2)).unwrap()) {
+            format!("約{}時間", __xlate_pyformat_value(&hours, ".0f"))
         } else {
-            format!("約{}時間", __xlate_pyformat_f64(hours, ".1f"))
+            format!("約{}時間", __xlate_pyformat_value(&hours, ".1f"))
         };
     }
-    let mut days = __truediv((seconds.unwrap() as f64), 86400.0);
-    if days >= 2.0 {
-        format!("約{}日", __xlate_pyformat_f64(days, ".0f"))
+    let mut days = __xlate_value_binop(
+        "/",
+        &(seconds).clone(),
+        &serde_json::to_value(&(86400)).unwrap(),
+    );
+    if __xlate_value_compare(">=", &days, &serde_json::to_value(&(2)).unwrap()) {
+        format!("約{}日", __xlate_pyformat_value(&days, ".0f"))
     } else {
-        format!("約{}日", __xlate_pyformat_f64(days, ".1f"))
+        format!("約{}日", __xlate_pyformat_value(&days, ".1f"))
     }
 }
 
@@ -3061,7 +3251,7 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
         return { None };
     }
     let mut species = __get(&raw, "species");
-    if __xlate_value_compare("not-in", &(species).clone(), &SPECIES) {
+    if __xlate_value_compare("not-in", &(species).clone(), &__data_SPECIES()) {
         return { None };
     }
     let mut plant: Value = serde_json::Value::Null;
@@ -3077,35 +3267,35 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
                         (
                             ("planted_at").to_string(),
                             serde_json::to_value(
-                                &({
+                                &(__xlate_val_to_i64(&{
                                     let __v = (__get(&raw, "planted_at")).clone();
                                     if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
                                     }
-                                } as i64),
+                                })),
                             )
                             .unwrap(),
                         ),
                         (
                             ("growth").to_string(),
                             serde_json::to_value(
-                                &({
+                                &(__xlate_val_to_f64(&{
                                     let __v = (__get(&raw, "growth")).clone();
                                     if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0.0)).unwrap()
                                     }
-                                } as f64),
+                                })),
                             )
                             .unwrap(),
                         ),
                         (
                             ("updated_at").to_string(),
                             serde_json::to_value(
-                                &({
+                                &(__xlate_val_to_i64(&{
                                     let __v = (__get(&raw, "updated_at")).clone();
                                     if __truthy(&(__v)) {
                                         (__v).clone()
@@ -3119,7 +3309,7 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
                                             }
                                         }
                                     }
-                                } as i64),
+                                })),
                             )
                             .unwrap(),
                         ),
@@ -3139,14 +3329,14 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
                         (
                             ("form").to_string(),
                             serde_json::to_value(
-                                &({
+                                &(__xlate_val_to_f64(&{
                                     let __v = (__get(&raw, "form")).clone();
                                     if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0.0)).unwrap()
                                     }
-                                } as f64),
+                                })),
                             )
                             .unwrap(),
                         ),
@@ -3245,12 +3435,14 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
                 let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<Option<Value>> {
                         plant[key] = serde_json::to_value(
-                            &((plant)
-                                .get(key.as_str())
-                                .unwrap_or_else(|| {
-                                    __xlate_raise("KeyError", format!("'{}'", key.as_str()))
-                                })
-                                .clone() as i64),
+                            &(__xlate_val_to_i64(
+                                &(plant)
+                                    .get(key.as_str())
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", key.as_str()))
+                                    })
+                                    .clone(),
+                            )),
                         )
                         .unwrap();
                         None
@@ -3356,14 +3548,14 @@ pub fn _clean_user(raw: &Value) -> Value {
                             .clone()[key] = serde_json::to_value(
                             &(std::cmp::max(
                                 0,
-                                ({
+                                __xlate_val_to_i64(&{
                                     let __v = (__get(&records, key)).clone();
                                     if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
                                     }
-                                } as i64),
+                                }),
                             )),
                         )
                         .unwrap();
@@ -3463,69 +3655,6 @@ pub fn _clean_state(raw: &Value) -> Value {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut SPECIES: Value = serde_json::Value::Object(
-            vec![
-                (
-                    ("grass").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (("name").to_string(), serde_json::to_value(&("草")).unwrap()),
-                            (
-                                ("mature_seconds").to_string(),
-                                serde_json::to_value(&(12 * 3600)).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-                (
-                    ("tree").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (("name").to_string(), serde_json::to_value(&("木")).unwrap()),
-                            (
-                                ("mature_seconds").to_string(),
-                                serde_json::to_value(&(4 * 24 * 3600)).unwrap(),
-                            ),
-                            (
-                                ("fruit_cycle_seconds").to_string(),
-                                serde_json::to_value(&(24 * 3600)).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-                (
-                    ("bonsai").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (
-                                ("name").to_string(),
-                                serde_json::to_value(&("盆栽")).unwrap(),
-                            ),
-                            (
-                                ("mature_seconds").to_string(),
-                                serde_json::to_value(&(7 * 24 * 3600)).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
-        let mut _STAGE_THRESHOLDS: Vec<(f64, String)> = (
-            (0.45, STAGE_GROWING.to_string()),
-            (0.12, STAGE_SPROUT.to_string()),
-            (0.0, STAGE_SEED.to_string()),
-        );
         let mut _DEFAULT_PATH = default_path();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

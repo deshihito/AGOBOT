@@ -1113,6 +1113,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START
@@ -1332,8 +1347,8 @@ impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1444,17 +1459,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1605,12 +1620,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1911,6 +1926,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -2264,6 +2282,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
@@ -2533,6 +2581,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -4646,8 +4744,11 @@ pub fn settings(guild_id: i64) -> Value {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                max_mentions =
-                    (__get_or(&raw, "max_mentions", serde_json::to_value(&(5)).unwrap()) as i64);
+                max_mentions = __xlate_val_to_i64(&__get_or(
+                    &raw,
+                    "max_mentions",
+                    serde_json::to_value(&(5)).unwrap(),
+                ));
                 None
             }));
         match __try_res_0 {
@@ -4697,8 +4798,11 @@ pub fn settings(guild_id: i64) -> Value {
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                caps_percent =
-                    (__get_or(&raw, "caps_percent", serde_json::to_value(&(70)).unwrap()) as i64);
+                caps_percent = __xlate_val_to_i64(&__get_or(
+                    &raw,
+                    "caps_percent",
+                    serde_json::to_value(&(70)).unwrap(),
+                ));
                 None
             }));
         match __try_res_4 {
@@ -4748,8 +4852,11 @@ pub fn settings(guild_id: i64) -> Value {
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_8 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                timeout_minutes =
-                    (__get_or(&raw, "timeout_minutes", serde_json::to_value(&(0)).unwrap()) as i64);
+                timeout_minutes = __xlate_val_to_i64(&__get_or(
+                    &raw,
+                    "timeout_minutes",
+                    serde_json::to_value(&(0)).unwrap(),
+                ));
                 None
             }));
         match __try_res_8 {
@@ -4799,8 +4906,11 @@ pub fn settings(guild_id: i64) -> Value {
         let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_12 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                spam_count =
-                    (__get_or(&raw, "spam_count", serde_json::to_value(&(0)).unwrap()) as i64);
+                spam_count = __xlate_val_to_i64(&__get_or(
+                    &raw,
+                    "spam_count",
+                    serde_json::to_value(&(0)).unwrap(),
+                ));
                 None
             }));
         match __try_res_12 {
@@ -4850,8 +4960,11 @@ pub fn settings(guild_id: i64) -> Value {
         let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_16 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                cross_count =
-                    (__get_or(&raw, "cross_count", serde_json::to_value(&(0)).unwrap()) as i64);
+                cross_count = __xlate_val_to_i64(&__get_or(
+                    &raw,
+                    "cross_count",
+                    serde_json::to_value(&(0)).unwrap(),
+                ));
                 None
             }));
         match __try_res_16 {
@@ -4901,8 +5014,11 @@ pub fn settings(guild_id: i64) -> Value {
         let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_20 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                raid_users =
-                    (__get_or(&raw, "raid_users", serde_json::to_value(&(0)).unwrap()) as i64);
+                raid_users = __xlate_val_to_i64(&__get_or(
+                    &raw,
+                    "raid_users",
+                    serde_json::to_value(&(0)).unwrap(),
+                ));
                 None
             }));
         match __try_res_20 {
@@ -5012,7 +5128,14 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("spam_count").to_string(),
                 serde_json::to_value(
-                    &(if SPAM_COUNT_CHOICES.contains(&spam_count) {
+                    &(if {
+                        let __in_lhs = spam_count;
+                        let __in_t = SPAM_COUNT_CHOICES;
+                        __in_t.0 == __in_lhs
+                            || __in_t.1 == __in_lhs
+                            || __in_t.2 == __in_lhs
+                            || __in_t.3 == __in_lhs
+                    } {
                         serde_json::to_value(&(spam_count)).unwrap()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
@@ -5023,7 +5146,11 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("cross_count").to_string(),
                 serde_json::to_value(
-                    &(if CROSS_COUNT_CHOICES.contains(&cross_count) {
+                    &(if {
+                        let __in_lhs = cross_count;
+                        let __in_t = CROSS_COUNT_CHOICES;
+                        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+                    } {
                         serde_json::to_value(&(cross_count)).unwrap()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
@@ -5034,7 +5161,14 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("raid_users").to_string(),
                 serde_json::to_value(
-                    &(if RAID_USER_CHOICES.contains(&raid_users) {
+                    &(if {
+                        let __in_lhs = raid_users;
+                        let __in_t = RAID_USER_CHOICES;
+                        __in_t.0 == __in_lhs
+                            || __in_t.1 == __in_lhs
+                            || __in_t.2 == __in_lhs
+                            || __in_t.3 == __in_lhs
+                    } {
                         serde_json::to_value(&(raid_users)).unwrap()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
@@ -5055,14 +5189,14 @@ pub fn detect_spam(
     user_id: i64,
     mut now: Option<f64>,
 ) -> Option<String> {
-    let mut limit = ({
+    let mut limit = __xlate_val_to_i64(&{
         let __v = (__get(&current, "spam_count")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
+    });
     if !(limit != 0) {
         return { None };
     }
@@ -5223,22 +5357,22 @@ pub fn detect_cross_spam(
     channel_id: i64,
     mut now: Option<f64>,
 ) -> Option<String> {
-    let mut cross_limit = ({
+    let mut cross_limit = __xlate_val_to_i64(&{
         let __v = (__get(&current, "cross_count")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
-    let mut raid_limit = ({
+    });
+    let mut raid_limit = __xlate_val_to_i64(&{
         let __v = (__get(&current, "raid_users")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
+    });
     if !(cross_limit != 0) && !(raid_limit != 0) {
         return { None };
     }
@@ -5445,14 +5579,14 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     } {
         return Some("外部リンク".to_string());
     }
-    let mut max_mentions = ({
+    let mut max_mentions = __xlate_val_to_i64(&{
         let __v = (__get(&current, "max_mentions")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
+    });
     if ({
         let __v = (max_mentions).clone();
         if (__v != 0) {
@@ -5464,14 +5598,14 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     {
         return Some(format!("メンションスパム（{}件）", mention_count));
     }
-    let mut caps_percent = ({
+    let mut caps_percent = __xlate_val_to_i64(&{
         let __v = (__get(&current, "caps_percent")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
+    });
     let mut letters = text
         .chars()
         .map(|__c| __c.to_string())
@@ -5757,14 +5891,14 @@ pub async fn on_message(cog: &Value, message: &Value) {
             return;
         }
     }
-    let mut timeout_minutes = ({
+    let mut timeout_minutes = __xlate_val_to_i64(&{
         let __v = (__get(&current, "timeout_minutes")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64);
+    });
     if ({
         let __v = (timeout_minutes).clone();
         if (__v != 0) {

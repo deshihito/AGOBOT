@@ -9,11 +9,6 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
-}
-
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
@@ -1585,8 +1580,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1697,17 +1692,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1858,12 +1853,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2222,79 +2217,6 @@ fn __xlate_chr(__n: i64) -> String {
     } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
-    }
-}
-#[derive(Clone, Debug, PartialEq)]
-struct __XlateNamespace {
-    attrs: Vec<(String, serde_json::Value)>,
-}
-impl __XlateNamespace {
-    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
-        Self { attrs }
-    }
-    fn get_attr(&self, name: &str) -> serde_json::Value {
-        match self.attrs.iter().find(|(k, _)| k == name) {
-            Some((_, v)) => v.clone(),
-            None => __xlate_raise(
-                "AttributeError",
-                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
-            ),
-        }
-    }
-    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
-        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
-            e.1 = value;
-        } else {
-            self.attrs.push((name.to_string(), value));
-        }
-    }
-    fn py_repr(&self) -> String {
-        fn val_repr(v: &serde_json::Value) -> String {
-            match v {
-                serde_json::Value::Null => "None".to_string(),
-                serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
-                }
-                serde_json::Value::String(s) => format!("'{}'", s),
-                serde_json::Value::Array(a) => format!(
-                    "[{}]",
-                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
-                ),
-                serde_json::Value::Object(o) => format!(
-                    "{{{}}}",
-                    o.iter()
-                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                other => other.to_string(),
-            }
-        }
-        let parts: Vec<String> = self
-            .attrs
-            .iter()
-            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
-            .collect();
-        format!("namespace({})", parts.join(", "))
-    }
-}
-impl std::fmt::Display for __XlateNamespace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.py_repr())
-    }
-}
-impl serde::Serialize for __XlateNamespace {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        use serde::ser::SerializeMap;
-        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
-        for (k, v) in &self.attrs {
-            map.serialize_entry(k, v)?;
-        }
-        map.end()
     }
 }
 
@@ -4739,7 +4661,11 @@ impl NGGame {
             out: Vec::new(),
             phase: String::new(),
         };
-        __this.minutes = if TIME_CHOICES.contains(&minutes) {
+        __this.minutes = if {
+            let __in_lhs = minutes;
+            let __in_t = TIME_CHOICES;
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+        } {
             minutes
         } else {
             DEFAULT_MINUTES
@@ -4949,41 +4875,7 @@ impl NGWord {
     // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/support/ngword/cog.py:123:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/support/ngword/cog.py:156:4)
     // UNIMPLEMENTED: function `finish` has unannotated parameter(s): channel (core/support/ngword/cog.py:180:4)
-    pub async fn handle_message(&self, message: __XlateNamespace) -> bool {
-        let mut g = __get(
-            &self.games,
-            message
-                .get_attr("channel")
-                .get("id")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(())).unwrap()),
-        );
-        if __xlate_value_compare("is", &(g).clone(), &{
-            let _ = (());
-            serde_json::Value::Null
-        }) || g.phase != "playing"
-        {
-            return false;
-        }
-        let mut uid = message.get_attr("author").id;
-        if !g.players.contains(&uid) || g.out.contains(&uid) {
-            return false;
-        }
-        let mut word = g.words[uid];
-        if !(g.hits(uid, message.get_attr("content"))) {
-            return false;
-        }
-        g.out.push(uid);
-        let mut old = g
-            .get("last_notice")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if old.is_some() {
-            (safe_delete(old)).await;
-        }
-        g.last_notice = (message.get_attr("channel").send()).await;
-        true
-    }
+    // UNIMPLEMENTED: function `handle_message` has unannotated parameter(s): message (core/support/ngword/cog.py:198:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/support/ngword/cog.py:221:4)
 }
 

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 447,
- "full": 411,
- "partial": 15,
+ "full": 409,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/general/circulation/cog.py:38:0",
@@ -132,102 +132,5 @@
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/general/circulation/cog.py:25:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/circulation/cog.py:26:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/circulation/cog.py:27:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/circulation/cog.py:28:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/circulation/cog.py:29:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/circulation/cog.py:30:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/circulation/cog.py:33:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/general/circulation/cog.py:34:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/general/circulation/cog.py:65:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/general/circulation/cog.py:147:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `lottery_panel_content` inferred as `(PanelHero, Vec<Value>)`"
-  },
-  {
-   "src": "core/general/circulation/cog.py:159:22",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
-  },
-  {
-   "src": "core/general/circulation/cog.py:168:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/circulation/cog.py:202:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/circulation/cog.py:204:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/circulation/cog.py:208:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

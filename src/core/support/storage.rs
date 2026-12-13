@@ -2648,7 +2648,14 @@ impl KVStore {
         }
         (lock).unwrap()
     }
-    // UNIMPLEMENTED: function `_spawn` has unannotated parameter(s): coro (core/support/storage.py:232:4)
+    pub fn _spawn(&self, coro: Option<bool>) -> Task {
+        let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
+        {
+            self._tasks.insert(task);
+        };
+        task.add_done_callback(self._tasks.discard);
+        task
+    }
     pub async fn _write_key(&self, key: String) -> bool {
         while true {
             // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/storage.py:245:12)
@@ -2666,7 +2673,10 @@ impl KVStore {
         if self._retry_task.is_some() && !(self._retry_task.done()) {
             return;
         }
-        self._retry_task = Some(self._spawn(self._retry_loop()));
+        self._retry_task = Some(self._spawn({
+            let _ = (self._retry_loop());
+            None
+        }));
     }
     pub async fn _retry_loop(&self) {
         let mut delay = self.retry_delay;
@@ -2732,7 +2742,7 @@ impl KVStore {
         }
         .collect::<Vec<_>>()
         .iter()
-        .map(|key| self._spawn(self._write_key(__str_of(&(*key)))))
+        .map(|key| self._spawn(Some(self._write_key(__str_of(&(*key))))))
         .collect::<Vec<_>>();
         let (mut done, mut pending) = (todo!("UNIMPLEMENTED: `asyncio.wait()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if pending {
@@ -3102,7 +3112,10 @@ impl KVStore {
                 self._schedule_retry();
             }
         } else {
-            self._spawn(self._write_in_background(key));
+            self._spawn({
+                let _ = (self._write_in_background(key));
+                None
+            });
         }
     }
     pub async fn delete(&self, mut key: String, wait: bool) {
@@ -3189,7 +3202,10 @@ impl KVStore {
                 self._schedule_retry();
             }
         } else {
-            self._spawn(self._write_in_background(key));
+            self._spawn({
+                let _ = (self._write_in_background(key));
+                None
+            });
         }
     }
 }

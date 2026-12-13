@@ -58,7 +58,7 @@
    "src": "core/support/logs.py:218:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `show_activity_log_settings` cannot be determined uniquely from its return statements"
+   "reason": "function `show_activity_log_settings` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/logs.py:239:4",
@@ -100,7 +100,7 @@
    "src": "core/support/logs.py:338:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `moderation_embed` has unannotated parameter(s): target, entry"
+   "reason": "function `moderation_embed` has unannotated parameter(s): target"
   },
   {
    "src": "core/support/logs.py:359:4",
@@ -154,7 +154,7 @@
    "src": "core/support/logs.py:449:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `show_vc_log_settings` cannot be determined uniquely from its return statements"
+   "reason": "function `show_vc_log_settings` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/logs.py:465:4",
@@ -168,37 +168,5 @@
    "rule": "py-fn-def",
    "reason": "function `on_voice_state_update` has unannotated parameter(s): member, before, after"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/logs.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/logs.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/support/logs.py:289:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_clip` inferred from same-module call sites/defaults: value: String, limit: i64"
-  },
-  {
-   "src": "core/support/logs.py:289:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_clip` inferred as `String`"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

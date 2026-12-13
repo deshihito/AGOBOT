@@ -1100,6 +1100,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1946,6 +1961,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2298,6 +2316,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
@@ -2568,6 +2616,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -2829,26 +2927,28 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                         (
                             ("tickets").to_string(),
                             serde_json::to_value(
-                                &({
+                                &(__xlate_val_to_i64(&{
                                     let __v = (__get(&winner, "tickets")).clone();
                                     if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
                                     }
-                                } as i64),
+                                })),
                             )
                             .unwrap(),
                         ),
                         (
                             ("prize").to_string(),
                             serde_json::to_value(
-                                &((winner)
-                                    .get("prize")
-                                    .unwrap_or_else(|| {
-                                        __xlate_raise("KeyError", format!("'{}'", "prize"))
-                                    })
-                                    .clone() as i64),
+                                &(__xlate_val_to_i64(
+                                    &(winner)
+                                        .get("prize")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "prize"))
+                                        })
+                                        .clone(),
+                                )),
                             )
                             .unwrap(),
                         ),
@@ -2863,14 +2963,14 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                 (
                     ("round_id").to_string(),
                     serde_json::to_value(
-                        &({
+                        &(__xlate_val_to_i64(&{
                             let __v = (__get(&entry, "round_id")).clone();
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
                             }
-                        } as i64),
+                        })),
                     )
                     .unwrap(),
                 ),
@@ -2891,70 +2991,70 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                 (
                     ("pool").to_string(),
                     serde_json::to_value(
-                        &({
+                        &(__xlate_val_to_i64(&{
                             let __v = (__get(&entry, "pool")).clone();
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
                             }
-                        } as i64),
+                        })),
                     )
                     .unwrap(),
                 ),
                 (
                     ("payout").to_string(),
                     serde_json::to_value(
-                        &({
+                        &(__xlate_val_to_i64(&{
                             let __v = (__get(&entry, "payout")).clone();
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
                             }
-                        } as i64),
+                        })),
                     )
                     .unwrap(),
                 ),
                 (
                     ("burned").to_string(),
                     serde_json::to_value(
-                        &({
+                        &(__xlate_val_to_i64(&{
                             let __v = (__get(&entry, "burned")).clone();
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
                             }
-                        } as i64),
+                        })),
                     )
                     .unwrap(),
                 ),
                 (
                     ("carryover").to_string(),
                     serde_json::to_value(
-                        &({
+                        &(__xlate_val_to_i64(&{
                             let __v = (__get(&entry, "carryover")).clone();
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
                             }
-                        } as i64),
+                        })),
                     )
                     .unwrap(),
                 ),
                 (
                     ("boost").to_string(),
                     serde_json::to_value(
-                        &({
+                        &(__xlate_val_to_i64(&{
                             let __v = (__get(&entry, "boost")).clone();
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
                             }
-                        } as i64),
+                        })),
                     )
                     .unwrap(),
                 ),

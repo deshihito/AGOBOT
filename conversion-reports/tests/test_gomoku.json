@@ -198,12 +198,5 @@
    "rule": null,
    "reason": "unknown function `choose_ai_move` (no rule; not defined in this module)"
   }
- ],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

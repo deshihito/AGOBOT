@@ -54,19 +54,5 @@
    "rule": null,
    "reason": "method `assert_not_called` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_api_retry.py:12:8",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `operation` inferred as `String`"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

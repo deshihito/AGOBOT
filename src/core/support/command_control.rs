@@ -1018,6 +1018,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -1597,6 +1612,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -1811,8 +1876,8 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
                 let mut __try_jump_0: u8 = 0;
                 let __try_res_1 =
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                        count = (__get(&rule, "count") as i64);
-                        window = (__get(&rule, "window_seconds") as i64);
+                        count = __xlate_val_to_i64(__get(&rule, "count"));
+                        window = __xlate_val_to_i64(__get(&rule, "window_seconds"));
                         None
                     }));
                 match __try_res_1 {
@@ -1975,13 +2040,47 @@ impl RateCounter {
         __this._hits = HashMap::new();
         __this
     }
-    pub fn _prune<__T0, __T1, __T2>(
+    pub fn _prune(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
+        key: (i64, i64, String),
+        window: f64,
+        now: f64,
     ) -> __XlateDeque<Value> {
-        todo!("UNIMPLEMENTED: method `_prune` has unannotated parameter `key`")
+        let mut hits = self
+            ._hits
+            .entry(key)
+            .or_insert(__XlateDeque::<Value>::new(None))
+            .clone();
+        while __truthy(
+            &({
+                let __v = (hits).clone();
+                if !(__v).is_empty() {
+                    serde_json::to_value(
+                        &((__xlate_value_binop(
+                            "-",
+                            &serde_json::to_value(&(now)).unwrap(),
+                            &(hits).get(0 as i64),
+                        ))
+                        .as_f64()
+                        .unwrap()
+                            >= window),
+                    )
+                    .unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            (hits).popleft();
+        }
+        if !(!(hits).is_empty()) {
+            self._hits.remove(&key).map(|__v| Some(__v)).unwrap_or({
+                let _ = (());
+                None
+            });
+            return __XlateDeque::<Value>::new(None);
+        }
+        hits
     }
     pub fn check_and_record(
         &mut self,

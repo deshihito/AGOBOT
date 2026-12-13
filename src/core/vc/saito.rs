@@ -977,8 +977,8 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1089,17 +1089,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1250,12 +1250,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1672,79 +1672,6 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
-}
-#[derive(Clone, Debug, PartialEq)]
-struct __XlateNamespace {
-    attrs: Vec<(String, serde_json::Value)>,
-}
-impl __XlateNamespace {
-    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
-        Self { attrs }
-    }
-    fn get_attr(&self, name: &str) -> serde_json::Value {
-        match self.attrs.iter().find(|(k, _)| k == name) {
-            Some((_, v)) => v.clone(),
-            None => __xlate_raise(
-                "AttributeError",
-                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
-            ),
-        }
-    }
-    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
-        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
-            e.1 = value;
-        } else {
-            self.attrs.push((name.to_string(), value));
-        }
-    }
-    fn py_repr(&self) -> String {
-        fn val_repr(v: &serde_json::Value) -> String {
-            match v {
-                serde_json::Value::Null => "None".to_string(),
-                serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
-                }
-                serde_json::Value::String(s) => format!("'{}'", s),
-                serde_json::Value::Array(a) => format!(
-                    "[{}]",
-                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
-                ),
-                serde_json::Value::Object(o) => format!(
-                    "{{{}}}",
-                    o.iter()
-                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                other => other.to_string(),
-            }
-        }
-        let parts: Vec<String> = self
-            .attrs
-            .iter()
-            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
-            .collect();
-        format!("namespace({})", parts.join(", "))
-    }
-}
-impl std::fmt::Display for __XlateNamespace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.py_repr())
-    }
-}
-impl serde::Serialize for __XlateNamespace {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        use serde::ser::SerializeMap;
-        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
-        for (k, v) in &self.attrs {
-            map.serialize_entry(k, v)?;
-        }
-        map.end()
-    }
 }
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
@@ -4234,130 +4161,7 @@ impl SaitoRelay {
     // UNIMPLEMENTED: function `_cleanup` has unannotated parameter(s): channel (core/vc/saito.py:130:4)
     // UNIMPLEMENTED: function `_playback_tap` has unannotated parameter(s): dest_vc (core/vc/saito.py:158:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/vc/saito.py:182:4)
-    pub async fn _relay_chat_message(&self, message: __XlateNamespace) {
-        if message
-            .get_attr("author")
-            .get("bot")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(false)).unwrap())
-        {
-            return;
-        }
-        let mut channel_id = {
-            let _ = &message
-                .attrs
-                .iter()
-                .find(|(k, _)| k == "channel")
-                .map(|(_, v)| v.clone())
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
-            ()
-        };
-        let mut dest_id = self.chat_links.get(&channel_id).cloned();
-        if dest_id.is_none() {
-            return;
-        }
-        let mut content = {
-            let __v = (message
-                .attrs
-                .iter()
-                .find(|(k, _)| k == "content")
-                .map(|(_, v)| v.clone())
-                .unwrap_or(serde_json::to_value(&("")).unwrap()))
-            .clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                ""
-            }
-        }
-        .trim()
-        .to_string();
-        let mut attachments = {
-            let __v = (message
-                .attrs
-                .iter()
-                .find(|(k, _)| k == "attachments")
-                .map(|(_, v)| v.clone())
-                .unwrap_or(serde_json::to_value(&(())).unwrap()))
-            .clone();
-            if {
-                let _ = (__v);
-                false
-            } {
-                __v
-            } else {
-                vec![]
-            }
-        }
-        .iter()
-        .filter(|a| {
-            let _ = ({
-                let _ = &(**a);
-                ()
-            });
-            false
-        })
-        .map(|a| ((*a).url).clone())
-        .collect::<Vec<_>>();
-        if !(!(content).is_empty()) && !(attachments) {
-            return;
-        }
-        let mut get_channel = getattr(self.bot, "get_channel", ());
-        let mut dest = if get_channel.is_some() {
-            get_channel(dest_id.unwrap())
-        } else {
-            ()
-        };
-        if dest.is_none() {
-            let mut fetch_channel = getattr(self.bot, "fetch_channel", ());
-            if fetch_channel.is_some() {
-                dest = (fetch_channel(dest_id.unwrap())).await;
-            }
-        }
-        if dest.is_none() {
-            return;
-        }
-        let mut guild_name = {
-            let __v = ({
-                let _ = &message
-                    .attrs
-                    .iter()
-                    .find(|(k, _)| k == "guild")
-                    .map(|(_, v)| v.clone())
-                    .unwrap_or(serde_json::to_value(&(())).unwrap());
-                ""
-            })
-            .clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                ""
-            }
-        };
-        let mut text = format_match_relay(
-            {
-                let __v = (message
-                    .get_attr("author")
-                    .get("display_name")
-                    .cloned()
-                    .unwrap_or(serde_json::to_value(&(())).unwrap()))
-                .clone();
-                if {
-                    let _ = (__v);
-                    false
-                } {
-                    __v
-                } else {
-                    "ユーザー"
-                }
-            }
-            .to_string(),
-            guild_name.to_string(),
-            content,
-            attachments,
-        );
-        (dest.send(text)).await;
-    }
+    // UNIMPLEMENTED: function `_relay_chat_message` has unannotated parameter(s): message (core/vc/saito.py:188:4)
     pub async fn _members_png(&self, guild_a: i64, guild_b: i64) -> Option<Vec<u8>> {
         if __xlate_value_compare(
             "!=",

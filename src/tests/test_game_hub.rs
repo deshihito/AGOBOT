@@ -7732,7 +7732,7 @@ pub use crate::core::support::panel_v2::PanelLayoutView;
 
 // UNIMPLEMENTED: class HubBot: inheritance from FakeBot is not supported in v1 (tests/test_game_hub.py:30:0)
 
-// UNIMPLEMENTED: function `embed_size_ok` has unannotated parameter(s): testcase, embed (tests/test_game_hub.py:44:0)
+// UNIMPLEMENTED: function `embed_size_ok` has unannotated parameter(s): embed (tests/test_game_hub.py:44:0)
 
 pub struct GameHubTest {
     pub __base: __XlateTestCase,
@@ -8696,8 +8696,13 @@ impl GameHubTest {
         );
     }
     // UNIMPLEMENTED: return type of `start_jinrou_for_end` cannot be determined uniquely from its return statements (tests/test_game_hub.py:193:4)
-    pub fn plain_member<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `plain_member` has unannotated parameter `user_id`")
+    pub fn plain_member(&mut self, user_id: i64) -> crate::tests::game_fakes::FakeMember {
+        let mut member = FakeMember::new(serde_json::to_value(&(user_id)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        member.guild_permissions = __XlatePermissions::none();
+        member
     }
     pub async fn test_jinrou_end_by_participant_and_admin(&mut self) {
         for kind in {

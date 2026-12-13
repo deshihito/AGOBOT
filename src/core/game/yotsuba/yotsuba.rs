@@ -2228,7 +2228,16 @@ impl YotsubaGame {
         if owner.is_none() || solver_id == owner.unwrap() || !self.players.contains(&(solver_id)) {
             return { None };
         }
-        if !self.available_cards().contains(&(card_index)) || !(0, 1, 2, 3).contains(&rotation) {
+        if !self.available_cards().contains(&(card_index))
+            || !{
+                let __in_lhs = rotation;
+                let __in_t = (0, 1, 2, 3);
+                __in_t.0 == __in_lhs
+                    || __in_t.1 == __in_lhs
+                    || __in_t.2 == __in_lhs
+                    || __in_t.3 == __in_lhs
+            }
+        {
             return { None };
         }
         {

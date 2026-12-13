@@ -2874,7 +2874,8 @@ pub fn _version_of(card: PersonCard, avatars: &Value) -> String {
                     .collect::<Vec<_>>()
             )
         )
-        .encode("utf-8", "ignore"),
+        .as_bytes()
+        .to_vec(),
     );
     for user_id in {
         let __v = avatars.clone();

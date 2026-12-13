@@ -989,8 +989,8 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1101,17 +1101,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1262,12 +1262,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -4834,12 +4834,16 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
     {
         parts.push(format!(
             "実まで{}",
-            crate::core::general::garden::garden::format_duration(status.fruit_in_seconds)
+            crate::core::general::garden::garden::format_duration(
+                &(serde_json::to_value(&(status.fruit_in_seconds)).unwrap())
+            )
         ));
     } else if status.seconds_to_next_stage.is_some() {
         parts.push(format!(
             "次の段階まで{}",
-            crate::core::general::garden::garden::format_duration(status.seconds_to_next_stage)
+            crate::core::general::garden::garden::format_duration(
+                &(serde_json::to_value(&(status.seconds_to_next_stage)).unwrap())
+            )
         ));
     }
     parts.join(" — ")
@@ -4962,8 +4966,13 @@ impl GardenView {
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/garden/cog.py:68:4)
     pub fn load(&self) {
         let mut now = _now();
-        self.cog.store.settle_user(self.user_id, now);
-        self.snapshot = self.cog.store.snapshot(self.user_id);
+        self.cog
+            .store
+            .settle_user(&(serde_json::to_value(&(self.user_id)).unwrap()), now);
+        self.snapshot = self
+            .cog
+            .store
+            .snapshot(&(serde_json::to_value(&(self.user_id)).unwrap()));
         self._png = Some(render_garden_png(
             (self.snapshot)
                 .get("pots")
@@ -4974,8 +4983,13 @@ impl GardenView {
     }
     pub async fn load_async(&self) {
         let mut now = _now();
-        self.cog.store.settle_user(self.user_id, now);
-        self.snapshot = self.cog.store.snapshot(self.user_id);
+        self.cog
+            .store
+            .settle_user(&(serde_json::to_value(&(self.user_id)).unwrap()), now);
+        self.snapshot = self
+            .cog
+            .store
+            .snapshot(&(serde_json::to_value(&(self.user_id)).unwrap()));
         self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }
     pub fn embed(&self) -> __XlateEmbed {
@@ -5088,7 +5102,11 @@ impl GardenView {
             let _ = (());
             serde_json::Value::Null
         }) {
-            for (species_id, definition) in core.SPECIES.as_object().unwrap().iter() {
+            for (species_id, definition) in crate::core::general::garden::garden::__data_SPECIES()
+                .as_object()
+                .unwrap()
+                .iter()
+            {
                 self._add_button(
                     format!(
                         "{}を植える",

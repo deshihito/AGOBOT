@@ -1726,8 +1726,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1838,17 +1838,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1999,12 +1999,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -5171,7 +5171,7 @@ impl Shinkei {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/shinkei/cog.py:182:4)
+    // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/shinkei/cog.py:182:4)
     pub fn board_text(&self, g: ShinkeiGame, note: String) -> String {
         let mut head: String = String::new();
         if g.phase.as_str() == "playing" {
@@ -5207,8 +5207,8 @@ impl Shinkei {
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/game/shinkei/cog.py:227:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel (core/game/shinkei/cog.py:234:4)
     // UNIMPLEMENTED: function `play_turn` has unannotated parameter(s): channel (core/game/shinkei/cog.py:246:4)
-    // UNIMPLEMENTED: function `idle_turn` has unannotated parameter(s): channel, uid (core/game/shinkei/cog.py:267:4)
-    // UNIMPLEMENTED: function `on_flip` has unannotated parameter(s): interaction (core/game/shinkei/cog.py:298:4)
+    // UNIMPLEMENTED: function `idle_turn` has unannotated parameter(s): channel (core/game/shinkei/cog.py:267:4)
+    // UNIMPLEMENTED: return type of `on_flip` cannot be determined uniquely from its return statements (core/game/shinkei/cog.py:298:4)
     // UNIMPLEMENTED: function `finish` has unannotated parameter(s): channel (core/game/shinkei/cog.py:318:4)
     pub fn _save_snapshot(&self, g: ShinkeiGame) {
         if g.phase.as_str() != "playing" {

@@ -1,5 +1,7 @@
 //! ダウト（cogs/doubt.py）のゲーム進行テスト。偽の Discord 部品（tests/game_fakes.py）で動かし、通信はしない。
 
+use std::collections::HashMap;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -260,6 +262,79 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -6032,15 +6107,51 @@ impl DoubtFlowTest {
         .collect::<Vec<_>>();
         self.cog = crate::core::game::doubt::cog::Doubt::new(FakeBot::new(vec![self.channel]));
     }
-    pub fn ctx<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `ctx` has unannotated parameter `author`")
+    pub fn ctx(&mut self, author: crate::tests::game_fakes::FakeMember) -> __XlateNamespace {
+        __XlateNamespace::new(vec![
+            (
+                "author".to_string(),
+                serde_json::to_value(&(author)).unwrap(),
+            ),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(self.channel)).unwrap(),
+            ),
+            (
+                "send".to_string(),
+                serde_json::to_value(&(self.channel.send)).unwrap(),
+            ),
+        ])
     }
-    pub fn new_game<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `new_game` has unannotated parameter `hands`")
+    pub fn new_game(
+        &mut self,
+        hands: Vec<Vec<String>>,
+    ) -> crate::core::game::doubt::cog::DoubtEngine {
+        let mut game = crate::core::game::doubt::cog::DoubtEngine::new(
+            self.players
+                .iter()
+                .map(|p| ((*p).id).clone())
+                .collect::<Vec<_>>(),
+        );
+        game.hands = self
+            .players
+            .iter()
+            .zip(hands.iter())
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (p, h) = __comp_item.clone();
+                Some((
+                    p.id,
+                    crate::core::game::doubt::cog::sort_hand(h.iter().cloned().collect::<Vec<_>>()),
+                ))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
+        game
     }
-    pub async fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `play` has unannotated parameter `game`")
-    }
+    // UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_doubt_flow.py:29:4)
     pub async fn test_join_after_start_is_rejected(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:39:8)
     }

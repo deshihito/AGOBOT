@@ -159,8 +159,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -271,17 +271,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -432,12 +432,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8853,11 +8853,17 @@ impl RoleNoticeTest {
         }
         __errs
     }
-    pub fn game<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `game` has unannotated parameter `roles`")
+    pub fn game(
+        &mut self,
+        roles: HashMap<i64, String>,
+    ) -> crate::core::game::jinrou::game::JinrouGame {
+        let mut game = crate::core::game::jinrou::game::JinrouGame::new();
+        game.roles = roles.clone();
+        game.display_roles = roles.clone();
+        game
     }
     pub async fn test_role_notice_includes_guide_in_same_message(&mut self) {
-        let mut game = self.game(HashMap::from([(1, ("占い師").to_string())]));
+        let mut game = self.game(HashMap::from([(1, "占い師".to_string())]));
         let mut cog = __XlateMock::new("MagicMock");
         {
             let __mock = ((cog).attr("get_wolves_names")).clone();
@@ -8899,7 +8905,7 @@ impl RoleNoticeTest {
         );
     }
     pub async fn test_hidden_role_is_not_leaked(&mut self) {
-        let mut game = self.game(HashMap::from([(1, ("入狼").to_string())]));
+        let mut game = self.game(HashMap::from([(1, "入狼".to_string())]));
         let mut cog = __XlateMock::new("MagicMock");
         {
             let __mock = ((cog).attr("get_wolves_names")).clone();
@@ -9276,8 +9282,24 @@ impl YandereTeamTest {
         }
         __errs
     }
-    pub fn assert_victory_embed<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `assert_victory_embed` has unannotated parameter `game`")
+    pub fn assert_victory_embed(
+        &mut self,
+        game: crate::core::game::jinrou::game::JinrouGame,
+        text: String,
+    ) {
+        for call in game.game_channel.send.await_args_list {
+            let mut view = call.kwargs.get("view");
+            if view.is_some() {
+                let mut panel = view_text(view);
+                if panel.contains("勝敗確定") && panel.contains(&text) {
+                    return;
+                }
+            }
+        }
+        __xlate_raise(
+            "AssertionError",
+            format!("{}", format!("勝敗確定パネルが見つかりません: {}", text)),
+        );
     }
     pub fn setUp(&mut self) {
         // from unittest.mock import patch (mapped)
@@ -9292,14 +9314,62 @@ impl YandereTeamTest {
                 })));
         };
     }
-    pub fn game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `game` has unannotated parameter `roles`")
+    pub fn game(
+        &mut self,
+        roles: HashMap<i64, String>,
+        alive: Option<HashSet<i64>>,
+    ) -> crate::core::game::jinrou::game::JinrouGame {
+        let mut game = crate::core::game::jinrou::game::JinrouGame::new();
+        let mut players = (roles)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|i| {
+                __XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&(i)).unwrap()),
+                    (
+                        "mention".to_string(),
+                        serde_json::to_value(&(format!("<@{}>", i))).unwrap(),
+                    ),
+                    (
+                        "display_name".to_string(),
+                        serde_json::to_value(&(format!("{}", i))).unwrap(),
+                    ),
+                ])
+            })
+            .collect::<Vec<_>>();
+        game.players = players.clone();
+        game.alive_players = players
+            .iter()
+            .filter(|p| alive.is_none() || alive.clone().unwrap().contains(&(**p).get_attr("id")))
+            .map(|p| (*p).clone())
+            .collect::<Vec<_>>();
+        game.roles = roles.clone();
+        game.is_running = true;
+        game.game_channel = __XlateNamespace::new(vec![
+            (
+                "send".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+            (
+                "guild".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(5)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+        ]);
+        game
     }
     // UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_guide.py:201:4)
     pub fn test_yandere_is_wolf_side(&mut self) {
         let mut game = self.game(
-            HashMap::from([(1, ("ヤンデレ").to_string()), (2, ("占い師").to_string())]),
-            (),
+            HashMap::from([(1, "ヤンデレ".to_string()), (2, "占い師".to_string())]),
+            { None },
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((crate::core::game::jinrou::common::_is_wolf_side(game, 1))),
@@ -9324,16 +9394,16 @@ impl YandereTeamTest {
     pub async fn test_parity_counts_yandere(&mut self) {
         let mut game = self.game(
             HashMap::from([
-                (1, ("人狼").to_string()),
-                (2, ("ヤンデレ").to_string()),
-                (3, ("占い師").to_string()),
-                (4, ("騎士").to_string()),
+                (1, "人狼".to_string()),
+                (2, "ヤンデレ".to_string()),
+                (3, "占い師".to_string()),
+                (4, "騎士".to_string()),
             ]),
-            (),
+            { None },
         );
         let mut cog = self.cog();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        self.assert_victory_embed(game, "人狼が支配した。人狼陣営の勝利です。");
+        self.assert_victory_embed(game, "人狼が支配した。人狼陣営の勝利です。".to_string());
         let mut winners = cog._record_wins.await_args.args[1 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -9342,16 +9412,16 @@ impl YandereTeamTest {
     pub async fn test_yandere_alone_does_not_keep_game_going(&mut self) {
         let mut game = self.game(
             HashMap::from([
-                (1, ("人狼").to_string()),
-                (2, ("ヤンデレ").to_string()),
-                (3, ("占い師").to_string()),
-                (4, ("騎士").to_string()),
+                (1, "人狼".to_string()),
+                (2, "ヤンデレ".to_string()),
+                (3, "占い師".to_string()),
+                (4, "騎士".to_string()),
             ]),
-            std::collections::HashSet::from([2, 3, 4]),
+            Some(std::collections::HashSet::from([2, 3, 4])),
         );
         let mut cog = self.cog();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        self.assert_victory_embed(game, "人狼全滅。村人陣営の勝利です。");
+        self.assert_victory_embed(game, "人狼全滅。村人陣営の勝利です。".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

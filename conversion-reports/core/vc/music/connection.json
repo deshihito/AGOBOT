@@ -2,16 +2,10 @@
  "source": "core/vc/music/connection.py",
  "from": "python",
  "to": "rust",
- "total": 152,
- "full": 102,
- "partial": 18,
+ "total": 197,
+ "full": 149,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/vc/music/connection.py:2:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED"
-  },
   {
    "src": "core/vc/music/connection.py:3:0",
    "node": "Import",
@@ -19,28 +13,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "core/vc/music/connection.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `string` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/connection.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shlex` has no Rust mapping"
-  },
-  {
    "src": "core/vc/music/connection.py:17:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `yt_dlp` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/connection.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `struct` has no Rust mapping"
   },
   {
    "src": "core/vc/music/connection.py:20:0",
@@ -65,12 +41,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `numpy` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/connection.py:27:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `wave` has no Rust mapping"
   },
   {
    "src": "core/vc/music/connection.py:28:0",
@@ -187,133 +157,22 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/music/connection.py:144:16",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/vc/music/connection.py:156:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically)"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/music/connection.py:1:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/connection.py:4:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/connection.py:5:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/connection.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:19:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:22:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:26:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/connection.py:36:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/vc/music/connection.py:38:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/music/connection.py:125:12",
+   "src": "core/vc/music/connection.py:145:26",
    "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
+   "rule": null,
+   "reason": "method `_acquire_music` has no rule"
+  },
+  {
+   "src": "core/vc/music/connection.py:157:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_acquire_music` has no rule"
+  },
+  {
+   "src": "core/vc/music/connection.py:157:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
   }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

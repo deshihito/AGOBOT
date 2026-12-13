@@ -5898,7 +5898,23 @@ impl FakeResponse {
 
 // UNIMPLEMENTED: function `walk` has unannotated parameter(s): view (tests/test_support_pager.py:34:0)
 
-// UNIMPLEMENTED: function `find_by_custom_id` has unannotated parameter(s): view (tests/test_support_pager.py:47:0)
+pub fn find_by_custom_id(
+    view: crate::core::support::panel_v2::PanelLayoutView,
+    custom_id: String,
+) -> Option<String> {
+    for item in walk(view) {
+        if {
+            let _ = &item;
+            ()
+        } == custom_id
+        {
+            return Some(item);
+        }
+    }
+    {
+        None
+    }
+}
 
 pub fn make_interaction(user_id: i64, guild_id: i64) -> __XlateNamespace {
     __XlateNamespace::new(vec![
@@ -5976,8 +5992,40 @@ impl StaleGenreShortcutTest {
         }
         __errs
     }
-    pub fn _view_for<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_view_for` has unannotated parameter `genre`")
+    pub fn _view_for(
+        &mut self,
+        genre: String,
+        value: String,
+    ) -> crate::core::support::panel::SupportPanelView {
+        SupportPanelView::new(
+            (),
+            (),
+            false,
+            serde_json::Value::Object(
+                vec![(
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("genre").to_string(),
+                                serde_json::to_value(&(genre)).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&(value)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            (),
+            (),
+        )
     }
     pub fn test_automation_shortcut_moves_to_notices(&mut self) {
         todo!(

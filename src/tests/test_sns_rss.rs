@@ -5890,11 +5890,11 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
+pub use crate::core::support::sns::get_sns_settings;
 pub use crate::core::support::sns::normalize_rss_url;
 pub use crate::core::support::sns::parse_generic_feed;
 pub use crate::core::support::sns::SnsError;
 pub use crate::core::support::sns::SNS_PLATFORMS;
-// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): get_sns_settings (tests/test_sns_rss.py:12:0)
 
 pub const RSS20: &[u8] = vec![
     60u8, 63u8, 120u8, 109u8, 108u8, 32u8, 118u8, 101u8, 114u8, 115u8, 105u8, 111u8, 110u8, 61u8,

@@ -2,9 +2,9 @@
  "source": "tests/test_exp_save.py",
  "from": "python",
  "to": "rust",
- "total": 513,
- "full": 451,
- "partial": 41,
+ "total": 586,
+ "full": 509,
+ "partial": 56,
  "unsupported": [
   {
    "src": "tests/test_exp_save.py:17:0",
@@ -19,28 +19,28 @@
    "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_exp_save.py:49:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_make_cog` has unannotated parameter(s): guilds"
+   "src": "tests/test_exp_save.py:50:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_exp_save.py:57:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_run_tick` has unannotated parameter `data`"
+   "src": "tests/test_exp_save.py:52:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
   },
   {
-   "src": "tests/test_exp_save.py:115:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_run_update` has unannotated parameter `data`"
+   "src": "tests/test_exp_save.py:60:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
-   "src": "tests/test_exp_save.py:181:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_make_store` has unannotated parameter `data`"
+   "src": "tests/test_exp_save.py:123:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_exp_save.py:193:8",
@@ -132,206 +132,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_exp_save.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_exp_save.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_exp_save.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_exp_save.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_exp_save.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_exp_save.py:12:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_exp_save.py:22:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_user` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_exp_save.py:30:4",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "tests/test_exp_save.py:34:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_exp_save.py:39:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:72:49",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:86:49",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:134:53",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:144:54",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:155:54",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:168:54",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_exp_save.py:224:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_exp_save.py:262:8",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_exp_save.py:262:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:265:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_exp_save.py:268:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -650,7 +650,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `difflib` has no Rust mapping (core/vc/karaoke/entry.py:9:0)
+// import difflib (unused stdlib erased)
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/karaoke/entry.py:10:0)
 
@@ -674,7 +674,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // project import `core.vc.voice_recv_patch` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/karaoke/entry.py:21:0)
+// project import `core.support.messages` resolved via crate::
 
 // project import `core.support.emojis` resolved via crate::
 
@@ -686,24 +686,24 @@ pub use crate::core::vc::karaoke::common::OPUS_SILENCE;
 pub use crate::core::vc::karaoke::common::RMS_SILENCE_THRESHOLD;
 pub use crate::core::vc::karaoke::common::SILENCE_THRESHOLD_SEC;
 pub use crate::core::vc::karaoke::common::VOSK_SAMPLE_RATE;
-// UNIMPLEMENTED: project import `core.vc.karaoke.common` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager, VOICE_NOT_JOINED, _partial, we (core/vc/karaoke/entry.py:28:0)
+// UNIMPLEMENTED: project import `core.vc.karaoke.common` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager, _partial, we (core/vc/karaoke/entry.py:28:0)
 
 pub use crate::core::vc::karaoke::dsp::clean_text;
 pub use crate::core::vc::karaoke::dsp::resample_48k_to_16k;
-// UNIMPLEMENTED: project import `core.vc.karaoke.dsp` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager, VOICE_NOT_JOINED (core/vc/karaoke/entry.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.karaoke.dsp` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager (core/vc/karaoke/entry.py:29:0)
 
 pub use crate::core::vc::karaoke::restore::RestoreMixin;
-// UNIMPLEMENTED: project import `core.vc.karaoke.restore` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager, VOICE_NOT_JOINED (core/vc/karaoke/entry.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.karaoke.restore` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager (core/vc/karaoke/entry.py:30:0)
 
 pub use crate::core::vc::karaoke::session::SessionMixin;
-// UNIMPLEMENTED: project import `core.vc.karaoke.session` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager, VOICE_NOT_JOINED (core/vc/karaoke/entry.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.karaoke.session` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager (core/vc/karaoke/entry.py:31:0)
 
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::legacy::Responder;
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 pub use crate::core::vc::voice_session::VoiceBusy;
-// UNIMPLEMENTED: project import `core.vc.karaoke.sink` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager, VOICE_NOT_JOINED, KaraokeSink (core/vc/karaoke/entry.py:32:0)
+// UNIMPLEMENTED: project import `core.vc.karaoke.sink` has unresolved symbol(s): annotations, asyncio, json, logging, os, threading, time, re, SequenceMatcher, np, aiohttp, discord, commands, voice_recv, ensure_model, get_manager, KaraokeSink (core/vc/karaoke/entry.py:32:0)
 
 pub use crate::core::support::panel_v2::as_embed_v2;
 

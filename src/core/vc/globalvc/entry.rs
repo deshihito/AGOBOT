@@ -636,7 +636,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `array` has no Rust mapping (core/vc/globalvc/entry.py:2:0)
+// import array (unused stdlib erased)
 
 // import asyncio (mapped)
 
@@ -676,7 +676,6 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::support::messages::voice_connection_failed;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/globalvc/entry.py:21:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/entry.py:22:0)
 
@@ -728,7 +727,6 @@ pub use crate::core::vc::globalvc::rooms::_WEBHOOK_BANNED_WORDS;
 pub use crate::core::vc::globalvc::themes::pool_for;
 pub use crate::core::vc::globalvc::themes::theme_day;
 pub use crate::core::vc::globalvc::themes::theme_for;
-// UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOLS (core/vc/globalvc/entry.py:34:0)
 
 pub use crate::core::vc::globalvc::lang::effective_filter_lang;
 pub use crate::core::vc::globalvc::lang::locale_label;

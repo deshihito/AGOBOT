@@ -175,8 +175,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -287,17 +287,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -448,12 +448,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8935,25 +8935,45 @@ impl RotationCoherenceTest {
         }
         __errs
     }
-    pub fn _make_src<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_make_src` has unannotated parameter `state`")
+    pub fn _make_src(
+        &mut self,
+        state: &Value,
+    ) -> crate::core::vc::music::spatial::PythonSpatialAudioSource {
+        // UNIMPLEMENTED: import `struct` has no Rust mapping (tests/test_spatial_measured.py:116:8)
+        // import sys (mapped)
+        // UNIMPLEMENTED: import `types` has runtime use (_types) and is not erased (tests/test_spatial_measured.py:118:8)
+        _sys.modules
+            .setdefault("yt_dlp", _types.ModuleType("yt_dlp"));
+        // project import `core.vc.music` resolved via crate::
+        #[derive(Clone, Debug, serde::Serialize)]
+        pub struct _FakeSource {}
+        impl _FakeSource {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
+            // UNIMPLEMENTED: return type of `read` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:124:12)
+            pub fn cleanup(&self) {}
+        }
+        crate::core::vc::music::spatial::PythonSpatialAudioSource::new(_FakeSource(), state)
     }
     pub fn test_band_angles_stay_coherent(&mut self) {
         // import math (mapped)
-        let mut src = self._make_src(serde_json::Value::Object(
-            vec![
-                (
-                    ("eq").to_string(),
-                    serde_json::to_value(&("spatial")).unwrap(),
-                ),
-                (
-                    ("volume").to_string(),
-                    serde_json::to_value(&(1.0)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut src = self._make_src(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("eq").to_string(),
+                        serde_json::to_value(&("spatial")).unwrap(),
+                    ),
+                    (
+                        ("volume").to_string(),
+                        serde_json::to_value(&(1.0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut max_spread = 0.0;
         let mut seen = vec![];
         for _ in 0..600 {
@@ -9013,24 +9033,26 @@ impl RotationCoherenceTest {
         );
     }
     pub fn test_band_angles_zero_when_off(&mut self) {
-        let mut src = self._make_src(serde_json::Value::Object(
-            vec![
-                (
-                    ("eq").to_string(),
-                    serde_json::to_value(&("spatial")).unwrap(),
-                ),
-                (
-                    ("volume").to_string(),
-                    serde_json::to_value(&(1.0)).unwrap(),
-                ),
-                (
-                    ("spatial_rot_mode").to_string(),
-                    serde_json::to_value(&("off")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut src = self._make_src(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("eq").to_string(),
+                        serde_json::to_value(&("spatial")).unwrap(),
+                    ),
+                    (
+                        ("volume").to_string(),
+                        serde_json::to_value(&(1.0)).unwrap(),
+                    ),
+                    (
+                        ("spatial_rot_mode").to_string(),
+                        serde_json::to_value(&("off")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         src.read();
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -9162,9 +9184,7 @@ impl SpatialPanelFixesTest {
         }
         __errs
     }
-    pub fn _make_view<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_make_view` has unannotated parameter `state`")
-    }
+    // UNIMPLEMENTED: return type of `_make_view` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:209:4)
     pub fn test_select_defaults_follow_state(&mut self) {
         let mut state = serde_json::Value::Object(
             vec![
@@ -9184,7 +9204,7 @@ impl SpatialPanelFixesTest {
             .into_iter()
             .collect(),
         );
-        let (mut view, mut _spatial) = self._make_view(state);
+        let (mut view, mut _spatial) = self._make_view(&(state));
         for (select, expected) in (
             (view.select_reverb, "0.75".to_string()),
             (view.select_distance, "8.0".to_string()),
@@ -9206,8 +9226,8 @@ impl SpatialPanelFixesTest {
                 .into_iter()
                 .collect(),
         );
-        let (mut view, mut spatial) = self._make_view(state);
-        let mut order = vec![];
+        let (mut view, mut spatial) = self._make_view(&(state));
+        let mut order: Vec<String> = Vec::new();
         let mut interaction = __XlateMock::new("MagicMock");
         {
             let __mock = ((interaction).attr("response")).clone();
@@ -9238,8 +9258,20 @@ impl SpatialPanelFixesTest {
             __mock
         };
         (view.toggle_spatial.callback(interaction)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (order)
+                    .iter()
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("defer").to_string()),
+                __XlatePyVal::Str(("apply").to_string()),
+                __XlatePyVal::Str(("update").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -9301,29 +9333,29 @@ impl LiveModeTest {
         }
         __errs
     }
-    pub fn _make_src<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_make_src` has unannotated parameter `state`")
-    }
+    // UNIMPLEMENTED: return type of `_make_src` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:268:4)
     pub fn test_live_band_angles(&mut self) {
         // import math (mapped)
-        let (mut src, mut _spatial) = self._make_src(serde_json::Value::Object(
-            vec![
-                (
-                    ("eq").to_string(),
-                    serde_json::to_value(&("spatial")).unwrap(),
-                ),
-                (
-                    ("volume").to_string(),
-                    serde_json::to_value(&(1.0)).unwrap(),
-                ),
-                (
-                    ("spatial_rot_mode").to_string(),
-                    serde_json::to_value(&("live")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut src, mut _spatial) = self._make_src(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("eq").to_string(),
+                        serde_json::to_value(&("spatial")).unwrap(),
+                    ),
+                    (
+                        ("volume").to_string(),
+                        serde_json::to_value(&(1.0)).unwrap(),
+                    ),
+                    (
+                        ("spatial_rot_mode").to_string(),
+                        serde_json::to_value(&("live")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut vocal_angles = vec![];
         for _ in 0..400 {
             src.read();
@@ -9340,20 +9372,22 @@ impl LiveModeTest {
         );
     }
     pub fn test_wfs_tap_tables(&mut self) {
-        let (mut _src, mut spatial) = self._make_src(serde_json::Value::Object(
-            vec![
-                (
-                    ("eq").to_string(),
-                    serde_json::to_value(&("spatial")).unwrap(),
-                ),
-                (
-                    ("volume").to_string(),
-                    serde_json::to_value(&(1.0)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut _src, mut spatial) = self._make_src(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("eq").to_string(),
+                        serde_json::to_value(&("spatial")).unwrap(),
+                    ),
+                    (
+                        ("volume").to_string(),
+                        serde_json::to_value(&(1.0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         for table in (spatial._LIVE_TAPS_NARROW, spatial._LIVE_TAPS_WIDE) {
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
             let mut offsets = table
@@ -9376,28 +9410,30 @@ impl LiveModeTest {
     }
     pub fn test_live_mode_renders(&mut self) {
         // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_spatial_measured.py:315:8)
-        let (mut src, mut _spatial) = self._make_src(serde_json::Value::Object(
-            vec![
-                (
-                    ("eq").to_string(),
-                    serde_json::to_value(&("spatial")).unwrap(),
-                ),
-                (
-                    ("volume").to_string(),
-                    serde_json::to_value(&(1.0)).unwrap(),
-                ),
-                (
-                    ("spatial_rot_mode").to_string(),
-                    serde_json::to_value(&("live")).unwrap(),
-                ),
-                (
-                    ("spatial_room_size").to_string(),
-                    serde_json::to_value(&(0.3)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut src, mut _spatial) = self._make_src(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("eq").to_string(),
+                        serde_json::to_value(&("spatial")).unwrap(),
+                    ),
+                    (
+                        ("volume").to_string(),
+                        serde_json::to_value(&(1.0)).unwrap(),
+                    ),
+                    (
+                        ("spatial_rot_mode").to_string(),
+                        serde_json::to_value(&("live")).unwrap(),
+                    ),
+                    (
+                        ("spatial_room_size").to_string(),
+                        serde_json::to_value(&(0.3)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut frame = _np.frombuffer(src.read());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

@@ -5996,7 +5996,9 @@ impl IconUnificationTest {
     pub fn test_voice_not_joined_uses_failed_icon(&mut self) {
         __xlate_assert_true(
             __xlate_py_method(
-                __XlatePyVal::Str((messages.VOICE_NOT_JOINED).to_string()),
+                __XlatePyVal::Str(
+                    (crate::core::support::messages::__data_VOICE_NOT_JOINED()).to_string(),
+                ),
                 "startswith",
                 vec![__XlatePyVal::Str((FAILED).to_string())],
             ),

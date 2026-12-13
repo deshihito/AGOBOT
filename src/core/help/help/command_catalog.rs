@@ -1962,6 +1962,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2312,6 +2315,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -3254,7 +3287,11 @@ pub fn _clean_description(mut text: Option<String>) -> String {
         .trim()
         .to_string(),
     );
-    if ("…".to_string(), "...".to_string()).contains(&text.clone().unwrap()) {
+    if {
+        let __in_lhs = text.clone().unwrap();
+        let __in_t = ("…".to_string(), "...".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         "".to_string()
     } else {
         text.clone().unwrap()
@@ -3991,7 +4028,7 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
 }
 
 pub fn validate_catalog(catalog: &Value) -> Vec<String> {
-    let mut problems: Vec<String> = Vec::new();
+    let mut problems = vec![];
     // UNIMPLEMENTED: function `expect` has unannotated parameter(s): condition, message (core/help/help/command_catalog.py:361:4)
     expect(
         {
@@ -4053,7 +4090,7 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<String>> {
                                 problems
-                                    .push(("generated_at が ISO 8601 ではありません").to_string());
+                                    .push("generated_at が ISO 8601 ではありません".to_string());
                                 None
                             },
                         ));

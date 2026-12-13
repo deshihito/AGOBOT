@@ -750,8 +750,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -862,17 +862,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1023,12 +1023,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1645,6 +1645,80 @@ impl __XlateTempFile {
                 __xlate_os_error(&__e, &__p)
             }
         }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -9291,13 +9365,13 @@ impl HistoryStoreTest {
         __arg2: __T2,
         __arg3: __T3,
     ) {
-        todo!("UNIMPLEMENTED: method `_play` has unannotated parameter `user`")
+        todo!("UNIMPLEMENTED: method `_play` has unannotated parameter `title`")
     }
     pub fn test_record_play_aggregates(&mut self) {
-        self._play(1, "k1", (), 1000.0);
-        self._play(1, "k1", (), 1001.0);
-        self._play(1, "k2", (), 1000.0);
-        self._play(2, "k1", (), 1000.0);
+        self._play(1, "k1".to_string(), (), 1000.0);
+        self._play(1, "k1".to_string(), (), 1001.0);
+        self._play(1, "k2".to_string(), (), 1000.0);
+        self._play(2, "k1".to_string(), (), 1000.0);
         let mut tracks = self.store.user_tracks(1);
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -9356,7 +9430,7 @@ impl HistoryStoreTest {
         );
     }
     pub fn test_record_outcome(&mut self) {
-        self._play(1, "k1", (), 1000.0);
+        self._play(1, "k1".to_string(), (), 1000.0);
         self.store.record_outcome(1, "k1".to_string(), true);
         self.store.record_outcome(1, "k1".to_string(), false);
         self.store.record_outcome(1, "missing".to_string(), true);
@@ -9422,10 +9496,10 @@ impl HistoryStoreTest {
         );
     }
     pub fn test_all_tracks_aggregates_across_users(&mut self) {
-        self._play(1, "k1", (), 1000.0);
-        self._play(1, "k1", (), 1000.0);
-        self._play(2, "k1", (), 1000.0);
-        self._play(2, "k2", (), 1000.0);
+        self._play(1, "k1".to_string(), (), 1000.0);
+        self._play(1, "k1".to_string(), (), 1000.0);
+        self._play(2, "k1".to_string(), (), 1000.0);
+        self._play(2, "k2".to_string(), (), 1000.0);
         let mut merged = self
             .store
             .all_tracks()
@@ -9468,7 +9542,7 @@ impl HistoryStoreTest {
         );
     }
     pub fn test_clear_user(&mut self) {
-        self._play(1, "k1", (), 1000.0);
+        self._play(1, "k1".to_string(), (), 1000.0);
         __xlate_assert_true(
             __XlatePyVal::Bool((self.store.clear_user(1))),
             self.__base.long_message,
@@ -9492,7 +9566,7 @@ impl HistoryStoreTest {
         );
     }
     pub fn test_persistence_roundtrip(&mut self) {
-        self._play(7, "k1", (), 1000.0);
+        self._play(7, "k1".to_string(), (), 1000.0);
         self.store.flush();
         let mut loaded =
             crate::core::vc::music::history::MusicHistoryStore::new(self.path, 5, 10.0);
@@ -9918,8 +9992,18 @@ impl AutoplayRefillTest {
         }
         self.tmp.cleanup();
     }
-    pub fn _seed_history<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_seed_history` has unannotated parameter `user_id`")
+    pub fn _seed_history(&mut self, user_id: i64, key: String) {
+        crate::core::vc::music::history::get_store().record_play(
+            user_id,
+            format!("src:https://youtube.com/watch?v={}", key),
+            format!("https://youtube.com/watch?v={}", key),
+            Some(key),
+            { None },
+            Some("youtube".to_string()),
+            true,
+            (),
+            { None },
+        );
     }
     pub async fn test_refill_from_member_history(&mut self) {
         self._seed_history(10, "song1".to_string());
@@ -10091,8 +10175,15 @@ impl SnapshotAutoplayTest {
         }
         __errs
     }
-    pub fn _cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `state`")
+    pub fn _cog(&mut self, state: &Value) -> crate::core::vc::music::restore::RestoreMixin {
+        let mut cog = crate::core::vc::music::restore::RestoreMixin::__xlate_placeholder();
+        cog.states = HashMap::from([(1, state)]);
+        cog.voice_sessions =
+            __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
+        cog.default_volume = 1.0;
+        cog.default_speed = 1.0;
+        cog.default_eq = "flat";
+        cog
     }
     pub fn _state(&mut self, overrides: HashMap<String, Value>) -> Value {
         let mut state = serde_json::Value::Object(vec![(("queue").to_string(), { let _ = (todo!("UNIMPLEMENTED: `asyncio.Queue()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null }), (("current_track").to_string(), serde_json::to_value(&(())).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(false)).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("current_yt_page_url").to_string(), serde_json::to_value(&(())).unwrap()), (("panel_message").to_string(), serde_json::to_value(&(())).unwrap()), (("autoplay_enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect());
@@ -10112,7 +10203,7 @@ impl SnapshotAutoplayTest {
     pub fn test_idle_without_autoplay_has_no_snapshot(&mut self) {
         {
             let __v = match &(self
-                ._cog(self._state(HashMap::new()))
+                ._cog(&(self._state(HashMap::new())))
                 ._serialize_music_state(1))
             {
                 Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
@@ -10129,10 +10220,12 @@ impl SnapshotAutoplayTest {
     }
     pub fn test_idle_with_autoplay_keeps_snapshot_with_flag(&mut self) {
         let mut snapshot = self
-            ._cog(self._state(HashMap::from([(
-                "autoplay_enabled".to_string(),
-                serde_json::to_value(&(true)).unwrap(),
-            )])))
+            ._cog(
+                &(self._state(HashMap::from([(
+                    "autoplay_enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]))),
+            )
             ._serialize_music_state(1);
         {
             let __v = match &(snapshot) {
@@ -10206,8 +10299,48 @@ impl AutoplayPanelRowTest {
         }
         __errs
     }
-    pub fn _fake_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_fake_cog` has unannotated parameter `enabled`")
+    pub fn _fake_cog(&mut self, enabled: bool) -> __XlateNamespace {
+        let mut state = serde_json::Value::Object(
+            vec![
+                (("speed").to_string(), serde_json::to_value(&(1.0)).unwrap()),
+                (
+                    ("volume").to_string(),
+                    serde_json::to_value(&(0.5)).unwrap(),
+                ),
+                (
+                    ("eq").to_string(),
+                    serde_json::to_value(&("default")).unwrap(),
+                ),
+                (
+                    ("custom_eq_filter").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (
+                    ("loop_mode").to_string(),
+                    serde_json::to_value(&("off")).unwrap(),
+                ),
+                (
+                    ("shuffle_enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("is_paused").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("current_track").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (("queue").to_string(), serde_json::to_value(&(())).unwrap()),
+                (
+                    ("autoplay_enabled").to_string(),
+                    serde_json::to_value(&(enabled)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        __XlateNamespace::new(vec![("get_state".to_string(), serde_json::Value::Null)])
     }
     pub fn test_layout_has_autoplay_toggle_row_at_end(&mut self) {
         let mut layout = build_music_panel_layout(self._fake_cog(false), 1, "panel text", ());

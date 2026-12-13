@@ -3417,7 +3417,10 @@ impl WordWolfRankingTest {
         }
     }
     pub async fn test_villagers_all_win(&mut self) {
-        (self.cog.end_game(self.channel, "villager_win", ())).await;
+        (self
+            .cog
+            .end_game(self.channel, "villager_win".to_string(), ()))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 ((crate::core::game::hub::party_ranking::shared().top(
@@ -3445,7 +3448,7 @@ impl WordWolfRankingTest {
         );
     }
     pub async fn test_wolf_wins_alone(&mut self) {
-        (self.cog.end_game(self.channel, "wolf_win", ())).await;
+        (self.cog.end_game(self.channel, "wolf_win".to_string(), ())).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 ((crate::core::game::hub::party_ranking::shared().top(

@@ -7239,15 +7239,7 @@ impl MusicActivityApiTest {
     pub fn tearDown(&mut self) {
         keep_alive._bot = ();
     }
-    pub fn post_signed<__T0, __T1, __T2, __T3>(
-        &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `post_signed` has unannotated parameter `payload`")
-    }
+    // UNIMPLEMENTED: return type of `post_signed` cannot be determined uniquely from its return statements (tests/test_music_activity_api.py:103:4)
     pub fn valid_payload(&mut self) -> Value {
         serde_json::Value::Object(
             vec![
@@ -7271,9 +7263,9 @@ impl MusicActivityApiTest {
     }
     pub fn test_hmac_authorized_state_contains_only_video_metadata(&mut self) {
         let mut response = self.post_signed(
-            self.valid_payload(),
+            &(self.valid_payload()),
             (),
-            "/internal/activity/music-state",
+            Some("/internal/activity/music-state".to_string()),
             (),
         );
         todo!(
@@ -7302,9 +7294,9 @@ impl MusicActivityApiTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         response = self.post_signed(
-            self.valid_payload(),
+            &(self.valid_payload()),
             (),
-            "/internal/coder/run",
+            Some("/internal/coder/run".to_string()),
             "/internal/activity/music-state".to_string(),
         );
         todo!(
@@ -7326,9 +7318,9 @@ impl MusicActivityApiTest {
     pub fn test_only_members_in_the_same_voice_channel_can_read(&mut self) {
         self.bot.guild.get_member = |_user_id| ();
         let mut response = self.post_signed(
-            self.valid_payload(),
+            &(self.valid_payload()),
             (),
-            "/internal/activity/music-state",
+            Some("/internal/activity/music-state".to_string()),
             (),
         );
         todo!(
@@ -7338,7 +7330,12 @@ impl MusicActivityApiTest {
     pub fn test_invalid_identifiers_are_rejected(&mut self) {
         let mut payload = self.valid_payload();
         payload["channel_id"] = serde_json::to_value(&("not-a-snowflake")).unwrap();
-        let mut response = self.post_signed(payload, (), "/internal/activity/music-state", ());
+        let mut response = self.post_signed(
+            &(payload),
+            (),
+            Some("/internal/activity/music-state".to_string()),
+            (),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -2,34 +2,10 @@
  "source": "core/game/rta/settings.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 58,
- "partial": 15,
+ "total": 89,
+ "full": 55,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/game/rta/settings.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `socket` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/settings.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `struct` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/settings.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `concurrent.futures` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/settings.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `statistics` has no Rust mapping"
-  },
   {
    "src": "core/game/rta/settings.py:13:0",
    "node": "Import",
@@ -82,7 +58,13 @@
    "src": "core/game/rta/settings.py:44:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `_cache_get` cannot be determined uniquely from its return statements"
+   "reason": "function `_cache_get` has unannotated parameter(s): cache"
+  },
+  {
+   "src": "core/game/rta/settings.py:56:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_cache_put` has unannotated parameter(s): cache, value"
   },
   {
    "src": "core/game/rta/settings.py:62:16",
@@ -118,19 +100,19 @@
    "src": "core/game/rta/settings.py:123:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_rta_ranking_rows` has unannotated parameter(s): guild_id"
+   "reason": "return type of `_rta_ranking_rows` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/rta/settings.py:151:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_rta_me_embed` has unannotated parameter(s): guild_id, user_id, user_name"
+   "reason": "function `_rta_me_embed` has unannotated parameter(s): user_id, user_name"
   },
   {
    "src": "core/game/rta/settings.py:197:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_rta_board` has unannotated parameter(s): guild_id, user_id, user_name"
+   "reason": "function `build_rta_board` has unannotated parameter(s): user_id, user_name"
   },
   {
    "src": "core/game/rta/settings.py:244:4",
@@ -144,104 +126,5 @@
    "rule": "py-fn-def",
    "reason": "function `bumprta_command` has unannotated parameter(s): interaction"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/rta/settings.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/settings.py:14:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/rta/settings.py:15:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/rta/settings.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/game/rta/settings.py:27:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/rta/settings.py:56:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_cache_put` inferred from same-module call sites/defaults: cache: Value, gid: String, value: bool"
-  },
-  {
-   "src": "core/game/rta/settings.py:59:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_enabled_cached` inferred from same-module call sites/defaults: guild_id: i64"
-  },
-  {
-   "src": "core/game/rta/settings.py:59:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_enabled_cached` inferred as `bool`"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -749,8 +749,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -861,17 +861,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1022,12 +1022,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9414,13 +9414,14 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog (tests/test_money_panel.py:34:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_money_panel.py:35:0)
+pub use crate::core::general::items::cog::ItemsCog;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog (tests/test_money_panel.py:36:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CATEGORIES, MoneyPanelCog, MoneyPanelView, status_embed (tests/test_money_panel.py:37:0)
+pub use crate::core::general::money_panel::cog::status_embed;
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog, MoneyPanelView (tests/test_money_panel.py:37:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_money_panel.py:38:0)
+pub use crate::core::general::workshop::cog::WorkshopCog;
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
@@ -9676,12 +9677,14 @@ pub fn _build(tmp: String, wallet: _FakeWallet) -> __XlateNamespace {
                 ),
                 (
                     ("ItemsCog").to_string(),
-                    serde_json::to_value(&(ItemsCog::new(bot, item_store))).unwrap(),
+                    serde_json::to_value(&(ItemsCog::new(bot, Some(item_store)))).unwrap(),
                 ),
                 (
                     ("WorkshopCog").to_string(),
-                    serde_json::to_value(&(WorkshopCog::new(bot, workshop_store, item_store)))
-                        .unwrap(),
+                    serde_json::to_value(
+                        &(WorkshopCog::new(bot, Some(workshop_store), Some(item_store))),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("CirculationCog").to_string(),
@@ -9926,7 +9929,7 @@ impl StatusAggregationTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = status_embed(status, false);
+        let mut embed = status_embed(&(status), false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9980,7 +9983,7 @@ impl ViewStructureTest {
         let tmp = __td_2.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
-        for (value, _label) in CATEGORIES {
+        for (value, _label) in crate::core::general::money_panel::cog::__data_CATEGORIES() {
             view.category = value.clone();
             view.refresh();
             __xlate_assert_cmp(
@@ -10022,7 +10025,7 @@ impl ViewStructureTest {
                 __xlate_py_builtin(
                     "len",
                     vec![__XlatePyVal::List(
-                        (CATEGORIES)
+                        (crate::core::general::money_panel::cog::__data_CATEGORIES())
                             .iter()
                             .map(|__pyv_7| {
                                 let __pyt_8 = (__pyv_7);

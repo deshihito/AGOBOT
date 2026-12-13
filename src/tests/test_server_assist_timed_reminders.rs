@@ -147,8 +147,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -259,17 +259,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -420,12 +420,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1194,6 +1194,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1544,6 +1547,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -9899,18 +9932,54 @@ impl ReminderTest {
             }
         };
     }
-    pub async fn _add<__T0, __T1, __T2, __T3>(
+    pub async fn _add(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
+        reminder_id: String,
+        due_at: __XlateDatetime,
+        message: String,
+        user_id: i64,
     ) {
-        todo!("UNIMPLEMENTED: method `_add` has unannotated parameter `reminder_id`")
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::timed::KEY,
+            HashMap::from([(
+                "reminders".to_string(),
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![
+                            (
+                                ("id").to_string(),
+                                serde_json::to_value(&(reminder_id)).unwrap(),
+                            ),
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&(user_id)).unwrap(),
+                            ),
+                            (
+                                ("channel_id").to_string(),
+                                serde_json::to_value(&(100)).unwrap(),
+                            ),
+                            (
+                                ("message").to_string(),
+                                serde_json::to_value(&(message)).unwrap(),
+                            ),
+                            (
+                                ("due_at").to_string(),
+                                serde_json::to_value(&(due_at.isoformat())).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap(),
+            )]),
+        ))
+        .await;
     }
     pub async fn test_due_reminder_is_sent_with_mention_and_removed(&mut self) {
         (self._add(
-            "a",
+            "a".to_string(),
             ((__data_NOW()) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))),
             "会議".to_string(),
             42,
@@ -9945,7 +10014,7 @@ impl ReminderTest {
     }
     pub async fn test_future_reminder_is_kept(&mut self) {
         (self._add(
-            "b",
+            "b".to_string(),
             ((__data_NOW()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))),
             "会議".to_string(),
             42,
@@ -9976,7 +10045,7 @@ impl ReminderTest {
     }
     pub async fn test_stale_reminder_is_dropped_without_sending(&mut self) {
         (self._add(
-            "c",
+            "c".to_string(),
             ((__data_NOW()) - (__XlateTimedelta::from_parts(8, 0, 0, 0, 0, 0, 0))),
             "会議".to_string(),
             42,

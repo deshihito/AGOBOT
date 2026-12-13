@@ -6395,8 +6395,20 @@ impl Base {
             .to_string_lossy()
             .into_owned();
     }
-    pub fn store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `store` has unannotated parameter `client`")
+    pub fn store(
+        &mut self,
+        client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>,
+        namespace: String,
+    ) -> crate::core::support::storage::KVStore {
+        KVStore::new(
+            namespace,
+            client,
+            serde_json::to_value(&(self.path)).unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )
     }
     // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
 }
@@ -7282,8 +7294,20 @@ impl RemoteTest {
             .to_string_lossy()
             .into_owned();
     }
-    pub fn store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `store` has unannotated parameter `client`")
+    pub fn store(
+        &mut self,
+        client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>,
+        namespace: String,
+    ) -> crate::core::support::storage::KVStore {
+        KVStore::new(
+            namespace,
+            client,
+            serde_json::to_value(&(self.path)).unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )
     }
     // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
 }
@@ -7650,8 +7674,20 @@ impl FallbackTest {
             .to_string_lossy()
             .into_owned();
     }
-    pub fn store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `store` has unannotated parameter `client`")
+    pub fn store(
+        &mut self,
+        client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>,
+        namespace: String,
+    ) -> crate::core::support::storage::KVStore {
+        KVStore::new(
+            namespace,
+            client,
+            serde_json::to_value(&(self.path)).unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )
     }
     // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
 }
@@ -7798,8 +7834,20 @@ impl RemoteOnlyTest {
         }
         __errs
     }
-    pub fn store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `store` has unannotated parameter `client`")
+    pub fn store(
+        &mut self,
+        client: crate::tests::fake_kv_supabase::FakeKVSupabase,
+        namespace: String,
+    ) -> crate::core::support::storage::KVStore {
+        KVStore::new(
+            namespace,
+            client,
+            serde_json::to_value(&(self.path)).unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (true) { 1.0 } else { 0.0 }),
+        )
     }
     pub async fn test_round_trip_without_local_file(&mut self) {
         let mut db = FakeKVSupabase::new(
@@ -8216,8 +8264,20 @@ impl RemoteOnlyTest {
             .to_string_lossy()
             .into_owned();
     }
-    pub fn __xlate_super_Base_store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `store` has unannotated parameter `client`")
+    pub fn __xlate_super_Base_store(
+        &mut self,
+        client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>,
+        namespace: String,
+    ) -> crate::core::support::storage::KVStore {
+        KVStore::new(
+            namespace,
+            client,
+            serde_json::to_value(&(self.path)).unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )
     }
     // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
 }

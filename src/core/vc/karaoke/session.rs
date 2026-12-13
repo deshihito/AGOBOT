@@ -273,7 +273,6 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::support::messages::not_running;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/karaoke/session.py:21:0)
 
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;

@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 305,
- "full": 236,
+ "full": 237,
  "partial": 25,
  "unsupported": [
-  {
-   "src": "core/vc/hub.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shlex` has no Rust mapping"
-  },
   {
    "src": "core/vc/hub.py:21:0",
    "node": "Import",
@@ -34,7 +28,7 @@
    "src": "core/vc/hub.py:26:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS, VOICE_ACTIONS_BY_GENRE"
+   "reason": "project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS"
   },
   {
    "src": "core/vc/hub.py:27:0",
@@ -270,163 +264,5 @@
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/hub.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/hub.py:13:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/hub.py:14:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/hub.py:15:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/hub.py:16:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/hub.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/vc/hub.py:30:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/hub.py:34:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/hub.py:39:9",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/vc/hub.py:41:9",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/vc/hub.py:73:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_try_load_cog` inferred as `Option<Value>`"
-  },
-  {
-   "src": "core/vc/hub.py:87:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/hub.py:82:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/hub.py:84:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/hub.py:88:15",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "get_cog returns registration metadata, not the typed cog instance"
-  },
-  {
-   "src": "core/vc/hub.py:273:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

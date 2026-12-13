@@ -1908,6 +1908,27 @@ pub fn __data_FORMAT_WEIGHTS() -> &'static Vec<i64> {
     DATA.get_or_init(|| (55, 15, 25, 5))
 }
 
+pub fn __data_FORMAT_RANK_WEIGHTS() -> &'static HashMap<String, Vec<i64>> {
+    static DATA: std::sync::OnceLock<HashMap<String, Vec<i64>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        HashMap::from([
+            ("normal".to_string(), __data_RANK_WEIGHTS()),
+            (
+                "luxury".to_string(),
+                (22, 22, 18, 22, 5, 6, 2, 2, 1, 0, 0, 0),
+            ),
+            (
+                "spicy".to_string(),
+                (4, 8, 10, 16, 8, 12, 6, 16, 7, 5, 4, 4),
+            ),
+            (
+                "gaming".to_string(),
+                (18, 20, 16, 22, 6, 8, 3, 4, 1, 1, 0, 1),
+            ),
+        ])
+    })
+}
+
 pub fn __data_ITEMS() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -3329,7 +3350,7 @@ pub fn pick_format(rng: __XlateRandom) -> String {
 }
 
 pub fn pick_rank(rng: __XlateRandom, fmt: String) -> String {
-    let mut weights = FORMAT_RANK_WEIGHTS
+    let mut weights = __data_FORMAT_RANK_WEIGHTS()
         .get(&fmt)
         .cloned()
         .unwrap_or(__data_RANK_WEIGHTS());
@@ -3407,33 +3428,4 @@ pub fn seeded_rng(guild_id: i64, user_id: i64, day: String) -> __XlateRandom {
     random.Random(format!("omikuji-v1:{}:{}:{}", guild_id, user_id, day))
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FORMAT_RANK_WEIGHTS: HashMap<String, Vec<i64>> = HashMap::from([
-            ("normal".to_string(), __data_RANK_WEIGHTS()),
-            (
-                "luxury".to_string(),
-                (22, 22, 18, 22, 5, 6, 2, 2, 1, 0, 0, 0),
-            ),
-            (
-                "spicy".to_string(),
-                (4, 8, 10, 16, 8, 12, 6, 16, 7, 5, 4, 4),
-            ),
-            (
-                "gaming".to_string(),
-                (18, 20, 16, 22, 6, 8, 3, 4, 1, 1, 0, 1),
-            ),
-        ]);
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

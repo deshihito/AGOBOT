@@ -151,8 +151,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -263,17 +263,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -424,12 +424,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9244,15 +9244,48 @@ impl PollTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("受付中").to_string()),
+            __xlate_py_attr(
+                match &(embed.footer) {
+                    Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                    None => __XlatePyVal::Null,
+                },
+                "text",
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1つ選択").to_string()),
+            __xlate_py_attr(
+                match &(embed.footer) {
+                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
+                    None => __XlatePyVal::Null,
+                },
+                "text",
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut closed = crate::core::support::server_assist::features::polls::build_embed(
             &(entry(HashMap::from([(
                 "status".to_string(),
                 serde_json::Value::String(("closed").to_string()),
             )]))),
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("締め切り").to_string()),
+            __xlate_py_attr(
+                match &(closed.footer) {
+                    Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                    None => __XlatePyVal::Null,
+                },
+                "text",
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_modal_posts_and_stores_poll(&mut self) {
         (crate::core::support::server_assist::update_settings(
@@ -10504,8 +10537,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_17| match (__pyv_17) {
-                        Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                    .map(|__pyv_26| match (__pyv_26) {
+                        Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10518,8 +10551,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_21| match (__pyv_21) {
-                        Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
+                    .map(|__pyv_30| match (__pyv_30) {
+                        Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10532,8 +10565,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_25| match (__pyv_25) {
-                        Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
+                    .map(|__pyv_34| match (__pyv_34) {
+                        Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10546,8 +10579,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_29| match (__pyv_29) {
-                        Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
+                    .map(|__pyv_38| match (__pyv_38) {
+                        Some(__pyv_39) => __XlatePyVal::Str((__pyv_39).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),

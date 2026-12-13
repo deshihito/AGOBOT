@@ -884,6 +884,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1234,6 +1237,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -6850,7 +6883,7 @@ impl ThemePoolsTest {
     pub fn test_all_locales_have_full_pool(&mut self) {
         __xlate_assert_eq(
             __xlate_py_set_of(__XlatePyVal::Dict(
-                (themes.THEME_POOLS)
+                (crate::core::vc::globalvc::themes::__data_THEME_POOLS())
                     .iter()
                     .map(|(__pyk_6, __pyv_7)| {
                         (
@@ -6879,7 +6912,7 @@ impl ThemePoolsTest {
             self.__base.long_message,
             None,
         );
-        for (code, pool) in themes.THEME_POOLS.iter() {
+        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter() {
             __xlate_assert_eq(
                 __xlate_py_builtin(
                     "len",
@@ -7024,7 +7057,7 @@ impl ThemeForLangTest {
                 None => __xlate_raise("ValueError", "value is not in list".to_string()),
             }
         };
-        for (code, pool) in themes.THEME_POOLS.iter() {
+        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter() {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
                     (crate::core::vc::globalvc::themes::theme_for(
@@ -7093,7 +7126,7 @@ impl ThemeForLangTest {
         );
     }
     pub fn test_rotation_cycles_each_language_pool(&mut self) {
-        for (code, pool) in themes.THEME_POOLS.iter() {
+        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter() {
             let mut seen = (0..((pool).len() as i64))
                 .collect::<Vec<i64>>()
                 .iter()
@@ -7225,13 +7258,37 @@ impl RotateByRoomLanguageTest {
         };
         self.tmp.cleanup();
     }
-    pub fn _add_auto_room<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_add_auto_room` has unannotated parameter `name`")
+    pub fn _add_auto_room(&mut self, name: String, language: String) {
+        {
+            let __k = name;
+            let __v = RoomConfig::new(
+                name,
+                1,
+                1,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                true,
+                false,
+                language,
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
     }
     pub fn test_rotate_uses_room_language(&mut self) {
-        self._add_auto_room("en-room", "en");
-        self._add_auto_room("ko-room", "ko");
-        self._add_auto_room("legacy-room", "");
+        self._add_auto_room("en-room".to_string(), "en".to_string());
+        self._add_auto_room("ko-room".to_string(), "ko".to_string());
+        self._add_auto_room("legacy-room".to_string(), "".to_string());
         crate::core::vc::globalvc::rooms::rotate_room_themes({ None });
         __xlate_assert_in(
             __XlatePyVal::Str(
@@ -7246,8 +7303,7 @@ impl RotateByRoomLanguageTest {
                     .to_string(),
             ),
             __XlatePyVal::List(
-                (themes
-                    .THEME_POOLS
+                (crate::core::vc::globalvc::themes::__data_THEME_POOLS()
                     .get("en")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
                     .clone())
@@ -7271,8 +7327,7 @@ impl RotateByRoomLanguageTest {
                     .to_string(),
             ),
             __XlatePyVal::List(
-                (themes
-                    .THEME_POOLS
+                (crate::core::vc::globalvc::themes::__data_THEME_POOLS()
                     .get("ko")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko")))
                     .clone())

@@ -2324,6 +2324,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2674,6 +2677,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8492,7 +8525,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_items.py:26:0)
+pub use crate::core::general::items::cog::ItemsCog;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog (tests/test_items.py:27:0)
 
@@ -8563,7 +8596,11 @@ impl DefinitionTest {
         __errs
     }
     pub fn test_all_definitions_are_complete_and_implemented(&mut self) {
-        for (item_id, definition) in items.ITEM_DEFS.as_object().unwrap().iter() {
+        for (item_id, definition) in crate::core::general::items::items::__data_ITEM_DEFS()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
             __xlate_assert_true(
                 __xlate_py_subscript(
                     __xlate_py_from_json((definition)),
@@ -8736,7 +8773,7 @@ impl DefinitionTest {
         } {
             __xlate_assert_in(
                 __XlatePyVal::Str((item_id).to_string()),
-                __xlate_py_from_json(&(items.ITEM_DEFS)),
+                __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                 self.__base.long_message,
                 None,
             );
@@ -8744,7 +8781,7 @@ impl DefinitionTest {
         __xlate_assert_false(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("reinforced_alloy").to_string()),
                 ),
                 __XlatePyVal::Str(("purchasable").to_string()),
@@ -8755,7 +8792,7 @@ impl DefinitionTest {
         __xlate_assert_false(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("mystery_crystal").to_string()),
                 ),
                 __XlatePyVal::Str(("purchasable").to_string()),
@@ -8766,7 +8803,7 @@ impl DefinitionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("fee_pass").to_string()),
                 ),
                 __XlatePyVal::Str(("effect").to_string()),
@@ -8780,7 +8817,7 @@ impl DefinitionTest {
         {
             let __v = __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("gold_scrap").to_string()),
                 ),
                 __XlatePyVal::Str(("sell_price").to_string()),
@@ -8829,7 +8866,7 @@ impl DefinitionTest {
                         __xlate_py_from_json(&(row)),
                         __XlatePyVal::Str(("item").to_string()),
                     ),
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     self.__base.long_message,
                     None,
                 );
@@ -8850,7 +8887,9 @@ impl DefinitionTest {
                 __xlate_assert_true(
                     __xlate_py_subscript(
                         __xlate_py_subscript(
-                            __xlate_py_from_json(&(items.ITEM_DEFS)),
+                            __xlate_py_from_json(
+                                &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                            ),
                             __xlate_py_subscript(
                                 __xlate_py_from_json(&(row)),
                                 __XlatePyVal::Str(("item").to_string()),
@@ -9435,7 +9474,7 @@ impl ShopFlowTest {
         tmp: String,
         balances: HashMap<String, i64>,
     ) -> (
-        crate::cogs::general::ItemsCog,
+        crate::core::general::items::cog::ItemsCog,
         _FakeWallet,
         crate::core::general::items::items::ItemStore,
     ) {
@@ -9449,7 +9488,7 @@ impl ShopFlowTest {
             .into_iter()
             .collect(),
         ));
-        (ItemsCog::new(bot, store), wallet, store)
+        (ItemsCog::new(bot, Some(store)), wallet, store)
     }
     pub fn test_buy_moves_coins_and_items_together(&mut self) {
         let __td_28 = __XlateTempDir::new(None, None, None, false, true);
@@ -9574,7 +9613,7 @@ impl ShopFlowTest {
             ),
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("gold_scrap").to_string()),
                 ),
                 __XlatePyVal::Str(("sell_price").to_string()),
@@ -9619,7 +9658,9 @@ impl ShopFlowTest {
                 "//",
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_from_json(&(items.ITEM_DEFS)),
+                        __xlate_py_from_json(
+                            &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                        ),
                         __XlatePyVal::Str(("scrap").to_string()),
                     ),
                     __XlatePyVal::Str(("price").to_string()),
@@ -9703,7 +9744,7 @@ impl FeePassMarketTest {
                 .into_iter()
                 .collect(),
             )),
-            item_store,
+            Some(item_store),
         );
         let mut bot = _FakeBot::new(
             &(serde_json::Value::Object(
@@ -9869,7 +9910,9 @@ impl BoxTest {
             __xlate_assert_true(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_from_json(&(items.ITEM_DEFS)),
+                        __xlate_py_from_json(
+                            &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                        ),
                         __XlatePyVal::Str((item_id).to_string()),
                     ),
                     __XlatePyVal::Str(("box_drop").to_string()),

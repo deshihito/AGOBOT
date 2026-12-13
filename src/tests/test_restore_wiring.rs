@@ -7356,7 +7356,23 @@ impl RestoreWiringTest {
             .clone()
             .iter()
         {
-            if crate::core::game::hub::game_restore::GAME_IDS.contains(&label) {
+            if {
+                let __in_lhs = label;
+                let __in_t = crate::core::game::hub::game_restore::GAME_IDS;
+                __in_t.0 == __in_lhs
+                    || __in_t.1 == __in_lhs
+                    || __in_t.2 == __in_lhs
+                    || __in_t.3 == __in_lhs
+                    || __in_t.4 == __in_lhs
+                    || __in_t.5 == __in_lhs
+                    || __in_t.6 == __in_lhs
+                    || __in_t.7 == __in_lhs
+                    || __in_t.8 == __in_lhs
+                    || __in_t.9 == __in_lhs
+                    || __in_t.10 == __in_lhs
+                    || __in_t.11 == __in_lhs
+                    || __in_t.12 == __in_lhs
+            } {
                 continue;
             }
             for cog_name in names {

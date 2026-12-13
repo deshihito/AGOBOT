@@ -809,6 +809,16 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2386,7 +2396,32 @@ pub const GAME_ID: &str = "chess";
 
 // UNIMPLEMENTED: function `record_win` has unannotated parameter(s): g (core/game/chess/cog.py:24:0)
 
-// UNIMPLEMENTED: function `record_draw` has unannotated parameter(s): g (core/game/chess/cog.py:44:0)
+pub async fn record_draw(g: ChessGame) -> String {
+    if g.mode.as_str() == "cpu" {
+        return "".to_string();
+    }
+    let mut white = __get(&g.players, "white");
+    let mut black = __get(&g.players, "black");
+    if __xlate_value_compare("is", &(white).clone(), &{
+        let _ = (());
+        serde_json::Value::Null
+    }) || __xlate_value_compare("is", &(black).clone(), &{
+        let _ = (());
+        serde_json::Value::Null
+    }) {
+        return "".to_string();
+    }
+    let mut result = crate::core::game::hub::elo::record_draw_safely(
+        g.guild_id,
+        GAME_ID.to_string(),
+        white.id,
+        black.id,
+    );
+    if !((result).as_ref().is_some_and(|__x| __truthy(__x))) {
+        return "".to_string();
+    }
+    crate::core::game::hub::elo::format_draw_line(white, black, Some(result.clone().unwrap()))
+}
 
 pub const COLOR: i64 = 7294519;
 
@@ -2598,7 +2633,22 @@ pub const PIECE_VALUES: &[(&str, i64)] = &[
 
 // UNIMPLEMENTED: function `move_label` has unannotated parameter(s): index (core/game/chess/cog.py:355:0)
 
-// UNIMPLEMENTED: function `turn_description` has unannotated parameter(s): g (core/game/chess/cog.py:359:0)
+pub fn turn_description(g: ChessGame) -> String {
+    let mut side_name = if g.turn.as_str() == "white" {
+        "白"
+    } else {
+        "黒"
+    };
+    let mut desc = format!(
+        "{} さんの番（{}）。駒を選んでください。",
+        g.current_user().mention,
+        side_name
+    );
+    if in_check(g.board, g.turn) {
+        desc.push_str("\n王手です。");
+    }
+    desc
+}
 
 // UNIMPLEMENTED: function `build_sprites` has unannotated parameter(s): sheet (core/game/chess/cog.py:367:0)
 
@@ -2736,13 +2786,13 @@ impl Chess {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `_redraw_stage` has unannotated parameter(s): interaction, g, labels, stage, page (core/game/chess/cog.py:475:4)
-    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, labels, value (core/game/chess/cog.py:487:4)
+    // UNIMPLEMENTED: function `_redraw_stage` has unannotated parameter(s): labels (core/game/chess/cog.py:475:4)
+    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): labels, value (core/game/chess/cog.py:487:4)
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/chess/cog.py:517:4)
-    // UNIMPLEMENTED: function `show_turn` has unannotated parameter(s): channel, g (core/game/chess/cog.py:558:4)
-    // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, g (core/game/chess/cog.py:574:4)
-    // UNIMPLEMENTED: function `run_cpu_game` has unannotated parameter(s): channel, g (core/game/chess/cog.py:585:4)
-    // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel, g (core/game/chess/cog.py:589:4)
+    // UNIMPLEMENTED: function `show_turn` has unannotated parameter(s): channel (core/game/chess/cog.py:558:4)
+    // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/game/chess/cog.py:574:4)
+    // UNIMPLEMENTED: function `run_cpu_game` has unannotated parameter(s): channel (core/game/chess/cog.py:585:4)
+    // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel (core/game/chess/cog.py:589:4)
     pub fn _save_snapshot(&self, g: ChessGame) {
         if g.phase.as_str() != "playing" {
             return;
@@ -2944,7 +2994,7 @@ impl Chess {
         crate::core::game::hub::game_restore::flush_store();
     }
     // UNIMPLEMENTED: function `_restore_session` has unannotated parameter(s): channel_id, entry (core/game/chess/cog.py:673:4)
-    // UNIMPLEMENTED: function `_run_restored_session` has unannotated parameter(s): channel, g (core/game/chess/cog.py:718:4)
+    // UNIMPLEMENTED: function `_run_restored_session` has unannotated parameter(s): channel (core/game/chess/cog.py:718:4)
 }
 
 pub async fn setup(bot: __XlateBot) {

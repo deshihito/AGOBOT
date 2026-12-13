@@ -172,21 +172,21 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateChoice {
-    name: String,
-    value: serde_json::Value,
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
 }
 impl __XlateChoice {
-    fn new(name: String, value: serde_json::Value) -> Self {
+    pub fn new(name: String, value: serde_json::Value) -> Self {
         Self { name, value }
     }
-    fn to_dict(&self) -> serde_json::Value {
+    pub fn to_dict(&self) -> serde_json::Value {
         serde_json::json!({ "name": self.name, "value": self.value })
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -297,17 +297,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -458,12 +458,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -764,6 +764,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1115,6 +1118,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -10792,11 +10825,40 @@ impl ResolveNotifyChannelTest {
         }
         __errs
     }
-    pub fn make_guild<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `make_guild` has unannotated parameter `channels`")
+    pub fn make_guild(
+        &mut self,
+        mut channels: Option<HashMap<i64, __XlateNamespace>>,
+        system_channel: String,
+    ) -> __XlateNamespace {
+        channels = {
+            let __v = (channels).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "system_channel".to_string(),
+                serde_json::to_value(&(system_channel)).unwrap(),
+            ),
+            (
+                "me".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(99)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            ("get_channel".to_string(), serde_json::Value::Null),
+        ])
     }
     pub fn test_unset_uses_system_channel(&mut self) {
-        let mut guild = self.make_guild((), "SYSTEM".to_string());
+        let mut guild = self.make_guild({ None }, "SYSTEM".to_string());
         __xlate_assert_eq(
             {
                 let _ = (_resolve_notify_channel(
@@ -10834,15 +10896,12 @@ impl ResolveNotifyChannelTest {
             ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
             ("permissions_for".to_string(), serde_json::Value::Null),
         ]);
-        let mut guild = self.make_guild(HashMap::from([(777, custom)]), "SYSTEM".to_string());
+        let mut guild = self.make_guild(Some(HashMap::from([(777, custom)])), "SYSTEM".to_string());
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_missing_channel_falls_back_to_system(&mut self) {
-        let mut guild = self.make_guild(
-            serde_json::Value::Object(vec![].into_iter().collect()),
-            "SYSTEM".to_string(),
-        );
+        let mut guild = self.make_guild(Some(HashMap::new()), "SYSTEM".to_string());
         __xlate_assert_eq(
             {
                 let _ = (_resolve_notify_channel(
@@ -10868,7 +10927,7 @@ impl ResolveNotifyChannelTest {
             ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
             ("permissions_for".to_string(), serde_json::Value::Null),
         ]);
-        let mut guild = self.make_guild(HashMap::from([(777, custom)]), "SYSTEM".to_string());
+        let mut guild = self.make_guild(Some(HashMap::from([(777, custom)])), "SYSTEM".to_string());
         __xlate_assert_eq(
             {
                 let _ = (_resolve_notify_channel(
@@ -10890,7 +10949,7 @@ impl ResolveNotifyChannelTest {
         );
     }
     pub fn test_no_destination_returns_none(&mut self) {
-        let mut guild = self.make_guild((), ());
+        let mut guild = self.make_guild({ None }, ());
         {
             let __v = {
                 let _ = (_resolve_notify_channel(
@@ -11357,14 +11416,110 @@ impl SettingsPanelTest {
         }
         __errs
     }
-    pub fn make_view<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_view` has unannotated parameter `settings`")
+    pub fn make_view(
+        &mut self,
+        settings: &Value,
+    ) -> crate::core::game::sokunuke_rta::cog::SokunukeSettingsView {
+        self.store = Some(
+            serde_json::to_value(
+                &(use_store(
+                    self,
+                    FakeStore::new(serde_json::Value::Object(
+                        vec![(
+                            ("1").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    (__data_SECTION()).to_string(),
+                                    (serde_json::to_value(
+                                        &({
+                                            let __v = (settings).clone();
+                                            if __truthy(&(__v)) {
+                                                (__v).clone()
+                                            } else {
+                                                serde_json::Value::Object(
+                                                    vec![].into_iter().collect(),
+                                                )
+                                            }
+                                        }),
+                                    )
+                                    .unwrap_or(serde_json::Value::Null))
+                                    .clone(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )),
+            )
+            .unwrap(),
+        );
+        self.cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
+        self.custom = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<#777>")).unwrap(),
+            ),
+            ("permissions_for".to_string(), serde_json::Value::Null),
+        ]);
+        let mut guild = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "system_channel".to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                "me".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(99)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            ("get_channel".to_string(), serde_json::Value::Null),
+        ]);
+        SokunukeSettingsView(
+            self.cog,
+            guild,
+            serde_json::to_value(
+                &({
+                    let __v = (settings).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                }),
+            )
+            .unwrap_or(serde_json::Value::Null),
+        )
     }
-    pub fn button<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `button` has unannotated parameter `view`")
+    pub fn button(
+        &mut self,
+        view: crate::core::game::sokunuke_rta::cog::SokunukeSettingsView,
+        label: String,
+    ) -> __XlateUiItem {
+        for child in view.clone().get_children() {
+            if (child).get_label() == label {
+                return child;
+            }
+        }
+        __xlate_raise(
+            "AssertionError",
+            format!("{}", format!("button not found: {}", label)),
+        );
     }
     pub fn test_layout_and_defaults(&mut self) {
-        let mut view = self.make_view(());
+        let mut view = self.make_view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut labels = view
             .clone()
             .get_children()
@@ -11507,9 +11662,12 @@ impl SettingsPanelTest {
         );
     }
     pub async fn test_toggle_measurement_saves_and_refreshes(&mut self) {
-        let mut view = self.make_view(());
+        let mut view = self.make_view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut interaction = fake_panel_interaction();
-        (self.button(view, "計測をオフにする").callback(interaction)).await;
+        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -11522,27 +11680,36 @@ impl SettingsPanelTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(self
+                .button(view, "計測をオンにする".to_string())
+                .get_label())
+            {
+                Some(__pyv_81) => __XlatePyVal::Str((__pyv_81).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("計測をオンにする").to_string()),
+            self.__base.long_message,
+            None,
         );
         interaction
             .get_attr("edit_original_response")
             .assert_awaited();
     }
     pub async fn test_toggle_vc_saves(&mut self) {
-        let mut view = self.make_view(());
+        let mut view = self.make_view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut interaction = fake_panel_interaction();
-        (self
-            .button(view, "VC自動参加をオフにする")
-            .callback(interaction))
-        .await;
+        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("VC自動参加: **オフ**").to_string()),
             match &(view.embed().description) {
-                Some(__pyv_81) => __XlatePyVal::Str((__pyv_81).to_string()),
+                Some(__pyv_83) => __XlatePyVal::Str((__pyv_83).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -11550,7 +11717,10 @@ impl SettingsPanelTest {
         );
     }
     pub async fn test_channel_select_saves_destination(&mut self) {
-        let mut view = self.make_view(());
+        let mut view = self.make_view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut select = __xlate_index(&view.clone().get_children(), 2 as i64);
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_sokunuke_rta_improvements.py:452:8)
         let mut interaction = fake_panel_interaction();
@@ -11561,7 +11731,7 @@ impl SettingsPanelTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("記録の送信先: <#777>").to_string()),
             match &(view.embed().description) {
-                Some(__pyv_83) => __XlatePyVal::Str((__pyv_83).to_string()),
+                Some(__pyv_85) => __XlatePyVal::Str((__pyv_85).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -11576,18 +11746,20 @@ impl SettingsPanelTest {
         );
     }
     pub async fn test_reset_clears_destination(&mut self) {
-        let mut view = self.make_view(serde_json::Value::Object(
-            vec![(
-                ("notify_channel_id").to_string(),
-                serde_json::to_value(&(777)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut view = self.make_view(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("notify_channel_id").to_string(),
+                    serde_json::to_value(&(777)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("記録の送信先: <#777>").to_string()),
             match &(view.embed().description) {
-                Some(__pyv_85) => __XlatePyVal::Str((__pyv_85).to_string()),
+                Some(__pyv_87) => __XlatePyVal::Str((__pyv_87).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -11601,7 +11773,7 @@ impl SettingsPanelTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("記録の送信先: システムチャンネル").to_string()),
             match &(view.embed().description) {
-                Some(__pyv_87) => __XlatePyVal::Str((__pyv_87).to_string()),
+                Some(__pyv_89) => __XlatePyVal::Str((__pyv_89).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -11609,7 +11781,10 @@ impl SettingsPanelTest {
         );
     }
     pub async fn test_interaction_check_requires_manage_guild(&mut self) {
-        let mut view = self.make_view(());
+        let mut view = self.make_view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut allowed = fake_panel_interaction();
         __xlate_assert_true(
             __XlatePyVal::Bool(((view.interaction_check(allowed)).await)),
@@ -11634,7 +11809,10 @@ impl SettingsPanelTest {
         );
     }
     pub async fn test_settings_action_opens_panel(&mut self) {
-        self.make_view(());
+        self.make_view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut interaction = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -11676,7 +11854,10 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_legacy_actions_still_work(&mut self) {
-        self.make_view(());
+        self.make_view({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut interaction = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (

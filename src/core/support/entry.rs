@@ -806,7 +806,7 @@ pub use crate::core::support::worldbox::link_panel::WorldBoxLinkSupportMixin;
 // import html (mapped)
 
 pub use crate::core::support::common::_support_actions;
-// UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): _support_int (core/support/entry.py:52:0)
+pub use crate::core::support::common::_support_int;
 
 pub use crate::core::support::quest::_quest_feed_url;
 pub use crate::core::support::quest::_quest_from_discord;

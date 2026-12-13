@@ -1692,7 +1692,11 @@ pub fn render_miq_card_png(
     let mut stat_font = _miq_load_font(font_path, 24);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    if ("super".to_string(), "ultra".to_string()).contains(&frame_key) {
+    if {
+        let __in_lhs = frame_key;
+        let __in_t = ("super".to_string(), "ultra".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         let mut fx = _miq_rng(shown_text, "card-rare-fx".to_string());
         let mut fx_layer =
             todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");

@@ -704,8 +704,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -816,17 +816,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -977,12 +977,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -3474,31 +3474,7 @@ impl FlashMentalArithmetic {
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/flash/cog.py:35:2)
     // UNIMPLEMENTED: function `play` has unannotated parameter(s): interaction (core/game/flash/cog.py:39:2)
-    pub fn _record_line(
-        &self,
-        user_id: i64,
-        count: i64,
-        interval: f64,
-        digits: i64,
-        correct: bool,
-    ) -> String {
-        let mut entry = crate::core::game::hub::game_records::record_flash_safely(
-            user_id, count, digits, interval, correct,
-        );
-        if entry.is_none() {
-            return "".to_string();
-        }
-        format!(
-            "{}{}",
-            "\n",
-            crate::core::game::hub::game_records::format_flash_line(
-                &(entry.clone().unwrap()),
-                count,
-                digits,
-                interval
-            )
-        )
-    }
+    // UNIMPLEMENTED: function `_record_line` has unannotated parameter(s): user_id (core/game/flash/cog.py:104:2)
 }
 
 pub async fn setup(bot: __XlateBot) {

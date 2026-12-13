@@ -8483,12 +8483,14 @@ impl MatchFlowTest {
                     r#match.start_round();
                 } else if r#match.phase.as_str() == "play" {
                     r#match.play_hand(r#match.current, cpu_choose_play(r#match, r#match.current));
-                } else if (
-                    "choose_hand_capture".to_string(),
-                    "choose_draw_capture".to_string(),
-                )
-                    .contains(&r#match.phase)
-                {
+                } else if {
+                    let __in_lhs = r#match.phase;
+                    let __in_t = (
+                        "choose_hand_capture".to_string(),
+                        "choose_draw_capture".to_string(),
+                    );
+                    __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+                } {
                     r#match.choose_capture(
                         r#match.current,
                         cpu_choose_capture(
@@ -8728,28 +8730,29 @@ impl MatchFlowTest {
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month")))
                         .clone(),
                     &month,
-                ) && !(hand_card, field_card).contains(&i)
-                    && __xlate_value_compare(
-                        "not-in",
-                        &serde_json::to_value(&(i)).unwrap(),
-                        &(r#match.hands)
-                            .get((1) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
-                    )
-                    && __xlate_value_compare(
-                        "not-in",
-                        &serde_json::to_value(&(i)).unwrap(),
-                        &(r#match.hands)
-                            .get((2) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
-                    )
-                {
+                ) && !{
+                    let __in_lhs = i;
+                    let __in_t = (hand_card, field_card);
+                    __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+                } && __xlate_value_compare(
+                    "not-in",
+                    &serde_json::to_value(&(i)).unwrap(),
+                    &(r#match.hands)
+                        .get((1) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                ) && __xlate_value_compare(
+                    "not-in",
+                    &serde_json::to_value(&(i)).unwrap(),
+                    &(r#match.hands)
+                        .get((2) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                ) {
                     Some(i)
                 } else {
                     None

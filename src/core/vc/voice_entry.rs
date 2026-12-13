@@ -1118,7 +1118,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/voice_entry.py:13:0)
+// import shlex (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1161,7 +1161,7 @@ pub use crate::core::vc::common::COGS;
 pub use crate::core::vc::common::GVC_ROOM_FORMS;
 pub use crate::core::vc::common::LAZY_EXTENSIONS;
 pub use crate::core::vc::common::VOICE_GENRES;
-// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, GVC_ROOM_ACTIONS (core/vc/voice_entry.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS (core/vc/voice_entry.py:30:0)
 
 pub use crate::core::vc::hub::VoiceHub;
 // UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal (core/vc/voice_entry.py:31:0)

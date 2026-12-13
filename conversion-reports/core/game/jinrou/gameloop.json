@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/gameloop.py",
  "from": "python",
  "to": "rust",
- "total": 158,
- "full": 103,
- "partial": 28,
+ "total": 303,
+ "full": 259,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/game/jinrou/gameloop.py:22:0",
@@ -25,16 +25,70 @@
    "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): NightActionView, RoleCheckView"
   },
   {
-   "src": "core/game/jinrou/gameloop.py:32:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_start_game_loop` has unannotated parameter(s): channel"
+   "src": "core/game/jinrou/gameloop.py:35:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:40:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assign_roles` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:55:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RoleCheckView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:67:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_member` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:69:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:75:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_member` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:77:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:83:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_member` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:85:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/gameloop.py:89:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
    "src": "core/game/jinrou/gameloop.py:134:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `run_discussion` has unannotated parameter(s): game, seconds, title"
+   "reason": "function `run_discussion` has unannotated parameter(s): game"
   },
   {
    "src": "core/game/jinrou/gameloop.py:172:4",
@@ -49,106 +103,10 @@
    "reason": "function `process_night_results` has unannotated parameter(s): game"
   },
   {
-   "src": "core/game/jinrou/gameloop.py:438:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:438:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:440:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_check_koumorimuni_win` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:441:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:441:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_record_team_win` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:442:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:442:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_process_elo_ratings` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:446:8",
+   "src": "core/game/jinrou/gameloop.py:433:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `is_wolf_side` has unannotated parameter(s): p_id"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:449:54",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_wolf_side` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:450:59",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `is_wolf_side` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:453:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:453:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:455:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_check_koumorimuni_win` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:456:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:456:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_record_team_win` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:457:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:457:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_process_elo_ratings` has no rule"
+   "reason": "function `check_victory` has unannotated parameter(s): game"
   },
   {
    "src": "core/game/jinrou/gameloop.py:472:0",
@@ -157,120 +115,10 @@
    "reason": "function `resume_game_loop` has unannotated parameter(s): cog, game, channel, boundary"
   },
   {
-   "src": "core/game/jinrou/gameloop.py:527:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `restore_jinrou_sessions` has unannotated parameter(s): cog"
-  },
-  {
    "src": "core/game/jinrou/gameloop.py:541:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_restore_jinrou_session` has unannotated parameter(s): cog, channel_id, entry"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/jinrou/gameloop.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:7:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:11:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:12:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:28:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:433:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `check_victory` inferred from same-module call sites/defaults: game: __XlateNamespace"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:433:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `check_victory` inferred as `bool`"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:436:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:449:20",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:450:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

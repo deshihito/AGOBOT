@@ -2,8 +2,8 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 216,
- "full": 182,
+ "total": 218,
+ "full": 185,
  "partial": 18,
  "unsupported": [
   {
@@ -95,117 +95,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `coro` has no rule"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:159:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_loop_silent_death.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:35:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `failing_store` inferred as `__XlateMock`"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:65:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_cog` inferred as `SnsSupportMixin`"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:66:14",
-   "node": "Call",
-   "rule": "py-class-new",
-   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:67:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:79:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_cog` inferred as `QuestSupportMixin`"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:80:14",
-   "node": "Call",
-   "rule": "py-class-new",
-   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:81:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:111:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:151:8",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `ok` inferred as `i64`"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:18:0",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:20:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:21:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

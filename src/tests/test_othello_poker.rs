@@ -6531,11 +6531,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `game_fakes` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): OthelloGame, OthelloMoveView, labelled_moves, play_move (tests/test_othello_poker.py:11:0)
+pub use crate::core::game::othello::cog::OthelloGame;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): OthelloMoveView, labelled_moves, play_move (tests/test_othello_poker.py:11:0)
 
 // UNIMPLEMENTED: project import `core.game.othello.cog` has unresolved symbol(s): BLACK, WHITE, legal_moves, new_board, render_board_image (tests/test_othello_poker.py:12:0)
 
-// UNIMPLEMENTED: project import `core.game.poker.cog` has unresolved symbol(s): evaluate (tests/test_othello_poker.py:13:0)
+pub use crate::core::game::poker::cog::evaluate;
 
 // PIL import (subset mapped)
 
@@ -6769,7 +6770,13 @@ impl OthelloSelectTest {
         __errs
     }
     pub async fn test_select_places_the_corresponding_legal_move(&mut self) {
-        let mut game = OthelloGame::new(1, 1, 1, "human", 5);
+        let mut game = OthelloGame::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            "human".to_string(),
+            5,
+        );
         let mut black = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -6831,7 +6838,13 @@ impl OthelloSelectTest {
         );
     }
     pub async fn test_other_players_cannot_use_select(&mut self) {
-        let mut game = OthelloGame::new(1, 1, 1, "human", 5);
+        let mut game = OthelloGame::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            "human".to_string(),
+            5,
+        );
         let mut black = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -6884,7 +6897,13 @@ impl OthelloSelectTest {
         );
     }
     pub async fn test_stale_select_during_cpu_turn_is_rejected_without_exception(&mut self) {
-        let mut game = OthelloGame::new(1, 1, 1, "cpu", 5);
+        let mut game = OthelloGame::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            "cpu".to_string(),
+            5,
+        );
         let mut black = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -6991,7 +7010,7 @@ impl PokerTest {
         ];
         let mut ranked = hands
             .iter()
-            .map(|hand| (evaluate((*hand))).0)
+            .map(|hand| (evaluate(&(serde_json::to_value(&(*hand)).unwrap()))).0)
             .collect::<Vec<_>>();
         __xlate_assert_cmp(
             __xlate_py_subscript(
@@ -7041,13 +7060,18 @@ impl PokerTest {
         );
     }
     pub fn test_wheel_straight_flush(&mut self) {
-        let (mut score, mut name) = evaluate(vec![
-            "A♠".to_string(),
-            "2♠".to_string(),
-            "3♠".to_string(),
-            "4♠".to_string(),
-            "5♠".to_string(),
-        ]);
+        let (mut score, mut name) = evaluate(
+            &(serde_json::to_value(
+                &(vec![
+                    serde_json::Value::String(("A♠").to_string()),
+                    serde_json::Value::String(("2♠").to_string()),
+                    serde_json::Value::String(("3♠").to_string()),
+                    serde_json::Value::String(("4♠").to_string()),
+                    serde_json::Value::String(("5♠").to_string()),
+                ]),
+            )
+            .unwrap()),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((name).to_string()),
             __XlatePyVal::Str(("ストレートフラッシュ").to_string()),

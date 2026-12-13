@@ -163,8 +163,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -275,17 +275,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -436,12 +436,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1999,6 +1999,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2349,6 +2352,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -10388,8 +10421,9 @@ impl ListenerTest {
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
     }
-    pub async fn _dispatch<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_dispatch` has unannotated parameter `message`")
+    pub async fn _dispatch(&mut self, message: __XlateNamespace, enabled: bool) {
+        // project import `core.support` resolved via crate::
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_person_analysis.py:145:8)
     }
     pub async fn test_records_reply_and_histogram_in_jst(&mut self) {
         (self._dispatch(make_message(), true)).await;
@@ -11485,8 +11519,34 @@ impl ViewTest {
         }
         __errs
     }
-    pub fn _make_view<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_make_view` has unannotated parameter `enabled`")
+    pub fn _make_view(
+        &mut self,
+        enabled: bool,
+        is_admin: bool,
+    ) -> crate::core::support::person_analysis::cog::PersonAnalysisView {
+        let mut cog = __XlateNamespace::new(vec![
+            ("bot".to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                "store".to_string(),
+                serde_json::to_value(
+                    &(crate::core::support::person_analysis::store::PersonGraphStore::new(
+                        std::path::PathBuf::from(__xlate_mkdtemp_args(None, None, None))
+                            .join("person_analysis.json"),
+                        100,
+                        300.0,
+                    )),
+                )
+                .unwrap(),
+            ),
+        ]);
+        PersonAnalysisView::new(
+            cog,
+            1,
+            serde_json::to_value(&(42)).unwrap(),
+            42,
+            ((enabled) as i64),
+            is_admin,
+        )
     }
     pub async fn test_off_view_has_toggle_for_admin_only(&mut self) {
         let mut admin_view = self._make_view(false, true);
@@ -11669,8 +11729,17 @@ impl ViewTest {
             None,
         );
         let mut embed = view.embed();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(
+                match &(embed.image) {
+                    Some(__pyv_118) => __xlate_py_from_json((__pyv_118)),
+                    None => __XlatePyVal::Null,
+                },
+                "url",
+            ),
+            __XlatePyVal::Str(("attachment://person_analysis.png").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

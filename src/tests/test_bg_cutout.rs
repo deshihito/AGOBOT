@@ -7557,18 +7557,30 @@ impl PollerTest {
             serde_json::to_value(&(self.channel)).unwrap(),
         ));
     }
-    pub fn _install_kv<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_install_kv` has unannotated parameter `records`")
+    pub fn _install_kv(&mut self, records: &Value) -> _FakeKv {
+        let mut kv = _FakeKv::new(records.clone());
+        crate::core::general::bg_cutout::set_kv_factory(|namespace| kv);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::bg_cutout::BG_CUTOUT_RESULTS_NAMESPACE).to_string(),
+            ),
+            __XlatePyVal::Str(("bgcut_results").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        kv
     }
     pub fn tearDown(&mut self) {
         crate::core::general::bg_cutout::set_kv_factory(());
     }
     pub async fn test_posts_result_and_deletes_record(&mut self) {
-        let mut kv = self._install_kv(serde_json::Value::Object(
-            vec![(("job1").to_string(), (_record(HashMap::new())).clone())]
-                .into_iter()
-                .collect(),
-        ));
+        let mut kv = self._install_kv(
+            &(serde_json::Value::Object(
+                vec![(("job1").to_string(), (_record(HashMap::new())).clone())]
+                    .into_iter()
+                    .collect(),
+            )),
+        );
         (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __xlate_py_builtin(
@@ -7674,18 +7686,20 @@ impl PollerTest {
         );
     }
     pub async fn test_broken_base64_record_is_dropped_without_posting(&mut self) {
-        let mut kv = self._install_kv(serde_json::Value::Object(
-            vec![(
-                ("job1").to_string(),
-                (_record(HashMap::from([(
-                    "data_b64".to_string(),
-                    serde_json::Value::String(("!!!").to_string()),
-                )])))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut kv = self._install_kv(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("job1").to_string(),
+                    (_record(HashMap::from([(
+                        "data_b64".to_string(),
+                        serde_json::Value::String(("!!!").to_string()),
+                    )])))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -7736,11 +7750,13 @@ impl PollerTest {
             __xlate_raise("RuntimeError", format!("{}", "discord down"));
         }
         self.channel.send = failing_send;
-        let mut kv = self._install_kv(serde_json::Value::Object(
-            vec![(("job1").to_string(), (_record(HashMap::new())).clone())]
-                .into_iter()
-                .collect(),
-        ));
+        let mut kv = self._install_kv(
+            &(serde_json::Value::Object(
+                vec![(("job1").to_string(), (_record(HashMap::new())).clone())]
+                    .into_iter()
+                    .collect(),
+            )),
+        );
         (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(

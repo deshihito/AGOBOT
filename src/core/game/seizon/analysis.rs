@@ -15,6 +15,8 @@
 //! - 集計は純関数（``average_hourly_profile``）。描画も bytes を返す純関数で、
 //!   フォントは盤面画像と同じリポジトリ同梱 font.ttf 基盤を使う。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -148,6 +150,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 
 #[derive(Clone, Debug)]
@@ -1095,6 +1105,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1445,6 +1458,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -1836,7 +1879,85 @@ impl HourlyProfile {
     }
 }
 
-// UNIMPLEMENTED: function `average_hourly_profile` has unannotated parameter(s): records (core/game/seizon/analysis.py:73:0)
+pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Option<HourlyProfile> {
+    let (mut start, mut end) = analysis_window(now);
+    let mut daily: HashMap<__XlateDate, Vec<i64>> = HashMap::new();
+    let mut total = 0;
+    for record in records {
+        let mut dt = _record_dt(&(record));
+        if dt.is_none() || dt.clone().unwrap() > now {
+            continue;
+        }
+        let mut local = dt.clone().unwrap().astimezone(__data_JST());
+        let mut day = local.date();
+        if day < start || day > end {
+            continue;
+        }
+        let mut counts = daily
+            .entry(day)
+            .or_insert({
+                let __seq = (vec![0]);
+                let __n = (24).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .clone();
+        __xlate_index(&counts, local.hour as i64) += 1;
+        total += 1;
+    }
+    let mut days = ((daily).len() as i64);
+    if days < ANALYSIS_MIN_DAYS {
+        return { None };
+    }
+    let mut averages = (0..24)
+        .collect::<Vec<i64>>()
+        .iter()
+        .cloned()
+        .map(|hour| {
+            __truediv(
+                (daily
+                    .values()
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .map(|counts| __xlate_index(&counts, hour as i64))
+                    .sum::<i64>() as f64),
+                (days as f64),
+            )
+        })
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
+    let mut peak_hour = {
+        let __kf = |__xlate_elem: i64| {
+            let h = __xlate_elem;
+            averages[h as usize]
+        };
+        (0..24)
+            .collect::<Vec<i64>>()
+            .iter()
+            .cloned()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .reduce(|__a, __b| {
+                if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+            .map(|__p| __p.1)
+            .unwrap_or_else(|| {
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
+            })
+    };
+    Some(HourlyProfile::new(
+        averages, days, total, peak_hour, start, end,
+    ))
+}
 
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/game/seizon/analysis.py:111:0)
 

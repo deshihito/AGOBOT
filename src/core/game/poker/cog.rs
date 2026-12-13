@@ -29,6 +29,8 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
+type Counter = Vec<(String, i64)>;
+
 use serde_json::Value;
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
@@ -833,6 +835,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -842,6 +847,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -977,6 +985,14 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
     })
     .await
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1015,6 +1031,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         format!("{}.0", __s)
     } else {
         __s
+    }
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
     }
 }
 struct __XlateMt19937 {
@@ -1714,6 +1745,129 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
     let __digits = if __neg { &__int_part[1..] } else { __int_part };
@@ -1978,6 +2132,129 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
 }
 
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
@@ -2477,9 +2754,358 @@ pub fn deck() -> Vec<String> {
     }
 }
 
-// UNIMPLEMENTED: function `card_value` has unannotated parameter(s): card (core/game/poker/cog.py:76:0)
+pub fn card_value(card: &Value) -> i64 {
+    ({
+        let __i = __xlate_str_find(
+            &RANKS,
+            &(card)
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
+        );
+        if __i < 0 {
+            __xlate_raise("ValueError", "substring not found".to_string());
+        }
+        __i
+    }) + 2
+}
 
-// UNIMPLEMENTED: function `evaluate` has unannotated parameter(s): hand (core/game/poker/cog.py:80:0)
+pub fn evaluate(hand: &Value) -> (Value, String) {
+    let mut vals = {
+        let mut __v = {
+            let __v = (hand);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|c| card_value(&(c)))
+        .clone();
+        let __rev = true;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __v
+    };
+    let mut counts = Counter(vals);
+    let mut groups = {
+        let mut __v = counts
+            .clone()
+            .iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (v, n) = __comp_item.clone();
+                Some((n, v))
+            })
+            .clone();
+        let __rev = true;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __v
+    };
+    let mut flush = (({
+        let __v = (hand);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|c| {
+        (c).get((1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()
+    })
+    .collect::<std::collections::HashSet<_>>())
+    .len() as i64)
+        == 1;
+    let mut unique = {
+        let mut __v = vals
+            .iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __v
+    };
+    let mut straight_high = if ((unique).len() as i64) == 5
+        && __xlate_index(&unique, -1 as i64) - __xlate_index(&unique, 0 as i64) == 4
+    {
+        __xlate_index(&unique, -1 as i64)
+    } else {
+        if unique == vec![2, 3, 4, 5, 14] {
+            5
+        } else {
+            0
+        }
+    };
+    if ({
+        let __v = (flush).clone();
+        if __v {
+            straight_high
+        } else {
+            ((__v) as i64)
+        }
+    } != 0)
+    {
+        return (
+            serde_json::to_value(
+                &((
+                    serde_json::to_value(&(8)).unwrap(),
+                    serde_json::to_value(&(straight_high)).unwrap(),
+                )),
+            )
+            .unwrap(),
+            "ストレートフラッシュ".to_string(),
+        );
+    }
+    if (__xlate_index(&groups, 0 as i64)).0 == 4 {
+        return (
+            serde_json::to_value(
+                &((
+                    serde_json::to_value(&(7)).unwrap(),
+                    serde_json::to_value(&((__xlate_index(&groups, 0 as i64)).1)).unwrap(),
+                    serde_json::to_value(&((__xlate_index(&groups, 1 as i64)).1)).unwrap(),
+                )),
+            )
+            .unwrap(),
+            "フォーカード".to_string(),
+        );
+    }
+    if groups.iter().map(|x| (*x).0).collect::<Vec<_>>() == vec![3, 2] {
+        return (
+            serde_json::to_value(
+                &((
+                    serde_json::to_value(&(6)).unwrap(),
+                    serde_json::to_value(&((__xlate_index(&groups, 0 as i64)).1)).unwrap(),
+                    serde_json::to_value(&((__xlate_index(&groups, 1 as i64)).1)).unwrap(),
+                )),
+            )
+            .unwrap(),
+            "フルハウス".to_string(),
+        );
+    }
+    if flush {
+        return (
+            serde_json::to_value(
+                &({
+                    let mut __star_0: Vec<serde_json::Value> = Vec::new();
+                    __star_0.push(serde_json::to_value(&(5)).unwrap());
+                    __star_0.extend(
+                        vals.iter()
+                            .cloned()
+                            .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                    );
+                    __star_0
+                }),
+            )
+            .unwrap(),
+            "フラッシュ".to_string(),
+        );
+    }
+    if (straight_high != 0) {
+        return (
+            serde_json::to_value(
+                &((
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::to_value(&(straight_high)).unwrap(),
+                )),
+            )
+            .unwrap(),
+            "ストレート".to_string(),
+        );
+    }
+    if (__xlate_index(&groups, 0 as i64)).0 == 3 {
+        return (
+            serde_json::to_value(
+                &({
+                    let mut __star_1: Vec<serde_json::Value> = Vec::new();
+                    __star_1.push(serde_json::to_value(&(3)).unwrap());
+                    __star_1.push(
+                        serde_json::to_value(&((__xlate_index(&groups, 0 as i64)).1)).unwrap(),
+                    );
+                    __star_1.extend(
+                        {
+                            let mut __v = vals
+                                .iter()
+                                .cloned()
+                                .filter(|v| v != (__xlate_index(&groups, 0 as i64)).1)
+                                .map(|v| v)
+                                .clone();
+                            let __rev = true;
+                            __v.sort_by(|__a, __b| {
+                                let __o = __a.cmp(__b);
+                                if __rev {
+                                    __o.reverse()
+                                } else {
+                                    __o
+                                }
+                            });
+                            __v
+                        }
+                        .iter()
+                        .cloned()
+                        .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                    );
+                    __star_1
+                }),
+            )
+            .unwrap(),
+            "スリーカード".to_string(),
+        );
+    }
+    if groups.iter().map(|x| (*x).0).collect::<Vec<_>>() == vec![2, 2, 1] {
+        let mut pairs = {
+            let mut __v = groups
+                .iter()
+                .cloned()
+                .filter_map(|__comp_item| {
+                    let (n, v) = __comp_item.clone();
+                    if n == 2 {
+                        Some(v)
+                    } else {
+                        None
+                    }
+                })
+                .clone();
+            let __rev = true;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
+            __v
+        };
+        let mut kicker = groups
+            .iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (n, v) = __comp_item.clone();
+                if n == 1 {
+                    Some(v)
+                } else {
+                    None
+                }
+            })
+            .iter()
+            .cloned()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        return (
+            serde_json::to_value(
+                &({
+                    let mut __star_2: Vec<serde_json::Value> = Vec::new();
+                    __star_2.push(serde_json::to_value(&(2)).unwrap());
+                    __star_2.extend(
+                        pairs
+                            .iter()
+                            .cloned()
+                            .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                    );
+                    __star_2.push(serde_json::to_value(&(kicker)).unwrap());
+                    __star_2
+                }),
+            )
+            .unwrap(),
+            "ツーペア".to_string(),
+        );
+    }
+    if (__xlate_index(&groups, 0 as i64)).0 == 2 {
+        let mut pair = (__xlate_index(&groups, 0 as i64)).1;
+        return (
+            serde_json::to_value(
+                &({
+                    let mut __star_3: Vec<serde_json::Value> = Vec::new();
+                    __star_3.push(serde_json::to_value(&(1)).unwrap());
+                    __star_3.push(serde_json::to_value(&(pair)).unwrap());
+                    __star_3.extend(
+                        {
+                            let mut __v = vals
+                                .iter()
+                                .cloned()
+                                .filter(|v| v != pair)
+                                .map(|v| v)
+                                .clone();
+                            let __rev = true;
+                            __v.sort_by(|__a, __b| {
+                                let __o = __a.cmp(__b);
+                                if __rev {
+                                    __o.reverse()
+                                } else {
+                                    __o
+                                }
+                            });
+                            __v
+                        }
+                        .iter()
+                        .cloned()
+                        .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                    );
+                    __star_3
+                }),
+            )
+            .unwrap(),
+            "ワンペア".to_string(),
+        );
+    }
+    (
+        serde_json::to_value(
+            &({
+                let mut __star_4: Vec<serde_json::Value> = Vec::new();
+                __star_4.push(serde_json::to_value(&(0)).unwrap());
+                __star_4.extend(
+                    vals.iter()
+                        .cloned()
+                        .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                );
+                __star_4
+            }),
+        )
+        .unwrap(),
+        "ハイカード".to_string(),
+    )
+}
 
 // UNIMPLEMENTED: function `label_card` has unannotated parameter(s): card (core/game/poker/cog.py:110:0)
 
@@ -2613,9 +3239,9 @@ impl BettingRound {
     }
 }
 
-// UNIMPLEMENTED: function `distribute_pot` has unannotated parameter(s): contributions, folded, scores (core/game/poker/cog.py:226:0)
+// UNIMPLEMENTED: function `distribute_pot` has unannotated parameter(s): contributions, scores (core/game/poker/cog.py:226:0)
 
-// UNIMPLEMENTED: function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores (core/game/poker/cog.py:265:0)
+// UNIMPLEMENTED: function `settle_hand` has unannotated parameter(s): stacks, contributions, scores (core/game/poker/cog.py:265:0)
 
 pub fn __data__DEFAULT_CHIPS_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -2675,9 +3301,9 @@ impl ChipCustodyStore {
         __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut raw = serde_json::from_str::<serde_json::Value>(
                         &std::fs::read_to_string(&__this.path).unwrap(),
@@ -2706,8 +3332,11 @@ impl ChipCustodyStore {
                                                 .iter()
                                                 .filter_map(|__comp_item| {
                                                     let (uid, amount) = __comp_item.clone();
-                                                    if (amount as i64) > 0 {
-                                                        Some((format!("{}", uid), (amount as i64)))
+                                                    if __xlate_val_to_i64(&amount) > 0 {
+                                                        Some((
+                                                            format!("{}", uid),
+                                                            __xlate_val_to_i64(&amount),
+                                                        ))
                                                     } else {
                                                         None
                                                     }
@@ -2724,10 +3353,10 @@ impl ChipCustodyStore {
                     }
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
@@ -2735,19 +3364,19 @@ impl ChipCustodyStore {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> { None },
                             ));
-                            match __h_res_3 {
+                            match __h_res_8 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -2756,26 +3385,26 @@ impl ChipCustodyStore {
                                     None
                                 },
                             ));
-                            match __h_res_4 {
+                            match __h_res_9 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_6 {
                 return;
             }
         }
@@ -2784,9 +3413,9 @@ impl ChipCustodyStore {
     pub fn _save(&mut self) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_6: Option<()> = None;
-            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 =
+            let mut __try_ret_11: Option<()> = None;
+            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_10 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
                         let __r = if true {
@@ -2826,10 +3455,10 @@ impl ChipCustodyStore {
                     };
                     None
                 }));
-            match __try_res_5 {
+            match __try_res_10 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_6 = __r;
+                        __try_ret_11 = __r;
                     } else {
                     }
                 }
@@ -2837,63 +3466,41 @@ impl ChipCustodyStore {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
+                            let __h_res_13 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
                                         "poker: チップ台帳の保存に失敗しました"
                                     ));
                                     None
-                                },
-                            ));
-                            match __h_res_8 {
+                                }),
+                            );
+                            match __h_res_13 {
                                 Ok(__hr) => {
-                                    __try_ret_6 = __hr;
+                                    __try_ret_11 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
+                                    __try_pend_12 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_7 = Some(__payload);
+                            __try_pend_12 = Some(__payload);
                         }
                     } else {
-                        __try_pend_7 = Some(__payload);
+                        __try_pend_12 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_7 {
+            if let Some(__p) = __try_pend_12 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_6 {
+            if let Some(__v) = __try_ret_11 {
                 return;
             }
         }
     }
-    pub fn set(&mut self, channel_id: i64, user_id: i64, amount: i64) {
-        let mut channel = (self.data)
-            .as_object_mut()
-            .unwrap()
-            .entry(format!("{}", channel_id))
-            .or_insert(serde_json::Value::Object(vec![].into_iter().collect()))
-            .clone();
-        if amount > 0 {
-            channel[format!("{}", user_id)] = serde_json::to_value(&(amount as i64)).unwrap();
-        } else {
-            (channel)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&format!("{}", user_id))
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
-        }
-        if !(__truthy(&(channel))) {
-            (self.data)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&format!("{}", channel_id))
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
-        }
-        self._save();
+    pub fn set<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `set` has unannotated parameter `channel_id`")
     }
     // UNIMPLEMENTED: return type of `entries` cannot be determined uniquely from its return statements (core/game/poker/cog.py:330:4)
 }
@@ -2972,7 +3579,7 @@ impl PokerTable {
 
 // UNIMPLEMENTED: class BettingPanel: inheritance from GamePanelView is not supported in v1 (core/game/poker/cog.py:401:0)
 
-// UNIMPLEMENTED: function `action_label` has unannotated parameter(s): action, round_ (core/game/poker/cog.py:452:0)
+// UNIMPLEMENTED: function `action_label` has unannotated parameter(s): round_ (core/game/poker/cog.py:452:0)
 
 // UNIMPLEMENTED: class DiscardSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/poker/cog.py:456:0)
 
@@ -3034,8 +3641,173 @@ impl Poker {
     }
     // UNIMPLEMENTED: return type of `_wallet` cannot be determined uniquely from its return statements (core/game/poker/cog.py:572:4)
     // UNIMPLEMENTED: function `_record_history` has unannotated parameter(s): sender_id, receiver_id, amount, reason (core/game/poker/cog.py:575:4)
-    // UNIMPLEMENTED: function `buy_in` has unannotated parameter(s): t, user, amount (core/game/poker/cog.py:585:4)
-    // UNIMPLEMENTED: function `cash_out` has unannotated parameter(s): t, uid (core/game/poker/cog.py:615:4)
+    pub async fn buy_in(
+        &self,
+        mut t: PokerTable,
+        user: __XlateNamespace,
+        amount: i64,
+    ) -> (bool, Option<String>) {
+        let mut blocked = crate::core::game::hub::prison::block_message(
+            __str_of(&user.get_attr("id")),
+            { None },
+            { None },
+        );
+        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            return (false, Some(blocked.clone().unwrap()));
+        }
+        if __xlate_value_compare("not-in", &user.get_attr("id"), &t.players) {
+            return (false, Some("このテーブルに参加していません。".to_string()));
+        }
+        if !{
+            let __in_lhs = amount;
+            let __in_t = BUYIN_OPTIONS;
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+        } {
+            return (false, Some("バイイン額が不正です。".to_string()));
+        }
+        if t.phase.as_str() == "buyin"
+            && __xlate_value_compare(
+                ">",
+                &__get_or(
+                    &t.stacks,
+                    user.get_attr("id"),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                &serde_json::to_value(&(0)).unwrap(),
+            )
+        {
+            return (false, Some("すでにバイイン済みです。".to_string()));
+        }
+        if t.phase.as_str() == "continue"
+            && __xlate_value_compare(
+                ">=",
+                &__get_or(
+                    &t.stacks,
+                    user.get_attr("id"),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                &serde_json::to_value(&(REBUY_MAX_STACK)).unwrap(),
+            )
+        {
+            return (
+                false,
+                Some(format!(
+                    "リバイインはスタックが {} 未満のときだけできます。",
+                    REBUY_MAX_STACK
+                )),
+            );
+        }
+        if !{
+            let __in_lhs = t.phase;
+            let __in_t = ("buyin".to_string(), "continue".to_string());
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+        } {
+            return (false, Some("今はバイインできません。".to_string()));
+        }
+        let mut wallet = self._wallet();
+        if wallet.is_none() {
+            return (
+                false,
+                Some("コイン機能が読み込まれていません。".to_string()),
+            );
+        }
+        let mut result = (wallet._change_balance(__str_of(&user.get_attr("id")), -amount)).await;
+        if result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+            return (
+                false,
+                Some(format!(
+                    "残高が不足しています（{} AGO 必要です）。",
+                    __xlate_pyformat_i64(amount, ",")
+                )),
+            );
+        }
+        if result.is_none() {
+            return (
+                false,
+                Some("バイインの処理に失敗しました。もう一度お試しください。".to_string()),
+            );
+        }
+        (self._record_history(
+            __str_of(&user.get_attr("id")),
+            POKER_HOUSE_ID,
+            amount,
+            "poker_buyin",
+        ))
+        .await;
+        t.stacks[user.get_attr("id")] = serde_json::to_value(
+            &(__xlate_value_binop(
+                "+",
+                &__get_or(
+                    &t.stacks,
+                    user.get_attr("id"),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                &serde_json::to_value(&(amount)).unwrap(),
+            )),
+        )
+        .unwrap();
+        self.custody.set(
+            t.channel_id,
+            user.get_attr("id"),
+            &((t.stacks)
+                .get((user.get_attr("id")).as_str().unwrap_or(""))
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", user.get_attr("id"))))
+                .clone()),
+        );
+        (
+            true,
+            Some(format!(
+                "{} チップをバイインしました（残りスタック {}）。",
+                __xlate_pyformat_i64(amount, ","),
+                __xlate_pyformat_value(
+                    &(t.stacks)
+                        .get((user.get_attr("id")).as_str().unwrap_or(""))
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", user.get_attr("id"))
+                        ))
+                        .clone(),
+                    ","
+                )
+            )),
+        )
+    }
+    pub async fn cash_out(&self, mut t: PokerTable, uid: &Value) -> bool {
+        if (crate::core::game::hub::prison::block_message(__str_of(&uid), { None }, { None }))
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
+            return false;
+        }
+        let mut amount = __get_or(&t.stacks, uid, serde_json::to_value(&(0)).unwrap());
+        if __xlate_value_compare("<=", &amount, &serde_json::to_value(&(0)).unwrap()) {
+            (t.stacks)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&uid)
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            self.custody
+                .set(t.channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
+            return true;
+        }
+        let mut wallet = self._wallet();
+        if wallet.is_none() {
+            return false;
+        }
+        let mut result = (wallet._change_balance(__str_of(&uid), amount)).await;
+        if result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+            __data_logger().critical(&format!(
+                "poker: 精算に失敗しました。台帳に残し再起動時に返金します user={} amount={}",
+                uid, amount
+            ));
+            return false;
+        }
+        (self._record_history(POKER_HOUSE_ID, __str_of(&uid), amount, "poker_cashout")).await;
+        t.stacks[uid] = serde_json::to_value(&(0)).unwrap();
+        self.custody
+            .set(t.channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
+        true
+    }
     pub async fn _refund_orphaned(&self) {
         if self._refunded {
             return;
@@ -3058,24 +3830,24 @@ impl Poker {
             for (uid, amount) in users.iter() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_11: Option<()> = None;
-                    let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
-                    let mut __try_jump_9: u8 = 0;
-                    let __try_res_10 = __xlate_catch_future((async || -> Option<()> {
+                    let mut __try_ret_16: Option<()> = None;
+                    let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_14: u8 = 0;
+                    let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = (wallet._change_balance(format!("{}", uid), amount)).await;
                         if result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
                             __data_logger().critical(&format!("poker: 未精算チップの返金に失敗しました。手動対応が必要です user={} amount={}", uid, amount));
-                            { __try_jump_9 = 2; return None; }
+                            { __try_jump_14 = 2; return None; }
                         }
                         (self._record_history(POKER_HOUSE_ID, format!("{}", uid), amount, "poker_chips_refund")).await;
-                        self.custody.set(channel_id, uid, 0);
+                        self.custody.set(channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
                         __data_logger().info(&format!("poker: 未精算チップを返金しました user={} amount={}", uid, amount));
                         None
                     })()).await;
-                    match __try_res_10 {
+                    match __try_res_15 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_11 = __r;
+                                __try_ret_16 = __r;
                             } else {
                             }
                         }
@@ -3083,7 +3855,7 @@ impl Poker {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_13 = std::panic::catch_unwind(
+                                    let __h_res_18 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> {
                                             __data_logger().exception(&format!(
                                                 "poker: 未精算チップの返金で例外 user={}",
@@ -3092,31 +3864,31 @@ impl Poker {
                                             None
                                         }),
                                     );
-                                    match __h_res_13 {
+                                    match __h_res_18 {
                                         Ok(__hr) => {
-                                            __try_ret_11 = __hr;
+                                            __try_ret_16 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_12 = Some(__hp);
+                                            __try_pend_17 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_12 = Some(__payload);
+                                    __try_pend_17 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_12 = Some(__payload);
+                                __try_pend_17 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_12 {
+                    if let Some(__p) = __try_pend_17 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_11 {
+                    if let Some(__v) = __try_ret_16 {
                         return;
                     }
-                    if __try_jump_9 == 1 {
+                    if __try_jump_14 == 1 {
                         break;
-                    } else if __try_jump_9 == 2 {
+                    } else if __try_jump_14 == 2 {
                         continue;
                     }
                 }
@@ -3127,11 +3899,11 @@ impl Poker {
         (self._refund_orphaned()).await;
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/poker/cog.py:672:4)
-    // UNIMPLEMENTED: function `run_table` has unannotated parameter(s): channel, t (core/game/poker/cog.py:702:4)
-    // UNIMPLEMENTED: function `_continue_phase` has unannotated parameter(s): channel, t (core/game/poker/cog.py:749:4)
-    // UNIMPLEMENTED: function `_close_table` has unannotated parameter(s): channel, t (core/game/poker/cog.py:771:4)
-    // UNIMPLEMENTED: function `run_hand` has unannotated parameter(s): channel, t, seated (core/game/poker/cog.py:791:4)
-    // UNIMPLEMENTED: function `_showdown` has unannotated parameter(s): channel, t, contributions, folded (core/game/poker/cog.py:848:4)
+    // UNIMPLEMENTED: function `run_table` has unannotated parameter(s): channel (core/game/poker/cog.py:702:4)
+    // UNIMPLEMENTED: function `_continue_phase` has unannotated parameter(s): channel (core/game/poker/cog.py:749:4)
+    // UNIMPLEMENTED: function `_close_table` has unannotated parameter(s): channel (core/game/poker/cog.py:771:4)
+    // UNIMPLEMENTED: function `run_hand` has unannotated parameter(s): channel (core/game/poker/cog.py:791:4)
+    // UNIMPLEMENTED: function `_showdown` has unannotated parameter(s): channel (core/game/poker/cog.py:848:4)
 }
 
 pub async fn setup(bot: __XlateBot) {

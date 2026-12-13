@@ -834,12 +834,6 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -2953,7 +2947,7 @@ fn __xlate_uuid4() -> String {
 
 // import collections (mapped)
 
-// UNIMPLEMENTED: import `concurrent.futures` has no Rust mapping (keep_alive.py:6:0)
+// import concurrent.futures (unused stdlib erased)
 
 // import hashlib (mapped)
 
@@ -3554,9 +3548,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     "-hls_flags".to_string(),
                     "independent_segments".to_string(),
                     "-hls_segment_filename".to_string(),
-                    __truediv((directory as f64), ("seg-%06d.ts" as f64))
-                        .to_string_lossy()
-                        .into_owned(),
+                    directory.join("seg-%06d.ts").to_string_lossy().into_owned(),
                     manifest.to_string_lossy().into_owned(),
                 ]);
                 process = subprocess.Popen(command);

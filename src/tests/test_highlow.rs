@@ -1,5 +1,7 @@
 //! ハイ＆ロー（core/game/highlow/highlow.py）のテスト。同点は引き分け扱い（2026-11-07 仕様変更）。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6365,10 +6367,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
+pub use crate::core::game::highlow::highlow::card_label;
 pub use crate::core::game::highlow::highlow::new_deck;
 pub use crate::core::game::highlow::highlow::rank_label;
 pub use crate::core::game::highlow::highlow::HighLowGame;
-// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): card_label (tests/test_highlow.py:6:0)
 
 pub struct DeckTest {
     pub __base: __XlateTestCase,
@@ -6457,7 +6459,12 @@ impl DeckTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((card_label((13, "♠".to_string()))).to_string()),
+            __XlatePyVal::Str(
+                (card_label(Some(
+                    serde_json::to_value(&((13, "♠".to_string()))).unwrap(),
+                )))
+                .to_string(),
+            ),
             __XlatePyVal::Str(("♠K").to_string()),
             self.__base.long_message,
             None,
@@ -6528,8 +6535,28 @@ impl GuessTest {
         }
         __errs
     }
-    pub fn make<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `make` has unannotated parameter `current_rank`")
+    pub fn make(
+        &mut self,
+        current_rank: i64,
+        next_ranks: Vec<i64>,
+    ) -> crate::core::game::highlow::highlow::HighLowGame {
+        let mut game = HighLowGame::new(__XlateRandom::new_seeded(0));
+        game.current = Some(serde_json::to_value(&((current_rank, "♠".to_string()))).unwrap());
+        game.deck = {
+            let __src: Vec<(i64, String)> = ({
+                let mut __v = next_ranks.clone();
+                __v.reverse();
+                __v
+            }
+            .iter()
+            .map(|r| ((*r), "♥".to_string()))
+            .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+        game
     }
     pub fn test_higher_correct(&mut self) {
         let mut game = self.make(5, vec![9, 12]);

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 184,
- "full": 141,
+ "full": 142,
  "partial": 12,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): db_api, _is_wolf_side"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.gameloop` has unresolved symbol(s): restore_jinrou_sessions"
   },
   {
    "src": "core/game/jinrou/entry.py:23:0",
@@ -192,84 +186,5 @@
    "rule": "py-discord-cog",
    "reason": "discord transport method .add_cog() is unsupported"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/jinrou/entry.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:7:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:12:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:13:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:34:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:46:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:66:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

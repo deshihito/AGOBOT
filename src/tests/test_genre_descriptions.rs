@@ -5793,7 +5793,7 @@ pub use crate::core::general::common::GENERAL_GENRES;
 pub use crate::core::help::help::cog::overview_embed;
 
 pub use crate::core::vc::common::VOICE_GENRES;
-// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, VoicePanelView (tests/test_genre_descriptions.py:11:0)
+// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VoicePanelView (tests/test_genre_descriptions.py:11:0)
 
 pub use crate::core::support::common::SUPPORT_GENRES;
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportPanelView (tests/test_genre_descriptions.py:12:0)
@@ -5863,32 +5863,38 @@ impl PanelEmbedTest {
         todo!("UNIMPLEMENTED: method `assert_title_only` has unannotated parameter `panel`")
     }
     pub fn test_general_panel(&mut self) {
-        self.assert_title_only(GeneralPanel::new((), (), false, (), (), ()), "一般機能");
+        self.assert_title_only(
+            GeneralPanel::new((), (), false, (), (), ()),
+            "一般機能".to_string(),
+        );
         self.assert_title_only(
             GeneralPanel::new((), "money", false, (), (), ()),
-            "一般機能",
+            "一般機能".to_string(),
         );
     }
     pub fn test_voice_panel(&mut self) {
         let mut title = "<:vol:1563559476265488414> VC・音楽機能パネル";
-        self.assert_title_only(VoicePanelView::new((), (), false, (), (), ()), title);
+        self.assert_title_only(
+            VoicePanelView::new((), (), false, (), (), ()),
+            title.to_string(),
+        );
         self.assert_title_only(
             VoicePanelView::new((), "connection", false, (), (), ()),
-            title,
+            title.to_string(),
         );
     }
     pub fn test_support_panel(&mut self) {
         self.assert_title_only(
             SupportPanelView::new((), (), false, (), (), ()),
-            "サポート操作",
+            "サポート操作".to_string(),
         );
         self.assert_title_only(
             SupportPanelView::new((), "moderation", false, (), (), ()),
-            "サポート操作",
+            "サポート操作".to_string(),
         );
     }
     pub fn test_shortcut_root_panel(&mut self) {
-        self.assert_title_only(ShortcutRootPanel::new(()), "ショートカット登録");
+        self.assert_title_only(ShortcutRootPanel::new(()), "ショートカット登録".to_string());
     }
     pub fn test_help_overview_keeps_only_useful_lines(&mut self) {
         let mut embed = overview_embed(
@@ -6499,7 +6505,10 @@ impl GenreDescriptionPolicyTest {
                 (__t.0, serde_json::to_value(&(__t.1)).unwrap())
             },
             (SUPPORT_GENRES, SUPPORT_ACTIONS_BY_GENRE),
-            (VOICE_GENRES, VOICE_ACTIONS_BY_GENRE),
+            (
+                VOICE_GENRES,
+                crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE(),
+            ),
         ];
         for (genres, actions_by_genre) in cases {
             for (genre, (_label, description)) in genres.iter() {

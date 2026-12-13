@@ -1022,6 +1022,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
     total_us: i128,
@@ -1170,6 +1185,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1523,6 +1541,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
@@ -1792,6 +1840,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 
 // ===== argparse runtime (CPython 3.12 semantics) =====
@@ -5074,14 +5172,14 @@ pub fn summarize_users(rows: Vec<Value>) -> HashMap<String, i64> {
             "total_balance".to_string(),
             rows.iter()
                 .map(|row| {
-                    ({
+                    __xlate_val_to_i64(&{
                         let __v = (__get(&row, "balance")).clone();
                         if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
                         }
-                    } as i64)
+                    })
                 })
                 .sum::<i64>(),
         ),
@@ -5089,14 +5187,14 @@ pub fn summarize_users(rows: Vec<Value>) -> HashMap<String, i64> {
             "total_debt".to_string(),
             rows.iter()
                 .map(|row| {
-                    ({
+                    __xlate_val_to_i64(&{
                         let __v = (__get(&row, "debt")).clone();
                         if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
                         }
-                    } as i64)
+                    })
                 })
                 .sum::<i64>(),
         ),
@@ -5107,15 +5205,14 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     if !(pool_raw.is_object()) {
         return false;
     }
-    if ({
+    if __xlate_val_to_i64(&{
         let __v = (__get(&pool_raw, "pool")).clone();
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
         }
-    } as i64)
-        != RESET_POOL
+    }) != RESET_POOL
     {
         return false;
     }
@@ -5133,37 +5230,34 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
         .into_iter()
     }
     .any(|key| {
-        ({
+        __xlate_val_to_i64(&{
             let __v = (__get(&pool_raw, (*key))).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
             }
-        } as i64)
-            != 0
+        }) != 0
     }) {
         return false;
     }
     rows.iter().all(|row| {
-        ({
+        __xlate_val_to_i64(&{
             let __v = (__get(&(*row), "balance")).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
             }
-        } as i64)
-            == RESET_BALANCE
-            && ({
+        }) == RESET_BALANCE
+            && __xlate_val_to_i64(&{
                 let __v = (__get(&(*row), "debt")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            } as i64)
-                == 0
+            }) == 0
     })
 }
 
@@ -5323,7 +5417,7 @@ pub fn _write_json(path: &PathBuf, payload: &Value) {
 
 pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
     let mut rows = users_io.fetch_all();
-    let mut pool_raw = _read_json(__truediv((data_dir as f64), ("economy_pool.json" as f64)));
+    let mut pool_raw = _read_json(data_dir.join("economy_pool.json"));
     let mut summary: Value = {
         let mut __dict_4 = serde_json::Map::new();
         __dict_4.insert(("rows").to_string(), serde_json::to_value(&(rows)).unwrap());
@@ -5334,16 +5428,14 @@ pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
     };
     summary["pool"] = serde_json::to_value(
         &(if (pool_raw.is_object()) {
-            Some(
-                ({
-                    let __v = (__get(&pool_raw, "pool")).clone();
-                    if __truthy(&(__v)) {
-                        (__v).clone()
-                    } else {
-                        serde_json::to_value(&(0)).unwrap()
-                    }
-                } as i64),
-            )
+            Some(__xlate_val_to_i64(&{
+                let __v = (__get(&pool_raw, "pool")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(0)).unwrap()
+                }
+            }))
         } else {
             {
                 let _ = (());
@@ -5354,16 +5446,14 @@ pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
     .unwrap();
     summary["treasury"] = serde_json::to_value(
         &(if (pool_raw.is_object()) {
-            Some(
-                ({
-                    let __v = (__get(&pool_raw, "treasury")).clone();
-                    if __truthy(&(__v)) {
-                        (__v).clone()
-                    } else {
-                        serde_json::to_value(&(0)).unwrap()
-                    }
-                } as i64),
-            )
+            Some(__xlate_val_to_i64(&{
+                let __v = (__get(&pool_raw, "treasury")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(0)).unwrap()
+                }
+            }))
         } else {
             {
                 let _ = (());
@@ -5383,8 +5473,8 @@ pub fn apply_reset(
     today: String,
 ) -> Value {
     let mut rows = users_io.fetch_all();
-    let mut pool_path = __truediv((data_dir as f64), ("economy_pool.json" as f64));
-    let mut gambling_path = __truediv((data_dir as f64), ("gambling.json" as f64));
+    let mut pool_path = data_dir.join("economy_pool.json");
+    let mut gambling_path = data_dir.join("gambling.json");
     let mut pool_raw = _read_json(pool_path);
     if is_reset_state(rows, &(pool_raw)) {
         return {
@@ -5416,25 +5506,25 @@ pub fn apply_reset(
         }
     };
     _write_json(
-        __truediv((backup_dir as f64), ("users.json" as f64)),
+        backup_dir.join("users.json"),
         &(serde_json::to_value(&(rows)).unwrap()),
     );
     for name in {
         let __t = (("economy_pool.json".to_string(), "gambling.json".to_string()));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
-        let mut source = __truediv((data_dir as f64), (name as f64));
+        let mut source = data_dir.join(&name);
         if source.exists() {
             {
                 let __d = std::fs::read(source).unwrap();
                 let __n = __d.len() as i64;
-                std::fs::write(__truediv((backup_dir as f64), (name as f64)), &__d).unwrap();
+                std::fs::write(backup_dir.join(&name), &__d).unwrap();
                 __n
             };
         }
     }
     _write_json(
-        __truediv((backup_dir as f64), ("meta.json" as f64)),
+        backup_dir.join("meta.json"),
         &(serde_json::Value::Object(
             vec![
                 (
@@ -5505,7 +5595,7 @@ pub fn apply_reset(
 }
 
 pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf) -> Value {
-    let mut rows = _read_json(__truediv((backup_dir as f64), ("users.json" as f64)));
+    let mut rows = _read_json(backup_dir.join("users.json"));
     if !(rows.is_array()) {
         __xlate_raise(
             "ValueError",
@@ -5526,31 +5616,31 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
                     .clone(),
             ),
-            ({
+            __xlate_val_to_i64(&{
                 let __v = (__get(&row, "balance")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            } as i64),
-            ({
+            }),
+            __xlate_val_to_i64(&{
                 let __v = (__get(&row, "debt")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            } as i64),
+            }),
         );
     }
     for name in {
         let __t = (("economy_pool.json".to_string(), "gambling.json".to_string()));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
-        let mut source = __truediv((backup_dir as f64), (name as f64));
+        let mut source = backup_dir.join(&name);
         if source.exists() {
-            let mut target = __truediv((data_dir as f64), (name as f64));
+            let mut target = data_dir.join(&name);
             target.parent.mkdir();
             {
                 let __d = std::fs::read(source).unwrap();
@@ -5561,7 +5651,7 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
         }
     }
     let mut after = users_io.fetch_all();
-    let mut pool_raw = _read_json(__truediv((data_dir as f64), ("economy_pool.json" as f64)));
+    let mut pool_raw = _read_json(data_dir.join("economy_pool.json"));
     {
         let mut __dict_7 = serde_json::Map::new();
         for (__dk, __dv) in (summarize_users(after)) {
@@ -5572,14 +5662,14 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
             serde_json::to_value(
                 &(if (pool_raw.is_object()) {
                     serde_json::to_value(
-                        &({
+                        &(__xlate_val_to_i64(&{
                             let __v = (__get(&pool_raw, "pool")).clone();
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
                             }
-                        } as i64),
+                        })),
                     )
                     .unwrap()
                 } else {

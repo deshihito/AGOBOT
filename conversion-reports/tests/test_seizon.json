@@ -2,15 +2,15 @@
  "source": "tests/test_seizon.py",
  "from": "python",
  "to": "rust",
- "total": 1410,
- "full": 1255,
- "partial": 47,
+ "total": 1489,
+ "full": 1347,
+ "partial": 56,
  "unsupported": [
   {
    "src": "tests/test_seizon.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.game` has unresolved symbol(s): FujoSurvival, _is_gateway_html_error, _is_transient_error, _parse_ts, altitude_band, altitude_boost, compute_altitude, hours_until_crash"
+   "reason": "project import `cogs.game` has unresolved symbol(s): FujoSurvival, altitude_boost, compute_altitude"
   },
   {
    "src": "tests/test_seizon.py:28:0",
@@ -19,52 +19,10 @@
    "reason": "return type of `_named_exception` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_seizon.py:34:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_transient_error` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:38:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_gateway_html_error` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:39:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_transient_error` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:43:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_gateway_html_error` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:46:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_gateway_html_error` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_seizon.py:46:48",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ValueError` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:50:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_transient_error` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:53:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_transient_error` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_seizon.py:53:44",
@@ -73,22 +31,10 @@
    "reason": "unknown function `Exception` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_seizon.py:54:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_transient_error` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_seizon.py:54:44",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Exception` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:57:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_transient_error` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_seizon.py:57:45",
@@ -97,34 +43,16 @@
    "reason": "unknown function `ValueError` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_seizon.py:58:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_is_transient_error` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_seizon.py:58:45",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KeyError` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_seizon.py:63:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_parse_ts` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_seizon.py:64:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_seizon.py:66:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_parse_ts` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_seizon.py:67:8",
@@ -163,10 +91,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_seizon.py:112:4",
+   "src": "tests/test_seizon.py:117:8",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_run` has unannotated parameter `user_row`"
+   "rule": "py-fn-def",
+   "reason": "function `fake_update` has unannotated parameter(s): user_id, values"
   },
   {
    "src": "tests/test_seizon.py:164:28",
@@ -301,70 +229,10 @@
    "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_seizon.py:275:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `altitude_band` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:276:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `altitude_band` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:277:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `altitude_band` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:278:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `altitude_band` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:279:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `altitude_band` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:280:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `altitude_band` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:281:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `altitude_band` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:284:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `hours_until_crash` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:287:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `hours_until_crash` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:288:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `hours_until_crash` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_seizon.py:292:4",
+   "src": "tests/test_seizon.py:298:8",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_run_hindo` has unannotated parameter `records`"
+   "rule": "py-fn-def",
+   "reason": "function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, view"
   },
   {
    "src": "tests/test_seizon.py:318:8",
@@ -654,296 +522,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_seizon.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_seizon.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_seizon.py:15:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_seizon.py:49:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_seizon.py:70:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: users: Value"
-  },
-  {
-   "src": "tests/test_seizon.py:70:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_cog` inferred as `FujoSurvival`"
-  },
-  {
-   "src": "tests/test_seizon.py:71:10",
-   "node": "Call",
-   "rule": "py-class-new",
-   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-  },
-  {
-   "src": "tests/test_seizon.py:72:14",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:76:20",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_seizon.py:80:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_record` inferred from same-module call sites/defaults: signal: String"
-  },
-  {
-   "src": "tests/test_seizon.py:80:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_record` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_seizon.py:95:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:99:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:99:68",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:103:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:103:70",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:107:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:177:30",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "tests/test_seizon.py:214:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_seizon.py:216:21",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_seizon.py:221:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:222:54",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:228:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:229:54",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:311:14",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "tests/test_seizon.py:317:17",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_seizon.py:334:14",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "tests/test_seizon.py:357:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:359:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:368:17",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:385:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_rec` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_seizon.py:411:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:412:19",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:424:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_seizon.py:434:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:435:19",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:440:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:441:19",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_seizon.py:448:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_seizon.py:467:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:468:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:470:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:481:14",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "tests/test_seizon.py:483:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_seizon.py:494:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:495:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_seizon.py:497:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

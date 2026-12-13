@@ -6400,8 +6400,61 @@ impl UnifiedBoardDispatchTest {
         }
         __errs
     }
-    pub fn make_cog_and_interaction<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_cog_and_interaction` has unannotated parameter `rta`")
+    pub fn make_cog_and_interaction(
+        &mut self,
+        rta: __XlateNamespace,
+    ) -> (crate::cogs::general::GeneralCog, __XlateNamespace) {
+        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_bump_global_ranking.py:101:8)
+        let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
+        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        let mut interaction = __XlateNamespace::new(vec![
+            (
+                "guild_id".to_string(),
+                serde_json::to_value(&(123)).unwrap(),
+            ),
+            ("guild".to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                "user".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(456)).unwrap()),
+                        (
+                            "display_name".to_string(),
+                            serde_json::to_value(&("自分")).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
+            ),
+            (
+                "response".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("is_done".to_string(), serde_json::Value::Null),
+                        (
+                            "send_message".to_string(),
+                            serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+                        ),
+                        (
+                            "defer".to_string(),
+                            serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
+            ),
+            (
+                "followup".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "send".to_string(),
+                        serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+        ]);
+        (cog, interaction)
     }
     pub async fn dispatch<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `dispatch` has unannotated parameter `value`")

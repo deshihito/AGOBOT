@@ -1105,21 +1105,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateChoice {
-    name: String,
-    value: serde_json::Value,
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
 }
 impl __XlateChoice {
-    fn new(name: String, value: serde_json::Value) -> Self {
+    pub fn new(name: String, value: serde_json::Value) -> Self {
         Self { name, value }
     }
-    fn to_dict(&self) -> serde_json::Value {
+    pub fn to_dict(&self) -> serde_json::Value {
         serde_json::json!({ "name": self.name, "value": self.value })
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1230,17 +1230,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1391,12 +1391,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -4575,7 +4575,11 @@ pub fn panel_action_lines(category_id: String) -> Vec<String> {
                 continue;
             }
             let mut route: String = String::new();
-            if ("game".to_string(), "vc".to_string()).contains(&root) {
+            if {
+                let __in_lhs = root;
+                let __in_t = ("game".to_string(), "vc".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
                 route = format!("/{}", root);
             } else {
                 route = format!("/{} → {}", root, spec.genre_label);
@@ -5911,10 +5915,13 @@ impl HelpCog {
         .iter()
         .cloned()
         .collect::<Vec<_>>();
-        if self._cache.is_none() || todo!("UNIMPLEMENTED: tuple subscript with a non-literal index over mixed element types is unsupported") != signature {
-            self._cache = (signature, build_catalog(self.bot, { None }, { None }, { None }));
+        if self._cache.is_none() || self._cache[0 as usize] != signature {
+            self._cache = (
+                signature,
+                build_catalog(self.bot, { None }, { None }, { None }),
+            );
         }
-        todo!("UNIMPLEMENTED: tuple subscript with a non-literal index over mixed element types is unsupported")
+        self._cache[1 as usize]
     }
     pub async fn help(&self, interaction: __XlateInteraction, command: Option<String>) {
         // project import `core.support` resolved via crate::

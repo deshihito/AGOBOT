@@ -137,6 +137,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -230,8 +244,8 @@ fn __xlate_slice_str(
         .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -342,17 +356,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -503,12 +517,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -806,6 +820,79 @@ impl __XlatePattern {
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -3145,7 +3232,11 @@ pub fn sanitize_webhook_name(name: Option<String>) -> String {
     .to_string();
     text = __XlatePattern::new(&"(?i)discord").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
     text = __XlatePattern::new(&"(?i)clyde").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
-    if ("everyone".to_string(), "here".to_string()).contains(&text.to_lowercase()) {
+    if {
+        let __in_lhs = text.to_lowercase();
+        let __in_t = ("everyone".to_string(), "here".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         text = format!("{}さん", text);
     }
     text = __xlate_slice_str(&text, None, Some(80 as i64), None)
@@ -3300,7 +3391,201 @@ impl QuestionModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/auth/cog.py:88:4)
+    pub async fn on_submit(&self, interaction: __XlateNamespace) {
+        let mut ans1 = self.q1.get_value().strip();
+        let mut ans2 = self.q2.get_value().strip();
+        let mut ans3 = self.q3.get_value().strip();
+        let mut ans4 = self.q4.get_value().strip().upper();
+        if ((ans1).len() as i64) > 5 || ((ans1).len() as i64) == 0 {
+            (interaction
+                .get_attr("response")
+                .send_message("あだ名は5文字以内で入力してください。"))
+            .await;
+            return;
+        }
+        if !vec!["堅実型".to_string(), "発想型".to_string()].contains(&(ans3)) {
+            (interaction
+                .get_attr("response")
+                .send_message("3つ目の質問は「堅実型」または「発想型」で回答してください。"))
+            .await;
+            return;
+        }
+        if !vec![
+            "Y".to_string(),
+            "N".to_string(),
+            "Ｙ".to_string(),
+            "Ｎ".to_string(),
+        ]
+        .contains(&(ans4))
+        {
+            (interaction
+                .get_attr("response")
+                .send_message("4つ目の質問は Y または N で回答してください。"))
+            .await;
+            return;
+        }
+        let mut role = interaction.get_attr("guild").get_role(self.role_id);
+        if role.is_none() {
+            (interaction
+                .get_attr("response")
+                .send_message("指定されたロールが存在しません。"))
+            .await;
+            return;
+        }
+        if interaction
+            .get_attr("user")
+            .get("roles")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())
+            .contains(&(role))
+        {
+            (interaction
+                .get_attr("response")
+                .send_message("あなたはすでに認証済みです。"))
+            .await;
+            return;
+        }
+        (interaction.get_attr("response").defer()).await;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+                (interaction.get_attr("user").add_roles(role)).await;
+                None
+            })())
+            .await;
+            match __try_res_16 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_17 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.Forbidden") {
+                            let __h_res_19 = __xlate_catch_future((async || -> Option<()> {
+                                (interaction.get_attr("followup").send(format!("{} ロールを付けられなかったため、認証できませんでした。管理者に伝えてください。\n理由: {}", FAILED, role_failure_reason(interaction.get_attr("guild"), role)))).await;
+                                return Some(());
+                                None
+                            })()).await;
+                            match __h_res_19 {
+                                Ok(__hr) => {
+                                    __try_ret_17 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_18 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
+                            let __h_res_20 = __xlate_catch_future((async || -> Option<()> {
+                                __data_logger().warning(&format!("{}", "認証ロールの付与に失敗しました"));
+                                (interaction.get_attr("followup").send(format!("{} ロールを付けられませんでした（Discord との通信エラー）。少し待ってからもう一度試してください。", FAILED))).await;
+                                return Some(());
+                                None
+                            })()).await;
+                            match __h_res_20 {
+                                Ok(__hr) => {
+                                    __try_ret_17 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_18 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_18 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_18 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_17 {
+                return;
+            }
+        }
+        let mut intro_channel = if (self.intro_channel_id)
+            .as_ref()
+            .is_some_and(|__x| (*__x != 0))
+        {
+            interaction
+                .get_attr("guild")
+                .get_channel(self.intro_channel_id)
+        } else {
+            ()
+        };
+        if intro_channel {
+            let mut content = format!(
+                "【あだ名】\n{}\n\n【一番のウリ】\n{}\n\n【タイプ】\n{}\n\n【自分への寛容さ】\n{}",
+                ans1, ans2, ans3, ans4
+            );
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_22: Option<()> = None;
+                let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_21 = __xlate_catch_future((async || -> Option<()> {
+                    let mut webhook =
+                        (get_intro_webhook(intro_channel, interaction.get_attr("client").user.id))
+                            .await;
+                    (webhook.send()).await;
+                    None
+                })())
+                .await;
+                match __try_res_21 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_22 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "discord.HTTPException") {
+                                let __h_res_24 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().warning(&format!(
+                                            "{}",
+                                            "自己紹介の投稿に失敗しました（認証は完了）"
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_24 {
+                                    Ok(__hr) => {
+                                        __try_ret_22 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_23 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_23 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_23 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_23 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_22 {
+                    return;
+                }
+            }
+        }
+        (interaction.get_attr("followup").send(format!(
+            "{} 認証が完了しました。ロールを付与しました。",
+            SUCCESS
+        )))
+        .await;
+    }
 }
 
 #[derive(Clone)]
@@ -3317,19 +3602,19 @@ impl VerifyView {
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_16 = None;
-            __XlateView::new(__ui_16)
+            let __ui_25 = None;
+            __XlateView::new(__ui_25)
         };
         let mut button = {
-            let __ui_17 = Some("認証を開始する".to_string());
-            let __ui_18 = 3i64;
-            let __ui_19 = Some(if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
+            let __ui_26 = Some("認証を開始する".to_string());
+            let __ui_27 = 3i64;
+            let __ui_28 = Some(if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
                 format!("verify_button:{}", role_id.unwrap())
             } else {
                 PANEL_SETTINGS_ID.to_string()
             });
             __XlateButton::new(
-                __ui_18, __ui_17, false, __ui_19, None, None, None, None, None,
+                __ui_27, __ui_26, false, __ui_28, None, None, None, None, None,
             )
         };
         __this.clone().add_item(button.clone().into_item());

@@ -1752,8 +1752,8 @@ impl __XlateImageDraw {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1864,17 +1864,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -2025,12 +2025,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -5776,9 +5776,20 @@ pub fn _font_covers_japanese(path: String) -> bool {
     unreachable!();
 }
 
+pub fn __global__CARD_FONT_PATH() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(false))
+}
+
 pub fn _pick_card_font_path() -> Option<String> {
-    if _CARD_FONT_PATH != false {
-        return _CARD_FONT_PATH;
+    if __xlate_value_compare(
+        "is-not",
+        &__global__CARD_FONT_PATH().lock().unwrap().clone(),
+        &serde_json::to_value(&(false)).unwrap(),
+    ) {
+        return Some(__str_of(
+            &(__global__CARD_FONT_PATH().lock().unwrap().clone()),
+        ));
     }
     // PIL import (subset mapped)
     let mut chosen: Option<String> = { None };
@@ -5875,7 +5886,7 @@ pub fn _pick_card_font_path() -> Option<String> {
             ));
         }
     }
-    let mut _CARD_FONT_PATH = chosen;
+    *__global__CARD_FONT_PATH().lock().unwrap() = chosen;
     chosen
 }
 
@@ -5900,7 +5911,11 @@ pub fn _card_safe_name(name: String) -> String {
                 let __cmp_13 = o;
                 (8592 <= __cmp_13) && (__cmp_13 <= 11263)
             }
-            || (8205, 65039, 65038).contains(&o)
+            || {
+                let __in_lhs = o;
+                let __in_t = (8205, 65039, 65038);
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+            }
             || o < 32
         {
             continue;
@@ -7050,7 +7065,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let (mut CARD_W, mut CARD_H) = (1000, 360);
         let mut _REPO_ROOT = _repo_root();
-        // UNIMPLEMENTED: annotated assignment `_CARD_FONT_PATH` has an unsupported type annotation (core/support/server_assist/features/welcome.py:95:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

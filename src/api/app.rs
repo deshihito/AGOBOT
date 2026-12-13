@@ -1943,11 +1943,23 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
             } else {
                 value
             };
-            if ((), "null".to_string()).contains(&normalized) {
+            if {
+                let __in_lhs = normalized;
+                let __in_t = ((), "null".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
                 clauses.push(sql.SQL("{} IS NULL").format(col));
-            } else if (true, "true".to_string()).contains(&normalized) {
+            } else if {
+                let __in_lhs = normalized;
+                let __in_t = (true, "true".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
                 clauses.push(sql.SQL("{} IS TRUE").format(col));
-            } else if (false, "false".to_string()).contains(&normalized) {
+            } else if {
+                let __in_lhs = normalized;
+                let __in_t = (false, "false".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
                 clauses.push(sql.SQL("{} IS FALSE").format(col));
             } else {
                 __xlate_raise("HTTPException", String::new());
@@ -2041,41 +2053,36 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
     (sql.SQL(" WHERE ") + sql.SQL(" AND ").join(clauses), params)
 }
 
-pub fn _selected_columns(value: String, types: HashMap<String, String>) -> Composable {
-    if value.as_str() == "*" || value == vec!["*".to_string()] {
+pub fn _selected_columns(value: &Value, types: HashMap<String, String>) -> Composable {
+    if __xlate_value_compare(
+        "==",
+        &(value).clone(),
+        &serde_json::to_value(&("*")).unwrap(),
+    ) || __xlate_value_compare(
+        "==",
+        &(value).clone(),
+        &serde_json::to_value(&(vec!["*".to_string()])).unwrap(),
+    ) {
         return sql.SQL("*");
     }
-    let mut names = if ({
-        let _ = &value;
-        true
-    }) {
+    let mut names = if (value.is_string()) {
         serde_json::to_value(
             &(value
+                .as_str()
+                .unwrap()
+                .to_string()
                 .split(&",")
                 .map(|__s| __s.to_string())
                 .collect::<Vec<String>>()),
         )
         .unwrap()
     } else {
-        serde_json::to_value(&(value)).unwrap()
+        (value).clone()
     };
-    names = {
-        let __v = (names);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    }
-    .map(|name| name.strip())
-    .collect::<Vec<_>>();
+    names = names
+        .into_iter()
+        .map(|name| name.strip())
+        .collect::<Vec<_>>();
     if !(names) || names.into_iter().any(|name| !(*name)) {
         __xlate_raise("HTTPException", String::new());
     }

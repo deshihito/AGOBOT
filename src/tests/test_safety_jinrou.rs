@@ -1686,8 +1686,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1798,17 +1798,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1959,12 +1959,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -10530,7 +10530,7 @@ impl SnapshotRoundtripTest {
                 })));
         };
         self.path = std::path::PathBuf::from(self.tmp.name()).join("game_restore.json");
-        crate::core::game::hub::game_restore::reset_store(self.path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.path));
         {
             self.__base
                 .cleanups
@@ -10604,7 +10604,7 @@ impl SnapshotRoundtripTest {
             self.__base.long_message,
             None,
         );
-        crate::core::game::hub::game_restore::reset_store(self.path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.path));
         let mut entries =
             crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
         __xlate_assert_in(
@@ -10739,7 +10739,7 @@ impl SnapshotRoundtripTest {
             self.__base.long_message,
             None,
         );
-        crate::core::game::hub::game_restore::reset_store(self.path);
+        crate::core::game::hub::game_restore::reset_store(Some(self.path));
         let mut entries =
             crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
         __xlate_assert_in(
@@ -10888,8 +10888,20 @@ impl RecruitCapTest {
             "game".to_string(),
         );
     }
-    pub fn make_game<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_game` has unannotated parameter `n`")
+    pub fn make_game(&mut self, n: i64) -> crate::core::game::jinrou::game::JinrouGame {
+        let mut game = JinrouGame::new();
+        game.players = (1..n + 1)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                })
+            })
+            .collect::<Vec<_>>();
+        game.host_id = Some(serde_json::to_value(&(1)).unwrap());
+        game
     }
     pub async fn test_max_players_is_24_for_vote_select(&mut self) {
         __xlate_assert_eq(
@@ -11450,17 +11462,48 @@ impl NightActionGuardTest {
         game.day_count = 1;
         game
     }
-    pub fn make_view<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `make_view` has unannotated parameter `game`")
-    }
-    pub async fn act<__T0, __T1, __T2, __T3>(
+    pub fn make_view(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `act` has unannotated parameter `game`")
+        game: crate::core::game::jinrou::game::JinrouGame,
+        actor_id: i64,
+    ) -> crate::core::game::jinrou::views::ActionSelectView {
+        let mut opts = game
+            .alive_players
+            .iter()
+            .filter(|p| (**p).id != actor_id)
+            .map(|p| {
+                __XlateSelectOption::new(
+                    format!("{}", (*p).display_name),
+                    format!("{}", (*p).id),
+                    None,
+                    None,
+                    false,
+                )
+            })
+            .collect::<Vec<_>>();
+        ActionSelectView::new(game, opts, "占い師", actor_id, "対象を選択してください：")
+    }
+    pub async fn act(
+        &mut self,
+        game: crate::core::game::jinrou::game::JinrouGame,
+        view: crate::core::game::jinrou::views::ActionSelectView,
+        user: crate::tests::game_fakes::FakeMember,
+        target: String,
+    ) -> crate::tests::game_fakes::FakeInteraction {
+        let mut inter = FakeInteraction::new(
+            user,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        (choose(view.select, target, inter)).await;
+        inter
     }
     pub async fn test_valid_seer_action_is_recorded(&mut self) {
         let mut game = self.make_game();

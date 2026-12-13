@@ -36,56 +36,5 @@
    "rule": "py-fn-def",
    "reason": "function `test_coder_endpoint_runs_on_bot_loop` has unannotated parameter(s): monkeypatch"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_coder_endpoint.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_coder_endpoint.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_coder_endpoint.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_coder_endpoint.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_coder_endpoint.py:13:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "tests/test_coder_endpoint.py:13:17",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_coder_endpoint.py:15:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_ready` inferred as `bool`"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

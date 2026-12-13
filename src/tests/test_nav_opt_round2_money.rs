@@ -3237,9 +3237,16 @@ impl DiceNamingTest {
         );
     }
     pub fn test_gambling_titles(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): DiceModal, _dice_embed (tests/test_nav_opt_round2_money.py:18:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        use crate::core::game::gambling::cog::_dice_embed;
+        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): DiceModal (tests/test_nav_opt_round2_money.py:18:8)
+        __xlate_assert_eq(
+            match &(_dice_embed((), 1, { None }, { None }).title) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("ダイスベット").to_string()),
+            self.__base.long_message,
+            None,
         );
         // UNIMPLEMENTED: import `inspect` has no Rust mapping (tests/test_nav_opt_round2_money.py:21:8)
         let mut src = inspect.getsource(DiceModal);
@@ -3292,8 +3299,20 @@ impl MoneyPanelCleanupTest {
         }
         __errs
     }
-    pub fn _labels<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_labels` has unannotated parameter `category`")
+    pub fn _labels(&mut self, category: String) -> Vec<()> {
+        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelView (tests/test_nav_opt_round2_money.py:30:8)
+        let mut view =
+            crate::core::general::money_panel::cog::MoneyPanelView::__xlate_placeholder();
+        view.category = category.clone();
+        view.cog = ();
+        view.user_id = 1;
+        // import discord (subset mapped)
+        discord.ui.View.__init__(view);
+        view.refresh();
+        view.children
+            .into_iter()
+            .map(|child| getattr(child, "label", ()))
+            .collect::<Vec<_>>()
     }
     pub fn test_no_refresh_only_button(&mut self) {
         for category in {
@@ -3320,8 +3339,8 @@ impl MoneyPanelCleanupTest {
                 __XlatePyVal::List(
                     (self._labels(category))
                         .iter()
-                        .map(|__pyv_1| {
-                            let _ = (__pyv_1);
+                        .map(|__pyv_3| {
+                            let _ = (__pyv_3);
                             __XlatePyVal::Null
                         })
                         .collect(),

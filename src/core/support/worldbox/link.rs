@@ -1647,7 +1647,13 @@ pub fn build_union_settings_record(
     now_ms: i64,
     events: Option<bool>,
 ) -> String {
-    if !LINK_MODES.contains(&mode) {
+    if !{
+        let __in_lhs = mode;
+        let __in_t = LINK_MODES;
+        __in_t.0 == __in_lhs.as_str()
+            || __in_t.1 == __in_lhs.as_str()
+            || __in_t.2 == __in_lhs.as_str()
+    } {
         __xlate_raise(
             "ValueError",
             format!(

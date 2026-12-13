@@ -1551,8 +1551,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1663,17 +1663,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1824,12 +1824,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2735,7 +2735,7 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/playlists.py:10:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -2745,13 +2745,13 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/playlists.py:15:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/playlists.py:17:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/playlists.py:18:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -2769,7 +2769,7 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/playlists.py:27:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/playlists.py:28:0)
 
@@ -2921,8 +2921,8 @@ impl PlaylistsMixin {
         }
         entries
     }
-    // UNIMPLEMENTED: function `_playlist_impl` has unannotated parameter(s): file (core/vc/music/playlists.py:124:4)
-    // UNIMPLEMENTED: function `_play_server_playlist` has unannotated parameter(s): file (core/vc/music/playlists.py:231:4)
+    // UNIMPLEMENTED: return type of `_playlist_impl` cannot be determined uniquely from its return statements (core/vc/music/playlists.py:124:4)
+    // UNIMPLEMENTED: return type of `_play_server_playlist` cannot be determined uniquely from its return statements (core/vc/music/playlists.py:231:4)
 }
 
 fn main() {}

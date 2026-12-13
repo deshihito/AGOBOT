@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 172,
- "full": 106,
+ "full": 110,
  "partial": 20,
  "unsupported": [
   {
@@ -13,28 +13,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "core/vc/music/state.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `string` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/state.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shlex` has no Rust mapping"
-  },
-  {
    "src": "core/vc/music/state.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `yt_dlp` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/state.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `struct` has no Rust mapping"
   },
   {
    "src": "core/vc/music/state.py:19:0",
@@ -59,12 +41,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `numpy` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/state.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `wave` has no Rust mapping"
   },
   {
    "src": "core/vc/music/state.py:27:0",
@@ -282,134 +258,5 @@
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/music/state.py:1:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/state.py:3:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/state.py:4:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/state.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:20:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:25:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/state.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/vc/music/state.py:37:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/music/state.py:43:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/music/state.py:44:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/music/state.py:112:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2058,7 +2058,13 @@ pub fn success_level(roll: i64, effective: i64, require_hard: bool) -> String {
 }
 
 pub fn is_success(level: String) -> bool {
-    SUCCESS_LEVELS.contains(&level)
+    {
+        let __in_lhs = level;
+        let __in_t = SUCCESS_LEVELS;
+        __in_t.0 == __in_lhs.as_str()
+            || __in_t.1 == __in_lhs.as_str()
+            || __in_t.2 == __in_lhs.as_str()
+    }
 }
 
 pub fn roll_abilities(rng: Option<__XlateRandom>) -> HashMap<String, i64> {

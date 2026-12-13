@@ -1,5 +1,7 @@
 //! お題しりとり（cogs/shiritori.py）のテスト。純粋な判定ロジックと、偽の Discord 部品での流れ。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6452,7 +6454,7 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: function `msg` has unannotated parameter(s): author, channel (tests/test_shiritori_flow.py:11:0)
+// UNIMPLEMENTED: function `msg` has unannotated parameter(s): author (tests/test_shiritori_flow.py:11:0)
 
 pub struct KanaLogicTest {
     pub __base: __XlateTestCase,
@@ -7072,9 +7074,7 @@ impl ShiritoriFlowTest {
         self.cog =
             crate::core::game::shiritori::cog::OdaiShiritori::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
-    }
+    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shiritori_flow.py:81:4)
     pub async fn test_not_enough_players_cleans_state(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shiritori_flow.py:91:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7088,8 +7088,10 @@ impl ShiritoriFlowTest {
     pub async fn test_duplicate_recruit_refused(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shiritori_flow.py:99:8)
     }
-    pub async fn wait_turn<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `wait_turn` has unannotated parameter `g`")
+    pub async fn wait_turn(&mut self, g: &Value, uid: i64) {
+        while g.current != uid {
+            (real_sleep(0.002)).await;
+        }
     }
     pub async fn test_full_game(&mut self) {
         __xlate_rand_seed_u128(3u128);

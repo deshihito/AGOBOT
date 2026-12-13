@@ -12,9 +12,5 @@
    "rule": "project-import",
    "reason": "project import `core.general.quick.cog` has unresolved symbol(s): annotations, logging, Any, discord, app_commands, commands, _send_ephemeral, dispatch_action"
   }
- ],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": []
+ ]
 }

@@ -1130,9 +1130,9 @@ impl std::fmt::Display for __XlateInteraction {
 
 pub use crate::core::game::hub::game_v2::GamePanelView;
 
+pub use crate::core::game::highlow::highlow::card_label;
 pub use crate::core::game::highlow::highlow::rank_label;
 pub use crate::core::game::highlow::highlow::HighLowGame;
-// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): card_label (core/game/highlow/cog.py:20:0)
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/highlow/cog.py:21:0)
 
@@ -1194,7 +1194,7 @@ impl HighLow {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `finish_panel` has unannotated parameter(s): interaction, prev (core/game/highlow/cog.py:192:4)
+    // UNIMPLEMENTED: function `finish_panel` has unannotated parameter(s): interaction (core/game/highlow/cog.py:192:4)
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/highlow/cog.py:205:4)
 }
 

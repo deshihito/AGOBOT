@@ -2,58 +2,10 @@
  "source": "tests/test_game2048.py",
  "from": "python",
  "to": "rust",
- "total": 441,
- "full": 425,
- "partial": 4,
+ "total": 450,
+ "full": 439,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_game2048.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.game2048.game2048` has unresolved symbol(s): _merge_line"
-  },
-  {
-   "src": "tests/test_game2048.py:11:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game2048.py:12:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game2048.py:13:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game2048.py:17:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game2048.py:18:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game2048.py:21:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game2048.py:25:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `make` has unannotated parameter `board`"
-  },
   {
    "src": "tests/test_game2048.py:33:20",
    "node": "GeneratorExp",
@@ -78,37 +30,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_game2048.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_game2048.py:38:17",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_game2048.py:63:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_game2048.py:75:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

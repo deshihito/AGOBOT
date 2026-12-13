@@ -1889,7 +1889,7 @@ pub use crate::code_harness::harness::config::READONLY_TOOLS;
 pub use crate::code_harness::harness::deepai::DeepAIClient;
 pub use crate::code_harness::harness::deepai::DeepAIError;
 
-// UNIMPLEMENTED: project import `prepass` has unresolved symbol(s): build_project_map (code-harness/harness/agent.py:15:0)
+pub use crate::code_harness::harness::prepass::build_project_map;
 
 pub use crate::code_harness::harness::tools::execute_tool;
 pub use crate::code_harness::harness::tools::schemas_for;
@@ -2233,7 +2233,11 @@ pub fn describe_action(name: String, args: &Value, failed: bool) -> String {
     });
     let mut query = _short_text(__get(&args, "query"), 40);
     if name.as_str() == "list_files" {
-        let mut ok = if ("".to_string(), ".".to_string()).contains(&path) {
+        let mut ok = if {
+            let __in_lhs = path;
+            let __in_t = ("".to_string(), ".".to_string());
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+        } {
             "プロジェクトのファイル一覧を見た".to_string()
         } else {
             format!("{} のファイル一覧を見た", path)

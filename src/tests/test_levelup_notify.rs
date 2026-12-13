@@ -168,8 +168,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -280,17 +280,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -441,12 +441,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8580,8 +8580,16 @@ impl NotifyLevelupRoutingTests {
         )]);
         cog
     }
-    pub async fn _notify<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_notify` has unannotated parameter `store`")
+    pub async fn _notify(
+        &mut self,
+        store: FakeStore,
+        guild: __XlateNamespace,
+        fallback: __XlateNamespace,
+    ) {
+        let mut cog = self._cog();
+        let mut patched =
+            __XlateNamespace::new(vec![("get_store".to_string(), serde_json::Value::Null)]);
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_levelup_notify.py:118:8)
     }
     pub async fn test_unset_sends_to_fallback_only(&mut self) {
         let mut fallback = fake_channel(200, true, true, false);
@@ -9036,10 +9044,10 @@ impl LevelUpPanelTests {
         __errs
     }
     pub fn _panel<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_panel` has unannotated parameter `store`")
+        todo!("UNIMPLEMENTED: method `_panel` has unannotated parameter `settings`")
     }
-    pub fn _patched_store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_patched_store` has unannotated parameter `store`")
+    pub fn _patched_store(&mut self, store: FakeStore) -> __XlateMockPatcher {
+        todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)")
     }
     pub async fn test_interaction_check_requires_manage_guild(&mut self) {
         let mut panel = self._panel(FakeStore::new(serde_json::Value::Null), ());

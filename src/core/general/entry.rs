@@ -1362,7 +1362,7 @@ pub use crate::core::general::exp::levelup::_levelup_pick_font;
 pub use crate::core::general::exp::levelup::_levelup_safe_name;
 pub use crate::core::general::exp::levelup::_LEVELUP_LATIN_FONTS;
 pub use crate::core::general::exp::levelup::_LEVELUP_SS;
-// UNIMPLEMENTED: project import `core.general.exp.levelup` has unresolved symbol(s): _LEVELUP_CJK_FONTS, _LEVELUP_DISPLAY_FONTS, _LEVELUP_DISPLAY_PICK, _levelup_display_font, _levelup_draw_tracked, _levelup_font (core/general/entry.py:71:0)
+// UNIMPLEMENTED: project import `core.general.exp.levelup` has unresolved symbol(s): _LEVELUP_CJK_FONTS, _LEVELUP_DISPLAY_FONTS, _levelup_display_font, _levelup_draw_tracked, _levelup_font (core/general/entry.py:71:0)
 
 pub use crate::core::general::miq::miq::_font_covers_japanese;
 pub use crate::core::general::miq::miq::_miq_af;

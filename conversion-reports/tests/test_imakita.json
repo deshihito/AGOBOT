@@ -2,9 +2,9 @@
  "source": "tests/test_imakita.py",
  "from": "python",
  "to": "rust",
- "total": 369,
- "full": 345,
- "partial": 12,
+ "total": 376,
+ "full": 348,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_imakita.py:5:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_imakita.py:7:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): FAILURE_MESSAGE, MODEL, ImakitaSummaryCog"
+   "reason": "project import `cogs.general` has unresolved symbol(s): ImakitaSummaryCog"
   },
   {
    "src": "tests/test_imakita.py:15:4",
@@ -34,13 +34,7 @@
    "src": "tests/test_imakita.py:30:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
-   "reason": "method `make_client` has unannotated parameter `result`"
-  },
-  {
-   "src": "tests/test_imakita.py:37:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `completion` has unannotated parameter `text`"
+   "reason": "method `make_client` has unannotated parameter `error`"
   },
   {
    "src": "tests/test_imakita.py:69:43",
@@ -78,86 +72,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_imakita.py:1:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_imakita.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_imakita.py:25:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:50:32",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:70:32",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:79:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_imakita.py:101:32",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:111:32",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:121:24",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:123:32",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:134:24",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_imakita.py:136:32",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

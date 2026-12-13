@@ -326,152 +326,362 @@ pub fn main() {
         {
             let __k = "quiz";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("quiz")).unwrap()), (("name").to_string(), serde_json::to_value(&("クイズ大会")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("4択クイズに全員で同時回答し、得点を競う大会形式のゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("1人以上（おすすめ3〜10人）")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(())).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分（10問）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n4択クイズが10問出題され、全員が同時にボタンで回答します。速く正解するほど高得点で、連続正解でもボーナスが付きます。\n\n## 人数\n1人から遊べます。人数が多いほど盛り上がります。\n\n## 所要時間\n10問で約5分です（1問20秒＋答え合わせ）。\n\n## 遊び方\n1. `/game` で「クイズ大会」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります。\n3. 各問題は4つのボタンから1つを選んで回答します（1問につき1回まで、制限時間20秒）。\n4. 全員が答えるか時間切れになると、正解と最高得点者が発表されます。\n5. 10問終わると最終結果が発表され、優勝者はサーバーランキングに記録されます。\n\n## 得点\n- 正解: 100点\n- 速度ボーナス: 制限時間の残り割合に応じて最大 +50点\n- 連続正解ボーナス: 連続2問目以降、1問ごと +10点（最大 +50点）。不正解や無回答で連続は切れます\n\n## 注意\n- 途中参加できます。問題の回答ボタンを押した時点から、その問題以降の得点が付きます。\n- 問題は一般常識・科学・歴史地理・言葉文化・スポーツ芸能のバンクからランダムに出題されます。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "bingo";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("bingo")).unwrap()), (("name").to_string(), serde_json::to_value(&("ビンゴ")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("自動で進む抽選でカードのラインを揃える、全員参加型の古典ゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2人以上")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(())).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5〜15分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n5×5のカード（中央はフリースポット）を配り、自動で抽選される数字をマークしていきます。縦・横・斜めのどれか1ラインを最初に揃えた人が勝ちです。\n\n## 人数\n2人以上で遊べます。\n\n## 所要時間\n抽選は10秒に1球で、約5〜15分です。各抽選の7秒時点で「抽選中…」のローディング表示が出て、3秒後に同じメッセージが番号開示に切り替わります。\n\n## 遊び方\n1. `/game` で「ビンゴ」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（2名未満だと開始できません）。\n3. 開始時に全員へカードが配られます。「手札を確認」ボタン（開始メッセージと、各番号の開示メッセージに付いています）で、いつでも自分のカードが画像で見られます（的中したマスは色付き、あと何個でビンゴかも分かります）。カードが見られるのは自分だけです。\n4. 抽選は自動で進みます。各番号の開示には「出た番号の全体盤」の画像が付き、出た番号を一覧で確認できます。あと1つで揃うと「リーチ」が発表されます。\n5. 最初にラインを揃えた人（同じ抽選で複数人揃えば全員）が勝者となり、サーバーランキングに記録されます。\n\n## 注意\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません（対局は短時間で終わります）。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "majority";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("majority")).unwrap()), (("name").to_string(), serde_json::to_value(&("マジョリティ連想")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("お題に「みんなが書きそうな答え」を出し、多数派と一致させるゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("3人以上")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(3)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(())).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分（5ラウンド）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\nお題に対して「自分が好きな答え」ではなく「みんなが書きそうな答え」を出すゲームです。同じ答えを書いた人が多いほど、その答えを書いた全員が高得点になります。\n\n## 人数\n3人以上で遊べます。\n\n## 所要時間\n5ラウンドで約5分です（1ラウンド45秒＋結果発表）。\n\n## 遊び方\n1. `/game` で「マジョリティ連想」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（3名未満だと開始できません）。\n3. お題が出たら「答えを出す」ボタンから答えを1つ入力します（45秒以内、1ラウンドにつき1回）。\n4. 全員が出すか時間切れになると、答えごとの人数と得点が発表されます。\n5. 5ラウンドの合計点で順位が決まり、最上位の人はサーバーランキングに記録されます。\n\n## 得点\n- 同じ答えを書いた人数が、そのまま得点になります（例: 4人が同じ答えなら4人全員に +4点）。\n- 1人だけの答えは 0 点です。\n\n## 注意\n- 答えの一致判定は、前後の空白・英字の大文字小文字・全角半角をそろえたうえでの完全一致です。ひらがな/漢字の違いなどは別の答えとして扱います。\n- 途中参加できます。回答したラウンドから得点が付きます。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "onenight";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("onenight")).unwrap()), (("name").to_string(), serde_json::to_value(&("ワンナイト人狼")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("夜は1回だけ、約5分で終わる短縮版の人狼ゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("3〜6人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(3)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(6)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n本編の人狼を1夜に凝縮した短縮版です。夜の行動が1回だけあり、そのあと議論と投票で処刑する人を決めて終わります。\n\n## 人数\n3〜6人で遊べます。カードは人数＋2枚を使い、余った2枚は中央に伏せて置かれます。\n\n## 所要時間\n約5分です（夜の行動〜90秒、議論120秒、投票60秒）。\n\n## 遊び方\n1. `/game` で「ワンナイト人狼」を選び、「募集する」を押します。ホストが「開始する」を押すか、60秒たつと始まります。\n2. 夜: 全員が「役職確認と夜の行動」ボタンを押し、自分の役職を確認して夜の行動をします。\n3. 朝: 議論の時間です。夜に見た情報や交換の有無を手がかりに話し合います。\n4. 投票: 処刑したい人を全員が選びます。最多票の人が処刑されます（同票の人は全員処刑）。\n5. 全員の最終的な役職が公開され、勝敗が決まります。勝者はサーバーランキングに記録されます。\n\n## 役職（夜の行動）\n- **人狼**（2枚）: 仲間の人狼が分かります。1人だけのときは中央のカード1枚を見られます。\n- **占い師**: プレイヤー1人の役職か、中央のカード2枚を見られます。\n- **怪盗**: プレイヤー1人と自分のカードを交換し、交換後の役職を確認します。**勝敗は交換後の役職で決まります**。\n- **村人**: 特別な能力はありません。\n\n## 勝利条件\n- **村人陣営**: 処刑された人の中に人狼が含まれていれば勝ち。プレイヤーの中に人狼が1人もいなかった場合（平和な夜）も村人陣営の勝ちです。\n- **人狼陣営**: 人狼が1人も処刑されなければ勝ち。\n\n## 注意\n- 占い師が見られるのは、怪盗の交換前の役職です。\n- 本編の人狼とは別のゲームです。レーティング（レート）は付きません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "loveletter";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("loveletter")).unwrap()), (("name").to_string(), serde_json::to_value(&("アゴ姫への手紙")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("手札1枚の読み合いでアゴ姫に手紙を届ける、短時間の心理戦カードゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜4人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(4)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分（募集30秒）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\nアゴ王国の姫に手紙を届けるため、側近たちの力を借りて最後まで残るか、ラウンド終了時に一番格の高い側近を手元に残すゲームです。ラウンドに勝つたび手紙が1通届き、先に必要通数を届けた人の勝ちです（AGO短縮ルール: 2人: 3通、3人: 2通、4人: 2通）。6ラウンドで決着しない場合は、その時点で手紙が一番多い人の勝ちです（同数のときは最終ラウンドの勝者）。\n\n## 人数\n2〜4人で遊べます。\n\n## 所要時間\n1ゲーム約5分です（募集30秒、手番は1分で自動プレイ）。\n\n## 遊び方\n1. `/game` で「アゴ姫への手紙」を選び、「募集する」を押します。30秒の募集で2人以上集まると始まります。\n2. 自分の番では山札から1枚引き、手札2枚のうち1枚を選んで出します。「手札を見る」で自分のカードを確認し、「カードを出す」ボタンから本人だけに見える画面で対象や推測を選んで確定します。\n3. カードの効果で相手を脱落させたり、手札を見たり交換したりします。脱落した人はそのラウンドから抜けます。\n4. 山札が尽きたら残った人同士で手札の数字を比べ、大きい人の勝ちです（同点のときは捨て札の合計が大きい方）。\n5. 他の人が出したカードや自分の捨て札は公開パネルで全員に見えます。のぞき見や見せ合いの結果は「通知を見る」ボタンで本人だけに届きます。\n\n## カード（全16枚）\n- **1 門番 ×5**: 相手の手札を1つ当てると相手が脱落。\n- **2 密偵 ×2**: 相手の手札をのぞき見できる。\n- **3 騎士 ×2**: 相手と手札を見せ合い、数字が小さい方が脱落。\n- **4 侍女 ×2**: 次の自分の番まで効果の対象にならない。\n- **5 道化 ×2**: 誰か（自分でも可）に手札を捨てさせて、山札から引き直させる。アゴ姫を捨てさせたらその人は脱落。\n- **6 王子 ×1**: 誰か1人と手札を交換する。\n- **7 女伯爵 ×1**: 道化か王子を持っているときは、必ずこちらを出さなければならない。\n- **8 アゴ姫 ×1**: 捨てさせられると脱落。最後まで残せばラウンドに勝ちやすい。\n\n## 勝敗条件\n先に必要通数の手紙を届けたプレイヤーの勝ちです。勝者はサーバーランキングに記録されます。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "codenames";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("codenames")).unwrap()), (("name").to_string(), serde_json::to_value(&("コードネーム")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("リーダーのヒントから味方の単語を当てる、2チーム対抗の連想ゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("各チーム2人以上（合計4人以上）")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(4)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(())).unwrap()), (("duration").to_string(), serde_json::to_value(&("約10〜20分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n25枚の単語カードが並び、赤チームと青チームがそれぞれ自分のチームの単語を先に全部当てることを競います。リーダーだけが「どの単語がどのチームのものか」を示すキーカードを知っています。\n\n## 人数\n各チーム2人以上（リーダー1人＋エージェント1人以上）が必要です。\n\n## 所要時間\n約10〜20分です。時間制限はありません。\n\n## 遊び方\n1. `/game` で「コードネーム」を選び、「募集する」を押します。45秒の募集で赤・青それぞれ2人以上が参加すると始まります（各チームの最初の参加者がリーダーになります）。\n2. リーダーは「キーを見る」で自分のチームの単語を確認し、「ヒントを出す」からヒントの単語と個数（0〜9）を入力します。ヒントは、味方の単語複数に共通する言葉が理想です。盤面にある単語そのものをヒントにはできません。\n3. エージェントはセレクトから当てる単語を選びます。選べる回数は「ヒントの個数＋1回」まで。途中で「パス」もできます。\n4. 中立の単語や相手チームの単語を選ぶと手番が相手に移ります（相手の単語を選ぶと相手が助かります）。\n\n## 勝敗条件\n- 自分のチームの単語を全部当て切ったチームの勝ちです。\n- **暗殺者（💀）の単語を選んだチームは即負け**です。\n- 勝ったチームの全員が、サーバーランキングに記録されます。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "twochoice";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("twochoice")).unwrap()), (("name").to_string(), serde_json::to_value(&("究極の二択")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("「一生〇〇だけ」系のお題に全員で投票し、多数派か少数派かで盛り上がるゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("1人以上（多いほど楽しい）")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(())).unwrap()), (("duration").to_string(), serde_json::to_value(&("約2分（5題）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n2つの選択肢のお題が1セッションで5題出題されます。全員で投票し、結果の割合と、どっちが少数派だったかを見て楽しむゲームです。勝ち負けはありません。\n\n## 人数\n1人から遊べます。参加者が多いほど結果の割合が面白くなります。\n\n## 所要時間\n1題20秒の投票で、5題あわせて約2分です。\n\n## 遊び方\n1. `/game` で「究極の二択」を選び、「募集する」を押します（募集の待ち時間はなく、すぐ始まります）。\n2. 各お題の2つのボタンから、自分の答えを1つ選んで投票します（締め切りまで変更できます）。\n3. 20秒たつと結果が表示されます。投票数・割合・少数派だった選択肢が分かります。\n4. 5題終わるとセッション終了です。参加したことと少数派だった回数は自分のゲーム記録に残ります（ランキングには入りません）。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "thirtyone";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("thirtyone")).unwrap()), (("name").to_string(), serde_json::to_value(&("31ゲーム")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("順番に1〜3ずつ数字を進め、31を言った人が脱落するシンプルな勝ち残りゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜8人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(8)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約3〜5分（募集30秒）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n全員で数字を0から順に数えていきます。自分の番では「+1」「+2」「+3」のボタンで1〜3個先まで進められます。\n\n## 人数\n2〜8人で遊べます。\n\n## 所要時間\n約3〜5分です（募集30秒、手番は30秒で自動で+1されます）。\n\n## 遊び方\n1. `/game` で「31ゲーム」を選び、「募集する」を押します。30秒の募集で2人以上集まると始まります。\n2. 自分の番に「+1」「+2」「+3」のボタンを押してカウントを進めます。進めた数字はパネルに表示されます。\n\n## 勝敗条件\n- **31を言った（31に到達させた）人は脱落**します。脱落が出たらカウントは0に戻り、残った人で続けます。\n- 最後まで残った1人が勝者です。勝者はサーバーランキングに記録されます。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "koikoi";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("koikoi")).unwrap()), (("name").to_string(), serde_json::to_value(&("こいこい")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("花札で同じ月の札を取り合い、役を作って得点を競う2人対戦。3局戦の短縮ルール。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2人（対人またはCPU）")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約10分（3局戦）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n花札（全48枚）で、同じ月の札同士を合わせて取り、役を作って得点を競います。本来の12局戦ではなく**3局戦の短縮ルール**で、3局の合計得点で勝敗を決めます。場札と取り札は公開パネルに札の画像で表示され（取り札は光・種・短冊・カスの種別ごとに並びます）、手札も自分の画面で画像で確認できます。札名のテキストも併記されます。\n\n## 人数\n2人専用です。対人戦のほか、詳細画面で「CPU対戦」を選ぶとCPUとも対戦できます。\n\n## 所要時間\n3局で約10分です（手番は2分で自動プレイ）。\n\n## 遊び方\n1. `/game` で「こいこい」を選び、「募集する」を押します。対人戦は30秒の募集で2人集まると始まります。\n2. 親から順に、手札から1枚出し、場に同じ月の札があれば取れます（同じ月が2枚あるときは、取る札を自分だけの画面で選びます）。手札の画面では、場に同じ月の札があるものに金の枠が付くので、取れる札が一目で分かります。\n3. 次に山札から1枚めくり、同じ月の札があればそれも取れます。\n4. 役ができたら「こいこい（続行）」か「勝負（ここで確定）」を選びます。こいこいして負けると相手の得点が2倍になるので、引き際が大事です。\n5. 両者の手札が尽きたら局終了です。役のある方が、役の合計点（相手がこいこい済みなら2倍、7点以上ならさらに2倍）をもらいます。どちらも役なし、または同点のときは流局です。\n\n## 主な役\n- **五光** 10点 / **四光** 8点 / **雨入り四光** 7点 / **三光** 5点（雨の柳を含まない3枚）\n- **猪鹿蝶** 5点（＋種の札1枚ごとに1点）\n- **赤短・青短** 各5点（＋短冊1枚ごとに1点）\n- **短冊5枚** 5点 / **種5枚** 5点 / **カス10枚** 5点（いずれも超過1枚ごとに1点）\n- **月見で一杯・花見で一杯** 各5点\n\n## 勝敗条件\n3局の合計得点が多いプレイヤーの勝ちです。対人戦の勝者はサーバーランキングに記録されます（CPU戦は記録されません）。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "gomoku";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("gomoku")).unwrap()), (("name").to_string(), serde_json::to_value(&("五目並べ")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("15×15の盤に交互に石を置き、先に5つ並べた方が勝つ古典ボードゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2人（対人またはCPU）")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5〜15分（募集30秒）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n15×15の碁盤に黒（先手）と白（後手）が交互に石を置き、縦・横・斜めのいずれかに先に5つ並べた方が勝ちます。盤面は画像で表示されます。\n\n## 人数\n2人対戦です。詳細画面で「CPU対戦」を選ぶとCPUとも対戦できます（難易度により読みの強さが変わります）。\n\n## 所要時間\n約5〜15分です（募集30秒、1手60秒でランダムな手が自動で打たれます）。\n\n## 遊び方\n1. `/game` で「五目並べ」を選び、「募集する」を押します。対人戦は30秒の募集で2人集まると始まります。\n2. 自分の番では、X（横・1〜15）を選んでからY（縦・1〜15）を選ぶと石が置かれます。盤面画像の上端の数字がX、左端の数字がYです（画像の右上に X、左下に Y の軸ラベルがあります）。\n3. Botが再起動しても、進行中の対局は自動で復旧します。\n\n## 勝敗条件\n先に5つ並べたプレイヤーの勝ちです。盤がすべて埋まると引き分けです。対人戦の結果はサーバーランキングとレート（Elo方式・初期1500）に記録されます（CPU戦は記録されません）。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "connect4";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("connect4")).unwrap()), (("name").to_string(), serde_json::to_value(&("四目並べ")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("7列にコマを落とし、縦・横・斜めの4つ並びを先に作るボードゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2人（対人またはCPU）")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約3〜10分（募集30秒）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n7列×6行の盤に、赤（先手）と黄（後手）が交互にコマを落とします。コマは一番下まで落ちるので、置きたいマスの「列」を選ぶだけです。縦・横・斜めのいずれかに先に4つ並べた方が勝ちです。\n\n## 人数\n2人対戦です。詳細画面で「CPU対戦」を選ぶとCPUとも対戦できます。\n\n## 所要時間\n約3〜10分です（募集30秒、1手60秒でランダムな列に自動で落ちます）。\n\n## 遊び方\n1. `/game` で「四目並べ」を選び、「募集する」を押します。対人戦は30秒の募集で2人集まると始まります。\n2. 自分の番では、列 X（1〜7）のセレクトで落とす列を選びます（列がそのまま X 座標です）。満杯の列には落とせません。\n3. Botが再起動しても、進行中の対局は自動で復旧します。\n\n## 勝敗条件\n先に4つ並べたプレイヤーの勝ちです。盤がすべて埋まると引き分けです。対人戦の結果はサーバーランキングとレート（Elo方式・初期1500）に記録されます（CPU戦は記録されません）。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "sudoku";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("sudoku")).unwrap()), (("name").to_string(), serde_json::to_value(&("数独")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("9×9のマスに1〜9を埋める定番パズル。難易度3段とデイリー問題つき。")).unwrap()), (("players").to_string(), serde_json::to_value(&("1人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5〜20分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n9×9のマスに、縦・横・3×3ブロックのどこにも同じ数字が重ならないよう1〜9を埋めるパズルです。出題は解が1つだけになるよう生成されます。\n\n## 人数\n1人で遊びます。\n\n## 所要時間\n難易度によりますが、約5〜20分です。\n\n## 遊び方\n1. `/game` で「数独」を選び、「募集する」を押します。\n2. 難易度を選びます: **かんたん**（最初から45マス開いています）／**ふつう**（37マス）／**むずかしい**（31マス）／**デイリー**（日付で決まる全員共通の問題、ふつう相当）。\n3. X（横）を選んでからY（縦）を選び、数字を入力します。盤面画像の左上の隅に X/Y の軸ラベルがあります（上端の数字がX、左端の数字がY）。最初から開いているマスは変更できません。「消す」で入力を取り消せます。\n4. 「答え合わせ」を押すと、間違っているマスの数が分かります。\n5. 全部埋まって「答え合わせ」で間違いが0ならクリアです。「あきらめる」で答えを表示できます。\n\n## 記録\nクリアタイムが難易度ごとのベスト記録として残ります（デイリーは「デイリー」枠に記録）。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "game2048";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("game2048")).unwrap()), (("name").to_string(), serde_json::to_value(&("2048")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("タイルを滑らせて同じ数字を合体させ、2048タイルを目指すソロパズル。")).unwrap()), (("players").to_string(), serde_json::to_value(&("1人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約3〜10分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n4×4の盤でタイルを上下左右に滑らせ、同じ数字のタイル同士を合体させて大きな数字を作るパズルです。動かすたびに空きマスに新しいタイル（2または4）が出ます。\n\n## 人数\n1人で遊びます。\n\n## 所要時間\n約3〜10分です。\n\n## 遊び方\n1. `/game` で「2048」を選び、「募集する」を押します。\n2. 矢印ボタン（⬆⬇⬅➡）でタイル全体がその方向に滑り、同じ数字がぶつかると合体して2倍になります。合体した数字の合計がスコアに加算されます。\n3. 「やめる」で途中で終了できます。\n\n## 勝敗条件\n- **2048のタイルを作ると到達**です。そのまま続けて4096などを目指すこともでき、ゲームは終わりません。\n- **ゲームオーバー**: 盤がすべて埋まり、上下左右どの方向にも動かせず、合体できるタイルもなくなった時点で終了です。\n\n## 記録\nベストスコアと到達した最大タイルが自分のゲーム記録に残ります。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "nonogram";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("nonogram")).unwrap()), (("name").to_string(), serde_json::to_value(&("ノノグラム")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("行と列の数字ヒントからマスを塗って絵を浮かび上がらせるパズル（お絵かきロジック）。")).unwrap()), (("players").to_string(), serde_json::to_value(&("1人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約2〜10分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n各行・各列の先頭にある数字は、その列で「連続して塗るマスの長さ」を左から（上から）の順に表します。ヒントを手がかりに正しいマスを全部塗ると、ピクセルアートが完成します。\n\n## 人数\n1人で遊びます。\n\n## 所要時間\n約2〜10分です（5×5は短め、8×8は考えごたえあり）。\n\n## 遊び方\n1. `/game` で「ノノグラム」を選び、「募集する」を押します。\n2. サイズ（5×5／8×8）を選びます。問題は同梱のピクセルアートからランダムに出題されます。\n3. X（横）とY（縦）のセレクトでマスを選び、「塗る」「バツ（塗らない目印）」「消す」のボタンで操作します。盤面画像の上側のヒントがX（列）、左側のヒントがY（行）のヒントです。\n4. 「完成判定」を押すと判定します。間違って塗ったマスがあると、その数だけ知らされます（場所は秘密です）。\n\n## 記録\nクリアタイムがサイズごとのベスト記録として残ります。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "highlow";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("highlow")).unwrap()), (("name").to_string(), serde_json::to_value(&("ハイ＆ロー")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("次のカードが高いか低いかを当て続ける、ソロのストリーク勝負。賭けなし・記録のみ。")).unwrap()), (("players").to_string(), serde_json::to_value(&("1人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約1〜3分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\nトランプの山札から今のカードが提示されます。次のカードがそれより「高い」か「低い」かを予想し、当て続けるとストリーク（連続正解数）が伸びます。コインなどの賭けはなく、記録だけのゲームです。\n\n## 人数\n1人で遊びます。\n\n## 所要時間\n約1〜3分です。山札52枚を使い切るとクリア扱いで終了します。\n\n## 遊び方\n1. `/game` で「ハイ＆ロー」を選び、「募集する」を押します。\n2. 「⬆ 高い」「⬇ 低い」のボタンで次のカードを予想します。数字の大小は 2 が一番低く、J・Q・K・A の順に高くなり、A が一番高いものとして比べます（スートは関係ありません）。\n3. 「やめる」で途中で終了できます。\n\n## 勝敗条件\n- 外した時点で終了し、そのときの連続正解数が記録されます。\n- **同じ数字が出た場合は引き分け**です。その札が今のカードになり、連続正解数は維持されたまま、「続ける」か「ここでやめる」かをボタンで選べます（120 秒以内に選ばないと、ここでやめた扱いで終了します）。同点の札が山札の最後の 1 枚だった場合は、その場で終了します。\n\n## 記録\nベストストリークが自分のゲーム記録に残ります。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "justone";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("justone")).unwrap()), (("name").to_string(), serde_json::to_value(&("ひとことヒント")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("ヒントが他の人と被ると消えてしまう、協力ワードゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("3〜8人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(3)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(8)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分（5ラウンド）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n回答者1人以外がお題を見て、それぞれ「1単語だけ」のヒントを出します。ただし他の人と完全に同じヒントは、回答者に見せる前に消えてしまいます。残ったヒントだけで回答者がお題を当てれば成功です。\n\n## 人数\n3〜8人で遊べます。\n\n## 所要時間\n5ラウンドで約5分です。\n\n## 遊び方\n1. `/game` で「ひとことヒント」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（3名未満だと開始できません）。\n3. 回答者以外の人は「お題を見る」で自分だけにお題を確認し、「ヒントを出す」から1単語のヒントを入力します（60秒以内）。\n4. ヒントが出そろうと、重複したヒントが消えた状態で回答者に公開されます。回答者は「回答する」から答えを入力します。\n5. 5ラウンドで何問当てられたかがチームの成績です。回答者はラウンドごとに入れ替わります。\n\n## 記録\nセッションの成功数が、参加者全員のゲーム記録に残ります（ベスト成功数）。\n\n## 注意\n- ヒントの重複判定は、表記をそろえたうえでの完全一致のみです（同義語は消えません）。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "ito";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("ito")).unwrap()), (("name").to_string(), serde_json::to_value(&("たとえナンバー")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("数字を言葉で例え合い、小さい順に出していく協力ゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜10人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(10)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分（テーマ3本）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n各自に 1〜100 の数字が1つだけ配られます（自分にしか見えません）。数字そのものは言わず、テーマに沿って「自分の数字の大きさ」をモノやコトに例えて話し合い、全員で小さいと思う人から順にカードを出します。全て昇順に出せたら成功です。\n\n## 人数\n2〜10人で遊べます。\n\n## 所要時間\nテーマ3本で約5分です。\n\n## 遊び方\n1. `/game` で「たとえナンバー」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（2名未満だと開始できません）。\n3. テーマが発表されたら「数字を見る」で自分の数字を本人だけ確認します。\n4. チャットで自由に例え合って話し合い、小さいと思う人から「カードを出す」を押します。出された数字はその場で公開されます。\n5. 全員が出し終わった時点で昇順になっていれば成功です。テーマ3本の成功数が成績になります。\n\n## 記録\n成功したテーマ数が、参加者全員のゲーム記録に残ります。\n\n## 注意\n- 数字そのものをチャットに書くのは反則です（例えで伝えてください）。判定は出された順番だけで行います。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "insider";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("insider")).unwrap()), (("name").to_string(), serde_json::to_value(&("潜入者")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("お題を知っている潜入者を、質問と投票で探す正体隠匿ゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("4〜8人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(4)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(8)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\nマスター1人だけがお題を知っていて、みんなの質問に「はい/いいえ/関係ない」で答えます。しかし参加者の中に1人、最初からお題を知っている「潜入者」が紛れています。お題を当てたあと、投票で潜入者を当てれば市民の勝ちです。\n\n## 人数\n4〜8人で遊べます。\n\n## 所要時間\n約5分です。\n\n## 遊び方\n1. `/game` で「潜入者」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（4名未満だと開始できません）。\n3. マスターと潜入者にだけ、お題が本人限定で届きます（「役職を見る」ボタン）。\n4. 市民と潜入者はチャットで自由に質問し、マスターはパネルのボタンで回答します。回答は40回までです。\n5. お題が分かった人は「お題を当てる」から答えを入力します。当たると投票フェーズに進みます。\n6. 全員がセレクトで潜入者だと思う人を選びます（マスターには投票できません）。潜入者を指せば市民、 外せば（同票も）潜入者の勝ちです。\n\n## 記録\n勝った陣営の全員が、サーバーランキングに記録されます。\n\n## 注意\n- 回答回数を使い切ってもお題が出なかった場合は、潜入者の勝ちです。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "gauge";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("gauge")).unwrap()), (("name").to_string(), serde_json::to_value(&("価値観ゲージ")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("軸の上の「正解の位置」をヒントで読み合う、チーム対戦の価値観ゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("4〜12人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(4)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(12)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約10分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n「冷たい⇔熱い」のような両極の軸の上に、正解の位置（中心）が隠されています。出題者だけが位置を見て、その場所にふさわしい例え（ヒント）を1つ出します。味方チームは議論して 0〜10 の目盛りで位置を予想し、近さで得点します。\n\n## 人数\n4〜12人で遊べます。参加者は2チームに分かれます。\n\n## 所要時間\n約10分です（先に10点に届いたチームの勝ち）。\n\n## 遊び方\n1. `/game` で「価値観ゲージ」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（4名未満だと開始できません）。チームは参加順に交互に割り振られます。\n3. 出題者は「ターゲットを見る」で自分だけに中心位置を確認し、「ヒントを出す」から例えを入力します。\n4. 味方チームはチャットで議論し、代表して誰かが目盛りボタンで予想を決めます。\n5. 中心が公開され、一致=4点・±1=3点・±2=2点が入ります。一致でなかった場合、相手チームは「中心は予想より左か右か」を当てることで +1点の機会があります。\n\n## 記録\n勝ったチームの全員が、サーバーランキングに記録されます（引き分けは記録されません）。\n\n## 注意\n- 目盛りは 0〜10 の11段階です。中心は端（0・1・9・10）には来ません。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "ruins";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("ruins")).unwrap()), (("name").to_string(), serde_json::to_value(&("アゴ遺跡の秘宝")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("進むか帰るかを全員同時に選ぶ、欲と恐怖のチキンレース。")).unwrap()), (("players").to_string(), serde_json::to_value(&("3〜8人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(3)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(8)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約10分（5ラウンド）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n探検隊全員で遺跡を進みます。カードをめくるたび、宝石は中にいる全員で山分け（端数は道に残ります）。同じ危険が2回出るとバーストし、中にいる全員のそのラウンドの宝石が消えます。各カードのあと、全員が秘密裏に「進む/帰る」を選びます。\n\n## 人数\n3〜8人で遊べます。\n\n## 所要時間\n5ラウンドで約10分です。\n\n## 遊び方\n1. `/game` で「アゴ遺跡の秘宝」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（3名未満だと開始できません）。\n3. カードが公開されたら、30秒以内に「進む/帰る」を押します（押さなかった場合は「帰る」扱いです）。\n4. 帰る人は持っている宝石を確定し、道に残った端数を帰る人で分けます。1人だけで帰った場合は、道にある秘宝も全部もらえます。\n5. 5ラウンド終わった時点で、確定した宝石が一番多い人の勝ちです。\n\n## 記録\n勝者（同点は全員）が、サーバーランキングに記録されます。\n\n## 注意\n- バーストした危険カードは、残りのラウンドでも1枚少なくなります。\n- ここでの宝石はゲーム内だけの得点で、コインとは関係ありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "hanabi";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("hanabi")).unwrap()), (("name").to_string(), serde_json::to_value(&("花火大会")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("自分の手札だけ見えない、ヒントで助け合う協力カードゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜5人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(5)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約15分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n5色の花火を 1→5 の順に打ち上げる協力ゲームです。自分の手札は自分だけ見えず、他の人の手札は全員に見えています。ヒントで情報を伝え合い、ミス3回までにどれだけ完成させられるかを目指します。\n\n## 人数\n2〜5人で遊べます。\n\n## 所要時間\n約15分です。\n\n## 遊び方\n1. `/game` で「花火大会」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（2名未満だと開始できません）。\n3. 共有パネルには場の状況と他の人の手札が出ます。「盤面を見る」を押すと、自分にだけ「自分がヒントで知っている情報」と全員の手札が本人用に表示されます。\n4. 手番では「カードを出す（位置を選ぶ）」「捨てる（位置を選ぶ）」「ヒントを出す（相手と色/数字を選ぶ）」のいずれかを行います。ヒントはトークン制（最大8）で、捨てると1つ回復します。\n5. 出したカードがその色の次の数字なら成功、違えばミス（導火線-1）です。5のカードを完成させるとヒントが1つ戻ります。\n6. 山札が尽きたら全員あと1手ずつで終了です。完成した数字の合計がチームのスコア（満点25）です。\n\n## 記録\n完成スコアが、参加者全員のゲーム記録に残ります（ベストスコア）。\n\n## 注意\n- ヒントで分かるのは「どのカードがその色/数字か」だけです。「〜ではない」という情報は記録されません。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "hoshi";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("hoshi")).unwrap()), (("name").to_string(), serde_json::to_value(&("星か爆弾か")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("伏せたディスクをめくる度胸と読みの、ブラフ＆競りゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("3〜6人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(3)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(6)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約10分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n各自が星3枚・爆弾1枚のディスクを持ち、順番に自分の前へ1枚ずつ伏せて置いていきます。置く代わりに「◯枚めくれる」と挑戦を宣言すると競りが始まり、最高宣言者がディスクをめくります。全部星なら成功、爆弾を踏んだら失敗です。\n\n## 人数\n3〜6人で遊べます。\n\n## 所要時間\n約10分です。\n\n## 遊び方\n1. `/game` で「星か爆弾か」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（3名未満だと開始できません）。\n3. 手番では「星を置く/爆弾を置く」（中身は他の人には分かりません）か、自分の山が1枚以上あれば「挑戦する」で競りを開始します。\n4. 競りでは「+1で競る」か「パス」を選びます。残った最高宣言者が、まず自分の山から、次に好きな相手の山を選んでめくっていきます。\n5. 宣言数ぶん全部星なら成功（マット1枚）。爆弾なら失敗し、自分のディスクをランダムに1枚失います（全て失うと脱落）。\n6. 2回成功した人（または最後の1人）の勝ちです。\n\n## 記録\n勝者が、サーバーランキングに記録されます。\n\n## 注意\n- 失敗で失うディスクがランダムなのは、このゲームの仕様です。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "liequiz";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("liequiz")).unwrap()), (("name").to_string(), serde_json::to_value(&("うそ答えクイズ")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("本物そっくりの嘘の答えを作って騙し合うクイズゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("3〜8人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(3)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(8)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約8分（5ラウンド）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n本当の答えのあるトリビアが出題されます。各自が「本物っぽい嘘の答え」を書き、本物と全員の嘘を混ぜた選択肢から「本物だと思うもの」に投票します。知識ではなく、文章力と読みの勝負です。\n\n## 人数\n3〜8人で遊べます。\n\n## 所要時間\n5ラウンドで約8分です。\n\n## 遊び方\n1. `/game` で「うそ答えクイズ」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（3名未満だと開始できません）。\n3. お題が出たら「嘘を書く」から嘘の答えを入力します（45秒以内）。本物と一致する答えは書き直しになります。\n4. 出そろうか時間切れになると選択肢が公開されます。「本物だと思う答え」で投票します（自分の嘘には投票できません）。未提出の人も投票には参加できます。\n5. 本物を選ぶと +2点、自分の嘘が1人に選ばれるごとに +1点です。5ラウンドの合計点で勝敗が決まります。\n\n## 記録\n最上位の人（同点は全員）が、サーバーランキングに記録されます。\n\n## 注意\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "cipher";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("cipher")).unwrap()), (("name").to_string(), serde_json::to_value(&("暗号バトル")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("合言葉へのヒントで暗号を伝え合う、2チーム対抗の言葉の暗号戦。")).unwrap()), (("players").to_string(), serde_json::to_value(&("4〜8人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(4)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(8)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約20分（最大8ラウンド）")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n2チーム対抗の暗号戦です。各チームは自分たちだけが知る4つの合言葉（番号1〜4）を持ちます。暗号担当は3つの数字の並び（コード）を伝えるため、各数字の合言葉を連想させるヒントを3つ出します。相手チームは過去のヒントの履歴から合言葉を推理してコードの傍受を狙います。\n\n## 人数\n4〜8人で遊べます（参加順に2チームへ分かれます）。\n\n## 所要時間\n最大8ラウンドで約20分です。\n\n## 遊び方\n1. `/game` で「暗号バトル」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（4名未満だと開始できません）。\n3. 「自チームの合言葉」で自分のチームの合言葉を確認します（相手には見えません）。\n4. 暗号担当は「暗号を作る」からコードを確認し、ヒントを3つ入力します。両チームのヒントが出そろうと回答フェーズです。\n5. 2ラウンド目以降は「傍受コードを選ぶ」で相手のコードを当てにいき、「解読コードを選ぶ」で自チームのコードを回答します。チームの誰か1人が回答すれば確定します。\n6. 自チームの解読失敗が2回、または相手に2回傍受されると負けです。8ラウンド終わった場合は「傍受数−失敗数」の多いチームの勝ちです。\n\n## 記録\n勝ちチームの全員が、サーバーランキングに記録されます。\n\n## 注意\n- ヒントは全て公開され、ラウンドを越えて蓄積します。安易なヒントは終盤に読み切られます。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "wirecut";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("wirecut")).unwrap()), (("name").to_string(), serde_json::to_value(&("爆弾処理班")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("数字ワイヤーを推理でカットしていく、全員協力の論理ゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜5人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(5)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約15分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n全員協力の推理ゲームです。数字ワイヤー（1〜12・各4枚）と赤ワイヤー（爆弾）が全員に配られます。各人のタイルは数字の小さい順に並んでいて、自分のタイルだけが見えます（赤ワイヤーの位置は誰にも分かりません）。互いのタイルの数字を推理し、同じ数字同士をカットしていきます。\n\n## 人数\n2〜5人で遊べます。\n\n## 所要時間\n約15分です。\n\n## 遊び方\n1. `/game` で「爆弾処理班」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（2名未満だと開始できません）。\n3. 進行は盤面画像で表示されます: 全員のラックが「位置番号つきのタイル」で並び、カット済みタイルは数字が見え、未カットのタイルには公開済みの情報（偶=偶数／奇=奇数／赤=赤ワイヤー／≠数字=その数字ではない、というメモ）が書かれます。他人のタイルの本当の数字は画像にも出ません。\n4. 「自分のタイル」で自分のタイルを確認します。手番では「カット宣言」を選び、相手・位置・数字を指定します。自分の同じ数字のタイルと対でカットできれば成功です。\n5. 宣言が外れるとミスになり、ヒューズが1つ減ります（その位置が「その数字ではない」ことは公開されます）。\n6. 宣言の代わりに「情報トークン」（1人2個まで）を使うと、相手のタイル1枚の偶奇（または赤ワイヤーかどうか）を公開できます。\n7. 赤ワイヤーを宣言で触るか、ヒューズが尽きたら失敗。数字ワイヤーを全部カットできれば成功です。\n\n## 記録\n挑戦回数とクリア回数が、参加者全員の個人記録に残ります。\n\n## 注意\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "liardice";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("liardice")).unwrap()), (("name").to_string(), serde_json::to_value(&("ライアーズダイス")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("ダイスの合計を読み合う、伝統的なブラフゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜6人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(6)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約10分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n各自がダイス5個を伏せて振り、場全体の出目を読み合う伝統的なブラフゲームです。手番の人は「場全体で（値）の目が（個数）個ある」と宣言し、次の人は宣言を上げるか「嘘だ！」で判定に持ち込みます。\n\n## 人数\n2〜6人で遊べます。\n\n## 所要時間\n約10分です。\n\n## 遊び方\n1. `/game` で「ライアーズダイス」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（2名未満だと開始できません）。\n3. 「自分のダイス」で自分の出目を確認します。手番では個数と値を選んで「宣言する」か、前の宣言に「嘘だ！」を押します。\n4. 宣言を上げるルール: 個数を増やす／個数同じで値を上げる／値1に移るときは個数が半分（切り上げ）以上／値1から戻るときは個数が2倍＋1以上。\n5. 1の目はワイルドで、宣言した値として数えます（値1の宣言では1だけを数えます）。\n6. 判定で宣言が本当なら指摘者が、嘘なら宣言者がダイスを1個失います。ダイスを全て失うと脱落し、最後に残った1人の勝ちです。\n\n## 記録\n勝者が、サーバーランキングに記録されます。\n\n## 注意\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "mendou";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("mendou")).unwrap()), (("name").to_string(), serde_json::to_value(&("めんどうパス")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("「これは残業だよ」——めんどうな用事カードを嘘で押し付け合うゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜6人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(6)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\nめんどうな用事カード（8種×各4枚のうち、1人5枚ずつ配った分）を嘘の宣言で押し付け合うブラフゲームです。手番の人は手札1枚を裏向きで相手に渡し、「これは『○○』だ」と宣言します（嘘でもかまいません）。渡された人は、宣言の真偽を当てて引き取るか、中身を自分だけ見て別の人に回すか選べます。進行は1つのメッセージが更新され続ける形で表示され、判定結果もその中に「直近の判定」として残ります。\n\n## 人数\n2〜6人で遊べます。\n\n## 所要時間\n約5分です。\n\n## 遊び方\n1. `/game` で「めんどうパス」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（2名未満だと開始できません）。カードは1人5枚ずつ配られ、残りのカードはそのゲームでは使いません。\n3. 開始者は「カードを渡す」で、出すカード・渡す相手・宣言する用事を選びます。自分の手札は「手札を見る」で確認できます。\n4. 渡された人は「中身を見る」でカードを自分だけ確認でき、「本当だと思う」「嘘だと思う」で引き取り判定、「回す」で別の人に宣言し直して渡せます。全員が一度持ったカードは回せず、引き取るしかありません。\n5. 判定で当てれば渡した人が、外せば自分がカードを引き取り、表向きで自分の前に置きます。引き取った人が次の開始者です。\n6. 同じ用事が4枚自分の前に溜まった人の負けです。開始時に手札が無い人も負けになります。負けた人以外は全員勝ちです。\n\n## 記録\n勝者（負けた人以外の全員）が、サーバーランキングに記録されます。\n\n## 注意\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "yotsuba";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("yotsuba")).unwrap()), (("name").to_string(), serde_json::to_value(&("よつば合わせ")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("単語ペアへのヒントを捻り、シャッフルされたカードの配置を当てる協力ワードゲーム。")).unwrap()), (("players").to_string(), serde_json::to_value(&("3〜6人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(3)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(6)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約15分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n全員協力のワードゲームです。各プレイヤーは単語が4つ（上・右・下・左）並んだカードを受け取り、隣り合う2語ずつ4ペアについて共通ヒントを1語ずつ書きます。その後、全員のカードをシャッフルしてダミー1枚を加え、ヒントを頼りに「どのカードが・どの向きで」入るかを皆で当て直します。\n\n## 人数\n3〜6人で遊べます。\n\n## 所要時間\n約15分です。\n\n## 遊び方\n1. `/game` で「よつば合わせ」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストが「開始する」を押すか、60秒たつと始まります（3名未満だと開始できません）。\n3. 「自分のカード」で自分の単語配置を確認し、「ヒントを書く」から4ペア分のヒントを入力します。\n4. ヒントが出そろうと配置フェーズです。ヒント盤が順番に表示されるので、出題者以外の人が「カードを置く」で候補カードと向き（回転）を選んで配置します（盤ごとに最初に置いた人の回答が採用されます）。\n5. 正しいカード・正しい向きで合った単語の数が、その盤の得点です。全盤の合計がチームスコアになります。\n\n## 記録\nチームスコアが、参加者全員の個人記録（ベストスコア）に残ります。\n\n## 注意\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "nyokki";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("nyokki")).unwrap()), (("name").to_string(), serde_json::to_value(&("にょっきゲーム")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("「たけのこニョッキ」の読み合いゲーム。順番なしで、タイミングを見て番号をチャットで宣言する。")).unwrap()), (("players").to_string(), serde_json::to_value(&("2〜8人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(2)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(8)).unwrap()), (("duration").to_string(), serde_json::to_value(&("約5分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\n元ネタは定番レクリエーション「たけのこニョッキ」です。順番は決まっていません。各プレイヤーが自分のタイミングで次の番号を宣言し、誰とも被らずに宣言できたら勝ち抜けです。\n\n## 人数\n2〜8人で遊べます。ホストは募集のときにCPUを追加できます（CPUもチャットに実際に発言して宣言します）。\n\n## 所要時間\n約5分です（最大10ラウンド）。\n\n## 遊び方\n1. `/game` で「にょっきゲーム」を選び、「募集する」を押します。\n2. 参加者は「参加する」を押します。ホストは「CPUを追加」でCPUを足せます。ホストが「開始する」を押すか、60秒たつと始まります（合計2名未満だと開始できません）。\n3. ラウンドが始まったら、掛け声に続いて「次の番号」が表示されます。宣言したい人は、対戦しているチャンネルで **「1ニョッキ！」のように数字＋ニョッキと発言** してください（ボタンではありません）。発言の全文が宣言の形に一致したときだけ、宣言として扱われます。\n4. 最初に正しく宣言した人には🌱が付き、2秒以内にもう1人が同じ番号を宣言すると「カブり」で両者とも1アウトになり、そのラウンドは終わります。2秒過ぎれば最初の人が勝ち抜け、次の番号に進みます。\n5. 10秒間誰も宣言しなければ1回だけ延長され、それでも無ければアウト無しでラウンドが終わります。\n\n## ルール\n- **勝ち抜け**: 対象の番号を、誰とも被らずに宣言する\n- **カブり**: 最初の宣言から2秒以内に同じ番号をもう1人が宣言すると、両者1アウトでラウンド終了\n- **番号違い**: 対象でない番号を宣言すると1アウトを取り、そのラウンドは退場（ラウンドは続きます）\n- **最後の1人**: 勝ち抜けが進んで未宣言が1人だけ残ると、その人が1アウトを取ってラウンド終了\n- **脱落と優勝**: アウトが3つで脱落です。最後の1人が優勝。全員が同時に脱落条件に達したら引き分け、10ラウンドで決着しなければアウトの少ない人の勝ち（同数なら共同優勝）です\n\n## 注意\n- 宣言は対戦チャンネルでの発言でのみ受け付けます。他のチャンネルの発言や、参加していない人の発言は無視されます。\n- 賞金などのコイン要素はありません。\n- 再起動をまたいだ復旧には対応していません。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
         {
             let __k = "trpg";
             let __v = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("trpg")).unwrap()), (("name").to_string(), serde_json::to_value(&("AI TRPG")).unwrap()), (("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("AIがゲームマスターを務めるTRPG。キャラクターを作り、自由に行動を宣言して、ダイス判定で物語を進める。")).unwrap()), (("players").to_string(), serde_json::to_value(&("1〜4人")).unwrap()), (("min_players").to_string(), serde_json::to_value(&(1)).unwrap()), (("max_players").to_string(), serde_json::to_value(&(4)).unwrap()), (("duration").to_string(), serde_json::to_value(&("60〜90分")).unwrap()), (("commands").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("/game").to_string())])).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 概要\nAIがゲームマスター（GM）を務めるTRPGです。判定はダイス100面（d100）で、技能値以下を出せば成功という技能％型のルールを使います。テーマは現代ミステリ・現代ホラー・ファンタジー冒険から選べます。\n\n## 人数\n1〜4人で遊べます。参加にはテーマごとのキャラクターが必要です。\n\n## 所要時間\n60〜90分が目安です。宣言を考える時間も含めた、ゆったりした進行です。\n\n## 遊び方\n1. `/game` で「AI TRPG」を選び、「募集する」を押します。\n2. ホストがテーマを選び、参加者は「参加する」を押します。キャラクターが無い人は、職業と興味技能を選んでその場で作成します（能力値はダイスで決まります）。\n3. ホストが「開始する」を押すと、専用スレッドが立ち、シナリオの導入とハンドアウトが表示されます。\n4. 行動や発言はスレッドにそのまま書いてください。キャラ外の発言は行頭に `//` を付けます。全員の宣言が揃ったら「GM進行」を押すと、GMがまとめて結果を語ります。\n5. GMから判定を求められた人は「判定を振る」を押して自分でダイスを振ります。出目と成功・失敗は自動で確定し、次のGM進行で結果に応じた描写が返ります。\n6. シナリオの結末に到達するとエピローグが表示されて終了します。キャラクターは保存され、次のセッションにも連れて行けます。\n\n## コマンド\n- `/game`: パーティーゲームの入口\n")).unwrap())].into_iter().collect());
-            __global_GAME_GUIDES().lock().unwrap()[__k as usize] = __v;
+            if let Some(__m) = __global_GAME_GUIDES().lock().unwrap().as_object_mut() {
+                __m.insert(__k.to_string(), __v);
+            } else {
+                __xlate_raise(
+                    "TypeError",
+                    "object does not support item assignment".to_string(),
+                );
+            }
         }
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

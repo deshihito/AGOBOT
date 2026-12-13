@@ -5945,7 +5945,50 @@ impl FakeChannel {
     }
 }
 
-// UNIMPLEMENTED: function `make_game` has unannotated parameter(s): roles (tests/test_jinrou_phase_summary.py:47:0)
+pub fn make_game(
+    channel: FakeChannel,
+    players: Vec<__XlateNamespace>,
+    roles: HashMap<i64, String>,
+) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "is_running".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        ),
+        (
+            "game_channel".to_string(),
+            serde_json::to_value(&(channel)).unwrap(),
+        ),
+        (
+            "players".to_string(),
+            serde_json::to_value(&(players.iter().cloned().collect::<Vec<_>>())).unwrap(),
+        ),
+        (
+            "alive_players".to_string(),
+            serde_json::to_value(&(players.iter().cloned().collect::<Vec<_>>())).unwrap(),
+        ),
+        (
+            "roles".to_string(),
+            serde_json::to_value(&(roles.clone())).unwrap(),
+        ),
+        (
+            "kizoku_slave".to_string(),
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ),
+        (
+            "riacchu_pairs".to_string(),
+            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+        ),
+        (
+            "silenced_players".to_string(),
+            serde_json::to_value(&(std::collections::HashSet::new())).unwrap(),
+        ),
+        (
+            "last_executed".to_string(),
+            serde_json::to_value(&(())).unwrap(),
+        ),
+    ])
+}
 
 pub struct PhaseSummaryViewTest {
     pub __base: __XlateTestCase,
@@ -6116,15 +6159,39 @@ impl ExileSummaryTest {
         }
         __errs
     }
-    pub async fn run_exile<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `run_exile` has unannotated parameter `roles`")
+    pub async fn run_exile(
+        &mut self,
+        roles: HashMap<i64, String>,
+        target_id: i64,
+    ) -> (__XlateNamespace, FakeChannel) {
+        let mut players = vec![
+            member(1, "P1".to_string()),
+            member(2, "P2".to_string()),
+            member(3, "P3".to_string()),
+        ];
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(
+                &(players
+                    .iter()
+                    .map(|p| (((*p).get_attr("id")).clone(), (*p)))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        let mut game = make_game(channel, players, roles);
+        let mut mixin = crate::core::game::jinrou::results::ResultsMixin::__xlate_placeholder();
+        mixin._notify_reibai = __XlateMock::new("AsyncMock");
+        mixin._check_mokumoku_reveal = __XlateMock::new("AsyncMock");
+        mixin._record_wins = __XlateMock::new("AsyncMock");
+        // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_jinrou_phase_summary.py:81:8)
+        (game, channel)
     }
     pub async fn test_simple_exile_is_one_summary_panel(&mut self) {
         let (mut game, mut channel) = (self.run_exile(
             HashMap::from([
-                (1, ("一般通過あごむに").to_string()),
-                (2, ("一般通過あごむに").to_string()),
-                (3, ("人狼").to_string()),
+                (1, "一般通過あごむに".to_string()),
+                (2, "一般通過あごむに".to_string()),
+                (3, "人狼".to_string()),
             ]),
             2,
         ))
@@ -6182,9 +6249,9 @@ impl ExileSummaryTest {
             channel,
             players,
             HashMap::from([
-                (1, ("貴族").to_string()),
-                (2, ("奴隷").to_string()),
-                (3, ("一般通過あごむに").to_string()),
+                (1, "貴族".to_string()),
+                (2, "奴隷".to_string()),
+                (3, "一般通過あごむに".to_string()),
             ]),
         );
         game.set_attr(
@@ -6319,8 +6386,8 @@ impl VictorySummaryTest {
             channel,
             players,
             HashMap::from([
-                (1, ("一般通過あごむに").to_string()),
-                (2, ("占い師").to_string()),
+                (1, "一般通過あごむに".to_string()),
+                (2, "占い師".to_string()),
             ]),
         );
         game.set_attr("day_count", serde_json::to_value(&(2)).unwrap());

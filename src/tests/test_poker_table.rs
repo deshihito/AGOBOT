@@ -6953,7 +6953,9 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.game.poker.cog` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): BettingRound, PokerTable, distribute_pot, settle_hand (tests/test_poker_table.py:20:0)
+pub use crate::core::game::poker::cog::BettingRound;
+pub use crate::core::game::poker::cog::PokerTable;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): distribute_pot, settle_hand (tests/test_poker_table.py:20:0)
 
 pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
 
@@ -7023,7 +7025,14 @@ impl BettingRoundTest {
     }
     pub fn test_all_check_completes(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound(vec![1, 2, 3], stacks);
+        let mut r = BettingRound::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+            ],
+            stacks,
+        );
         for uid in {
             let __t = ((1, 2, 3));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
@@ -7069,7 +7078,14 @@ impl BettingRoundTest {
     }
     pub fn test_bet_and_call_match(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound(vec![1, 2, 3], stacks);
+        let mut r = BettingRound::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+            ],
+            stacks,
+        );
         r.act(1, "raise".to_string());
         __xlate_assert_eq(
             match &(r.current_bet) {
@@ -7141,7 +7157,14 @@ impl BettingRoundTest {
     }
     pub fn test_raise_reopens_action(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound(vec![1, 2, 3], stacks);
+        let mut r = BettingRound::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+            ],
+            stacks,
+        );
         r.act(1, "call".to_string());
         r.act(2, "raise".to_string());
         r.act(3, "call".to_string());
@@ -7168,7 +7191,14 @@ impl BettingRoundTest {
     }
     pub fn test_turn_order_after_raise(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound(vec![1, 2, 3], stacks);
+        let mut r = BettingRound::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+            ],
+            stacks,
+        );
         r.act(1, "raise".to_string());
         __xlate_assert_eq(
             match &(r.current_player()) {
@@ -7182,7 +7212,13 @@ impl BettingRoundTest {
     }
     pub fn test_allin_call_for_less(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 5)]);
-        let mut r = BettingRound(vec![1, 2], stacks);
+        let mut r = BettingRound::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+            ],
+            stacks,
+        );
         r.act(1, "raise".to_string());
         r.act(2, "call".to_string());
         __xlate_assert_eq(
@@ -7204,7 +7240,20 @@ impl BettingRoundTest {
         );
     }
     pub fn test_out_of_turn_rejected(&mut self) {
-        let mut r = BettingRound(vec![1, 2], HashMap::from([(1, 100), (2, 100)]));
+        let mut r = BettingRound::new(
+            vec![
+                serde_json::to_value(&(1)).unwrap(),
+                serde_json::to_value(&(2)).unwrap(),
+            ],
+            serde_json::Value::Object(
+                vec![
+                    ((1).to_string(), serde_json::to_value(&(100)).unwrap()),
+                    ((2).to_string(), serde_json::to_value(&(100)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        );
         let __ut_res_19 = __xlate_catch(|| {
             r.act(2, "call".to_string());
         });
@@ -7279,11 +7328,40 @@ impl DistributePotTest {
             std::collections::HashSet::from([2, 3]),
             serde_json::Value::Object(vec![].into_iter().collect()),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((rake) as i128),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (payouts)
+                    .iter()
+                    .map(|(__pyk_22, __pyv_23)| {
+                        (
+                            __xlate_py_from_json((__pyk_22)),
+                            __XlatePyVal::Int((*(__pyv_23)) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Int((1) as i128),
+                    __XlatePyVal::Int((86) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((3) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_split_pot_with_remainder(&mut self) {
@@ -7293,20 +7371,71 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_binop(
+                "+",
+                __xlate_py_builtin(
+                    "sum",
+                    vec![__xlate_py_method(
+                        __XlatePyVal::Dict(
+                            (payouts)
+                                .iter()
+                                .map(|(__pyk_32, __pyv_33)| {
+                                    (
+                                        __xlate_py_from_json((__pyk_32)),
+                                        __XlatePyVal::Int((*(__pyv_33)) as i128),
+                                    )
+                                })
+                                .collect(),
+                        ),
+                        "values",
+                        vec![],
+                    )],
+                ),
+                __XlatePyVal::Int((rake) as i128),
+            ),
+            __XlatePyVal::Int((75) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&1)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((37) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&2)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((36) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&3)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((rake) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_uneven_contributions_make_side_tiers(&mut self) {
@@ -7316,17 +7445,65 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_binop(
+                "+",
+                __xlate_py_builtin(
+                    "sum",
+                    vec![__xlate_py_method(
+                        __XlatePyVal::Dict(
+                            (payouts)
+                                .iter()
+                                .map(|(__pyk_42, __pyv_43)| {
+                                    (
+                                        __xlate_py_from_json((__pyk_42)),
+                                        __XlatePyVal::Int((*(__pyv_43)) as i128),
+                                    )
+                                })
+                                .collect(),
+                        ),
+                        "values",
+                        vec![],
+                    )],
+                ),
+                __XlatePyVal::Int((rake) as i128),
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&1)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((38) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&2)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((29) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&3)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((29) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_side_pot(&mut self) {
@@ -7336,14 +7513,62 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_binop(
+                "+",
+                __xlate_py_builtin(
+                    "sum",
+                    vec![__xlate_py_method(
+                        __XlatePyVal::Dict(
+                            (payouts)
+                                .iter()
+                                .map(|(__pyk_52, __pyv_53)| {
+                                    (
+                                        __xlate_py_from_json((__pyk_52)),
+                                        __XlatePyVal::Int((*(__pyv_53)) as i128),
+                                    )
+                                })
+                                .collect(),
+                        ),
+                        "values",
+                        vec![],
+                    )],
+                ),
+                __XlatePyVal::Int((rake) as i128),
+            ),
+            __XlatePyVal::Int((25) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&2)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
+                    .clone()) as i128,
+            ),
+            __xlate_py_binop(
+                "-",
+                __XlatePyVal::Int((10) as i128),
+                __XlatePyVal::Int((0) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&1)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                    .clone()) as i128,
+            ),
+            __xlate_py_binop(
+                "-",
+                __XlatePyVal::Int((15) as i128),
+                __XlatePyVal::Int((0) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_conservation_randomized(&mut self) {
@@ -7392,15 +7617,64 @@ impl DistributePotTest {
                 .map(|uid| (uid, (rng.randint(0, 8), rng.randint(2, 14))))
                 .collect::<std::collections::HashMap<_, _>>();
             let (mut payouts, mut rake) = distribute_pot(contributions, folded, scores);
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_binop(
+                    "+",
+                    __xlate_py_builtin(
+                        "sum",
+                        vec![__xlate_py_method(
+                            __XlatePyVal::Dict(
+                                (payouts)
+                                    .iter()
+                                    .map(|(__pyk_62, __pyv_63)| {
+                                        (
+                                            __xlate_py_from_json((__pyk_62)),
+                                            __XlatePyVal::Int((*(__pyv_63)) as i128),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                            "values",
+                            vec![],
+                        )],
+                    ),
+                    __XlatePyVal::Int((rake) as i128),
+                ),
+                __xlate_py_builtin(
+                    "sum",
+                    vec![__xlate_py_method(
+                        __XlatePyVal::Dict(
+                            (contributions)
+                                .iter()
+                                .map(|(__pyk_70, __pyv_71)| {
+                                    (
+                                        __XlatePyVal::Int((*(__pyk_70)) as i128),
+                                        __XlatePyVal::Int((*(__pyv_71)) as i128),
+                                    )
+                                })
+                                .collect(),
+                        ),
+                        "values",
+                        vec![],
+                    )],
+                ),
+                self.__base.long_message,
+                None,
+            );
             __xlate_assert_true(
                 __xlate_py_builtin(
                     "all",
                     vec![__XlatePyVal::List(
-                        ((payouts.values().into_iter().map(|amount| amount >= 0))
-                            .collect::<Vec<_>>())
+                        ((payouts
+                            .values()
+                            .cloned()
+                            .collect::<Vec<_>>()
+                            .iter()
+                            .cloned()
+                            .map(|amount| amount >= 0))
+                        .collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_22| __XlatePyVal::Bool(*(__pyv_22)))
+                        .map(|__pyv_74| __XlatePyVal::Bool(*(__pyv_74)))
                         .collect(),
                     )],
                 ),
@@ -7408,7 +7682,17 @@ impl DistributePotTest {
                 None,
             );
             for uid in folded.iter().cloned() {
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(
+                    __XlatePyVal::Int(
+                        (payouts
+                            .get(&uid)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                            .clone()) as i128,
+                    ),
+                    __XlatePyVal::Int((0) as i128),
+                    self.__base.long_message,
+                    None,
+                );
             }
         }
     }
@@ -7436,11 +7720,44 @@ impl DistributePotTest {
             std::collections::HashSet::new(),
             scores,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_binop(
+                "+",
+                __xlate_py_builtin(
+                    "sum",
+                    vec![__xlate_py_method(
+                        __XlatePyVal::Dict(
+                            (stacks)
+                                .iter()
+                                .map(|(__pyk_83, __pyv_84)| {
+                                    (
+                                        __XlatePyVal::Int((*(__pyk_83)) as i128),
+                                        __XlatePyVal::Int((*(__pyv_84)) as i128),
+                                    )
+                                })
+                                .collect(),
+                        ),
+                        "values",
+                        vec![],
+                    )],
+                ),
+                __XlatePyVal::Int((rake) as i128),
+            ),
+            __XlatePyVal::Int((before) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(
+                (payouts
+                    .get(&1)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -7490,7 +7807,445 @@ impl FakeWallet {
     }
 }
 
-// UNIMPLEMENTED: class PokerMoneyTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_poker_table.py:163:0)
+pub struct PokerMoneyTest {
+    pub __base: __XlateTestCase,
+    pub wallet: FakeWallet,
+    pub cog: crate::core::game::poker::cog::Poker,
+    pub tmp: PathBuf,
+    pub history: Vec<Value>,
+    pub table: crate::core::game::poker::cog::PokerTable,
+}
+impl PokerMoneyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            wallet: FakeWallet::__xlate_placeholder(),
+            cog: crate::core::game::poker::cog::Poker::__xlate_placeholder(),
+            tmp: std::path::PathBuf::new(),
+            history: Vec::new(),
+            table: PokerTable::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            wallet: FakeWallet::__xlate_placeholder(),
+            cog: crate::core::game::poker::cog::Poker::__xlate_placeholder(),
+            tmp: std::path::PathBuf::new(),
+            history: Vec::new(),
+            table: PokerTable::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_buyin_moves_coins_to_chips" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_buyin_moves_coins_to_chips()).await;
+                            });
+                        }),
+                        "test_buyin_insufficient_rejected" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_buyin_insufficient_rejected()).await;
+                            });
+                        }),
+                        "test_buyin_wrong_phase_rejected" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_buyin_wrong_phase_rejected()).await;
+                            });
+                        }),
+                        "test_rebuy_only_when_low" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_rebuy_only_when_low()).await;
+                            });
+                        }),
+                        "test_cashout_returns_coins_and_clears_custody" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_cashout_returns_coins_and_clears_custody()).await;
+                            });
+                        }),
+                        "test_cashout_failure_keeps_custody" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_cashout_failure_keeps_custody()).await;
+                            });
+                        }),
+                        "test_orphaned_chips_refunded_on_startup" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_orphaned_chips_refunded_on_startup()).await;
+                            });
+                        }),
+                        "test_poker_registered_for_ranking" => __xlate_catch(|| {
+                            self.test_poker_registered_for_ranking();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(__f) => {
+                    if let Err(__e) = __xlate_catch(move || __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_buyin_moves_coins_to_chips" => {
+                            __xlate_catch_future(async {
+                                (self.test_buyin_moves_coins_to_chips()).await;
+                            })
+                            .await
+                        }
+                        "test_buyin_insufficient_rejected" => {
+                            __xlate_catch_future(async {
+                                (self.test_buyin_insufficient_rejected()).await;
+                            })
+                            .await
+                        }
+                        "test_buyin_wrong_phase_rejected" => {
+                            __xlate_catch_future(async {
+                                (self.test_buyin_wrong_phase_rejected()).await;
+                            })
+                            .await
+                        }
+                        "test_rebuy_only_when_low" => {
+                            __xlate_catch_future(async {
+                                (self.test_rebuy_only_when_low()).await;
+                            })
+                            .await
+                        }
+                        "test_cashout_returns_coins_and_clears_custody" => {
+                            __xlate_catch_future(async {
+                                (self.test_cashout_returns_coins_and_clears_custody()).await;
+                            })
+                            .await
+                        }
+                        "test_cashout_failure_keeps_custody" => {
+                            __xlate_catch_future(async {
+                                (self.test_cashout_failure_keeps_custody()).await;
+                            })
+                            .await
+                        }
+                        "test_orphaned_chips_refunded_on_startup" => {
+                            __xlate_catch_future(async {
+                                (self.test_orphaned_chips_refunded_on_startup()).await;
+                            })
+                            .await
+                        }
+                        "test_poker_registered_for_ranking" => __xlate_catch(|| {
+                            self.test_poker_registered_for_ranking();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(__f) => {
+                    if let Err(__e) = __xlate_catch(move || __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        {
+            let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
+        self.wallet = FakeWallet::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&(1000)).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&(100)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
+        let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        self.cog = crate::core::game::poker::cog::Poker::new(bot);
+        self.tmp = std::path::PathBuf::from(format!(
+            "{}{}",
+            self.__base.test_id.clone().replace(&".", &"_"),
+            "_chips.json"
+        ));
+        self.cog.custody = crate::core::game::poker::cog::ChipCustodyStore::new(self.tmp);
+        self.history = Vec::<serde_json::Value>::new();
+        // UNIMPLEMENTED: function `record` has unannotated parameter(s): sender, receiver, amount, reason (tests/test_poker_table.py:173:8)
+        self.cog._record_history = record;
+        self.table = PokerTable::new(
+            serde_json::to_value(&(555)).unwrap(),
+            serde_json::to_value(&(66)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+        );
+        self.table.players = HashMap::from([(1, user(1)), (2, user(2))]);
+        self.table.phase = "buyin".to_string();
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let __missing_ok = true;
+            match std::fs::remove_file(&self.tmp) {
+                Ok(()) => (),
+                Err(__e) if __missing_ok && __e.kind() == std::io::ErrorKind::NotFound => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+    }
+    pub async fn test_buyin_moves_coins_to_chips(&mut self) {
+        let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 500)).await;
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.wallet.balances)),
+                __XlatePyVal::Str(("1").to_string()),
+            ),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.table.stacks)),
+                __XlatePyVal::Int((1) as i128),
+            ),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (self.history)
+                            .iter()
+                            .map(|__pyv_88| __xlate_py_from_json((__pyv_88)))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                __XlatePyVal::Int((3) as i128),
+            ),
+            __XlatePyVal::Str(("poker_buyin").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_buyin_insufficient_rejected(&mut self) {
+        let (mut ok, _) = (self.cog.buy_in(self.table, user(2), 500)).await;
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.wallet.balances)),
+                __XlatePyVal::Str(("2").to_string()),
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((2) as i128),
+            __xlate_py_from_json(&(self.table.stacks)),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_buyin_wrong_phase_rejected(&mut self) {
+        self.table.phase = "betting".to_string();
+        let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.wallet.balances)),
+                __XlatePyVal::Str(("1").to_string()),
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_rebuy_only_when_low(&mut self) {
+        self.table.phase = "continue".to_string();
+        self.table.stacks[1] = serde_json::to_value(&(500)).unwrap();
+        let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        self.table.stacks[1] = serde_json::to_value(&(50)).unwrap();
+        let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.table.stacks)),
+                __XlatePyVal::Int((1) as i128),
+            ),
+            __XlatePyVal::Int((150) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_cashout_returns_coins_and_clears_custody(&mut self) {
+        (self.cog.buy_in(self.table, user(1), 500)).await;
+        let mut ok = (self
+            .cog
+            .cash_out(self.table, &(serde_json::to_value(&(1)).unwrap())))
+        .await;
+        __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.wallet.balances)),
+                __XlatePyVal::Str(("1").to_string()),
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (self.history)
+                            .iter()
+                            .map(|__pyv_92| __xlate_py_from_json((__pyv_92)))
+                            .collect(),
+                    ),
+                    __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
+                ),
+                __XlatePyVal::Int((3) as i128),
+            ),
+            __XlatePyVal::Str(("poker_cashout").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_cashout_failure_keeps_custody(&mut self) {
+        (self.cog.buy_in(self.table, user(1), 500)).await;
+        self.wallet.fail_credit = true;
+        let mut ok = (self
+            .cog
+            .cash_out(self.table, &(serde_json::to_value(&(1)).unwrap())))
+        .await;
+        __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_orphaned_chips_refunded_on_startup(&mut self) {
+        self.cog
+            .custody
+            .set(999, 7, &(serde_json::to_value(&(250)).unwrap()));
+        (self.cog._refund_orphaned()).await;
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.wallet.balances)),
+                __XlatePyVal::Str(("7").to_string()),
+            ),
+            __xlate_py_binop(
+                "+",
+                __XlatePyVal::Int((NEW_USER_BALANCE) as i128),
+                __XlatePyVal::Int((250) as i128),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_poker_registered_for_ranking(&mut self) {
+        __xlate_assert_in(
+            __XlatePyVal::Str(("poker").to_string()),
+            {
+                let __pyt_94 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_94.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_94.32).to_string()),
+                ])
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::game::hub::party_ranking::is_ranked("poker".to_string())),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub struct CustodyStoreTest {
     pub __base: __XlateTestCase,
@@ -7533,18 +8288,18 @@ impl CustodyStoreTest {
     }
     pub fn test_roundtrip(&mut self) {
         // import tempfile (mapped)
-        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
-        let d = __td_27.name();
+        let __td_95 = __XlateTempDir::new(None, None, None, false, true);
+        let d = __td_95.name();
         let mut path = std::path::PathBuf::from(d).join("chips.json");
         let mut store = crate::core::game::poker::cog::ChipCustodyStore::new(path);
-        store.set(10, 1, 300);
-        store.set(10, 2, 100);
-        store.set(10, 2, 0);
+        store.set(10, 1, &(serde_json::to_value(&(300)).unwrap()));
+        store.set(10, 2, &(serde_json::to_value(&(100)).unwrap()));
+        store.set(10, 2, &(serde_json::to_value(&(0)).unwrap()));
         let mut reloaded = crate::core::game::poker::cog::ChipCustodyStore::new(path);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_27.exit();
+        __td_95.exit();
     }
 }
 
@@ -7584,6 +8339,19 @@ pub fn main() {
                                 "test_single_survivor_takes_all_minus_rake",
                                 "test_split_pot_with_remainder",
                                 "test_uneven_contributions_make_side_tiers",
+                            ],
+                        ),
+                        (
+                            "PokerMoneyTest",
+                            &[
+                                "test_buyin_insufficient_rejected",
+                                "test_buyin_moves_coins_to_chips",
+                                "test_buyin_wrong_phase_rejected",
+                                "test_cashout_failure_keeps_custody",
+                                "test_cashout_returns_coins_and_clears_custody",
+                                "test_orphaned_chips_refunded_on_startup",
+                                "test_poker_registered_for_ranking",
+                                "test_rebuy_only_when_low",
                             ],
                         ),
                         ("CustodyStoreTest", &["test_roundtrip"]),
@@ -8755,6 +9523,913 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_uneven_contributions_make_side_tiers (tests.test_poker_table.DistributePotTest.test_uneven_contributions_make_side_tiers)", "tests.test_poker_table.DistributePotTest.test_uneven_contributions_make_side_tiers", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_buyin_insufficient_rejected",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_buyin_moves_coins_to_chips",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_buyin_wrong_phase_rejected",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_cashout_failure_keeps_custody",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_cashout_returns_coins_and_clears_custody",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_orphaned_chips_refunded_on_startup",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_poker_registered_for_ranking",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_poker_table",
+                "PokerMoneyTest",
+                "test_rebuy_only_when_low",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_buyin_insufficient_rejected",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_buyin_insufficient_rejected (tests.test_poker_table.PokerMoneyTest.test_buyin_insufficient_rejected)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_buyin_insufficient_rejected (tests.test_poker_table.PokerMoneyTest.test_buyin_insufficient_rejected)", "tests.test_poker_table.PokerMoneyTest.test_buyin_insufficient_rejected", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id = "tests.test_poker_table.PokerMoneyTest.test_buyin_insufficient_rejected".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_buyin_insufficient_rejected(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_buyin_insufficient_rejected (tests.test_poker_table.PokerMoneyTest.test_buyin_insufficient_rejected)", "tests.test_poker_table.PokerMoneyTest.test_buyin_insufficient_rejected", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_buyin_moves_coins_to_chips",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_buyin_moves_coins_to_chips (tests.test_poker_table.PokerMoneyTest.test_buyin_moves_coins_to_chips)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_buyin_moves_coins_to_chips (tests.test_poker_table.PokerMoneyTest.test_buyin_moves_coins_to_chips)", "tests.test_poker_table.PokerMoneyTest.test_buyin_moves_coins_to_chips", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_poker_table.PokerMoneyTest.test_buyin_moves_coins_to_chips"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_buyin_moves_coins_to_chips(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_buyin_moves_coins_to_chips (tests.test_poker_table.PokerMoneyTest.test_buyin_moves_coins_to_chips)", "tests.test_poker_table.PokerMoneyTest.test_buyin_moves_coins_to_chips", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_buyin_wrong_phase_rejected",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_buyin_wrong_phase_rejected (tests.test_poker_table.PokerMoneyTest.test_buyin_wrong_phase_rejected)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_buyin_wrong_phase_rejected (tests.test_poker_table.PokerMoneyTest.test_buyin_wrong_phase_rejected)", "tests.test_poker_table.PokerMoneyTest.test_buyin_wrong_phase_rejected", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_poker_table.PokerMoneyTest.test_buyin_wrong_phase_rejected"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_buyin_wrong_phase_rejected(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_buyin_wrong_phase_rejected (tests.test_poker_table.PokerMoneyTest.test_buyin_wrong_phase_rejected)", "tests.test_poker_table.PokerMoneyTest.test_buyin_wrong_phase_rejected", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_cashout_failure_keeps_custody",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_cashout_failure_keeps_custody (tests.test_poker_table.PokerMoneyTest.test_cashout_failure_keeps_custody)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_cashout_failure_keeps_custody (tests.test_poker_table.PokerMoneyTest.test_cashout_failure_keeps_custody)", "tests.test_poker_table.PokerMoneyTest.test_cashout_failure_keeps_custody", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id = "tests.test_poker_table.PokerMoneyTest.test_cashout_failure_keeps_custody".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_cashout_failure_keeps_custody(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_cashout_failure_keeps_custody (tests.test_poker_table.PokerMoneyTest.test_cashout_failure_keeps_custody)", "tests.test_poker_table.PokerMoneyTest.test_cashout_failure_keeps_custody", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_cashout_returns_coins_and_clears_custody",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_cashout_returns_coins_and_clears_custody (tests.test_poker_table.PokerMoneyTest.test_cashout_returns_coins_and_clears_custody)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_cashout_returns_coins_and_clears_custody (tests.test_poker_table.PokerMoneyTest.test_cashout_returns_coins_and_clears_custody)", "tests.test_poker_table.PokerMoneyTest.test_cashout_returns_coins_and_clears_custody", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id = "tests.test_poker_table.PokerMoneyTest.test_cashout_returns_coins_and_clears_custody".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_cashout_returns_coins_and_clears_custody(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_cashout_returns_coins_and_clears_custody (tests.test_poker_table.PokerMoneyTest.test_cashout_returns_coins_and_clears_custody)", "tests.test_poker_table.PokerMoneyTest.test_cashout_returns_coins_and_clears_custody", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_orphaned_chips_refunded_on_startup",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_orphaned_chips_refunded_on_startup (tests.test_poker_table.PokerMoneyTest.test_orphaned_chips_refunded_on_startup)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_orphaned_chips_refunded_on_startup (tests.test_poker_table.PokerMoneyTest.test_orphaned_chips_refunded_on_startup)", "tests.test_poker_table.PokerMoneyTest.test_orphaned_chips_refunded_on_startup", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id = "tests.test_poker_table.PokerMoneyTest.test_orphaned_chips_refunded_on_startup".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_orphaned_chips_refunded_on_startup(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_orphaned_chips_refunded_on_startup (tests.test_poker_table.PokerMoneyTest.test_orphaned_chips_refunded_on_startup)", "tests.test_poker_table.PokerMoneyTest.test_orphaned_chips_refunded_on_startup", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_poker_registered_for_ranking",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_poker_registered_for_ranking (tests.test_poker_table.PokerMoneyTest.test_poker_registered_for_ranking)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_poker_registered_for_ranking (tests.test_poker_table.PokerMoneyTest.test_poker_registered_for_ranking)", "tests.test_poker_table.PokerMoneyTest.test_poker_registered_for_ranking", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id = "tests.test_poker_table.PokerMoneyTest.test_poker_registered_for_ranking".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_poker_registered_for_ranking();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_poker_registered_for_ranking (tests.test_poker_table.PokerMoneyTest.test_poker_registered_for_ranking)", "tests.test_poker_table.PokerMoneyTest.test_poker_registered_for_ranking", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_poker_table",
+                        "PokerMoneyTest",
+                        "test_rebuy_only_when_low",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_rebuy_only_when_low (tests.test_poker_table.PokerMoneyTest.test_rebuy_only_when_low)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_rebuy_only_when_low (tests.test_poker_table.PokerMoneyTest.test_rebuy_only_when_low)", "tests.test_poker_table.PokerMoneyTest.test_rebuy_only_when_low", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PokerMoneyTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_poker_table.PokerMoneyTest.test_rebuy_only_when_low"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_rebuy_only_when_low(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_rebuy_only_when_low (tests.test_poker_table.PokerMoneyTest.test_rebuy_only_when_low)", "tests.test_poker_table.PokerMoneyTest.test_rebuy_only_when_low", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

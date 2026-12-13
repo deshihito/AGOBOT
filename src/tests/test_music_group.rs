@@ -3305,7 +3305,7 @@ pub use crate::core::support::panel_v2::embed_text;
 
 // project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tests/test_music_group.py:44:0)
+// project import `core.vc.common` resolved via crate::
 
 // project import `core.vc.music` resolved via crate::
 

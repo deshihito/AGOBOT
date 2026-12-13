@@ -6061,34 +6061,40 @@ impl ReloadTest {
         }
         __errs
     }
-    pub fn make_store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_store` has unannotated parameter `remote`")
+    pub fn make_store(
+        &mut self,
+        remote: &Value,
+    ) -> (crate::core::support::guild_settings::GuildSettings, FakeKV) {
+        let mut kv = FakeKV::new(remote.clone());
+        (GuildSettings::new(kv), kv)
     }
     pub async fn test_first_load_reads_remote(&mut self) {
-        let (mut store, _) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("assist_welcome").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(
-                                ("welcome_enabled").to_string(),
-                                serde_json::to_value(&(true)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, _) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("assist_welcome").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("welcome_enabled").to_string(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (store.ensure_loaded()).await;
         __xlate_assert_true(
             __xlate_py_subscript(
@@ -6100,27 +6106,29 @@ impl ReloadTest {
         );
     }
     pub async fn test_within_interval_does_not_reload(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("a").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
-                                .into_iter()
-                                .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, mut kv) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("a").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                    .into_iter()
+                                    .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         store.reload_interval = ((3600) as f64);
         (store.ensure_loaded()).await;
         (store.ensure_loaded()).await;
@@ -6132,30 +6140,32 @@ impl ReloadTest {
         );
     }
     pub async fn test_reload_picks_up_external_change(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("assist_welcome").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(
-                                ("welcome_enabled").to_string(),
-                                serde_json::to_value(&(false)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, mut kv) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("assist_welcome").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("welcome_enabled").to_string(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (store.ensure_loaded()).await;
         __xlate_assert_false(
             __xlate_py_subscript(
@@ -6184,27 +6194,29 @@ impl ReloadTest {
         );
     }
     pub async fn test_failed_reload_keeps_existing_data(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("a").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
-                                .into_iter()
-                                .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, mut kv) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("a").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                    .into_iter()
+                                    .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (store.ensure_loaded()).await;
         store.reload_interval = ((0) as f64);
         kv.fail_loads = true;
@@ -6220,7 +6232,10 @@ impl ReloadTest {
         );
     }
     pub async fn test_update_still_saves_after_change(&mut self) {
-        let (mut store, mut kv) = self.make_store(());
+        let (mut store, mut kv) = self.make_store({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         store.reload_interval = ((0) as f64);
         (store.update(
             456,

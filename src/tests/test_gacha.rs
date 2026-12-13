@@ -8649,7 +8649,7 @@ impl PullTest {
         __errs
     }
     pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `rng`")
     }
     pub fn test_pull_new_character(&mut self) {
         let __td_51 = __XlateTempDir::new(None, None, None, false, true);

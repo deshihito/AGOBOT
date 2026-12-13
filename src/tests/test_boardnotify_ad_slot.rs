@@ -279,8 +279,8 @@ fn __xlate_combinations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -391,17 +391,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -552,12 +552,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -858,6 +858,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1209,6 +1212,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8719,9 +8752,9 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 pub use crate::tests::test_bump_rta_record_ranks::make_cog;
 pub use crate::tests::test_bump_rta_record_ranks::make_message;
+pub use crate::tests::test_bump_rta_record_ranks::seed_pending;
 pub use crate::tests::test_bump_rta_record_ranks::sent_embed;
 pub use crate::tests::test_bump_rta_record_ranks::FakeDb;
-// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): seed_pending (tests/test_boardnotify_ad_slot.py:32:0)
 
 pub use crate::tests::test_sokunuke_rta_improvements::FakeStore;
 // UNIMPLEMENTED: project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store (tests/test_boardnotify_ad_slot.py:35:0)
@@ -8791,7 +8824,12 @@ impl AdsFakeStore {
     }
 }
 
-// UNIMPLEMENTED: function `use_ads_store` has unannotated parameter(s): case (tests/test_boardnotify_ad_slot.py:67:0)
+pub fn use_ads_store(case: BumpRecordAdTest, store: AdsFakeStore) -> AdsFakeStore {
+    let mut old = crate::core::support::guild_settings::get_store;
+    gs_module.get_store = || store;
+    todo!("UNIMPLEMENTED: addCleanup: addCleanup setattr on a non-mock target is unsupported");
+    store
+}
 
 // UNIMPLEMENTED: function `ad_fields` has unannotated parameter(s): embed (tests/test_boardnotify_ad_slot.py:74:0)
 
@@ -8918,7 +8956,7 @@ impl CreativeRotationTest {
         }
     }
     pub fn test_rotation_covers_all_and_wraps(&mut self) {
-        let mut picks = (0..((ads.CREATIVES).len() as i64))
+        let mut picks = (0..((crate::core::ads::__data_CREATIVES()).len() as i64))
             .collect::<Vec<i64>>()
             .iter()
             .map(|_| crate::core::ads::pick_creative())
@@ -8955,7 +8993,7 @@ impl CreativeRotationTest {
                     .collect(),
             ),
             __xlate_py_list_of(__XlatePyVal::List(
-                (ads.CREATIVES)
+                (crate::core::ads::__data_CREATIVES())
                     .iter()
                     .map(|__pyv_11| {
                         let __pyo_12 = (__pyv_11);
@@ -8987,8 +9025,7 @@ impl CreativeRotationTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_house_creatives_have_url_and_text(&mut self) {
-        let mut urls = ads
-            .CREATIVES
+        let mut urls = crate::core::ads::__data_CREATIVES()
             .iter()
             .map(|c| ((*c).url).clone())
             .collect::<std::collections::HashSet<_>>();
@@ -9025,7 +9062,7 @@ impl CreativeRotationTest {
             self.__base.long_message,
             None,
         );
-        for creative in ads.CREATIVES {
+        for creative in crate::core::ads::__data_CREATIVES() {
             __xlate_assert_true(
                 __XlatePyVal::Str((creative.text).to_string()),
                 self.__base.long_message,
@@ -9039,8 +9076,8 @@ impl CreativeRotationTest {
         }
     }
     pub fn test_empty_creatives_yield_no_field(&mut self) {
-        let mut old = ads.CREATIVES;
-        ads.CREATIVES = vec![];
+        let mut old = crate::core::ads::__data_CREATIVES();
+        // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_boardnotify_ad_slot.py:113:8)
         todo!("UNIMPLEMENTED: addCleanup: addCleanup setattr on a non-mock target is unsupported");
         {
             let __v = match &(crate::core::ads::pick_creative()) {
@@ -9097,7 +9134,10 @@ impl CreativeRotationTest {
         };
     }
     pub fn test_ad_field_is_clickable_link(&mut self) {
-        let mut field = crate::core::ads::ad_field(Some(__xlate_index(&ads.CREATIVES, 0 as i64)));
+        let mut field = crate::core::ads::ad_field(Some(__xlate_index(
+            &crate::core::ads::__data_CREATIVES(),
+            0 as i64,
+        )));
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(field) {
@@ -9133,8 +9173,8 @@ impl CreativeRotationTest {
             __XlatePyVal::Str(
                 (format!(
                     "[{}]({})",
-                    __xlate_index(&ads.CREATIVES, 0 as i64).text,
-                    __xlate_index(&ads.CREATIVES, 0 as i64).url
+                    __xlate_index(&crate::core::ads::__data_CREATIVES(), 0 as i64).text,
+                    __xlate_index(&crate::core::ads::__data_CREATIVES(), 0 as i64).url
                 ))
                 .to_string(),
             ),

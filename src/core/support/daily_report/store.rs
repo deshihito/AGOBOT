@@ -993,6 +993,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1253,6 +1268,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1606,6 +1624,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
@@ -1876,6 +1924,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -2021,14 +2119,14 @@ pub fn build_report_lines(status: &Value, mut now: Option<__XlateDatetime>) -> V
     lines.push(format!(
         "AGOコイン: **{} AGO**",
         __xlate_pyformat_i64(
-            ({
+            __xlate_val_to_i64(&{
                 let __v = (__get(&status, "balance")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            } as i64),
+            }),
             ","
         )
     ));
@@ -2039,21 +2137,23 @@ pub fn build_report_lines(status: &Value, mut now: Option<__XlateDatetime>) -> V
         lines.push(format!(
             "アゴトークン: **{}**（レート {} AGO）",
             __xlate_pyformat_f64(
-                ({
+                __xlate_val_to_f64(&{
                     let __v = (__get(&status, "tokens")).clone();
                     if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
                     }
-                } as f64),
+                }),
                 ",.2f"
             ),
             __xlate_pyformat_f64(
-                ((status)
-                    .get("rate")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
-                    .clone() as f64),
+                __xlate_val_to_f64(
+                    &(status)
+                        .get("rate")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                        .clone()
+                ),
                 ",.2f"
             )
         ));
@@ -2064,26 +2164,28 @@ pub fn build_report_lines(status: &Value, mut now: Option<__XlateDatetime>) -> V
     }) {
         lines.push(format!(
             "アイテム: **{} 個**（{} 種／宝箱 {} 個）",
-            ((status)
-                .get("items_total")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items_total")))
-                .clone() as i64),
-            ({
+            __xlate_val_to_i64(
+                &(status)
+                    .get("items_total")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items_total")))
+                    .clone()
+            ),
+            __xlate_val_to_i64(&{
                 let __v = (__get(&status, "items_kinds")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            } as i64),
-            ({
+            }),
+            __xlate_val_to_i64(&{
                 let __v = (__get(&status, "boxes")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            } as i64)
+            })
         ));
     }
     if __truthy(
@@ -2102,19 +2204,26 @@ pub fn build_report_lines(status: &Value, mut now: Option<__XlateDatetime>) -> V
     ) {
         lines.push(format!(
             "工房: 受け取り可能 **{} サイクル分**",
-            ((status)
-                .get("pending_cycles")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pending_cycles")))
-                .clone() as i64)
+            __xlate_val_to_i64(
+                &(status)
+                    .get("pending_cycles")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pending_cycles")))
+                    .clone()
+            )
         ));
     }
     if __truthy(&(__get(&status, "commissions_ready"))) {
         lines.push(format!(
             "委託: 受け取り可能 **{} 件**",
-            ((status)
-                .get("commissions_ready")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commissions_ready")))
-                .clone() as i64)
+            __xlate_val_to_i64(
+                &(status)
+                    .get("commissions_ready")
+                    .unwrap_or_else(|| __xlate_raise(
+                        "KeyError",
+                        format!("'{}'", "commissions_ready")
+                    ))
+                    .clone()
+            )
         ));
     }
     if __xlate_value_compare("is-not", &(__get(&status, "lottery_pool")).clone(), &{
@@ -2124,20 +2233,25 @@ pub fn build_report_lines(status: &Value, mut now: Option<__XlateDatetime>) -> V
         lines.push(format!(
             "宝くじ: プール **{} AGO**／あなたのチケット **{} 枚**",
             __xlate_pyformat_i64(
-                ((status)
-                    .get("lottery_pool")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lottery_pool")))
-                    .clone() as i64),
+                __xlate_val_to_i64(
+                    &(status)
+                        .get("lottery_pool")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "lottery_pool")
+                        ))
+                        .clone()
+                ),
                 ","
             ),
-            ({
+            __xlate_val_to_i64(&{
                 let __v = (__get(&status, "lottery_tickets")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            } as i64)
+            })
         ));
     }
     if __truthy(&(__get(&status, "mining_session_left"))) {
@@ -2146,15 +2260,15 @@ pub fn build_report_lines(status: &Value, mut now: Option<__XlateDatetime>) -> V
     if __truthy(&(__get(&status, "prison_remaining"))) {
         lines.push(format!(
             "🚔 逮捕中です（釈放まで{}）",
-            format_remaining(
-                ((status)
+            format_remaining(__xlate_val_to_f64(
+                &(status)
                     .get("prison_remaining")
                     .unwrap_or_else(|| __xlate_raise(
                         "KeyError",
                         format!("'{}'", "prison_remaining")
                     ))
-                    .clone() as f64)
-            )
+                    .clone()
+            ))
         ));
     }
     lines

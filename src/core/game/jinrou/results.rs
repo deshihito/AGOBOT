@@ -1,17 +1,3 @@
-use std::collections::HashSet;
-
-use serde_json::Value;
-
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -829,79 +815,6 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
-#[derive(Clone, Debug, PartialEq)]
-struct __XlateNamespace {
-    attrs: Vec<(String, serde_json::Value)>,
-}
-impl __XlateNamespace {
-    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
-        Self { attrs }
-    }
-    fn get_attr(&self, name: &str) -> serde_json::Value {
-        match self.attrs.iter().find(|(k, _)| k == name) {
-            Some((_, v)) => v.clone(),
-            None => __xlate_raise(
-                "AttributeError",
-                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
-            ),
-        }
-    }
-    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
-        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
-            e.1 = value;
-        } else {
-            self.attrs.push((name.to_string(), value));
-        }
-    }
-    fn py_repr(&self) -> String {
-        fn val_repr(v: &serde_json::Value) -> String {
-            match v {
-                serde_json::Value::Null => "None".to_string(),
-                serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
-                }
-                serde_json::Value::String(s) => format!("'{}'", s),
-                serde_json::Value::Array(a) => format!(
-                    "[{}]",
-                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
-                ),
-                serde_json::Value::Object(o) => format!(
-                    "{{{}}}",
-                    o.iter()
-                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                other => other.to_string(),
-            }
-        }
-        let parts: Vec<String> = self
-            .attrs
-            .iter()
-            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
-            .collect();
-        format!("namespace({})", parts.join(", "))
-    }
-}
-impl std::fmt::Display for __XlateNamespace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.py_repr())
-    }
-}
-impl serde::Serialize for __XlateNamespace {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        use serde::ser::SerializeMap;
-        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
-        for (k, v) in &self.attrs {
-            map.serialize_entry(k, v)?;
-        }
-        map.end()
-    }
-}
 
 // import logging (mapped)
 
@@ -962,38 +875,13 @@ impl ResultsMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `_send_exile_summary` has unannotated parameter(s): game, lines (core/game/jinrou/results.py:29:4)
+    // UNIMPLEMENTED: function `_send_exile_summary` has unannotated parameter(s): game (core/game/jinrou/results.py:29:4)
     // UNIMPLEMENTED: function `_record_wins` has unannotated parameter(s): game, user_ids (core/game/jinrou/results.py:34:4)
     // UNIMPLEMENTED: function `_record_team_win` has unannotated parameter(s): game (core/game/jinrou/results.py:44:4)
     // UNIMPLEMENTED: function `_check_koumorimuni_win` has unannotated parameter(s): game (core/game/jinrou/results.py:64:4)
     // UNIMPLEMENTED: function `_announce_final_roles` has unannotated parameter(s): game (core/game/jinrou/results.py:76:4)
     // UNIMPLEMENTED: function `_notify_reibai` has unannotated parameter(s): game, executed_id (core/game/jinrou/results.py:95:4)
-    pub async fn apply_forced_execution(&self, game: __XlateNamespace, target_id: i64) {
-        if !(__truthy(&(game.get_attr("is_running")))) {
-            return;
-        }
-        let mut alive_ids = {
-            let __v = (game.get_attr("alive_players"));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .map(|p| p.id)
-        .collect::<std::collections::HashSet<_>>();
-        if !alive_ids.contains(&target_id) {
-            return;
-        }
-        (self._execute_player(game, target_id)).await;
-    }
+    // UNIMPLEMENTED: function `apply_forced_execution` has unannotated parameter(s): game, target_id (core/game/jinrou/results.py:134:4)
     // UNIMPLEMENTED: function `_execute_player` has unannotated parameter(s): game, target_id (core/game/jinrou/results.py:141:4)
     // UNIMPLEMENTED: function `run_voting_phase` has unannotated parameter(s): game (core/game/jinrou/results.py:196:4)
     // UNIMPLEMENTED: function `run_chairman_vote_phase` has unannotated parameter(s): game (core/game/jinrou/results.py:255:4)

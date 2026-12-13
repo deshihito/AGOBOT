@@ -4,7 +4,14 @@
 //! 本人の ephemeral ビューでだけ確認・プレイする（秘匿情報のため）。
 //! 進行は core/game/loveletter/loveletter.py の状態機械に従い、手番は60秒で自動プレイ。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
@@ -2522,8 +2529,111 @@ impl LoveLetter {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/loveletter/cog.py:178:4)
-    // UNIMPLEMENTED: function `_run_match` has unannotated parameter(s): session (core/game/loveletter/cog.py:213:4)
-    // UNIMPLEMENTED: function `_run_turn` has unannotated parameter(s): session (core/game/loveletter/cog.py:239:4)
+    pub async fn _run_match(&self, session: &Value) {
+        let mut channel = (session)
+            .get("channel")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
+            .clone();
+        let mut game: LoveLetterGame = (session)
+            .get("game")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game")))
+            .clone();
+        let mut members = (session)
+            .get("members")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members")))
+            .clone();
+        while game.game_winner.is_none() {
+            let mut round_msg = (channel.send()).await;
+            while !(game.round_over) {
+                (self._run_turn(session)).await;
+            }
+            let mut winners = (game.round_winners.iter().cloned().map(|pid| {
+                (members)
+                    .get((pid).as_str().unwrap_or(""))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
+                    .clone()
+                    .mention
+            }))
+            .collect::<Vec<_>>()
+            .join("、");
+            (safe_delete(round_msg)).await;
+            (channel.send()).await;
+            if game.game_winner.is_none() {
+                game.start_round(false);
+                (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            }
+        }
+        let mut winner = (members)
+            .get((game.game_winner) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+        (crate::core::game::hub::party_ranking::shared().record_win(
+            (session)
+                .get("guild_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id")))
+                .clone(),
+            game.game_winner,
+            GAME_ID.to_string(),
+        ))
+        .await;
+        (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
+        (channel.send()).await;
+    }
+    pub async fn _run_turn(&self, mut session: &Value) {
+        let mut channel = (session)
+            .get("channel")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
+            .clone();
+        let mut game: LoveLetterGame = (session)
+            .get("game")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game")))
+            .clone();
+        let mut members = (session)
+            .get("members")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members")))
+            .clone();
+        let mut actor = game.begin_turn();
+        (session)
+            .get("turn_no")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_no")))
+            .clone() += 1;
+        {
+            ((session)
+                .get("acted")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "acted")))
+                .clone())
+            .as_object_mut()
+            .unwrap()
+            .clear();
+        };
+        session["pending_play"] = serde_json::to_value(&(())).unwrap();
+        let mut body = format!(
+            "{}{}",
+            public_state_text(game, &(members)),
+            format!(
+                "\n\n{} さんの番です。",
+                (members)
+                    .get((actor) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                    .mention
+            )
+        );
+        (crate::core::game::hub::game_panels::replace(
+            channel,
+            "party".to_string(),
+            Vec::<serde_json::Value>::new(),
+            HashMap::from([("view".to_string(), TurnPanel::new(self, session, body))]),
+        ))
+        .await;
+        let mut prefix = "";
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (guess, rank, target) escape into enclosing scope (core/game/loveletter/cog.py:252:8)
+        let mut event = game.play(rank, target, guess);
+        (self._announce(session, &(event), prefix.to_string())).await;
+    }
     pub fn _auto_play(
         &self,
         game: crate::core::game::loveletter::loveletter::LoveLetterGame,
@@ -2568,7 +2678,313 @@ impl LoveLetter {
         };
         (rank, target, guess)
     }
-    // UNIMPLEMENTED: function `_announce` has unannotated parameter(s): session, event (core/game/loveletter/cog.py:269:4)
+    pub async fn _announce(&self, mut session: &Value, event: &Value, prefix: String) {
+        let mut channel = (session)
+            .get("channel")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
+            .clone();
+        let mut members = (session)
+            .get("members")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members")))
+            .clone();
+        let mut actor = (members)
+            .get(
+                ((event)
+                    .get("actor")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (event)
+                            .get("actor")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        let mut rank = (event)
+            .get("rank")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rank")))
+            .clone();
+        let mut parts = (if !(prefix).is_empty() {
+            vec![prefix]
+        } else {
+            vec![]
+        })
+        .iter()
+        .cloned()
+        .chain(
+            (vec![format!(
+                "{} さんが **{} {}** を出しました。",
+                actor.mention,
+                __str_of(&rank),
+                card_name((rank).as_i64().unwrap())
+            )])
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>();
+        let mut target = __get(&event, "target");
+        if __xlate_value_compare(
+            "==",
+            &(__get(&event, "note")).clone(),
+            &serde_json::to_value(&("no_target")).unwrap(),
+        ) {
+            parts.push("全員が侍女に守られていて、効果はありませんでした。".to_string());
+        }
+        if __xlate_value_compare("is-not", &(target).clone(), &{
+            let _ = (());
+            serde_json::Value::Null
+        }) {
+            let mut tname = (members)
+                .get((target).as_str().unwrap_or(""))
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", target)))
+                .clone()
+                .mention;
+            if __xlate_value_compare("==", &rank, &serde_json::to_value(&(1)).unwrap()) {
+                parts.push(format!(
+                    "{} の手札は **{} {}** だと予想。",
+                    tname,
+                    __str_of(
+                        &(event)
+                            .get("guessed")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "guessed")
+                            ))
+                            .clone()
+                    ),
+                    card_name(
+                        ((event)
+                            .get("guessed")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "guessed")
+                            ))
+                            .clone())
+                        .as_i64()
+                        .unwrap()
+                    )
+                ));
+                if __xlate_value_compare(
+                    "in",
+                    &(target).clone(),
+                    &(event)
+                        .get("eliminated")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                        .clone(),
+                ) {
+                    parts.push("的中！".to_string());
+                } else {
+                    parts.push("外れでした。".to_string());
+                }
+            } else if __xlate_value_compare("==", &rank, &serde_json::to_value(&(2)).unwrap()) {
+                ((session)
+                    .get("inbox")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inbox")))
+                    .clone())
+                .as_object_mut()
+                .unwrap()
+                .entry(
+                    (event)
+                        .get("actor")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor")))
+                        .clone(),
+                )
+                .or_insert(serde_json::Value::Array(vec![]))
+                .clone()
+                .push(format!(
+                    "密偵: {} の手札は {} {} です。",
+                    (members)
+                        .get((target).as_str().unwrap_or(""))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", target)))
+                        .clone()
+                        .display_name,
+                    __str_of(
+                        &((event)
+                            .get("peek")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "peek")))
+                            .clone())
+                        .get(
+                            ((event)
+                                .get("actor")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "actor")
+                                ))
+                                .clone())
+                            .as_str()
+                            .unwrap_or("")
+                        )
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (event)
+                                    .get("actor")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "actor")
+                                    ))
+                                    .clone()
+                            )
+                        ))
+                        .clone()
+                    ),
+                    card_name(
+                        (((event)
+                            .get("peek")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "peek")))
+                            .clone())
+                        .get(
+                            ((event)
+                                .get("actor")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "actor")
+                                ))
+                                .clone())
+                            .as_str()
+                            .unwrap_or("")
+                        )
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (event)
+                                    .get("actor")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "actor")
+                                    ))
+                                    .clone()
+                            )
+                        ))
+                        .clone())
+                        .as_i64()
+                        .unwrap()
+                    )
+                ));
+                parts.push(format!(
+                    "{} の手札をのぞき見しました（結果は本人の「通知」に届いています）。",
+                    tname
+                ));
+            } else if __xlate_value_compare("==", &rank, &serde_json::to_value(&(3)).unwrap()) {
+                for (pid, seen) in (event)
+                    .get("peek")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "peek")))
+                    .clone()
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                {
+                    let mut other = if __xlate_value_compare(
+                        "==",
+                        &serde_json::to_value(&(pid)).unwrap(),
+                        &(event)
+                            .get("actor")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor")))
+                            .clone(),
+                    ) {
+                        (target).clone()
+                    } else {
+                        (event)
+                            .get("actor")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor")))
+                            .clone()
+                    };
+                    ((session)
+                        .get("inbox")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inbox")))
+                        .clone())
+                    .as_object_mut()
+                    .unwrap()
+                    .entry((pid).to_string())
+                    .or_insert(serde_json::Value::Array(vec![]))
+                    .clone()
+                    .push(format!(
+                        "騎士: {} の手札は {} {} でした。",
+                        (members)
+                            .get((other).as_str().unwrap_or(""))
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", other)))
+                            .clone()
+                            .display_name,
+                        __str_of(&seen),
+                        card_name(seen)
+                    ));
+                }
+                parts.push(format!(
+                    "{} と手札を見せ合いました（結果は2人の「通知」に届いています）。",
+                    tname
+                ));
+            } else if __xlate_value_compare("==", &rank, &serde_json::to_value(&(5)).unwrap()) {
+                parts.push(format!(
+                    "{} は手札（{} {}）を捨て、1枚引き直しました。",
+                    tname,
+                    __str_of(
+                        &(event)
+                            .get("dropped")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "dropped")
+                            ))
+                            .clone()
+                    ),
+                    card_name(
+                        ((event)
+                            .get("dropped")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "dropped")
+                            ))
+                            .clone())
+                        .as_i64()
+                        .unwrap()
+                    )
+                ));
+            } else if __xlate_value_compare("==", &rank, &serde_json::to_value(&(6)).unwrap()) {
+                parts.push(format!("{} と手札を交換しました。", tname));
+            }
+        }
+        if __xlate_value_compare("==", &rank, &serde_json::to_value(&(4)).unwrap()) {
+            parts.push(format!("{} は侍女の守りに入りました。", actor.mention));
+        }
+        for pid in {
+            let __v = ((event)
+                .get("eliminated")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            parts.push(format!(
+                "💀 {} さんが脱落しました。",
+                (members)
+                    .get((pid).as_str().unwrap_or(""))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
+                    .clone()
+                    .mention
+            ));
+        }
+        (channel.send(parts.join(" "))).await;
+    }
 }
 
 pub async fn setup(bot: __XlateBot) {

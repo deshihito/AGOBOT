@@ -6471,11 +6471,12 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // from unittest.mock import patch (mapped)
 
+pub use crate::tests::game_fakes::_view_texts;
 pub use crate::tests::game_fakes::FakeChannel;
 pub use crate::tests::game_fakes::FakeGuild;
 pub use crate::tests::game_fakes::FakeInteraction;
 pub use crate::tests::game_fakes::FakeMember;
-// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): _view_texts, press, real_sleep (tests/test_wordle_flow.py:10:0)
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): press, real_sleep (tests/test_wordle_flow.py:10:0)
 
 // project import `core.game.wordle.cog` resolved via crate::
 
@@ -6984,9 +6985,9 @@ impl WordleFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.guess(self.m1, "react", g)).await;
+        (self.guess(self.m1, "react".to_string(), g)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        (self.guess(self.m2, "crane", g)).await;
+        (self.guess(self.m2, "crane".to_string(), g)).await;
         (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7382,11 +7383,11 @@ impl WordleRealMessageTest {
         __arg2: __T2,
         __arg3: __T3,
     ) {
-        todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `cog`")
+        todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `user`")
     }
     pub async fn test_board_is_edited_in_place(&mut self) {
         let (mut g, mut task, mut real) = (self.start_real()).await;
-        (self.guess(self.cog, self.m1, "react", g)).await;
+        (self.guess(self.cog, self.m1, "react".to_string(), g)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((real.edits).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -7408,7 +7409,7 @@ impl WordleRealMessageTest {
             self.__base.long_message,
             None,
         );
-        (self.guess(self.cog, self.m2, "crane", g)).await;
+        (self.guess(self.cog, self.m2, "crane".to_string(), g)).await;
         (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7444,17 +7445,17 @@ impl WordleRealMessageTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        (self.guess(self.cog, self.m1, "crane", g)).await;
+        (self.guess(self.cog, self.m1, "crane".to_string(), g)).await;
         (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_guess_after_over_is_rejected(&mut self) {
         let (mut g, mut task, mut real) = (self.start_real()).await;
-        (self.guess(self.cog, self.m1, "crane", g)).await;
+        (self.guess(self.cog, self.m1, "crane".to_string(), g)).await;
         (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         let mut edits = ((real.edits).len() as i64);
-        let mut inter = (self.guess(self.cog, self.m1, "react", g)).await;
+        let mut inter = (self.guess(self.cog, self.m1, "react".to_string(), g)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Int(((g.guesses).len() as i64) as i128),
@@ -7471,7 +7472,7 @@ impl WordleRealMessageTest {
     }
     pub async fn test_restored_panel_keeps_editing(&mut self) {
         let (mut g, mut task, mut real) = (self.start_real()).await;
-        (self.guess(self.cog, self.m1, "react", g)).await;
+        (self.guess(self.cog, self.m1, "react".to_string(), g)).await;
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_wordle_flow.py:233:8)
         task.cancel();
@@ -7504,7 +7505,7 @@ impl WordleRealMessageTest {
         )]));
         let mut ok = (cog2._restore_session(
             800,
-            &(serde_json::Value::Object(
+            serde_json::Value::Object(
                 vec![
                     (
                         ("state").to_string(),
@@ -7521,7 +7522,7 @@ impl WordleRealMessageTest {
                 ]
                 .into_iter()
                 .collect(),
-            )),
+            ),
         ))
         .await;
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);

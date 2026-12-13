@@ -1000,8 +1000,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1112,17 +1112,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1273,12 +1273,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1579,6 +1579,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1930,6 +1933,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -7807,7 +7840,12 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `core.game.seizon.cog` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): FujoSurvival, _is_gateway_html_error, _is_transient_error, _parse_ts, altitude_band, altitude_boost, compute_altitude, hours_until_crash (tests/test_seizon.py:13:0)
+pub use crate::core::game::seizon::cog::_is_gateway_html_error;
+pub use crate::core::game::seizon::cog::_is_transient_error;
+pub use crate::core::game::seizon::cog::_parse_ts;
+pub use crate::core::game::seizon::cog::altitude_band;
+pub use crate::core::game::seizon::cog::hours_until_crash;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): FujoSurvival, altitude_boost, compute_altitude (tests/test_seizon.py:13:0)
 
 pub fn __data_JST() -> &'static __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
@@ -8037,7 +8075,7 @@ impl ParseTsTests {
         __errs
     }
     pub fn test_z_suffix_and_naive(&mut self) {
-        let mut dt = _parse_ts("2026-01-02T03:04:05Z");
+        let mut dt = _parse_ts("2026-01-02T03:04:05Z".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8053,7 +8091,7 @@ impl ParseTsTests {
             self.__base.long_message,
             None,
         );
-        let mut naive = _parse_ts("2026-01-02T03:04:05");
+        let mut naive = _parse_ts("2026-01-02T03:04:05".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8361,28 +8399,59 @@ impl StreakUpdateTests {
         }
         __errs
     }
-    pub async fn _run<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_run` has unannotated parameter `user_row`")
+    pub async fn _run(&mut self, user_row: &Value) -> (Value, Vec<String>) {
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![(
+                    (7).to_string(),
+                    serde_json::to_value(
+                        &(serde_json::to_value(&(user_row)).unwrap_or(serde_json::Value::Null)),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
+        cog._insert_activity_with_retry = {
+            let __mock = __XlateMock::new("AsyncMock");
+            __mock.set_return_py(__XlatePyVal::Bool((true)));
+            __mock
+        };
+        let mut updates = vec![];
+        // UNIMPLEMENTED: function `fake_update` has unannotated parameter(s): user_id, values (tests/test_seizon.py:117:8)
+        cog._update_user = fake_update;
+        let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
+        (cog._record_activity_async(7, "MESSAGE".to_string(), "online".to_string(), now)).await;
+        (
+            cog.users
+                .get(&7)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 7)))
+                .clone(),
+            updates,
+        )
     }
     pub async fn test_first_activity_starts_streak(&mut self) {
-        let (mut user, _) = (self._run(serde_json::Value::Object(
-            vec![
-                (
-                    ("streak_count").to_string(),
-                    serde_json::to_value(&(0)).unwrap(),
-                ),
-                (
-                    ("is_frozen").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("last_streak_date").to_string(),
-                    serde_json::to_value(&(())).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        let (mut user, _) = (self._run(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("streak_count").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                    (
+                        ("is_frozen").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("last_streak_date").to_string(),
+                        serde_json::to_value(&(())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        ))
         .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -8405,28 +8474,30 @@ impl StreakUpdateTests {
     }
     pub async fn test_yesterday_continues_streak(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, _) = (self._run(serde_json::Value::Object(
-            vec![
-                (
-                    ("streak_count").to_string(),
-                    serde_json::to_value(&(3)).unwrap(),
-                ),
-                (
-                    ("is_frozen").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("last_streak_date").to_string(),
-                    serde_json::to_value(
-                        &(((today) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))
-                            .isoformat()),
-                    )
-                    .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        let (mut user, _) = (self._run(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("streak_count").to_string(),
+                        serde_json::to_value(&(3)).unwrap(),
+                    ),
+                    (
+                        ("is_frozen").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("last_streak_date").to_string(),
+                        serde_json::to_value(
+                            &(((today) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))
+                                .isoformat()),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        ))
         .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -8440,28 +8511,30 @@ impl StreakUpdateTests {
     }
     pub async fn test_gap_resets_streak(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, _) = (self._run(serde_json::Value::Object(
-            vec![
-                (
-                    ("streak_count").to_string(),
-                    serde_json::to_value(&(9)).unwrap(),
-                ),
-                (
-                    ("is_frozen").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("last_streak_date").to_string(),
-                    serde_json::to_value(
-                        &(((today) - (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0)))
-                            .isoformat()),
-                    )
-                    .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        let (mut user, _) = (self._run(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("streak_count").to_string(),
+                        serde_json::to_value(&(9)).unwrap(),
+                    ),
+                    (
+                        ("is_frozen").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("last_streak_date").to_string(),
+                        serde_json::to_value(
+                            &(((today) - (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0)))
+                                .isoformat()),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        ))
         .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -8475,28 +8548,30 @@ impl StreakUpdateTests {
     }
     pub async fn test_freeze_covers_one_day_gap_and_is_consumed(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, _) = (self._run(serde_json::Value::Object(
-            vec![
-                (
-                    ("streak_count").to_string(),
-                    serde_json::to_value(&(5)).unwrap(),
-                ),
-                (
-                    ("is_frozen").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    ("last_streak_date").to_string(),
-                    serde_json::to_value(
-                        &(((today) - (__XlateTimedelta::from_parts(2, 0, 0, 0, 0, 0, 0)))
-                            .isoformat()),
-                    )
-                    .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        let (mut user, _) = (self._run(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("streak_count").to_string(),
+                        serde_json::to_value(&(5)).unwrap(),
+                    ),
+                    (
+                        ("is_frozen").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("last_streak_date").to_string(),
+                        serde_json::to_value(
+                            &(((today) - (__XlateTimedelta::from_parts(2, 0, 0, 0, 0, 0, 0)))
+                                .isoformat()),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        ))
         .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -8518,28 +8593,30 @@ impl StreakUpdateTests {
     }
     pub async fn test_same_day_keeps_streak_and_clears_pester(&mut self) {
         let mut today = crate::core::game::seizon::cog::_today();
-        let (mut user, mut updates) = (self._run(serde_json::Value::Object(
-            vec![
-                (
-                    ("streak_count").to_string(),
-                    serde_json::to_value(&(2)).unwrap(),
-                ),
-                (
-                    ("is_frozen").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("last_streak_date").to_string(),
-                    serde_json::to_value(&(today.isoformat())).unwrap(),
-                ),
-                (
-                    ("last_pester_level").to_string(),
-                    serde_json::to_value(&(2)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        let (mut user, mut updates) = (self._run(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("streak_count").to_string(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ),
+                    (
+                        ("is_frozen").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("last_streak_date").to_string(),
+                        serde_json::to_value(&(today.isoformat())).unwrap(),
+                    ),
+                    (
+                        ("last_pester_level").to_string(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        ))
         .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -8569,7 +8646,7 @@ impl StreakUpdateTests {
                         .map(|u| u.get("last_pester_level") == 0))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2)))
+                    .map(|__pyv_5| __XlatePyVal::Bool(*(__pyv_5)))
                     .collect(),
                 )],
             ),
@@ -8875,43 +8952,43 @@ impl StatusEmbedTests {
         ]);
         {
             let __v = match &((cog.status_embed_for(target)).await) {
-                Some(__pyv_12) => {
-                    let __pyo_13 = (__pyv_12);
+                Some(__pyv_15) => {
+                    let __pyo_16 = (__pyv_15);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_13),
+                        format!("{:?}", __pyo_16),
                         "Embed".to_string(),
                         vec![
                             (
                                 "title".to_string(),
-                                match (&__pyo_13.title) {
-                                    Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
-                                    None => __XlatePyVal::Null,
-                                },
-                            ),
-                            (
-                                "description".to_string(),
-                                match (&__pyo_13.description) {
-                                    Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
-                                    None => __XlatePyVal::Null,
-                                },
-                            ),
-                            (
-                                "url".to_string(),
-                                match (&__pyo_13.url) {
-                                    Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
-                                    None => __XlatePyVal::Null,
-                                },
-                            ),
-                            (
-                                "timestamp".to_string(),
-                                match (&__pyo_13.timestamp) {
+                                match (&__pyo_16.title) {
                                     Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
+                                "description".to_string(),
+                                match (&__pyo_16.description) {
+                                    Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "url".to_string(),
+                                match (&__pyo_16.url) {
+                                    Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "timestamp".to_string(),
+                                match (&__pyo_16.timestamp) {
+                                    Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
                                 "color".to_string(),
-                                match __pyo_13.color {
+                                match __pyo_16.color {
                                     Some(__c) => __XlatePyVal::Object(
                                         format!("#{:06x}", __c),
                                         "Colour".to_string(),
@@ -8923,7 +9000,7 @@ impl StatusEmbedTests {
                             ),
                             (
                                 "colour".to_string(),
-                                match __pyo_13.color {
+                                match __pyo_16.color {
                                     Some(__c) => __XlatePyVal::Object(
                                         format!("#{:06x}", __c),
                                         "Colour".to_string(),
@@ -8942,7 +9019,7 @@ impl StatusEmbedTests {
                                     vec![
                                         (
                                             "text".to_string(),
-                                            match &__pyo_13.footer {
+                                            match &__pyo_16.footer {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("text")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -8952,7 +9029,7 @@ impl StatusEmbedTests {
                                         ),
                                         (
                                             "icon_url".to_string(),
-                                            match &__pyo_13.footer {
+                                            match &__pyo_16.footer {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("icon_url")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -8972,7 +9049,7 @@ impl StatusEmbedTests {
                                     vec![
                                         (
                                             "name".to_string(),
-                                            match &__pyo_13.author {
+                                            match &__pyo_16.author {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("name")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -8982,7 +9059,7 @@ impl StatusEmbedTests {
                                         ),
                                         (
                                             "url".to_string(),
-                                            match &__pyo_13.author {
+                                            match &__pyo_16.author {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("url")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -8992,7 +9069,7 @@ impl StatusEmbedTests {
                                         ),
                                         (
                                             "icon_url".to_string(),
-                                            match &__pyo_13.author {
+                                            match &__pyo_16.author {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("icon_url")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -9011,7 +9088,7 @@ impl StatusEmbedTests {
                                     "EmbedProxy".to_string(),
                                     vec![(
                                         "url".to_string(),
-                                        match &__pyo_13.image {
+                                        match &__pyo_16.image {
                                             Some(__m) => __xlate_py_from_json(
                                                 __m.get("url").unwrap_or(&serde_json::Value::Null),
                                             ),
@@ -9028,7 +9105,7 @@ impl StatusEmbedTests {
                                     "EmbedProxy".to_string(),
                                     vec![(
                                         "url".to_string(),
-                                        match &__pyo_13.thumbnail {
+                                        match &__pyo_16.thumbnail {
                                             Some(__m) => __xlate_py_from_json(
                                                 __m.get("url").unwrap_or(&serde_json::Value::Null),
                                             ),
@@ -9041,7 +9118,7 @@ impl StatusEmbedTests {
                             (
                                 "fields".to_string(),
                                 __XlatePyVal::List(
-                                    __pyo_13
+                                    __pyo_16
                                         .fields
                                         .iter()
                                         .map(|__f| {
@@ -9082,7 +9159,7 @@ impl StatusEmbedTests {
                             ),
                             (
                                 "__xlate_dict".to_string(),
-                                __xlate_py_from_json(&__pyo_13.to_dict()),
+                                __xlate_py_from_json(&__pyo_16.to_dict()),
                             ),
                         ],
                         vec!["Embed".to_string()],
@@ -9375,10 +9452,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_20 = (altitude_band(5000)).clone();
+                    let __pyt_23 = (altitude_band(5000.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_20.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_20.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_23.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_23.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9390,10 +9467,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_23 = (altitude_band(1500)).clone();
+                    let __pyt_26 = (altitude_band(1500.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_23.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_23.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_26.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_26.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9405,10 +9482,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_26 = (altitude_band(400)).clone();
+                    let __pyt_29 = (altitude_band(400.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_26.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_26.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_29.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_29.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9420,10 +9497,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_29 = (altitude_band(100)).clone();
+                    let __pyt_32 = (altitude_band(100.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_29.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_29.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_32.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_32.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9435,10 +9512,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_32 = (altitude_band(10)).clone();
+                    let __pyt_35 = (altitude_band(10.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_32.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_32.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_35.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_35.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9450,10 +9527,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_35 = (altitude_band(0.5)).clone();
+                    let __pyt_38 = (altitude_band(0.5)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_35.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_35.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_38.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_38.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9465,10 +9542,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_38 = (altitude_band(0)).clone();
+                    let __pyt_41 = (altitude_band(0.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_38.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_38.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_41.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_41.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9481,7 +9558,7 @@ impl AltitudeModelTests {
     pub fn test_hours_until_crash(&mut self) {
         {
             let __v = match &(hours_until_crash(0.5)) {
-                Some(__pyv_40) => __XlatePyVal::Float(*(__pyv_40)),
+                Some(__pyv_43) => __XlatePyVal::Float(*(__pyv_43)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9495,7 +9572,7 @@ impl AltitudeModelTests {
         let mut hl = crate::core::game::seizon::cog::ALTITUDE_HALF_LIFE_HOURS;
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1024.0)) {
-                Some(__pyv_42) => __XlatePyVal::Float(*(__pyv_42)),
+                Some(__pyv_45) => __XlatePyVal::Float(*(__pyv_45)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_binop(
@@ -9511,7 +9588,7 @@ impl AltitudeModelTests {
         );
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1.0)) {
-                Some(__pyv_44) => __XlatePyVal::Float(*(__pyv_44)),
+                Some(__pyv_47) => __XlatePyVal::Float(*(__pyv_47)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Float((0.0)),
@@ -9616,8 +9693,76 @@ impl HindoAltitudeDisplayTests {
         }
         __errs
     }
-    pub async fn _run_hindo<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_run_hindo` has unannotated parameter `records`")
+    pub async fn _run_hindo(&mut self, records: Vec<Value>) -> Vec<String> {
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![(
+                    (7).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("streak_count").to_string(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                ("is_frozen").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
+        cog._activities_since = {
+            let __mock = __XlateMock::new("AsyncMock");
+            __mock.set_return_py(__XlatePyVal::List(
+                (records)
+                    .iter()
+                    .map(|__pyv_50| __xlate_py_from_json((__pyv_50)))
+                    .collect(),
+            ));
+            __mock
+        };
+        cog._latest_activity = {
+            let __mock = __XlateMock::new("AsyncMock");
+            __mock.set_return_py(__XlatePyVal::Null);
+            __mock
+        };
+        let mut replies = vec![];
+        // UNIMPLEMENTED: function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, view (tests/test_seizon.py:298:8)
+        cog._reply = fake_reply;
+        let mut target = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(7)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("誰か")).unwrap(),
+            ),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@7>")).unwrap(),
+            ),
+            (
+                "display_avatar".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "url".to_string(),
+                        serde_json::to_value(&("https://example.com/a.png")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+        ]);
+        let mut interaction = __XlateNamespace::new(vec![(
+            "user".to_string(),
+            serde_json::to_value(&(target)).unwrap(),
+        )]);
+        (cog.hindo(interaction, target)).await;
+        replies
     }
     pub async fn test_shows_altitude_not_counts(&mut self) {
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
@@ -9632,7 +9777,7 @@ impl HindoAltitudeDisplayTests {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
+                        .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
                         .collect(),
                 )],
             ),
@@ -9668,14 +9813,14 @@ impl HindoAltitudeDisplayTests {
         );
     }
     pub async fn test_no_records_is_data_none(&mut self) {
-        let mut replies = (self._run_hindo(vec![])).await;
+        let mut replies = (self._run_hindo(Vec::<serde_json::Value>::new())).await;
         __xlate_assert_eq(
             __xlate_py_attr(
                 __xlate_py_subscript(
                     __XlatePyVal::List(
                         (replies)
                             .iter()
-                            .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
+                            .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -9812,7 +9957,7 @@ impl RankingAltitudeTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (rows)
                     .iter()
-                    .map(|__pyv_54| __xlate_py_from_json((__pyv_54)))
+                    .map(|__pyv_60| __xlate_py_from_json((__pyv_60)))
                     .collect(),
             ));
             __mock
@@ -10459,7 +10604,7 @@ impl AnalysisActionTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (records)
                     .iter()
-                    .map(|__pyv_57| __xlate_py_from_json((__pyv_57)))
+                    .map(|__pyv_63| __xlate_py_from_json((__pyv_63)))
                     .collect(),
             ));
             __mock

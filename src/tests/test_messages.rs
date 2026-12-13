@@ -3341,7 +3341,9 @@ impl SharedMessageValuesTest {
     }
     pub fn test_voice_not_joined(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str((messages.VOICE_NOT_JOINED).to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::messages::__data_VOICE_NOT_JOINED()).to_string(),
+            ),
             __XlatePyVal::Str(
                 (format!(
                     "{} ボイスチャンネルに参加してから実行してください。",
@@ -3613,8 +3615,8 @@ impl UnifiedCallSitesTest {
             None,
         );
         // UNIMPLEMENTED: import `inspect` has no Rust mapping (tests/test_messages.py:106:8)
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): D1TestCog (tests/test_messages.py:108:8)
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): JudgeCommentCog (tests/test_messages.py:109:8)
+        use crate::core::general::d1_test::cog::D1TestCog;
+        use crate::core::general::judge_comment::cog::JudgeCommentCog;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

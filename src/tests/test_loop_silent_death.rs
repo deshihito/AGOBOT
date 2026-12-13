@@ -3738,7 +3738,7 @@ impl WorldBoxDiscordLoopSurvivalTest {
         .await;
     }
     pub async fn test_loop_runs_publish_once(&mut self) {
-        let mut calls = vec![];
+        let mut calls: Vec<i64> = Vec::new();
         async fn ok() -> i64 {
             calls.push(1);
             1
@@ -3750,8 +3750,16 @@ impl WorldBoxDiscordLoopSurvivalTest {
             .worldbox_discord_loop
             .coro(obj))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (calls)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
 }

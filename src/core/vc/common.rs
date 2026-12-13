@@ -144,15 +144,15 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
     })
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateChoice {
-    name: String,
-    value: serde_json::Value,
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
 }
 impl __XlateChoice {
-    fn new(name: String, value: serde_json::Value) -> Self {
+    pub fn new(name: String, value: serde_json::Value) -> Self {
         Self { name, value }
     }
-    fn to_dict(&self) -> serde_json::Value {
+    pub fn to_dict(&self) -> serde_json::Value {
         serde_json::json!({ "name": self.name, "value": self.value })
     }
 }
@@ -803,7 +803,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/common.py:14:0)
+// import shlex (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -971,184 +971,10 @@ pub const VOICE_GENRES: &[(&str, (&str, &str))] = &[
     ("gvc_rooms", ("グローバルVC", "")),
 ];
 
-pub const VC_GENRE_ALIASES: &[(&str, &str)] = &[("community", "gvc_rooms")];
-
-pub fn vc_genre_for_action(value: String) -> Option<String> {
-    for (genre, items) in VOICE_ACTIONS_BY_GENRE.as_object().unwrap().iter() {
-        if {
-            let __v = (items);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .any(|(_label, item_value)| item_value == value)
-        {
-            return Some(genre.to_string());
-        }
-    }
-    {
-        None
-    }
-}
-
-pub const GVC_ROOM_FORMS: &[(&str, (&str, &[(&str, &str, i64, bool, &str)]))] = &[
-    (
-        "gvc_room_create",
-        (
-            "グローバルVCルームを作成",
-            &[
-                ("name", "ルーム名", 100, true, ""),
-                ("max", "最大参加サーバー数（0=無制限）", 4, false, "0"),
-                ("password", "パスワード（入力すると非公開）", 100, false, ""),
-                ("desc", "説明（任意）", 200, false, ""),
-                ("theme", "テーマ（任意・空欄でテーマなし）", 100, false, ""),
-            ],
-        ),
-    ),
-    (
-        "gvc_room_theme",
-        (
-            "常設ルームのテーマ変更（Bot管理者用）",
-            &[
-                ("name", "ルーム名", 100, true, ""),
-                (
-                    "theme",
-                    "テーマ（「自動」で日替わり・「なし」でテーマなし）",
-                    100,
-                    true,
-                    "",
-                ),
-            ],
-        ),
-    ),
-    (
-        "gvc_room_info",
-        ("ルーム情報を表示", &[("name", "ルーム名", 100, true, "")]),
-    ),
-    (
-        "gvc_room_delete",
-        ("ルームを削除", &[("name", "ルーム名", 100, true, "")]),
-    ),
-    (
-        "gvc_lang_setting",
-        ("GVCの表示言語", &[("lang", "表示言語", 10, false, "")]),
-    ),
-    (
-        "gvc_chat_connect",
-        (
-            "グロチャに接続（このチャンネル）",
-            &[
-                ("name", "ルーム名", 100, true, ""),
-                ("password", "パスワード（非公開ルームのみ）", 100, false, ""),
-            ],
-        ),
-    ),
-    (
-        "gvc_auto_connect",
-        (
-            "グロチャ自動接続設定",
-            &[("name", "ルーム名", 100, true, "")],
-        ),
-    ),
-];
-
-pub const LAZY_EXTENSIONS: &[(&str, &str)] = &[("transcribe", "vc"), ("radio", "vc")];
-
-pub const COGS: &[(&str, &str)] = &[
-    ("music", "VoiceCog"),
-    ("record", "RecordingCog"),
-    ("transcribe", "TranscriptionCog"),
-    ("karaoke", "KaraokeCog"),
-    ("changer", "VoiceChangerCog"),
-    ("match", "SaitoRelay"),
-    ("global", "GlobalVCCog"),
-    ("tts", "TTSCog"),
-    ("radio", "RadioCog"),
-];
-
-pub fn format_elapsed(mut seconds: f64) -> String {
-    seconds = ((std::cmp::max(0, (seconds as i64))) as f64);
-    let (mut hours, mut rest) = __xlate_divmod_i64(seconds, 3600);
-    let (mut minutes, mut secs) = __xlate_divmod_i64(rest, 60);
-    if (hours != 0) {
-        return format!("{}時間{}分", hours, minutes);
-    }
-    if (minutes != 0) {
-        return format!("{}分{}秒", minutes, secs);
-    }
-    format!("{}秒", secs)
-}
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    // UNIMPLEMENTED: import `encodec` has no Rust mapping (core/vc/common.py:31:4)
-                    // UNIMPLEMENTED: import `soundfile` has no Rust mapping (core/vc/common.py:32:4)
-                    // UNIMPLEMENTED: import `torch` has no Rust mapping (core/vc/common.py:33:4)
-                    torch.set_num_threads(std::cmp::min(4, os.cpu_count() || (4 != 0)));
-                    let mut VOICE_TRIGGER_AVAILABLE = true;
-                    None
-                }));
-            match __try_res_0 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_1 = __r;
-                    } else {
-                    }
-                }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
-                                    let mut encodec = ();
-                                    let mut sf = ();
-                                    let mut torch = ();
-                                    let mut VOICE_TRIGGER_AVAILABLE = false;
-                                    __XlateLogger::new("core.vc.common").warning(&format!("{}", "EnCodec/torch/soundfile を読み込めなかったため、音声トリガー機能は無効になります"));
-                                    None
-                                },
-                            ));
-                            match __h_res_3 {
-                                Ok(__hr) => {
-                                    __try_ret_1 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
-                                }
-                            }
-                        } else {
-                            __try_pend_2 = Some(__payload);
-                        }
-                    } else {
-                        __try_pend_2 = Some(__payload);
-                    }
-                }
-            }
-            if let Some(__p) = __try_pend_2 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_1 {
-                return;
-            }
-        }
-        let mut VOICE_ACTIONS_BY_GENRE = serde_json::Value::Object(
+pub fn __data_VOICE_ACTIONS_BY_GENRE() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
             vec![
                 (
                     ("connection").to_string(),
@@ -1529,7 +1355,187 @@ pub fn main() {
             ]
             .into_iter()
             .collect(),
-        );
+        )
+    })
+}
+
+pub const VC_GENRE_ALIASES: &[(&str, &str)] = &[("community", "gvc_rooms")];
+
+pub fn vc_genre_for_action(value: String) -> Option<String> {
+    for (genre, items) in __data_VOICE_ACTIONS_BY_GENRE().as_object().unwrap().iter() {
+        if {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .any(|(_label, item_value)| item_value == value)
+        {
+            return Some(genre.to_string());
+        }
+    }
+    {
+        None
+    }
+}
+
+pub const GVC_ROOM_FORMS: &[(&str, (&str, &[(&str, &str, i64, bool, &str)]))] = &[
+    (
+        "gvc_room_create",
+        (
+            "グローバルVCルームを作成",
+            &[
+                ("name", "ルーム名", 100, true, ""),
+                ("max", "最大参加サーバー数（0=無制限）", 4, false, "0"),
+                ("password", "パスワード（入力すると非公開）", 100, false, ""),
+                ("desc", "説明（任意）", 200, false, ""),
+                ("theme", "テーマ（任意・空欄でテーマなし）", 100, false, ""),
+            ],
+        ),
+    ),
+    (
+        "gvc_room_theme",
+        (
+            "常設ルームのテーマ変更（Bot管理者用）",
+            &[
+                ("name", "ルーム名", 100, true, ""),
+                (
+                    "theme",
+                    "テーマ（「自動」で日替わり・「なし」でテーマなし）",
+                    100,
+                    true,
+                    "",
+                ),
+            ],
+        ),
+    ),
+    (
+        "gvc_room_info",
+        ("ルーム情報を表示", &[("name", "ルーム名", 100, true, "")]),
+    ),
+    (
+        "gvc_room_delete",
+        ("ルームを削除", &[("name", "ルーム名", 100, true, "")]),
+    ),
+    (
+        "gvc_lang_setting",
+        ("GVCの表示言語", &[("lang", "表示言語", 10, false, "")]),
+    ),
+    (
+        "gvc_chat_connect",
+        (
+            "グロチャに接続（このチャンネル）",
+            &[
+                ("name", "ルーム名", 100, true, ""),
+                ("password", "パスワード（非公開ルームのみ）", 100, false, ""),
+            ],
+        ),
+    ),
+    (
+        "gvc_auto_connect",
+        (
+            "グロチャ自動接続設定",
+            &[("name", "ルーム名", 100, true, "")],
+        ),
+    ),
+];
+
+pub const LAZY_EXTENSIONS: &[(&str, &str)] = &[("transcribe", "vc"), ("radio", "vc")];
+
+pub const COGS: &[(&str, &str)] = &[
+    ("music", "VoiceCog"),
+    ("record", "RecordingCog"),
+    ("transcribe", "TranscriptionCog"),
+    ("karaoke", "KaraokeCog"),
+    ("changer", "VoiceChangerCog"),
+    ("match", "SaitoRelay"),
+    ("global", "GlobalVCCog"),
+    ("tts", "TTSCog"),
+    ("radio", "RadioCog"),
+];
+
+pub fn format_elapsed(mut seconds: f64) -> String {
+    seconds = ((std::cmp::max(0, (seconds as i64))) as f64);
+    let (mut hours, mut rest) = __xlate_divmod_i64(seconds, 3600);
+    let (mut minutes, mut secs) = __xlate_divmod_i64(rest, 60);
+    if (hours != 0) {
+        return format!("{}時間{}分", hours, minutes);
+    }
+    if (minutes != 0) {
+        return format!("{}分{}秒", minutes, secs);
+    }
+    format!("{}秒", secs)
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `encodec` has no Rust mapping (core/vc/common.py:31:4)
+                    // UNIMPLEMENTED: import `soundfile` has no Rust mapping (core/vc/common.py:32:4)
+                    // UNIMPLEMENTED: import `torch` has no Rust mapping (core/vc/common.py:33:4)
+                    torch.set_num_threads(std::cmp::min(4, os.cpu_count() || (4 != 0)));
+                    let mut VOICE_TRIGGER_AVAILABLE = true;
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let mut encodec = ();
+                                    let mut sf = ();
+                                    let mut torch = ();
+                                    let mut VOICE_TRIGGER_AVAILABLE = false;
+                                    __XlateLogger::new("core.vc.common").warning(&format!("{}", "EnCodec/torch/soundfile を読み込めなかったため、音声トリガー機能は無効になります"));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
         let mut GVC_ROOM_ACTIONS = {
             let mut __star_4: std::collections::HashSet<serde_json::Value> =
                 std::collections::HashSet::new();

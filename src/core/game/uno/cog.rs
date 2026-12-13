@@ -1591,8 +1591,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1703,17 +1703,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1864,12 +1864,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -5217,15 +5217,20 @@ impl Uno {
     // UNIMPLEMENTED: function `autoplay_turn` has unannotated parameter(s): channel (core/game/uno/cog.py:529:4)
     // UNIMPLEMENTED: function `uno_declaration_timer` has unannotated parameter(s): channel (core/game/uno/cog.py:576:4)
     // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/uno/cog.py:608:4)
-    // UNIMPLEMENTED: function `force_end` has unannotated parameter(s): interaction (core/game/uno/cog.py:646:4)
+    // UNIMPLEMENTED: return type of `force_end` cannot be determined uniquely from its return statements (core/game/uno/cog.py:646:4)
     // UNIMPLEMENTED: function `end_game` has unannotated parameter(s): channel (core/game/uno/cog.py:658:4)
     // UNIMPLEMENTED: function `start_uno_game` has unannotated parameter(s): channel (core/game/uno/cog.py:675:4)
-    // UNIMPLEMENTED: function `_player_name` has unannotated parameter(s): channel, player_id (core/game/uno/cog.py:699:4)
+    // UNIMPLEMENTED: function `_player_name` has unannotated parameter(s): channel (core/game/uno/cog.py:699:4)
     // UNIMPLEMENTED: function `_board_file` has unannotated parameter(s): channel (core/game/uno/cog.py:711:4)
     // UNIMPLEMENTED: function `_hand_file` has unannotated parameter(s): player_id (core/game/uno/cog.py:745:4)
     // UNIMPLEMENTED: function `send_game_panel` has unannotated parameter(s): channel (core/game/uno/cog.py:756:4)
-    // UNIMPLEMENTED: function `_save_snapshot` has unannotated parameter(s): channel, awaiting_color (core/game/uno/cog.py:812:4)
-    // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/uno/cog.py:834:4)
+    // UNIMPLEMENTED: function `_save_snapshot` has unannotated parameter(s): channel (core/game/uno/cog.py:812:4)
+    pub fn _clear_snapshot(&self, channel_id: Option<Value>) {
+        crate::core::game::hub::game_restore::clear_session(
+            "uno".to_string(),
+            ((channel_id).unwrap()).as_i64().unwrap(),
+        );
+    }
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("uno".to_string());
         for (channel_id, entry) in entries.iter() {
@@ -5397,7 +5402,7 @@ impl Uno {
                 &mut self.games,
                 &serde_json::to_value(&(channel_id)).unwrap(),
             );
-            self._clear_snapshot(channel_id);
+            self._clear_snapshot(Some(serde_json::to_value(&(channel_id)).unwrap()));
         }
         (channel.send()).await;
     }

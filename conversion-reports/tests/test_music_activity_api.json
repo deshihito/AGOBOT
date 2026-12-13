@@ -105,8 +105,8 @@
   {
    "src": "tests/test_music_activity_api.py:103:4",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `post_signed` has unannotated parameter `payload`"
+   "rule": "py-fn-def",
+   "reason": "return type of `post_signed` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_music_activity_api.py:130:8",
@@ -228,122 +228,5 @@
    "rule": null,
    "reason": "method `pop` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_music_activity_api.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:44:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:49:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_ready` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:78:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:79:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:79:56",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:80:23",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:85:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:121:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `valid_payload` inferred as `Value`"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

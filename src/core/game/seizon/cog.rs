@@ -1011,6 +1011,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1361,6 +1364,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -1800,9 +1833,9 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/seizon/cog.py:33:0)
 
+pub use crate::core::game::seizon::analysis::average_hourly_profile;
 pub use crate::core::game::seizon::analysis::render_hourly_chart;
 pub use crate::core::game::seizon::analysis::ANALYSIS_WINDOW_DAYS;
-// UNIMPLEMENTED: project import `core.game.seizon.analysis` has unresolved symbol(s): average_hourly_profile (core/game/seizon/cog.py:34:0)
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name (core/game/seizon/cog.py:39:0)
 
@@ -1863,6 +1896,33 @@ pub const _ACTIVITY_INSERT_MAX_DELAY: f64 = 4.0;
 
 pub const _ACTIVITY_INSERT_JITTER: f64 = 0.3;
 
+pub fn __data__TRANSIENT_EXCEPTION_NAMES() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "ConnectionTerminated".to_string(),
+            "ProtocolError".to_string(),
+            "ConnectError".to_string(),
+            "ConnectTimeout".to_string(),
+            "ReadError".to_string(),
+            "ReadTimeout".to_string(),
+            "WriteError".to_string(),
+            "WriteTimeout".to_string(),
+            "PoolTimeout".to_string(),
+            "RemoteProtocolError".to_string(),
+            "LocalProtocolError".to_string(),
+            "ConnectionResetError".to_string(),
+            "ConnectionAbortedError".to_string(),
+            "BrokenPipeError".to_string(),
+            "ConnectionError".to_string(),
+            "TimeoutError".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub fn _get_insert_sem() -> Semaphore {
     if __global__ACTIVITY_INSERT_SEM()
         .lock()
@@ -1900,7 +1960,7 @@ pub fn _is_transient_error(exc: Exception) -> bool {
         return true;
     }
     for cls in r#type(exc).__mro__ {
-        if _TRANSIENT_EXCEPTION_NAMES.contains(&cls.__name__) {
+        if __data__TRANSIENT_EXCEPTION_NAMES().contains(&cls.__name__) {
             return true;
         }
     }
@@ -1920,7 +1980,7 @@ pub fn _is_transient_error(exc: Exception) -> bool {
 
 pub fn _parse_ts(value: String) -> __XlateDatetime {
     let mut dt = __XlateDatetime::fromisoformat(&value.replace(&"Z", &"+00:00"));
-    if dt.tzinfo {
+    if (dt.tzinfo).as_ref().is_some_and(|__x| true) {
         dt
     } else {
         {
@@ -2018,44 +2078,8 @@ pub fn altitude_band(altitude: f64) -> (String, i64) {
         }
     }
     (
-        ({
-            let __tup = __data_ALTITUDE_BANDS();
-            match (-1 as i64) {
-                0 => __tup.0.clone(),
-                1 => __tup.1.clone(),
-                2 => __tup.2.clone(),
-                3 => __tup.3.clone(),
-                4 => __tup.4.clone(),
-                5 => __tup.5.clone(),
-                -6 => __tup.0.clone(),
-                -5 => __tup.1.clone(),
-                -4 => __tup.2.clone(),
-                -3 => __tup.3.clone(),
-                -2 => __tup.4.clone(),
-                -1 => __tup.5.clone(),
-                _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
-            }
-        })
-        .1,
-        ({
-            let __tup = __data_ALTITUDE_BANDS();
-            match (-1 as i64) {
-                0 => __tup.0.clone(),
-                1 => __tup.1.clone(),
-                2 => __tup.2.clone(),
-                3 => __tup.3.clone(),
-                4 => __tup.4.clone(),
-                5 => __tup.5.clone(),
-                -6 => __tup.0.clone(),
-                -5 => __tup.1.clone(),
-                -4 => __tup.2.clone(),
-                -3 => __tup.3.clone(),
-                -2 => __tup.4.clone(),
-                -1 => __tup.5.clone(),
-                _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
-            }
-        })
-        .2,
+        ((__data_ALTITUDE_BANDS()).5).1,
+        ((__data_ALTITUDE_BANDS()).5).2,
     )
 }
 
@@ -2077,39 +2101,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _TRANSIENT_EXCEPTION_NAMES: HashSet<String> = std::collections::HashSet::from([
-            "ConnectionTerminated".to_string(),
-            "ProtocolError".to_string(),
-            "ConnectError".to_string(),
-            "ConnectTimeout".to_string(),
-            "ReadError".to_string(),
-            "ReadTimeout".to_string(),
-            "WriteError".to_string(),
-            "WriteTimeout".to_string(),
-            "PoolTimeout".to_string(),
-            "RemoteProtocolError".to_string(),
-            "LocalProtocolError".to_string(),
-            "ConnectionResetError".to_string(),
-            "ConnectionAbortedError".to_string(),
-            "BrokenPipeError".to_string(),
-            "ConnectionError".to_string(),
-            "TimeoutError".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

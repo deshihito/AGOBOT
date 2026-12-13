@@ -816,6 +816,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -1602,8 +1605,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1714,17 +1717,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1875,12 +1878,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -10261,11 +10264,12 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_safety_money.py:33:0)
+pub use crate::core::general::items::cog::ItemsCog;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog, TradeModal (tests/test_safety_money.py:34:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog, status_embed (tests/test_safety_money.py:35:0)
+pub use crate::core::general::money_panel::cog::status_embed;
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog (tests/test_safety_money.py:35:0)
 
 // UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): PayConfirmView, PayModal (tests/test_safety_money.py:36:0)
 
@@ -10535,7 +10539,73 @@ pub fn _button(view: crate::core::general::panel::PayConfirmView, label: String)
     );
 }
 
-// UNIMPLEMENTED: function `_panel_cog` has unannotated parameter(s): tmp (tests/test_safety_money.py:145:0)
+pub fn _panel_cog(
+    tmp: String,
+    wallet: _FakeWallet,
+    prison_store: Option<crate::core::game::hub::prison::PrisonStore>,
+) -> (
+    crate::cogs::general::MoneyPanelCog,
+    crate::core::general::items::items::ItemStore,
+) {
+    let mut item_store = crate::core::general::items::items::ItemStore::new(
+        std::path::PathBuf::from(tmp).join("items.json"),
+        { None },
+        20,
+        60.0,
+    );
+    let mut cogs = serde_json::Value::Object(
+        vec![
+            (
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            ),
+            (
+                ("ItemsCog").to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "store".to_string(),
+                        serde_json::to_value(&(item_store)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if prison_store.is_some() {
+        cogs["CirculationCog"] = serde_json::to_value(
+            &(__XlateNamespace::new(vec![(
+                "prison_store".to_string(),
+                serde_json::to_value(&(prison_store.clone().unwrap())).unwrap(),
+            )])),
+        )
+        .unwrap();
+    }
+    let mut bot = _FakeBot::new(cogs, serde_json::Value::Null);
+    let mut cog = MoneyPanelCog::new(
+        bot,
+        |uid| match &(wallet.balances) {
+            Some(__xlate_dict) => {
+                __get_or(&__xlate_dict, uid, serde_json::to_value(&(10)).unwrap())
+            }
+            None => __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'get'".to_string(),
+            ),
+        },
+        crate::core::general::money_panel::starter::StarterStore::new(
+            std::path::PathBuf::from(tmp).join("starter.json"),
+            20,
+            60.0,
+        ),
+        crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(
+            std::path::PathBuf::from(tmp).join("daily.json"),
+        )),
+        (),
+    );
+    (cog, item_store)
+}
 
 pub struct ClaimStarterSafetyTest {
     pub __base: __XlateTestCase,
@@ -10756,7 +10826,7 @@ impl MoneyPanelPrisonDisplayTest {
     }
     pub fn test_status_embed_omits_prison_keeps_balance(&mut self) {
         let mut embed = status_embed(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("balance").to_string(),
@@ -10777,7 +10847,7 @@ impl MoneyPanelPrisonDisplayTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             false,
         );
         let mut field_names = embed
@@ -11753,7 +11823,7 @@ impl FlushBeforeWalletTest {
     pub fn test_item_sell_flushes_before_credit(&mut self) {
         let __td_258 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_258.name();
-        let mut events = vec![];
+        let mut events: Vec<String> = Vec::new();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             { None },
@@ -11789,7 +11859,7 @@ impl FlushBeforeWalletTest {
             .unwrap(),
             serde_json::Value::Null,
         );
-        let mut cog = ItemsCog::new(bot, store);
+        let mut cog = ItemsCog::new(bot, Some(store));
         let mut message = __xlate_block_on(cog.execute_sell(1, "scrap".to_string(), 1));
         __xlate_assert_in(
             __XlatePyVal::Str(("売りました").to_string()),
@@ -11797,8 +11867,19 @@ impl FlushBeforeWalletTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (events)
+                    .iter()
+                    .map(|__pyv_260| __XlatePyVal::Str((__pyv_260).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("flush").to_string()),
+                __XlatePyVal::Str(("credit").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut reloaded = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
@@ -11819,7 +11900,7 @@ impl FlushBeforeWalletTest {
     pub fn test_market_sell_flushes_before_credit(&mut self) {
         let __td_261 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_261.name();
-        let mut events = vec![];
+        let mut events: Vec<String> = Vec::new();
         let mut store = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11865,8 +11946,19 @@ impl FlushBeforeWalletTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (events)
+                    .iter()
+                    .map(|__pyv_263| __XlatePyVal::Str((__pyv_263).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("flush").to_string()),
+                __XlatePyVal::Str(("credit").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut reloaded = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
@@ -11932,8 +12024,38 @@ impl TradeModalFiniteTest {
         }
         __errs
     }
-    pub fn _modal<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_modal` has unannotated parameter `side`")
+    pub fn _modal(
+        &mut self,
+        side: String,
+        raw: String,
+    ) -> (crate::cogs::general::TradeModal, __XlateNamespace) {
+        let mut cog = __XlateNamespace::new(vec![
+            (
+                "execute_buy".to_string(),
+                serde_json::to_value(
+                    &({
+                        let __mock = __XlateMock::new("AsyncMock");
+                        __mock.set_return_py(__XlatePyVal::Str(("bought").to_string()));
+                        __mock
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                "execute_sell".to_string(),
+                serde_json::to_value(
+                    &({
+                        let __mock = __XlateMock::new("AsyncMock");
+                        __mock.set_return_py(__XlatePyVal::Str(("sold").to_string()));
+                        __mock
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]);
+        let mut modal = TradeModal(cog, side);
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_safety_money.py:446:8)
+        (modal, cog)
     }
     pub fn test_nan_and_inf_rejected_without_state_change(&mut self) {
         for raw in {
@@ -11957,7 +12079,7 @@ impl TradeModalFiniteTest {
                 let __t = (("buy".to_string(), "sell".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                let __ut_label_264 = vec![
+                let __ut_label_265 = vec![
                     format!(
                         "raw={}",
                         __xlate_py_repr(&__XlatePyVal::Str((raw).to_string()))
@@ -11968,7 +12090,7 @@ impl TradeModalFiniteTest {
                     ),
                 ]
                 .join(", ");
-                let __ut_res_263 = __xlate_catch(|| {
+                let __ut_res_264 = __xlate_catch(|| {
                     let (mut modal, mut cog) = self._modal(side, raw);
                     let mut interaction = _FakeInteraction::new(1);
                     __xlate_block_on(modal.on_submit(interaction));
@@ -11978,26 +12100,26 @@ impl TradeModalFiniteTest {
                             vec![__XlatePyVal::List(
                                 (interaction.response.sent)
                                     .iter()
-                                    .map(|__pyv_275| {
-                                        let __pyt_276 = (__pyv_275);
+                                    .map(|__pyv_276| {
+                                        let __pyt_277 = (__pyv_276);
                                         __XlatePyVal::Tuple(vec![
                                             __XlatePyVal::List(
-                                                (&__pyt_276.0)
+                                                (&__pyt_277.0)
                                                     .iter()
-                                                    .map(|__pyv_277| {
-                                                        __xlate_py_from_json((__pyv_277))
+                                                    .map(|__pyv_278| {
+                                                        __xlate_py_from_json((__pyv_278))
                                                     })
                                                     .collect(),
                                             ),
                                             __XlatePyVal::Dict(
-                                                (&__pyt_276.1)
+                                                (&__pyt_277.1)
                                                     .iter()
-                                                    .map(|(__pyk_278, __pyv_279)| {
+                                                    .map(|(__pyk_279, __pyv_280)| {
                                                         (
                                                             __XlatePyVal::Str(
-                                                                (__pyk_278).to_string(),
+                                                                (__pyk_279).to_string(),
                                                             ),
-                                                            __xlate_py_from_json((__pyv_279)),
+                                                            __xlate_py_from_json((__pyv_280)),
                                                         )
                                                     })
                                                     .collect(),
@@ -12018,7 +12140,7 @@ impl TradeModalFiniteTest {
                             __XlatePyVal::List(
                                 (args)
                                     .iter()
-                                    .map(|__pyv_282| __xlate_py_from_json((__pyv_282)))
+                                    .map(|__pyv_283| __xlate_py_from_json((__pyv_283)))
                                     .collect(),
                             ),
                             __XlatePyVal::Int((0) as i128),
@@ -12032,10 +12154,10 @@ impl TradeModalFiniteTest {
                             __XlatePyVal::Dict(
                                 (kwargs)
                                     .iter()
-                                    .map(|(__pyk_287, __pyv_288)| {
+                                    .map(|(__pyk_288, __pyv_289)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_287).to_string()),
-                                            __xlate_py_from_json((__pyv_288)),
+                                            __XlatePyVal::Str((__pyk_288).to_string()),
+                                            __xlate_py_from_json((__pyv_289)),
                                         )
                                     })
                                     .collect(),
@@ -12054,11 +12176,11 @@ impl TradeModalFiniteTest {
                     cog.get_attr("execute_buy").assert_not_called();
                     cog.get_attr("execute_sell").assert_not_called();
                 });
-                if let Err((__kind, __msg)) = __ut_res_263 {
+                if let Err((__kind, __msg)) = __ut_res_264 {
                     if __kind == "AssertionError" {
                         self.__base
                             .sub_failures
-                            .push((__ut_label_264, __kind, __msg));
+                            .push((__ut_label_265, __kind, __msg));
                     } else {
                         __xlate_raise(&__kind, __msg);
                     }
@@ -12067,7 +12189,7 @@ impl TradeModalFiniteTest {
         }
     }
     pub fn test_finite_value_still_trades(&mut self) {
-        let (mut modal, mut cog) = self._modal("buy", "100");
+        let (mut modal, mut cog) = self._modal("buy".to_string(), "100".to_string());
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
         cog.get_attr("execute_buy").assert_called_once_with(1, 100);
@@ -12117,8 +12239,8 @@ impl ItemBuyRefundFailureTest {
         __errs
     }
     pub fn test_refund_none_reports_critical_and_contact(&mut self) {
-        let __td_289 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_289.name();
+        let __td_290 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_290.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             { None },
@@ -12149,7 +12271,7 @@ impl ItemBuyRefundFailureTest {
             ),
             serde_json::Value::Null,
         );
-        let mut cog = ItemsCog::new(bot, store);
+        let mut cog = ItemsCog::new(bot, Some(store));
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_safety_money.py:492:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -12163,18 +12285,18 @@ impl ItemBuyRefundFailureTest {
                         .map(|line| line.contains(&"返金に失敗")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_292| __XlatePyVal::Bool(*(__pyv_292)))
+                    .map(|__pyv_293| __XlatePyVal::Bool(*(__pyv_293)))
                     .collect(),
                 )],
             ),
             self.__base.long_message,
             None,
         );
-        __td_289.exit();
+        __td_290.exit();
     }
     pub fn test_refund_success_keeps_original_error(&mut self) {
-        let __td_293 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_293.name();
+        let __td_294 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_294.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             { None },
@@ -12200,13 +12322,13 @@ impl ItemBuyRefundFailureTest {
             ),
             serde_json::Value::Null,
         );
-        let mut cog = ItemsCog::new(bot, store);
+        let mut cog = ItemsCog::new(bot, Some(store));
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_safety_money.py:513:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        __td_293.exit();
+        __td_294.exit();
     }
 }
 

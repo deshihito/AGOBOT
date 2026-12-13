@@ -1082,6 +1082,28 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2610,7 +2632,38 @@ pub fn strength(r: String, revolution: bool) -> i64 {
     if r.as_str() == JOKER {
         return 100;
     }
-    let mut i = ORDER.index(r);
+    let mut i = {
+        let __v = r;
+        if ORDER.0 == __v {
+            0
+        } else if ORDER.1 == __v {
+            1
+        } else if ORDER.2 == __v {
+            2
+        } else if ORDER.3 == __v {
+            3
+        } else if ORDER.4 == __v {
+            4
+        } else if ORDER.5 == __v {
+            5
+        } else if ORDER.6 == __v {
+            6
+        } else if ORDER.7 == __v {
+            7
+        } else if ORDER.8 == __v {
+            8
+        } else if ORDER.9 == __v {
+            9
+        } else if ORDER.10 == __v {
+            10
+        } else if ORDER.11 == __v {
+            11
+        } else if ORDER.12 == __v {
+            12
+        } else {
+            __xlate_raise("ValueError", "tuple.index(x): x not in tuple".to_string())
+        }
+    };
     if revolution {
         ((ORDER).len() as i64) - 1 - i
     } else {
@@ -2669,7 +2722,126 @@ pub fn card_label(card: String) -> String {
 
 // UNIMPLEMENTED: function `label` has unannotated parameter(s): play (core/game/daifugo/cog.py:80:0)
 
-// UNIMPLEMENTED: function `legal_plays` has unannotated parameter(s): table (core/game/daifugo/cog.py:84:0)
+pub fn legal_plays(
+    hand: Vec<Value>,
+    table: Option<Value>,
+    revolution: bool,
+    spade3: bool,
+) -> Vec<Value> {
+    let mut groups = serde_json::Value::Object(vec![].into_iter().collect());
+    for c in sort_hand(hand) {
+        (groups)
+            .as_object_mut()
+            .unwrap()
+            .entry(rank(__str_of(&(c))))
+            .or_insert(serde_json::Value::Array(vec![]))
+            .clone()
+            .push(c.clone());
+    }
+    let mut plays = vec![];
+    for (r, cards) in groups.as_object().unwrap().iter() {
+        let mut sizes = if r == JOKER {
+            vec![1]
+        } else {
+            (1..__len(&cards) + 1).collect::<Vec<i64>>()
+        };
+        for n in sizes {
+            plays.push(
+                {
+                    let __v = (__xlate_slice_value(&cards, None, Some(n as i64), None));
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>(),
+            );
+        }
+    }
+    if (table).as_ref().is_some_and(|__x| __truthy(__x)) {
+        let (mut need, mut top) = (
+            __len(&table.clone().unwrap()),
+            strength(
+                rank(__str_of(
+                    &((table.clone().unwrap())
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()),
+                )),
+                revolution,
+            ),
+        );
+        let mut legal = plays
+            .iter()
+            .filter(|p| {
+                ((**p).len() as i64) == need && strength(rank((**p)[0 as usize]), revolution) > top
+            })
+            .map(|p| (*p).clone())
+            .collect::<Vec<_>>();
+        if spade3
+            && {
+                let __v = (table.clone().unwrap());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .collect::<Vec<_>>()
+                == (JOKER.to_string(),)
+            && plays.contains(&(("S3".to_string(),)))
+            && !legal.contains(&(("S3".to_string(),)))
+        {
+            legal.push(("S3".to_string(),));
+        }
+        plays = legal;
+    }
+    {
+        let __v = plays.clone();
+        let __rev = false;
+        let __kf = |__xlate_elem: _| {
+            let p = __xlate_elem;
+            (
+                ((p).len() as i64),
+                strength(rank(p[0 as usize]), revolution),
+                p,
+            )
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
+    }
+}
 
 pub fn titles(n: i64) -> Vec<Value> {
     if n <= 1 {
@@ -2809,12 +2981,8 @@ impl DaifugoGame {
         __this.auto_ended = false;
         __this
     }
-    pub fn is_bot(&mut self, uid: Option<Value>) -> bool {
-        __xlate_value_compare(
-            "in",
-            &(uid).unwrap_or(serde_json::Value::Null),
-            &serde_json::to_value(&(__data_BOT_IDS())).unwrap(),
-        )
+    pub fn is_bot<__T0>(&mut self, __arg0: __T0) -> bool {
+        todo!("UNIMPLEMENTED: method `is_bot` has unannotated parameter `uid`")
     }
     pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
@@ -2865,7 +3033,7 @@ impl DaifugoGame {
         let mut active = self.active();
         let mut humans = active
             .iter()
-            .filter(|u| !(self.is_bot(Some((**u)))))
+            .filter(|u| !(self.is_bot((**u))))
             .map(|u| (*u).clone())
             .collect::<Vec<_>>();
         if !(!(humans).is_empty()) {
@@ -3052,7 +3220,7 @@ impl Daifugo {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/daifugo/cog.py:360:4)
+    // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/daifugo/cog.py:360:4)
     pub fn counts_text(&self, g: DaifugoGame) -> String {
         ({
             let __v = (g.players);

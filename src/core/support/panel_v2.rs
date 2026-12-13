@@ -2,6 +2,16 @@
 
 use std::collections::HashMap;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -229,8 +239,8 @@ fn __xlate_slice_str(
         .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -341,17 +351,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -502,12 +512,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2654,7 +2664,11 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     for field in embed.clone().unwrap().fields {
         parts.push(format!("**{}**\n{}", field.name, field.value));
     }
-    if embed.clone().unwrap().footer && embed.clone().unwrap().footer.text {
+    if (embed.clone().unwrap().footer)
+        .as_ref()
+        .is_some_and(|__x| __truthy(__x))
+        && embed.clone().unwrap().footer.text
+    {
         parts.push(format!("-# {}", embed.clone().unwrap().footer.text));
     }
     if {
@@ -2662,7 +2676,13 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
             let __v = (getattr(embed.clone().unwrap(), "author", ()).is_some()).clone();
             if __v {
                 {
-                    let _ = (getattr(embed.clone().unwrap().author, "name", ()));
+                    let _ = ({
+                        let __xlate_default = serde_json::to_value(&(())).unwrap();
+                        (embed.clone().unwrap().author)
+                            .as_ref()
+                            .and_then(|__v| __v.get("name").cloned())
+                            .unwrap_or(__xlate_default)
+                    });
                     None
                 }
             } else {
@@ -3124,7 +3144,7 @@ pub fn as_panel_v2(panel: __XlateView) -> PanelLayoutView {
 
 // UNIMPLEMENTED: function `wrap_panel_view` has unannotated parameter(s): view (core/support/panel_v2.py:403:0)
 
-// UNIMPLEMENTED: function `edit_panel_view` has unannotated parameter(s): interaction, view, button (core/support/panel_v2.py:409:0)
+// UNIMPLEMENTED: function `edit_panel_view` has unannotated parameter(s): interaction, button (core/support/panel_v2.py:409:0)
 
 // UNIMPLEMENTED: function `edit_panel_with_files` has unannotated parameter(s): interaction, view (core/support/panel_v2.py:423:0)
 

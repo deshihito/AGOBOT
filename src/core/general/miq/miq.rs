@@ -2812,7 +2812,30 @@ pub const MIQ_RANDOM_POOL: (
     "glass",
 );
 
-// UNIMPLEMENTED: function `miq_resolve_format` has unannotated parameter(s): prefs_or_format (core/general/miq/miq.py:59:0)
+pub fn miq_resolve_format(prefs_or_format: &Value) -> String {
+    let mut fmt = if (prefs_or_format.is_object()) {
+        __get(&prefs_or_format, "format")
+    } else {
+        prefs_or_format
+    };
+    if __xlate_value_compare(
+        "==",
+        &(fmt).clone(),
+        &serde_json::to_value(&("random")).unwrap(),
+    ) {
+        return random.choice(MIQ_RANDOM_POOL);
+    }
+    if __xlate_value_compare("in", &(fmt).clone(), &__data_MIQ_FORMATS())
+        && __xlate_value_compare(
+            "!=",
+            &(fmt).clone(),
+            &serde_json::to_value(&("random")).unwrap(),
+        )
+    {
+        return fmt;
+    }
+    "quote".to_string()
+}
 
 pub fn _miq_repo_root() -> PathBuf {
     _shared_repo_root()
@@ -3014,13 +3037,15 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     } {
         if !(entry.is_file())
-            || !(".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()).contains(
-                &entry
+            || !{
+                let __in_lhs = entry
                     .extension()
                     .map(|__s| format!(".{}", __s.to_string_lossy()))
                     .unwrap_or_default()
-                    .to_lowercase(),
-            )
+                    .to_lowercase();
+                let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+            }
         {
             continue;
         }
@@ -3492,8 +3517,19 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
     }
     {
         let __k = path;
-        let __v = cmap;
-        __global__MIQ_FONT_CMAP_CACHE().lock().unwrap()[__k as usize] = __v;
+        let __v = serde_json::to_value(&(cmap)).unwrap();
+        if let Some(__m) = __global__MIQ_FONT_CMAP_CACHE()
+            .lock()
+            .unwrap()
+            .as_object_mut()
+        {
+            __m.insert(__k.to_string(), __v);
+        } else {
+            __xlate_raise(
+                "TypeError",
+                "object does not support item assignment".to_string(),
+            );
+        }
     }
     {
         let _ = (cmap);
@@ -3522,7 +3558,11 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
         i += 1;
         while i < n {
             let mut o = __xlate_ord(&__xlate_str_index(&text, i as i64));
-            if (65039, 65038).contains(&o) || {
+            if {
+                let __in_lhs = o;
+                let __in_t = (65039, 65038);
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } || {
                 let __cmp_27 = o;
                 (127995 <= __cmp_27) && (__cmp_27 <= 127999)
             } {
@@ -3556,11 +3596,17 @@ pub fn _miq_unit_bases(unit: String) -> String {
         .chars()
         .map(|__c| __c.to_string())
         .filter(|ch| {
-            !(65039, 65038, 8205, 8419).contains(&__xlate_ord(&ch))
-                && !({
-                    let __cmp_28 = __xlate_ord(&ch);
-                    (127995 <= __cmp_28) && (__cmp_28 <= 127999)
-                })
+            !{
+                let __in_lhs = __xlate_ord(&ch);
+                let __in_t = (65039, 65038, 8205, 8419);
+                __in_t.0 == __in_lhs
+                    || __in_t.1 == __in_lhs
+                    || __in_t.2 == __in_lhs
+                    || __in_t.3 == __in_lhs
+            } && !({
+                let __cmp_28 = __xlate_ord(&ch);
+                (127995 <= __cmp_28) && (__cmp_28 <= 127999)
+            })
         })
         .map(|ch| ch))
     .collect::<Vec<_>>()
@@ -3835,7 +3881,11 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
             out.push(ch);
         } else if ch == "\t" || o < 32 {
             out.push((" ").to_string());
-        } else if (8203, 65279).contains(&o) {
+        } else if {
+            let __in_lhs = o;
+            let __in_t = (8203, 65279);
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+        } {
             continue;
         } else {
             out.push(ch);
@@ -4057,7 +4107,11 @@ pub fn render_miq_frames(
     }
     let mut out = vec![];
     for frame in frames {
-        if ("RGBA".to_string(), "LA".to_string(), "P".to_string()).contains(&frame.mode) {
+        if {
+            let __in_lhs = frame.mode;
+            let __in_t = ("RGBA".to_string(), "LA".to_string(), "P".to_string());
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+        } {
             let mut rgba = frame.convert("RGBA");
             let mut av =
                 todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");

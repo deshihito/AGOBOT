@@ -8,6 +8,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -179,8 +181,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -291,17 +293,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -452,12 +454,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9308,7 +9310,26 @@ impl FakeKV {
     }
 }
 
-// UNIMPLEMENTED: function `_gc_cog` has unannotated parameter(s): channels (tests/test_support_worldbox_link.py:169:0)
+pub fn _gc_cog(channels: (i64)) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "active_channels".to_string(),
+            serde_json::to_value(
+                &({
+                    let __t = (channels);
+                    vec![__t.0.clone()].into_iter()
+                }
+                .copied()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap(),
+        ),
+        (
+            "save_channels".to_string(),
+            serde_json::to_value(&(__XlateMock::new("MagicMock"))).unwrap(),
+        ),
+    ])
+}
 
 // UNIMPLEMENTED: function `_guild` has unannotated parameter(s): channel_ids (tests/test_support_worldbox_link.py:173:0)
 
@@ -9501,8 +9522,34 @@ impl ViewTest {
         }
         __errs
     }
-    pub fn _view<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_view` has unannotated parameter `settings`")
+    pub fn _view(
+        &mut self,
+        settings: &Value,
+        nations: &Value,
+        gc_channels: (i64),
+    ) -> (
+        crate::core::support::worldbox::link_panel::WorldBoxLinkSettingsView,
+        FakeKV,
+        __XlateNamespace,
+    ) {
+        let mut gc = _gc_cog(gc_channels);
+        let mut guild = _guild((222222222222222222, 444444444444444444));
+        let mut cog = __XlateNamespace::new(vec![(
+            "bot".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)])),
+            )
+            .unwrap(),
+        )]);
+        let mut settings_store = FakeKV::new(settings.clone());
+        let mut nations_store = FakeKV::new(nations.clone());
+        let mut view = crate::core::support::worldbox::link_panel::WorldBoxLinkSettingsView::new(
+            cog,
+            guild,
+            settings_store,
+            nations_store,
+        );
+        (view, settings_store, guild)
     }
     pub async fn test_load_state_reads_game_written_record(&mut self) {
         let mut record = serde_json::to_string(&serde_json::Value::Object(
@@ -9530,7 +9577,7 @@ impl ViewTest {
                     .into_iter()
                     .collect(),
             ),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("nations").to_string(),
                     serde_json::to_value(
@@ -9557,8 +9604,11 @@ impl ViewTest {
                 )]
                 .into_iter()
                 .collect(),
-            ),
-            (),
+            )),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         );
         (view.load_state()).await;
         __xlate_assert_eq(
@@ -9600,7 +9650,17 @@ impl ViewTest {
         );
     }
     pub async fn test_channel_select_saves_channel_record(&mut self) {
-        let (mut view, mut store, mut guild) = self._view((), (), ());
+        let (mut view, mut store, mut guild) = self._view(
+            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+        );
         (view.load_state()).await;
         let mut select = view
             .clone()
@@ -9656,7 +9716,15 @@ impl ViewTest {
         );
     }
     pub async fn test_use_global_saves_global_record(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view((), (), (444444444444444444,));
+        let (mut view, mut store, mut _guild_obj) = self._view(
+            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            &(serde_json::to_value(&((serde_json::to_value(&(444444444444444444)).unwrap(),)))
+                .unwrap()),
+        );
         (view.load_state()).await;
         (view.on_use_global(_interaction(true))).await;
         __xlate_assert_eq(
@@ -9681,7 +9749,17 @@ impl ViewTest {
         );
     }
     pub async fn test_use_global_unavailable_without_globalchat_channel(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view((), (), ());
+        let (mut view, mut store, mut _guild_obj) = self._view(
+            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+        );
         (view.load_state()).await;
         let mut button = view
             .clone()
@@ -9741,8 +9819,14 @@ impl ViewTest {
                     .into_iter()
                     .collect(),
             ),
-            (),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         );
         (view.load_state()).await;
         (view.on_unlink(_interaction(true))).await;
@@ -9768,7 +9852,17 @@ impl ViewTest {
         );
     }
     pub async fn test_save_requires_manage_permission(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view((), (), ());
+        let (mut view, mut store, mut _guild_obj) = self._view(
+            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+        );
         (view.load_state()).await;
         let mut interaction = _interaction(false);
         (view.save_link(

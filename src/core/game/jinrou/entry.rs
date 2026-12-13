@@ -1280,8 +1280,8 @@ pub use crate::core::game::jinrou::common::RATINGS_TABLE;
 
 pub use crate::core::game::jinrou::game::JinrouGame;
 
+pub use crate::core::game::jinrou::gameloop::restore_jinrou_sessions;
 pub use crate::core::game::jinrou::gameloop::GameLoopMixin;
-// UNIMPLEMENTED: project import `core.game.jinrou.gameloop` has unresolved symbol(s): restore_jinrou_sessions (core/game/jinrou/entry.py:22:0)
 
 // UNIMPLEMENTED: project import `core.game.jinrou.helpers` has unresolved symbol(s): _guide_role_lookup, _get_display_role, _check_and_reveal_ura_yakushoku (core/game/jinrou/entry.py:23:0)
 

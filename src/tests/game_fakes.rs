@@ -5405,7 +5405,66 @@ impl FakeMessage {
     }
 }
 
-// UNIMPLEMENTED: function `_view_texts` has unannotated parameter(s): view (tests/game_fakes.py:80:0)
+pub fn _view_texts(view: Option<Value>) -> Vec<String> {
+    if view.is_none() {
+        return Vec::<String>::new();
+    }
+    let mut texts = vec![];
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Vec<String>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                for item in view.clone().unwrap().walk_children() {
+                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                        texts.push(item.content || !("").is_empty());
+                    }
+                }
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<String>> {
+                                return Some(Vec::<String>::new());
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    texts
+}
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRole {}
@@ -5513,7 +5572,7 @@ impl FakeMember {
             guild_permissions: __XlatePermissions::new(0),
         };
         __this.id = Some(user_id);
-        let __chain_0 = {
+        let __chain_4 = {
             let __v = (name).clone();
             if __truthy(&(__v)) {
                 __v
@@ -5521,11 +5580,11 @@ impl FakeMember {
                 serde_json::to_value(&(format!("P{}", __str_of(&user_id)))).unwrap()
             }
         };
-        let __chain_1 = __chain_0.clone();
-        __this.name = __chain_1.clone();
-        let __chain_2 = __chain_0.clone();
-        __this.display_name = __chain_2.clone();
-        __this.global_name = __chain_0.clone();
+        let __chain_5 = __chain_4.clone();
+        __this.name = __chain_5.clone();
+        let __chain_6 = __chain_4.clone();
+        __this.display_name = __chain_6.clone();
+        __this.global_name = __chain_4.clone();
         __this.mention = format!("<@{}>", __str_of(&user_id));
         __this.bot = false;
         __this.guild = Some(guild);

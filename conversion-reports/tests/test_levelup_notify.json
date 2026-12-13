@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 648,
- "full": 569,
- "partial": 47,
+ "total": 666,
+ "full": 582,
+ "partial": 52,
  "unsupported": [
   {
    "src": "tests/test_levelup_notify.py:23:0",
@@ -31,10 +31,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "tests/test_levelup_notify.py:115:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_notify` has unannotated parameter `store`"
+   "src": "tests/test_levelup_notify.py:118:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_levelup_notify.py:125:8",
@@ -112,13 +112,13 @@
    "src": "tests/test_levelup_notify.py:202:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
-   "reason": "method `_panel` has unannotated parameter `store`"
+   "reason": "method `_panel` has unannotated parameter `settings`"
   },
   {
-   "src": "tests/test_levelup_notify.py:209:4",
-   "node": "Function",
+   "src": "tests/test_levelup_notify.py:210:15",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "method `_patched_store` has unannotated parameter `store`"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_levelup_notify.py:223:8",
@@ -198,194 +198,5 @@
    "rule": null,
    "reason": "unknown function `LevelUpResetChannelButton` (no rule; not defined in this module)"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_levelup_notify.py:15:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:33:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:40:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `ensure_loaded` inferred as `()`"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:53:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `fake_channel` inferred from same-module call sites/defaults: cid: i64, view: bool, send: bool, attach: bool"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:53:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `fake_channel` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:54:12",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:60:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:68:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `fake_guild` inferred from same-module call sites/defaults: channels: Option<HashMap<i64, __XlateNamespace>>"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:68:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `fake_guild` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:70:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:72:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:77:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `fake_user` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:78:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:81:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `store_with` inferred from same-module call sites/defaults: raw: Value"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:81:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `store_with` inferred as `FakeStore`"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:110:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_cog` inferred as `LevelUpMixin`"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:111:14",
-   "node": "Call",
-   "rule": "py-class-new",
-   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:112:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:132:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:141:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:158:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:168:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:183:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `fake_panel_interaction` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:184:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:187:13",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:189:30",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:191:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:195:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:219:40",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:230:39",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

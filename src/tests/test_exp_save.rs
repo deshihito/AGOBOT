@@ -6604,7 +6604,15 @@ impl _FakeGuild {
     }
 }
 
-// UNIMPLEMENTED: function `_make_cog` has unannotated parameter(s): guilds (tests/test_exp_save.py:49:0)
+pub fn _make_cog(guilds: Vec<_FakeGuild>) -> crate::cogs::general::GeneralCog {
+    let mut cog = GeneralCog(__XlateNamespace::new(vec![(
+        "guilds".to_string(),
+        serde_json::to_value(&(guilds.iter().cloned().collect::<Vec<_>>())).unwrap(),
+    )]));
+    cog._notify_level_rewards = __XlateMock::new("AsyncMock");
+    cog._spawn = |coro| coro.close();
+    cog
+}
 
 pub struct ExpVcTickSaveTests {
     pub __base: __XlateTestCase,
@@ -6726,8 +6734,15 @@ impl ExpVcTickSaveTests {
         }
         __errs
     }
-    pub async fn _run_tick<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_run_tick` has unannotated parameter `data`")
+    pub async fn _run_tick(&mut self, data: &Value, guild: _FakeGuild) -> __XlateMock {
+        let mut cog = _make_cog(vec![guild]);
+        let mut save = {
+            let __mock = __XlateMock::new("AsyncMock");
+            __mock.set_return_py(__XlatePyVal::Bool((true)));
+            __mock
+        };
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_exp_save.py:60:8)
+        save
     }
     pub async fn test_tick_without_grant_does_not_save(&mut self) {
         let mut now = std::time::SystemTime::now()
@@ -6770,7 +6785,7 @@ impl ExpVcTickSaveTests {
             )
             .unwrap(),
         );
-        let mut save = (self._run_tick(data, guild)).await;
+        let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_not_awaited();
         __xlate_assert_cmp(
             __xlate_py_subscript(
@@ -6839,7 +6854,7 @@ impl ExpVcTickSaveTests {
             )
             .unwrap(),
         );
-        let mut save = (self._run_tick(data, guild)).await;
+        let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -6869,7 +6884,7 @@ impl ExpVcTickSaveTests {
             1,
             serde_json::to_value(&(vec![_FakeChannel::new(serde_json::Value::Null)])).unwrap(),
         );
-        let mut save = (self._run_tick(data, guild)).await;
+        let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_not_awaited();
     }
     pub async fn test_tick_clears_stale_measurement_and_saves(&mut self) {
@@ -6898,7 +6913,7 @@ impl ExpVcTickSaveTests {
             1,
             serde_json::to_value(&(vec![_FakeChannel::new(serde_json::Value::Null)])).unwrap(),
         );
-        let mut save = (self._run_tick(data, guild)).await;
+        let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7040,14 +7055,43 @@ impl ExpVoiceStateSaveTests {
         }
         __errs
     }
-    pub async fn _run_update<__T0, __T1, __T2, __T3>(
+    pub async fn _run_update(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `_run_update` has unannotated parameter `data`")
+        data: &Value,
+        user_id: i64,
+        before_ch: Option<__XlateObject>,
+        after_ch: Option<__XlateObject>,
+    ) -> __XlateMock {
+        let mut cog = _make_cog(());
+        let mut save = {
+            let __mock = __XlateMock::new("AsyncMock");
+            __mock.set_return_py(__XlatePyVal::Bool((true)));
+            __mock
+        };
+        let mut member = __XlateNamespace::new(vec![
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+            (
+                "guild".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+        ]);
+        let mut before = __XlateNamespace::new(vec![(
+            "channel".to_string(),
+            serde_json::to_value(&(before_ch)).unwrap(),
+        )]);
+        let mut after = __XlateNamespace::new(vec![(
+            "channel".to_string(),
+            serde_json::to_value(&(after_ch)).unwrap(),
+        )]);
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_exp_save.py:123:8)
+        save
     }
     pub async fn test_join_saves_measurement_start(&mut self) {
         let mut user = _user(HashMap::new());
@@ -7064,7 +7108,7 @@ impl ExpVoiceStateSaveTests {
             .into_iter()
             .collect(),
         );
-        let mut save = (self._run_update(data, 42, (), __XlateObject::new())).await;
+        let mut save = (self._run_update(&(data), 42, { None }, Some(__XlateObject::new()))).await;
         (save).assert_awaited_once();
         __xlate_assert_cmp(
             __xlate_py_subscript(
@@ -7105,7 +7149,7 @@ impl ExpVoiceStateSaveTests {
             .into_iter()
             .collect(),
         );
-        let mut save = (self._run_update(data, 42, __XlateObject::new(), ())).await;
+        let mut save = (self._run_update(&(data), 42, Some(__XlateObject::new()), { None })).await;
         (save).assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7148,7 +7192,7 @@ impl ExpVoiceStateSaveTests {
             .into_iter()
             .collect(),
         );
-        let mut save = (self._run_update(data, 42, __XlateObject::new(), ())).await;
+        let mut save = (self._run_update(&(data), 42, Some(__XlateObject::new()), { None })).await;
         (save).assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7184,7 +7228,7 @@ impl ExpVoiceStateSaveTests {
             .into_iter()
             .collect(),
         );
-        let mut save = (self._run_update(data, 42, __XlateObject::new(), ())).await;
+        let mut save = (self._run_update(&(data), 42, Some(__XlateObject::new()), { None })).await;
         (save).assert_not_awaited();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7249,8 +7293,40 @@ impl StoreFetchGuildSettingsTests {
         }
         __errs
     }
-    pub fn _make_store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_make_store` has unannotated parameter `data`")
+    pub fn _make_store(
+        &mut self,
+        data: &Value,
+    ) -> crate::core::support::guild_settings::GuildSettings {
+        let mut tmp = __XlateTempDir::new(None, None, None, false, true);
+        {
+            let __cleanup_recv = (tmp).clone();
+            self.__base
+                .cleanups
+                .push(__XlateCleanup::Closure(Box::new(move || {
+                    __cleanup_recv.cleanup();
+                })));
+        };
+        let mut store =
+            crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+                "guild_settings".to_string(),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                serde_json::to_value(
+                    &(std::path::PathBuf::from(&tmp.name())
+                        .join(&"kv.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                )
+                .unwrap(),
+                10.0,
+                5.0,
+                60.0,
+                (if (false) { 1.0 } else { 0.0 }),
+            )));
+        store._data = (data.clone()).clone();
+        store
     }
     pub fn test_top_level_exp_entry_is_returned(&mut self) {
         let mut legacy = serde_json::Value::Object(
@@ -7280,31 +7356,75 @@ impl StoreFetchGuildSettingsTests {
             .into_iter()
             .collect(),
         );
-        let mut store = self._make_store(serde_json::Value::Object(
-            vec![(("exp").to_string(), (legacy).clone())]
-                .into_iter()
-                .collect(),
-        ));
+        let mut store = self._make_store(
+            &(serde_json::Value::Object(
+                vec![(("exp").to_string(), (legacy).clone())]
+                    .into_iter()
+                    .collect(),
+            )),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_per_guild_exp_sections_are_aggregated(&mut self) {
-        let mut store = self._make_store(serde_json::Value::Object(
-            vec![
-                (
-                    ("1").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (
+        let mut store = self._make_store(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("1").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("exp").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![(
+                                            ("42").to_string(),
+                                            (serde_json::Value::Object(
+                                                vec![(
+                                                    ("chat_exp").to_string(),
+                                                    serde_json::to_value(&(5)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ))
+                                            .clone(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ),
+                                (
+                                    ("auth").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![(
+                                            ("role_id").to_string(),
+                                            serde_json::to_value(&(1)).unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("2").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
                                 ("exp").to_string(),
                                 (serde_json::Value::Object(
                                     vec![(
-                                        ("42").to_string(),
+                                        ("7").to_string(),
                                         (serde_json::Value::Object(
                                             vec![(
                                                 ("chat_exp").to_string(),
-                                                serde_json::to_value(&(5)).unwrap(),
+                                                serde_json::to_value(&(9)).unwrap(),
                                             )]
                                             .into_iter()
                                             .collect(),
@@ -7315,111 +7435,77 @@ impl StoreFetchGuildSettingsTests {
                                     .collect(),
                                 ))
                                 .clone(),
-                            ),
-                            (
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("3").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
                                 ("auth").to_string(),
                                 (serde_json::Value::Object(
                                     vec![(
                                         ("role_id").to_string(),
-                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(2)).unwrap(),
                                     )]
                                     .into_iter()
                                     .collect(),
                                 ))
                                 .clone(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-                (
-                    ("2").to_string(),
-                    (serde_json::Value::Object(
-                        vec![(
-                            ("exp").to_string(),
-                            (serde_json::Value::Object(
-                                vec![(
-                                    ("7").to_string(),
-                                    (serde_json::Value::Object(
-                                        vec![(
-                                            ("chat_exp").to_string(),
-                                            serde_json::to_value(&(9)).unwrap(),
-                                        )]
-                                        .into_iter()
-                                        .collect(),
-                                    ))
-                                    .clone(),
-                                )]
-                                .into_iter()
-                                .collect(),
-                            ))
-                            .clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-                (
-                    ("3").to_string(),
-                    (serde_json::Value::Object(
-                        vec![(
-                            ("auth").to_string(),
-                            (serde_json::Value::Object(
-                                vec![(
-                                    ("role_id").to_string(),
-                                    serde_json::to_value(&(2)).unwrap(),
-                                )]
-                                .into_iter()
-                                .collect(),
-                            ))
-                            .clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut result = crate::core::general::exp::exp::_store_fetch(store, "exp".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_no_legacy_data_returns_none_without_warning(&mut self) {
-        let mut store = self._make_store(serde_json::Value::Object(
-            vec![(
-                ("1").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("auth").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(("role_id").to_string(), serde_json::to_value(&(1)).unwrap())]
+        let mut store = self._make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("1").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("auth").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("role_id").to_string(),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                )]
                                 .into_iter()
                                 .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope (tests/test_exp_save.py:209:8)
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_empty_store_returns_none_without_warning(&mut self) {
-        let mut store = self._make_store(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut store =
+            self._make_store(&(serde_json::Value::Object(vec![].into_iter().collect())));
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope (tests/test_exp_save.py:215:8)
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"

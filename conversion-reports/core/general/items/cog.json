@@ -2,9 +2,9 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 731,
- "full": 672,
- "partial": 22,
+ "total": 1104,
+ "full": 1021,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/general/items/cog.py:26:0",
@@ -205,167 +205,142 @@
    "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/items/cog.py:430:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/general/items/cog.py:478:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/general/items/cog.py:513:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/general/items/cog.py:526:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/general/items/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/items/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/items/cog.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/items/cog.py:19:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/items/cog.py:21:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/general/items/cog.py:22:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/general/items/cog.py:39:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/general/items/cog.py:69:12",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/items/cog.py:70:12",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/items/cog.py:76:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/items/cog.py:78:37",
+   "src": "core/general/items/cog.py:443:26",
    "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/items/cog.py:88:10",
+   "src": "core/general/items/cog.py:443:26",
    "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
+   "rule": null,
+   "reason": "method `_change_balance` has no rule"
   },
   {
-   "src": "core/general/items/cog.py:89:20",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "src": "core/general/items/cog.py:448:12",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (held) escape into enclosing scope"
   },
   {
-   "src": "core/general/items/cog.py:95:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
+   "src": "core/general/items/cog.py:466:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/general/items/cog.py:107:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/items/cog.py:150:16",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/items/cog.py:156:16",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/items/cog.py:244:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/items/cog.py:251:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/items/cog.py:319:16",
+   "src": "core/general/items/cog.py:490:12",
    "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
+   "rule": null,
+   "reason": "method `remove` has no rule"
   },
   {
-   "src": "core/general/items/cog.py:335:16",
+   "src": "core/general/items/cog.py:494:12",
    "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
+   "rule": null,
+   "reason": "method `flush` has no rule"
   },
   {
-   "src": "core/general/items/cog.py:389:12",
+   "src": "core/general/items/cog.py:495:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/items/cog.py:495:27",
    "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
+   "rule": null,
+   "reason": "method `_change_balance` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:497:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:500:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `count` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:502:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/items/cog.py:517:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `use_item` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:530:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open_boxes` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:531:24",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
+   "src": "core/general/items/cog.py:535:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/items/cog.py:535:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_change_balance` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:537:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rollback_open` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:540:41",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
+   "src": "core/general/items/cog.py:543:41",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
+   "src": "core/general/items/cog.py:543:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/items/cog.py:544:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/items/cog.py:546:29",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/items/cog.py:547:34",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

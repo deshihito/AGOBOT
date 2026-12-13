@@ -2,34 +2,10 @@
  "source": "core/game/rta/events.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 7,
- "partial": 12,
+ "total": 142,
+ "full": 95,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/game/rta/events.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `socket` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/events.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `struct` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/events.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `concurrent.futures` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/events.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `statistics` has no Rust mapping"
-  },
   {
    "src": "core/game/rta/events.py:16:0",
    "node": "Import",
@@ -82,13 +58,139 @@
    "src": "core/game/rta/events.py:82:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_record_ranks` has unannotated parameter(s): gid, kind, elapsed, bump_message_id"
+   "reason": "function `_record_ranks` has unannotated parameter(s): kind, bump_message_id"
   },
   {
-   "src": "core/game/rta/events.py:150:4",
+   "src": "core/game/rta/events.py:164:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:164:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:164:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:164:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `limit` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:164:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:164:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_call` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:167:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:167:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:167:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:167:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `limit` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:167:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:167:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_call` has no rule"
+  },
+  {
+   "src": "core/game/rta/events.py:172:12",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_combined_ranks_fallback` has unannotated parameter(s): gid, elapsed"
+   "reason": "function `per_user` has unannotated parameter(s): rows, pick"
+  },
+  {
+   "src": "core/game/rta/events.py:184:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `per_user` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/rta/events.py:184:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `per_user` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/rta/events.py:186:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `per_user` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/rta/events.py:186:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `per_user` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/rta/events.py:188:12",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `count_global` has unannotated parameter(s): slowest"
+  },
+  {
+   "src": "core/game/rta/events.py:210:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/rta/events.py:210:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `count_global` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/rta/events.py:211:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/rta/events.py:211:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `count_global` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/rta/events.py:226:4",
@@ -96,86 +198,5 @@
    "rule": "py-fn-def",
    "reason": "function `_record_rta_event` has unannotated parameter(s): message, kind, user_id, event_at"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/rta/events.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/events.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/events.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/events.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/events.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/events.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/events.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/rta/events.py:12:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/rta/events.py:13:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/rta/events.py:14:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/rta/events.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/game/rta/events.py:23:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

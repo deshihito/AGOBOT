@@ -2431,9 +2431,23 @@ impl LifecycleMixin {
         }
     }
     // UNIMPLEMENTED: function `_check_mokumoku_reveal` has unannotated parameter(s): game, dead_id (core/game/jinrou/lifecycle.py:274:4)
-    // UNIMPLEMENTED: function `force_end` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:294:4)
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:351:4)
-    // UNIMPLEMENTED: function `open_setup` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:356:4)
+    // UNIMPLEMENTED: return type of `force_end` cannot be determined uniquely from its return statements (core/game/jinrou/lifecycle.py:294:4)
+    pub async fn start_recruit(&self, interaction: FakeInteraction, mode: String) {
+        (self.open_setup(
+            interaction,
+            if {
+                let __in_lhs = mode;
+                let __in_t = ("local".to_string(), "global".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
+                mode
+            } else {
+                "local".to_string()
+            },
+        ))
+        .await;
+    }
+    // UNIMPLEMENTED: return type of `open_setup` cannot be determined uniquely from its return statements (core/game/jinrou/lifecycle.py:356:4)
 }
 
 fn main() {}

@@ -1101,6 +1101,105 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
     let __digits = if __neg { &__int_part[1..] } else { __int_part };
@@ -7224,7 +7323,15 @@ pub fn _cog(sessions: &Value) -> crate::cogs::vc::KaraokeCog {
     cog
 }
 
-// UNIMPLEMENTED: function `_fake_sink` has unannotated parameter(s): user_buffers (tests/test_karaoke.py:93:0)
+pub fn _fake_sink(user_buffers: &Value) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "_lock".to_string(),
+            serde_json::to_value(&(__XlateLock::new())).unwrap(),
+        ),
+        ("user_buffers".to_string(), (user_buffers).clone()),
+    ])
+}
 
 pub struct KaraokeImplDispatchTests {
     pub __base: __XlateTestCase,
@@ -7610,13 +7717,11 @@ impl ScoreTests {
         }
         __errs
     }
-    pub async fn _score<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_score` has unannotated parameter `target_lyrics`")
-    }
+    // UNIMPLEMENTED: return type of `_score` cannot be determined uniquely from its return statements (tests/test_karaoke.py:128:4)
     pub async fn test_perfect_score(&mut self) {
         let mut text = (self._score(
-            "あいうえお",
-            serde_json::Value::Object(
+            "あいうえお".to_string(),
+            &(serde_json::Value::Object(
                 vec![(
                     (11).to_string(),
                     (serde_json::Value::Object(
@@ -7643,7 +7748,7 @@ impl ScoreTests {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7652,8 +7757,8 @@ impl ScoreTests {
     }
     pub async fn test_partial_score_uses_cleaned_text(&mut self) {
         let mut text = (self._score(
-            "あい うえお!",
-            serde_json::Value::Object(
+            ("あい うえお!").to_string(),
+            &(serde_json::Value::Object(
                 vec![(
                     (11).to_string(),
                     (serde_json::Value::Object(
@@ -7677,15 +7782,15 @@ impl ScoreTests {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_low_score_comment(&mut self) {
         let mut text = (self._score(
-            "あいうえおかきくけこ",
-            serde_json::Value::Object(
+            "あいうえおかきくけこ".to_string(),
+            &(serde_json::Value::Object(
                 vec![(
                     (11).to_string(),
                     (serde_json::Value::Object(
@@ -7709,15 +7814,15 @@ impl ScoreTests {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_no_singing_yet(&mut self) {
         let mut text = (self._score(
-            "あいうえお",
-            serde_json::Value::Object(
+            "あいうえお".to_string(),
+            &(serde_json::Value::Object(
                 vec![(
                     (11).to_string(),
                     (serde_json::Value::Object(
@@ -7738,7 +7843,7 @@ impl ScoreTests {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7748,8 +7853,8 @@ impl ScoreTests {
     }
     pub async fn test_users_without_history_are_skipped(&mut self) {
         let mut text = (self._score(
-            "あいうえお",
-            serde_json::Value::Object(
+            "あいうえお".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (
                         (11).to_string(),
@@ -7796,7 +7901,7 @@ impl ScoreTests {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

@@ -1035,25 +1035,24 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
-fn __xlate_monotonic() -> f64 {
-    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
-    START
-        .get_or_init(std::time::Instant::now)
-        .elapsed()
-        .as_secs_f64()
-}
-fn __xlate_time_sleep(secs: f64) {
-    if secs < 0.0 {
-        __xlate_raise(
-            "ValueError",
-            "sleep length must be non-negative".to_string(),
-        );
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
-    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1164,17 +1163,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1325,12 +1324,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1859,6 +1858,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
@@ -4369,9 +4418,25 @@ pub fn bgcut_result_text(meta: &Value) -> String {
 }
 
 pub fn _b64url_encode(raw: Vec<u8>) -> String {
-    __xlate_b64encode(&raw, true)
-        .rstrip(vec![61u8])
-        .decode("ascii")
+    {
+        let __b = &{
+            let __b: &[u8] = &__xlate_b64encode(&raw, true);
+            let __c: &[u8] = &vec![61u8];
+            let __e = __b
+                .iter()
+                .rposition(|__x| !__c.contains(__x))
+                .map(|__i| __i + 1)
+                .unwrap_or(0);
+            __b[..__e].to_vec()
+        };
+        if !__b.is_ascii() {
+            __xlate_raise(
+                "UnicodeDecodeError",
+                "'ascii' codec can't decode byte".to_string(),
+            );
+        }
+        String::from_utf8(__b.to_vec()).unwrap()
+    }
 }
 
 pub fn _b64url_decode(text: String) -> Vec<u8> {
@@ -4479,11 +4544,16 @@ pub fn create_bgcut_token(
     let mut signature = __XlateHash {
         algo: "sha256".to_string(),
         data: Vec::new(),
-        precomputed: Some(__xlate_hmac_digest(
-            "sha256",
-            &key.clone().unwrap(),
-            &signing_input.encode("ascii"),
-        )),
+        precomputed: Some(__xlate_hmac_digest("sha256", &key.clone().unwrap(), &{
+            let __s = &signing_input;
+            if !__s.is_ascii() {
+                __xlate_raise(
+                    "UnicodeEncodeError",
+                    "'ascii' codec can't encode non-ascii character".to_string(),
+                );
+            }
+            __s.as_bytes().to_vec()
+        })),
     }
     .digest();
     Some((
@@ -4514,16 +4584,20 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
     let mut expected = __XlateHash {
         algo: "sha256".to_string(),
         data: Vec::new(),
-        precomputed: Some(__xlate_hmac_digest(
-            "sha256",
-            &key.clone().unwrap(),
-            &format!(
+        precomputed: Some(__xlate_hmac_digest("sha256", &key.clone().unwrap(), &{
+            let __s = &format!(
                 "{}.{}",
                 __xlate_index(&parts, 0 as i64),
                 __xlate_index(&parts, 1 as i64)
-            )
-            .encode("ascii"),
-        )),
+            );
+            if !__s.is_ascii() {
+                __xlate_raise(
+                    "UnicodeEncodeError",
+                    "'ascii' codec can't encode non-ascii character".to_string(),
+                );
+            }
+            __s.as_bytes().to_vec()
+        })),
     }
     .digest();
     let mut given: Vec<u8> = Vec::new();
@@ -4730,10 +4804,12 @@ pub fn bgcut_result_post_plan(records: &Value, now: f64) -> (Vec<(String, Value)
             continue;
         }
         if now
-            - ((record)
-                .get("created_at")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
-                .clone() as f64)
+            - __xlate_val_to_f64(
+                &(record)
+                    .get("created_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
+                    .clone(),
+            )
             > __data_BG_CUTOUT_RESULT_TTL_SECONDS()
         {
             discards.push(__str_of(&(key.clone())));
@@ -4745,10 +4821,12 @@ pub fn bgcut_result_post_plan(records: &Value, now: f64) -> (Vec<(String, Value)
         });
     }
     posts.sort_by_cached_key(|item| {
-        (((*item).1)
-            .get("created_at")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
-            .clone() as f64)
+        __xlate_val_to_f64(
+            &((*item).1)
+                .get("created_at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
+                .clone(),
+        )
     });
     (posts, discards)
 }
@@ -4928,43 +5006,7 @@ impl BgCutoutMixin {
         Self {}
     }
     // UNIMPLEMENTED: function `_bgcut_start` has unannotated parameter(s): interaction (core/general/bg_cutout.py:269:4)
-    pub async fn _bgcut_choose(
-        &self,
-        interaction: _FakeInteraction,
-        purpose: String,
-        view: BgCutoutStartView,
-    ) {
-        let mut created = create_bgcut_token(
-            interaction.user.id,
-            purpose,
-            interaction.guild_id || (0 != 0),
-            if interaction.channel {
-                interaction.channel.id
-            } else {
-                0
-            },
-            { None },
-            { None },
-        );
-        view.clone().stop();
-        if created.is_none() {
-            crate::core::general::common::__data_logger().warning(&format!(
-                "{}",
-                "背景透過: BOT_API_KEY 未設定のためリンクを発行できません"
-            ));
-            (interaction.response.edit_message()).await;
-            (interaction.followup.send(
-                "リンク発行の基盤（BOT_API_KEY）が未設定のため、この環境では利用できません。",
-            ))
-            .await;
-            return;
-        }
-        let (mut token, mut _expires_at) = created.clone().unwrap();
-        let mut url = bgcut_public_url(token);
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/bg_cutout.py:313:8)
-        (interaction.response.edit_message()).await;
-        (interaction.followup.send(format!("背景透過の処理ページです（有効期限：60分）。\n`{}`\n開いて画像やGIFを入れると、ブラウザの中で背景透過と圧縮を行います。完了後、そのままダウンロードするか、このチャンネルへ投稿できます。", url))).await;
-    }
+    // UNIMPLEMENTED: function `_bgcut_choose` has unannotated parameter(s): interaction (core/general/bg_cutout.py:292:4)
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=BG_CUTOUT_POLL_SECONDS)` is unsupported by default (core/general/bg_cutout.py:337:4)
     pub async fn _bgcut_result_poll(&self) {
         {
@@ -5170,12 +5212,12 @@ impl BgCutoutMixin {
                     continue;
                 }
             }
-            let mut channel = (self._bgcut_result_channel(
-                ((record)
+            let mut channel = (self._bgcut_result_channel(__xlate_val_to_i64(
+                &(record)
                     .get("channel_id")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
-                    .clone() as i64),
-            ))
+                    .clone(),
+            )))
             .await;
             if channel.is_none() {
                 continue;

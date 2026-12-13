@@ -557,7 +557,7 @@ pub use crate::core::vc::radio::RadioCog;
 pub use crate::core::vc::music::common::niconico_url_kind;
 
 pub use crate::core::vc::common::VOICE_GENRES;
-// UNIMPLEMENTED: project import `core.vc.voice_entry` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, TTSCog, VoiceHub, VoicePanelView, VoiceTriggerCog (cogs/vc.py:42:0)
+// UNIMPLEMENTED: project import `core.vc.voice_entry` has unresolved symbol(s): TTSCog, VoiceHub, VoicePanelView, VoiceTriggerCog (cogs/vc.py:42:0)
 
 // UNIMPLEMENTED: project import `core.vc.globalvc.entry` has unresolved symbol(s): GlobalVCCog (cogs/vc.py:55:0)
 

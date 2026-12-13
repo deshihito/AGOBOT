@@ -880,6 +880,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1230,6 +1233,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -6997,9 +7030,48 @@ impl _Bot {
     }
 }
 
-// UNIMPLEMENTED: function `_settings` has unannotated parameter(s): tmp (tests/test_role_shop.py:124:0)
+pub fn _settings(tmp: String) -> crate::core::support::guild_settings::GuildSettings {
+    crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+        "guild_settings".to_string(),
+        {
+            let _ = (());
+            serde_json::Value::Null
+        },
+        serde_json::to_value(
+            &(std::path::PathBuf::from(&tmp)
+                .join(&"kv.json")
+                .to_string_lossy()
+                .into_owned()),
+        )
+        .unwrap(),
+        10.0,
+        5.0,
+        60.0,
+        (if (false) { 1.0 } else { 0.0 }),
+    )))
+}
 
-// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): tmp (tests/test_role_shop.py:130:0)
+pub fn _cog(
+    tmp: String,
+    wallet: _Wallet,
+    guild: _Guild,
+) -> crate::core::general::role_shop::cog::RoleShopCog {
+    use crate::core::general::role_shop::cog::RoleShopCog;
+    RoleShopCog::new(
+        _Bot::new(
+            serde_json::to_value(&(wallet)).unwrap(),
+            serde_json::to_value(&(guild)).unwrap(),
+        ),
+        Some(
+            crate::core::general::role_shop::role_shop::RoleShopStore::new(
+                std::path::PathBuf::from(tmp).join("role_shop.json"),
+                20,
+                60.0,
+            ),
+        ),
+        Some(_settings(tmp)),
+    )
+}
 
 pub struct ProductHelpersTest {
     pub __base: __XlateTestCase,
@@ -7729,7 +7801,12 @@ impl RegisterAndBuyTest {
             guild,
         );
         let mut message = (cog.register_product(guild, role, 1000, 30, ())).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("権限がありません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __td_37.exit();
     }
     pub async fn test_register_checks_hierarchy(&mut self) {
@@ -7747,7 +7824,12 @@ impl RegisterAndBuyTest {
             guild,
         );
         let mut message = (cog.register_product(guild, role, 1000, 30, ())).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("扱えません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __td_38.exit();
     }
     pub async fn test_register_and_buy_flow(&mut self) {
@@ -7767,16 +7849,32 @@ impl RegisterAndBuyTest {
         ));
         let mut cog = _cog(tmp, wallet, guild);
         let mut message = (cog.register_product(guild, role, 1000, 30, ())).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("登録しました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         let mut snapshot = (cog.snapshot(guild, 1)).await;
         __xlate_assert_eq(
-            __XlatePyVal::Int(((snapshot["products"]).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__xlate_py_subscript(
+                    __xlate_py_from_json(&(snapshot)),
+                    __XlatePyVal::Str(("products").to_string()),
+                )],
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
         message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("購入しました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -7865,7 +7963,12 @@ impl RegisterAndBuyTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("購入しました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7904,7 +8007,12 @@ impl RegisterAndBuyTest {
         );
         (cog.register_product(guild, role, 1000, 30, ())).await;
         let mut message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("足りません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (member.roles)
@@ -7971,7 +8079,12 @@ impl RegisterAndBuyTest {
         self.prison_store
             .imprison("1".to_string(), 30, 0.0, "", __data_T0());
         let mut message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("逮捕中").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -8130,8 +8243,11 @@ impl SweepTest {
             ((__data_T0()) + (__XlateTimedelta::from_parts(31, 0, 0, 0, 0, 0, 0))),
         )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((processed) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -8271,8 +8387,11 @@ impl SweepTest {
             ((__data_T0()) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0))),
         )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((processed) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(

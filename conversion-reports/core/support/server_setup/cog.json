@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 580,
- "full": 523,
+ "full": 524,
  "partial": 20,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_recovery.cog` has unresolved symbol(s): build_panel"
   },
   {
    "src": "core/support/server_setup/cog.py:61:0",
@@ -228,126 +222,5 @@
    "rule": "py-fn-def",
    "reason": "function `_handle_welcome_language` has unannotated parameter(s): interaction"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/server_setup/cog.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:27:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:35:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `channel_list_text` inferred from same-module call sites/defaults: channel_ids: Vec<i64>"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:47:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:111:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `WELCOME_RESEND_GUARD` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:141:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:186:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_app_emoji` inferred as `Option<__XlatePartialEmoji>`"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:368:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:425:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `globalchat_cog` inferred as `Option<Value>`"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:426:14",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "get_cog returns registration metadata, not the typed cog instance"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:427:42",
-   "node": "Call",
-   "rule": "py-getattr",
-   "reason": "hasattr on Value modelled as object key presence"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:427:78",
-   "node": "Call",
-   "rule": "py-getattr",
-   "reason": "hasattr on Value modelled as object key presence"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:429:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `mute_cog` inferred as `Option<Value>`"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:431:14",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "get_cog returns registration metadata, not the typed cog instance"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:432:42",
-   "node": "Call",
-   "rule": "py-getattr",
-   "reason": "hasattr on Value modelled as object key presence"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

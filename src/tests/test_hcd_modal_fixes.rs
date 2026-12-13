@@ -149,8 +149,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -261,17 +261,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -422,12 +422,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -5529,7 +5529,7 @@ impl Drop for __XlatePatchGuard {
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemAmountModal (tests/test_hcd_modal_fixes.py:19:0)
+pub use crate::core::general::items::cog::ItemAmountModal;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): TradeModal (tests/test_hcd_modal_fixes.py:20:0)
 
@@ -5646,7 +5646,7 @@ impl ItemAmountModalPlaceholderTest {
             let __t = (("buy".to_string(), "sell".to_string(), "use".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let mut modal = ItemAmountModal(__XlateNamespace::new(vec![]), action);
+            let mut modal = ItemAmountModal::new(__XlateNamespace::new(vec![]), action);
             __xlate_assert_true(
                 match &(modal.item.get_placeholder()) {
                     Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
@@ -5666,7 +5666,7 @@ impl ItemAmountModalPlaceholderTest {
         }
     }
     pub fn test_fixed_amount_note_only_for_use(&mut self) {
-        let mut use_modal = ItemAmountModal(__XlateNamespace::new(vec![]), "use");
+        let mut use_modal = ItemAmountModal::new(__XlateNamespace::new(vec![]), "use".to_string());
         __xlate_assert_in(
             __XlatePyVal::Str(("1固定").to_string()),
             match &(use_modal.amount.get_placeholder()) {
@@ -5680,7 +5680,7 @@ impl ItemAmountModalPlaceholderTest {
             let __t = (("buy".to_string(), "sell".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            let mut modal = ItemAmountModal(__XlateNamespace::new(vec![]), action);
+            let mut modal = ItemAmountModal::new(__XlateNamespace::new(vec![]), action);
             __xlate_assert_not_in(
                 __XlatePyVal::Str(("1固定").to_string()),
                 match &(modal.amount.get_placeholder()) {

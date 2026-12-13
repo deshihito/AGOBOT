@@ -3847,9 +3847,19 @@ pub use crate::core::game::shogi::shogi_engine::Piece;
 pub use crate::core::game::shogi::shogi_engine::PieceType;
 pub use crate::core::game::shogi::shogi_engine::ShogiGame;
 
-// UNIMPLEMENTED: function `_opaque_count` has unannotated parameter(s): img (tests/test_shogi_self_drawn.py:25:0)
+pub fn _opaque_count(img: __XlateImage) -> i64 {
+    let mut alpha = todo!("UNIMPLEMENTED: PIL Image.getchannel is unsupported (no proven rule)");
+    alpha.getdata().into_iter().filter(|v| v > 0).count() as i64
+}
 
-// UNIMPLEMENTED: function `_has_red` has unannotated parameter(s): img (tests/test_shogi_self_drawn.py:30:0)
+pub fn _has_red(img: __XlateImage) -> bool {
+    for (r, g, b, a) in todo!("UNIMPLEMENTED: PIL Image.getdata is unsupported (no proven rule)") {
+        if a > 128 && r > 120 && g < 80 && r - g > 100 {
+            return true;
+        }
+    }
+    false
+}
 
 pub struct SelfDrawnPieceTest {
     pub __base: __XlateTestCase,

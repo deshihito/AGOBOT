@@ -3357,10 +3357,8 @@ impl SettingsCacheTtlTest {
     pub fn test_put_then_get_hits_within_ttl(&mut self) {
         let mut bare = _Bare::new();
         bare.__base
-            ._cache_put(&(bare._enabled_cache), "1".to_string(), false);
-        let (mut hit, mut value) = bare
-            .__base
-            ._cache_get(&(bare._enabled_cache), "1".to_string());
+            ._cache_put(bare._enabled_cache, "1".to_string(), false);
+        let (mut hit, mut value) = bare.__base._cache_get(bare._enabled_cache, "1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3377,9 +3375,7 @@ impl SettingsCacheTtlTest {
             )),
         )
         .unwrap();
-        let (mut hit, _) = bare
-            .__base
-            ._cache_get(&(bare._enabled_cache), "1".to_string());
+        let (mut hit, _) = bare.__base._cache_get(bare._enabled_cache, "1".to_string());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

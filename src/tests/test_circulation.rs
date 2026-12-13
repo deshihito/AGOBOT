@@ -1480,6 +1480,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1830,6 +1833,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8437,13 +8470,29 @@ impl LotteryStoreTest {
         }
         __errs
     }
-    pub fn _store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> LotteryStore {
-        todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `rng`")
+    pub fn _store(
+        &mut self,
+        tmp: String,
+        rng: Option<__XlateRandom>,
+    ) -> crate::core::game::lottery::LotteryStore {
+        crate::core::game::lottery::LotteryStore::new(
+            std::path::PathBuf::from(tmp).join("lottery.json"),
+            Some({
+                let __v = (rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    __XlateRandom::new_seeded(42)
+                }
+            }),
+            20,
+            60.0,
+        )
     }
     pub fn test_add_tickets_and_user_limit(&mut self) {
         let __td_18 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_18.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         let mut owned = store.add_tickets(
             "1".to_string(),
             crate::core::game::lottery::MAX_TICKETS_PER_USER,
@@ -8511,7 +8560,7 @@ impl LotteryStoreTest {
     pub fn test_settle_before_due_is_none(&mut self) {
         let __td_20 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_20.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         store.add_tickets("1".to_string(), 1, Some(__data_T0()));
         {
             let __v = match &(store.settle_if_due(Some(
@@ -8670,7 +8719,7 @@ impl LotteryStoreTest {
     pub fn test_settle_single_holder_gets_full_payout(&mut self) {
         let __td_38 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_38.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         store.add_tickets("1".to_string(), 10, Some(__data_T0()));
         let mut result = store.settle_if_due(Some(
             ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 13, 0))),
@@ -8810,7 +8859,7 @@ impl LotteryStoreTest {
     pub fn test_settle_three_holders_shares_and_conservation(&mut self) {
         let __td_62 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_62.name();
-        let mut store = self._store(tmp, __XlateRandom::new_seeded(7));
+        let mut store = self._store(tmp, Some(__XlateRandom::new_seeded(7)));
         store.add_tickets("a".to_string(), 5, Some(__data_T0()));
         store.add_tickets("b".to_string(), 3, Some(__data_T0()));
         store.add_tickets("c".to_string(), 2, Some(__data_T0()));
@@ -8984,7 +9033,7 @@ impl LotteryStoreTest {
     pub fn test_settle_two_holders_use_two_shares(&mut self) {
         let __td_93 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_93.name();
-        let mut store = self._store(tmp, __XlateRandom::new_seeded(3));
+        let mut store = self._store(tmp, Some(__XlateRandom::new_seeded(3)));
         store.add_tickets("a".to_string(), 4, Some(__data_T0()));
         store.add_tickets("b".to_string(), 4, Some(__data_T0()));
         let mut result = store.settle_if_due(Some(
@@ -9178,7 +9227,7 @@ impl LotteryStoreTest {
         for _ in 0..2 {
             let __td_112 = __XlateTempDir::new(None, None, None, false, true);
             let tmp = __td_112.name();
-            let mut store = self._store(tmp, __XlateRandom::new_seeded(123));
+            let mut store = self._store(tmp, Some(__XlateRandom::new_seeded(123)));
             store.add_tickets("a".to_string(), 5, Some(__data_T0()));
             store.add_tickets("b".to_string(), 3, Some(__data_T0()));
             store.add_tickets("c".to_string(), 2, Some(__data_T0()));
@@ -9217,7 +9266,7 @@ impl LotteryStoreTest {
     pub fn test_history_is_trimmed(&mut self) {
         let __td_114 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_114.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         store.current_round(Some(__data_T0()));
         for day in 0..crate::core::game::lottery::HISTORY_LIMIT + 5 {
             store.settle_if_due(Some(
@@ -9774,15 +9823,89 @@ impl CogFlowTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1, __T2, __T3, __T4>(
+    pub fn _cog(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-        __arg4: __T4,
+        tmp: String,
+        wallet: _FakeWallet,
+        mining_rng: Option<_StubRng>,
+        lottery_rng: Option<__XlateRandom>,
+        steal_rng: Option<_ScriptedRandom>,
+    ) -> (
+        crate::cogs::general::CirculationCog,
+        crate::core::general::items::items::ItemStore,
     ) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `mining_rng`")
+        let mut item_store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut mining_store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            {
+                let __v = (mining_rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    __XlateRandom::new_seeded(42)
+                }
+            },
+            20,
+            60.0,
+        );
+        let mut lottery_store = crate::core::game::lottery::LotteryStore::new(
+            std::path::PathBuf::from(tmp).join("lottery.json"),
+            Some({
+                let __v = (lottery_rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    __XlateRandom::new_seeded(42)
+                }
+            }),
+            20,
+            60.0,
+        );
+        let mut steal_store = crate::core::general::circulation::steal::StealStore::new(
+            std::path::PathBuf::from(tmp).join("steal.json"),
+            {
+                let __v = (steal_rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    __XlateRandom::new_seeded(42)
+                }
+            },
+            20,
+            60.0,
+        );
+        let mut economy_store =
+            crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+                std::path::PathBuf::from(tmp).join("economy_pool.json"),
+                20,
+                60.0,
+                { None },
+            );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        let mut cog = CirculationCog::new(
+            bot,
+            mining_store,
+            lottery_store,
+            steal_store,
+            item_store,
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            economy_store,
+            (),
+            (),
+        );
+        (cog, item_store)
     }
     pub fn test_mining_flow_pays_from_pool(&mut self) {
         let __td_130 = __XlateTempDir::new(None, None, None, false, true);
@@ -9808,8 +9931,8 @@ impl CogFlowTest {
                 .unwrap(),
                 serde_json::Value::Null,
             ),
-            (),
-            (),
+            { None },
+            { None },
         );
         cog.economy_store.add_loss(10000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
@@ -9855,8 +9978,8 @@ impl CogFlowTest {
                 serde_json::to_value(&(())).unwrap(),
                 serde_json::Value::Null,
             ),
-            (),
-            (),
+            { None },
+            { None },
         );
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
@@ -9910,8 +10033,8 @@ impl CogFlowTest {
                 .unwrap(),
                 serde_json::Value::Null,
             ),
-            (),
-            (),
+            { None },
+            { None },
         );
         cog.economy_store.add_loss(10000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
@@ -9953,8 +10076,8 @@ impl CogFlowTest {
                 .unwrap(),
                 serde_json::Value::Null,
             ),
-            (),
-            (),
+            { None },
+            { None },
         );
         cog.economy_store.add_loss(10000);
         __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
@@ -9971,7 +10094,7 @@ impl CogFlowTest {
         let __td_138 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_138.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]), false);
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), ());
+        let (mut cog, mut _store) = self._cog(tmp, wallet, (), { None }, { None });
         let mut message = __xlate_block_on(cog.execute_lottery_buy(1, 3, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("購入しました").to_string()),
@@ -10011,7 +10134,7 @@ impl CogFlowTest {
         let __td_139 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_139.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 50)]), false);
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), ());
+        let (mut cog, mut _store) = self._cog(tmp, wallet, (), { None }, { None });
         let mut message = __xlate_block_on(cog.execute_lottery_buy(1, 1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("不足").to_string()),
@@ -10043,7 +10166,7 @@ impl CogFlowTest {
         let __td_140 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_140.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]), false);
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), ());
+        let (mut cog, mut _store) = self._cog(tmp, wallet, (), { None }, { None });
         __xlate_block_on(cog.execute_lottery_buy(
             1,
             crate::core::game::lottery::MAX_TICKETS_PER_USER,
@@ -10085,7 +10208,8 @@ impl CogFlowTest {
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 1000)]),
             false,
         );
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), __XlateRandom::new_seeded(11), ());
+        let (mut cog, mut _store) =
+            self._cog(tmp, wallet, (), __XlateRandom::new_seeded(11), { None });
         __xlate_block_on(cog.execute_lottery_buy(1, 5, Some(__data_T0())));
         __xlate_block_on(cog.execute_lottery_buy(2, 5, Some(__data_T0())));
         let mut before = wallet.balances.clone();
@@ -10245,7 +10369,8 @@ impl CogFlowTest {
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
             false,
         );
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut _store) =
+            self._cog(tmp, wallet, (), { None }, _ScriptedRandom::new(vec![0.0]));
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, false, false, __data_T0()));
         __xlate_assert_in(
             __XlatePyVal::Str(("同じサーバー").to_string()),
@@ -10290,7 +10415,8 @@ impl CogFlowTest {
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
             false,
         );
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut _store) =
+            self._cog(tmp, wallet, (), { None }, _ScriptedRandom::new(vec![0.0]));
         __xlate_assert_in(
             __XlatePyVal::Str(("自分からは").to_string()),
             __XlatePyVal::Str(
@@ -10347,7 +10473,8 @@ impl CogFlowTest {
             ]),
             false,
         );
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut _store) =
+            self._cog(tmp, wallet, (), { None }, _ScriptedRandom::new(vec![0.0]));
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         __xlate_assert_in(
             __XlatePyVal::Str(("保護されます").to_string()),
@@ -10401,7 +10528,8 @@ impl CogFlowTest {
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
             false,
         );
-        let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.0]));
+        let (mut cog, mut _store) =
+            self._cog(tmp, wallet, (), { None }, _ScriptedRandom::new(vec![0.0]));
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         __xlate_assert_in(
             __XlatePyVal::Str(("成功").to_string()),
@@ -10502,7 +10630,7 @@ impl CogFlowTest {
             false,
         );
         let (mut cog, mut _store) =
-            self._cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.99]));
+            self._cog(tmp, wallet, (), { None }, _ScriptedRandom::new(vec![0.99]));
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         __xlate_assert_in(
             __XlatePyVal::Str(("失敗").to_string()),
@@ -10580,7 +10708,7 @@ impl CogFlowTest {
             false,
         );
         let (mut cog, mut _store) =
-            self._cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.99]));
+            self._cog(tmp, wallet, (), { None }, _ScriptedRandom::new(vec![0.99]));
         __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         __xlate_assert_eq(
             __XlatePyVal::Dict(

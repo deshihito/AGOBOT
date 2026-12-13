@@ -880,10 +880,10 @@ pub use crate::core::support::ngword::cog::RECRUIT_SECONDS;
 pub use crate::core::support::ngword::cog::TIME_CHOICES;
 // UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): _SMALL, PlayView (cogs/support.py:172:0)
 
+pub use crate::core::support::panel_recovery::cog::build_panel;
 pub use crate::core::support::panel_recovery::cog::PanelRecoveryCog;
 pub use crate::core::support::panel_recovery::cog::CUSTOM_ID_PREFIX;
 pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
-// UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): build_panel (cogs/support.py:197:0)
 
 pub use crate::core::support::person_analysis::cog::PersonAnalysisCog;
 pub use crate::core::support::person_analysis::cog::PersonAnalysisView;

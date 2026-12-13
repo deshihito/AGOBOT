@@ -1016,6 +1016,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 
 #[derive(Clone, Debug)]
 enum __XlatePilColor {
@@ -2078,6 +2093,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -2212,7 +2277,11 @@ pub fn _safe_name(name: String) -> String {
                 let __cmp_0 = o;
                 (8592 <= __cmp_0) && (__cmp_0 <= 11263)
             }
-            || (8205, 65039, 65038).contains(&o)
+            || {
+                let __in_lhs = o;
+                let __in_t = (8205, 65039, 65038);
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+            }
             || o < 32
         {
             continue;
@@ -2234,7 +2303,11 @@ pub fn _safe_name(name: String) -> String {
 // UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font (core/game/uno/board.py:85:0)
 
 pub fn parse_card(card: String) -> (Option<String>, String) {
-    if ("Wild".to_string(), "Wild+4".to_string()).contains(&card) {
+    if {
+        let __in_lhs = card;
+        let __in_t = ("Wild".to_string(), "Wild+4".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         return ({ None }, card);
     }
     if format!("{}", card).contains("の") {
@@ -2265,7 +2338,11 @@ pub fn _draw_glyph(
     value: String,
     color: (i64, i64, i64),
 ) {
-    if ("Wild".to_string(), "Wild+4".to_string()).contains(&value) {
+    if {
+        let __in_lhs = value;
+        let __in_t = ("Wild".to_string(), "Wild+4".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         return;
     }
     if value.as_str() == "Skip" {
@@ -2323,7 +2400,11 @@ pub fn _oval_layer(w: i64, h: i64, card: String, color: (i64, i64, i64)) -> __Xl
         __truediv((h as f64) + eh, 2.0),
     ];
     let (_, mut value) = parse_card(card);
-    if ("Wild".to_string(), "Wild+4".to_string()).contains(&value) {
+    if {
+        let __in_lhs = value;
+        let __in_t = ("Wild".to_string(), "Wild+4".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         let mut mask = __XlateImage::new("L", (w), (h), __XlatePilColor::Int(0));
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         let mut quads = __XlateImage::new(
@@ -2494,7 +2575,11 @@ pub fn draw_card(
         } else if value.as_str() != "Wild" {
             _draw_glyph(d, cx, cy, (W as f64) * 0.52, value, base);
         }
-        if !("Wild".to_string(),).contains(&value) {
+        if !{
+            let __in_lhs = value;
+            let __in_t = ("Wild".to_string(),);
+            __in_t.0 == __in_lhs
+        } {
             let mut small = if value.as_str() == "Wild+4" {
                 "+4".to_string()
             } else {
@@ -2738,7 +2823,11 @@ pub fn _draw_players(
             name_font,
             FG,
         );
-        let mut count = (__get_or(&player, "count", serde_json::to_value(&(0)).unwrap()) as i64);
+        let mut count = __xlate_val_to_i64(&__get_or(
+            &player,
+            "count",
+            serde_json::to_value(&(0)).unwrap(),
+        ));
         let mut label = format!("手札 {}枚", count);
         if is_current {
             label = format!("{}{}", "手番 ・ ", label);

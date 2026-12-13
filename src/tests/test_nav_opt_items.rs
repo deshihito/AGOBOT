@@ -246,6 +246,326 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct __XlateColor {
+    pub value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -5957,10 +6277,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
-pub fn _cog_with_inventory() -> crate::cogs::general::ItemsCog {
-    // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_nav_opt_items.py:8:4)
+pub fn _cog_with_inventory() -> crate::core::general::items::cog::ItemsCog {
+    use crate::core::general::items::cog::ItemsCog;
     // project import `core.general.items` resolved via crate::
-    let mut cog = ItemsCog::new(__XlateNamespace::new(vec![]), ());
+    let mut cog = ItemsCog::new(__XlateNamespace::new(vec![]), { None });
     cog.store = crate::core::general::items::items::ItemStore::new((), { None }, 20, 60.0);
     cog
 }
@@ -6011,12 +6331,11 @@ impl ItemPickOptionsTest {
         __errs
     }
     pub fn test_buy_options_are_purchasable_only(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): _item_pick_options (tests/test_nav_opt_items.py:17:8)
+        use crate::core::general::items::cog::_item_pick_options;
         // project import `core.general.items` resolved via crate::
         let mut cog = _cog_with_inventory();
-        let mut options = _item_pick_options(cog, 1, "buy");
-        let mut expected = items_core
-            .ITEM_DEFS
+        let mut options = _item_pick_options(cog, 1, "buy".to_string());
+        let mut expected = crate::core::general::items::items::__data_ITEM_DEFS()
             .as_object()
             .unwrap()
             .iter()
@@ -6039,17 +6358,34 @@ impl ItemPickOptionsTest {
                 }
             })
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (options
+                    .iter()
+                    .map(|o| ((*o).value).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(
+                (expected)
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __xlate_py_builtin(
                 "all",
                 vec![__XlatePyVal::List(
-                    ((options.into_iter().map(|o| o.label.contains(&"AGO"))).collect::<Vec<_>>())
-                        .iter()
-                        .map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2)))
-                        .collect(),
+                    ((options.iter().cloned().map(|o| o.label.contains("AGO")))
+                        .collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_6| __XlatePyVal::Bool(*(__pyv_6)))
+                    .collect(),
                 )],
             ),
             self.__base.long_message,
@@ -6057,12 +6393,12 @@ impl ItemPickOptionsTest {
         );
     }
     pub fn test_sell_options_include_all_owned_items(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): _item_pick_options (tests/test_nav_opt_items.py:28:8)
+        use crate::core::general::items::cog::_item_pick_options;
         // project import `core.general.items` resolved via crate::
         let mut cog = _cog_with_inventory();
         let (mut first, mut second) = __xlate_slice_vec(
             &{
-                let __v = (items_core.ITEM_DEFS);
+                let __v = (crate::core::general::items::items::__data_ITEM_DEFS());
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -6083,20 +6419,81 @@ impl ItemPickOptionsTest {
         );
         cog.store.add("1", first, 2);
         cog.store.add("1", second, 3);
-        let mut options = _item_pick_options(cog, 1, "sell");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut options = _item_pick_options(cog, 1, "sell".to_string());
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (options
+                    .iter()
+                    .map(|o| ((*o).value).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                .collect(),
+            ),
+            __xlate_py_sorted_of(__XlatePyVal::List(vec![
+                __xlate_py_from_json(&(first)),
+                __xlate_py_from_json(&(second)),
+            ])),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_item_pick_options(cog, 2, "sell".to_string()))
+                    .iter()
+                    .map(|__pyv_12| {
+                        let __pyo_13 = (__pyv_12);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_13),
+                            "SelectOption".to_string(),
+                            vec![
+                                (
+                                    "label".to_string(),
+                                    __XlatePyVal::Str((&__pyo_13.label).to_string()),
+                                ),
+                                (
+                                    "value".to_string(),
+                                    __XlatePyVal::Str((&__pyo_13.value).to_string()),
+                                ),
+                                (
+                                    "description".to_string(),
+                                    match (&__pyo_13.description) {
+                                        Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "default".to_string(),
+                                    __XlatePyVal::Bool(*(&__pyo_13.default)),
+                                ),
+                                (
+                                    "emoji".to_string(),
+                                    match &__pyo_13.emoji {
+                                        Some(__e) => __xlate_py_from_json(__e),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "__xlate_dict".to_string(),
+                                    __xlate_py_from_json(&__pyo_13.to_dict()),
+                                ),
+                            ],
+                            vec!["SelectOption".to_string()],
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_use_options_are_inventory(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): _item_pick_options (tests/test_nav_opt_items.py:41:8)
+        use crate::core::general::items::cog::_item_pick_options;
         // project import `core.general.items` resolved via crate::
         let mut cog = _cog_with_inventory();
         let mut item_id = {
-            let __v = (items_core.ITEM_DEFS);
+            let __v = (crate::core::general::items::items::__data_ITEM_DEFS());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -6113,12 +6510,70 @@ impl ItemPickOptionsTest {
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         cog.store.add("1", item_id, 1);
-        let mut options = _item_pick_options(cog, 1, "use");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut options = _item_pick_options(cog, 1, "use".to_string());
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (options
+                    .iter()
+                    .map(|o| ((*o).value).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__xlate_py_from_json(&(item_id))]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_item_pick_options(cog, 2, "use".to_string()))
+                    .iter()
+                    .map(|__pyv_20| {
+                        let __pyo_21 = (__pyv_20);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_21),
+                            "SelectOption".to_string(),
+                            vec![
+                                (
+                                    "label".to_string(),
+                                    __XlatePyVal::Str((&__pyo_21.label).to_string()),
+                                ),
+                                (
+                                    "value".to_string(),
+                                    __XlatePyVal::Str((&__pyo_21.value).to_string()),
+                                ),
+                                (
+                                    "description".to_string(),
+                                    match (&__pyo_21.description) {
+                                        Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "default".to_string(),
+                                    __XlatePyVal::Bool(*(&__pyo_21.default)),
+                                ),
+                                (
+                                    "emoji".to_string(),
+                                    match &__pyo_21.emoji {
+                                        Some(__e) => __xlate_py_from_json(__e),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "__xlate_dict".to_string(),
+                                    __xlate_py_from_json(&__pyo_21.to_dict()),
+                                ),
+                            ],
+                            vec!["SelectOption".to_string()],
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }

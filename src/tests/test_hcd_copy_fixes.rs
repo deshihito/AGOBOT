@@ -7361,7 +7361,7 @@ impl GameCopyTest {
         __errs
     }
     pub fn test_game_genre_descriptions_are_purpose_text(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GAME_GENRES (tests/test_hcd_copy_fixes.py:80:8)
+        use crate::core::game::hub::cog::GAME_GENRES;
         for (_key, (_label, description)) in GAME_GENRES.iter() {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }

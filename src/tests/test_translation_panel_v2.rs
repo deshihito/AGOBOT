@@ -4376,7 +4376,7 @@ impl TranslationPanelV2Test {
         );
     }
     pub fn assert_edit_is_v2_clean<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `assert_edit_is_v2_clean` has unannotated parameter `interaction`")
+        todo!("UNIMPLEMENTED: method `assert_edit_is_v2_clean` has unannotated parameter `message_flags`")
     }
     pub async fn test_panel_is_sent_as_components_v2(&mut self) {
         let mut data = payload_data(HashMap::from([("view".to_string(), self.wrapper)]));

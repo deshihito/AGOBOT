@@ -227,8 +227,8 @@ fn __xlate_slice_str(
         .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -339,17 +339,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -500,12 +500,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2668,7 +2668,7 @@ impl RoleSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: return type of `show_role_panel_settings` cannot be determined uniquely from its return statements (core/support/roles.py:602:4)
+    // UNIMPLEMENTED: function `show_role_panel_settings` has unannotated parameter(s): interaction (core/support/roles.py:602:4)
     // UNIMPLEMENTED: function `handle_role_panel_assign` has unannotated parameter(s): interaction (core/support/roles.py:626:4)
     // UNIMPLEMENTED: function `_add_role` has unannotated parameter(s): interaction, role (core/support/roles.py:695:4)
     // UNIMPLEMENTED: function `_remove_role` has unannotated parameter(s): interaction, role (core/support/roles.py:714:4)
@@ -2852,7 +2852,7 @@ impl RoleSupportMixin {
         }
         (affected, skipped, Some(failed))
     }
-    // UNIMPLEMENTED: function `_role_bulk` has unannotated parameter(s): role (core/support/roles.py:793:4)
+    // UNIMPLEMENTED: function `_role_bulk` has unannotated parameter(s): interaction, role (core/support/roles.py:793:4)
 }
 
 fn main() {}

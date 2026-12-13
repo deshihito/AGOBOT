@@ -266,7 +266,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/transcription/dsp.py:9:0)
+// import wave (unused stdlib erased)
 
 // import collections (mapped)
 

@@ -391,6 +391,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -741,6 +744,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -1279,68 +1312,10 @@ pub fn __data_THEME_POOL() -> &'static Vec<String> {
     })
 }
 
-pub fn __data_JST() -> &'static __XlateTimezone {
-    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+pub fn __data_THEME_POOLS() -> &'static HashMap<String, Vec<String>> {
+    static DATA: std::sync::OnceLock<HashMap<String, Vec<String>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
-    })
-}
-
-pub fn pool_for(lang: Option<String>) -> Vec<String> {
-    THEME_POOLS
-        .get(&{
-            let __v = (lang).clone();
-            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                __v.unwrap()
-            } else {
-                "ja".to_string()
-            }
-        })
-        .cloned()
-        .unwrap_or(__data_THEME_POOL())
-}
-
-pub fn theme_day(mut now: Option<__XlateDatetime>) -> __XlateDate {
-    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(__data_JST());
-    if now.tzinfo.is_none() {
-        now = now.replace();
-    }
-    now.astimezone(__data_JST()).date()
-}
-
-pub fn _room_offset(room_name: String) -> i64 {
-    let mut digest = __XlateHash::new("md5", &room_name.as_bytes().to_vec()).digest();
-    int.from_bytes(
-        __xlate_slice_vec(&digest, None, Some(4 as i64), None),
-        "big",
-    )
-}
-
-pub fn theme_for(
-    room_name: String,
-    day: __XlateDate,
-    lang: Option<String>,
-    mut pool: Option<Vec<String>>,
-) -> String {
-    pool = if pool.is_some() {
-        pool.clone().unwrap()
-    } else {
-        pool_for(lang)
-    };
-    if !((pool).as_ref().is_some_and(|__x| !__x.is_empty())) {
-        return "".to_string();
-    }
-    let mut index = __pymod(
-        day.toordinal() + _room_offset(room_name),
-        ((pool.clone().unwrap()).len() as i64),
-    );
-    __xlate_index(&pool.clone().unwrap(), index as i64)
-}
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut THEME_POOLS: HashMap<String, Vec<String>> = HashMap::from([
+        HashMap::from([
             ("ja".to_string(), __data_THEME_POOL()),
             (
                 "en".to_string(),
@@ -1657,16 +1632,66 @@ pub fn main() {
                     ("अगर एक दिन कुछ भी कर सकें तो").to_string(),
                 ),
             ),
-        ]);
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
+        ])
+    })
 }
+
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
+pub fn pool_for(lang: Option<String>) -> Vec<String> {
+    __data_THEME_POOLS()
+        .get(&{
+            let __v = (lang).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                "ja".to_string()
+            }
+        })
+        .cloned()
+        .unwrap_or(__data_THEME_POOL())
+}
+
+pub fn theme_day(mut now: Option<__XlateDatetime>) -> __XlateDate {
+    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(__data_JST());
+    if now.tzinfo.is_none() {
+        now = now.replace();
+    }
+    now.astimezone(__data_JST()).date()
+}
+
+pub fn _room_offset(room_name: String) -> i64 {
+    let mut digest = __XlateHash::new("md5", &room_name.as_bytes().to_vec()).digest();
+    int.from_bytes(
+        __xlate_slice_vec(&digest, None, Some(4 as i64), None),
+        "big",
+    )
+}
+
+pub fn theme_for(
+    room_name: String,
+    day: __XlateDate,
+    lang: Option<String>,
+    mut pool: Option<Vec<String>>,
+) -> String {
+    pool = if pool.is_some() {
+        pool.clone().unwrap()
+    } else {
+        pool_for(lang)
+    };
+    if !((pool).as_ref().is_some_and(|__x| !__x.is_empty())) {
+        return "".to_string();
+    }
+    let mut index = __pymod(
+        day.toordinal() + _room_offset(room_name),
+        ((pool.clone().unwrap()).len() as i64),
+    );
+    __xlate_index(&pool.clone().unwrap(), index as i64)
+}
+
+fn main() {}

@@ -2,21 +2,15 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 874,
- "full": 820,
- "partial": 28,
+ "total": 939,
+ "full": 880,
+ "partial": 34,
  "unsupported": [
   {
    "src": "tests/test_fast_html.py:22:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.fast_html` has unresolved symbol(s): FastHtmlResultView, _fast_html_attachment"
-  },
-  {
-   "src": "tests/test_fast_html.py:57:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "tests/test_fast_html.py:84:8",
@@ -61,18 +55,6 @@
    "reason": "method `split` has no rule"
   },
   {
-   "src": "tests/test_fast_html.py:134:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:134:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decode` has no rule"
-  },
-  {
    "src": "tests/test_fast_html.py:149:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -85,16 +67,10 @@
    "reason": "inheritance from FastHtmlMixin is not supported in v1"
   },
   {
-   "src": "tests/test_fast_html.py:213:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_run` has unannotated parameter `harness`"
-  },
-  {
    "src": "tests/test_fast_html.py:218:4",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_bot_returning` has unannotated parameter `message`"
+   "rule": "py-fn-def",
+   "reason": "return type of `_bot_returning` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_fast_html.py:240:8",
@@ -127,34 +103,52 @@
    "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_fast_html.py:303:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_find_button` has unannotated parameter(s): view"
+   "src": "tests/test_fast_html.py:306:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:324:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_view` has unannotated parameter `source_message`"
+   "src": "tests/test_fast_html.py:308:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_fast_html.py:309:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_fast_html.py:308:54",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_fast_html.py:309:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_fast_html.py:332:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_fast_html.py:343:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_fast_html.py:351:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_fast_html.py:383:8",
@@ -162,170 +156,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_fast_html.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_fast_html.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `base64` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_fast_html.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_fast_html.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_fast_html.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_fast_html.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_fast_html.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_fast_html.py:34:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `CDN_URL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_fast_html.py:39:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MEDIA_URL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_fast_html.py:47:11",
-   "node": "Call",
-   "rule": "py-stdlib-base64",
-   "reason": "invalid base64 input is not rejected like CPython"
-  },
-  {
-   "src": "tests/test_fast_html.py:50:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_verify_token` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_fast_html.py:59:11",
-   "node": "Call",
-   "rule": "py-stdlib-hmac",
-   "reason": "compare_digest modelled as equality (timing differs)"
-  },
-  {
-   "src": "tests/test_fast_html.py:64:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fast_html.py:71:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `read` inferred as `Vec<u8>`"
-  },
-  {
-   "src": "tests/test_fast_html.py:76:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fast_html.py:169:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fast_html.py:174:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fast_html.py:179:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fast_html.py:187:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `reply` inferred as `__XlateMock`"
-  },
-  {
-   "src": "tests/test_fast_html.py:192:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fast_html.py:265:12",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "tests/test_fast_html.py:315:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fast_html.py:358:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_ai_candidate_ids` inferred as `HashSet<String>`"
-  },
-  {
-   "src": "tests/test_fast_html.py:361:11",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_fast_html.py:375:17",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_fast_html.py:19:0",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

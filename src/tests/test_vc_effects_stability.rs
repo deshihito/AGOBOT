@@ -6090,8 +6090,13 @@ impl EchoSinkTest {
         }
         __errs
     }
-    pub fn make_sink<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_sink` has unannotated parameter `vc`")
+    pub fn make_sink(&mut self, vc: FakeVC) -> crate::core::vc::rec::sink::RecordingSink {
+        // UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (tests/test_vc_effects_stability.py:57:8)
+        let mut bot = FakeBot::new({
+            let _ = (todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"));
+            serde_json::Value::Null
+        });
+        RecordingSink::new(bot, vc, (), true, 0.05)
     }
     pub async fn test_single_loop_and_play_starts(&mut self) {
         let mut vc = FakeVC::new(false);
@@ -6305,8 +6310,16 @@ impl ChangerSinkTest {
         }
         __errs
     }
-    pub fn make_sink<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_sink` has unannotated parameter `vc`")
+    pub fn make_sink(
+        &mut self,
+        vc: FakeVC,
+    ) -> crate::core::vc::voicechanger::sink::VoiceChangerSink {
+        // UNIMPLEMENTED: project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink (tests/test_vc_effects_stability.py:106:8)
+        let mut bot = FakeBot::new({
+            let _ = (todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"));
+            serde_json::Value::Null
+        });
+        VoiceChangerSink::new(bot, vc, 5.0)
     }
     pub async fn test_play_failure_then_ensure_playing_recovers(&mut self) {
         let mut vc = FakeVC::new(true);

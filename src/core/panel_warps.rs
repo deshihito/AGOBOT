@@ -1338,30 +1338,10 @@ impl PanelWarp {
     }
 }
 
-pub fn warps_from(root: String, genre: Option<String>, scope: String) -> Vec<PanelWarp> {
-    PANEL_WARPS
-        .iter()
-        .filter(|warp| {
-            (**warp).from_root == root
-                && __xlate_value_compare(
-                    "==",
-                    &serde_json::to_value(&((**warp).from_genre)).unwrap(),
-                    &serde_json::to_value(&(genre)).unwrap(),
-                )
-                && (**warp).scope == scope
-        })
-        .map(|warp| (*warp).clone())
-        .collect::<Vec<_>>()
-}
-
-// UNIMPLEMENTED: return type of `make_warp_button` cannot be determined uniquely from its return statements (core/panel_warps.py:84:0)
-
-// UNIMPLEMENTED: function `build_warp_panel` has unannotated parameter(s): bot (core/panel_warps.py:121:0)
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut PANEL_WARPS: Vec<PanelWarp> = (
+pub fn __data_PANEL_WARPS() -> &'static Vec<PanelWarp> {
+    static DATA: std::sync::OnceLock<Vec<PanelWarp>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
             PanelWarp::new(
                 "support".to_string(),
                 Some("boardnotify".to_string()),
@@ -1502,16 +1482,28 @@ pub fn main() {
                 "genre".to_string(),
                 Some("monthly_king".to_string()),
             ),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
+        )
+    })
 }
+
+pub fn warps_from(root: String, genre: Option<String>, scope: String) -> Vec<PanelWarp> {
+    __data_PANEL_WARPS()
+        .iter()
+        .filter(|warp| {
+            (**warp).from_root == root
+                && __xlate_value_compare(
+                    "==",
+                    &serde_json::to_value(&((**warp).from_genre)).unwrap(),
+                    &serde_json::to_value(&(genre)).unwrap(),
+                )
+                && (**warp).scope == scope
+        })
+        .map(|warp| (*warp).clone())
+        .collect::<Vec<_>>()
+}
+
+// UNIMPLEMENTED: return type of `make_warp_button` cannot be determined uniquely from its return statements (core/panel_warps.py:84:0)
+
+// UNIMPLEMENTED: function `build_warp_panel` has unannotated parameter(s): bot (core/panel_warps.py:121:0)
+
+fn main() {}

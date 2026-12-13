@@ -1300,7 +1300,7 @@ impl __XlateTempFile {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/state.py:9:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1310,13 +1310,13 @@ impl __XlateTempFile {
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/state.py:14:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/state.py:16:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/state.py:17:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -1334,7 +1334,7 @@ impl __XlateTempFile {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/state.py:26:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/state.py:27:0)
 

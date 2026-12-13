@@ -5876,7 +5876,7 @@ impl MendouGameTest {
                 __xlate_py_builtin(
                     "sum",
                     vec![__XlatePyVal::List(
-                        (hand.values())
+                        (hand.iter().map(|(_, __v)| *__v).collect::<Vec<i64>>())
                             .iter()
                             .map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128))
                             .collect(),
@@ -5891,7 +5891,7 @@ impl MendouGameTest {
             __xlate_py_builtin(
                 "sum",
                 vec![__XlatePyVal::List(
-                    (total.values())
+                    (total.iter().map(|(_, __v)| *__v).collect::<Vec<i64>>())
                         .iter()
                         .map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128))
                         .collect(),
@@ -5966,7 +5966,7 @@ impl MendouGameTest {
                     __xlate_py_builtin(
                         "sum",
                         vec![__XlatePyVal::List(
-                            (hand.values())
+                            (hand.iter().map(|(_, __v)| *__v).collect::<Vec<i64>>())
                                 .iter()
                                 .map(|__pyv_10| __XlatePyVal::Int((*(__pyv_10)) as i128))
                                 .collect(),
@@ -6013,7 +6013,7 @@ impl MendouGameTest {
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
-            .items()
+            .clone()
             .iter()
             .cloned()
             .filter_map(|__comp_item| {
@@ -6064,7 +6064,7 @@ impl MendouGameTest {
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
-            .items()
+            .clone()
             .iter()
             .cloned()
             .filter_map(|__comp_item| {
@@ -6140,7 +6140,9 @@ impl MendouGameTest {
                         .get(&starter)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
                         .clone()
-                        .values())
+                        .iter()
+                        .map(|(_, __v)| *__v)
+                        .collect::<Vec<i64>>())
                     .iter()
                     .map(|__pyv_25| __XlatePyVal::Int((*(__pyv_25)) as i128))
                     .collect(),
@@ -6161,7 +6163,7 @@ impl MendouGameTest {
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
-            .items()
+            .clone()
             .iter()
             .cloned()
             .filter_map(|__comp_item| {
@@ -6230,7 +6232,7 @@ impl MendouGameTest {
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
-            .items()
+            .clone()
             .iter()
             .cloned()
             .filter_map(|__comp_item| {
@@ -6325,7 +6327,7 @@ impl MendouGameTest {
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
-            .items()
+            .clone()
             .iter()
             .cloned()
             .filter_map(|__comp_item| {
@@ -6429,7 +6431,7 @@ impl MendouGameTest {
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
-            .items()
+            .clone()
             .iter()
             .cloned()
             .filter_map(|__comp_item| {
@@ -6726,7 +6728,7 @@ impl MendouPanelTest {
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
-            .items()
+            .clone()
             .iter()
             .cloned()
             .filter_map(|__comp_item| {

@@ -5859,7 +5859,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: project import `core.game.othello.cog` has unresolved symbol(s): BLACK, WHITE, choose_ai_move, legal_moves, new_board (tests/test_board_ai.py:6:0)
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Shogi, ShogiMoveView, ShogiRenderer, ShogiSession, _shogi_candidates, make_labels (tests/test_board_ai.py:7:0)
+pub use crate::core::game::shogi::cog::Shogi;
+pub use crate::core::game::shogi::cog::ShogiRenderer;
+pub use crate::core::game::shogi::cog::ShogiSession;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ShogiMoveView, _shogi_candidates, make_labels (tests/test_board_ai.py:7:0)
 
 pub use crate::core::game::shogi::cog::PAGE_NEXT_VALUE;
 pub use crate::core::game::shogi::cog::PAGE_PREV_VALUE;
@@ -6058,7 +6061,7 @@ impl BoardAiTest {
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
-        let mut renderer = ShogiRenderer();
+        let mut renderer = ShogiRenderer::new();
         for color in {
             let __t = ((Color::SENTE, Color::GOTE));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
@@ -6087,7 +6090,7 @@ impl BoardAiTest {
         }
     }
     pub fn test_shogi_promoted_piece_does_not_reuse_unpromoted_image_cache(&mut self) {
-        let mut renderer = ShogiRenderer();
+        let mut renderer = ShogiRenderer::new();
         let mut plain = renderer._piece_img(Piece::new(PieceType::PAWN, Color::SENTE, false));
         let mut promoted = renderer._piece_img(Piece::new(PieceType::PAWN, Color::SENTE, true));
         todo!(
@@ -6468,9 +6471,18 @@ impl ShogiMoveFlowTest {
         __errs
     }
     pub async fn test_select_flow_executes_non_promotion_move(&mut self) {
-        let mut cog = Shogi(());
+        let mut cog = Shogi::new({
+            let _ = (());
+            serde_json::Value::Null
+        });
         cog._update_board_msg = __XlateMock::new("AsyncMock");
-        let mut session = ShogiSession::new(1, 1, 1, "cpu", 5);
+        let mut session = ShogiSession::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            "cpu".to_string(),
+            5,
+        );
         session.phase = "playing".to_string();
         let mut source = session.game.get_selectable_pieces()[0 as usize];
         let mut destination = session.game._generate_moves(todo!(
@@ -6519,14 +6531,78 @@ impl ShogiMoveFlowTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
-    pub fn make_interaction<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_interaction` has unannotated parameter `channel`")
+    pub fn make_interaction(&mut self, channel: __XlateNamespace) -> __XlateNamespace {
+        #[derive(Clone, Debug, serde::Serialize)]
+        pub struct Response {}
+        impl Response {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
+            pub async fn defer(&self) {
+                let _ = ();
+            }
+        }
+        __XlateNamespace::new(vec![
+            (
+                "response".to_string(),
+                serde_json::to_value(&(Response())).unwrap(),
+            ),
+            (
+                "message".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "channel".to_string(),
+                        serde_json::to_value(&(channel)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(channel)).unwrap(),
+            ),
+            (
+                "followup".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+        ])
     }
-    pub fn promotion_session<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `promotion_session` has unannotated parameter `cog`")
+    pub fn promotion_session(
+        &mut self,
+        mut cog: crate::core::game::shogi::cog::Shogi,
+    ) -> crate::core::game::shogi::cog::ShogiSession {
+        let mut session = ShogiSession::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            "cpu".to_string(),
+            5,
+        );
+        session.phase = "playing".to_string();
+        let mut game = session.game;
+        game.board = (0..9)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                (0..9)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|_| ())
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:156:8)
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:157:8)
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:158:8)
+        game.turn = Color::SENTE;
+        cog._update_board_msg = __XlateMock::new("AsyncMock");
+        session
     }
     pub async fn test_select_flow_asks_promotion_and_promotes(&mut self) {
-        let mut cog = Shogi(());
+        let mut cog = Shogi::new({
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut session = self.promotion_session(cog);
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
@@ -6645,7 +6721,10 @@ impl ShogiMoveFlowTest {
         );
     }
     pub async fn test_coordinate_flow_can_decline_promotion(&mut self) {
-        let mut cog = Shogi(());
+        let mut cog = Shogi::new({
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut session = self.promotion_session(cog);
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
@@ -6699,9 +6778,18 @@ impl ShogiMoveFlowTest {
         );
     }
     pub async fn test_illegal_destination_reports_error_and_keeps_state(&mut self) {
-        let mut cog = Shogi(());
+        let mut cog = Shogi::new({
+            let _ = (());
+            serde_json::Value::Null
+        });
         cog._update_board_msg = __XlateMock::new("AsyncMock");
-        let mut session = ShogiSession::new(1, 1, 1, "cpu", 5);
+        let mut session = ShogiSession::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            "cpu".to_string(),
+            5,
+        );
         session.phase = "playing".to_string();
         let mut game = session.game;
         game.board = (0..9)
@@ -6991,7 +7079,15 @@ impl ShogiPaginationTest {
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((hasattr(Shogi(()), "reaction_sessions"))),
+            __XlatePyVal::Bool(
+                (hasattr(
+                    Shogi::new({
+                        let _ = (());
+                        serde_json::Value::Null
+                    }),
+                    "reaction_sessions",
+                )),
+            ),
             self.__base.long_message,
             None,
         );
@@ -7070,9 +7166,18 @@ impl ShogiPageTurnTest {
         __errs
     }
     pub async fn test_page_navigation_does_not_change_board_or_turn(&mut self) {
-        let mut cog = Shogi(());
+        let mut cog = Shogi::new({
+            let _ = (());
+            serde_json::Value::Null
+        });
         cog._update_board_msg = __XlateMock::new("AsyncMock");
-        let mut session = ShogiSession::new(1, 1, 1, "cpu", 5);
+        let mut session = ShogiSession::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+            "cpu".to_string(),
+            5,
+        );
         session.phase = "playing".to_string();
         let mut game = session.game;
         game.board = (0..9)

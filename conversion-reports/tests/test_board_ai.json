@@ -2,9 +2,9 @@
  "source": "tests/test_board_ai.py",
  "from": "python",
  "to": "rust",
- "total": 1033,
- "full": 936,
- "partial": 33,
+ "total": 1091,
+ "full": 992,
+ "partial": 42,
  "unsupported": [
   {
    "src": "tests/test_board_ai.py:6:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_board_ai.py:7:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.game` has unresolved symbol(s): Shogi, ShogiMoveView, ShogiRenderer, ShogiSession, _shogi_candidates, make_labels"
+   "reason": "project import `cogs.game` has unresolved symbol(s): ShogiMoveView, _shogi_candidates, make_labels"
   },
   {
    "src": "tests/test_board_ai.py:8:0",
@@ -61,22 +61,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ai.py:37:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiRenderer` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_ai.py:41:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
    "reason": "subTest parameter type cannot be proven"
-  },
-  {
-   "src": "tests/test_board_ai.py:46:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiRenderer` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_ai.py:49:8",
@@ -113,12 +101,6 @@
    "node": "With",
    "rule": "py-stdlib-unittest",
    "reason": "subTest parameter type cannot be proven"
-  },
-  {
-   "src": "tests/test_board_ai.py:117:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_ai.py:121:17",
@@ -163,22 +145,28 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ai.py:139:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `make_interaction` has unannotated parameter `channel`"
-  },
-  {
-   "src": "tests/test_board_ai.py:151:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `promotion_session` has unannotated parameter `cog`"
-  },
-  {
-   "src": "tests/test_board_ai.py:164:14",
+   "src": "tests/test_board_ai.py:145:21",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
+   "reason": "unknown function `Response` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_board_ai.py:156:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_board_ai.py:157:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_board_ai.py:158:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_board_ai.py:175:8",
@@ -193,22 +181,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ai.py:184:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_ai.py:199:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:202:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_ai.py:208:8",
@@ -295,28 +271,10 @@
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_ai.py:269:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_ai.py:269:25",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_ai.py:269:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_ai.py:274:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_ai.py:280:8",
@@ -390,194 +348,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_board_ai.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `copy` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_board_ai.py:3:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_board_ai.py:13:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `empty_shogi` inferred as `ShogiGame`"
-  },
-  {
-   "src": "tests/test_board_ai.py:15:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:15:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:38:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_board_ai.py:39:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_board_ai.py:53:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:53:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:100:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_board_ai.py:126:12",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `defer` inferred as `()`"
-  },
-  {
-   "src": "tests/test_board_ai.py:129:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:130:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:131:41",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:166:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:186:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:207:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:207:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:213:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:230:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `drop_setup` inferred as `ShogiGame`"
-  },
-  {
-   "src": "tests/test_board_ai.py:232:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:232:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:253:33",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_board_ai.py:261:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:279:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:279:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_board_ai.py:290:12",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `defer` inferred as `()`"
-  },
-  {
-   "src": "tests/test_board_ai.py:293:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:294:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:295:41",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -1868,7 +1868,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 // typing import (Any) (erased)
 
 pub use crate::core::general::items::items::ItemError;
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore (core/general/workshop/craft.py:37:0)
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ItemStore (core/general/workshop/craft.py:37:0)
 
 pub fn __data_RECIPES() -> &'static Vec<Value> {
     static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
@@ -3574,7 +3574,7 @@ pub fn consume_inputs(
                     format!(
                         "{}が2個必要です。",
                         __str_of(
-                            &((ITEM_DEFS)
+                            &((crate::core::general::items::items::__data_ITEM_DEFS())
                                 .get(item_a.as_str())
                                 .unwrap_or_else(|| __xlate_raise(
                                     "KeyError",
@@ -3604,7 +3604,7 @@ pub fn consume_inputs(
                     format!(
                         "{}が不足しています。",
                         __str_of(
-                            &((ITEM_DEFS)
+                            &((crate::core::general::items::items::__data_ITEM_DEFS())
                                 .get(item_id.as_str())
                                 .unwrap_or_else(|| __xlate_raise(
                                     "KeyError",
@@ -3621,7 +3621,64 @@ pub fn consume_inputs(
         }
     }
     let mut removed: Vec<String> = Vec::<String>::new();
-    // UNIMPLEMENTED: except handler for unmodeled exception `ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/craft.py:224:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                for item_id in {
+                    let __t = ((item_a, item_b));
+                    vec![__t.0.clone(), __t.1.clone()].into_iter()
+                } {
+                    store.remove(user_id, item_id, 1, now);
+                    removed.push(item_id.clone());
+                }
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ItemError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                for item_id in removed {
+                                    store.add(user_id, item_id, 1, (), now);
+                                }
+                                __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
 }
 
 pub fn execute_craft(
@@ -3636,11 +3693,11 @@ pub fn execute_craft(
     if __xlate_value_compare(
         "not-in",
         &serde_json::to_value(&(item_a)).unwrap(),
-        &ITEM_DEFS,
+        &crate::core::general::items::items::__data_ITEM_DEFS(),
     ) || __xlate_value_compare(
         "not-in",
         &serde_json::to_value(&(item_b)).unwrap(),
-        &ITEM_DEFS,
+        &crate::core::general::items::items::__data_ITEM_DEFS(),
     ) {
         __xlate_raise("ItemError", format!("{}", "そのアイテムは存在しません。"));
     }

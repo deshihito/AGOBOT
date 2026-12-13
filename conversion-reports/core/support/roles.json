@@ -88,7 +88,7 @@
    "src": "core/support/roles.py:602:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `show_role_panel_settings` cannot be determined uniquely from its return statements"
+   "reason": "function `show_role_panel_settings` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/roles.py:626:4",
@@ -142,63 +142,7 @@
    "src": "core/support/roles.py:793:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_role_bulk` has unannotated parameter(s): role"
+   "reason": "function `_role_bulk` has unannotated parameter(s): interaction, role"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/roles.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/support/roles.py:733:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `bulk_role_update` inferred from same-module call sites/defaults: guild: __XlateNamespace, role: FakeRole"
-  },
-  {
-   "src": "core/support/roles.py:733:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `bulk_role_update` inferred as `(i64, i64, Option<i64>)`"
-  },
-  {
-   "src": "core/support/roles.py:757:30",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/support/roles.py:760:8",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment targets receive clones, not aliases"
-  },
-  {
-   "src": "core/support/roles.py:765:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/roles.py:784:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/support/roles.py:787:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

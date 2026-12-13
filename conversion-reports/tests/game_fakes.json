@@ -2,9 +2,9 @@
  "source": "tests/game_fakes.py",
  "from": "python",
  "to": "rust",
- "total": 387,
- "full": 325,
- "partial": 38,
+ "total": 414,
+ "full": 348,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/game_fakes.py:38:0",
@@ -19,10 +19,16 @@
    "reason": "function `fast_time` has unannotated parameter(s): scale"
   },
   {
-   "src": "tests/game_fakes.py:80:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_view_texts` has unannotated parameter(s): view"
+   "src": "tests/game_fakes.py:86:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/game_fakes.py:87:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/game_fakes.py:111:4",
@@ -150,218 +156,5 @@
    "rule": "py-fn-def",
    "reason": "function `choose` has unannotated parameter(s): select, value"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/game_fakes.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/game_fakes.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/game_fakes.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `itertools` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/game_fakes.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/game_fakes.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/game_fakes.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/game_fakes.py:19:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/game_fakes.py:26:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/game_fakes.py:34:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_ids` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/game_fakes.py:34:7",
-   "node": "Call",
-   "rule": "py-stdlib-itertools",
-   "reason": "itertools.count modelled with i64 counter"
-  },
-  {
-   "src": "tests/game_fakes.py:45:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:56:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `embed` inferred as `Option<Value>`"
-  },
-  {
-   "src": "tests/game_fakes.py:59:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `text` inferred as `String`"
-  },
-  {
-   "src": "tests/game_fakes.py:61:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/game_fakes.py:62:60",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/game_fakes.py:69:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `edit` inferred as `FakeMessage`"
-  },
-  {
-   "src": "tests/game_fakes.py:94:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:99:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:108:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `members` inferred as `Vec<Value>`"
-  },
-  {
-   "src": "tests/game_fakes.py:123:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:126:8",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment targets receive clones, not aliases"
-  },
-  {
-   "src": "tests/game_fakes.py:141:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/game_fakes.py:144:21",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/game_fakes.py:149:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `__hash__` inferred as `i64`"
-  },
-  {
-   "src": "tests/game_fakes.py:153:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:174:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:203:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_done` inferred as `bool`"
-  },
-  {
-   "src": "tests/game_fakes.py:207:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:218:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:249:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/game_fakes.py:20:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/game_fakes.py:21:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/game_fakes.py:23:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/game_fakes.py:24:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }
