@@ -1,5 +1,15 @@
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -3685,8 +3695,29 @@ impl UnoGame {
         }
         __xlate_rand_shuffle(&mut self.deck);
     }
-    pub fn draw_card<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `draw_card` has unannotated parameter `player_id`")
+    pub fn draw_card(&mut self, player_id: &Value, count: i64) -> Vec<String> {
+        let mut drawn = vec![];
+        for _ in 0..count {
+            if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+                if ((self.discard_pile).len() as i64) > 1 {
+                    let mut top_card = self.discard_pile.pop();
+                    self.deck = Some(serde_json::to_value(&(self.discard_pile.copy())).unwrap());
+                    self.discard_pile = Some(serde_json::to_value(&(vec![top_card])).unwrap());
+                    __xlate_rand_shuffle(&mut self.deck);
+                } else {
+                    break;
+                }
+            }
+            if (self.deck).as_ref().is_some_and(|__x| __truthy(__x)) {
+                drawn.push(self.deck.pop());
+            }
+        }
+        (self.hands)
+            .get((player_id).as_str().unwrap_or(""))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", player_id)))
+            .clone()
+            .extend(drawn);
+        drawn
     }
     pub fn get_playable_cards<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `get_playable_cards` has unannotated parameter `player_id`")

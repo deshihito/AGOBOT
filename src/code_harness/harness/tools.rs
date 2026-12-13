@@ -1985,7 +1985,7 @@ impl ToolExecutor {
                 {
                     continue;
                 }
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (code-harness/harness/tools.py:195:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (i, line) escape into enclosing scope (code-harness/harness/tools.py:195:16)
             }
         }
         out.join("\n")
@@ -2080,7 +2080,7 @@ impl ToolExecutor {
         let mut last_error = "";
         for (url, parser) in attempts {
             let mut req = urllib.request.Request(url);
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (code-harness/harness/tools.py:252:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (page, resp) escape into enclosing scope (code-harness/harness/tools.py:252:12)
             let mut results = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             if results {
                 return (results
@@ -2157,9 +2157,9 @@ impl ToolExecutor {
 pub fn _bing_unwrap(url: String) -> String {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<String> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_7: Option<String> = None;
+        let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<String> {
                 let mut q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query);
                 let mut u = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
@@ -2174,10 +2174,10 @@ pub fn _bing_unwrap(url: String) -> String {
                 None
             },
         ));
-        match __try_res_4 {
+        match __try_res_6 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_7 = __r;
                 } else {
                 }
             }
@@ -2185,29 +2185,29 @@ pub fn _bing_unwrap(url: String) -> String {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> { None },
                         ));
-                        match __h_res_7 {
+                        match __h_res_9 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_7 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_8 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_8 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_8 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_7 {
             return __v;
         }
     }
@@ -2218,17 +2218,17 @@ pub fn _parse_bing(page: String) -> Vec<Value> {
     let mut parser = _BingParser::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<Vec<Value>> = None;
-        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 =
+        let mut __try_ret_11: Option<Vec<Value>> = None;
+        let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_10 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 parser.feed(page);
                 None
             }));
-        match __try_res_8 {
+        match __try_res_10 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_9 = __r;
+                    __try_ret_11 = __r;
                 } else {
                 }
             }
@@ -2236,29 +2236,29 @@ pub fn _parse_bing(page: String) -> Vec<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> { None },
                         ));
-                        match __h_res_11 {
+                        match __h_res_13 {
                             Ok(__hr) => {
-                                __try_ret_9 = __hr;
+                                __try_ret_11 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_10 = Some(__hp);
+                                __try_pend_12 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_12 = Some(__payload);
                     }
                 } else {
-                    __try_pend_10 = Some(__payload);
+                    __try_pend_12 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_10 {
+        if let Some(__p) = __try_pend_12 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_9 {
+        if let Some(__v) = __try_ret_11 {
             return __v;
         }
     }
@@ -2320,17 +2320,17 @@ pub fn _parse_ddg(page: String) -> Vec<Value> {
     let mut parser = _DDGParser::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_13: Option<Vec<Value>> = None;
-        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_12 =
+        let mut __try_ret_15: Option<Vec<Value>> = None;
+        let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_14 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 parser.feed(page);
                 None
             }));
-        match __try_res_12 {
+        match __try_res_14 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_13 = __r;
+                    __try_ret_15 = __r;
                 } else {
                 }
             }
@@ -2338,29 +2338,29 @@ pub fn _parse_ddg(page: String) -> Vec<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> { None },
                         ));
-                        match __h_res_15 {
+                        match __h_res_17 {
                             Ok(__hr) => {
-                                __try_ret_13 = __hr;
+                                __try_ret_15 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_14 = Some(__hp);
+                                __try_pend_16 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_16 = Some(__payload);
                     }
                 } else {
-                    __try_pend_14 = Some(__payload);
+                    __try_pend_16 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_14 {
+        if let Some(__p) = __try_pend_16 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_13 {
+        if let Some(__v) = __try_ret_15 {
             return __v;
         }
     }
@@ -2432,17 +2432,17 @@ pub fn _html_to_text(page: String) -> String {
     let mut parser = _TextExtractor::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_17: Option<String> = None;
-        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_16 =
+        let mut __try_ret_19: Option<String> = None;
+        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_18 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 parser.feed(page);
                 None
             }));
-        match __try_res_16 {
+        match __try_res_18 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_17 = __r;
+                    __try_ret_19 = __r;
                 } else {
                 }
             }
@@ -2450,29 +2450,29 @@ pub fn _html_to_text(page: String) -> String {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> { None },
                         ));
-                        match __h_res_19 {
+                        match __h_res_21 {
                             Ok(__hr) => {
-                                __try_ret_17 = __hr;
+                                __try_ret_19 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_18 = Some(__hp);
+                                __try_pend_20 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_18 = Some(__payload);
+                        __try_pend_20 = Some(__payload);
                     }
                 } else {
-                    __try_pend_18 = Some(__payload);
+                    __try_pend_20 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_18 {
+        if let Some(__p) = __try_pend_20 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_17 {
+        if let Some(__v) = __try_ret_19 {
             return __v;
         }
     }
@@ -2550,9 +2550,9 @@ pub fn schemas_for(allowed: Vec<String>, include_delegate: bool) -> Vec<Value> {
 pub fn execute_tool(executor: ToolExecutor, name: String, args: &Value) -> String {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_21: Option<String> = None;
-        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_20 =
+        let mut __try_ret_23: Option<String> = None;
+        let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_22 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 if name.as_str() == "list_files" {
                     return Some(executor.list_files(__str_of(
@@ -2712,10 +2712,10 @@ pub fn execute_tool(executor: ToolExecutor, name: String, args: &Value) -> Strin
                 return Some(format!("ERROR: unknown tool {}", name));
                 None
             }));
-        match __try_res_20 {
+        match __try_res_22 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_21 = __r;
+                    __try_ret_23 = __r;
                 } else {
                 }
             }
@@ -2723,65 +2723,65 @@ pub fn execute_tool(executor: ToolExecutor, name: String, args: &Value) -> Strin
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "GuardError") {
-                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
                                 return Some(format!("ERROR: guard refused: {}", exc));
                                 None
                             },
                         ));
-                        match __h_res_23 {
+                        match __h_res_25 {
                             Ok(__hr) => {
-                                __try_ret_21 = __hr;
+                                __try_ret_23 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_22 = Some(__hp);
+                                __try_pend_24 = Some(__hp);
                             }
                         }
                     } else if __xlate_exc_matches(&__exc, "KeyError") {
-                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
                                 return Some(format!("ERROR: missing argument {}", exc));
                                 None
                             },
                         ));
-                        match __h_res_24 {
+                        match __h_res_26 {
                             Ok(__hr) => {
-                                __try_ret_21 = __hr;
+                                __try_ret_23 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_22 = Some(__hp);
+                                __try_pend_24 = Some(__hp);
                             }
                         }
                     } else if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
                                 return Some(format!("ERROR: {}: {}", "str".to_string(), exc));
                                 None
                             },
                         ));
-                        match __h_res_25 {
+                        match __h_res_27 {
                             Ok(__hr) => {
-                                __try_ret_21 = __hr;
+                                __try_ret_23 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_22 = Some(__hp);
+                                __try_pend_24 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_24 = Some(__payload);
                     }
                 } else {
-                    __try_pend_22 = Some(__payload);
+                    __try_pend_24 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_22 {
+        if let Some(__p) = __try_pend_24 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_21 {
+        if let Some(__v) = __try_ret_23 {
             return __v;
         }
     }

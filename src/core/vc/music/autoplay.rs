@@ -1636,7 +1636,20 @@ impl AutoplayMixin {
         let mut enabled = state.get("autoplay_enabled", false);
         let mut embed = we();
         let mut view = AutoplayHistoryView(self, r.guild().id, embed);
-        (r.send((), (), wrap_panel_view(view), (), true, false, false, ())).await;
+        (r.send(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            (),
+            wrap_panel_view(view),
+            (),
+            true,
+            false,
+            false,
+            (),
+        ))
+        .await;
     }
     // UNIMPLEMENTED: function `_history_clear_impl` has unannotated parameter(s): interaction (core/vc/music/autoplay.py:153:4)
     // UNIMPLEMENTED: function `_autoplay_exclude_keys` has unannotated parameter(s): state (core/vc/music/autoplay.py:166:4)

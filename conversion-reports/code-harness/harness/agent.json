@@ -2,9 +2,9 @@
  "source": "code-harness/harness/agent.py",
  "from": "python",
  "to": "rust",
- "total": 488,
- "full": 460,
- "partial": 21,
+ "total": 495,
+ "full": 470,
+ "partial": 20,
  "unsupported": [
   {
    "src": "code-harness/harness/agent.py:9:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `prepass` has unresolved symbol(s): build_project_map"
-  },
-  {
-   "src": "code-harness/harness/agent.py:51:51",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "code-harness/harness/agent.py:89:0",
@@ -41,12 +35,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/agent.py:550:16",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   }
  ],
  "partial_notes": [
@@ -127,12 +115,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "code-harness/harness/agent.py:565:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_short_text` inferred from same-module call sites/defaults: text: Value"
   },
   {
    "src": "code-harness/harness/agent.py:614:4",

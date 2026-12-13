@@ -1805,13 +1805,14 @@ fn __xlate_uuid4() -> String {
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/support/server_analytics/render.py:23:0)
 
+pub use crate::core::leaderboard_image::board_safe_name;
 pub use crate::core::leaderboard_image::BG;
 pub use crate::core::leaderboard_image::BOARD_W;
 pub use crate::core::leaderboard_image::CARD_BORDER;
 pub use crate::core::leaderboard_image::DEFAULT_ACCENT;
 pub use crate::core::leaderboard_image::INK;
 pub use crate::core::leaderboard_image::MUTE;
-// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fit_text, fmt_int (core/support/server_analytics/render.py:24:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fit_text, fmt_int (core/support/server_analytics/render.py:24:0)
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint (core/support/server_analytics/render.py:35:0)
 
@@ -2085,7 +2086,7 @@ pub fn _draw_header(
     let mut name_font = _font(40);
     let mut shown = fit_text(
         draw,
-        board_safe_name(server_name, "サーバー"),
+        board_safe_name(Some(server_name), "サーバー".to_string()),
         name_font,
         BOARD_W - MARGIN * 2,
     );
@@ -2407,8 +2408,8 @@ pub fn _named_rows(
             let (uid, count) = __comp_item.clone();
             Some((
                 board_safe_name(
-                    names.get(&uid).cloned().unwrap_or(fallback_name(uid)),
-                    "不明",
+                    Some(names.get(&uid).cloned().unwrap_or(fallback_name(uid))),
+                    "不明".to_string(),
                 ),
                 format!("{}{}", fmt_int(count), suffix),
             ))

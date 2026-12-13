@@ -6925,7 +6925,16 @@ impl CountRecentJoinsTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((count_recent_joins((), now, 7)) as i128),
+            __XlatePyVal::Int(
+                (count_recent_joins(
+                    {
+                        let _ = (());
+                        &serde_json::Value::Null
+                    },
+                    now,
+                    7,
+                )) as i128,
+            ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,

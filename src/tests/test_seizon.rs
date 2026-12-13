@@ -6953,11 +6953,11 @@ impl ParseTsTests {
     }
 }
 
-pub fn _cog(users: Option<Value>) -> crate::cogs::game::FujoSurvival {
+pub fn _cog(users: &Value) -> crate::cogs::game::FujoSurvival {
     let mut cog = crate::core::game::seizon::cog::FujoSurvival::__xlate_placeholder();
     cog.bot = __XlateNamespace::new(vec![("get_user".to_string(), serde_json::Value::Null)]);
     cog.users = if users.is_some() {
-        users.clone().unwrap()
+        (users).clone()
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
@@ -7045,7 +7045,15 @@ impl CalculateTitleTests {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cog = Some(serde_json::to_value(&(_cog({ None }))).unwrap());
+        self.cog = Some(
+            serde_json::to_value(
+                &(_cog({
+                    let _ = (());
+                    &serde_json::Value::Null
+                })),
+            )
+            .unwrap(),
+        );
         self.noon = __XlateDatetime::new(2026, 1, 5, 12, 0, 0, 0, Some(__data_JST()));
     }
     pub fn test_few_records_is_general_survivor(&mut self) {
@@ -7552,9 +7560,7 @@ impl RecordActivityGateTests {
         __errs
     }
     pub async fn test_unregistered_user_is_ignored(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
+        let mut cog = _cog(&(serde_json::Value::Object(vec![].into_iter().collect())));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(123, "MESSAGE".to_string(), "online".to_string())).await;
@@ -7563,14 +7569,16 @@ impl RecordActivityGateTests {
         );
     }
     pub async fn test_throttled_within_interval(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![(
-                (5).to_string(),
-                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![(
+                    (5).to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         cog._last_record
             .insert(5, __XlateDatetime::now(Some(__XlateTimezone::utc())));
         let mut spawned = vec![];
@@ -7581,14 +7589,16 @@ impl RecordActivityGateTests {
         );
     }
     pub async fn test_registered_user_is_spawned(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![(
-                (5).to_string(),
-                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![(
+                    (5).to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(5, "VOICE".to_string(), "online".to_string())).await;
@@ -7731,9 +7741,7 @@ impl StatusEmbedTests {
         }
     }
     pub async fn test_unregistered_returns_none(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
+        let mut cog = _cog(&(serde_json::Value::Object(vec![].into_iter().collect())));
         let mut target = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(8)).unwrap()),
             (
@@ -7982,14 +7990,16 @@ impl StatusEmbedTests {
         };
     }
     pub async fn test_no_activity_yet(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![(
-                (7).to_string(),
-                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![(
+                    (7).to_string(),
+                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         cog._latest_activity = {
             let __mock = __XlateMock::new("AsyncMock");
             __mock.set_return_py(__XlatePyVal::Null);
@@ -8638,20 +8648,22 @@ impl RankingAltitudeTests {
         __errs
     }
     pub async fn test_active_ranking_uses_altitude(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![
-                (
-                    (7).to_string(),
-                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
-                ),
-                (
-                    (8).to_string(),
-                    (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        (7).to_string(),
+                        (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                    ),
+                    (
+                        (8).to_string(),
+                        (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
         let mut rows = vec![
             serde_json::Value::Object(
@@ -9215,28 +9227,30 @@ impl AnalysisActionTests {
         __errs
     }
     pub async fn test_insufficient_data_branch(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![(
-                (7).to_string(),
-                (serde_json::Value::Object(
-                    vec![
-                        (
-                            ("streak_count").to_string(),
-                            serde_json::to_value(&(1)).unwrap(),
-                        ),
-                        (
-                            ("is_frozen").to_string(),
-                            serde_json::to_value(&(false)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![(
+                    (7).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("streak_count").to_string(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                ("is_frozen").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         cog._activities_since = {
             let __mock = __XlateMock::new("AsyncMock");
             __mock.set_return_py(__XlatePyVal::List(vec![]));
@@ -9284,28 +9298,30 @@ impl AnalysisActionTests {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_chart_branch_sends_view_and_file(&mut self) {
-        let mut cog = _cog(Some(serde_json::Value::Object(
-            vec![(
-                (7).to_string(),
-                (serde_json::Value::Object(
-                    vec![
-                        (
-                            ("streak_count").to_string(),
-                            serde_json::to_value(&(1)).unwrap(),
-                        ),
-                        (
-                            ("is_frozen").to_string(),
-                            serde_json::to_value(&(false)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = _cog(
+            &(serde_json::Value::Object(
+                vec![(
+                    (7).to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("streak_count").to_string(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                ("is_frozen").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
         let mut records: Vec<Value> = Vec::new();
         for days_ago in {

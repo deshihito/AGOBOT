@@ -997,7 +997,12 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register("jinrou".to_string());
         let mut db_api = config.db_api;
-        crate::core::game::jinrou::jinrou_guide::register_roles(HELP_ROLES);
+        crate::core::game::jinrou::jinrou_guide::register_roles(
+            (HELP_ROLES)
+                .iter()
+                .map(|__x| serde_json::to_value(&(*__x)).unwrap())
+                .collect::<Vec<_>>(),
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -3395,7 +3395,16 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
     }
     (interaction.get_attr("response").defer()).await;
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:276:4)
-    (_notify_applicant(cog, interaction, message, entry)).await;
+    (_notify_applicant(
+        cog,
+        interaction,
+        {
+            let _ = (message);
+            &serde_json::Value::Null
+        },
+        entry,
+    ))
+    .await;
     if already && edited {
         {
             let _ = (interaction

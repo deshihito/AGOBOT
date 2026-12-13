@@ -8619,13 +8619,16 @@ impl GuideTextTest {
             self.__base.long_message,
             None,
         );
-        crate::core::game::jinrou::jinrou_guide::register_roles(vec![(
-            "新しい役職".to_string(),
-            "人狼陣営".to_string(),
-            "テスト".to_string(),
-            "X.PNG".to_string(),
-            "new-role".to_string(),
-        )]);
+        crate::core::game::jinrou::jinrou_guide::register_roles(vec![serde_json::to_value(
+            &((
+                serde_json::Value::String(("新しい役職").to_string()),
+                serde_json::Value::String(("人狼陣営").to_string()),
+                serde_json::Value::String(("テスト").to_string()),
+                serde_json::Value::String(("X.PNG").to_string()),
+                serde_json::Value::String(("new-role").to_string()),
+            )),
+        )
+        .unwrap()]);
         {
             __xlate_install_exc_hook();
             let mut __try_ret_18: Option<()> = None;

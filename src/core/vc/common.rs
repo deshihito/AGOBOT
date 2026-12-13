@@ -4,6 +4,8 @@
 //! それぞれの処理は各機能の cog にある実装関数（``_xxx_impl``）を呼ぶだけ。
 //! VC を誰が使っているかは core/vc/voice_session.py が持つ。
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
@@ -1528,12 +1530,22 @@ pub fn main() {
             .into_iter()
             .collect(),
         );
-        let mut GVC_ROOM_ACTIONS = std::collections::HashSet::from([
-            "gvc_room_list".to_string(),
-            "gvc_members".to_string(),
-            "gvc_chat_disconnect".to_string(),
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ]);
+        let mut GVC_ROOM_ACTIONS = {
+            let mut __star_4: std::collections::HashSet<serde_json::Value> =
+                std::collections::HashSet::new();
+            __star_4.insert(serde_json::Value::String(("gvc_room_list").to_string()));
+            __star_4.insert(serde_json::Value::String(("gvc_members").to_string()));
+            __star_4.insert(serde_json::Value::String(
+                ("gvc_chat_disconnect").to_string(),
+            ));
+            __star_4.extend(
+                (GVC_ROOM_FORMS)
+                    .iter()
+                    .cloned()
+                    .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+            );
+            __star_4
+        };
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

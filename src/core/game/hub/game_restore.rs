@@ -170,6 +170,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -734,7 +740,66 @@ pub fn session_entries(game_id: String) -> HashMap<i64, Value> {
         if !(value.is_object()) {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/hub/game_restore.py:267:8)
+        let mut channel_id: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_15: Option<HashMap<i64, Value>> = None;
+            let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_13: u8 = 0;
+            let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<HashMap<i64, Value>> {
+                    channel_id = __xlate_parse_int(key);
+                    None
+                },
+            ));
+            match __try_res_14 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_15 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_17 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<HashMap<i64, Value>> {
+                                    {
+                                        __try_jump_13 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_17 {
+                                Ok(__hr) => {
+                                    __try_ret_15 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_16 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_16 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_16 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_16 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_15 {
+                return __v;
+            }
+            if __try_jump_13 == 1 {
+                break;
+            } else if __try_jump_13 == 2 {
+                continue;
+            }
+        }
         entries.insert(channel_id, (value).clone());
     }
     entries
@@ -743,17 +808,17 @@ pub fn session_entries(game_id: String) -> HashMap<i64, Value> {
 pub fn flush_store() -> bool {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_14: Option<bool> = None;
-        let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_13 =
+        let mut __try_ret_19: Option<bool> = None;
+        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_18 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 return Some(get_store().flush());
                 None
             }));
-        match __try_res_13 {
+        match __try_res_18 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_14 = __r;
+                    __try_ret_19 = __r;
                 } else {
                 }
             }
@@ -761,7 +826,7 @@ pub fn flush_store() -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 __data_logger().warning(&format!(
                                     "{}",
@@ -771,26 +836,26 @@ pub fn flush_store() -> bool {
                                 None
                             },
                         ));
-                        match __h_res_16 {
+                        match __h_res_21 {
                             Ok(__hr) => {
-                                __try_ret_14 = __hr;
+                                __try_ret_19 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_15 = Some(__hp);
+                                __try_pend_20 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_15 = Some(__payload);
+                        __try_pend_20 = Some(__payload);
                     }
                 } else {
-                    __try_pend_15 = Some(__payload);
+                    __try_pend_20 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_15 {
+        if let Some(__p) = __try_pend_20 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_14 {
+        if let Some(__v) = __try_ret_19 {
             return __v;
         }
     }

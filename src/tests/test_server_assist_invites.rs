@@ -9896,8 +9896,14 @@ impl InviteSettingsTest {
             3,
             serde_json::Value::Null,
         );
-        (crate::core::support::server_assist::features::invites::on_invite_create((), invite))
-            .await;
+        (crate::core::support::server_assist::features::invites::on_invite_create(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            invite,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (crate::core::support::server_assist::features::invites::__global__invites()
@@ -9912,8 +9918,14 @@ impl InviteSettingsTest {
             self.__base.long_message,
             None,
         );
-        (crate::core::support::server_assist::features::invites::on_invite_delete((), invite))
-            .await;
+        (crate::core::support::server_assist::features::invites::on_invite_delete(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            invite,
+        ))
+        .await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("1:new").to_string()),
             __XlatePyVal::Dict(

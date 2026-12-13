@@ -9048,7 +9048,11 @@ impl MiqResolveFormatTest {
         let mut seen = (0..300)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| crate::core::general::miq::miq::miq_resolve_format("random"))
+            .map(|_| {
+                crate::core::general::miq::miq::miq_resolve_format(
+                    &(serde_json::Value::String(("random").to_string())),
+                )
+            })
             .collect::<std::collections::HashSet<_>>();
         __xlate_assert_not_in(
             __XlatePyVal::Str(("line").to_string()),
@@ -9395,7 +9399,10 @@ impl MiqResolveFormatTest {
         } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (crate::core::general::miq::miq::miq_resolve_format(fmt)).to_string(),
+                    (crate::core::general::miq::miq::miq_resolve_format(
+                        &(serde_json::to_value(&(fmt)).unwrap()),
+                    ))
+                    .to_string(),
                 ),
                 __XlatePyVal::Str((fmt).to_string()),
                 self.__base.long_message,
@@ -9404,14 +9411,14 @@ impl MiqResolveFormatTest {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
                     (crate::core::general::miq::miq::miq_resolve_format(
-                        serde_json::Value::Object(
+                        &(serde_json::Value::Object(
                             vec![(
                                 ("format").to_string(),
                                 serde_json::to_value(&(fmt)).unwrap(),
                             )]
                             .into_iter()
                             .collect(),
-                        ),
+                        )),
                     ))
                     .to_string(),
                 ),
@@ -9424,23 +9431,32 @@ impl MiqResolveFormatTest {
     pub fn test_invalid_falls_back_to_quote(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::miq::miq::miq_resolve_format("bogus")).to_string(),
+                (crate::core::general::miq::miq::miq_resolve_format(
+                    &(serde_json::Value::String(("bogus").to_string())),
+                ))
+                .to_string(),
             ),
             __XlatePyVal::Str(("quote").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((crate::core::general::miq::miq::miq_resolve_format(())).to_string()),
+            __XlatePyVal::Str(
+                (crate::core::general::miq::miq::miq_resolve_format({
+                    let _ = (());
+                    &serde_json::Value::Null
+                }))
+                .to_string(),
+            ),
             __XlatePyVal::Str(("quote").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::miq::miq::miq_resolve_format(serde_json::Value::Object(
-                    vec![].into_iter().collect(),
-                )))
+                (crate::core::general::miq::miq::miq_resolve_format(
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
+                ))
                 .to_string(),
             ),
             __XlatePyVal::Str(("quote").to_string()),
@@ -9453,14 +9469,14 @@ impl MiqResolveFormatTest {
             __xlate_assert_in(
                 __XlatePyVal::Str(
                     (crate::core::general::miq::miq::miq_resolve_format(
-                        serde_json::Value::Object(
+                        &(serde_json::Value::Object(
                             vec![(
                                 ("format").to_string(),
                                 serde_json::to_value(&("random")).unwrap(),
                             )]
                             .into_iter()
                             .collect(),
-                        ),
+                        )),
                     ))
                     .to_string(),
                 ),
@@ -11186,8 +11202,78 @@ impl MiqLineMediaTest {
     pub fn test_mixed_conversation_with_media(&mut self) {
         let mut entries = vec![
             _entry("相手", "写真送るね", 1, 36, ()),
-            todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
-            todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+            {
+                let mut __dict_169 = serde_json::Map::new();
+                match &(_entry("相手", "", 1, 37, ())) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_169.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_169.insert(
+                    ("images").to_string(),
+                    serde_json::to_value(&(vec![_solid_bytes((0, 128, 255), (120, 90))])).unwrap(),
+                );
+                serde_json::Value::Object(__dict_169)
+            },
+            {
+                let mut __dict_170 = serde_json::Map::new();
+                match &(_entry("自分", "", 2, 38, ())) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_170.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_170.insert(
+                    ("stickers").to_string(),
+                    serde_json::to_value(&(vec![_solid_bytes((255, 0, 0), (160, 160))])).unwrap(),
+                );
+                serde_json::Value::Object(__dict_170)
+            },
             _entry("自分", "ありがとう！", 2, 39, ()),
         ];
         self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
@@ -11223,7 +11309,7 @@ impl MiqLineMediaTest {
                 __XlatePyVal::List(
                     (segs)
                         .iter()
-                        .map(|__pyv_171| __xlate_py_from_json((__pyv_171)))
+                        .map(|__pyv_173| __xlate_py_from_json((__pyv_173)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -11247,7 +11333,7 @@ impl MiqLineMediaTest {
                     __XlatePyVal::List(
                         (segs)
                             .iter()
-                            .map(|__pyv_175| __xlate_py_from_json((__pyv_175)))
+                            .map(|__pyv_177| __xlate_py_from_json((__pyv_177)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -11264,7 +11350,7 @@ impl MiqLineMediaTest {
                     __XlatePyVal::List(
                         (segs)
                             .iter()
-                            .map(|__pyv_179| __xlate_py_from_json((__pyv_179)))
+                            .map(|__pyv_181| __xlate_py_from_json((__pyv_181)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -11282,7 +11368,7 @@ impl MiqLineMediaTest {
                 __XlatePyVal::List(
                     (segs)
                         .iter()
-                        .map(|__pyv_182| __xlate_py_from_json((__pyv_182)))
+                        .map(|__pyv_184| __xlate_py_from_json((__pyv_184)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((2) as i128),
@@ -11305,7 +11391,7 @@ impl MiqLineMediaTest {
                 __XlatePyVal::List(
                     (segs)
                         .iter()
-                        .map(|__pyv_185| __xlate_py_from_json((__pyv_185)))
+                        .map(|__pyv_187| __xlate_py_from_json((__pyv_187)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((3) as i128),
@@ -11572,7 +11658,7 @@ impl MiqLineChainTest {
                 vec![__XlatePyVal::List(
                     (chain)
                         .iter()
-                        .map(|__pyv_188| __xlate_py_from_json((__pyv_188)))
+                        .map(|__pyv_190| __xlate_py_from_json((__pyv_190)))
                         .collect(),
                 )],
             ),
@@ -11827,7 +11913,7 @@ impl MiqFontPathRegressionTest {
         ]);
         {
             let __v = match &(found) {
-                Some(__pyv_190) => __XlatePyVal::Str((__pyv_190).to_string()),
+                Some(__pyv_192) => __XlatePyVal::Str((__pyv_192).to_string()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -11865,22 +11951,22 @@ impl MiqFontPathRegressionTest {
         let mut found: Option<String> = None;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_192: Option<()> = None;
-            let mut __try_pend_193: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_191 =
+            let mut __try_ret_194: Option<()> = None;
+            let mut __try_pend_195: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_193 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     found = crate::core::general::miq::miq::_miq_emoji_font_path();
                     None
                 }));
-            match __try_res_191 {
+            match __try_res_193 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_192 = __r;
+                        __try_ret_194 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_193 = Some(__payload);
+                    __try_pend_195 = Some(__payload);
                 }
             }
             {
@@ -11889,16 +11975,16 @@ impl MiqFontPathRegressionTest {
                     .lock()
                     .unwrap() = __v;
             }
-            if let Some(__p) = __try_pend_193 {
+            if let Some(__p) = __try_pend_195 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_192 {
+            if let Some(__v) = __try_ret_194 {
                 return;
             }
         }
         __xlate_assert_eq(
             match &(found) {
-                Some(__pyv_195) => __XlatePyVal::Str((__pyv_195).to_string()),
+                Some(__pyv_197) => __XlatePyVal::Str((__pyv_197).to_string()),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_builtin(
@@ -11965,8 +12051,8 @@ impl MiqFontPathRegressionTest {
         );
     }
     pub fn test_read_file_falls_back_to_stray(&mut self) {
-        let __td_196 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_196.name();
+        let __td_198 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_198.name();
         let mut main = std::path::PathBuf::from(tmp).join("miq.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
         {
@@ -11999,7 +12085,7 @@ impl MiqFontPathRegressionTest {
             __s.chars().count() as i64
         };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_miq_formats.py:901:12)
-        __td_196.exit();
+        __td_198.exit();
     }
 }
 
@@ -12115,13 +12201,13 @@ impl MiqBundledOnlyRenderTest {
             __XlatePyVal::List(
                 (fonts)
                     .iter()
-                    .map(|__pyv_200| {
-                        let __pyt_201 = (__pyv_200);
+                    .map(|__pyv_202| {
+                        let __pyt_203 = (__pyv_202);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_201.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_201.1).to_string()),
-                            match (&__pyt_201.2) {
-                                Some(__pyv_202) => __XlatePyVal::Str((__pyv_202).to_string()),
+                            __XlatePyVal::Str((&__pyt_203.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_203.1).to_string()),
+                            match (&__pyt_203.2) {
+                                Some(__pyv_204) => __XlatePyVal::Str((__pyv_204).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         ])
@@ -12492,7 +12578,7 @@ impl MiqRegenerateDispatchTest {
                         __XlatePyVal::List(
                             (self.cog.calls)
                                 .iter()
-                                .map(|__pyv_207| __XlatePyVal::Str((__pyv_207).to_string()))
+                                .map(|__pyv_209| __XlatePyVal::Str((__pyv_209).to_string()))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -12512,7 +12598,7 @@ impl MiqRegenerateDispatchTest {
                         __XlatePyVal::List(
                             (self.cog.calls)
                                 .iter()
-                                .map(|__pyv_212| __XlatePyVal::Str((__pyv_212).to_string()))
+                                .map(|__pyv_214| __XlatePyVal::Str((__pyv_214).to_string()))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -12543,7 +12629,7 @@ impl MiqRegenerateDispatchTest {
             __XlatePyVal::List(
                 (self.cog.calls)
                     .iter()
-                    .map(|__pyv_214| __XlatePyVal::Str((__pyv_214).to_string()))
+                    .map(|__pyv_216| __XlatePyVal::Str((__pyv_216).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -12593,7 +12679,7 @@ impl MiqRegenerateDispatchTest {
             __XlatePyVal::List(
                 (self.cog.calls)
                     .iter()
-                    .map(|__pyv_216| __XlatePyVal::Str((__pyv_216).to_string()))
+                    .map(|__pyv_218| __XlatePyVal::Str((__pyv_218).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -12953,7 +13039,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (inter.response.messages)
                         .iter()
-                        .map(|__pyv_219| __xlate_py_from_json((__pyv_219)))
+                        .map(|__pyv_221| __xlate_py_from_json((__pyv_221)))
                         .collect(),
                 )],
             ),
@@ -12968,7 +13054,7 @@ impl MiqOutputViewTest {
                         __XlatePyVal::List(
                             (inter.response.messages)
                                 .iter()
-                                .map(|__pyv_224| __xlate_py_from_json((__pyv_224)))
+                                .map(|__pyv_226| __xlate_py_from_json((__pyv_226)))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -13016,7 +13102,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (cog.regen_calls)
                         .iter()
-                        .map(|__pyv_227| __xlate_py_from_json((__pyv_227)))
+                        .map(|__pyv_229| __xlate_py_from_json((__pyv_229)))
                         .collect(),
                 )],
             ),
@@ -13030,7 +13116,7 @@ impl MiqOutputViewTest {
                     __XlatePyVal::List(
                         (cog.regen_calls)
                             .iter()
-                            .map(|__pyv_231| __xlate_py_from_json((__pyv_231)))
+                            .map(|__pyv_233| __xlate_py_from_json((__pyv_233)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -13047,7 +13133,7 @@ impl MiqOutputViewTest {
                     __XlatePyVal::List(
                         (cog.regen_calls)
                             .iter()
-                            .map(|__pyv_235| __xlate_py_from_json((__pyv_235)))
+                            .map(|__pyv_237| __xlate_py_from_json((__pyv_237)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -13064,14 +13150,14 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (msg.edits)
                         .iter()
-                        .map(|__pyv_242| {
+                        .map(|__pyv_244| {
                             __XlatePyVal::Dict(
-                                (__pyv_242)
+                                (__pyv_244)
                                     .iter()
-                                    .map(|(__pyk_243, __pyv_244)| {
+                                    .map(|(__pyk_245, __pyv_246)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_243).to_string()),
-                                            __xlate_py_from_json((__pyv_244)),
+                                            __XlatePyVal::Str((__pyk_245).to_string()),
+                                            __xlate_py_from_json((__pyv_246)),
                                         )
                                     })
                                     .collect(),
@@ -13148,14 +13234,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_249| {
+                    .map(|__pyv_251| {
                         __XlatePyVal::Dict(
-                            (__pyv_249)
+                            (__pyv_251)
                                 .iter()
-                                .map(|(__pyk_250, __pyv_251)| {
+                                .map(|(__pyk_252, __pyv_253)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_250).to_string()),
-                                        __xlate_py_from_json((__pyv_251)),
+                                        __XlatePyVal::Str((__pyk_252).to_string()),
+                                        __xlate_py_from_json((__pyv_253)),
                                     )
                                 })
                                 .collect(),
@@ -13179,7 +13265,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (inter.followup.messages)
                         .iter()
-                        .map(|__pyv_254| __xlate_py_from_json((__pyv_254)))
+                        .map(|__pyv_256| __xlate_py_from_json((__pyv_256)))
                         .collect(),
                 )],
             ),
@@ -13194,7 +13280,7 @@ impl MiqOutputViewTest {
                         __XlatePyVal::List(
                             (inter.followup.messages)
                                 .iter()
-                                .map(|__pyv_259| __xlate_py_from_json((__pyv_259)))
+                                .map(|__pyv_261| __xlate_py_from_json((__pyv_261)))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -13237,7 +13323,7 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_261| __xlate_py_from_json((__pyv_261)))
+                    .map(|__pyv_263| __xlate_py_from_json((__pyv_263)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13248,14 +13334,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_265| {
+                    .map(|__pyv_267| {
                         __XlatePyVal::Dict(
-                            (__pyv_265)
+                            (__pyv_267)
                                 .iter()
-                                .map(|(__pyk_266, __pyv_267)| {
+                                .map(|(__pyk_268, __pyv_269)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_266).to_string()),
-                                        __xlate_py_from_json((__pyv_267)),
+                                        __XlatePyVal::Str((__pyk_268).to_string()),
+                                        __xlate_py_from_json((__pyv_269)),
                                     )
                                 })
                                 .collect(),
@@ -13273,7 +13359,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (inter.followup.messages)
                         .iter()
-                        .map(|__pyv_270| __xlate_py_from_json((__pyv_270)))
+                        .map(|__pyv_272| __xlate_py_from_json((__pyv_272)))
                         .collect(),
                 )],
             ),
@@ -13308,7 +13394,7 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_272| __xlate_py_from_json((__pyv_272)))
+                    .map(|__pyv_274| __xlate_py_from_json((__pyv_274)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13319,14 +13405,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_276| {
+                    .map(|__pyv_278| {
                         __XlatePyVal::Dict(
-                            (__pyv_276)
+                            (__pyv_278)
                                 .iter()
-                                .map(|(__pyk_277, __pyv_278)| {
+                                .map(|(__pyk_279, __pyv_280)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_277).to_string()),
-                                        __xlate_py_from_json((__pyv_278)),
+                                        __XlatePyVal::Str((__pyk_279).to_string()),
+                                        __xlate_py_from_json((__pyv_280)),
                                     )
                                 })
                                 .collect(),
@@ -13345,7 +13431,7 @@ impl MiqOutputViewTest {
                         __XlatePyVal::List(
                             (inter.response.messages)
                                 .iter()
-                                .map(|__pyv_283| __xlate_py_from_json((__pyv_283)))
+                                .map(|__pyv_285| __xlate_py_from_json((__pyv_285)))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),

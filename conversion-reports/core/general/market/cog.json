@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 285,
- "full": 263,
+ "full": 264,
  "partial": 15,
  "unsupported": [
-  {
-   "src": "core/general/market/cog.py:36:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): market_trade_failed"
-  },
   {
    "src": "core/general/market/cog.py:37:0",
    "node": "Import",
@@ -21,8 +15,8 @@
   {
    "src": "core/general/market/cog.py:81:8",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (at) escape into enclosing scope"
   },
   {
    "src": "core/general/market/cog.py:123:59",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 865,
- "full": 810,
+ "full": 811,
  "partial": 15,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes"
-  },
-  {
-   "src": "core/game/gambling/cog.py:47:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): gambling_action_failed"
   },
   {
    "src": "core/game/gambling/cog.py:54:0",

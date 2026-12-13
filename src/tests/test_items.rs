@@ -8869,8 +8869,8 @@ impl RegistryTest {
         use crate::core::general::common::GENERAL_ACTIONS;
         use crate::core::general::common::GENERAL_GENRES;
         let mut specs = crate::core::general::action_registry::build_general_actions(
-            GENERAL_ACTIONS,
-            GENERAL_GENRES,
+            &(serde_json::to_value(&(GENERAL_ACTIONS)).unwrap()),
+            &(serde_json::to_value(&(GENERAL_GENRES)).unwrap()),
         );
         let mut by_id = specs
             .iter()

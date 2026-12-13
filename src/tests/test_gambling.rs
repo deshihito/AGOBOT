@@ -12004,7 +12004,7 @@ impl CogFlowTest {
         __errs
     }
     pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `wallet`")
+        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `rng`")
     }
     pub fn test_slot_start_insufficient_keeps_balance(&mut self) {
         let __td_95 = __XlateTempDir::new(None, None, None, false, true);
@@ -12896,7 +12896,7 @@ impl ViewEditTest {
         __errs
     }
     pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `wallet`")
+        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `rng`")
     }
     pub fn test_slot_spin_edits_panel_instead_of_new_message(&mut self) {
         let __td_115 = __XlateTempDir::new(None, None, None, false, true);

@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 1056,
- "full": 968,
+ "total": 1061,
+ "full": 973,
  "partial": 39,
  "unsupported": [
   {
@@ -193,10 +193,10 @@
    "reason": "method `decode` has no rule"
   },
   {
-   "src": "core/general/ai/ai_context.py:229:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/general/ai/ai_context.py:230:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
   },
   {
    "src": "core/general/ai/ai_context.py:240:8",

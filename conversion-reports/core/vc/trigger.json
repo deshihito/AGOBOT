@@ -2,8 +2,8 @@
  "source": "core/vc/trigger.py",
  "from": "python",
  "to": "rust",
- "total": 304,
- "full": 231,
+ "total": 309,
+ "full": 237,
  "partial": 37,
  "unsupported": [
   {
@@ -155,12 +155,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/vc/trigger.py:142:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/vc/trigger.py:164:4",

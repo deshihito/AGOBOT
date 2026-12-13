@@ -6779,8 +6779,14 @@ impl StickyRolesTest {
         .await;
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, false, vec![guild.normal]);
-        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
-            .await;
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 ((crate::core::support::server_assist::features::stickyroles::_cache_data())
@@ -6797,8 +6803,14 @@ impl StickyRolesTest {
             None,
         );
         let mut rejoined = FakeMember::new(guild, 1, false, ());
-        (crate::core::support::server_assist::features::stickyroles::on_member_join((), rejoined))
-            .await;
+        (crate::core::support::server_assist::features::stickyroles::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            rejoined,
+        ))
+        .await;
         (rejoined.add_roles).assert_awaited_once();
         __xlate_assert_eq(
             (__xlate_py_attr(
@@ -6839,8 +6851,14 @@ impl StickyRolesTest {
     pub async fn test_disabled_does_nothing(&mut self) {
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, false, vec![guild.normal]);
-        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
-            .await;
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("1:1").to_string()),
             __XlatePyVal::Dict(
@@ -6875,8 +6893,14 @@ impl StickyRolesTest {
         .await;
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, true, vec![guild.normal]);
-        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
-            .await;
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("1:1").to_string()),
             __XlatePyVal::Dict(
@@ -6911,8 +6935,14 @@ impl StickyRolesTest {
         .await;
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, false, vec![guild.normal, guild.high]);
-        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
-            .await;
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 ((crate::core::support::server_assist::features::stickyroles::_cache_data())
@@ -6971,8 +7001,14 @@ impl StickyRolesTest {
                 ])),
             );
         }
-        (crate::core::support::server_assist::features::stickyroles::on_member_join((), member))
-            .await;
+        (crate::core::support::server_assist::features::stickyroles::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         __xlate_assert_in(
             __XlatePyVal::Str(("1:1").to_string()),
             __XlatePyVal::Dict(

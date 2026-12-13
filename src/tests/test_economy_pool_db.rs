@@ -6857,7 +6857,7 @@ pub struct _TableQuery {
     pub _client: Option<Value>,
     pub _table: Option<Value>,
     pub _values: Option<Value>,
-    pub _filters: Vec<Value>,
+    pub _filters: Vec<(String, Value)>,
 }
 impl _TableQuery {
     pub fn __xlate_placeholder() -> Self {
@@ -6878,7 +6878,7 @@ impl _TableQuery {
         __this._client = Some(client);
         __this._table = Some(table);
         __this._values = None;
-        __this._filters = Vec::<serde_json::Value>::new();
+        __this._filters = Vec::<(String, Value)>::new();
         __this
     }
     pub fn select(&mut self, _args: Vec<Value>, _kwargs: HashMap<String, Value>) -> _TableQuery {
@@ -6913,7 +6913,7 @@ impl _TableQuery {
             );
         }
         for (column, value) in self._filters {
-            if column == "id" {
+            if column.as_str() == "id" {
                 continue;
             }
             if row.get(column) != value {

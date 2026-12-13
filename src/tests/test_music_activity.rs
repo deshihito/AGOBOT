@@ -5897,7 +5897,9 @@ impl YouTubeVideoIdTest {
             }
         };
         {
-            let __v = match &(extract_youtube_video_id("https://youtu.be/not-an-id")) {
+            let __v = match &(extract_youtube_video_id(
+                &(serde_json::Value::String(("https://youtu.be/not-an-id").to_string())),
+            )) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -5910,7 +5912,9 @@ impl YouTubeVideoIdTest {
             }
         };
         {
-            let __v = match &(extract_youtube_video_id("not a URL")) {
+            let __v = match &(extract_youtube_video_id(
+                &(serde_json::Value::String(("not a URL").to_string())),
+            )) {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             };

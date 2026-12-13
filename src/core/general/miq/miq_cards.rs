@@ -1,5 +1,7 @@
 //! MIQ のスタイル別レンダラ（トレカ・ネオン・ダーク・ポップ・パステル・チケット・ノート）。元 cogs/general.py から分割。
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1460,10 +1462,11 @@ pub use crate::core::general::miq::miq::_miq_units_width;
 pub use crate::core::general::miq::miq_styles::_miq_circle_avatar;
 pub use crate::core::general::miq::miq_styles::_miq_date_str;
 pub use crate::core::general::miq::miq_styles::_miq_hash_int;
+pub use crate::core::general::miq::miq_styles::_miq_heart;
 pub use crate::core::general::miq::miq_styles::_miq_rng;
 pub use crate::core::general::miq::miq_styles::_miq_rounded_avatar;
 pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
-// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_glow_lines, _miq_glow_lines_units, _miq_heart, _miq_star4, _miq_star5 (core/general/miq/miq_cards.py:14:0)
+// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_glow_lines, _miq_glow_lines_units, _miq_star4, _miq_star5 (core/general/miq/miq_cards.py:14:0)
 
 pub const _MIQ_CARD_RARITIES: (
     (i64, (i64, i64), f64, &str),
@@ -2142,8 +2145,20 @@ pub fn render_miq_pastel_png(
     }
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
-    _miq_heart(d, 676, 108, 46, (248, 130, 175));
-    _miq_heart(d, 796, 74, 26, (250, 205, 80));
+    _miq_heart(
+        d,
+        serde_json::to_value(&(676)).unwrap(),
+        108,
+        46,
+        (248, 130, 175),
+    );
+    _miq_heart(
+        d,
+        serde_json::to_value(&(796)).unwrap(),
+        74,
+        26,
+        (250, 205, 80),
+    );
     _miq_star4(d, 876, 156, 17, (255, 255, 255), (), 2);
     _miq_star4(d, 1078, 108, 21, (250, 205, 80), (), 2);
     _miq_star4(d, 726, 470, 19, (110, 220, 190), (), 2);

@@ -25,6 +25,16 @@
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -993,9 +1003,55 @@ pub fn _build_payload(state: &Value, legal_actions: Vec<Value>, instructions: St
             (
                 ("state").to_string(),
                 serde_json::to_value(
-                    &(serde_json::to_string(&todo!(
-                        "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-                    ))
+                    &(serde_json::to_string(&{
+                        let mut __dict_0 = serde_json::Map::new();
+                        match &({
+                            let __v = (state).clone();
+                            if __truthy(&(__v)) {
+                                (__v).clone()
+                            } else {
+                                serde_json::Value::Object(vec![].into_iter().collect())
+                            }
+                        }) {
+                            serde_json::Value::Object(__dm) => {
+                                for (__dk, __dv) in __dm {
+                                    __dict_0.insert(__dk.clone(), __dv.clone());
+                                }
+                            }
+                            __other => {
+                                __xlate_raise(
+                                    "TypeError",
+                                    format!(
+                                        "'{}' object is not a mapping",
+                                        match __other {
+                                            serde_json::Value::Null => "NoneType",
+                                            serde_json::Value::Bool(_) => "bool",
+                                            serde_json::Value::Number(__n) =>
+                                                if __n.is_i64() || __n.is_u64() {
+                                                    "int"
+                                                } else {
+                                                    "float"
+                                                },
+                                            serde_json::Value::String(_) => "str",
+                                            serde_json::Value::Array(_) => "list",
+                                            serde_json::Value::Object(_) => "dict",
+                                        }
+                                    ),
+                                );
+                            }
+                        }
+                        __dict_0.insert(
+                            ("legal_actions").to_string(),
+                            serde_json::to_value(
+                                &(legal_actions
+                                    .iter()
+                                    .map(|a| _label(&(*a)))
+                                    .collect::<Vec<_>>()),
+                            )
+                            .unwrap(),
+                        );
+                        serde_json::Value::Object(__dict_0)
+                    })
                     .unwrap()),
                 )
                 .unwrap(),
@@ -1135,7 +1191,7 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
     if (answer.is_boolean() || answer.is_i64() || answer.is_u64()) {
         return {
             let __t = (if {
-                let __cmp_0 = {
+                let __cmp_1 = {
                     let __v = &(answer);
                     if let Some(__b) = __v.as_bool() {
                         __b as i64
@@ -1143,7 +1199,7 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                     }
                 };
-                (0 <= __cmp_0) && (__cmp_0 < ((legal_actions).len() as i64))
+                (0 <= __cmp_1) && (__cmp_1 < ((legal_actions).len() as i64))
             } {
                 (
                     true,
@@ -1191,8 +1247,8 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
         );
     }
     if (!text.is_empty() && text.chars().all(|__c| __c.is_numeric())) && {
-        let __cmp_1 = __xlate_parse_int(&text);
-        (0 <= __cmp_1) && (__cmp_1 < ((legal_actions).len() as i64))
+        let __cmp_2 = __xlate_parse_int(&text);
+        (0 <= __cmp_2) && (__cmp_2 < ((legal_actions).len() as i64))
     } {
         return (
             true,
@@ -1217,8 +1273,8 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
     .trim()
     .to_string();
     if text.contains(":") && (!head.is_empty() && head.chars().all(|__c| __c.is_numeric())) && {
-        let __cmp_2 = __xlate_parse_int(&head);
-        (0 <= __cmp_2) && (__cmp_2 < ((legal_actions).len() as i64))
+        let __cmp_3 = __xlate_parse_int(&head);
+        (0 <= __cmp_3) && (__cmp_3 < ((legal_actions).len() as i64))
     } {
         return (
             true,
@@ -1242,9 +1298,9 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
     } {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_4: Option<Value> = None;
-            let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_3 =
+            let mut __try_ret_5: Option<Value> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     let mut choice = fallback(legal_actions.iter().cloned().collect::<Vec<_>>());
                     if legal_actions.contains(&(choice)) {
@@ -1252,10 +1308,10 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
                     }
                     None
                 }));
-            match __try_res_3 {
+            match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_4 = __r;
+                        __try_ret_5 = __r;
                     } else {
                     }
                 }
@@ -1263,7 +1319,7 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Value> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -1272,26 +1328,26 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
                                     None
                                 },
                             ));
-                            match __h_res_6 {
+                            match __h_res_7 {
                                 Ok(__hr) => {
-                                    __try_ret_4 = __hr;
+                                    __try_ret_5 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_5 = Some(__hp);
+                                    __try_pend_6 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_5 = Some(__payload);
+                            __try_pend_6 = Some(__payload);
                         }
                     } else {
-                        __try_pend_5 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_5 {
+            if let Some(__p) = __try_pend_6 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_4 {
+            if let Some(__v) = __try_ret_5 {
                 return __v;
             }
         }
@@ -1327,7 +1383,14 @@ pub async fn choose_action_detailed(
     .cloned()
     .collect::<Vec<_>>();
     if !(!(legal).is_empty()) {
-        return AutoplayResult::new((), SOURCE_FALLBACK.to_string(), "".to_string());
+        return AutoplayResult::new(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            SOURCE_FALLBACK.to_string(),
+            "".to_string(),
+        );
     }
     if ((legal).len() as i64) == 1 {
         return AutoplayResult::new(
@@ -1339,9 +1402,9 @@ pub async fn choose_action_detailed(
     // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/game/hub/autoplay.py:143:4)
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_8: Option<AutoplayResult> = None;
-        let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_9: Option<AutoplayResult> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<AutoplayResult> {
                 return Some(AutoplayResult::new(
                     &(_fallback(legal, fallback)),
@@ -1351,10 +1414,10 @@ pub async fn choose_action_detailed(
                 None
             },
         ));
-        match __try_res_7 {
+        match __try_res_8 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_8 = __r;
+                    __try_ret_9 = __r;
                 } else {
                 }
             }
@@ -1362,7 +1425,7 @@ pub async fn choose_action_detailed(
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<AutoplayResult> {
                                 return Some(AutoplayResult::new(
                                     &(__xlate_index(&legal, 0 as i64)),
@@ -1372,26 +1435,26 @@ pub async fn choose_action_detailed(
                                 None
                             },
                         ));
-                        match __h_res_10 {
+                        match __h_res_11 {
                             Ok(__hr) => {
-                                __try_ret_8 = __hr;
+                                __try_ret_9 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_9 = Some(__hp);
+                                __try_pend_10 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_9 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 } else {
-                    __try_pend_9 = Some(__payload);
+                    __try_pend_10 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_9 {
+        if let Some(__p) = __try_pend_10 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_8 {
+        if let Some(__v) = __try_ret_9 {
             return __v;
         }
     }

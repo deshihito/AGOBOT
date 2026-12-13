@@ -148,6 +148,12 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
     })
     .await
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1542,7 +1548,7 @@ impl RestoreMixin {
         }
         let mut queue_items = vec![];
         for item in state["queue"]._queue.into_iter().collect::<Vec<_>>() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:78:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (b62_id, filename, is_yt, target_input) escape into enclosing scope (core/vc/music/restore.py:78:12)
             queue_items.push(vec![target_input, filename, b62_id, is_yt]);
         }
         let mut current = ();
@@ -1723,9 +1729,9 @@ impl RestoreMixin {
     pub fn _save_music_snapshot(&self, guild_id: i64) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 =
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut store = crate::core::vc::voice_restore::get_store();
                     store.set_entry(
@@ -1736,10 +1742,10 @@ impl RestoreMixin {
                     store.__base.maybe_flush();
                     None
                 }));
-            match __try_res_4 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
@@ -1747,7 +1753,7 @@ impl RestoreMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().debug(&format!(
                                         "guild {}: 音楽スナップショットの保存に失敗しました",
@@ -1756,26 +1762,26 @@ impl RestoreMixin {
                                     None
                                 },
                             ));
-                            match __h_res_7 {
+                            match __h_res_8 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_6 {
                 return;
             }
         }
@@ -1783,19 +1789,19 @@ impl RestoreMixin {
     pub fn _clear_music_snapshot(&self, guild_id: i64) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<()> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 =
+            let mut __try_ret_10: Option<()> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_9 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut store = crate::core::vc::voice_restore::get_store();
                     store.set_entry("music".to_string(), format!("{}", guild_id), { None });
                     store.__base.maybe_flush();
                     None
                 }));
-            match __try_res_8 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -1803,7 +1809,7 @@ impl RestoreMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_12 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().debug(&format!(
                                         "guild {}: 音楽スナップショットの削除に失敗しました",
@@ -1812,26 +1818,26 @@ impl RestoreMixin {
                                     None
                                 }),
                             );
-                            match __h_res_11 {
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_10 {
                 return;
             }
         }
@@ -1840,18 +1846,18 @@ impl RestoreMixin {
         let mut snapshots: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_13: Option<()> = None;
-            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_12 =
+            let mut __try_ret_14: Option<()> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     snapshots =
                         crate::core::vc::voice_restore::get_store().section("music".to_string());
                     None
                 }));
-            match __try_res_12 {
+            match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_13 = __r;
+                        __try_ret_14 = __r;
                     } else {
                     }
                 }
@@ -1859,7 +1865,7 @@ impl RestoreMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_15 = std::panic::catch_unwind(
+                            let __h_res_16 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -1869,45 +1875,103 @@ impl RestoreMixin {
                                     None
                                 }),
                             );
-                            match __h_res_15 {
+                            match __h_res_16 {
                                 Ok(__hr) => {
-                                    __try_ret_13 = __hr;
+                                    __try_ret_14 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_14 = Some(__hp);
+                                    __try_pend_15 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_14 = Some(__payload);
+                            __try_pend_15 = Some(__payload);
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_15 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_14 {
+            if let Some(__p) = __try_pend_15 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_13 {
+            if let Some(__v) = __try_ret_14 {
                 return;
             }
         }
         for (guild_key, snapshot) in snapshots.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:165:12)
+            let mut guild_id: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_19: Option<()> = None;
+                let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_17: u8 = 0;
+                let __try_res_18 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        guild_id = __xlate_parse_int(guild_key);
+                        None
+                    }));
+                match __try_res_18 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_19 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_21 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        {
+                                            __try_jump_17 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_21 {
+                                    Ok(__hr) => {
+                                        __try_ret_19 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_20 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_20 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_20 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_20 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_19 {
+                    return;
+                }
+                if __try_jump_17 == 1 {
+                    break;
+                } else if __try_jump_17 == 2 {
+                    continue;
+                }
+            }
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_17: Option<()> = None;
-                let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_23: Option<()> = None;
+                let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_22 = __xlate_catch_future((async || -> Option<()> {
                     restored = (self._restore_guild_music(guild_id, snapshot)).await;
                     None
                 })())
                 .await;
-                match __try_res_16 {
+                match __try_res_22 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_17 = __r;
+                            __try_ret_23 = __r;
                         } else {
                         }
                     }
@@ -1915,7 +1979,7 @@ impl RestoreMixin {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_19 = std::panic::catch_unwind(
+                                let __h_res_25 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         __data_logger().exception(&format!(
                                             "guild {}: 音楽の復旧に失敗しました",
@@ -1925,26 +1989,26 @@ impl RestoreMixin {
                                         None
                                     }),
                                 );
-                                match __h_res_19 {
+                                match __h_res_25 {
                                     Ok(__hr) => {
-                                        __try_ret_17 = __hr;
+                                        __try_ret_23 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_18 = Some(__hp);
+                                        __try_pend_24 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_18 = Some(__payload);
+                                __try_pend_24 = Some(__payload);
                             }
                         } else {
-                            __try_pend_18 = Some(__payload);
+                            __try_pend_24 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_18 {
+                if let Some(__p) = __try_pend_24 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_17 {
+                if let Some(__v) = __try_ret_23 {
                     return;
                 }
             }
@@ -1954,17 +2018,17 @@ impl RestoreMixin {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_21: Option<()> = None;
-            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_20 =
+            let mut __try_ret_27: Option<()> = None;
+            let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_26 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     crate::core::vc::voice_restore::get_store().flush();
                     None
                 }));
-            match __try_res_20 {
+            match __try_res_26 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_21 = __r;
+                        __try_ret_27 = __r;
                     } else {
                     }
                 }
@@ -1972,33 +2036,33 @@ impl RestoreMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_23 = std::panic::catch_unwind(
+                            let __h_res_29 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger()
                                         .debug(&format!("{}", "音楽復旧後の保存に失敗しました"));
                                     None
                                 }),
                             );
-                            match __h_res_23 {
+                            match __h_res_29 {
                                 Ok(__hr) => {
-                                    __try_ret_21 = __hr;
+                                    __try_ret_27 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_22 = Some(__hp);
+                                    __try_pend_28 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_22 = Some(__payload);
+                            __try_pend_28 = Some(__payload);
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_28 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_22 {
+            if let Some(__p) = __try_pend_28 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_21 {
+            if let Some(__v) = __try_ret_27 {
                 return;
             }
         }
@@ -2098,9 +2162,9 @@ impl RestoreMixin {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_25: Option<bool> = None;
-            let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_24 = __xlate_catch_future((async || -> Option<bool> {
+            let mut __try_ret_31: Option<bool> = None;
+            let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_30 = __xlate_catch_future((async || -> Option<bool> {
                 (self._acquire_music(
                     guild,
                     channel,
@@ -2114,10 +2178,10 @@ impl RestoreMixin {
                 None
             })())
             .await;
-            match __try_res_24 {
+            match __try_res_30 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_25 = __r;
+                        __try_ret_31 = __r;
                     } else {
                     }
                 }
@@ -2125,7 +2189,7 @@ impl RestoreMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_27 = std::panic::catch_unwind(
+                            let __h_res_33 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<bool> {
                                     __data_logger().warning(&format!(
                                         "guild {}: VC へ再接続できないため音楽を復旧しません",
@@ -2135,26 +2199,26 @@ impl RestoreMixin {
                                     None
                                 }),
                             );
-                            match __h_res_27 {
+                            match __h_res_33 {
                                 Ok(__hr) => {
-                                    __try_ret_25 = __hr;
+                                    __try_ret_31 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_26 = Some(__hp);
+                                    __try_pend_32 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_26 = Some(__payload);
+                            __try_pend_32 = Some(__payload);
                         }
                     } else {
-                        __try_pend_26 = Some(__payload);
+                        __try_pend_32 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_26 {
+            if let Some(__p) = __try_pend_32 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_25 {
+            if let Some(__v) = __try_ret_31 {
                 return __v;
             }
         }
@@ -2205,7 +2269,7 @@ impl RestoreMixin {
             }
             __items.into_iter()
         } {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:224:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (b62_id, filename, is_yt, target_input) escape into enclosing scope (core/vc/music/restore.py:224:12)
             if state["queue"].full() {
                 break;
             }
@@ -2215,9 +2279,9 @@ impl RestoreMixin {
         if __truthy(&(panel_ref)) {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_29: Option<bool> = None;
-                let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_28 = __xlate_catch_future((async || -> Option<bool> {
+                let mut __try_ret_36: Option<bool> = None;
+                let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_35 = __xlate_catch_future((async || -> Option<bool> {
                     let mut panel_channel = self.bot.get_channel(__get(&panel_ref, "channel_id"));
                     if panel_channel.is_some() {
                         // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/restore.py:239:20)
@@ -2225,10 +2289,10 @@ impl RestoreMixin {
                     None
                 })())
                 .await;
-                match __try_res_28 {
+                match __try_res_35 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_29 = __r;
+                            __try_ret_36 = __r;
                         } else {
                         }
                     }
@@ -2236,7 +2300,7 @@ impl RestoreMixin {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_31 = std::panic::catch_unwind(
+                                let __h_res_38 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<bool> {
                                         __data_logger().debug(&format!(
                                             "guild {}: 音楽パネルの再取得に失敗しました",
@@ -2246,26 +2310,26 @@ impl RestoreMixin {
                                         None
                                     }),
                                 );
-                                match __h_res_31 {
+                                match __h_res_38 {
                                     Ok(__hr) => {
-                                        __try_ret_29 = __hr;
+                                        __try_ret_36 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_30 = Some(__hp);
+                                        __try_pend_37 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_30 = Some(__payload);
+                                __try_pend_37 = Some(__payload);
                             }
                         } else {
-                            __try_pend_30 = Some(__payload);
+                            __try_pend_37 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_30 {
+                if let Some(__p) = __try_pend_37 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_29 {
+                if let Some(__v) = __try_ret_36 {
                     return __v;
                 }
             }

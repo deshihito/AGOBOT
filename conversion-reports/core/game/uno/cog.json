@@ -2,9 +2,9 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 534,
- "full": 481,
- "partial": 21,
+ "total": 583,
+ "full": 525,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/uno/cog.py:2:0",
@@ -25,10 +25,28 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
   },
   {
-   "src": "core/game/uno/cog.py:69:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `draw_card` has unannotated parameter `player_id`"
+   "src": "core/game/uno/cog.py:74:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/game/uno/cog.py:75:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `copy` has no rule"
+  },
+  {
+   "src": "core/game/uno/cog.py:81:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/game/uno/cog.py:82:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extend` has no rule"
   },
   {
    "src": "core/game/uno/cog.py:85:4",
@@ -271,6 +289,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/cog.py:69:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `draw_card` inferred from same-module call sites/defaults: player_id: Value"
+  },
+  {
+   "src": "core/game/uno/cog.py:69:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `draw_card` inferred as `Vec<String>`"
   },
   {
    "src": "core/game/uno/cog.py:127:4",

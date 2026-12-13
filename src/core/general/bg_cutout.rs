@@ -530,6 +530,160 @@ impl __XlateSelectOption {
         serde_json::Value::Object(m)
     }
 }
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
 fn __xlate_bytes_hex(__b: &[u8]) -> String {
     __b.iter().map(|__c| format!("{:02x}", __c)).collect()
 }
@@ -4086,7 +4240,80 @@ impl BgCutoutMixin {
             }
         }
         for (key, record) in posts {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/bg_cutout.py:373:12)
+            let mut data: Vec<u8> = Vec::new();
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_25: Option<()> = None;
+                let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_23: u8 = 0;
+                let __try_res_24 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        data = __xlate_b64decode(
+                            &(record)
+                                .get("data_b64")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "data_b64"))
+                                })
+                                .clone(),
+                            false,
+                        );
+                        None
+                    }));
+                match __try_res_24 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_25 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_27 = __xlate_catch_future((async || -> Option<()> {
+                                    crate::core::general::common::__data_logger().warning(
+                                        &format!(
+                                            "背景透過: 結果レコード {} の画像が壊れています",
+                                            key
+                                        ),
+                                    );
+                                    (kv.delete(key)).await;
+                                    {
+                                        __try_jump_23 = 2;
+                                        return None;
+                                    }
+                                    None
+                                })(
+                                ))
+                                .await;
+                                match __h_res_27 {
+                                    Ok(__hr) => {
+                                        __try_ret_25 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_26 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_26 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_26 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_26 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_25 {
+                    return;
+                }
+                if __try_jump_23 == 1 {
+                    break;
+                } else if __try_jump_23 == 2 {
+                    continue;
+                }
+            }
             let mut channel = (self._bgcut_result_channel(
                 ((record)
                     .get("channel_id")
@@ -4097,8 +4324,71 @@ impl BgCutoutMixin {
             if channel.is_none() {
                 continue;
             }
-            let mut file = discord.File(io.BytesIO(data));
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/bg_cutout.py:383:12)
+            let mut file = discord.File(__XlateBytesIO::new(data));
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_30: Option<()> = None;
+                let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_28: u8 = 0;
+                let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
+                    (channel.send()).await;
+                    None
+                })())
+                .await;
+                match __try_res_29 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_30 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_32 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        crate::core::general::common::__data_logger().warning(
+                                            &format!(
+                                                "背景透過: 結果の投稿に失敗しました（レコード {}）",
+                                                key
+                                            ),
+                                        );
+                                        {
+                                            __try_jump_28 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_32 {
+                                    Ok(__hr) => {
+                                        __try_ret_30 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_31 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_31 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_31 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_31 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_30 {
+                    return;
+                }
+                if __try_jump_28 == 1 {
+                    break;
+                } else if __try_jump_28 == 2 {
+                    continue;
+                }
+            }
             (kv.delete(key)).await;
         }
     }

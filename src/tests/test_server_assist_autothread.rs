@@ -9135,7 +9135,14 @@ impl AutoThreadTest {
             "質問です\n詳しくは本文".to_string(),
             500,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_awaited_once_with(
             vec![],
@@ -9174,7 +9181,14 @@ impl AutoThreadTest {
             "".to_string(),
             500,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_awaited_once_with(
             vec![],
@@ -9213,7 +9227,14 @@ impl AutoThreadTest {
             "質問です".to_string(),
             500,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_not_awaited();
     }
@@ -9241,7 +9262,14 @@ impl AutoThreadTest {
             "質問です".to_string(),
             500,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_not_awaited();
     }
@@ -9277,7 +9305,14 @@ impl AutoThreadTest {
             )
             .unwrap(),
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_not_awaited();
     }
@@ -9289,7 +9324,14 @@ impl AutoThreadTest {
             "質問です".to_string(),
             500,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_not_awaited();
     }
@@ -9328,8 +9370,14 @@ impl AutoThreadTest {
             40i64,
         );
         let __ut_res_2 = __xlate_catch_future(async {
-            (crate::core::support::server_assist::features::autothread::on_message((), message))
-                .await;
+            (crate::core::support::server_assist::features::autothread::on_message(
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+                message,
+            ))
+            .await;
             (crate::core::support::server_assist::features::autothread::drain()).await;
         })
         .await;
@@ -9366,8 +9414,22 @@ impl AutoThreadTest {
             "質問です".to_string(),
             500,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_awaited_once();
     }
@@ -9397,7 +9459,14 @@ impl AutoThreadTest {
             "質問です".to_string(),
             500,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (message.create_thread).assert_not_awaited();
     }
@@ -9425,7 +9494,10 @@ impl AutoThreadTest {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             (crate::core::support::server_assist::features::autothread::on_message(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 FakeMessage::new(
                     serde_json::to_value(&(guild)).unwrap(),
                     serde_json::Value::Null,
@@ -9443,7 +9515,14 @@ impl AutoThreadTest {
             "質問です".to_string(),
             3,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), newest)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            newest,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autothread::drain()).await;
         (newest.create_thread).assert_not_awaited();
     }
@@ -9485,9 +9564,23 @@ impl AutoThreadTest {
             "質問です".to_string(),
             2,
         );
-        (crate::core::support::server_assist::features::autothread::on_message((), first)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            first,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        (crate::core::support::server_assist::features::autothread::on_message((), second)).await;
+        (crate::core::support::server_assist::features::autothread::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            second,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((first.create_thread).await_count()) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -9495,7 +9588,11 @@ impl AutoThreadTest {
             None,
         );
         (second.create_thread).assert_not_awaited();
-        (crate::core::support::server_assist::features::autothread::shutdown(())).await;
+        (crate::core::support::server_assist::features::autothread::shutdown({
+            let _ = (());
+            &serde_json::Value::Null
+        }))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

@@ -9091,7 +9091,7 @@ impl AutoReactTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::autoreact::parse_emojis(
-                    "👍, 🎉\n🔥、👍",
+                    &(serde_json::Value::String(("👍, 🎉\n🔥、👍").to_string())),
                 ))
                 .iter()
                 .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
@@ -9163,7 +9163,14 @@ impl AutoReactTest {
             serde_json::Value::Null,
             500,
         );
-        (crate::core::support::server_assist::features::autoreact::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((message.add_reaction).await_count()) as i128),
@@ -9203,7 +9210,14 @@ impl AutoReactTest {
             serde_json::to_value(&(FakeUser::new(1, true))).unwrap(),
             500,
         );
-        (crate::core::support::server_assist::features::autoreact::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
         (message.add_reaction).assert_not_awaited();
     }
@@ -9234,7 +9248,14 @@ impl AutoReactTest {
             serde_json::Value::Null,
             500,
         );
-        (crate::core::support::server_assist::features::autoreact::on_message((), other)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            other,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
         (other.add_reaction).assert_not_awaited();
         (crate::core::support::server_assist::update_settings(
@@ -9252,7 +9273,14 @@ impl AutoReactTest {
             serde_json::Value::Null,
             500,
         );
-        (crate::core::support::server_assist::features::autoreact::on_message((), disabled)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            disabled,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
         (disabled.add_reaction).assert_not_awaited();
     }
@@ -9295,8 +9323,14 @@ impl AutoReactTest {
             40i64,
         );
         let __ut_res_7 = __xlate_catch_future(async {
-            (crate::core::support::server_assist::features::autoreact::on_message((), message))
-                .await;
+            (crate::core::support::server_assist::features::autoreact::on_message(
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+                message,
+            ))
+            .await;
             (crate::core::support::server_assist::features::autoreact::drain()).await;
         })
         .await;
@@ -9337,8 +9371,22 @@ impl AutoReactTest {
             serde_json::Value::Null,
             500,
         );
-        (crate::core::support::server_assist::features::autoreact::on_message((), message)).await;
-        (crate::core::support::server_assist::features::autoreact::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
         (message.add_reaction).assert_awaited_once();
     }
@@ -9372,7 +9420,14 @@ impl AutoReactTest {
             serde_json::Value::Null,
             500,
         );
-        (crate::core::support::server_assist::features::autoreact::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
         (message.add_reaction).assert_not_awaited();
     }
@@ -9565,9 +9620,23 @@ impl AutoReactTest {
             serde_json::Value::Null,
             2,
         );
-        (crate::core::support::server_assist::features::autoreact::on_message((), first)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            first,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        (crate::core::support::server_assist::features::autoreact::on_message((), second)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            second,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((first.add_reaction).await_count()) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -9575,7 +9644,11 @@ impl AutoReactTest {
             None,
         );
         (second.add_reaction).assert_not_awaited();
-        (crate::core::support::server_assist::features::autoreact::shutdown(())).await;
+        (crate::core::support::server_assist::features::autoreact::shutdown({
+            let _ = (());
+            &serde_json::Value::Null
+        }))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -9610,7 +9683,14 @@ impl AutoReactTest {
             500,
         );
         message.add_reaction = __XlateMock::new("AsyncMock");
-        (crate::core::support::server_assist::features::autoreact::on_message((), message)).await;
+        (crate::core::support::server_assist::features::autoreact::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut cog = ServerAssistCog(__XlateNamespace::new(vec![]));

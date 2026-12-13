@@ -1407,7 +1407,68 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
             if !(path) || !(std::path::Path::new(&path).exists()) {
                 continue;
             }
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/exp/levelup.py:110:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<(Option<String>, bool)> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<(Option<String>, bool)> {
+                        todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                        None
+                    },
+                ));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(
+                                        || -> Option<(Option<String>, bool)> {
+                                            crate::core::general::common::__data_logger().debug(&format!("{}", "レベルアップカード: フォント候補の読み込みに失敗しました"));
+                                            {
+                                                __try_jump_0 = 2;
+                                                return None;
+                                            }
+                                            None
+                                        },
+                                    ),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
             pick = (path, cjk);
             break;
         }
@@ -1459,7 +1520,66 @@ pub fn _levelup_pick_display_font() -> Option<String> {
         if !(!(path).is_empty()) || !(std::path::Path::new(&path).exists()) {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/exp/levelup.py:138:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_7: Option<Option<String>> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_5: u8 = 0;
+            let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<String>> {
+                    todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                    None
+                },
+            ));
+            match __try_res_6 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_7 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<String>> {
+                                    crate::core::general::common::__data_logger().debug(&format!("{}", "レベルアップカード: 表示フォント候補の読み込みに失敗しました"));
+                                    {
+                                        __try_jump_5 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_7 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_8 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_8 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_8 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_8 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_7 {
+                return __v;
+            }
+            if __try_jump_5 == 1 {
+                break;
+            } else if __try_jump_5 == 2 {
+                continue;
+            }
+        }
         chosen = Some(path);
         break;
     }
@@ -1492,8 +1612,8 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
         let mut o = __xlate_ord(&ch);
         if o >= 126976
             || {
-                let __cmp_0 = o;
-                (8592 <= __cmp_0) && (__cmp_0 <= 11263)
+                let __cmp_10 = o;
+                (8592 <= __cmp_10) && (__cmp_10 <= 11263)
             }
             || (8205, 65039, 65038).contains(&o)
             || o < 32
@@ -1604,18 +1724,18 @@ pub fn render_levelup_card(
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_2: Option<Vec<u8>> = None;
-            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_12: Option<Vec<u8>> = None;
+            let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Vec<u8>> {
                     avatar = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA").resize((D, D), Image.LANCZOS);
                     None
                 },
             ));
-            match __try_res_1 {
+            match __try_res_11 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_2 = __r;
+                        __try_ret_12 = __r;
                     } else {
                     }
                 }
@@ -1623,36 +1743,36 @@ pub fn render_levelup_card(
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Vec<u8>> {
+                            let __h_res_14 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
                                     crate::core::general::common::__data_logger().debug(&format!(
                                         "{}",
                                         "レベルアップカード: アバターの取得に失敗しました"
                                     ));
                                     avatar = ();
                                     None
-                                },
-                            ));
-                            match __h_res_4 {
+                                }),
+                            );
+                            match __h_res_14 {
                                 Ok(__hr) => {
-                                    __try_ret_2 = __hr;
+                                    __try_ret_12 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_3 = Some(__hp);
+                                    __try_pend_13 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_3 = Some(__payload);
+                            __try_pend_13 = Some(__payload);
                         }
                     } else {
-                        __try_pend_3 = Some(__payload);
+                        __try_pend_13 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_3 {
+            if let Some(__p) = __try_pend_13 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_2 {
+            if let Some(__v) = __try_ret_12 {
                 return __v;
             }
         }
@@ -1827,9 +1947,9 @@ impl LevelUpMixin {
     pub async fn _fetch_bot_avatar(&self) -> Option<Vec<u8>> {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_6: Option<Option<Vec<u8>>> = None;
-            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 = __xlate_catch_future((async || -> Option<Option<Vec<u8>>> {
+            let mut __try_ret_16: Option<Option<Vec<u8>>> = None;
+            let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_15 = __xlate_catch_future((async || -> Option<Option<Vec<u8>>> {
                 let mut bot_user = self.bot.user;
                 if bot_user.is_none() {
                     return Some({ None });
@@ -1838,10 +1958,10 @@ impl LevelUpMixin {
                 None
             })())
             .await;
-            match __try_res_5 {
+            match __try_res_15 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_6 = __r;
+                        __try_ret_16 = __r;
                     } else {
                     }
                 }
@@ -1849,34 +1969,34 @@ impl LevelUpMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Option<Vec<u8>>> {
+                            let __h_res_18 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<Vec<u8>>> {
                                     crate::core::general::common::__data_logger()
                                         .debug(&format!("{}", "BOTアイコンの取得に失敗しました"));
                                     return Some({ None });
                                     None
-                                },
-                            ));
-                            match __h_res_8 {
+                                }),
+                            );
+                            match __h_res_18 {
                                 Ok(__hr) => {
-                                    __try_ret_6 = __hr;
+                                    __try_ret_16 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
+                                    __try_pend_17 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_7 = Some(__payload);
+                            __try_pend_17 = Some(__payload);
                         }
                     } else {
-                        __try_pend_7 = Some(__payload);
+                        __try_pend_17 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_7 {
+            if let Some(__p) = __try_pend_17 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_6 {
+            if let Some(__v) = __try_ret_16 {
                 return __v;
             }
         }

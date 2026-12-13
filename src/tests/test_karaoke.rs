@@ -6091,11 +6091,11 @@ impl _FakeResponder {
     pub async fn defer(&mut self) {}
 }
 
-pub fn _cog(sessions: Option<Value>) -> crate::cogs::vc::KaraokeCog {
+pub fn _cog(sessions: &Value) -> crate::cogs::vc::KaraokeCog {
     let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `KaraokeCog` is not a proven associated item (nested classes are not emitted as Rust types)");
     cog.bot = __XlateNamespace::new(vec![]);
     cog.sessions = if sessions.is_some() {
-        sessions.clone().unwrap()
+        (sessions).clone()
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
@@ -6218,7 +6218,10 @@ impl KaraokeImplDispatchTests {
         __errs
     }
     pub async fn test_stop_without_session_warns(&mut self) {
-        let mut cog = _cog({ None });
+        let mut cog = _cog({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "stop".to_string(), { None })).await;
         __xlate_assert_in(
@@ -6259,7 +6262,10 @@ impl KaraokeImplDispatchTests {
         );
     }
     pub async fn test_unknown_action_shows_help(&mut self) {
-        let mut cog = _cog({ None });
+        let mut cog = _cog({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "help".to_string(), { None })).await;
         __xlate_assert_in(
@@ -6284,7 +6290,10 @@ impl KaraokeImplDispatchTests {
         );
     }
     pub async fn test_start_without_lyrics_warns(&mut self) {
-        let mut cog = _cog({ None });
+        let mut cog = _cog({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "start".to_string(), { None })).await;
         __xlate_assert_in(
@@ -6331,7 +6340,10 @@ impl KaraokeImplDispatchTests {
         );
     }
     pub async fn test_score_without_session_warns(&mut self) {
-        let mut cog = _cog({ None });
+        let mut cog = _cog({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "score".to_string(), { None })).await;
         __xlate_assert_in(

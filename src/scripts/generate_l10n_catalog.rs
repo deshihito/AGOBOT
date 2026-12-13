@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -288,6 +290,13 @@ impl __XlatePattern {
 
 // UNIMPLEMENTED: import `ast` has no Rust mapping (scripts/generate_l10n_catalog.py:4:0)
 
+pub fn __global_values() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect()))
+    })
+}
+
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -302,13 +311,12 @@ pub fn main() {
             ) as f64),
             ("ja_to_en_source.json" as f64),
         );
-        // UNIMPLEMENTED: annotated assignment `values` has an unsupported type annotation (scripts/generate_l10n_catalog.py:9:0)
         for folder in (
             __truediv((ROOT as f64), ("cogs" as f64)),
             __truediv((ROOT as f64), ("core" as f64)),
         ) {
             for path in folder.rglob("*.py") {
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (scripts/generate_l10n_catalog.py:12:8)
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (tree) escape into enclosing scope (scripts/generate_l10n_catalog.py:12:8)
                 for node in ast.walk(tree) {
                     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
                         || !(todo!(
@@ -338,7 +346,7 @@ pub fn main() {
                     {
                         continue;
                     }
-                    let mut entry = (values)
+                    let mut entry = (__global_values().lock().unwrap().clone())
                         .as_object_mut()
                         .unwrap()
                         .entry(value)
@@ -380,7 +388,10 @@ pub fn main() {
         OUT.write_text(format!(
             "{}{}",
             serde_json::to_string(
-                &values
+                &__global_values()
+                    .lock()
+                    .unwrap()
+                    .clone()
                     .as_object()
                     .unwrap()
                     .values()
@@ -393,7 +404,11 @@ pub fn main() {
             .unwrap(),
             "\n"
         ));
-        println!("wrote {} source strings to {}", __len(&values), OUT);
+        println!(
+            "wrote {} source strings to {}",
+            __len(&__global_values().lock().unwrap().clone()),
+            OUT
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -22,7 +22,7 @@
    "src": "core/support/server_setup/cog.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `can_post` has unannotated parameter(s): channel, me"
+   "reason": "function `can_post` has unannotated parameter(s): channel"
   },
   {
    "src": "core/support/server_setup/cog.py:71:0",
@@ -34,7 +34,7 @@
    "src": "core/support/server_setup/cog.py:83:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `can_post_v2` has unannotated parameter(s): channel, me"
+   "reason": "function `can_post_v2` has unannotated parameter(s): channel"
   },
   {
    "src": "core/support/server_setup/cog.py:93:0",

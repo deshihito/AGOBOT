@@ -6427,7 +6427,11 @@ impl ShogiRecordTest {
             ),
             ("guild_id".to_string(), serde_json::to_value(&(66)).unwrap()),
         ]);
-        (crate::core::game::shogi::cog::record_win(s, ())).await;
+        (crate::core::game::shogi::cog::record_win(s, {
+            let _ = (());
+            &serde_json::Value::Null
+        }))
+        .await;
         __xlate_assert_eq(
             __xlate_py_method(
                 __xlate_py_attr(

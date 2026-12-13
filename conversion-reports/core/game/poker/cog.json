@@ -201,8 +201,8 @@
   {
    "src": "core/game/poker/cog.py:654:16",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (result) escape into enclosing scope"
   },
   {
    "src": "core/game/poker/cog.py:672:4",

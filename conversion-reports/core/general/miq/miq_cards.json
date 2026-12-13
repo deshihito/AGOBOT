@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 2484,
- "full": 2307,
+ "full": 2309,
  "partial": 20,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/general/miq/miq_cards.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_glow_lines, _miq_glow_lines_units, _miq_heart, _miq_star4, _miq_star5"
+   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_glow_lines, _miq_glow_lines_units, _miq_star4, _miq_star5"
   },
   {
    "src": "core/general/miq/miq_cards.py:39:0",
@@ -539,18 +539,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:319:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_heart` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:320:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_heart` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_cards.py:328:4",

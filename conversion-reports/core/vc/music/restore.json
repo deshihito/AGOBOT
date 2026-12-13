@@ -2,8 +2,8 @@
  "source": "core/vc/music/restore.py",
  "from": "python",
  "to": "rust",
- "total": 867,
- "full": 761,
+ "total": 871,
+ "full": 766,
  "partial": 35,
  "unsupported": [
   {
@@ -111,8 +111,8 @@
   {
    "src": "core/vc/music/restore.py:78:12",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (b62_id, filename, is_yt, target_input) escape into enclosing scope"
   },
   {
    "src": "core/vc/music/restore.py:84:16",
@@ -241,12 +241,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/music/restore.py:165:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
    "src": "core/vc/music/restore.py:183:16",
    "node": "MethodCall",
    "rule": null,
@@ -321,8 +315,8 @@
   {
    "src": "core/vc/music/restore.py:224:12",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (b62_id, filename, is_yt, target_input) escape into enclosing scope"
   },
   {
    "src": "core/vc/music/restore.py:228:15",

@@ -6891,8 +6891,14 @@ impl CustomReplyExtTest {
             .unwrap(),
             serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         let mut sent = __xlate_py_subscript(
             (((message.reply).await_args()).args_pyval()).clone(),
             __XlatePyVal::Int((0) as i128),
@@ -6934,8 +6940,14 @@ impl CustomReplyExtTest {
             serde_json::to_value(&(author)).unwrap(),
             serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (author.add_roles).assert_awaited_once();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         (message.reply).assert_awaited_once();
@@ -6975,8 +6987,14 @@ impl CustomReplyExtTest {
             serde_json::to_value(&(author)).unwrap(),
             serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (author.add_roles).assert_not_awaited();
     }
     pub async fn test_min_role_blocks_members_without_role(&mut self) {
@@ -7010,8 +7028,14 @@ impl CustomReplyExtTest {
             .unwrap(),
             serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.reply).assert_not_awaited();
     }
     pub async fn test_min_role_allows_member_with_role_and_admin(&mut self) {
@@ -7052,8 +7076,14 @@ impl CustomReplyExtTest {
             .unwrap(),
             serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), with_role))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            with_role,
+        ))
+        .await;
         (with_role.reply).assert_awaited_once();
         let mut admin = FakeMessage::new(
             serde_json::to_value(&("ping")).unwrap(),
@@ -7061,7 +7091,14 @@ impl CustomReplyExtTest {
                 .unwrap(),
             serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), admin)).await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            admin,
+        ))
+        .await;
         (admin.reply).assert_awaited_once();
     }
     pub fn test_normalize_keeps_valid_role_id_only(&mut self) {

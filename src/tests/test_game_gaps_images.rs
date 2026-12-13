@@ -6,6 +6,8 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -5922,7 +5924,10 @@ impl TestCodenamesPrivacy {
                 .collect::<Vec<_>>()
         };
         revealed[0 as usize] = true;
-        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(key, revealed);
+        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(
+            Some(serde_json::to_value(&(key)).unwrap()),
+            revealed,
+        );
         for (i, (kind, rev)) in cells
             .into_iter()
             .enumerate()
@@ -5937,16 +5942,19 @@ impl TestCodenamesPrivacy {
         }
     }
     pub fn test_key_cells_keep_all_kinds(&mut self) {
-        let mut cells = crate::core::game::hub::board_image::codenames_key_cells(_key(), {
-            let __seq = (vec![false]);
-            let __n = (25).max(0) as usize;
-            __seq
-                .iter()
-                .cloned()
-                .cycle()
-                .take(__seq.len() * __n)
-                .collect::<Vec<_>>()
-        });
+        let mut cells = crate::core::game::hub::board_image::codenames_key_cells(
+            Some(serde_json::to_value(&(_key())).unwrap()),
+            {
+                let __seq = (vec![false]);
+                let __n = (25).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            },
+        );
         let mut kinds = cells
             .into_iter()
             .filter_map(|__comp_item| {
@@ -5960,17 +5968,21 @@ impl TestCodenamesPrivacy {
     }
     pub fn test_render_deterministic(&mut self) {
         let mut cells = crate::core::game::hub::board_image::codenames_public_cells(
-            _key(),
+            Some(serde_json::to_value(&(_key())).unwrap()),
             (0..25)
                 .collect::<Vec<i64>>()
                 .iter()
                 .map(|i| __pymod((*i), 3) == 0)
                 .collect::<Vec<_>>(),
         );
-        let mut a =
-            crate::core::game::hub::board_image::render_codenames_board(_words(), cells, 168, 84);
+        let mut a = crate::core::game::hub::board_image::render_codenames_board(
+            Some(serde_json::to_value(&(_words())).unwrap()),
+            cells,
+            168,
+            84,
+        );
         let mut b = crate::core::game::hub::board_image::render_codenames_board(
-            _words(),
+            Some(serde_json::to_value(&(_words())).unwrap()),
             cells.into_iter().collect::<Vec<_>>(),
             168,
             84,
@@ -6043,11 +6055,13 @@ impl TestRenderersDeterministic {
     }
     pub fn test_bingo_board(&mut self) {
         let mut a = crate::core::game::hub::board_image::render_bingo_board(
-            std::collections::HashSet::from([1, 16, 31, 46, 61, 75]),
+            serde_json::to_value(&(std::collections::HashSet::from([1, 16, 31, 46, 61, 75])))
+                .unwrap(),
             44,
         );
         let mut b = crate::core::game::hub::board_image::render_bingo_board(
-            std::collections::HashSet::from([75, 61, 46, 31, 16, 1]),
+            serde_json::to_value(&(std::collections::HashSet::from([75, 61, 46, 31, 16, 1])))
+                .unwrap(),
             44,
         );
         __xlate_assert_eq(
@@ -6060,7 +6074,7 @@ impl TestRenderersDeterministic {
             __XlatePyVal::Bytes((a).clone()),
             __XlatePyVal::Bytes(
                 (crate::core::game::hub::board_image::render_bingo_board(
-                    std::collections::HashSet::new(),
+                    serde_json::to_value(&(std::collections::HashSet::new())).unwrap(),
                     44,
                 ))
                 .clone(),
@@ -6157,12 +6171,33 @@ impl TestRenderersDeterministic {
         let mut cards = vec![(1, "門番".to_string()), (8, "アゴ姫".to_string())];
         __xlate_assert_eq(
             __XlatePyVal::Bytes(
-                (crate::core::game::hub::board_image::render_loveletter_cards(cards, { None }))
-                    .clone(),
+                (crate::core::game::hub::board_image::render_loveletter_cards(
+                    {
+                        let __src: Vec<(i64, String)> = (cards);
+                        __src
+                            .into_iter()
+                            .map(|__x| {
+                                let __t = (__x);
+                                (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
+                            })
+                            .collect::<Vec<(Value, String)>>()
+                    },
+                    { None },
+                ))
+                .clone(),
             ),
             __XlatePyVal::Bytes(
                 (crate::core::game::hub::board_image::render_loveletter_cards(
-                    cards.iter().cloned().collect::<Vec<_>>(),
+                    {
+                        let __src: Vec<(i64, String)> = (cards.iter().cloned().collect::<Vec<_>>());
+                        __src
+                            .into_iter()
+                            .map(|__x| {
+                                let __t = (__x);
+                                (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
+                            })
+                            .collect::<Vec<(Value, String)>>()
+                    },
                     { None },
                 ))
                 .clone(),
@@ -6172,12 +6207,33 @@ impl TestRenderersDeterministic {
         );
         __xlate_assert_ne(
             __XlatePyVal::Bytes(
-                (crate::core::game::hub::board_image::render_loveletter_cards(cards, { None }))
-                    .clone(),
+                (crate::core::game::hub::board_image::render_loveletter_cards(
+                    {
+                        let __src: Vec<(i64, String)> = (cards);
+                        __src
+                            .into_iter()
+                            .map(|__x| {
+                                let __t = (__x);
+                                (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
+                            })
+                            .collect::<Vec<(Value, String)>>()
+                    },
+                    { None },
+                ))
+                .clone(),
             ),
             __XlatePyVal::Bytes(
                 (crate::core::game::hub::board_image::render_loveletter_cards(
-                    vec![(2, "密偵".to_string()), (8, "アゴ姫".to_string())],
+                    vec![
+                        {
+                            let __t = ((serde_json::to_value(&(2)).unwrap(), "密偵".to_string()));
+                            (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
+                        },
+                        {
+                            let __t = ((serde_json::to_value(&(8)).unwrap(), "アゴ姫".to_string()));
+                            (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
+                        },
+                    ],
                     { None },
                 ))
                 .clone(),

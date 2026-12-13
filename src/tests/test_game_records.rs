@@ -6714,7 +6714,7 @@ impl FlashRecordTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                match &(loaded.get_guess(1)) {
+                match &(loaded.get_guess(&(serde_json::to_value(&(1)).unwrap()))) {
                     Some(__pyv_45) => __XlatePyVal::Dict(
                         (__pyv_45)
                             .iter()
@@ -7068,7 +7068,8 @@ impl CogConnectionTest {
         let mut text = inter.response.sent[0 as usize].text();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut stats = crate::core::game::hub::game_records::shared().get_guess("42");
+        let mut stats = crate::core::game::hub::game_records::shared()
+            .get_guess(&(serde_json::Value::String(("42").to_string())));
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(stats) {

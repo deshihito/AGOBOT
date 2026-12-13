@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 234,
- "full": 217,
- "partial": 16,
+ "full": 218,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/zeta/common.py:14:0",
@@ -81,22 +81,16 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "core/game/zeta/common.py:48:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `PRESETS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "src": "core/game/zeta/common.py:128:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `validate_custom_fields` inferred as `(Option<Value>, Option<String>)`"
   },
   {
    "src": "core/game/zeta/common.py:48:33",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/zeta/common.py:128:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `validate_custom_fields` inferred as `(Option<Value>, Option<String>)`"
   }
  ],
  "llm_filled": 0,

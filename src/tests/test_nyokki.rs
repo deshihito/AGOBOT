@@ -5,6 +5,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -6478,7 +6480,38 @@ pub use crate::core::game::nyokki::cog::_Match;
 
 // UNIMPLEMENTED: function `types_of` has unannotated parameter(s): events (tests/test_nyokki.py:27:0)
 
-// UNIMPLEMENTED: function `make_session` has unannotated parameter(s): players (tests/test_nyokki.py:31:0)
+pub fn make_session(
+    players: &Value,
+    cpus: HashSet<i64>,
+    seed: i64,
+    start: f64,
+) -> crate::core::game::nyokki::nyokki::NyokkiSession {
+    let mut session = NyokkiSession::new(
+        serde_json::to_value(
+            &({
+                let __v = (players);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .collect::<Vec<_>>()),
+        )
+        .unwrap(),
+        serde_json::to_value(&(cpus)).unwrap(),
+        Some(__XlateRandom::new_seeded(seed)),
+    );
+    session.start_round(start);
+    session
+}
 
 pub struct ParseDeclarationTest {
     pub __base: __XlateTestCase,
@@ -6688,7 +6721,19 @@ impl SessionResolutionTest {
         __errs
     }
     pub fn test_first_declaration_escapes_after_grace(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6725,7 +6770,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_collision_within_grace(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         let mut events = s.declare(2, 1, GRACE_SECONDS - 0.5);
         todo!(
@@ -6767,7 +6824,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_same_number_after_grace_is_wrong_number(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         s.tick(GRACE_SECONDS);
         let mut events = s.declare(2, 1, GRACE_SECONDS + 0.5);
@@ -6816,7 +6885,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_wrong_number_out_and_round_continues(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6856,7 +6937,18 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_last_one_out_two_players(&mut self) {
-        let mut s = make_session((1, 2), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         let mut events = s.tick(GRACE_SECONDS);
         todo!(
@@ -6881,7 +6973,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_window_extends_once_then_forced_end(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6915,7 +7019,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_extension_resets_for_next_target(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, WINDOW_SECONDS - 1.0);
         s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS);
         let mut events = s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS + WINDOW_SECONDS);
@@ -6924,7 +7040,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_ignored_declarations(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         s.tick(GRACE_SECONDS);
         __xlate_assert_eq(
@@ -6975,7 +7103,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_pending_users_own_declarations_ignored(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -7013,7 +7153,19 @@ impl SessionResolutionTest {
         );
     }
     pub fn test_wrong_during_grace_then_escape_and_last_one(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         let mut events = s.declare(2, 7, 0.5);
         todo!(
@@ -7118,7 +7270,19 @@ impl MatchOutcomeTest {
         __errs
     }
     pub fn test_full_match_champion(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         s.declare(2, 1, 0.5);
         __xlate_assert_true(
@@ -7172,7 +7336,18 @@ impl MatchOutcomeTest {
         __xlate_assert_false(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
     }
     pub fn test_draw_when_all_reach_three_together(&mut self) {
-        let mut s = make_session((1, 2), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 1, 0.0);
         s.declare(2, 1, 0.5);
         s.start_round(100.0);
@@ -7221,7 +7396,19 @@ impl MatchOutcomeTest {
         todo!("UNIMPLEMENTED: method `_silent_round` has unannotated parameter `s`")
     }
     pub fn test_round_limit_fewest_outs_wins(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         s.declare(1, 9, 0.0);
         s.declare(2, 1, 0.5);
         s.tick(0.5 + GRACE_SECONDS);
@@ -7253,7 +7440,19 @@ impl MatchOutcomeTest {
         __xlate_assert_false(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
     }
     pub fn test_round_limit_joint_champions(&mut self) {
-        let mut s = make_session((1, 2, 3), (), 1, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            (),
+            1,
+            0.0,
+        );
         for r in 2..MAX_ROUNDS + 1 {
             self._silent_round(s, (r as f64) * 100.0);
         }
@@ -7326,7 +7525,19 @@ impl CpuTest {
         __errs
     }
     pub fn test_cpu_plans_and_due(&mut self) {
-        let mut s = make_session((1, 2, 3), std::collections::HashSet::from([2, 3]), 5, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            std::collections::HashSet::from([2, 3]),
+            5,
+            0.0,
+        );
         let mut due = s.due_cpu(1000.0);
         __xlate_assert_true(
             __XlatePyVal::Bool({
@@ -7358,7 +7569,19 @@ impl CpuTest {
         );
     }
     pub fn test_cpu_number_mostly_target(&mut self) {
-        let mut s = make_session((1, 2, 3), std::collections::HashSet::from([1]), 42, 0.0);
+        let mut s = make_session(
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )),
+            )
+            .unwrap()),
+            std::collections::HashSet::from([1]),
+            42,
+            0.0,
+        );
         let mut wrong = (0..200)
             .collect::<Vec<i64>>()
             .iter()

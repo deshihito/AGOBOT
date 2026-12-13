@@ -1269,7 +1269,7 @@ pub fn _prune_days(days: &Value, today: __XlateDate) -> Value {
         ((today) - (__XlateTimedelta::from_parts(RETENTION_DAYS - 1, 0, 0, 0, 0, 0, 0)));
     let mut kept: Value = serde_json::Value::Object(vec![].into_iter().collect());
     for (key, value) in days.as_object().unwrap().iter() {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_analytics/store.py:201:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (day) escape into enclosing scope (core/support/server_analytics/store.py:201:8)
         if day >= cutoff {
             kept[key] = serde_json::to_value(&(value)).unwrap();
         }
@@ -1367,17 +1367,17 @@ pub fn set_store(store: Option<ServerAnalyticsStore>) {
 pub fn flush_safely() {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<()> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_2: Option<()> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 get_store().flush();
                 None
             }));
-        match __try_res_0 {
+        match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_2 = __r;
                 } else {
                 }
             }
@@ -1385,33 +1385,33 @@ pub fn flush_safely() {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger()
                                     .debug(&format!("{}", "server analytics: flush failed"));
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_4 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_2 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_3 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_3 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_3 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_2 {
             return;
         }
     }

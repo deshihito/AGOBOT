@@ -2662,10 +2662,70 @@ pub fn settings(guild_id: i64) -> Value {
     let mut raw_rewards = __get(&raw, "role_rewards");
     if (raw_rewards.is_object()) {
         for (level, role_id) in raw_rewards.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/leveling.py:35:12)
+            let mut level_int: i64 = 0i64;
+            let mut role_int: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<Value> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        level_int = __xlate_parse_int(level);
+                        role_int = (role_id as i64);
+                        None
+                    }));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        {
+                                            __try_jump_0 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
             if {
-                let __cmp_0 = level_int;
-                (2 <= __cmp_0) && (__cmp_0 <= 1000)
+                let __cmp_5 = level_int;
+                (2 <= __cmp_5) && (__cmp_5 <= 1000)
             } && role_int > 0
             {
                 rewards.insert(format!("{}", level_int), role_int);
@@ -2718,7 +2778,66 @@ pub fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i6
     let mut chosen = ();
     let mut chosen_level = 0;
     for (raw_level, role_id) in rewards.iter() {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/leveling.py:52:8)
+        let mut value: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_8: Option<Option<i64>> = None;
+            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_6: u8 = 0;
+            let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<i64>> {
+                    value = __xlate_parse_int(&raw_level);
+                    None
+                },
+            ));
+            match __try_res_7 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_8 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_10 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                                    {
+                                        __try_jump_6 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_10 {
+                                Ok(__hr) => {
+                                    __try_ret_8 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_9 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_9 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_9 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_9 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_8 {
+                return __v;
+            }
+            if __try_jump_6 == 1 {
+                break;
+            } else if __try_jump_6 == 2 {
+                continue;
+            }
+        }
         if value <= level && value > chosen_level {
             let (mut chosen, mut chosen_level) = (role_id, value);
         }
@@ -2758,19 +2877,19 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
     if top_role.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_2: Option<()> = None;
-            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 =
+            let mut __try_ret_12: Option<()> = None;
+            let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_11 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     if role >= top_role {
                         return Some(());
                     }
                     None
                 }));
-            match __try_res_1 {
+            match __try_res_11 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_2 = __r;
+                        __try_ret_12 = __r;
                     } else {
                     }
                 }
@@ -2778,29 +2897,29 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "TypeError") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> { None },
-                            ));
-                            match __h_res_4 {
+                            let __h_res_14 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                            );
+                            match __h_res_14 {
                                 Ok(__hr) => {
-                                    __try_ret_2 = __hr;
+                                    __try_ret_12 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_3 = Some(__hp);
+                                    __try_pend_13 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_3 = Some(__payload);
+                            __try_pend_13 = Some(__payload);
                         }
                     } else {
-                        __try_pend_3 = Some(__payload);
+                        __try_pend_13 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_3 {
+            if let Some(__p) = __try_pend_13 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_2 {
+            if let Some(__v) = __try_ret_12 {
                 return;
             }
         }
@@ -2826,17 +2945,17 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_6: Option<()> = None;
-        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
+        let mut __try_ret_16: Option<()> = None;
+        let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
             (member.add_roles(role)).await;
             None
         })())
         .await;
-        match __try_res_5 {
+        match __try_res_15 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_6 = __r;
+                    __try_ret_16 = __r;
                 } else {
                 }
             }
@@ -2844,7 +2963,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
-                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger().warning(&format!(
                                     "レベル報酬を付与できませんでした: guild={} member={} level={}",
@@ -2861,26 +2980,26 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
                                 None
                             },
                         ));
-                        match __h_res_8 {
+                        match __h_res_18 {
                             Ok(__hr) => {
-                                __try_ret_6 = __hr;
+                                __try_ret_16 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_7 = Some(__hp);
+                                __try_pend_17 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_7 = Some(__payload);
+                        __try_pend_17 = Some(__payload);
                     }
                 } else {
-                    __try_pend_7 = Some(__payload);
+                    __try_pend_17 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_7 {
+        if let Some(__p) = __try_pend_17 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_6 {
+        if let Some(__v) = __try_ret_16 {
             return;
         }
     }
@@ -2958,19 +3077,19 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
         let mut role_id: i64 = 0i64;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_10: Option<HashMap<String, i64>> = None;
-            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_20: Option<HashMap<String, i64>> = None;
+            let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<HashMap<String, i64>> {
                     level = __xlate_parse_int(&level_text.trim().to_string());
                     role_id = __xlate_parse_int(&role_text.trim().to_string());
                     None
                 },
             ));
-            match __try_res_9 {
+            match __try_res_19 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_10 = __r;
+                        __try_ret_20 = __r;
                     } else {
                     }
                 }
@@ -2978,7 +3097,7 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_12 = std::panic::catch_unwind(
+                            let __h_res_22 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<HashMap<String, i64>> {
                                     __xlate_raise(
                                         "ValueError",
@@ -2987,32 +3106,32 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
                                     None
                                 }),
                             );
-                            match __h_res_12 {
+                            match __h_res_22 {
                                 Ok(__hr) => {
-                                    __try_ret_10 = __hr;
+                                    __try_ret_20 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_11 = Some(__hp);
+                                    __try_pend_21 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_11 = Some(__payload);
+                            __try_pend_21 = Some(__payload);
                         }
                     } else {
-                        __try_pend_11 = Some(__payload);
+                        __try_pend_21 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_11 {
+            if let Some(__p) = __try_pend_21 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_10 {
+            if let Some(__v) = __try_ret_20 {
                 return __v;
             }
         }
         if !({
-            let __cmp_13 = level;
-            (2 <= __cmp_13) && (__cmp_13 <= 1000)
+            let __cmp_23 = level;
+            (2 <= __cmp_23) && (__cmp_23 <= 1000)
         }) || role_id <= 0
         {
             __xlate_raise(
@@ -3067,11 +3186,11 @@ impl LevelingRewardsButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_14 = Some("レベル報酬を設定".to_string());
-            let __ui_15 = 1i64;
-            let __ui_16 = Some(2);
+            let __ui_24 = Some("レベル報酬を設定".to_string());
+            let __ui_25 = 1i64;
+            let __ui_26 = Some(2);
             __XlateButton::new(
-                __ui_15, __ui_14, false, None, None, None, __ui_16, None, None,
+                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
             )
         };
         __this

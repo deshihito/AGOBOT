@@ -2765,7 +2765,65 @@ pub fn settings(guild_id: i64) -> Value {
     let mut raw_mappings = __get(&raw, "mappings");
     if (raw_mappings.is_object()) {
         for (emoji, role_id) in raw_mappings.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/reactionroles.py:36:12)
+            let mut role_int: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<Value> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        role_int = (role_id as i64);
+                        None
+                    }));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        {
+                                            __try_jump_0 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
             let mut emoji_text = format!("{}", emoji).trim().to_string();
             if __truthy(
                 &({
@@ -2902,18 +2960,18 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
         let mut role_id: i64 = 0i64;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<HashMap<String, i64>> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_6: Option<HashMap<String, i64>> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<HashMap<String, i64>> {
                     role_id = __xlate_parse_int(&role_text.trim().to_string());
                     None
                 },
             ));
-            match __try_res_0 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
@@ -2921,7 +2979,7 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<HashMap<String, i64>> {
                                     __xlate_raise(
                                         "ValueError",
@@ -2930,26 +2988,26 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_8 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_6 {
                 return __v;
             }
         }
@@ -2976,17 +3034,17 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
 pub fn _emoji(value: String) -> Value {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<Value> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_10: Option<Value> = None;
+        let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_9 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 return Some(__XlatePartialEmoji::from_str(value.clone()));
                 None
             }));
-        match __try_res_4 {
+        match __try_res_9 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_10 = __r;
                 } else {
                 }
             }
@@ -2994,32 +3052,32 @@ pub fn _emoji(value: String) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
                                 return Some(serde_json::to_value(&(value)).unwrap());
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_12 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_10 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_11 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_11 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_11 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_10 {
             return __v;
         }
     }
@@ -3053,9 +3111,9 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<Option<Value>> = None;
-        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 = __xlate_catch_future((async || -> Option<Option<Value>> {
+        let mut __try_ret_14: Option<Option<Value>> = None;
+        let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_13 = __xlate_catch_future((async || -> Option<Option<Value>> {
             return Some(
                 (channel.fetch_message(
                     ((current)
@@ -3068,10 +3126,10 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
             None
         })())
         .await;
-        match __try_res_8 {
+        match __try_res_13 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_9 = __r;
+                    __try_ret_14 = __r;
                 } else {
                 }
             }
@@ -3082,32 +3140,32 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
                         &__exc,
                         "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError",
                     ) {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_11 {
+                        match __h_res_16 {
                             Ok(__hr) => {
-                                __try_ret_9 = __hr;
+                                __try_ret_14 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_10 = Some(__hp);
+                                __try_pend_15 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_15 = Some(__payload);
                     }
                 } else {
-                    __try_pend_10 = Some(__payload);
+                    __try_pend_15 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_10 {
+        if let Some(__p) = __try_pend_15 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_9 {
+        if let Some(__v) = __try_ret_14 {
             return __v;
         }
     }
@@ -3166,9 +3224,9 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_13: Option<i64> = None;
-            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_12 = __xlate_catch_future((async || -> Option<i64> {
+            let mut __try_ret_18: Option<i64> = None;
+            let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_17 = __xlate_catch_future((async || -> Option<i64> {
                 (message
                     .clone()
                     .unwrap()
@@ -3178,10 +3236,10 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
                 None
             })())
             .await;
-            match __try_res_12 {
+            match __try_res_17 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_13 = __r;
+                        __try_ret_18 = __r;
                     } else {
                     }
                 }
@@ -3192,7 +3250,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
                             &__exc,
                             "discord.Forbidden|discord.HTTPException|AttributeError",
                         ) {
-                            let __h_res_15 = std::panic::catch_unwind(
+                            let __h_res_20 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                     __data_logger().debug(&format!(
                                         "リアクションを追加できませんでした: {}",
@@ -3201,26 +3259,26 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
                                     None
                                 }),
                             );
-                            match __h_res_15 {
+                            match __h_res_20 {
                                 Ok(__hr) => {
-                                    __try_ret_13 = __hr;
+                                    __try_ret_18 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_14 = Some(__hp);
+                                    __try_pend_19 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_14 = Some(__payload);
+                            __try_pend_19 = Some(__payload);
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_19 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_14 {
+            if let Some(__p) = __try_pend_19 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_13 {
+            if let Some(__v) = __try_ret_18 {
                 return __v;
             }
         }
@@ -3235,17 +3293,17 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_17: Option<Option<Value>> = None;
-        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_16 = __xlate_catch_future((async || -> Option<Option<Value>> {
+        let mut __try_ret_22: Option<Option<Value>> = None;
+        let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_21 = __xlate_catch_future((async || -> Option<Option<Value>> {
             return Some((guild.fetch_member(user_id)).await);
             None
         })())
         .await;
-        match __try_res_16 {
+        match __try_res_21 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_17 = __r;
+                    __try_ret_22 = __r;
                 } else {
                 }
             }
@@ -3256,32 +3314,32 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
                         &__exc,
                         "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError",
                     ) {
-                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_19 {
+                        match __h_res_24 {
                             Ok(__hr) => {
-                                __try_ret_17 = __hr;
+                                __try_ret_22 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_18 = Some(__hp);
+                                __try_pend_23 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_18 = Some(__payload);
+                        __try_pend_23 = Some(__payload);
                     }
                 } else {
-                    __try_pend_18 = Some(__payload);
+                    __try_pend_23 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_18 {
+        if let Some(__p) = __try_pend_23 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_17 {
+        if let Some(__v) = __try_ret_22 {
             return __v;
         }
     }
@@ -3307,19 +3365,19 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
     if top_role.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_21: Option<bool> = None;
-            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_20 =
+            let mut __try_ret_26: Option<bool> = None;
+            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_25 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                     if role >= top_role {
                         return Some(false);
                     }
                     None
                 }));
-            match __try_res_20 {
+            match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_21 = __r;
+                        __try_ret_26 = __r;
                     } else {
                     }
                 }
@@ -3327,29 +3385,29 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "TypeError") {
-                            let __h_res_23 = std::panic::catch_unwind(
+                            let __h_res_28 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
                             );
-                            match __h_res_23 {
+                            match __h_res_28 {
                                 Ok(__hr) => {
-                                    __try_ret_21 = __hr;
+                                    __try_ret_26 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_22 = Some(__hp);
+                                    __try_pend_27 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_22 = Some(__payload);
+                            __try_pend_27 = Some(__payload);
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_22 {
+            if let Some(__p) = __try_pend_27 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_21 {
+            if let Some(__v) = __try_ret_26 {
                 return __v;
             }
         }
@@ -3428,9 +3486,9 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_25: Option<()> = None;
-        let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_24 = __xlate_catch_future((async || -> Option<()> {
+        let mut __try_ret_30: Option<()> = None;
+        let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
             if adding {
                 (member.clone().unwrap().add_roles(role)).await;
             } else {
@@ -3439,10 +3497,10 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
             None
         })())
         .await;
-        match __try_res_24 {
+        match __try_res_29 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_25 = __r;
+                    __try_ret_30 = __r;
                 } else {
                 }
             }
@@ -3450,7 +3508,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
-                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger().debug(&format!(
                                     "リアクションロールを変更できませんでした: guild={} user={}",
@@ -3459,26 +3517,26 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
                                 None
                             },
                         ));
-                        match __h_res_27 {
+                        match __h_res_32 {
                             Ok(__hr) => {
-                                __try_ret_25 = __hr;
+                                __try_ret_30 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_26 = Some(__hp);
+                                __try_pend_31 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_26 = Some(__payload);
+                        __try_pend_31 = Some(__payload);
                     }
                 } else {
-                    __try_pend_26 = Some(__payload);
+                    __try_pend_31 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_26 {
+        if let Some(__p) = __try_pend_31 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_25 {
+        if let Some(__v) = __try_ret_30 {
             return;
         }
     }
@@ -3507,11 +3565,11 @@ impl ReactionRoleMessageButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_28 = Some("対象メッセージ".to_string());
-            let __ui_29 = 1i64;
-            let __ui_30 = Some(2);
+            let __ui_33 = Some("対象メッセージ".to_string());
+            let __ui_34 = 1i64;
+            let __ui_35 = Some(2);
             __XlateButton::new(
-                __ui_29, __ui_28, false, None, None, None, __ui_30, None, None,
+                __ui_34, __ui_33, false, None, None, None, __ui_35, None, None,
             )
         };
         __this
@@ -3597,11 +3655,11 @@ impl ReactionRoleMappingButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_31 = Some("絵文字とロール".to_string());
-            let __ui_32 = 1i64;
-            let __ui_33 = Some(2);
+            let __ui_36 = Some("絵文字とロール".to_string());
+            let __ui_37 = 1i64;
+            let __ui_38 = Some(2);
             __XlateButton::new(
-                __ui_32, __ui_31, false, None, None, None, __ui_33, None, None,
+                __ui_37, __ui_36, false, None, None, None, __ui_38, None, None,
             )
         };
         __this
@@ -3687,11 +3745,11 @@ impl ReactionRoleRefreshButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_34 = Some("リアクションを反映".to_string());
-            let __ui_35 = 3i64;
-            let __ui_36 = Some(2);
+            let __ui_39 = Some("リアクションを反映".to_string());
+            let __ui_40 = 3i64;
+            let __ui_41 = Some(2);
             __XlateButton::new(
-                __ui_35, __ui_34, false, None, None, None, __ui_36, None, None,
+                __ui_40, __ui_39, false, None, None, None, __ui_41, None, None,
             )
         };
         __this

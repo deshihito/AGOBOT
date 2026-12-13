@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 303,
- "full": 262,
+ "total": 310,
+ "full": 270,
  "partial": 26,
  "unsupported": [
   {
@@ -57,20 +57,14 @@
   {
    "src": "core/support/server_assist/__init__.py:90:12",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (perms) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/__init__.py:111:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_role` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:114:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/server_assist/__init__.py:151:4",
@@ -93,8 +87,8 @@
   {
    "src": "core/support/server_assist/__init__.py:163:8",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (feature, module) escape into enclosing scope"
   }
  ],
  "partial_notes": [

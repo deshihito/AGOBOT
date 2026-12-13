@@ -7136,7 +7136,9 @@ impl DeepAICodeUnitTest {
         );
     }
     pub fn test_parse_models_keeps_only_free_and_excludes_responses(&mut self) {
-        let mut models = crate::core::general::ai::ai_deepai_code::_parse_models(MODELS_PAYLOAD);
+        let mut models = crate::core::general::ai::ai_deepai_code::_parse_models(
+            &(serde_json::to_value(&(MODELS_PAYLOAD)).unwrap()),
+        );
         let mut ids = models
             .iter()
             .map(|model| {
@@ -7331,7 +7333,11 @@ impl DeepAICodeUnitTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::_is_free("0"))),
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_deepai_code::_is_free(
+                    &(serde_json::Value::String(("0").to_string())),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
@@ -7345,29 +7351,53 @@ impl DeepAICodeUnitTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::_is_free("0.0"))),
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_deepai_code::_is_free(
+                    &(serde_json::Value::String(("0.0").to_string())),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::_is_free("15"))),
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_deepai_code::_is_free(
+                    &(serde_json::Value::String(("15").to_string())),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::_is_free(()))),
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_deepai_code::_is_free({
+                    let _ = (());
+                    &serde_json::Value::Null
+                })),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::_is_free("free"))),
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_deepai_code::_is_free(
+                    &(serde_json::Value::String(("free").to_string())),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_status_conversion(&mut self) {
         let __ut_res_37 = __xlate_catch(|| {
-            crate::core::general::ai::ai_deepai_code::_raise_for_status(302, (), HashMap::new());
+            crate::core::general::ai::ai_deepai_code::_raise_for_status(
+                302,
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+                HashMap::new(),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_37,
@@ -7378,7 +7408,14 @@ impl DeepAICodeUnitTest {
             None,
         );
         let __ut_res_38 = __xlate_catch(|| {
-            crate::core::general::ai::ai_deepai_code::_raise_for_status(401, (), HashMap::new());
+            crate::core::general::ai::ai_deepai_code::_raise_for_status(
+                401,
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+                HashMap::new(),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_38,
@@ -7391,7 +7428,10 @@ impl DeepAICodeUnitTest {
         let __ut_res_39 = __xlate_catch(|| {
             crate::core::general::ai::ai_deepai_code::_raise_for_status(
                 409,
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 HashMap::from([("Retry-After".to_string(), "120".to_string())]),
             );
         });
@@ -7434,7 +7474,14 @@ impl DeepAICodeUnitTest {
             self.__base.long_message,
             None,
         );
-        crate::core::general::ai::ai_deepai_code::_raise_for_status(200, (), HashMap::new());
+        crate::core::general::ai::ai_deepai_code::_raise_for_status(
+            200,
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            HashMap::new(),
+        );
     }
 }
 

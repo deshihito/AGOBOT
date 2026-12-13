@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/autorole.py",
  "from": "python",
  "to": "rust",
- "total": 248,
- "full": 217,
+ "total": 254,
+ "full": 224,
  "partial": 20,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `marker` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/autorole.py:56:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:75:31",

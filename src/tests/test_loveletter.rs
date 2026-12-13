@@ -4,6 +4,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+type Counter = Vec<(String, i64)>;
+
 use serde_json::Value;
 
 fn __truthy(v: &serde_json::Value) -> bool {

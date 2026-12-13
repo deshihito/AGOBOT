@@ -9441,7 +9441,10 @@ impl ApplicationSettingsTest {
             ),
         ]);
         (crate::core::support::server_assist::features::applications::handle_review(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             "accept".to_string(),
         ))
@@ -9529,7 +9532,10 @@ impl ApplicationSettingsTest {
             ),
         ]);
         (crate::core::support::server_assist::features::applications::handle_review(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             "deny".to_string(),
         ))

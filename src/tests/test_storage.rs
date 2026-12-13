@@ -6728,7 +6728,12 @@ impl RemoteTest {
         );
         db.block_next_write();
         let mut store = self.store(db, "ns".to_string());
-        (store.set("k".to_string(), "old", false)).await;
+        (store.set(
+            "k".to_string(),
+            &(serde_json::Value::String(("old").to_string())),
+            false,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
@@ -6751,7 +6756,12 @@ impl RemoteTest {
         );
         db.block_next_write();
         let mut store = self.store(db, "ns".to_string());
-        (store.set("k".to_string(), "old", false)).await;
+        (store.set(
+            "k".to_string(),
+            &(serde_json::Value::String(("old").to_string())),
+            false,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
@@ -6790,7 +6800,12 @@ impl RemoteTest {
         let mut store = self.store(db, "ns".to_string());
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        (store.set("k".to_string(), "new", true)).await;
+        (store.set(
+            "k".to_string(),
+            &(serde_json::Value::String(("new").to_string())),
+            true,
+        ))
+        .await;
         db.release();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -7011,7 +7026,12 @@ impl RemoteTest {
         db.block_next_write();
         let mut store = self.store(db, "ns".to_string());
         store.timeout = 0.1;
-        (store.set("k".to_string(), "old", false)).await;
+        (store.set(
+            "k".to_string(),
+            &(serde_json::Value::String(("old").to_string())),
+            false,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         let mut newest = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");

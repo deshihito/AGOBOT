@@ -7773,7 +7773,10 @@ impl UsageStatsHelpersTest {
         let mut text = crate::core::support::usage_stats::usage_stats::format_top_lines(
             HashMap::from([("!logs".to_string(), 3), ("/vc".to_string(), 1)]),
             10,
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("1. `!logs` — 3回 (75.0%)").to_string()),
@@ -7812,7 +7815,10 @@ impl UsageStatsHelpersTest {
                 (crate::core::support::usage_stats::usage_stats::format_top_lines(
                     HashMap::new(),
                     10,
-                    (),
+                    {
+                        let _ = (());
+                        &serde_json::Value::Null
+                    },
                 ))
                 .to_string(),
             ),

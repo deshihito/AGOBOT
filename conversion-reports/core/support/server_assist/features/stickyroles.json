@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 333,
- "full": 301,
+ "total": 339,
+ "full": 308,
  "partial": 25,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/server_assist/features/stickyroles.py:71:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:106:13",

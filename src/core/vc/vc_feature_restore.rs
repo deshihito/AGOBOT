@@ -136,6 +136,104 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -537,7 +635,71 @@ pub fn feature_entries(feature: String) -> HashMap<i64, Value> {
         if !(value.is_object()) || !(format!("{}", key).ends_with(&suffix)) {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/vc_feature_restore.py:98:8)
+        let mut guild_id: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_18: Option<HashMap<i64, Value>> = None;
+            let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_16: u8 = 0;
+            let __try_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<HashMap<i64, Value>> {
+                    guild_id = __xlate_parse_int(&__xlate_slice_str(
+                        &format!("{}", key),
+                        None,
+                        Some(-((suffix).chars().count() as i64) as i64),
+                        None,
+                    ));
+                    None
+                },
+            ));
+            match __try_res_17 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_18 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_20 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<HashMap<i64, Value>> {
+                                    {
+                                        __try_jump_16 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_20 {
+                                Ok(__hr) => {
+                                    __try_ret_18 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_19 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_19 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_19 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_19 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_18 {
+                return __v;
+            }
+            if __try_jump_16 == 1 {
+                break;
+            } else if __try_jump_16 == 2 {
+                continue;
+            }
+        }
         entries.insert(guild_id, (value).clone());
     }
     entries
@@ -549,17 +711,17 @@ pub fn flush_store() {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_17: Option<()> = None;
-        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_16 =
+        let mut __try_ret_22: Option<()> = None;
+        let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_21 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 crate::core::vc::voice_restore::get_store().flush();
                 None
             }));
-        match __try_res_16 {
+        match __try_res_21 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_17 = __r;
+                    __try_ret_22 = __r;
                 } else {
                 }
             }
@@ -567,7 +729,7 @@ pub fn flush_store() {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger().debug(&format!(
                                     "{}",
@@ -576,26 +738,26 @@ pub fn flush_store() {
                                 None
                             },
                         ));
-                        match __h_res_19 {
+                        match __h_res_24 {
                             Ok(__hr) => {
-                                __try_ret_17 = __hr;
+                                __try_ret_22 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_18 = Some(__hp);
+                                __try_pend_23 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_18 = Some(__payload);
+                        __try_pend_23 = Some(__payload);
                     }
                 } else {
-                    __try_pend_18 = Some(__payload);
+                    __try_pend_23 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_18 {
+        if let Some(__p) = __try_pend_23 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_17 {
+        if let Some(__v) = __try_ret_22 {
             return;
         }
     }
@@ -612,17 +774,17 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_21: Option<()> = None;
-            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_20 =
+            let mut __try_ret_26: Option<()> = None;
+            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_25 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // project import `core.vc` resolved via crate::
                     None
                 }));
-            match __try_res_20 {
+            match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_21 = __r;
+                        __try_ret_26 = __r;
                     } else {
                     }
                 }
@@ -630,32 +792,32 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_23 = std::panic::catch_unwind(
+                            let __h_res_28 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let mut voice_restore = ();
                                     None
                                 }),
                             );
-                            match __h_res_23 {
+                            match __h_res_28 {
                                 Ok(__hr) => {
-                                    __try_ret_21 = __hr;
+                                    __try_ret_26 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_22 = Some(__hp);
+                                    __try_pend_27 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_22 = Some(__payload);
+                            __try_pend_27 = Some(__payload);
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_22 {
+            if let Some(__p) = __try_pend_27 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_21 {
+            if let Some(__v) = __try_ret_26 {
                 return;
             }
         }

@@ -5,6 +5,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -1062,7 +1064,7 @@ impl __XlateBytesIO {
 
 // project import `core.game.hub.board_image` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name (core/vc/match_image.py:16:0)
+pub use crate::core::leaderboard_image::board_safe_name;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -1133,8 +1135,8 @@ pub fn render_match_card(
     let mut icon_size = 168;
     let mut centers = vec![(215, 215), (705, 215)];
     let mut names = vec![
-        board_safe_name(name_a, name_a),
-        board_safe_name(name_b, name_b),
+        board_safe_name(Some(name_a), name_a),
+        board_safe_name(Some(name_b), name_b),
     ];
     let mut icons = vec![icon_a, icon_b];
     let mut counts = vec![members_a, members_b];

@@ -1889,11 +1889,10 @@ impl UsageStatsCog {
         }
         embed.add_field(
             "コマンド使用率トップ10".to_string(),
-            crate::core::support::usage_stats::usage_stats::format_top_lines(
-                commands_count,
-                10,
-                (),
-            ),
+            crate::core::support::usage_stats::usage_stats::format_top_lines(commands_count, 10, {
+                let _ = (());
+                &serde_json::Value::Null
+            }),
             false,
         );
         embed.add_field(

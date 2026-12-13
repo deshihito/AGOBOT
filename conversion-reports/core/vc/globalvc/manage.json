@@ -40,7 +40,7 @@
    "src": "core/vc/globalvc/manage.py:22:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED"
   },
   {
    "src": "core/vc/globalvc/manage.py:23:0",
@@ -58,7 +58,7 @@
    "src": "core/vc/globalvc/manage.py:40:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fetch_avatar_bytes, render_leaderboard_png"
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
   },
   {
    "src": "core/vc/globalvc/manage.py:47:4",

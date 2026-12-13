@@ -6132,8 +6132,10 @@ impl TranslationTest {
         } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (crate::core::support::localization::localization::normalize_locale(locale))
-                        .to_string(),
+                    (crate::core::support::localization::localization::normalize_locale(
+                        &(serde_json::Value::String((locale).to_string())),
+                    ))
+                    .to_string(),
                 ),
                 __XlatePyVal::Str((locale).to_string()),
                 self.__base.long_message,

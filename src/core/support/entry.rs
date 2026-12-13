@@ -809,7 +809,8 @@ pub use crate::core::support::common::_support_actions;
 // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): _support_int (core/support/entry.py:52:0)
 
 pub use crate::core::support::quest::_quest_feed_url;
-// UNIMPLEMENTED: project import `core.support.quest` has unresolved symbol(s): _quest_country, _quest_from_discord, _quest_http_url (core/support/entry.py:53:0)
+pub use crate::core::support::quest::_quest_from_discord;
+// UNIMPLEMENTED: project import `core.support.quest` has unresolved symbol(s): _quest_country, _quest_http_url (core/support/entry.py:53:0)
 
 pub use crate::core::support::sns::_sns_env_int;
 pub use crate::core::support::sns::_sns_github_token;

@@ -148,6 +148,12 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
     })
     .await
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1260,7 +1266,65 @@ impl Muted {
             self.admin_roles.clear();
         }
         for (key, value) in data.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/muted/cog.py:59:12)
+            let mut guild_id: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<()> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        guild_id = __xlate_parse_int(key);
+                        None
+                    }));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        {
+                                            __try_jump_0 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
             let (mut mutes, mut role_id) = parse_guild(value);
             for (user_id, expire) in mutes.iter() {
                 self.mute_tasks.insert((guild_id, user_id), expire);
@@ -1361,19 +1425,19 @@ impl Muted {
         } {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_1: Option<()> = None;
-                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_0 =
+                let mut __try_ret_6: Option<()> = None;
+                let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_5 =
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                         {
                             remote_guilds.insert(serde_json::to_value(&(key as i64)).unwrap());
                         };
                         None
                     }));
-                match __try_res_0 {
+                match __try_res_5 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_1 = __r;
+                            __try_ret_6 = __r;
                         } else {
                         }
                     }
@@ -1381,29 +1445,29 @@ impl Muted {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                let __h_res_3 = std::panic::catch_unwind(
+                                let __h_res_8 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
                                 );
-                                match __h_res_3 {
+                                match __h_res_8 {
                                     Ok(__hr) => {
-                                        __try_ret_1 = __hr;
+                                        __try_ret_6 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_2 = Some(__hp);
+                                        __try_pend_7 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_2 = Some(__payload);
+                                __try_pend_7 = Some(__payload);
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_2 {
+                if let Some(__p) = __try_pend_7 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_1 {
+                if let Some(__v) = __try_ret_6 {
                     return;
                 }
             }
@@ -1430,17 +1494,17 @@ impl Muted {
     pub async fn check_mute_expiry(&self) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_10: Option<()> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_9 = __xlate_catch_future((async || -> Option<()> {
                 (self.unmute_expired({ None })).await;
                 None
             })())
             .await;
-            match __try_res_4 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -1448,35 +1512,35 @@ impl Muted {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
+                            let __h_res_12 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
                                         "ミュート解除の確認に失敗しました"
                                     ));
                                     None
-                                },
-                            ));
-                            match __h_res_7 {
+                                }),
+                            );
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_10 {
                 return;
             }
         }
@@ -1489,17 +1553,17 @@ impl Muted {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<()> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_14: Option<()> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 = __xlate_catch_future((async || -> Option<()> {
                 (self.load_remote()).await;
                 None
             })())
             .await;
-            match __try_res_8 {
+            match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_14 = __r;
                     } else {
                     }
                 }
@@ -1507,32 +1571,32 @@ impl Muted {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_16 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!("{}", "ミュートの保存データを読み直せませんでした（ローカルの控えで続けます）"));
                                     None
                                 }),
                             );
-                            match __h_res_11 {
+                            match __h_res_16 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_14 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_15 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_15 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_15 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_15 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_14 {
                 return;
             }
         }
@@ -1559,7 +1623,71 @@ impl Muted {
             if now.clone().unwrap() < expire_time {
                 continue;
             }
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/muted/cog.py:147:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_19: Option<Vec<(i64, i64)>> = None;
+                let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_17: u8 = 0;
+                let __try_res_18 = __xlate_catch_future((async || -> Option<Vec<(i64, i64)>> {
+                    if (self._unmute(todo!(
+                        "UNIMPLEMENTED: starred unpacking expression is unsupported"
+                    )))
+                    .await
+                    {
+                        done.push(key.clone());
+                    }
+                    None
+                })())
+                .await;
+                match __try_res_18 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_19 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_21 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<(i64, i64)>> {
+                                        __data_logger().exception(&format!("ミュート解除に失敗しました: guild={} user={}", todo!("UNIMPLEMENTED: starred unpacking expression is unsupported")));
+                                        {
+                                            __try_jump_17 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_21 {
+                                    Ok(__hr) => {
+                                        __try_ret_19 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_20 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_20 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_20 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_20 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_19 {
+                    return __v;
+                }
+                if __try_jump_17 == 1 {
+                    break;
+                } else if __try_jump_17 == 2 {
+                    continue;
+                }
+            }
             if done.contains(&(key)) && self.mute_tasks.get(&key).cloned() == expire_time {
                 // UNIMPLEMENTED: statement Delete is not supported in v1 (core/support/muted/cog.py:155:16)
             }
@@ -1602,17 +1730,17 @@ impl Muted {
             } {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_13: Option<bool> = None;
-                    let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_12 = __xlate_catch_future((async || -> Option<bool> {
+                    let mut __try_ret_23: Option<bool> = None;
+                    let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_22 = __xlate_catch_future((async || -> Option<bool> {
                         member = (fetch_member(user_id)).await;
                         None
                     })())
                     .await;
-                    match __try_res_12 {
+                    match __try_res_22 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_13 = __r;
+                                __try_ret_23 = __r;
                             } else {
                             }
                         }
@@ -1620,48 +1748,48 @@ impl Muted {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "discord.NotFound") {
-                                    let __h_res_15 = std::panic::catch_unwind(
+                                    let __h_res_25 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<bool> {
                                             member = ();
                                             None
                                         }),
                                     );
-                                    match __h_res_15 {
+                                    match __h_res_25 {
                                         Ok(__hr) => {
-                                            __try_ret_13 = __hr;
+                                            __try_ret_23 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_14 = Some(__hp);
+                                            __try_pend_24 = Some(__hp);
                                         }
                                     }
                                 } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
-                                    let __h_res_16 = std::panic::catch_unwind(
+                                    let __h_res_26 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<bool> {
                                             __data_logger().warning(&format!("ミュート解除: メンバー取得に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
                                             return Some(false);
                                             None
                                         }),
                                     );
-                                    match __h_res_16 {
+                                    match __h_res_26 {
                                         Ok(__hr) => {
-                                            __try_ret_13 = __hr;
+                                            __try_ret_23 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_14 = Some(__hp);
+                                            __try_pend_24 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_14 = Some(__payload);
+                                    __try_pend_24 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_14 = Some(__payload);
+                                __try_pend_24 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_14 {
+                    if let Some(__p) = __try_pend_24 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_13 {
+                    if let Some(__v) = __try_ret_23 {
                         return __v;
                     }
                 }
@@ -1673,17 +1801,17 @@ impl Muted {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_18: Option<bool> = None;
-            let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_17 = __xlate_catch_future((async || -> Option<bool> {
+            let mut __try_ret_28: Option<bool> = None;
+            let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_27 = __xlate_catch_future((async || -> Option<bool> {
                 (member.remove_roles(role)).await;
                 None
             })())
             .await;
-            match __try_res_17 {
+            match __try_res_27 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_18 = __r;
+                        __try_ret_28 = __r;
                     } else {
                     }
                 }
@@ -1691,49 +1819,49 @@ impl Muted {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden") {
-                            let __h_res_20 = std::panic::catch_unwind(
+                            let __h_res_30 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<bool> {
                                     __data_logger().warning(&format!("権限がないためミュートを解除できませんでした: guild={} user={}", guild_id, user_id));
                                     return Some(true);
                                     None
                                 }),
                             );
-                            match __h_res_20 {
+                            match __h_res_30 {
                                 Ok(__hr) => {
-                                    __try_ret_18 = __hr;
+                                    __try_ret_28 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_19 = Some(__hp);
+                                    __try_pend_29 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
-                            let __h_res_21 = std::panic::catch_unwind(
+                            let __h_res_31 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<bool> {
                                     __data_logger().warning(&format!("ミュート解除に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
                                     return Some(false);
                                     None
                                 }),
                             );
-                            match __h_res_21 {
+                            match __h_res_31 {
                                 Ok(__hr) => {
-                                    __try_ret_18 = __hr;
+                                    __try_ret_28 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_19 = Some(__hp);
+                                    __try_pend_29 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_19 = Some(__payload);
+                            __try_pend_29 = Some(__payload);
                         }
                     } else {
-                        __try_pend_19 = Some(__payload);
+                        __try_pend_29 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_19 {
+            if let Some(__p) = __try_pend_29 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_18 {
+            if let Some(__v) = __try_ret_28 {
                 return __v;
             }
         }

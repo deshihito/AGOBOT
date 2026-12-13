@@ -3644,7 +3644,8 @@ impl std::fmt::Display for __XlateInteraction {
 pub use crate::core::game::bingo::bingo::format_card;
 // UNIMPLEMENTED: project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession (core/game/bingo/cog.py:24:0)
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_board, render_bingo_card, render_cached (core/game/bingo/cog.py:25:0)
+pub use crate::core::game::hub::board_image::render_bingo_board;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached (core/game/bingo/cog.py:25:0)
 
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::text_panel;
@@ -3685,7 +3686,9 @@ pub fn board_png(session: crate::core::game::bingo::bingo::BingoSession) -> Vec<
         .cloned()
         .collect::<Vec<_>>(),
     );
-    render_cached(key, || render_bingo_board(session.drawn, 44))
+    render_cached(key, || {
+        render_bingo_board(serde_json::to_value(&(session.drawn)).unwrap(), 44)
+    })
 }
 
 pub fn board_file(session: crate::core::game::bingo::bingo::BingoSession) -> __XlateDiscordFile {

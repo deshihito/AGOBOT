@@ -600,7 +600,10 @@ pub fn _translate_view(view: &Value, locale: String) {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
         if accessory.is_some() {
-            visit(accessory);
+            visit({
+                let _ = (accessory);
+                &serde_json::Value::Null
+            });
         }
         for attribute in {
             let __t = ((

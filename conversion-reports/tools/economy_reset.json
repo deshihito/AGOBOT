@@ -2,8 +2,8 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 683,
- "full": 604,
+ "total": 717,
+ "full": 642,
  "partial": 46,
  "unsupported": [
   {
@@ -109,24 +109,6 @@
    "reason": "method `mkdir` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:175:30",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tools/economy_reset.py:195:15",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tools/economy_reset.py:223:11",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
    "src": "tools/economy_reset.py:241:12",
    "node": "Call",
    "rule": null,
@@ -137,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:245:11",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "tools/economy_reset.py:252:4",

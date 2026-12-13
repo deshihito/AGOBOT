@@ -2033,7 +2033,9 @@ pub use crate::core::support::emojis::FAILED;
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): codenames_key_cells, codenames_public_cells, render_cached, render_codenames_board (core/game/codenames/cog.py:19:0)
+pub use crate::core::game::hub::board_image::codenames_key_cells;
+pub use crate::core::game::hub::board_image::codenames_public_cells;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_codenames_board (core/game/codenames/cog.py:19:0)
 
 pub use crate::core::game::hub::game_v2::text_panel;
 pub use crate::core::game::hub::game_v2::GamePanelView;

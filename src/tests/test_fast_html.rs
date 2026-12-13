@@ -6483,7 +6483,7 @@ impl AttachmentTest {
                 )
                 .unwrap(),
             ))) {
-                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6498,7 +6498,7 @@ impl AttachmentTest {
             let __v = match &(_fast_html_attachment(_Msg::new(
                 serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ))) {
-                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {

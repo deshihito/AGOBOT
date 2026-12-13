@@ -621,8 +621,9 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
+pub use crate::core::support::messages::voice_connection_failed;
 pub use crate::core::support::messages::FEATURE_UNAVAILABLE_CONTACT;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/session.py:23:0)
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/rec/session.py:23:0)
 
 pub use crate::core::support::emojis::CLOCK;
 pub use crate::core::support::emojis::FAILED;
@@ -736,7 +737,20 @@ impl SessionMixin {
                 None,
             );
         }
-        (r.send((), (), as_embed_v2(embed), (), false, false, false, ())).await;
+        (r.send(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            (),
+            as_embed_v2(embed),
+            (),
+            false,
+            false,
+            false,
+            (),
+        ))
+        .await;
     }
 }
 

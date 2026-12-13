@@ -2,8 +2,8 @@
  "source": "code-harness/harness/config.py",
  "from": "python",
  "to": "rust",
- "total": 285,
- "full": 251,
+ "total": 289,
+ "full": 257,
  "partial": 23,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/config.py:100:31",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "code-harness/harness/config.py:102:44",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "code-harness/harness/config.py:112:24",

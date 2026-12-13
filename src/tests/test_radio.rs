@@ -8649,7 +8649,10 @@ impl CleanSettingsTest {
         __errs
     }
     pub fn test_defaults(&mut self) {
-        let mut cfg = clean_radio_settings(());
+        let mut cfg = clean_radio_settings({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         __xlate_assert_eq(
             __xlate_py_from_json(&(cfg)),
             __XlatePyVal::Dict(vec![

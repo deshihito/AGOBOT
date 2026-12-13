@@ -70,7 +70,7 @@
    "src": "cogs/support.py:234:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, _missing, check_permissions, check_onboarding_permissions"
+   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): pick_welcome_channel, pick_welcome_channel_v2, _missing, check_permissions, check_onboarding_permissions"
   },
   {
    "src": "cogs/support.py:265:0",

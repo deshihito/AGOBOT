@@ -6088,8 +6088,33 @@ impl GenreListTest {
         );
     }
     pub fn test_music_genre_entries(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(VOICE_ACTIONS_BY_GENRE)),
+                __XlatePyVal::Str(("music").to_string()),
+            ),
+            __XlatePyVal::List(
+                ({
+                    let mut __star_2: Vec<(String, String)> = Vec::new();
+                    __star_2.push(("音楽操作パネル".to_string(), "music_panel".to_string()));
+                    __star_2.extend((NEW_MUSIC).iter().cloned().map(|__se| {
+                        let __t = (__se);
+                        (__t.0.to_string(), __t.1.to_string())
+                    }));
+                    __star_2
+                })
+                .iter()
+                .map(|__pyv_3| {
+                    let __pyt_4 = (__pyv_3);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_4.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_4.1).to_string()),
+                    ])
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_gvc_auto_connect_registered(&mut self) {
@@ -6111,22 +6136,22 @@ impl GenreListTest {
             __XlatePyVal::Dict(
                 GVC_ROOM_FORMS
                     .iter()
-                    .map(|__pyv_0| {
-                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
-                            let __pyt_1 = (&__pyv_0.1);
+                    .map(|__pyv_5| {
+                        (__XlatePyVal::Str((&__pyv_5.0).to_string()), {
+                            let __pyt_6 = (&__pyv_5.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_6.0).to_string()),
                                 __XlatePyVal::List(
-                                    (&__pyt_1.1)
+                                    (&__pyt_6.1)
                                         .iter()
-                                        .map(|__pyv_2| {
-                                            let __pyt_3 = (__pyv_2);
+                                        .map(|__pyv_7| {
+                                            let __pyt_8 = (__pyv_7);
                                             __XlatePyVal::Tuple(vec![
-                                                __XlatePyVal::Str((&__pyt_3.0).to_string()),
-                                                __XlatePyVal::Str((&__pyt_3.1).to_string()),
-                                                __XlatePyVal::Int((*(&__pyt_3.2)) as i128),
-                                                __XlatePyVal::Bool(*(&__pyt_3.3)),
-                                                __XlatePyVal::Str((&__pyt_3.4).to_string()),
+                                                __XlatePyVal::Str((&__pyt_8.0).to_string()),
+                                                __XlatePyVal::Str((&__pyt_8.1).to_string()),
+                                                __XlatePyVal::Int((*(&__pyt_8.2)) as i128),
+                                                __XlatePyVal::Bool(*(&__pyt_8.3)),
+                                                __XlatePyVal::Str((&__pyt_8.4).to_string()),
                                             ])
                                         })
                                         .collect(),
@@ -6139,7 +6164,17 @@ impl GenreListTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("gvc_auto_connect").to_string()),
+            __XlatePyVal::Set(
+                (GVC_ROOM_ACTIONS)
+                    .iter()
+                    .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let (mut title, mut fields) = GVC_ROOM_FORMS
             .iter()
             .find(|(__k, _)| *__k == "gvc_auto_connect")
@@ -6159,11 +6194,11 @@ impl GenreListTest {
                     .map(|f| ((f).0.to_string(), (f).3))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_6| {
-                    let __pyt_7 = (__pyv_6);
+                .map(|__pyv_13| {
+                    let __pyt_14 = (__pyv_13);
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_7.0).to_string()),
-                        __XlatePyVal::Bool(*(&__pyt_7.1)),
+                        __XlatePyVal::Str((&__pyt_14.0).to_string()),
+                        __XlatePyVal::Bool(*(&__pyt_14.1)),
                     ])
                 })
                 .collect(),
@@ -6476,20 +6511,22 @@ impl DispatchTest {
             .collect(),
         );
         for (value, r#impl) in cases.as_object().unwrap().iter() {
-            let __ut_label_9 = vec![format!(
+            let __ut_label_16 = vec![format!(
                 "value={}",
                 __xlate_py_repr(&__XlatePyVal::Str((value).to_string()))
             )]
             .join(", ");
-            let __ut_res_8 = __xlate_catch_future(async {
+            let __ut_res_15 = __xlate_catch_future(async {
                 r#impl.reset_mock();
                 (self._dispatch(hub, _FakeInteraction::new(1, 10), value, HashMap::new())).await;
                 r#impl.assert_awaited_once();
             })
             .await;
-            if let Err((__kind, __msg)) = __ut_res_8 {
+            if let Err((__kind, __msg)) = __ut_res_15 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_9, __kind, __msg));
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_16, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -6511,7 +6548,7 @@ impl DispatchTest {
         let mut modal = interaction.response.modal;
         __xlate_assert_is_instance(
             match &(modal) {
-                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
                 None => __XlatePyVal::Null,
             },
             &["MusicSearchModal"],
@@ -6704,7 +6741,7 @@ impl ImplLandingTest {
                 vec![__XlatePyVal::List(
                     (responder.sent)
                         .iter()
-                        .map(|__pyv_14| __xlate_py_from_json((__pyv_14)))
+                        .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
                         .collect(),
                 )],
             ),
@@ -6724,7 +6761,7 @@ impl ImplLandingTest {
                     __XlatePyVal::List(
                         (responder.sent)
                             .iter()
-                            .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
+                            .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -6756,7 +6793,7 @@ impl ImplLandingTest {
                 vec![__XlatePyVal::List(
                     (responder.sent)
                         .iter()
-                        .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
+                        .map(|__pyv_28| __xlate_py_from_json((__pyv_28)))
                         .collect(),
                 )],
             ),
@@ -6779,7 +6816,7 @@ impl ImplLandingTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_24| __XlatePyVal::Bool(*(__pyv_24)))
+                    .map(|__pyv_31| __XlatePyVal::Bool(*(__pyv_31)))
                     .collect(),
                 )],
             ),
@@ -6843,7 +6880,7 @@ impl ImplLandingTest {
                 vec![__XlatePyVal::List(
                     (responder.sent)
                         .iter()
-                        .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
+                        .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
                         .collect(),
                 )],
             ),
@@ -6857,7 +6894,7 @@ impl ImplLandingTest {
                 __XlatePyVal::List(
                     (responder.sent)
                         .iter()
-                        .map(|__pyv_30| __xlate_py_from_json((__pyv_30)))
+                        .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),

@@ -9082,7 +9082,7 @@ pub fn _fmt(dt: __XlateDatetime) -> String {
     dt.strftime(&"%Y/%m/%d %H:%M:%S")
 }
 
-// UNIMPLEMENTED: function `make_report` has unannotated parameter(s): magnitude, points (tests/test_earthquake.py:35:0)
+// UNIMPLEMENTED: function `make_report` has unannotated parameter(s): points (tests/test_earthquake.py:35:0)
 
 pub const REAL_DETAIL_SCALE: &[(&str, i64)] = &[
     ("code", 551),
@@ -9342,7 +9342,7 @@ impl ParseTest {
             now,
             "Foreign".to_string(),
             "橘湾".to_string(),
-            3.3,
+            serde_json::to_value(&(3.3)).unwrap(),
             10,
             20,
             "None".to_string(),
@@ -9725,7 +9725,7 @@ impl ParseTest {
             now,
             "ScalePrompt".to_string(),
             "橘湾".to_string(),
-            -1,
+            serde_json::to_value(&(-1)).unwrap(),
             -1,
             30,
             "None".to_string(),
@@ -10051,7 +10051,7 @@ impl PlanPostsTest {
                         ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))),
                         __str_of(&(*t)),
                         "橘湾".to_string(),
-                        3.3,
+                        serde_json::to_value(&(3.3)).unwrap(),
                         10,
                         20,
                         "None".to_string(),
@@ -10142,7 +10142,7 @@ impl PlanPostsTest {
             ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
             "DetailScale".to_string(),
             "橘湾".to_string(),
-            3.3,
+            serde_json::to_value(&(3.3)).unwrap(),
             10,
             20,
             "None".to_string(),
@@ -10164,7 +10164,7 @@ impl PlanPostsTest {
             self.now,
             "ScaleAndDestination".to_string(),
             "橘湾".to_string(),
-            3.3,
+            serde_json::to_value(&(3.3)).unwrap(),
             10,
             -1,
             "None".to_string(),
@@ -10293,7 +10293,7 @@ impl GroupPointsTest {
             now,
             "DetailScale".to_string(),
             "橘湾".to_string(),
-            3.3,
+            serde_json::to_value(&(3.3)).unwrap(),
             10,
             20,
             "None".to_string(),
@@ -10723,7 +10723,7 @@ impl RenderTest {
             now,
             "DetailScale".to_string(),
             "橘湾".to_string(),
-            3.3,
+            serde_json::to_value(&(3.3)).unwrap(),
             10,
             20,
             "Watch".to_string(),
@@ -11071,7 +11071,7 @@ impl CogPollTest {
                         ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))),
                         __str_of(&(*t)),
                         "橘湾".to_string(),
-                        3.3,
+                        serde_json::to_value(&(3.3)).unwrap(),
                         10,
                         20,
                         "None".to_string(),

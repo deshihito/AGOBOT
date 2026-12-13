@@ -151,6 +151,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -614,7 +620,97 @@ pub fn products(section: Option<Value>) -> Vec<Value> {
         if !(entry.is_object()) {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/role_shop/role_shop.py:71:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<Vec<Value>> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_0: u8 = 0;
+            let __try_res_1 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                    result.push(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("role_id").to_string(),
+                                serde_json::to_value(&(__xlate_parse_int(role_id))).unwrap(),
+                            ),
+                            (
+                                ("price").to_string(),
+                                serde_json::to_value(
+                                    &((entry)
+                                        .get("price")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "price"))
+                                        })
+                                        .clone() as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("days").to_string(),
+                                serde_json::to_value(
+                                    &((entry)
+                                        .get("days")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "days"))
+                                        })
+                                        .clone() as i64),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ));
+                    None
+                }));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "KeyError|TypeError|ValueError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<Value>> {
+                                    {
+                                        __try_jump_0 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+            if __try_jump_0 == 1 {
+                break;
+            } else if __try_jump_0 == 2 {
+                continue;
+            }
+        }
     }
     {
         let mut __v = result.clone();
@@ -663,8 +759,8 @@ pub fn with_product(section: Option<Value>, role_id: i64, mut price: i64, mut da
         );
     }
     if !({
-        let __cmp_0 = days;
-        (MIN_DAYS <= __cmp_0) && (__cmp_0 <= MAX_DAYS)
+        let __cmp_5 = days;
+        (MIN_DAYS <= __cmp_5) && (__cmp_5 <= MAX_DAYS)
     }) {
         __xlate_raise(
             "RoleShopError|Exception|Exception",

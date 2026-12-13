@@ -399,7 +399,10 @@ pub async fn fetch_settings(guild_id: i64) -> Value {
                                     "{}",
                                     "コメントガチャ設定の読み込みに失敗しました（既定値で続行）"
                                 ));
-                                return Some(normalize_settings(()));
+                                return Some(normalize_settings({
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                }));
                                 None
                             },
                         ));

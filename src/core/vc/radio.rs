@@ -859,7 +859,10 @@ pub fn clean_radio_settings(mut raw: &Value) -> Value {
             }
         } <= 0
     {
-        channel_id = ();
+        channel_id = {
+            let _ = (());
+            &serde_json::Value::Null
+        };
     }
     serde_json::Value::Object(
         vec![
@@ -1247,7 +1250,11 @@ impl RadioCog {
                 let mut __try_ret_9: Option<()> = None;
                 let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
-                    (self._supervise_guild(guild_key, raw)).await;
+                    (self._supervise_guild(
+                        &(serde_json::Value::String((guild_key).to_string())),
+                        raw,
+                    ))
+                    .await;
                     None
                 })())
                 .await;
@@ -1458,7 +1465,10 @@ impl RadioCog {
             ),
         );
         (r.send(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             self.build_panel_embed(guild, &(cfg)),
             view,
             (),

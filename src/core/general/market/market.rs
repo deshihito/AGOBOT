@@ -1911,7 +1911,7 @@ pub fn ohlc_buckets(
         ((now.clone().unwrap()) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, hours, 0)));
     let mut points = vec![];
     for entry in history {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/market/market.py:533:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (at) escape into enclosing scope (core/general/market/market.py:533:8)
         if at >= cutoff {
             points.push((
                 at,

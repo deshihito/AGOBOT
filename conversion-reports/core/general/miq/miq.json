@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1761,
- "full": 1579,
- "partial": 91,
+ "total": 1775,
+ "full": 1591,
+ "partial": 93,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:9:0",
@@ -37,16 +37,16 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:195:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/general/miq/miq.py:196:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
-   "src": "core/general/miq/miq.py:225:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/general/miq/miq.py:226:16",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq.py:242:8",
@@ -75,8 +75,8 @@
   {
    "src": "core/general/miq/miq.py:304:12",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_MIQ_EMOJI_PATH_CACHE) escape into enclosing scope"
   },
   {
    "src": "core/general/miq/miq.py:321:8",
@@ -202,7 +202,7 @@
    "src": "core/general/miq/miq.py:641:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, fill"
+   "reason": "function `_miq_draw_name_units` has unannotated parameter(s): layer, draw"
   },
   {
    "src": "core/general/miq/miq.py:710:15",
@@ -603,6 +603,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq.py:198:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/miq/miq.py:218:4",
    "node": "Import",
    "rule": "py-pil",
@@ -619,6 +625,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:228:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/miq/miq.py:236:18",

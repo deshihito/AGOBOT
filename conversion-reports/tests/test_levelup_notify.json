@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 640,
- "full": 562,
- "partial": 45,
+ "total": 648,
+ "full": 569,
+ "partial": 47,
  "unsupported": [
   {
    "src": "tests/test_levelup_notify.py:23:0",
@@ -29,12 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:81:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `store_with` has unannotated parameter(s): raw"
   },
   {
    "src": "tests/test_levelup_notify.py:115:4",
@@ -283,6 +277,18 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:81:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `store_with` inferred from same-module call sites/defaults: raw: Value"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:81:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `store_with` inferred as `FakeStore`"
   },
   {
    "src": "tests/test_levelup_notify.py:110:4",

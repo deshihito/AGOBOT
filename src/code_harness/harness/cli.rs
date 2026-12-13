@@ -2,6 +2,18 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -11,6 +23,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -3662,15 +3679,80 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
         }
         __v
     } {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (code-harness/harness/cli.py:70:8)
+        let mut d: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<i64> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_0: u8 = 0;
+            let __try_res_1 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                    d = serde_json::from_str::<serde_json::Value>(
+                        &std::fs::read_to_string(&f).unwrap(),
+                    )
+                    .unwrap();
+                    None
+                }));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "json.JSONDecodeError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<i64> {
+                                    {
+                                        __try_jump_0 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+            if __try_jump_0 == 1 {
+                break;
+            } else if __try_jump_0 == 2 {
+                continue;
+            }
+        }
         println!(
             "{}  {}  [{}]  {}/{}  {}",
-            d["id"],
-            d.get("updated", ""),
-            d.get("status"),
-            d.get("profile"),
-            d.get("model"),
-            __xlate_slice_str(&format!("{}", d.get("task")), None, Some(70 as i64), None)
+            __str_of(
+                &(d).get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()
+            ),
+            __get_str(&d, "updated", ""),
+            __str_of(&__get(&d, "status")),
+            __str_of(&__get(&d, "profile")),
+            __str_of(&__get(&d, "model")),
+            __xlate_slice_str(&__str_of(&__get(&d, "task")), None, Some(70 as i64), None)
         );
     }
     0

@@ -290,11 +290,19 @@ pub fn test_parse_valid_and_invalid() {
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry("not json").is_none())
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(serde_json::Value::String(("not json").to_string())),
+    )
+    .is_none())
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(()).is_none()) {
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry({
+        let _ = (());
+        &serde_json::Value::Null
+    })
+    .is_none())
+    {
         __xlate_raise("AssertionError", String::new());
     }
 }

@@ -4483,8 +4483,14 @@ pub fn _write_json(path: &PathBuf, payload: &Value) {
 pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
     let mut rows = users_io.fetch_all();
     let mut pool_raw = _read_json(__truediv((data_dir as f64), ("economy_pool.json" as f64)));
-    let mut summary: Value =
-        todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+    let mut summary: Value = {
+        let mut __dict_4 = serde_json::Map::new();
+        __dict_4.insert(("rows").to_string(), serde_json::to_value(&(rows)).unwrap());
+        for (__dk, __dv) in (summarize_users(rows)) {
+            __dict_4.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+        }
+        serde_json::Value::Object(__dict_4)
+    };
     summary["pool"] = serde_json::to_value(
         &(if (pool_raw.is_object()) {
             Some(
@@ -4540,7 +4546,21 @@ pub fn apply_reset(
     let mut gambling_path = __truediv((data_dir as f64), ("gambling.json" as f64));
     let mut pool_raw = _read_json(pool_path);
     if is_reset_state(rows, &(pool_raw)) {
-        return todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+        return {
+            let mut __dict_5 = serde_json::Map::new();
+            __dict_5.insert(
+                ("already_reset").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            );
+            for (__dk, __dv) in (summarize_users(rows)) {
+                __dict_5.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+            }
+            __dict_5.insert(
+                ("pool").to_string(),
+                serde_json::to_value(&(RESET_POOL)).unwrap(),
+            );
+            serde_json::Value::Object(__dict_5)
+        };
     }
     {
         let __r = if true {
@@ -4618,7 +4638,29 @@ pub fn apply_reset(
         _write_json(gambling_path, &(clear_gambling_sessions(&(gambling_raw))));
     }
     let mut after = users_io.fetch_all();
-    todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
+    {
+        let mut __dict_6 = serde_json::Map::new();
+        __dict_6.insert(
+            ("already_reset").to_string(),
+            serde_json::to_value(&(false)).unwrap(),
+        );
+        __dict_6.insert(
+            ("backup_dir").to_string(),
+            serde_json::to_value(&(backup_dir.to_string_lossy().into_owned())).unwrap(),
+        );
+        for (__dk, __dv) in (summarize_users(after)) {
+            __dict_6.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+        }
+        __dict_6.insert(
+            ("pool").to_string(),
+            serde_json::to_value(&(RESET_POOL)).unwrap(),
+        );
+        __dict_6.insert(
+            ("treasury").to_string(),
+            serde_json::to_value(&(0)).unwrap(),
+        );
+        serde_json::Value::Object(__dict_6)
+    }
 }
 
 pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf) -> Value {
@@ -4679,7 +4721,37 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
     }
     let mut after = users_io.fetch_all();
     let mut pool_raw = _read_json(__truediv((data_dir as f64), ("economy_pool.json" as f64)));
-    todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
+    {
+        let mut __dict_7 = serde_json::Map::new();
+        for (__dk, __dv) in (summarize_users(after)) {
+            __dict_7.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+        }
+        __dict_7.insert(
+            ("pool").to_string(),
+            serde_json::to_value(
+                &(if (pool_raw.is_object()) {
+                    serde_json::to_value(
+                        &({
+                            let __v = (__get(&pool_raw, "pool")).clone();
+                            if __truthy(&(__v)) {
+                                (__v).clone()
+                            } else {
+                                serde_json::to_value(&(0)).unwrap()
+                            }
+                        } as i64),
+                    )
+                    .unwrap()
+                } else {
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    }
+                }),
+            )
+            .unwrap(),
+        );
+        serde_json::Value::Object(__dict_7)
+    }
 }
 
 pub fn _print_summary(title: String, summary: &Value) {

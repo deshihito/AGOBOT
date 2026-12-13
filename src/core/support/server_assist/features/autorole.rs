@@ -2713,7 +2713,64 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
             continue;
         }
         if top.is_some() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/autorole.py:56:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<Vec<Value>> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<Value>> {
+                        if role >= top {
+                            {
+                                __try_jump_0 = 2;
+                                return None;
+                            }
+                        }
+                        None
+                    },
+                ));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> { None }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
         }
         roles.push(serde_json::to_value(&(role.clone())).unwrap());
     }
@@ -2756,9 +2813,9 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<i64> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = __xlate_catch_future((async || -> Option<i64> {
+        let mut __try_ret_6: Option<i64> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 = __xlate_catch_future((async || -> Option<i64> {
             (member.add_roles(todo!(
                 "UNIMPLEMENTED: starred unpacking expression is unsupported"
             )))
@@ -2766,10 +2823,10 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
             None
         })())
         .await;
-        match __try_res_0 {
+        match __try_res_5 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_6 = __r;
                 } else {
                 }
             }
@@ -2777,7 +2834,7 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 __data_logger().warning(&format!(
                                     "自動ロールを付与できません（権限不足）: guild={} member={}",
@@ -2794,16 +2851,16 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_8 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_6 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_7 = Some(__hp);
                             }
                         }
                     } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
-                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 __data_logger().exception(&format!(
                                     "自動ロールの付与に失敗しました: guild={} member={}",
@@ -2820,26 +2877,26 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
                                 None
                             },
                         ));
-                        match __h_res_4 {
+                        match __h_res_9 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_6 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_7 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_7 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_6 {
             return __v;
         }
     }
@@ -2863,10 +2920,12 @@ impl AutoRoleBotsButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_5 = Some("BOTにも付与".to_string());
-            let __ui_6 = 2i64;
-            let __ui_7 = Some(2);
-            __XlateButton::new(__ui_6, __ui_5, false, None, None, None, __ui_7, None, None)
+            let __ui_10 = Some("BOTにも付与".to_string());
+            let __ui_11 = 2i64;
+            let __ui_12 = Some(2);
+            __XlateButton::new(
+                __ui_11, __ui_10, false, None, None, None, __ui_12, None, None,
+            )
         };
         __this
     }
@@ -2951,10 +3010,12 @@ impl AutoRoleTestButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_8 = Some("自分に適用して確認".to_string());
-            let __ui_9 = 3i64;
-            let __ui_10 = Some(2);
-            __XlateButton::new(__ui_9, __ui_8, false, None, None, None, __ui_10, None, None)
+            let __ui_13 = Some("自分に適用して確認".to_string());
+            let __ui_14 = 3i64;
+            let __ui_15 = Some(2);
+            __XlateButton::new(
+                __ui_14, __ui_13, false, None, None, None, __ui_15, None, None,
+            )
         };
         __this
     }
@@ -3059,7 +3120,10 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         return;
     }
     (apply_roles(
-        guild,
+        {
+            let _ = (guild);
+            &serde_json::Value::Null
+        },
         member,
         (current)
             .get("role_ids")

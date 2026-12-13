@@ -588,6 +588,103 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_glob_match(__pat: &str, __name: &str) -> bool {
+    let __p: Vec<char> = __pat.chars().collect();
+    let __n: Vec<char> = __name.chars().collect();
+    fn __m(__p: &[char], __n: &[char]) -> bool {
+        if __p.is_empty() {
+            return __n.is_empty();
+        }
+        match __p[0] {
+            '*' => {
+                for __i in 0..=__n.len() {
+                    if __m(&__p[1..], &__n[__i..]) {
+                        return true;
+                    }
+                }
+                false
+            }
+            '?' => !__n.is_empty() && __m(&__p[1..], &__n[1..]),
+            '[' => {
+                if __n.is_empty() {
+                    return false;
+                }
+                let mut __i = 1usize;
+                let __neg = __i < __p.len() && (__p[__i] == '!' || __p[__i] == '^');
+                if __neg {
+                    __i += 1;
+                }
+                let mut __matched = false;
+                let mut __first = true;
+                while __i < __p.len() && (__p[__i] != ']' || __first) {
+                    __first = false;
+                    if __i + 2 < __p.len() && __p[__i + 1] == '-' && __p[__i + 2] != ']' {
+                        if __p[__i] <= __n[0] && __n[0] <= __p[__i + 2] {
+                            __matched = true;
+                        }
+                        __i += 3;
+                    } else {
+                        if __p[__i] == __n[0] {
+                            __matched = true;
+                        }
+                        __i += 1;
+                    }
+                }
+                if __i >= __p.len() {
+                    return __n[0] == '[' && __m(&__p[1..], &__n[1..]);
+                }
+                (__matched != __neg) && __m(&__p[__i + 1..], &__n[1..])
+            }
+            __c => !__n.is_empty() && __n[0] == __c && __m(&__p[1..], &__n[1..]),
+        }
+    }
+    __m(&__p, &__n)
+}
+fn __xlate_glob(
+    __base: &std::path::Path,
+    __pat: &str,
+    __recursive: bool,
+) -> Vec<std::path::PathBuf> {
+    fn __walk(__dir: &std::path::Path, __parts: &[&str], __out: &mut Vec<std::path::PathBuf>) {
+        if __parts.is_empty() {
+            return;
+        }
+        let __head = __parts[0];
+        if __head == "**" {
+            __walk(__dir, &__parts[1..], __out);
+            if let Ok(__rd) = std::fs::read_dir(__dir) {
+                for __e in __rd.flatten() {
+                    if __e.path().is_dir() {
+                        __walk(&__e.path(), __parts, __out);
+                    }
+                }
+            }
+            return;
+        }
+        if let Ok(__rd) = std::fs::read_dir(__dir) {
+            for __e in __rd.flatten() {
+                let __name = __e.file_name().to_string_lossy().into_owned();
+                if __xlate_glob_match(__head, &__name) {
+                    if __parts.len() == 1 {
+                        __out.push(__e.path());
+                    } else if __e.path().is_dir() {
+                        __walk(&__e.path(), &__parts[1..], __out);
+                    }
+                }
+            }
+        }
+    }
+    let mut __out = Vec::new();
+    if __recursive {
+        let mut __parts: Vec<&str> = vec!["**"];
+        __parts.extend(__pat.split('/'));
+        __walk(__base, &__parts, &mut __out);
+    } else {
+        let __parts: Vec<&str> = __pat.split('/').collect();
+        __walk(__base, &__parts, &mut __out);
+    }
+    __out
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -5613,7 +5710,79 @@ pub fn __data__SINGLE_BRACE() -> &'static __XlatePattern {
 
 // UNIMPLEMENTED: function `_value_uses_emoji` has unannotated parameter(s): node (tests/test_emoji_component_guard.py:52:0)
 
-// UNIMPLEMENTED: function `_violations` has unannotated parameter(s): path (tests/test_emoji_component_guard.py:63:0)
+pub fn _violations(path: &PathBuf) -> Vec<String> {
+    let mut src = std::fs::read_to_string(path).unwrap();
+    let mut tree = ast.parse(src);
+    let mut emoji_names = _emoji_names(tree);
+    let mut found: Vec<String> = Vec::new();
+    let mut joined_segments = std::collections::HashSet::new();
+    for node in ast.walk(tree) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            for value in node.values {
+                {
+                    joined_segments.insert(serde_json::to_value(&(id(value))).unwrap());
+                };
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                {
+                    for r#match in __data__SINGLE_BRACE().finditer(value.value) {
+                        if emoji_names.contains(&r#match.group(1)) {
+                            found.push(format!(
+                                "{}:{} f文字列セグメントに {{{}}} が残っている",
+                                path.name,
+                                value.lineno,
+                                r#match.group(1)
+                            ));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for node in ast.walk(tree) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && !joined_segments.contains(&id(node))
+        {
+            for r#match in __data__SINGLE_BRACE().finditer(node.value) {
+                if emoji_names.contains(&r#match.group(1)) {
+                    found.push(format!(
+                        "{}:{} 通常文字列に {{{}}} が残っている",
+                        path.name,
+                        node.lineno,
+                        r#match.group(1)
+                    ));
+                }
+            }
+        }
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            for kw in node.keywords {
+                if ("label".to_string(), "placeholder".to_string()).contains(&kw.arg)
+                    && _value_uses_emoji(kw.value, emoji_names)
+                {
+                    found.push(format!(
+                        "{}:{} {}= にアプリ絵文字が埋め込まれている",
+                        path.name, node.lineno, kw.arg
+                    ));
+                }
+            }
+        }
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            for target in node.targets {
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && ("label".to_string(), "placeholder".to_string()).contains(&target.attr)
+                    && _value_uses_emoji(node.value, emoji_names)
+                {
+                    found.push(format!(
+                        "{}:{} .{} 代入にアプリ絵文字が埋め込まれている",
+                        path.name, node.lineno, target.attr
+                    ));
+                }
+            }
+        }
+    }
+    found
+}
 
 pub struct EmojiComponentGuardTest {
     pub __base: __XlateTestCase,
@@ -5657,7 +5826,7 @@ impl EmojiComponentGuardTest {
     pub fn test_no_emoji_markup_in_component_labels(&mut self) {
         let mut violations: Vec<String> = Vec::new();
         for path in TARGET_FILES {
-            violations.extend(_violations(path));
+            violations.extend(_violations(&(path)));
         }
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -6087,12 +6256,27 @@ impl SpatialControlViewEmojiTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut TARGET_FILES = vec![
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-            __data_REPO_ROOT().join("core/support/binjou.py"),
-            __data_REPO_ROOT().join("core/game/chess/cog.py"),
-            __data_REPO_ROOT().join("core/game/shogi/cog.py"),
-        ];
+        let mut TARGET_FILES = {
+            let mut __star_42: Vec<PathBuf> = Vec::new();
+            __star_42.extend(
+                {
+                    let mut __v =
+                        __xlate_glob(&__data_REPO_ROOT().join("core/vc/music"), &"*.py", false)
+                            .clone();
+                    __v.sort();
+                    if false {
+                        __v.reverse();
+                    }
+                    __v
+                }
+                .iter()
+                .cloned(),
+            );
+            __star_42.push(__data_REPO_ROOT().join("core/support/binjou.py"));
+            __star_42.push(__data_REPO_ROOT().join("core/game/chess/cog.py"));
+            __star_42.push(__data_REPO_ROOT().join("core/game/shogi/cog.py"));
+            __star_42
+        };
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

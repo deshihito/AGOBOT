@@ -2,16 +2,10 @@
  "source": "core/general/role_shop/role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 251,
- "full": 226,
+ "total": 269,
+ "full": 245,
  "partial": 23,
  "unsupported": [
-  {
-   "src": "core/general/role_shop/role_shop.py:71:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
   {
    "src": "core/general/role_shop/role_shop.py:153:0",
    "node": "Class",

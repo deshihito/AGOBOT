@@ -2277,8 +2277,8 @@ pub async fn _process(answer: String) -> LatexResult {
     LatexResult::new(text, images)
 }
 
-pub async fn _resolve(formula: String, mut images: Vec<MathImage>) -> String {
-    if !(formula.src) {
+pub async fn _resolve(formula: _Formula, mut images: Vec<MathImage>) -> String {
+    if !(!(formula.src).is_empty()) {
         return "".to_string();
     }
     if !(formula.display) {
@@ -2305,7 +2305,13 @@ pub async fn _resolve(formula: String, mut images: Vec<MathImage>) -> String {
                             || -> Option<String> {
                                 let mut n = ((images).len() as i64) + 1;
                                 let mut marker = format!("【数式 {}】", n);
-                                images.push(MathImage::new(n, marker, format!("math-{}.png", n), data, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+                                images.push(MathImage::new(
+                                    n,
+                                    marker,
+                                    format!("math-{}.png", n),
+                                    data,
+                                    __xlate_slice_str(&formula.src, None, Some(1000 as i64), None),
+                                ));
                                 return Some(if formula.display {
                                     format!("\n**{}**\n", marker)
                                 } else {
@@ -2331,7 +2337,16 @@ pub async fn _resolve(formula: String, mut images: Vec<MathImage>) -> String {
                             let __h_res_17 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     let exc: String = __exc.msg.clone();
-                                    __data_logger().info(&format!("数式を画像化できませんでした ({}): {}", exc, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+                                    __data_logger().info(&format!(
+                                        "数式を画像化できませんでした ({}): {}",
+                                        exc,
+                                        __xlate_slice_str(
+                                            &formula.src,
+                                            None,
+                                            Some(80 as i64),
+                                            None
+                                        )
+                                    ));
                                     None
                                 }),
                             );

@@ -7,6 +7,31 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -334,7 +359,73 @@ pub fn __global_ROLE_IDS() -> &'static std::sync::Mutex<HashMap<String, String>>
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-// UNIMPLEMENTED: function `register_roles` has unannotated parameter(s): help_roles (core/game/jinrou/jinrou_guide.py:73:0)
+pub fn register_roles(help_roles: Vec<Value>) {
+    for row in help_roles {
+        {
+            let __k = __str_of(
+                &((row)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            );
+            let __v = {
+                let __t = ((
+                    (row)
+                        .get((1) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    (row)
+                        .get((2) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                ));
+                (__str_of(&(__t.0)), __str_of(&(__t.1)))
+            };
+            __global__roles().lock().unwrap().insert(__k, __v);
+        }
+        if __truthy(
+            &({
+                let __v = (__len(&row) > 4).clone();
+                if __v {
+                    (row)
+                        .get((4) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            {
+                let __k = __str_of(
+                    &((row)
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()),
+                );
+                let __v = __str_of(
+                    &((row)
+                        .get((4) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()),
+                );
+                __global_ROLE_IDS().lock().unwrap().insert(__k, __v);
+            }
+        }
+    }
+}
 
 pub fn role_id(role: String, use_slug: Option<bool>) -> String {
     if (if use_slug.is_none() {

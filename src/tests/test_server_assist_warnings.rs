@@ -9270,7 +9270,10 @@ impl WarningTest {
         .await;
         let mut guild = FakeGuild::new();
         let mut select =
-            crate::core::support::server_assist::features::warnings::WarningMemberSelect::new(());
+            crate::core::support::server_assist::features::warnings::WarningMemberSelect::new({
+                let _ = (());
+                &serde_json::Value::Null
+            });
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_warnings.py:130:8)
         let mut allowed = __XlateNamespace::new(vec![
             (
@@ -9365,7 +9368,10 @@ impl WarningTest {
         let mut guild = FakeGuild::new();
         let mut modal =
             crate::core::support::server_assist::features::warnings::WarningReasonModal::new(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(1),
                 2,
                 "対象".to_string(),
@@ -9483,7 +9489,10 @@ impl WarningTest {
         };
         let mut modal =
             crate::core::support::server_assist::features::warnings::WarningReasonModal::new(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(1),
                 2,
                 "対象".to_string(),
@@ -9591,7 +9600,10 @@ impl WarningTest {
         let mut guild = FakeGuild::new();
         let mut first =
             crate::core::support::server_assist::features::warnings::WarningReasonModal::new(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(1),
                 2,
                 "対象".to_string(),
@@ -9599,7 +9611,10 @@ impl WarningTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_warnings.py:192:8)
         let mut second =
             crate::core::support::server_assist::features::warnings::WarningReasonModal::new(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(1),
                 2,
                 "対象".to_string(),
@@ -9833,7 +9848,10 @@ impl WarningTest {
         let mut guild = FakeGuild::new();
         let mut modal =
             crate::core::support::server_assist::features::warnings::WarningReasonModal::new(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(1),
                 2,
                 "対象".to_string(),

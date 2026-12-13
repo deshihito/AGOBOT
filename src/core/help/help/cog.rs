@@ -3029,8 +3029,8 @@ pub use crate::core::help::help::command_catalog::build_catalog;
 pub use crate::core::help::help::command_catalog::command_key;
 pub use crate::core::help::help::command_catalog::find_command;
 pub use crate::core::help::help::command_catalog::permission_label;
+pub use crate::core::help::help::command_catalog::registered_commands;
 pub use crate::core::help::help::command_catalog::visible_commands;
-// UNIMPLEMENTED: project import `core.help.help.command_catalog` has unresolved symbol(s): registered_commands (core/help/help/cog.py:15:0)
 
 // project import `core.help.help.command_meta` resolved via crate::
 

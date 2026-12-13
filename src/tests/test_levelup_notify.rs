@@ -8197,7 +8197,18 @@ pub fn fake_user() -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: function `store_with` has unannotated parameter(s): raw (tests/test_levelup_notify.py:81:0)
+pub fn store_with(raw: &Value) -> FakeStore {
+    FakeStore::new(
+        serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![(((GUILD_ID, LEVELUP_SECTION)).to_string(), (raw).clone())]
+                    .into_iter()
+                    .collect(),
+            )),
+        )
+        .unwrap(),
+    )
+}
 
 pub struct GetLevelupSettingsTests {
     pub __base: __XlateTestCase,
@@ -8267,20 +8278,22 @@ impl GetLevelupSettingsTests {
     }
     pub fn test_stored_values_are_used(&mut self) {
         let mut cfg = get_levelup_settings(
-            store_with(serde_json::Value::Object(
-                vec![
-                    (
-                        ("enabled").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                    (
-                        ("channel_id").to_string(),
-                        serde_json::to_value(&(555)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            store_with(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("enabled").to_string(),
+                            serde_json::to_value(&(false)).unwrap(),
+                        ),
+                        (
+                            ("channel_id").to_string(),
+                            serde_json::to_value(&(555)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            ),
             GUILD_ID,
         );
         __xlate_assert_eq(
@@ -8301,20 +8314,22 @@ impl GetLevelupSettingsTests {
     }
     pub fn test_invalid_types_fall_back_to_defaults(&mut self) {
         let mut cfg = get_levelup_settings(
-            store_with(serde_json::Value::Object(
-                vec![
-                    (
-                        ("enabled").to_string(),
-                        serde_json::to_value(&("off")).unwrap(),
-                    ),
-                    (
-                        ("channel_id").to_string(),
-                        serde_json::to_value(&("555")).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            store_with(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("enabled").to_string(),
+                            serde_json::to_value(&("off")).unwrap(),
+                        ),
+                        (
+                            ("channel_id").to_string(),
+                            serde_json::to_value(&("555")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            ),
             GUILD_ID,
         );
         __xlate_assert_eq(
@@ -8333,14 +8348,16 @@ impl GetLevelupSettingsTests {
             None,
         );
         cfg = get_levelup_settings(
-            store_with(serde_json::Value::Object(
-                vec![(
-                    ("channel_id").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            )),
+            store_with(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            ),
             GUILD_ID,
         );
         {
@@ -8358,7 +8375,13 @@ impl GetLevelupSettingsTests {
         };
     }
     pub fn test_non_dict_section_falls_back_to_defaults(&mut self) {
-        let mut cfg = get_levelup_settings(store_with(vec!["broken".to_string()]), GUILD_ID);
+        let mut cfg = get_levelup_settings(
+            store_with(
+                &(serde_json::to_value(&(vec![serde_json::Value::String(("broken").to_string())]))
+                    .unwrap()),
+            ),
+            GUILD_ID,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(cfg)),
             __XlatePyVal::Dict(vec![
@@ -8572,20 +8595,22 @@ impl NotifyLevelupRoutingTests {
         let mut custom = fake_channel(555, true, true, false);
         let mut fallback = fake_channel(200, true, true, false);
         let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
-        let mut store = store_with(serde_json::Value::Object(
-            vec![
-                (
-                    ("enabled").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("channel_id").to_string(),
-                    serde_json::to_value(&(555)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut store = store_with(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (self._notify(store, guild, fallback)).await;
         custom.get_attr("send").assert_not_awaited();
         fallback.get_attr("send").assert_not_awaited();
@@ -8595,14 +8620,16 @@ impl NotifyLevelupRoutingTests {
         let mut fallback = fake_channel(200, true, true, false);
         let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
         (self._notify(
-            store_with(serde_json::Value::Object(
-                vec![(
-                    ("channel_id").to_string(),
-                    serde_json::to_value(&(555)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            )),
+            store_with(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            ),
             guild,
             fallback,
         ))
@@ -8616,14 +8643,16 @@ impl NotifyLevelupRoutingTests {
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_0 = __xlate_catch_future(async {
             (self._notify(
-                store_with(serde_json::Value::Object(
-                    vec![(
-                        ("channel_id").to_string(),
-                        serde_json::to_value(&(555)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
+                store_with(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("channel_id").to_string(),
+                            serde_json::to_value(&(555)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                ),
                 guild,
                 fallback,
             ))
@@ -8684,14 +8713,16 @@ impl NotifyLevelupRoutingTests {
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_8 = __xlate_catch_future(async {
             (self._notify(
-                store_with(serde_json::Value::Object(
-                    vec![(
-                        ("channel_id").to_string(),
-                        serde_json::to_value(&(555)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
+                store_with(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("channel_id").to_string(),
+                            serde_json::to_value(&(555)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                ),
                 guild,
                 fallback,
             ))
@@ -8735,14 +8766,16 @@ impl NotifyLevelupRoutingTests {
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_13 = __xlate_catch_future(async {
             (self._notify(
-                store_with(serde_json::Value::Object(
-                    vec![(
-                        ("channel_id").to_string(),
-                        serde_json::to_value(&(555)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
+                store_with(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("channel_id").to_string(),
+                            serde_json::to_value(&(555)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                ),
                 guild,
                 fallback,
             ))
@@ -9166,14 +9199,16 @@ impl LevelUpPanelTests {
         );
     }
     pub async fn test_reset_button_clears_channel(&mut self) {
-        let mut store = store_with(serde_json::Value::Object(
-            vec![(
-                ("channel_id").to_string(),
-                serde_json::to_value(&(555)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut store = store_with(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut panel = self._panel(store, ());
         let mut button = LevelUpResetChannelButton(panel);
         __xlate_assert_false(

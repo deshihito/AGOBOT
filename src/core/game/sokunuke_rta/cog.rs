@@ -1380,7 +1380,66 @@ pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
                 continue;
             }
             let mut user_id = __get(&row, "user_id");
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/sokunuke_rta/cog.py:95:12)
+            let mut elapsed: f64 = 0.0f64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_6: Option<Vec<Value>> = None;
+                let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_4: u8 = 0;
+                let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<Value>> {
+                        elapsed = (__get(&row, "elapsed") as f64);
+                        None
+                    },
+                ));
+                match __try_res_5 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_6 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_8 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                                        {
+                                            __try_jump_4 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_8 {
+                                    Ok(__hr) => {
+                                        __try_ret_6 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_7 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_7 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_7 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_6 {
+                    return __v;
+                }
+                if __try_jump_4 == 1 {
+                    break;
+                } else if __try_jump_4 == 2 {
+                    continue;
+                }
+            }
             if user_id.is_none() {
                 continue;
             }
@@ -1477,7 +1536,66 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
                 continue;
             }
             let mut user_id = __get(&row, "user_id");
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/sokunuke_rta/cog.py:122:12)
+            let mut elapsed: f64 = 0.0f64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_11: Option<Vec<Value>> = None;
+                let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_9: u8 = 0;
+                let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<Value>> {
+                        elapsed = (__get(&row, "elapsed") as f64);
+                        None
+                    },
+                ));
+                match __try_res_10 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_11 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_13 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                                        {
+                                            __try_jump_9 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_13 {
+                                    Ok(__hr) => {
+                                        __try_ret_11 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_12 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_12 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_12 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_12 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_11 {
+                    return __v;
+                }
+                if __try_jump_9 == 1 {
+                    break;
+                } else if __try_jump_9 == 2 {
+                    continue;
+                }
+            }
             if user_id.is_none() {
                 continue;
             }

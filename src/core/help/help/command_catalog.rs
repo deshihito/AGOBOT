@@ -2372,7 +2372,22 @@ pub fn _prefix_entry(command: Command) -> Value {
     )
 }
 
-// UNIMPLEMENTED: function registered_commands: return type annotation has no Rust equivalent in v1 (core/help/help/command_catalog.py:266:0)
+pub fn registered_commands(bot: __XlateBot) -> Value {
+    let mut found: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for command in todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported")
+    {
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            found[command_key("slash".to_string(), command.qualified_name)] =
+                serde_json::to_value(&(command)).unwrap();
+        }
+    }
+    for command in todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported")
+    {
+        found[command_key("prefix".to_string(), command.qualified_name)] =
+            serde_json::to_value(&(command)).unwrap();
+    }
+    found
+}
 
 pub fn _apply_meta(mut entry: &Value, meta: &Value) -> Value {
     for field in {

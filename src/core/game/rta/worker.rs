@@ -930,7 +930,7 @@ impl WorkerMixin {
             if self._done.contains(&mid) {
                 continue;
             }
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/rta/worker.py:70:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (due, kind, rem) escape into enclosing scope (core/game/rta/worker.py:70:12)
             if now_ts - rem.due_ts > crate::core::game::rta::common::__data_STALE_SECONDS() {
                 expire.push(mid.clone());
                 continue;
@@ -987,18 +987,18 @@ impl WorkerMixin {
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
                 let (mut offset, mut delay) = (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
                 None
             })()).await;
-            match __try_res_4 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_6 = __r;
                     } else {
-                        let __else_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __else_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 self._ntp_failed_logged = false;
                                 self.clock.set_ntp(offset);
@@ -1010,12 +1010,12 @@ impl WorkerMixin {
                                 None
                             },
                         ));
-                        match __else_res_7 {
+                        match __else_res_8 {
                             Ok(__er) => {
-                                __try_ret_5 = __er;
+                                __try_ret_6 = __er;
                             }
                             Err(__ep) => {
-                                __try_pend_6 = Some(__ep);
+                                __try_pend_7 = Some(__ep);
                             }
                         }
                     }
@@ -1024,7 +1024,7 @@ impl WorkerMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     let exc: String = __exc.msg.clone();
                                     let mut level = if self._ntp_failed_logged {
@@ -1037,26 +1037,26 @@ impl WorkerMixin {
                                     None
                                 },
                             ));
-                            match __h_res_8 {
+                            match __h_res_9 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_6 {
                 return;
             }
         }

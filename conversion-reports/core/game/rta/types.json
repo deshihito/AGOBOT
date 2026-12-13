@@ -2,8 +2,8 @@
  "source": "core/game/rta/types.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 16,
+ "total": 37,
+ "full": 18,
  "partial": 14,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-  },
-  {
-   "src": "core/game/rta/types.py:27:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
   }
  ],
  "partial_notes": [

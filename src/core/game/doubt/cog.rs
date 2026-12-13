@@ -1887,19 +1887,24 @@ impl Doubt {
         if !(note).is_empty() {
             lines.push(note.clone());
         }
-        lines.extend(vec![
-            format!(
+        lines.extend({
+            let mut __star_4: Vec<String> = Vec::new();
+            __star_4.push(format!(
                 "現在の手番: <@{}>",
                 __str_of(&game.get_attr("current_player_id"))
-            ),
-            format!(
+            ));
+            __star_4.push(format!(
                 "出すべき数字: **{}**",
                 __str_of(&game.get_attr("next_required_num"))
-            ),
-            format!("場の状況: 合計 {}枚", __len(&game.get_attr("field"))),
-            "プレイヤー:",
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ]);
+            ));
+            __star_4.push(format!(
+                "場の状況: 合計 {}枚",
+                __len(&game.get_attr("field"))
+            ));
+            __star_4.push("プレイヤー:".to_string());
+            __star_4.extend(status_list.iter().cloned());
+            __star_4
+        });
         let mut view = GameControlView::new(game, self, lines.join("\n"));
         let mut file = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         game.set_attr(

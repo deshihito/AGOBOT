@@ -950,7 +950,10 @@ pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, 
                                 let __h_res_11 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<Vec<(String, Value)>> {
-                                            value = ();
+                                            value = {
+                                                let _ = (());
+                                                &serde_json::Value::Null
+                                            };
                                             None
                                         },
                                     ));

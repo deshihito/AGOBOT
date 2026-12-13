@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1437,
- "full": 1244,
+ "full": 1257,
  "partial": 84,
  "unsupported": [
   {
@@ -13,16 +13,10 @@
    "reason": "import `contextlib` has no Rust mapping"
   },
   {
-   "src": "tests/test_command_catalog.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.help.help.command_catalog` has unresolved symbol(s): registered_commands"
-  },
-  {
    "src": "tests/test_command_catalog.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `assert_embed_ok` has unannotated parameter(s): test, embed, label"
+   "reason": "function `assert_embed_ok` has unannotated parameter(s): test, embed"
   },
   {
    "src": "tests/test_command_catalog.py:48:0",
@@ -115,82 +109,10 @@
    "reason": "method `run_async` has unannotated parameter `coro`"
   },
   {
-   "src": "tests/test_command_catalog.py:106:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:106:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:111:60",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:111:60",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:128:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:128:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_command_catalog.py:134:51",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:141:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:141:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:158:54",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:158:54",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:166:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:166:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_catalog.py:205:12",

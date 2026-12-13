@@ -387,26 +387,163 @@ impl _Query {
             ),
         }
     }
-    // UNIMPLEMENTED: function select: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:70:4)
-    // UNIMPLEMENTED: function insert: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:74:4)
-    // UNIMPLEMENTED: function upsert: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:78:4)
-    // UNIMPLEMENTED: function update: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:82:4)
-    // UNIMPLEMENTED: function delete: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:86:4)
-    // UNIMPLEMENTED: function _filter: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:90:4)
-    // UNIMPLEMENTED: function eq: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:94:4)
-    // UNIMPLEMENTED: function neq: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:97:4)
-    // UNIMPLEMENTED: function gt: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:100:4)
-    // UNIMPLEMENTED: function gte: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:103:4)
-    // UNIMPLEMENTED: function lt: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:106:4)
-    // UNIMPLEMENTED: function lte: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:109:4)
-    // UNIMPLEMENTED: function like: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:112:4)
-    // UNIMPLEMENTED: function ilike: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:115:4)
-    // UNIMPLEMENTED: function contains: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:118:4)
-    // UNIMPLEMENTED: function is_: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:121:4)
-    // UNIMPLEMENTED: function in_: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:124:4)
-    // UNIMPLEMENTED: function order: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:127:4)
-    // UNIMPLEMENTED: function limit: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:131:4)
-    // UNIMPLEMENTED: function range: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:135:4)
+    pub fn select(&self, columns: String, _kwargs: HashMap<String, Value>) -> _Query {
+        self.payload["columns"] = serde_json::to_value(&(columns)).unwrap();
+        self
+    }
+    pub fn insert(&self, values: &Value, _kwargs: HashMap<String, Value>) -> _Query {
+        {
+            (self.payload).as_object_mut().unwrap().insert(
+                "action".to_string(),
+                serde_json::to_value(&("insert")).unwrap(),
+            );
+            (self.payload)
+                .as_object_mut()
+                .unwrap()
+                .insert("values".to_string(), (values).clone());
+        };
+        self
+    }
+    pub fn upsert(
+        &self,
+        values: &Value,
+        on_conflict: Option<String>,
+        _kwargs: HashMap<String, Value>,
+    ) -> _Query {
+        {
+            (self.payload).as_object_mut().unwrap().insert(
+                "action".to_string(),
+                serde_json::to_value(&("upsert")).unwrap(),
+            );
+            (self.payload)
+                .as_object_mut()
+                .unwrap()
+                .insert("values".to_string(), (values).clone());
+            (self.payload).as_object_mut().unwrap().insert(
+                "on_conflict".to_string(),
+                serde_json::to_value(&(on_conflict)).unwrap(),
+            );
+        };
+        self
+    }
+    pub fn update(&self, values: &Value, _kwargs: HashMap<String, Value>) -> _Query {
+        {
+            (self.payload).as_object_mut().unwrap().insert(
+                "action".to_string(),
+                serde_json::to_value(&("update")).unwrap(),
+            );
+            (self.payload)
+                .as_object_mut()
+                .unwrap()
+                .insert("values".to_string(), (values).clone());
+        };
+        self
+    }
+    pub fn delete(&self, _kwargs: HashMap<String, Value>) -> _Query {
+        self.payload["action"] = serde_json::to_value(&("delete")).unwrap();
+        self
+    }
+    pub fn _filter(&self, column: String, operator: String, value: &Value) -> _Query {
+        (self.payload)
+            .get("filters")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "filters")))
+            .clone()
+            .push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("column").to_string(),
+                        serde_json::to_value(&(column)).unwrap(),
+                    ),
+                    (
+                        ("op").to_string(),
+                        serde_json::to_value(&(operator)).unwrap(),
+                    ),
+                    (("value").to_string(), (value).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        self
+    }
+    pub fn eq(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "eq".to_string(), value)
+    }
+    pub fn neq(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "neq".to_string(), value)
+    }
+    pub fn gt(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "gt".to_string(), value)
+    }
+    pub fn gte(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "gte".to_string(), value)
+    }
+    pub fn lt(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "lt".to_string(), value)
+    }
+    pub fn lte(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "lte".to_string(), value)
+    }
+    pub fn like(&self, column: String, value: String) -> _Query {
+        self._filter(
+            column,
+            "like".to_string(),
+            &(serde_json::to_value(&(value)).unwrap()),
+        )
+    }
+    pub fn ilike(&self, column: String, value: String) -> _Query {
+        self._filter(
+            column,
+            "ilike".to_string(),
+            &(serde_json::to_value(&(value)).unwrap()),
+        )
+    }
+    pub fn contains(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "contains".to_string(), value)
+    }
+    pub fn is_(&self, column: String, value: &Value) -> _Query {
+        self._filter(column, "is".to_string(), value)
+    }
+    pub fn in_(&self, column: String, values: Vec<Value>) -> _Query {
+        self._filter(
+            column,
+            "in".to_string(),
+            &(serde_json::to_value(&(values.iter().cloned().collect::<Vec<_>>())).unwrap()),
+        )
+    }
+    pub fn order(&self, column: String, desc: bool, _kwargs: HashMap<String, Value>) -> _Query {
+        (self.payload)
+            .get("order")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "order")))
+            .clone()
+            .push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("column").to_string(),
+                        serde_json::to_value(&(column)).unwrap(),
+                    ),
+                    (("desc").to_string(), serde_json::to_value(&(desc)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        self
+    }
+    pub fn limit(&self, count: i64, _kwargs: HashMap<String, Value>) -> _Query {
+        self.payload["limit"] = serde_json::to_value(&(count as i64)).unwrap();
+        self
+    }
+    pub fn range(&self, mut start: i64, mut end: i64, _kwargs: HashMap<String, Value>) -> _Query {
+        let (mut start, mut end) = ((start as i64), (end as i64));
+        if start < 0 || end < start {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "range must have start >= 0 and end >= start"),
+            );
+        }
+        self.payload["offset"] = serde_json::to_value(&(start)).unwrap();
+        self.payload["limit"] = serde_json::to_value(&(end - start + 1)).unwrap();
+        self
+    }
     pub fn execute(&self) -> APIResponse {
         self.client
             ._execute("/v1/query".to_string(), &(self.payload))
@@ -489,8 +626,12 @@ impl APIClient {
             timeout,
         }
     }
-    // UNIMPLEMENTED: function table: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:163:4)
-    // UNIMPLEMENTED: function rpc: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:166:4)
+    pub fn table(&self, name: String) -> _Query {
+        _Query::new(self, name)
+    }
+    pub fn rpc(&self, name: String, params: Option<Value>) -> _RPC {
+        _RPC::new(self, name, params)
+    }
     pub fn _execute(&self, path: String, payload: &Value) -> APIResponse {
         // UNIMPLEMENTED: except handler for unmodeled exception `requests.RequestException` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/api_client.py:170:8)
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (body) escape into enclosing scope (core/support/api_client.py:186:8)

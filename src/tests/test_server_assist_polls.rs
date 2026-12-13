@@ -9485,7 +9485,10 @@ impl PollTest {
             ),
         ]);
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["0".to_string()],
         ))
@@ -9509,7 +9512,10 @@ impl PollTest {
             None,
         );
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["0".to_string()],
         ))
@@ -9530,7 +9536,10 @@ impl PollTest {
             None,
         );
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["1".to_string()],
         ))
@@ -9641,7 +9650,10 @@ impl PollTest {
             ),
         ]);
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["0".to_string(), "2".to_string()],
         ))
@@ -9666,7 +9678,10 @@ impl PollTest {
             None,
         );
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["2".to_string()],
         ))
@@ -9754,7 +9769,10 @@ impl PollTest {
             ]);
             responses.push(
                 crate::core::support::server_assist::features::polls::handle_vote(
-                    (),
+                    {
+                        let _ = (());
+                        &serde_json::Value::Null
+                    },
                     interaction,
                     vec!["0".to_string()],
                 ),
@@ -9829,7 +9847,10 @@ impl PollTest {
             ),
         ]);
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["0".to_string()],
         ))
@@ -9893,7 +9914,14 @@ impl PollTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::polls::handle_close((), author)).await;
+        (crate::core::support::server_assist::features::polls::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            author,
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -9950,7 +9978,14 @@ impl PollTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::polls::handle_close((), stranger)).await;
+        (crate::core::support::server_assist::features::polls::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            stranger,
+        ))
+        .await;
         stranger.get_attr("followup").send.assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -10014,7 +10049,14 @@ impl PollTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::polls::handle_close((), moderator)).await;
+        (crate::core::support::server_assist::features::polls::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            moderator,
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -10085,7 +10127,14 @@ impl PollTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::polls::handle_close((), interaction)).await;
+        (crate::core::support::server_assist::features::polls::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            interaction,
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -10102,7 +10151,14 @@ impl PollTest {
             None,
         );
         interaction.get_attr("followup").send.assert_awaited_once();
-        (crate::core::support::server_assist::features::polls::handle_close((), interaction)).await;
+        (crate::core::support::server_assist::features::polls::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            interaction,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((message.edit).await_count()) as i128),
             __XlatePyVal::Int((2) as i128),
@@ -10166,13 +10222,19 @@ impl PollTest {
             ),
         ]);
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["0".to_string()],
         ))
         .await;
         (crate::core::support::server_assist::features::polls::handle_vote(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             vec!["1".to_string()],
         ))
@@ -10252,8 +10314,14 @@ impl PollTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::polls::handle_refresh((), interaction))
-            .await;
+        (crate::core::support::server_assist::features::polls::handle_refresh(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            interaction,
+        ))
+        .await;
         (message.edit).assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -10327,10 +10395,22 @@ impl PollTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::polls::handle_refresh((), interaction))
-            .await;
-        (crate::core::support::server_assist::features::polls::handle_refresh((), interaction))
-            .await;
+        (crate::core::support::server_assist::features::polls::handle_refresh(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            interaction,
+        ))
+        .await;
+        (crate::core::support::server_assist::features::polls::handle_refresh(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            interaction,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((message.edit).await_count()) as i128),
             __XlatePyVal::Int((1) as i128),

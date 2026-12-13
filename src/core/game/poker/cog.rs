@@ -1928,7 +1928,7 @@ impl Poker {
                 continue;
             }
             for (uid, amount) in users.iter() {
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/poker/cog.py:654:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/game/poker/cog.py:654:16)
             }
         }
     }

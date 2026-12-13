@@ -2190,12 +2190,14 @@ pub fn _http_json(
 
 pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
     let mut proc = __xlate_subprocess_run(
-        &vec![
-            "git",
-            "-C",
-            cwd.to_string_lossy().into_owned(),
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ],
+        &{
+            let mut __star_16: Vec<String> = Vec::new();
+            __star_16.push("git".to_string());
+            __star_16.push("-C".to_string());
+            __star_16.push(cwd.to_string_lossy().into_owned());
+            __star_16.extend(args.iter().cloned());
+            __star_16
+        },
         true,
         false,
         None,
@@ -2989,9 +2991,9 @@ impl WebApp {
             if result_path.exists() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_17: Option<()> = None;
-                    let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_16 =
+                    let mut __try_ret_18: Option<()> = None;
+                    let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_17 =
                         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             result = serde_json::from_str::<serde_json::Value>(
                                 &std::fs::read_to_string(&result_path).unwrap(),
@@ -2999,10 +3001,10 @@ impl WebApp {
                             .unwrap();
                             None
                         }));
-                    match __try_res_16 {
+                    match __try_res_17 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_17 = __r;
+                                __try_ret_18 = __r;
                             } else {
                             }
                         }
@@ -3010,7 +3012,7 @@ impl WebApp {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "json.JSONDecodeError") {
-                                    let __h_res_19 = std::panic::catch_unwind(
+                                    let __h_res_20 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> {
                                             result = serde_json::Value::Object(
                                                 vec![].into_iter().collect(),
@@ -3018,26 +3020,26 @@ impl WebApp {
                                             None
                                         }),
                                     );
-                                    match __h_res_19 {
+                                    match __h_res_20 {
                                         Ok(__hr) => {
-                                            __try_ret_17 = __hr;
+                                            __try_ret_18 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_18 = Some(__hp);
+                                            __try_pend_19 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_18 = Some(__payload);
+                                    __try_pend_19 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_18 = Some(__payload);
+                                __try_pend_19 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_18 {
+                    if let Some(__p) = __try_pend_19 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_17 {
+                    if let Some(__v) = __try_ret_18 {
                         return;
                     }
                 }
@@ -3779,9 +3781,9 @@ impl WebApp {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_21: Option<(i64, Value)> = None;
-            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_22: Option<(i64, Value)> = None;
+            let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<(i64, Value)> {
                     let mut pushed: Vec<String> = Vec::<String>::new();
                     let mut pr_urls: Vec<String> = Vec::<String>::new();
@@ -3912,10 +3914,10 @@ impl WebApp {
                     None
                 },
             ));
-            match __try_res_20 {
+            match __try_res_21 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_21 = __r;
+                        __try_ret_22 = __r;
                     } else {
                     }
                 }
@@ -3923,7 +3925,7 @@ impl WebApp {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_23 = std::panic::catch_unwind(
+                            let __h_res_24 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
                                     let exc: String = __exc.msg.clone();
                                     return Some((
@@ -3941,26 +3943,26 @@ impl WebApp {
                                     None
                                 }),
                             );
-                            match __h_res_23 {
+                            match __h_res_24 {
                                 Ok(__hr) => {
-                                    __try_ret_21 = __hr;
+                                    __try_ret_22 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_22 = Some(__hp);
+                                    __try_pend_23 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_22 = Some(__payload);
+                            __try_pend_23 = Some(__payload);
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_23 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_22 {
+            if let Some(__p) = __try_pend_23 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_21 {
+            if let Some(__v) = __try_ret_22 {
                 return __v;
             }
         }
@@ -4010,17 +4012,17 @@ pub fn serve(port: i64) {
     );
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_25: Option<()> = None;
-        let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_24 =
+        let mut __try_ret_26: Option<()> = None;
+        let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_25 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 server.serve_forever();
                 None
             }));
-        match __try_res_24 {
+        match __try_res_25 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_25 = __r;
+                    __try_ret_26 = __r;
                 } else {
                 }
             }
@@ -4028,32 +4030,32 @@ pub fn serve(port: i64) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "KeyboardInterrupt") {
-                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 app._stop = true;
                                 None
                             },
                         ));
-                        match __h_res_27 {
+                        match __h_res_28 {
                             Ok(__hr) => {
-                                __try_ret_25 = __hr;
+                                __try_ret_26 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_26 = Some(__hp);
+                                __try_pend_27 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_26 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 } else {
-                    __try_pend_26 = Some(__payload);
+                    __try_pend_27 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_26 {
+        if let Some(__p) = __try_pend_27 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_25 {
+        if let Some(__v) = __try_ret_26 {
             return;
         }
     }

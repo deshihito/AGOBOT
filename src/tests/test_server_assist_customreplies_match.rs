@@ -7254,8 +7254,14 @@ impl OnMessageAutomationTest {
             serde_json::to_value(&(FakeAuthor::new(2))).unwrap(),
             serde_json::to_value(&(FakeGuild::new())).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.add_reaction)
             .assert_awaited_once_with(vec![__XlatePyVal::Str(("👋").to_string())], vec![]);
         (message.reply).assert_awaited_once();
@@ -7289,8 +7295,14 @@ impl OnMessageAutomationTest {
             serde_json::to_value(&(FakeAuthor::new(2))).unwrap(),
             serde_json::to_value(&(FakeGuild::new())).unwrap(),
         );
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.add_reaction).assert_not_awaited();
         (message.reply).assert_awaited_once();
     }
@@ -7361,8 +7373,14 @@ impl OnMessageAutomationTest {
             );
             __mock
         };
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.reply).assert_awaited_once();
     }
     pub async fn test_exact_and_contains_same_trigger_coexist(&mut self) {

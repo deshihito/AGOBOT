@@ -2084,7 +2084,8 @@ impl RoleShopCog {
     ) -> Value {
         let mut section = (self._section(guild.id)).await;
         let mut member = guild.get_member(user_id);
-        let mut can_manage = __truthy(&(member)) && member.guild_permissions.manage_roles;
+        let mut can_manage =
+            (member).as_ref().is_some_and(|__x| true) && member.guild_permissions.manage_roles;
         let mut grants = self.store.grants_of_user(guild.id, user_id);
         let mut items: Vec<Value> = Vec::new();
         for product in crate::core::general::role_shop::role_shop::products(Some(section)) {
@@ -2094,9 +2095,49 @@ impl RoleShopCog {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id")))
                     .clone(),
             );
-            items.push(todo!(
-                "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-            ));
+            items.push({
+                let mut __dict_4 = serde_json::Map::new();
+                match &(product) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_4.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_4.insert(
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(if role.is_some() {
+                            (role.clone().unwrap().name).unwrap()
+                        } else {
+                            serde_json::Value::String(("（削除済みのロール）").to_string())
+                        }),
+                    )
+                    .unwrap(),
+                );
+                serde_json::Value::Object(__dict_4)
+            });
         }
         serde_json::Value::Object(
             vec![
@@ -2145,18 +2186,18 @@ impl RoleShopCog {
     pub async fn sweep_loop(&self) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
                 (self.sweep_expired({ None })).await;
                 self.store.maybe_flush();
                 None
             })())
             .await;
-            match __try_res_4 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
@@ -2164,7 +2205,7 @@ impl RoleShopCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -2173,26 +2214,26 @@ impl RoleShopCog {
                                     None
                                 },
                             ));
-                            match __h_res_7 {
+                            match __h_res_8 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_6 {
                 return;
             }
         }
@@ -2224,17 +2265,17 @@ impl RoleShopCog {
             if member.is_none() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_9: Option<i64> = None;
-                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_8 = __xlate_catch_future((async || -> Option<i64> {
+                    let mut __try_ret_10: Option<i64> = None;
+                    let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_9 = __xlate_catch_future((async || -> Option<i64> {
                         member = (guild.fetch_member(user_id)).await;
                         None
                     })())
                     .await;
-                    match __try_res_8 {
+                    match __try_res_9 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_9 = __r;
+                                __try_ret_10 = __r;
                             } else {
                             }
                         }
@@ -2242,38 +2283,96 @@ impl RoleShopCog {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_11 = std::panic::catch_unwind(
+                                    let __h_res_12 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                             member = ();
                                             None
                                         }),
                                     );
-                                    match __h_res_11 {
+                                    match __h_res_12 {
                                         Ok(__hr) => {
-                                            __try_ret_9 = __hr;
+                                            __try_ret_10 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_10 = Some(__hp);
+                                            __try_pend_11 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_10 = Some(__payload);
+                                    __try_pend_11 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_10 = Some(__payload);
+                                __try_pend_11 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_10 {
+                    if let Some(__p) = __try_pend_11 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_9 {
+                    if let Some(__v) = __try_ret_10 {
                         return __v;
                     }
                 }
             }
             if member.is_some() && role.is_some() && member.roles.contains(&role) {
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/role_shop/cog.py:578:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_15: Option<i64> = None;
+                    let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_13: u8 = 0;
+                    let __try_res_14 = __xlate_catch_future((async || -> Option<i64> {
+                        (member.remove_roles(role)).await;
+                        None
+                    })())
+                    .await;
+                    match __try_res_14 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_15 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_17 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                            __data_logger().exception(&format!("role_shop: 期限切れロールの剥奪に失敗 guild={} user={} role={}", guild_id, user_id, role_id));
+                                            {
+                                                __try_jump_13 = 2;
+                                                return None;
+                                            }
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_17 {
+                                        Ok(__hr) => {
+                                            __try_ret_15 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_16 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_16 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_16 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_16 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_15 {
+                        return __v;
+                    }
+                    if __try_jump_13 == 1 {
+                        break;
+                    } else if __try_jump_13 == 2 {
+                        continue;
+                    }
+                }
             }
             self.store.remove(guild_id, user_id, role_id);
             processed += 1;

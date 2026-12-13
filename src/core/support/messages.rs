@@ -6,6 +6,14 @@
 //! 注意: 文言の内容は core/locales の翻訳キー（文字列そのもの）なので、
 //! 値を変更すると翻訳が追随しなくなる。内容を変える場合は locale 側も見ること。
 
+use serde_json::Value;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+
 // from __future__ import annotations (compile-time only)
 
 pub use crate::core::support::emojis::FAILED;
@@ -24,7 +32,13 @@ pub fn not_running(feature: String) -> String {
 pub const MUSIC_VC_REQUIRED: &str =
     "この操作は、Bot が接続しているボイスチャンネルに参加しているメンバーだけが行えます。";
 
-// UNIMPLEMENTED: function `voice_connection_failed` has unannotated parameter(s): error (core/support/messages.py:35:0)
+pub fn voice_connection_failed(error: &Value) -> String {
+    format!(
+        "{} ボイス接続に失敗しました: `{}`",
+        FAILED,
+        __str_of(&error)
+    )
+}
 
 pub fn recruit_join_prompt(seconds: i64) -> String {
     format!("募集時間: {}秒", seconds)
@@ -42,7 +56,9 @@ pub const MARKET_NOT_LOADED: &str = "市場機能が読み込まれていませ�
 
 pub const MARKET_INVALID_AMOUNT: &str = "数量が正しくありません。半角数字で入力してください。";
 
-// UNIMPLEMENTED: function `market_trade_failed` has unannotated parameter(s): reason (core/support/messages.py:74:0)
+pub fn market_trade_failed(reason: &Value) -> String {
+    format!("{} {}", FAILED, __str_of(&reason))
+}
 
 pub const ITEMS_NOT_LOADED: &str = "アイテム機能が読み込まれていません。時間をおいて再度お試しください。解決しない場合はBotの運営に連絡してください。";
 
@@ -52,23 +68,33 @@ pub const ITEM_INVALID_INPUT: &str =
 pub const ITEM_NOT_FOUND: &str =
     "そのアイテムは存在しません。アイテムパネルで名前を確認してください。";
 
-// UNIMPLEMENTED: function `item_action_failed` has unannotated parameter(s): reason (core/support/messages.py:91:0)
+pub fn item_action_failed(reason: &Value) -> String {
+    format!("{} {}", FAILED, __str_of(&reason))
+}
 
 pub const WORKSHOP_NOT_LOADED: &str = "工房機能が読み込まれていません。時間をおいて再度お試しください。解決しない場合はBotの運営に連絡してください。";
 
-// UNIMPLEMENTED: function `craft_action_failed` has unannotated parameter(s): reason (core/support/messages.py:103:0)
+pub fn craft_action_failed(reason: &Value) -> String {
+    format!("{} {}", FAILED, __str_of(&reason))
+}
 
-// UNIMPLEMENTED: function `workshop_action_failed` has unannotated parameter(s): reason (core/support/messages.py:108:0)
+pub fn workshop_action_failed(reason: &Value) -> String {
+    format!("{} {}", FAILED, __str_of(&reason))
+}
 
 pub const CIRCULATION_NOT_LOADED: &str = "採掘・宝くじ・盗みの機能が読み込まれていません。時間をおいて再度お試しください。解決しない場合はBotの運営に連絡してください。";
 
-// UNIMPLEMENTED: function `circulation_action_failed` has unannotated parameter(s): reason (core/support/messages.py:119:0)
+pub fn circulation_action_failed(reason: &Value) -> String {
+    format!("{} {}", FAILED, __str_of(&reason))
+}
 
 pub const GAMBLING_NOT_LOADED: &str = "ギャンブル機能が読み込まれていません。時間をおいて再度お試しください。解決しない場合はBotの運営に連絡してください。";
 
 pub const GAMBLING_INVALID_AMOUNT: &str = "入力が正しくありません。半角数字で入力してください。";
 
-// UNIMPLEMENTED: function `gambling_action_failed` has unannotated parameter(s): reason (core/support/messages.py:133:0)
+pub fn gambling_action_failed(reason: &Value) -> String {
+    format!("{} {}", FAILED, __str_of(&reason))
+}
 
 pub const COIN_UPDATE_FAILED_RETRY: &str =
     "コインの更新に失敗しました。時間をおいて再試行してください。";

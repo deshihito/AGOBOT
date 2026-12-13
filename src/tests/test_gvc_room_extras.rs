@@ -4516,30 +4516,58 @@ impl BoardSafeNameTest {
         __errs
     }
     pub fn test_fancy_alphanumerics_fold_to_plain(&mut self) {
-        // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name (tests/test_gvc_room_extras.py:245:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        use crate::core::leaderboard_image::board_safe_name;
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (board_safe_name(Some("𝐎𝐨𝐨".to_string()), "ooo".to_string())).to_string(),
+            ),
+            __XlatePyVal::Str(("Ooo").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (board_safe_name(Some("𝕥𝕒𝕕𝕒𝕟𝕠𝕖𝕟".to_string()), "tadanoen".to_string())).to_string(),
+            ),
+            __XlatePyVal::Str(("tadanoen").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_normal_name_unchanged(&mut self) {
-        // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name (tests/test_gvc_room_extras.py:251:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        use crate::core::leaderboard_image::board_safe_name;
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (board_safe_name(Some("通常の名前123".to_string()), "x".to_string())).to_string(),
+            ),
+            __XlatePyVal::Str(("通常の名前123").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_unrenderable_or_empty_falls_back(&mut self) {
-        // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name (tests/test_gvc_room_extras.py:256:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        use crate::core::leaderboard_image::board_safe_name;
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (board_safe_name(Some("".to_string()), "user1".to_string())).to_string(),
+            ),
+            __XlatePyVal::Str(("user1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (board_safe_name(Some("".to_string()), "user1".to_string())).to_string(),
+            ),
+            __XlatePyVal::Str(("user1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((board_safe_name({ None }, "user1".to_string())).to_string()),
+            __XlatePyVal::Str(("user1").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

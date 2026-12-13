@@ -16,6 +16,8 @@
 //! 差し色は合成時に付ける。これにより GIF では土台を1回だけ描き、
 //! フレームごとに差し色だけを差し替える。
 
+use std::collections::HashMap;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -1388,7 +1390,7 @@ pub fn kanji_number(number: i64) -> String {
     out.to_string()
 }
 
-// UNIMPLEMENTED: function `_draw_vertical` has unannotated parameter(s): font, fill (core/general/omikuji/render.py:124:0)
+// UNIMPLEMENTED: function `_draw_vertical` has unannotated parameter(s): font (core/general/omikuji/render.py:124:0)
 
 pub fn _split_columns(mut text: String, max_columns: i64) -> Vec<String> {
     text = text.replace(&" ", &"").replace(&"　", &"");
@@ -1459,8 +1461,24 @@ pub fn _draw_base(
     let mut body_top = 452;
     let (mut kami, mut shimo) = fortune.waka;
     let mut waka_font = font(40);
-    _draw_vertical(draw, 796, body_top, kami, waka_font, theme.ink, 46);
-    _draw_vertical(draw, 704, body_top, shimo, waka_font, theme.ink, 46);
+    _draw_vertical(
+        draw,
+        796,
+        body_top,
+        kami,
+        waka_font,
+        serde_json::to_value(&(theme.ink)).unwrap(),
+        46,
+    );
+    _draw_vertical(
+        draw,
+        704,
+        body_top,
+        shimo,
+        waka_font,
+        serde_json::to_value(&(theme.ink)).unwrap(),
+        46,
+    );
     let mut summary_font = font(31);
     for (i, column) in _split_columns(fortune.summary, 3)
         .iter()
@@ -1474,7 +1492,7 @@ pub fn _draw_base(
             body_top,
             column,
             summary_font,
-            theme.ink,
+            serde_json::to_value(&(theme.ink)).unwrap(),
             38,
         );
     }
@@ -1488,7 +1506,15 @@ pub fn _draw_base(
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
         let mut cx = 828 - i * 80;
-        _draw_vertical(draw, cx, items_top + 100, text, text_font, theme.ink, 34);
+        _draw_vertical(
+            draw,
+            cx,
+            items_top + 100,
+            text,
+            text_font,
+            serde_json::to_value(&(theme.ink)).unwrap(),
+            34,
+        );
     }
     img
 }
@@ -1560,7 +1586,15 @@ pub fn _accent_layer(
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
         let mut cx = 828 - i * 80;
-        _draw_vertical(draw, cx, items_top, name, label_font, white, 45);
+        _draw_vertical(
+            draw,
+            cx,
+            items_top,
+            name,
+            label_font,
+            serde_json::to_value(&(white)).unwrap(),
+            45,
+        );
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     layer
@@ -1643,7 +1677,56 @@ pub fn render_omikuji_image(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_THEMES` has an unsupported type annotation (core/general/omikuji/render.py:62:0)
+        let mut _THEMES: HashMap<String, _Theme> = HashMap::from([
+            (
+                "normal".to_string(),
+                _Theme::new(
+                    (247, 242, 231),
+                    (43, 39, 34),
+                    (176, 54, 42),
+                    (208, 196, 175),
+                    "おみくじ".to_string(),
+                    7,
+                    2,
+                ),
+            ),
+            (
+                "luxury".to_string(),
+                _Theme::new(
+                    (36, 28, 20),
+                    (238, 210, 140),
+                    (205, 164, 74),
+                    (96, 79, 50),
+                    "黄金おみくじ".to_string(),
+                    9,
+                    2,
+                ),
+            ),
+            (
+                "spicy".to_string(),
+                _Theme::new(
+                    (252, 252, 250),
+                    (38, 36, 33),
+                    (38, 36, 33),
+                    (229, 229, 225),
+                    "おみくじ".to_string(),
+                    4,
+                    1,
+                ),
+            ),
+            (
+                "gaming".to_string(),
+                _Theme::new(
+                    (247, 242, 231),
+                    (43, 39, 34),
+                    _rainbow_color(0.0),
+                    (208, 196, 175),
+                    "ゲーミングおみくじ".to_string(),
+                    7,
+                    2,
+                ),
+            ),
+        ]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -9355,7 +9355,10 @@ impl EventTest {
             ),
         ]);
         (crate::core::support::server_assist::features::events::handle_rsvp(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             "yes".to_string(),
         ))
@@ -9376,7 +9379,10 @@ impl EventTest {
             None,
         );
         (crate::core::support::server_assist::features::events::handle_rsvp(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             "yes".to_string(),
         ))
@@ -9397,7 +9403,10 @@ impl EventTest {
             None,
         );
         (crate::core::support::server_assist::features::events::handle_rsvp(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             "maybe".to_string(),
         ))
@@ -9467,7 +9476,10 @@ impl EventTest {
             ]);
             tasks.push(
                 crate::core::support::server_assist::features::events::handle_rsvp(
-                    (),
+                    {
+                        let _ = (());
+                        &serde_json::Value::Null
+                    },
                     interaction,
                     "yes".to_string(),
                 ),
@@ -9539,7 +9551,10 @@ impl EventTest {
             ),
         ]);
         (crate::core::support::server_assist::features::events::handle_rsvp(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             interaction,
             "yes".to_string(),
         ))
@@ -9603,7 +9618,14 @@ impl EventTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::events::handle_close((), stranger)).await;
+        (crate::core::support::server_assist::features::events::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            stranger,
+        ))
+        .await;
         stranger.get_attr("followup").send.assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -9668,7 +9690,14 @@ impl EventTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::events::handle_close((), author)).await;
+        (crate::core::support::server_assist::features::events::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            author,
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -9684,7 +9713,14 @@ impl EventTest {
             self.__base.long_message,
             None,
         );
-        (crate::core::support::server_assist::features::events::handle_close((), author)).await;
+        (crate::core::support::server_assist::features::events::handle_close(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            author,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((message.edit).await_count()) as i128),
             __XlatePyVal::Int((2) as i128),
@@ -9738,8 +9774,14 @@ impl EventTest {
                 .unwrap(),
             ),
         ]);
-        (crate::core::support::server_assist::features::events::handle_refresh((), interaction))
-            .await;
+        (crate::core::support::server_assist::features::events::handle_refresh(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            interaction,
+        ))
+        .await;
         (message.edit).assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(

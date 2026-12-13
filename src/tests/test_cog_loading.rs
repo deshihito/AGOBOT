@@ -3874,7 +3874,7 @@ impl CogLoadingTest {
         async fn run() {
             let mut bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
             for ext in _cog_modules() {
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tests/test_cog_loading.py:53:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cause) escape into enclosing scope (tests/test_cog_loading.py:53:16)
                 let mut module = sys.modules.get(ext);
                 for (label, error) in getattr(
                     module,
@@ -3897,16 +3897,16 @@ impl CogLoadingTest {
             for ext in bot.extensions.into_iter().collect::<Vec<_>>() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_1: Option<()> = None;
-                    let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                    let mut __try_ret_2: Option<()> = None;
+                    let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
                         (todo!("UNIMPLEMENTED: discord transport method .unload_extension() is unsupported")).await;
                         None
                     })()).await;
-                    match __try_res_0 {
+                    match __try_res_1 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_1 = __r;
+                                __try_ret_2 = __r;
                             } else {
                             }
                         }
@@ -3914,29 +3914,29 @@ impl CogLoadingTest {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_3 = std::panic::catch_unwind(
+                                    let __h_res_4 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
                                     );
-                                    match __h_res_3 {
+                                    match __h_res_4 {
                                         Ok(__hr) => {
-                                            __try_ret_1 = __hr;
+                                            __try_ret_2 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_2 = Some(__hp);
+                                            __try_pend_3 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_2 = Some(__payload);
+                                    __try_pend_3 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_2 = Some(__payload);
+                                __try_pend_3 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_2 {
+                    if let Some(__p) = __try_pend_3 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_1 {
+                    if let Some(__v) = __try_ret_2 {
                         return;
                     }
                 }

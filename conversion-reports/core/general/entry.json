@@ -64,7 +64,7 @@
    "src": "core/general/entry.py:73:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_draw_vertical, _miq_fit_vertical, _miq_heart, _miq_star4, _miq_star5, _miq_vertical_columns"
+   "reason": "project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_draw_vertical, _miq_fit_vertical, _miq_star4, _miq_star5, _miq_vertical_columns"
   },
   {
    "src": "core/general/entry.py:75:0",

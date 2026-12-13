@@ -6034,15 +6034,16 @@ impl ZetaModokiDeepAITests {
     }
     pub async fn test_deepai_receives_persona_and_ordered_conversation_history(&mut self) {
         let mut cog = ZetaModoki::new(());
-        cog.active_personas[123] = serde_json::to_value(
-            &(PRESETS
+        cog.active_personas.insert(
+            123,
+            PRESETS
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
-                .clone()),
-        )
-        .unwrap();
-        cog.chat_histories[123] = serde_json::to_value(
-            &(vec![serde_json::Value::Object(
+                .clone(),
+        );
+        cog.chat_histories.insert(
+            123,
+            vec![serde_json::Value::Object(
                 vec![
                     (
                         ("user").to_string(),
@@ -6055,9 +6056,8 @@ impl ZetaModokiDeepAITests {
                 ]
                 .into_iter()
                 .collect(),
-            )]),
-        )
-        .unwrap();
+            )],
+        );
         let mut request = serde_json::Value::Object(vec![].into_iter().collect());
         let mut sent_deltas = vec![];
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds (tests/test_zetamodoki.py:15:8)
@@ -6199,9 +6199,14 @@ impl ZetaModokiDeepAITests {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_subscript(
-                    __xlate_py_from_json(&(cog.chat_histories)),
-                    __XlatePyVal::Int((123) as i128),
+                __XlatePyVal::List(
+                    (cog.chat_histories
+                        .get(&123)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
+                        .clone())
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .collect(),
                 ),
                 __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
             ),
@@ -6220,54 +6225,78 @@ impl ZetaModokiDeepAITests {
         );
         __xlate_assert_not_in(
             __XlatePyVal::Int((123) as i128),
-            __xlate_py_from_json(&(cog.failed_requests)),
+            __XlatePyVal::Dict(
+                (cog.failed_requests)
+                    .iter()
+                    .map(|(__pyk_8, __pyv_9)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_8)) as i128),
+                            __xlate_py_from_json((__pyv_9)),
+                        )
+                    })
+                    .collect(),
+            ),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_model_can_be_overridden_for_this_feature(&mut self) {
-        let __patcher_2 = __XlateMockPatcher::for_env(
+        let __patcher_10 = __XlateMockPatcher::for_env(
             vec![("DEEPAI_ZETAMODOKI_MODEL".to_string(), "model-x".to_string())],
             false,
         );
-        let _ = __patcher_2.start();
-        let __patchguard_3 = __XlatePatchGuard {
-            patcher: __patcher_2,
+        let _ = __patcher_10.start();
+        let __patchguard_11 = __XlatePatchGuard {
+            patcher: __patcher_10,
         };
         let mut cog = ZetaModoki::new(());
-        drop(__patchguard_3);
+        drop(__patchguard_11);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_empty_model_reply_does_not_add_an_invalid_turn(&mut self) {
         let mut cog = ZetaModoki::new(());
-        cog.active_personas[123] = serde_json::to_value(
-            &(PRESETS
+        cog.active_personas.insert(
+            123,
+            PRESETS
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
-                .clone()),
-        )
-        .unwrap();
-        cog.chat_histories[123] = serde_json::Value::Array(vec![]);
+                .clone(),
+        );
+        cog.chat_histories.insert(123, {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        });
         async fn empty_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) -> String {
             "".to_string()
         }
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_zetamodoki.py:66:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            __xlate_py_subscript(
-                __xlate_py_from_json(&(cog.chat_histories)),
-                __XlatePyVal::Int((123) as i128),
+            __XlatePyVal::List(
+                (cog.chat_histories
+                    .get(&123)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
+                    .clone())
+                .iter()
+                .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_subscript(
-                __xlate_py_from_json(&(cog.failed_requests)),
-                __XlatePyVal::Int((123) as i128),
+            __xlate_py_from_json(
+                &(cog
+                    .failed_requests
+                    .get(&123)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![
                 (
@@ -6285,23 +6314,32 @@ impl ZetaModokiDeepAITests {
     }
     pub async fn test_error_is_available_for_the_original_user_to_retry(&mut self) {
         let mut cog = ZetaModoki::new(());
-        cog.active_personas[123] = serde_json::to_value(
-            &(PRESETS
+        cog.active_personas.insert(
+            123,
+            PRESETS
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
-                .clone()),
-        )
-        .unwrap();
-        cog.chat_histories[123] = serde_json::Value::Array(vec![]);
+                .clone(),
+        );
+        cog.chat_histories.insert(123, {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        });
         async fn failing_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) {
             __xlate_raise("RuntimeError", format!("{}", "temporary error"));
         }
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_zetamodoki.py:81:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            __xlate_py_subscript(
-                __xlate_py_from_json(&(cog.failed_requests)),
-                __XlatePyVal::Int((123) as i128),
+            __xlate_py_from_json(
+                &(cog
+                    .failed_requests
+                    .get(&123)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
+                    .clone()),
             ),
             __XlatePyVal::Dict(vec![
                 (
@@ -6356,7 +6394,7 @@ impl ZetaModokiDeepAITests {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_6| __XlatePyVal::Bool(*(__pyv_6)))
+                    .map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15)))
                     .collect(),
                 )],
             ),
@@ -6366,13 +6404,13 @@ impl ZetaModokiDeepAITests {
     }
     pub async fn test_split_messages_have_controls_only_on_the_last_part(&mut self) {
         let mut cog = ZetaModoki::new(());
-        cog.active_personas[123] = serde_json::to_value(
-            &(PRESETS
+        cog.active_personas.insert(
+            123,
+            PRESETS
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
-                .clone()),
-        )
-        .unwrap();
+                .clone(),
+        );
         // UNIMPLEMENTED: class FakeWebhook: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_zetamodoki.py:116:8)
         let mut webhook = FakeWebhook();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_zetamodoki.py:125:8)
@@ -6403,7 +6441,7 @@ impl ZetaModokiDeepAITests {
                         .map(|call| !call.contains(&"view")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Bool(*(__pyv_9)))
+                    .map(|__pyv_18| __XlatePyVal::Bool(*(__pyv_18)))
                     .collect(),
                 )],
             ),
@@ -6425,7 +6463,7 @@ impl ZetaModokiDeepAITests {
                     ((parts.into_iter().map(|part| ((part).len() as i64) <= 1800))
                         .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_12| __XlatePyVal::Bool(*(__pyv_12)))
+                    .map(|__pyv_21| __XlatePyVal::Bool(*(__pyv_21)))
                     .collect(),
                 )],
             ),

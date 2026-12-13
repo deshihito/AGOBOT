@@ -70,7 +70,7 @@
    "src": "tests/test_circulation.py:478:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
-   "reason": "method `_cog` has unannotated parameter `wallet`"
+   "reason": "method `_cog` has unannotated parameter `mining_rng`"
   },
   {
    "src": "tests/test_circulation.py:504:12",

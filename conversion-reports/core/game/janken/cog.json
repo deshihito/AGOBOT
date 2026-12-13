@@ -159,8 +159,8 @@
   {
    "src": "core/game/janken/cog.py:407:16",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (result) escape into enclosing scope"
   },
   {
    "src": "core/game/janken/cog.py:421:4",

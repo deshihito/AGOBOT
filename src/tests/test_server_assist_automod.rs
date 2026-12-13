@@ -6688,7 +6688,14 @@ impl AutoModSettingsTest {
             serde_json::to_value(&(())).unwrap(),
             serde_json::Value::Null,
         );
-        (crate::core::support::server_assist::features::automod::on_message((), message)).await;
+        (crate::core::support::server_assist::features::automod::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.delete).assert_not_awaited();
     }
     pub async fn test_admin_is_exempt(&mut self) {
@@ -6714,7 +6721,14 @@ impl AutoModSettingsTest {
             serde_json::to_value(&(())).unwrap(),
             serde_json::to_value(&(FakeMember::new(1, false, true, false))).unwrap(),
         );
-        (crate::core::support::server_assist::features::automod::on_message((), message)).await;
+        (crate::core::support::server_assist::features::automod::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.delete).assert_not_awaited();
     }
     pub async fn test_bot_is_exempt(&mut self) {
@@ -6740,7 +6754,14 @@ impl AutoModSettingsTest {
             serde_json::to_value(&(())).unwrap(),
             serde_json::to_value(&(FakeMember::new(1, true, false, false))).unwrap(),
         );
-        (crate::core::support::server_assist::features::automod::on_message((), message)).await;
+        (crate::core::support::server_assist::features::automod::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.delete).assert_not_awaited();
     }
     pub async fn test_deletes_and_logs(&mut self) {
@@ -6770,7 +6791,14 @@ impl AutoModSettingsTest {
             serde_json::to_value(&(())).unwrap(),
             serde_json::Value::Null,
         );
-        (crate::core::support::server_assist::features::automod::on_message((), message)).await;
+        (crate::core::support::server_assist::features::automod::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.delete).assert_awaited_once();
         (guild.log.send).assert_awaited_once();
     }
@@ -6801,7 +6829,14 @@ impl AutoModSettingsTest {
             serde_json::to_value(&(())).unwrap(),
             serde_json::Value::Null,
         );
-        (crate::core::support::server_assist::features::automod::on_message((), message)).await;
+        (crate::core::support::server_assist::features::automod::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         message.author.timeout.assert_awaited_once();
     }
     pub fn test_settings_view_controls(&mut self) {

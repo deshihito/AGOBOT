@@ -7140,7 +7140,7 @@ impl ParseStartTimeTest {
     pub fn test_full_date(&mut self) {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::events::parse_start_time(
-                "2027/01/15 20:00",
+                &(serde_json::Value::String(("2027/01/15 20:00").to_string())),
                 Some(__data_NOW()),
             )) {
                 Some(__pyv_3) => {
@@ -7252,7 +7252,7 @@ impl ParseStartTimeTest {
     pub fn test_short_date_this_year(&mut self) {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::events::parse_start_time(
-                "10/30 20:00",
+                &(serde_json::Value::String(("10/30 20:00").to_string())),
                 Some(__data_NOW()),
             )) {
                 Some(__pyv_9) => {
@@ -7365,7 +7365,7 @@ impl ParseStartTimeTest {
     pub fn test_japanese_date_rolls_to_next_year(&mut self) {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::events::parse_start_time(
-                "1月15日 20:00",
+                &(serde_json::Value::String(("1月15日 20:00").to_string())),
                 Some(__data_NOW()),
             )) {
                 Some(__pyv_15) => {
@@ -7479,7 +7479,7 @@ impl ParseStartTimeTest {
         {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
-                    "2020/01/01 10:00",
+                    &(serde_json::Value::String(("2020/01/01 10:00").to_string())),
                     Some(__data_NOW()),
                 )) {
                     Some(__pyv_21) => {
@@ -7547,7 +7547,7 @@ impl ParseStartTimeTest {
         {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
-                    "来週の金曜あたり",
+                    &(serde_json::Value::String(("来週の金曜あたり").to_string())),
                     Some(__data_NOW()),
                 )) {
                     Some(__pyv_25) => {
@@ -7613,7 +7613,7 @@ impl ParseStartTimeTest {
         {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
-                    "",
+                    &(serde_json::Value::String(("").to_string())),
                     Some(__data_NOW()),
                 )) {
                     Some(__pyv_29) => {
@@ -7679,7 +7679,10 @@ impl ParseStartTimeTest {
         {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
-                    (),
+                    {
+                        let _ = (());
+                        &serde_json::Value::Null
+                    },
                     Some(__data_NOW()),
                 )) {
                     Some(__pyv_33) => {

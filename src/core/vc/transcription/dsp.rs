@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -289,7 +291,7 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): voice_connection_failed (core/vc/transcription/dsp.py:21:0)
+pub use crate::core::support::messages::voice_connection_failed;
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_receive_sink, remove_receive_sink (core/vc/transcription/dsp.py:22:0)
 

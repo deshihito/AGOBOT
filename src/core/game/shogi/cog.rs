@@ -4439,10 +4439,7 @@ pub fn serialize_shogi_game(game: crate::core::game::shogi::shogi_engine::ShogiG
             (*row)
                 .iter()
                 .map(|piece| {
-                    if {
-                        let _ = (*piece);
-                        false
-                    } {
+                    if (*piece).as_ref().is_some_and(|__x| true) {
                         vec![(*piece).r#type.name, (*piece).color.name, (*piece).promoted]
                     } else {
                         ()

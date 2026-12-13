@@ -183,8 +183,8 @@
   {
    "src": "core/game/rta/worker.py:70:12",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (due, kind, rem) escape into enclosing scope"
   },
   {
    "src": "core/game/rta/worker.py:93:16",

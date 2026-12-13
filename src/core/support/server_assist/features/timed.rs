@@ -146,6 +146,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -4302,7 +4316,71 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
             Some(16777215),
             None,
         );
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/timed.py:179:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_4: Option<()> = None;
+            let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_2: u8 = 0;
+            let __try_res_3 = __xlate_catch_future((async || -> Option<()> {
+                (channel.send()).await;
+                None
+            })())
+            .await;
+            match __try_res_3 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_4 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                            let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().debug(&format!(
+                                        "タイマー告知を送信できませんでした: guild={}",
+                                        guild
+                                            .get("id")
+                                            .cloned()
+                                            .unwrap_or(serde_json::to_value(&(())).unwrap())
+                                    ));
+                                    {
+                                        __try_jump_2 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_6 {
+                                Ok(__hr) => {
+                                    __try_ret_4 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_5 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_5 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_5 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_5 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_4 {
+                return;
+            }
+            if __try_jump_2 == 1 {
+                break;
+            } else if __try_jump_2 == 2 {
+                continue;
+            }
+        }
         sent_ids.push(__str_of(&__get(&schedule, "id")));
     }
     if !(!(sent_ids).is_empty()) {
@@ -4425,7 +4503,71 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
             Some(16777215),
             None,
         );
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/timed.py:231:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<()> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_7: u8 = 0;
+            let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+                (channel.send()).await;
+                None
+            })())
+            .await;
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().debug(&format!(
+                                        "リマインダーを送信できませんでした: guild={}",
+                                        guild
+                                            .get("id")
+                                            .cloned()
+                                            .unwrap_or(serde_json::to_value(&(())).unwrap())
+                                    ));
+                                    {
+                                        __try_jump_7 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return;
+            }
+            if __try_jump_7 == 1 {
+                break;
+            } else if __try_jump_7 == 2 {
+                continue;
+            }
+        }
         done_ids.push(__str_of(&__get(&reminder, "id")));
     }
     if !(!(done_ids).is_empty()) {
@@ -4535,10 +4677,12 @@ impl TimedAddButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_2 = Some("告知を追加".to_string());
-            let __ui_3 = 3i64;
-            let __ui_4 = Some(2);
-            __XlateButton::new(__ui_3, __ui_2, false, None, None, None, __ui_4, None, None)
+            let __ui_12 = Some("告知を追加".to_string());
+            let __ui_13 = 3i64;
+            let __ui_14 = Some(2);
+            __XlateButton::new(
+                __ui_13, __ui_12, false, None, None, None, __ui_14, None, None,
+            )
         };
         __this
     }
@@ -4623,10 +4767,12 @@ impl TimedEditButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_5 = Some("編集".to_string());
-            let __ui_6 = 1i64;
-            let __ui_7 = Some(2);
-            __XlateButton::new(__ui_6, __ui_5, false, None, None, None, __ui_7, None, None)
+            let __ui_15 = Some("編集".to_string());
+            let __ui_16 = 1i64;
+            let __ui_17 = Some(2);
+            __XlateButton::new(
+                __ui_16, __ui_15, false, None, None, None, __ui_17, None, None,
+            )
         };
         __this
     }
@@ -4711,10 +4857,12 @@ impl TimedDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_8 = Some("削除".to_string());
-            let __ui_9 = 4i64;
-            let __ui_10 = Some(2);
-            __XlateButton::new(__ui_9, __ui_8, false, None, None, None, __ui_10, None, None)
+            let __ui_18 = Some("削除".to_string());
+            let __ui_19 = 4i64;
+            let __ui_20 = Some(2);
+            __XlateButton::new(
+                __ui_19, __ui_18, false, None, None, None, __ui_20, None, None,
+            )
         };
         __this
     }
@@ -4803,11 +4951,11 @@ impl ReminderAddButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_11 = Some("リマインダーを追加".to_string());
-            let __ui_12 = 3i64;
-            let __ui_13 = Some(3);
+            let __ui_21 = Some("リマインダーを追加".to_string());
+            let __ui_22 = 3i64;
+            let __ui_23 = Some(3);
             __XlateButton::new(
-                __ui_12, __ui_11, false, None, None, None, __ui_13, None, None,
+                __ui_22, __ui_21, false, None, None, None, __ui_23, None, None,
             )
         };
         __this
@@ -5091,8 +5239,8 @@ impl ReminderDeleteView {
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_15 = Some(300 as f64);
-            __XlateView::new(__ui_15)
+            let __ui_25 = Some(300 as f64);
+            __XlateView::new(__ui_25)
         };
         __this
             .clone()
@@ -5152,11 +5300,11 @@ impl ReminderDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_16 = Some("リマインダーを削除".to_string());
-            let __ui_17 = 4i64;
-            let __ui_18 = Some(3);
+            let __ui_26 = Some("リマインダーを削除".to_string());
+            let __ui_27 = 4i64;
+            let __ui_28 = Some(3);
             __XlateButton::new(
-                __ui_17, __ui_16, false, None, None, None, __ui_18, None, None,
+                __ui_27, __ui_26, false, None, None, None, __ui_28, None, None,
             )
         };
         __this
@@ -5237,19 +5385,19 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         __xlate_install_exc_hook();
-        let mut __try_ret_20: Option<()> = None;
-        let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_19 =
+        let mut __try_ret_30: Option<()> = None;
+        let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_29 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut TIMEZONE = ZoneInfo(
                     std::env::var(&"TIMED_TIMEZONE").unwrap_or_else(|_| "Asia/Tokyo".to_string()),
                 );
                 None
             }));
-        match __try_res_19 {
+        match __try_res_29 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_20 = __r;
+                    __try_ret_30 = __r;
                 } else {
                 }
             }
@@ -5257,32 +5405,32 @@ pub fn main() {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ZoneInfoNotFoundError") {
-                        let __h_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let mut TIMEZONE = ();
                                 None
                             },
                         ));
-                        match __h_res_22 {
+                        match __h_res_32 {
                             Ok(__hr) => {
-                                __try_ret_20 = __hr;
+                                __try_ret_30 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_21 = Some(__hp);
+                                __try_pend_31 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_21 = Some(__payload);
+                        __try_pend_31 = Some(__payload);
                     }
                 } else {
-                    __try_pend_21 = Some(__payload);
+                    __try_pend_31 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_21 {
+        if let Some(__p) = __try_pend_31 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_20 {
+        if let Some(__v) = __try_ret_30 {
             return;
         }
     })) {

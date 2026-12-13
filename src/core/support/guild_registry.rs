@@ -838,7 +838,7 @@ pub fn count_recent_joins(events: &Value, now: __XlateDatetime, days: i64) -> i6
         if !(at.is_string()) {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/guild_registry.py:46:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (when) escape into enclosing scope (core/support/guild_registry.py:46:8)
         if when.tzinfo.is_none() {
             let mut when = when.replace();
         }
@@ -1231,7 +1231,99 @@ pub fn _guild_value(guild: &Value) -> Value {
     } else {
         ()
     };
-    todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
+    {
+        let mut __dict_1 = serde_json::Map::new();
+        __dict_1.insert(
+            ("name").to_string(),
+            serde_json::to_value(
+                &(format!("{}", {
+                    let __v = (guild
+                        .get("name")
+                        .cloned()
+                        .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                    .clone();
+                    if !(__v).is_empty() {
+                        __v
+                    } else {
+                        ""
+                    }
+                })),
+            )
+            .unwrap(),
+        );
+        __dict_1.insert(
+            ("member_count").to_string(),
+            serde_json::to_value(
+                &({
+                    let __v = (guild
+                        .get("member_count")
+                        .cloned()
+                        .unwrap_or(serde_json::to_value(&(0)).unwrap()))
+                    .clone();
+                    if (__v != 0) {
+                        __v
+                    } else {
+                        0
+                    }
+                } as i64),
+            )
+            .unwrap(),
+        );
+        __dict_1.insert(
+            ("icon").to_string(),
+            serde_json::to_value(
+                &(if ({
+                    let _ = &icon_key;
+                    false
+                }) {
+                    {
+                        let _ = (icon_key);
+                        serde_json::Value::Null
+                    }
+                } else {
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    }
+                }),
+            )
+            .unwrap(),
+        );
+        __dict_1.insert(
+            ("updated_at").to_string(),
+            serde_json::to_value(&(datetime.datetime.now(datetime.timezone.utc).isoformat()))
+                .unwrap(),
+        );
+        match &(_structure(guild)) {
+            serde_json::Value::Object(__dm) => {
+                for (__dk, __dv) in __dm {
+                    __dict_1.insert(__dk.clone(), __dv.clone());
+                }
+            }
+            __other => {
+                __xlate_raise(
+                    "TypeError",
+                    format!(
+                        "'{}' object is not a mapping",
+                        match __other {
+                            serde_json::Value::Null => "NoneType",
+                            serde_json::Value::Bool(_) => "bool",
+                            serde_json::Value::Number(__n) =>
+                                if __n.is_i64() || __n.is_u64() {
+                                    "int"
+                                } else {
+                                    "float"
+                                },
+                            serde_json::Value::String(_) => "str",
+                            serde_json::Value::Array(_) => "list",
+                            serde_json::Value::Object(_) => "dict",
+                        }
+                    ),
+                );
+            }
+        }
+        serde_json::Value::Object(__dict_1)
+    }
 }
 
 pub struct GuildRegistry {
@@ -1271,9 +1363,9 @@ impl GuildRegistry {
     pub async fn record(&mut self, guild: &Value) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_3: Option<()> = None;
+            let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_2 = __xlate_catch_future((async || -> Option<()> {
                 (self.kv.set(
                     format!("{}", (guild.id as i64)),
                     &(_guild_value(guild)),
@@ -1283,10 +1375,10 @@ impl GuildRegistry {
                 None
             })())
             .await;
-            match __try_res_0 {
+            match __try_res_2 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_3 = __r;
                     } else {
                     }
                 }
@@ -1294,7 +1386,7 @@ impl GuildRegistry {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "サーバー一覧への登録に失敗しました: guild={}",
@@ -1306,26 +1398,26 @@ impl GuildRegistry {
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_5 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_3 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_4 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_4 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_4 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_4 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_3 {
                 return;
             }
         }
@@ -1336,9 +1428,9 @@ impl GuildRegistry {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_7: Option<()> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
                 let mut at = _now_iso();
                 let mut guild_id = format!("{}", (guild.id as i64));
                 let mut value = _guild_value(guild);
@@ -1386,10 +1478,10 @@ impl GuildRegistry {
                 None
             })())
             .await;
-            match __try_res_4 {
+            match __try_res_6 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_7 = __r;
                     } else {
                     }
                 }
@@ -1397,7 +1489,7 @@ impl GuildRegistry {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "導入履歴への記録に失敗しました: guild={} event={}",
@@ -1410,26 +1502,26 @@ impl GuildRegistry {
                                     None
                                 },
                             ));
-                            match __h_res_7 {
+                            match __h_res_9 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_7 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_8 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_8 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_8 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_7 {
                 return;
             }
         }
@@ -1438,17 +1530,17 @@ impl GuildRegistry {
         let mut rows: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<Vec<Value>> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 = __xlate_catch_future((async || -> Option<Vec<Value>> {
+            let mut __try_ret_11: Option<Vec<Value>> = None;
+            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_10 = __xlate_catch_future((async || -> Option<Vec<Value>> {
                 rows = (self.history_kv.load_all()).await;
                 None
             })())
             .await;
-            match __try_res_8 {
+            match __try_res_10 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_11 = __r;
                     } else {
                     }
                 }
@@ -1456,7 +1548,7 @@ impl GuildRegistry {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_13 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -1466,26 +1558,26 @@ impl GuildRegistry {
                                     None
                                 }),
                             );
-                            match __h_res_11 {
+                            match __h_res_13 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_11 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_12 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_12 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_12 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_12 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_11 {
                 return __v;
             }
         }
@@ -1499,17 +1591,17 @@ impl GuildRegistry {
     pub async fn remove(&mut self, guild_id: i64) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_13: Option<()> = None;
-            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_15: Option<()> = None;
+            let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_14 = __xlate_catch_future((async || -> Option<()> {
                 (self.kv.delete(format!("{}", (guild_id as i64)), false)).await;
                 None
             })())
             .await;
-            match __try_res_12 {
+            match __try_res_14 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_13 = __r;
+                        __try_ret_15 = __r;
                     } else {
                     }
                 }
@@ -1517,7 +1609,7 @@ impl GuildRegistry {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_15 = std::panic::catch_unwind(
+                            let __h_res_17 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "サーバー一覧からの削除に失敗しました: guild={}",
@@ -1526,26 +1618,26 @@ impl GuildRegistry {
                                     None
                                 }),
                             );
-                            match __h_res_15 {
+                            match __h_res_17 {
                                 Ok(__hr) => {
-                                    __try_ret_13 = __hr;
+                                    __try_ret_15 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_14 = Some(__hp);
+                                    __try_pend_16 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_14 = Some(__payload);
+                            __try_pend_16 = Some(__payload);
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_16 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_14 {
+            if let Some(__p) = __try_pend_16 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_13 {
+            if let Some(__v) = __try_ret_15 {
                 return;
             }
         }
@@ -1554,17 +1646,17 @@ impl GuildRegistry {
         let mut current: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_17: Option<()> = None;
-            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_19: Option<()> = None;
+            let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_18 = __xlate_catch_future((async || -> Option<()> {
                 current = (self.kv.load_all()).await;
                 None
             })())
             .await;
-            match __try_res_16 {
+            match __try_res_18 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_17 = __r;
+                        __try_ret_19 = __r;
                     } else {
                     }
                 }
@@ -1572,7 +1664,7 @@ impl GuildRegistry {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_19 = std::panic::catch_unwind(
+                            let __h_res_21 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -1583,26 +1675,26 @@ impl GuildRegistry {
                                     None
                                 }),
                             );
-                            match __h_res_19 {
+                            match __h_res_21 {
                                 Ok(__hr) => {
-                                    __try_ret_17 = __hr;
+                                    __try_ret_19 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_18 = Some(__hp);
+                                    __try_pend_20 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_18 = Some(__payload);
+                            __try_pend_20 = Some(__payload);
                         }
                     } else {
-                        __try_pend_18 = Some(__payload);
+                        __try_pend_20 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_18 {
+            if let Some(__p) = __try_pend_20 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_17 {
+            if let Some(__v) = __try_ret_19 {
                 return;
             }
         }

@@ -2,55 +2,14 @@
  "source": "core/support/messages.py",
  "from": "python",
  "to": "rust",
- "total": 89,
- "full": 82,
+ "total": 124,
+ "full": 124,
  "partial": 0,
- "unsupported": [
-  {
-   "src": "core/support/messages.py:35:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `voice_connection_failed` has unannotated parameter(s): error"
-  },
-  {
-   "src": "core/support/messages.py:74:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `market_trade_failed` has unannotated parameter(s): reason"
-  },
-  {
-   "src": "core/support/messages.py:91:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `item_action_failed` has unannotated parameter(s): reason"
-  },
-  {
-   "src": "core/support/messages.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `craft_action_failed` has unannotated parameter(s): reason"
-  },
-  {
-   "src": "core/support/messages.py:108:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `workshop_action_failed` has unannotated parameter(s): reason"
-  },
-  {
-   "src": "core/support/messages.py:119:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `circulation_action_failed` has unannotated parameter(s): reason"
-  },
-  {
-   "src": "core/support/messages.py:133:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `gambling_action_failed` has unannotated parameter(s): reason"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -259,6 +259,12 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -482,7 +488,7 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
     // UNIMPLEMENTED: annotated assignment `active_union` has an unsupported type annotation (core/general/server_ranking/scoring.py:88:4)
     if (raw_days).as_ref().map_or(false, |__v| (__v.is_object())) {
         for (key, day) in raw_days.iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:91:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (day_date) escape into enclosing scope (core/general/server_ranking/scoring.py:91:12)
             if day_date < start || day_date > today {
                 continue;
             }
@@ -528,7 +534,66 @@ pub fn build_rows(
 ) -> Vec<Value> {
     let mut excluded = std::collections::HashSet::new();
     for guild_id in opted_out {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:123:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_7: Option<Vec<Value>> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_5: u8 = 0;
+            let __try_res_6 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                    {
+                        excluded.insert(serde_json::to_value(&(guild_id as i64)).unwrap());
+                    };
+                    None
+                }));
+            match __try_res_6 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_7 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<Value>> {
+                                    {
+                                        __try_jump_5 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_7 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_8 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_8 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_8 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_8 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_7 {
+                return __v;
+            }
+            if __try_jump_5 == 1 {
+                break;
+            } else if __try_jump_5 == 2 {
+                continue;
+            }
+        }
     }
     let mut rows: Vec<Value> = Vec::<serde_json::Value>::new();
     for (raw_id, snapshot) in {
@@ -543,7 +608,65 @@ pub fn build_rows(
     .unwrap()
     .iter()
     {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:129:8)
+        let mut guild_id: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_12: Option<Vec<Value>> = None;
+            let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_10: u8 = 0;
+            let __try_res_11 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                    guild_id = __xlate_parse_int(raw_id);
+                    None
+                }));
+            match __try_res_11 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_12 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_14 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                                    {
+                                        __try_jump_10 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_14 {
+                                Ok(__hr) => {
+                                    __try_ret_12 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_13 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_13 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_13 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_13 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_12 {
+                return __v;
+            }
+            if __try_jump_10 == 1 {
+                break;
+            } else if __try_jump_10 == 2 {
+                continue;
+            }
+        }
         if excluded.contains(&guild_id) || !(snapshot.is_object()) {
             continue;
         }
@@ -556,9 +679,42 @@ pub fn build_rows(
         {
             continue;
         }
-        rows.push(todo!(
-            "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-        ));
+        rows.push({
+            let mut __dict_15 = serde_json::Map::new();
+            __dict_15.insert(
+                ("guild_id").to_string(),
+                serde_json::to_value(&(guild_id)).unwrap(),
+            );
+            match &(agg) {
+                serde_json::Value::Object(__dm) => {
+                    for (__dk, __dv) in __dm {
+                        __dict_15.insert(__dk.clone(), __dv.clone());
+                    }
+                }
+                __other => {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "'{}' object is not a mapping",
+                            match __other {
+                                serde_json::Value::Null => "NoneType",
+                                serde_json::Value::Bool(_) => "bool",
+                                serde_json::Value::Number(__n) =>
+                                    if __n.is_i64() || __n.is_u64() {
+                                        "int"
+                                    } else {
+                                        "float"
+                                    },
+                                serde_json::Value::String(_) => "str",
+                                serde_json::Value::Array(_) => "list",
+                                serde_json::Value::Object(_) => "dict",
+                            }
+                        ),
+                    );
+                }
+            }
+            serde_json::Value::Object(__dict_15)
+        });
     }
     rows.sort_by_cached_key(|r| {
         (

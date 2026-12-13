@@ -2773,11 +2773,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // project import `core.game.hub` resolved via crate::
 
+pub use crate::core::support::messages::gambling_action_failed;
 pub use crate::core::support::messages::ACTION_FAILED_RETRY;
 pub use crate::core::support::messages::COIN_UPDATE_FAILED_RETRY;
 pub use crate::core::support::messages::GAMBLING_INVALID_AMOUNT;
 pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): gambling_action_failed (core/game/gambling/cog.py:47:0)
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/gambling/cog.py:54:0)
 

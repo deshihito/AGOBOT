@@ -2898,10 +2898,10 @@ impl TTSCog {
             .release(guild_id, Some("tts".to_string()), "stop", (), (), true))
         .await;
         if was_active {
-            (r.send((), (), as_embed_v2(Some(we(Some(("🔇 読み上げを停止しました。VC には残っています（退出は `/vc` →「VC接続」の退出）。").to_string()), { None }, 16777215))), (), false, false, false, TRANSIENT_LOG_DELETE_AFTER_SECONDS)).await;
+            (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(Some(we(Some(("🔇 読み上げを停止しました。VC には残っています（退出は `/vc` →「VC接続」の退出）。").to_string()), { None }, 16777215))), (), false, false, false, TRANSIENT_LOG_DELETE_AFTER_SECONDS)).await;
         } else {
             (r.send(
-                "読み上げは開始されていません。",
+                &(serde_json::Value::String(("読み上げは開始されていません。").to_string())),
                 (),
                 (),
                 (),

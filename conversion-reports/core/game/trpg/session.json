@@ -2,51 +2,15 @@
  "source": "core/game/trpg/session.py",
  "from": "python",
  "to": "rust",
- "total": 723,
- "full": 702,
+ "total": 764,
+ "full": 749,
  "partial": 11,
  "unsupported": [
-  {
-   "src": "core/game/trpg/session.py:68:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/game/trpg/session.py:98:21",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
   {
    "src": "core/game/trpg/session.py:108:12",
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "core/game/trpg/session.py:123:16",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/game/trpg/session.py:134:35",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `+d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/trpg/session.py:137:35",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `+d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/trpg/session.py:139:16",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/game/trpg/session.py:149:24",

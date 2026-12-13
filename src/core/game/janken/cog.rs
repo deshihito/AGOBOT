@@ -4357,7 +4357,7 @@ impl Janken {
                 }
                 __items.into_iter()
             } {
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/janken/cog.py:407:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/game/janken/cog.py:407:16)
             }
         }
     }

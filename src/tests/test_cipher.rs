@@ -6082,7 +6082,10 @@ impl CipherGameTest {
     }
     pub fn test_correct_round_no_tokens(&mut self) {
         let mut game = make_game();
-        let mut events = play_round(game, { None }, { None }, (), { None });
+        let mut events = play_round(game, { None }, { None }, (), {
+            let _ = (());
+            serde_json::Value::Null
+        });
         __xlate_assert_eq(
             __xlate_py_from_json(&(events)),
             __XlatePyVal::Dict(vec![
@@ -6175,7 +6178,10 @@ impl CipherGameTest {
             Some(wrong_code(&(game.codes[0 as usize]))),
             { None },
             (),
-            { None },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -6197,7 +6203,10 @@ impl CipherGameTest {
             Some(wrong_code(&(game.codes[0 as usize]))),
             { None },
             (),
-            { None },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((game.finished())),
@@ -6216,9 +6225,12 @@ impl CipherGameTest {
     }
     pub fn test_two_intercepts_lose(&mut self) {
         let mut game = make_game();
-        play_round(game, { None }, { None }, (), { None });
+        play_round(game, { None }, { None }, (), {
+            let _ = (());
+            serde_json::Value::Null
+        });
         game.start_round();
-        play_round(game, { None }, { None }, (), Some(game.codes[0 as usize]));
+        play_round(game, { None }, { None }, (), game.codes[0 as usize]);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __XlatePyVal::List(
@@ -6234,7 +6246,7 @@ impl CipherGameTest {
             None,
         );
         game.start_round();
-        play_round(game, { None }, { None }, (), Some(game.codes[0 as usize]));
+        play_round(game, { None }, { None }, (), game.codes[0 as usize]);
         __xlate_assert_true(
             __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
@@ -6253,7 +6265,10 @@ impl CipherGameTest {
     pub fn test_final_round_tiebreak_draw(&mut self) {
         let mut game = make_game();
         game.round_index = MAX_ROUNDS - 1;
-        play_round(game, { None }, { None }, (), { None });
+        play_round(game, { None }, { None }, (), {
+            let _ = (());
+            serde_json::Value::Null
+        });
         __xlate_assert_true(
             __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
@@ -6276,7 +6291,10 @@ impl CipherGameTest {
             { None },
             Some(wrong_code(&(game.codes[1 as usize]))),
             (),
-            { None },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
         );
         game.round_index = MAX_ROUNDS - 1;
         __xlate_assert_false(
@@ -6301,7 +6319,10 @@ impl CipherGameTest {
     }
     pub fn test_hint_history_accumulates_by_slot(&mut self) {
         let mut game = make_game();
-        play_round(game, { None }, { None }, (), { None });
+        play_round(game, { None }, { None }, (), {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut hist = game.hints_by_slot(0);
         __xlate_assert_eq(
             __xlate_py_builtin(

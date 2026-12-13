@@ -6484,7 +6484,10 @@ impl ParseMarketOpTest {
             .collect(),
         );
         {
-            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(())) {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op({
+                let _ = (());
+                &serde_json::Value::Null
+            })) {
                 Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
                 None => __XlatePyVal::Null,
             };
@@ -6498,9 +6501,44 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+                &({
+                    let mut __dict_12 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_12.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_12.insert(
+                        ("id").to_string(),
+                        serde_json::to_value(&("short")).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_12)
+                }),
             )) {
-                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6513,22 +6551,42 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
-            )) {
-                Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
-                None => __XlatePyVal::Null,
-            };
-            if !matches!(__v, __XlatePyVal::Null) {
-                __xlate_assert_fail(
-                    self.__base.long_message,
-                    format!("{} is not None", __xlate_py_repr(&__v)),
-                    None,
-                );
-            }
-        };
-        {
-            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+                &({
+                    let mut __dict_15 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_15.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_15.insert(
+                        ("kind").to_string(),
+                        serde_json::to_value(&("steal")).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_15)
+                }),
             )) {
                 Some(__pyv_16) => __xlate_py_from_json((__pyv_16)),
                 None => __XlatePyVal::Null,
@@ -6543,9 +6601,44 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+                &({
+                    let mut __dict_18 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_18.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_18.insert(
+                        ("userId").to_string(),
+                        serde_json::to_value(&("abc")).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_18)
+                }),
             )) {
-                Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6558,24 +6651,144 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
-            )) {
-                Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
-                None => __XlatePyVal::Null,
-            };
-            if !matches!(__v, __XlatePyVal::Null) {
-                __xlate_assert_fail(
-                    self.__base.long_message,
-                    format!("{} is not None", __xlate_py_repr(&__v)),
-                    None,
-                );
-            }
-        };
-        {
-            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+                &({
+                    let mut __dict_21 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_21.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_21.insert(
+                        ("amountAga").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_21)
+                }),
             )) {
                 Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &({
+                    let mut __dict_24 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_24.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_24.insert(
+                        ("amountAga").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_24)
+                }),
+            )) {
+                Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
+                &({
+                    let mut __dict_27 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_27.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_27.insert(
+                        ("amountAga").to_string(),
+                        serde_json::to_value(&(10.5)).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_27)
+                }),
+            )) {
+                Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6611,7 +6824,7 @@ impl ParseMarketOpTest {
                     .collect(),
                 )),
             )) {
-                Some(__pyv_24) => __xlate_py_from_json((__pyv_24)),
+                Some(__pyv_30) => __xlate_py_from_json((__pyv_30)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6644,7 +6857,7 @@ impl ParseMarketOpTest {
                     .collect(),
                 )),
             )) {
-                Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
+                Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6878,7 +7091,7 @@ impl PollOnceTest {
                 (crate::core::general::market::worldbox_bridge::SNAPSHOT_KEY).to_string(),
             ),
             match &(kv.records) {
-                Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
+                Some(__pyv_34) => __xlate_py_from_json((__pyv_34)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6982,7 +7195,7 @@ impl PollOnceTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     match &(kv.records) {
-                        Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
+                        Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Str(("op-12345678").to_string()),
@@ -7038,7 +7251,7 @@ impl PollOnceTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     match &(kv.records) {
-                        Some(__pyv_36) => __xlate_py_from_json((__pyv_36)),
+                        Some(__pyv_42) => __xlate_py_from_json((__pyv_42)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Str(("op-12345678").to_string()),
@@ -7216,14 +7429,14 @@ impl SnapshotAndConvertTest {
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_convert_rejects_more_than_pool(&mut self) {
-        let __ut_res_37 = __xlate_catch(|| {
+        let __ut_res_43 = __xlate_catch(|| {
             self.store.apply_convert(
                 "12345".to_string(),
                 crate::core::general::market::market::TOTAL_TOKEN_SUPPLY + 1.0,
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_37,
+            __ut_res_43,
             "TradeError",
             "TradeError",
             None,

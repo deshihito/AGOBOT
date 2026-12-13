@@ -16,11 +16,16 @@
 //! 2. Muse dynamic credential surrogate for `custom.deepai-code`, when the
 //!    Muse connector helpers are importable (running inside Muse).
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
 }
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
@@ -277,6 +282,22 @@ fn __xlate_parse_int(s: &str) -> i64 {
         Ok(v) => v,
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
@@ -834,11 +855,79 @@ pub fn _machine_fingerprint() -> String {
         ));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (code-harness/harness/deepai.py:53:8)
-        if value {
+        let mut value: String = String::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<String> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_0: u8 = 0;
+            let __try_res_1 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    value = std::fs::read_to_string(&std::path::PathBuf::from(path))
+                        .unwrap()
+                        .trim()
+                        .to_string();
+                    None
+                }));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "OSError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<String> {
+                                    {
+                                        __try_jump_0 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+            if __try_jump_0 == 1 {
+                break;
+            } else if __try_jump_0 == 2 {
+                continue;
+            }
+        }
+        if !(value).is_empty() {
             return __XlateHash::new(
                 "sha256",
-                &value.split().join("").to_lowercase().as_bytes().to_vec(),
+                &value
+                    .split_whitespace()
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+                    .join("")
+                    .to_lowercase()
+                    .as_bytes()
+                    .to_vec(),
             )
             .hexdigest();
         }
@@ -929,14 +1018,167 @@ impl DeepAIClient {
         }
         __xlate_raise("DeepAIError|RuntimeError|Exception", format!("{}", "no DeepAI credential: set DEEPAI_API_KEY or run inside Muse with the custom.deepai-code connector registered"));
     }
-    pub fn _call<__T0, __T1, __T2, __T3>(
+    pub fn _call(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `_call` return type annotation has no Rust equivalent")
+        path: String,
+        lane: String,
+        payload: Option<Value>,
+        timeout: Option<f64>,
+    ) -> (i64, Value, Value) {
+        let mut headers = serde_json::Value::Object(
+            vec![
+                (
+                    ("User-Agent").to_string(),
+                    serde_json::to_value(&("AGO-HARNESS/0.1")).unwrap(),
+                ),
+                (
+                    ("X-DeepAI-Code-Instance").to_string(),
+                    serde_json::to_value(&(self._instance)).unwrap(),
+                ),
+                (
+                    ("X-DeepAI-Code-Theos").to_string(),
+                    serde_json::to_value(&(lane)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut fp = _machine_fingerprint();
+        if !(fp).is_empty() {
+            headers["X-DeepAI-Code-Machine"] = serde_json::to_value(&(fp)).unwrap();
+        }
+        let mut data = ();
+        if payload.is_some() {
+            data = serde_json::to_string(&payload.clone().unwrap())
+                .unwrap()
+                .as_bytes()
+                .to_vec();
+            headers["Content-Type"] = serde_json::to_value(&("application/json")).unwrap();
+        }
+        let mut req = urllib.request.Request(format!("{}{}", BASE, path));
+        self._apply_auth(req);
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<(i64, Value, Value)> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<(i64, Value, Value)> {
+                    // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/deepai.py:128:12)
+                    None
+                },
+            ));
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<(i64, Value, Value)> {
+                                    let exc: String = __exc.msg.clone();
+                                    let mut body_raw = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+                                    let mut body: Value = serde_json::Value::Null;
+                                    {
+                                        __xlate_install_exc_hook();
+                                        let mut __try_ret_10: Option<(i64, Value, Value)> = None;
+                                        let mut __try_pend_11: Option<
+                                            Box<dyn std::any::Any + Send>,
+                                        > = None;
+                                        let __try_res_9 =
+                                            std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                                || -> Option<(i64, Value, Value)> {
+                                                    body =
+                                                        serde_json::from_str::<serde_json::Value>(
+                                                            &body_raw,
+                                                        )
+                                                        .unwrap();
+                                                    None
+                                                },
+                                            ));
+                                        match __try_res_9 {
+                                            Ok(__r) => {
+                                                if __r.is_some() {
+                                                    __try_ret_10 = __r;
+                                                } else {
+                                                }
+                                            }
+                                            Err(__payload) => {
+                                                if let Some(__exc) =
+                                                    __payload.downcast_ref::<__XlateExc>()
+                                                {
+                                                    let __exc = __exc.clone();
+                                                    if __xlate_exc_matches(
+                                                        &__exc,
+                                                        "json.JSONDecodeError",
+                                                    ) {
+                                                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value, Value)> {
+                                                        body = serde_json::Value::Object(vec![(("error_body").to_string(), serde_json::to_value(&(body_raw)).unwrap())].into_iter().collect());
+                                                        None
+                                                    }));
+                                                        match __h_res_12 {
+                                                            Ok(__hr) => {
+                                                                __try_ret_10 = __hr;
+                                                            }
+                                                            Err(__hp) => {
+                                                                __try_pend_11 = Some(__hp);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        __try_pend_11 = Some(__payload);
+                                                    }
+                                                } else {
+                                                    __try_pend_11 = Some(__payload);
+                                                }
+                                            }
+                                        }
+                                        if let Some(__p) = __try_pend_11 {
+                                            std::panic::resume_unwind(__p);
+                                        }
+                                        if let Some(__v) = __try_ret_10 {
+                                            return Some(__v);
+                                        }
+                                    }
+                                    return Some((
+                                        exc.code,
+                                        body,
+                                        if exc.headers {
+                                            dict(exc.headers.items())
+                                        } else {
+                                            serde_json::Value::Object(vec![].into_iter().collect())
+                                        },
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return __v;
+            }
+        }
+        unreachable!();
     }
     pub fn _resolve_lane(&mut self) -> String {
         if (self._lane).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -984,33 +1226,134 @@ impl DeepAIClient {
             format!("{}", "no Theos lane candidate was accepted"),
         );
     }
-    pub fn _request<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_request` return type annotation has no Rust equivalent")
+    pub fn _request(
+        &mut self,
+        path: String,
+        payload: Option<Value>,
+        timeout: Option<f64>,
+    ) -> (i64, Value) {
+        let mut lane = self._resolve_lane();
+        let (mut status, mut body, mut headers) = self._call(path, lane, payload, timeout);
+        if status == 426 {
+            self._lane = None;
+            lane = self._resolve_lane();
+            let (mut status, mut body, mut headers) = self._call(path, lane, payload, timeout);
+        }
+        if status == 409 {
+            for _ in 0..2 {
+                let mut wait = {
+                    let __v = (__get(&headers, "Retry-After")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        {
+                            let __v = (__get(&headers, "retry-after")).clone();
+                            if __truthy(&(__v)) {
+                                (__v).clone()
+                            } else {
+                                serde_json::Value::String(("5").to_string())
+                            }
+                        }
+                    }
+                };
+                let mut wait_s: f64 = 0.0f64;
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_14: Option<(i64, Value)> = None;
+                    let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        || -> Option<(i64, Value)> {
+                            wait_s = (wait as f64).min(30.0);
+                            None
+                        },
+                    ));
+                    match __try_res_13 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_14 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "ValueError") {
+                                    let __h_res_16 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                            wait_s = 5.0;
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_16 {
+                                        Ok(__hr) => {
+                                            __try_ret_14 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_15 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_15 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_15 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_15 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_14 {
+                        return __v;
+                    }
+                }
+                __xlate_time_sleep(wait_s);
+                let (mut status, mut body, mut headers) = self._call(path, lane, payload, timeout);
+                if status != 409 {
+                    break;
+                }
+            }
+        }
+        (status, body)
     }
     pub fn catalog(&mut self, refresh: bool) -> Vec<Value> {
         if self._catalog.is_none() || refresh {
             let (mut status, mut body) = self._request("/models".to_string(), { None }, { None });
-            if status != 200
-                || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            {
+            if status != 200 || !(body.is_object()) {
                 __xlate_raise(
                     "DeepAIError|RuntimeError|Exception",
                     format!("{}", format!("model catalog fetch failed: HTTP {}", status)),
                 );
             }
-            let mut raw = body.get("data", body.get("models", vec![]));
-            self._catalog = Some(
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                    raw.into_iter()
-                        .filter(|m| {
-                            todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                        })
-                        .map(|m| m)
-                        .collect::<Vec<_>>()
-                } else {
-                    vec![]
-                },
+            let mut raw = __get_or(
+                &body,
+                "data",
+                __get_or(&body, "models", serde_json::Value::Array(vec![])),
             );
+            self._catalog = Some(if (raw.is_array()) {
+                Some(
+                    raw.as_array()
+                        .unwrap()
+                        .clone()
+                        .iter()
+                        .filter(|m| {
+                            ({
+                                let __v = &(**m);
+                                (__v.is_object())
+                            })
+                        })
+                        .map(|m| (*m).clone())
+                        .collect::<Vec<_>>(),
+                )
+            } else {
+                Some({
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                })
+            });
         }
         (self._catalog).unwrap()
     }
@@ -1058,19 +1401,19 @@ impl DeepAIClient {
                 let mut value: i64 = 0i64;
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_1: Option<Option<i64>> = None;
-                    let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    let mut __try_ret_18: Option<Option<i64>> = None;
+                    let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                         || -> Option<Option<i64>> {
                             value =
                                 __xlate_parse_int(&__str_of(&__get(&m, &field)).trim().to_string());
                             None
                         },
                     ));
-                    match __try_res_0 {
+                    match __try_res_17 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_1 = __r;
+                                __try_ret_18 = __r;
                             } else {
                             }
                         }
@@ -1078,32 +1421,32 @@ impl DeepAIClient {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                    let __h_res_3 = std::panic::catch_unwind(
+                                    let __h_res_20 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
                                             return Some({ None });
                                             None
                                         }),
                                     );
-                                    match __h_res_3 {
+                                    match __h_res_20 {
                                         Ok(__hr) => {
-                                            __try_ret_1 = __hr;
+                                            __try_ret_18 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_2 = Some(__hp);
+                                            __try_pend_19 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_2 = Some(__payload);
+                                    __try_pend_19 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_2 = Some(__payload);
+                                __try_pend_19 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_2 {
+                    if let Some(__p) = __try_pend_19 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_1 {
+                    if let Some(__v) = __try_ret_18 {
                         return __v;
                     }
                 }
@@ -1148,9 +1491,9 @@ impl DeepAIClient {
             let mut est_in: i64 = 0i64;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_5: Option<i64> = None;
-                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_4 =
+                let mut __try_ret_22: Option<i64> = None;
+                let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_21 =
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                         est_in = __floordiv(
                             ((serde_json::to_string(&messages).unwrap()).chars().count() as i64),
@@ -1158,10 +1501,10 @@ impl DeepAIClient {
                         );
                         None
                     }));
-                match __try_res_4 {
+                match __try_res_21 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_5 = __r;
+                            __try_ret_22 = __r;
                         } else {
                         }
                     }
@@ -1169,32 +1512,32 @@ impl DeepAIClient {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                let __h_res_7 = std::panic::catch_unwind(
+                                let __h_res_24 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                         est_in = 0;
                                         None
                                     }),
                                 );
-                                match __h_res_7 {
+                                match __h_res_24 {
                                     Ok(__hr) => {
-                                        __try_ret_5 = __hr;
+                                        __try_ret_22 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_6 = Some(__hp);
+                                        __try_pend_23 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_6 = Some(__payload);
+                                __try_pend_23 = Some(__payload);
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_23 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_6 {
+                if let Some(__p) = __try_pend_23 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_5 {
+                if let Some(__v) = __try_ret_22 {
                     return __v;
                 }
             }
@@ -1291,9 +1634,7 @@ impl DeepAIClient {
                 ),
             );
         }
-        if status != 200
-            || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-        {
+        if status != 200 || !(body.is_object()) {
             __xlate_raise(
                 "DeepAIError|RuntimeError|Exception",
                 format!(
@@ -1353,17 +1694,17 @@ impl GatewayClient {
         let mut req = urllib.request.Request(format!("{}{}", self.base_url, path));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<Value> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 =
+            let mut __try_ret_26: Option<Value> = None;
+            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_25 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/deepai.py:306:12)
                     None
                 }));
-            match __try_res_8 {
+            match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_26 = __r;
                     } else {
                     }
                 }
@@ -1371,7 +1712,7 @@ impl GatewayClient {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_28 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                     let exc: String = __exc.msg.clone();
                                     let mut raw = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
@@ -1385,16 +1726,16 @@ impl GatewayClient {
                                     None
                                 }),
                             );
-                            match __h_res_11 {
+                            match __h_res_28 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_26 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_27 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_12 = std::panic::catch_unwind(
+                            let __h_res_29 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                     let exc: String = __exc.msg.clone();
                                     __xlate_raise(
@@ -1411,26 +1752,26 @@ impl GatewayClient {
                                     None
                                 }),
                             );
-                            match __h_res_12 {
+                            match __h_res_29 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_26 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_27 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_27 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_27 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_26 {
                 return __v;
             }
         }
@@ -1477,19 +1818,19 @@ impl GatewayClient {
                 let mut value: i64 = 0i64;
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_14: Option<Option<i64>> = None;
-                    let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    let mut __try_ret_31: Option<Option<i64>> = None;
+                    let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_30 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                         || -> Option<Option<i64>> {
                             value =
                                 __xlate_parse_int(&__str_of(&__get(&m, &field)).trim().to_string());
                             None
                         },
                     ));
-                    match __try_res_13 {
+                    match __try_res_30 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_14 = __r;
+                                __try_ret_31 = __r;
                             } else {
                             }
                         }
@@ -1497,32 +1838,32 @@ impl GatewayClient {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                    let __h_res_16 = std::panic::catch_unwind(
+                                    let __h_res_33 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
                                             return Some({ None });
                                             None
                                         }),
                                     );
-                                    match __h_res_16 {
+                                    match __h_res_33 {
                                         Ok(__hr) => {
-                                            __try_ret_14 = __hr;
+                                            __try_ret_31 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_15 = Some(__hp);
+                                            __try_pend_32 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_15 = Some(__payload);
+                                    __try_pend_32 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_15 = Some(__payload);
+                                __try_pend_32 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_15 {
+                    if let Some(__p) = __try_pend_32 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_14 {
+                    if let Some(__v) = __try_ret_31 {
                         return __v;
                     }
                 }

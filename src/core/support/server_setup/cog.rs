@@ -3433,11 +3433,11 @@ pub fn channel_list_text(channel_ids: Vec<i64>, limit: i64) -> String {
     format!("{}件のチャンネル", ((ids).len() as i64))
 }
 
-// UNIMPLEMENTED: function `can_post` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:61:0)
+// UNIMPLEMENTED: function `can_post` has unannotated parameter(s): channel (core/support/server_setup/cog.py:61:0)
 
 // UNIMPLEMENTED: function `pick_welcome_channel` has unannotated parameter(s): guild (core/support/server_setup/cog.py:71:0)
 
-// UNIMPLEMENTED: function `can_post_v2` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:83:0)
+// UNIMPLEMENTED: function `can_post_v2` has unannotated parameter(s): channel (core/support/server_setup/cog.py:83:0)
 
 // UNIMPLEMENTED: function `pick_welcome_channel_v2` has unannotated parameter(s): guild (core/support/server_setup/cog.py:93:0)
 

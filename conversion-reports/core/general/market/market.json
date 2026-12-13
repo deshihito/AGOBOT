@@ -15,8 +15,8 @@
   {
    "src": "core/general/market/market.py:533:8",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (at) escape into enclosing scope"
   }
  ],
  "partial_notes": [

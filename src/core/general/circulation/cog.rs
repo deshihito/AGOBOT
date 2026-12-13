@@ -2389,13 +2389,13 @@ pub use crate::core::support::storage::KVStore;
 
 // project import `core.general.circulation` resolved via crate::
 
+pub use crate::core::support::messages::circulation_action_failed;
 pub use crate::core::support::messages::feature_not_loaded;
 pub use crate::core::support::messages::ACTION_FAILED_RETRY;
 pub use crate::core::support::messages::COIN_UPDATE_FAILED_RETRY;
 pub use crate::core::support::messages::COIN_UPDATE_FAILED_UNCHANGED;
 pub use crate::core::support::messages::ITEMS_NOT_LOADED;
 pub use crate::core::support::messages::PURCHASE_FAILED_RETRY;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): circulation_action_failed (core/general/circulation/cog.py:53:0)
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view (core/general/circulation/cog.py:62:0)

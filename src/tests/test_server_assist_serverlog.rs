@@ -6992,7 +6992,10 @@ impl ServerLogSettingsTest {
         .await;
         let mut guild = FakeGuild::new();
         (crate::core::support::server_assist::features::serverlog::on_member_join(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1),
         ))
         .await;
@@ -7001,7 +7004,10 @@ impl ServerLogSettingsTest {
     pub async fn test_disabled_does_nothing(&mut self) {
         let mut guild = FakeGuild::new();
         (crate::core::support::server_assist::features::serverlog::on_member_join(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1),
         ))
         .await;
@@ -7025,7 +7031,10 @@ impl ServerLogSettingsTest {
         .await;
         let mut guild = FakeGuild::new();
         (crate::core::support::server_assist::features::serverlog::on_message_delete(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMessage::new(
                 serde_json::to_value(&(guild)).unwrap(),
                 "消えるメッセージ".to_string(),
@@ -7056,10 +7065,22 @@ impl ServerLogSettingsTest {
             "メンバー".to_string(),
             serde_json::to_value(&(guild)).unwrap(),
         );
-        (crate::core::support::server_assist::features::serverlog::on_guild_role_create((), role))
-            .await;
-        (crate::core::support::server_assist::features::serverlog::on_guild_role_delete((), role))
-            .await;
+        (crate::core::support::server_assist::features::serverlog::on_guild_role_create(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            role,
+        ))
+        .await;
+        (crate::core::support::server_assist::features::serverlog::on_guild_role_delete(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            role,
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((guild.log.send).await_count()) as i128),
             __XlatePyVal::Int((2) as i128),
@@ -7090,12 +7111,18 @@ impl ServerLogSettingsTest {
             serde_json::to_value(&(guild)).unwrap(),
         );
         (crate::core::support::server_assist::features::serverlog::on_guild_channel_create(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             channel,
         ))
         .await;
         (crate::core::support::server_assist::features::serverlog::on_guild_channel_delete(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             channel,
         ))
         .await;

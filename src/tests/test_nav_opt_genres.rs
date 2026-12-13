@@ -6201,7 +6201,7 @@ impl VoiceTriggerLabelTest {
         let mut specs = build_support_actions(
             crate::core::support::common::__data_SUPPORT_ACTIONS(),
             SUPPORT_ACTIONS_BY_GENRE,
-            SUPPORT_GENRES,
+            &(serde_json::to_value(&(SUPPORT_GENRES)).unwrap()),
         );
         let mut spec = specs
             .iter()

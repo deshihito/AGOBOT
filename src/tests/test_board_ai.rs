@@ -5948,17 +5948,32 @@ impl BoardAiTest {
     }
     pub fn empty_shogi(&mut self) -> crate::core::game::shogi::shogi_engine::ShogiGame {
         let mut game = ShogiGame::new();
-        game.board = (0..9)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                (0..9)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .map(|_| ())
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
+        game.board = {
+            let __src: Vec<Vec<()>> = ((0..9)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    (0..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| ())
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| {
+                    let __src: Vec<()> = (__x);
+                    __src
+                        .into_iter()
+                        .map(|__x| {
+                            let _ = (__x);
+                            None
+                        })
+                        .collect::<Vec<Option<Piece>>>()
+                })
+                .collect::<Vec<Vec<Option<Piece>>>>()
+        };
         game
     }
     pub fn test_othello_difficulties_return_legal_moves(&mut self) {
@@ -5975,7 +5990,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (game, move, dest, promote, drop_type, source) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (dest, game, promote, source, drop_type, move) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -6017,52 +6032,39 @@ impl BoardAiTest {
     }
     pub fn test_shogi_promotion_and_hand_drop(&mut self) {
         let mut game = ShogiGame::new();
-        game.board = (0..9)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                (0..9)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .map(|_| ())
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
+        game.board = {
+            let __src: Vec<Vec<()>> = ((0..9)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    (0..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| ())
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| {
+                    let __src: Vec<()> = (__x);
+                    __src
+                        .into_iter()
+                        .map(|__x| {
+                            let _ = (__x);
+                            None
+                        })
+                        .collect::<Vec<Option<Piece>>>()
+                })
+                .collect::<Vec<Vec<Option<Piece>>>>()
+        };
         game.board[3 as usize][3 as usize] = Piece::new(PieceType::PAWN, Color::SENTE, false);
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.make_move((3, 3), (2, 3), true, { None }))),
+            __XlatePyVal::Bool((game.make_move(Some((3, 3)), (2, 3), true, { None }))),
             self.__base.long_message,
             None,
         );
-        __xlate_assert_true(
-            __xlate_py_attr(
-                __xlate_py_subscript(
-                    __xlate_py_subscript(
-                        __XlatePyVal::List(
-                            (game.board)
-                                .iter()
-                                .map(|__pyv_8| {
-                                    __XlatePyVal::List(
-                                        (__pyv_8)
-                                            .iter()
-                                            .map(|__pyv_9| {
-                                                let _ = (__pyv_9);
-                                                __XlatePyVal::Null
-                                            })
-                                            .collect(),
-                                    )
-                                })
-                                .collect(),
-                        ),
-                        __XlatePyVal::Int((2) as i128),
-                    ),
-                    __XlatePyVal::Int((3) as i128),
-                ),
-                "promoted",
-            ),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         game.turn = Color::SENTE;
         game.hands
             .get(&Color::SENTE)
@@ -6070,7 +6072,7 @@ impl BoardAiTest {
             .clone()
             .insert(PieceType::ROOK, 1);
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.make_move((), (4, 4), false, Some(PieceType::ROOK)))),
+            __XlatePyVal::Bool((game.make_move({ None }, (4, 4), false, Some(PieceType::ROOK)))),
             self.__base.long_message,
             None,
         );
@@ -6099,41 +6101,11 @@ impl BoardAiTest {
         game.board[7 as usize][4 as usize] = Piece::new(PieceType::ROOK, Color::SENTE, false);
         game.board[0 as usize][4 as usize] = Piece::new(PieceType::ROOK, Color::GOTE, false);
         __xlate_assert_false(
-            __XlatePyVal::Bool((game.make_move((7, 4), (7, 3), false, { None }))),
+            __XlatePyVal::Bool((game.make_move(Some((7, 4)), (7, 3), false, { None }))),
             self.__base.long_message,
             None,
         );
-        {
-            let __v = __xlate_py_subscript(
-                __xlate_py_subscript(
-                    __XlatePyVal::List(
-                        (game.board)
-                            .iter()
-                            .map(|__pyv_27| {
-                                __XlatePyVal::List(
-                                    (__pyv_27)
-                                        .iter()
-                                        .map(|__pyv_28| {
-                                            let _ = (__pyv_28);
-                                            __XlatePyVal::Null
-                                        })
-                                        .collect(),
-                                )
-                            })
-                            .collect(),
-                    ),
-                    __XlatePyVal::Int((7) as i128),
-                ),
-                __XlatePyVal::Int((4) as i128),
-            );
-            if matches!(__v, __XlatePyVal::Null) {
-                __xlate_assert_fail(
-                    self.__base.long_message,
-                    "unexpectedly None".to_string(),
-                    None,
-                );
-            }
-        };
+        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub fn test_shogi_legal_destinations_exclude_check_leaving_moves(&mut self) {
         let mut game = self.empty_shogi();
@@ -6149,7 +6121,13 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.get_selectable_pieces())
                     .iter()
-                    .map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string()))
+                    .map(|__pyv_4| {
+                        let __pyt_5 = (__pyv_4);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Int((*(&__pyt_5.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_5.1)) as i128),
+                        ])
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -6159,7 +6137,13 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.legal_destinations(7, 4))
                     .iter()
-                    .map(|__pyv_32| __XlatePyVal::Str((__pyv_32).to_string()))
+                    .map(|__pyv_8| {
+                        let __pyt_9 = (__pyv_8);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Int((*(&__pyt_9.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_9.1)) as i128),
+                        ])
+                    })
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6174,7 +6158,13 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.get_legal_selectable_pieces())
                     .iter()
-                    .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                    .map(|__pyv_12| {
+                        let __pyt_13 = (__pyv_12);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Int((*(&__pyt_13.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_13.1)) as i128),
+                        ])
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -6190,7 +6180,13 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (destinations)
                     .iter()
-                    .map(|__pyv_36| __XlatePyVal::Str((__pyv_36).to_string()))
+                    .map(|__pyv_16| {
+                        let __pyt_17 = (__pyv_16);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Int((*(&__pyt_17.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_17.1)) as i128),
+                        ])
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -6204,7 +6200,13 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (destinations)
                     .iter()
-                    .map(|__pyv_38| __XlatePyVal::Str((__pyv_38).to_string()))
+                    .map(|__pyv_20| {
+                        let __pyt_21 = (__pyv_20);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Int((*(&__pyt_21.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_21.1)) as i128),
+                        ])
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -6233,7 +6235,7 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (candidates)
                     .iter()
-                    .map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string()))
+                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6255,7 +6257,7 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (candidates)
                     .iter()
-                    .map(|__pyv_42| __XlatePyVal::Str((__pyv_42).to_string()))
+                    .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6531,7 +6533,7 @@ impl ShogiMoveFlowTest {
                 __xlate_py_subscript(
                     __xlate_py_attr(
                         match &(session.game) {
-                            Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
+                            Some(__pyv_37) => __xlate_py_from_json((__pyv_37)),
                             None => __XlatePyVal::Null,
                         },
                         "board",
@@ -6560,7 +6562,7 @@ impl ShogiMoveFlowTest {
                     __xlate_py_subscript(
                         __xlate_py_attr(
                             match &(session.game) {
-                                Some(__pyv_60) => __xlate_py_from_json((__pyv_60)),
+                                Some(__pyv_43) => __xlate_py_from_json((__pyv_43)),
                                 None => __XlatePyVal::Null,
                             },
                             "board",
@@ -6614,7 +6616,7 @@ impl ShogiMoveFlowTest {
                     __xlate_py_subscript(
                         __xlate_py_attr(
                             match &(session.game) {
-                                Some(__pyv_69) => __xlate_py_from_json((__pyv_69)),
+                                Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
                                 None => __XlatePyVal::Null,
                             },
                             "board",
@@ -6774,17 +6776,32 @@ impl ShogiPaginationTest {
     }
     pub fn drop_setup(&mut self) -> crate::core::game::shogi::shogi_engine::ShogiGame {
         let mut game = ShogiGame::new();
-        game.board = (0..9)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                (0..9)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .map(|_| ())
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
+        game.board = {
+            let __src: Vec<Vec<()>> = ((0..9)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    (0..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| ())
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| {
+                    let __src: Vec<()> = (__x);
+                    __src
+                        .into_iter()
+                        .map(|__x| {
+                            let _ = (__x);
+                            None
+                        })
+                        .collect::<Vec<Option<Piece>>>()
+                })
+                .collect::<Vec<Vec<Option<Piece>>>>()
+        };
         game.board[8 as usize][4 as usize] = Piece::new(PieceType::KING, Color::SENTE, false);
         game.board[0 as usize][4 as usize] = Piece::new(PieceType::KING, Color::GOTE, false);
         game.hands
@@ -6804,7 +6821,13 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (drops)
                         .iter()
-                        .map(|__pyv_78| __XlatePyVal::Str((__pyv_78).to_string()))
+                        .map(|__pyv_63| {
+                            let __pyt_64 = (__pyv_63);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Int((*(&__pyt_64.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_64.1)) as i128),
+                            ])
+                        })
                         .collect(),
                 )],
             ),
@@ -6820,7 +6843,7 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (labels)
                         .iter()
-                        .map(|__pyv_81| __XlatePyVal::Str((__pyv_81).to_string()))
+                        .map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string()))
                         .collect(),
                 )],
             ),
@@ -6829,7 +6852,13 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (drops)
                         .iter()
-                        .map(|__pyv_84| __XlatePyVal::Str((__pyv_84).to_string()))
+                        .map(|__pyv_72| {
+                            let __pyt_73 = (__pyv_72);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Int((*(&__pyt_73.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_73.1)) as i128),
+                            ])
+                        })
                         .collect(),
                 )],
             ),

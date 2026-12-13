@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
     v.get(k)
         .and_then(|x| x.as_str())
@@ -2558,7 +2560,20 @@ impl PanelMixin {
     // UNIMPLEMENTED: return type of `_spatial_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:229:4)
     pub async fn _spatial_panel(&self, r: crate::core::support::legacy::Responder, guild_id: i64) {
         let mut view = SpatialControlView(self, guild_id);
-        (r.send((), (), wrap_panel_view(view), (), false, false, false, ())).await;
+        (r.send(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            (),
+            wrap_panel_view(view),
+            (),
+            false,
+            false,
+            false,
+            (),
+        ))
+        .await;
     }
     pub fn build_queue_embed(&self, guild_id: i64) -> __XlateEmbed {
         let mut state = self.get_state(guild_id);

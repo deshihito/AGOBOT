@@ -1864,6 +1864,7 @@ fn __xlate_uuid4() -> String {
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/support/person_analysis/render.py:23:0)
 
+pub use crate::core::leaderboard_image::board_safe_name;
 pub use crate::core::leaderboard_image::circle_avatar;
 pub use crate::core::leaderboard_image::BG;
 pub use crate::core::leaderboard_image::BOARD_W;
@@ -1871,7 +1872,7 @@ pub use crate::core::leaderboard_image::CARD_BORDER;
 pub use crate::core::leaderboard_image::DEFAULT_ACCENT;
 pub use crate::core::leaderboard_image::INK;
 pub use crate::core::leaderboard_image::MUTE;
-// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fit_text, fmt_int (core/support/person_analysis/render.py:24:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fit_text, fmt_int (core/support/person_analysis/render.py:24:0)
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint (core/support/person_analysis/render.py:36:0)
 
@@ -2144,7 +2145,7 @@ pub fn _draw_card(card: PersonCard, avatars: &Value) -> Vec<u8> {
 pub fn _draw_header(draw: __XlateImageDraw, img: __XlateImage, card: PersonCard, avatars: &Value) {
     let mut avatar = circle_avatar(card.user_id, card.name, __get(&avatars, card.user_id), 104);
     (img).paste(&(avatar), (MARGIN), (16), Some(&(avatar)));
-    let mut name = board_safe_name(card.name, {
+    let mut name = board_safe_name(Some(card.name), {
         let __v = (card.username).clone();
         if !(__v).is_empty() {
             __v
@@ -2355,7 +2356,7 @@ pub fn _draw_partners(
             (y + __floordiv(PARTNER_ROW_H - 52, 2)),
             Some(&(avatar)),
         );
-        let mut name = board_safe_name(row.name, "不明");
+        let mut name = board_safe_name(Some(row.name), "不明".to_string());
         let mut shown = fit_text(draw, name, name_font, 380);
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut sent_text = format!("→ {} 送った", fmt_int(row.sent));

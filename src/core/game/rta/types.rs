@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -232,6 +234,7 @@ pub struct _Reminder {
     pub message_id: String,
     pub guild_id: i64,
     pub channel_id: i64,
+    pub user_id: Value,
     pub kind: String,
     pub due_ts: f64,
     pub overdue: bool,
@@ -248,6 +251,8 @@ impl std::fmt::Display for _Reminder {
         write!(__f, "guild_id={}", self.guild_id)?;
         write!(__f, ", ")?;
         write!(__f, "channel_id={}", self.channel_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "user_id={:?}", self.user_id)?;
         write!(__f, ", ")?;
         write!(
             __f,
@@ -271,6 +276,7 @@ impl _Reminder {
             message_id: String::new(),
             guild_id: 0i64,
             channel_id: 0i64,
+            user_id: serde_json::Value::Null,
             kind: String::new(),
             due_ts: 0.0f64,
             overdue: false,
@@ -280,6 +286,7 @@ impl _Reminder {
         message_id: String,
         guild_id: i64,
         channel_id: i64,
+        user_id: &Value,
         kind: String,
         due_ts: f64,
         overdue: bool,
@@ -288,12 +295,12 @@ impl _Reminder {
             message_id,
             guild_id,
             channel_id,
+            user_id,
             kind,
             due_ts,
             overdue,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/game/rta/types.py:27:4)
 }
 
 pub fn __data__GONE() -> &'static __XlateObject {

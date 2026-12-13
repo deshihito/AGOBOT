@@ -16,7 +16,7 @@
    "src": "tests/test_earthquake.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_report` has unannotated parameter(s): magnitude, points"
+   "reason": "function `make_report` has unannotated parameter(s): points"
   },
   {
    "src": "tests/test_earthquake.py:89:8",

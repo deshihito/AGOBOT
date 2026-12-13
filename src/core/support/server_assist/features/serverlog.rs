@@ -1108,7 +1108,15 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
             false,
         );
     }
-    (_send(guild, &(current), embed)).await;
+    (_send(
+        {
+            let _ = (guild);
+            &serde_json::Value::Null
+        },
+        &(current),
+        embed,
+    ))
+    .await;
 }
 
 pub async fn on_guild_role_create(cog: &Value, role: &Value) {

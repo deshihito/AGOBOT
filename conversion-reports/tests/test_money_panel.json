@@ -2,9 +2,9 @@
  "source": "tests/test_money_panel.py",
  "from": "python",
  "to": "rust",
- "total": 875,
+ "total": 874,
  "full": 733,
- "partial": 83,
+ "partial": 82,
  "unsupported": [
   {
    "src": "tests/test_money_panel.py:33:0",
@@ -433,12 +433,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_money_panel.py:119:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_build` inferred from same-module call sites/defaults: wallet: _FakeWallet"
   },
   {
    "src": "tests/test_money_panel.py:119:0",

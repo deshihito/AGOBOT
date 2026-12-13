@@ -627,7 +627,10 @@ impl EloStore {
         return if entry.is_some() {
             serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
         } else {
-            _clean_entry(())
+            _clean_entry({
+                let _ = (());
+                &serde_json::Value::Null
+            })
         };
         drop(__lock_0);
     }

@@ -162,6 +162,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -402,7 +408,65 @@ pub fn _clean_channel_ids(values: &Value) -> Vec<i64> {
         }
         __items.into_iter()
     } {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/bot_control.py:57:8)
+        let mut channel_id: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_8: Option<Vec<i64>> = None;
+            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_6: u8 = 0;
+            let __try_res_7 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<i64>> {
+                    channel_id = (value as i64);
+                    None
+                }));
+            match __try_res_7 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_8 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_10 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Vec<i64>> {
+                                    {
+                                        __try_jump_6 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_10 {
+                                Ok(__hr) => {
+                                    __try_ret_8 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_9 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_9 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_9 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_9 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_8 {
+                return __v;
+            }
+            if __try_jump_6 == 1 {
+                break;
+            } else if __try_jump_6 == 2 {
+                continue;
+            }
+        }
         if channel_id > 0 && !seen.contains(&channel_id) {
             {
                 seen.insert(channel_id);
@@ -419,7 +483,65 @@ pub fn normalize_settings(raw: &Value) -> Value {
     }
     let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());
     for (bot_id, entry) in raw.as_object().unwrap().iter() {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/bot_control.py:77:8)
+        let mut bot_key: String = String::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<Value> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_11: u8 = 0;
+            let __try_res_12 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    bot_key = format!("{}", __xlate_parse_int(bot_id));
+                    None
+                }));
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    {
+                                        __try_jump_11 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return __v;
+            }
+            if __try_jump_11 == 1 {
+                break;
+            } else if __try_jump_11 == 2 {
+                continue;
+            }
+        }
         if !(entry.is_object()) {
             continue;
         }

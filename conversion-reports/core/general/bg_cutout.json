@@ -2,9 +2,9 @@
  "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 690,
- "full": 633,
- "partial": 25,
+ "total": 715,
+ "full": 655,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/general/bg_cutout.py:49:0",
@@ -163,16 +163,10 @@
    "reason": "method `delete` has no rule"
   },
   {
-   "src": "core/general/bg_cutout.py:373:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/bg_cutout.py:382:32",
+   "src": "core/general/bg_cutout.py:377:22",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `BytesIO` has no rule"
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:382:19",
@@ -187,10 +181,16 @@
    "reason": "method `File` has no rule"
   },
   {
-   "src": "core/general/bg_cutout.py:383:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/general/bg_cutout.py:384:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:384:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:396:18",
@@ -325,6 +325,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:374:23",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "core/general/bg_cutout.py:376:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/bg_cutout.py:392:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

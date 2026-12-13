@@ -2,16 +2,10 @@
  "source": "core/game/cipher/cipher.py",
  "from": "python",
  "to": "rust",
- "total": 665,
- "full": 641,
- "partial": 19,
+ "total": 673,
+ "full": 649,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/game/cipher/cipher.py:42:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `code_label` has unannotated parameter(s): code"
-  },
   {
    "src": "core/game/cipher/cipher.py:54:47",
    "node": "Name",
@@ -49,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:42:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `code_label` inferred from same-module call sites/defaults: code: Value"
   },
   {
    "src": "core/game/cipher/cipher.py:46:0",

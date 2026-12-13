@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 36,
- "full": 13,
+ "full": 14,
  "partial": 11,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
-  },
-  {
-   "src": "core/vc/transcription/sink.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): voice_connection_failed"
   },
   {
    "src": "core/vc/transcription/sink.py:22:0",

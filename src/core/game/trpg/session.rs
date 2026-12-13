@@ -1301,7 +1301,66 @@ impl TrpgSession {
             if !(req.is_object()) {
                 continue;
             }
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/trpg/session.py:68:12)
+            let mut user_id: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<Vec<Value>> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<Value>> {
+                        user_id = (__get(&req, "user_id") as i64);
+                        None
+                    },
+                ));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                                        {
+                                            __try_jump_0 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
             let mut character = self.character_of(user_id);
             if character.is_none() {
                 continue;
@@ -1443,8 +1502,65 @@ impl TrpgSession {
                 .as_bool()
                 .unwrap(),
             );
-            let mut result =
-                todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+            let mut result = {
+                let mut __dict_5 = serde_json::Map::new();
+                match &(check) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_5.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_5.insert(("name").to_string(), (character["name"]).clone());
+                __dict_5.insert(("base").to_string(), (base).clone());
+                __dict_5.insert(
+                    ("effective").to_string(),
+                    serde_json::to_value(&(effective)).unwrap(),
+                );
+                __dict_5.insert(("roll").to_string(), serde_json::to_value(&(roll)).unwrap());
+                __dict_5.insert(
+                    ("level").to_string(),
+                    serde_json::to_value(&(level)).unwrap(),
+                );
+                __dict_5.insert(
+                    ("level_label").to_string(),
+                    serde_json::to_value(
+                        &(crate::core::game::trpg::system::LEVEL_LABELS
+                            .iter()
+                            .find(|(__k, _)| *__k == level)
+                            .map(|(_, __v)| *__v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", level)))),
+                    )
+                    .unwrap(),
+                );
+                __dict_5.insert(
+                    ("success").to_string(),
+                    serde_json::to_value(&(crate::core::game::trpg::system::is_success(level)))
+                        .unwrap(),
+                );
+                serde_json::Value::Object(__dict_5)
+            };
             // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/trpg/session.py:108:12)
             self.check_results.push(result.clone());
             self.log.push(format!(
@@ -1494,12 +1610,73 @@ impl TrpgSession {
             }
             let mut kind = __get(&delta, "type");
             if kind.as_str() == Some("hp") || kind.as_str() == Some("mental") {
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/trpg/session.py:123:16)
+                let mut amount: i64 = 0i64;
+                let mut user_id: i64 = 0i64;
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_8: Option<Vec<String>> = None;
+                    let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_6: u8 = 0;
+                    let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        || -> Option<Vec<String>> {
+                            user_id = (__get(&delta, "user_id") as i64);
+                            amount = (__get(&delta, "amount") as i64);
+                            None
+                        },
+                    ));
+                    match __try_res_7 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_8 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                    let __h_res_10 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                                            {
+                                                __try_jump_6 = 2;
+                                                return None;
+                                            }
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_10 {
+                                        Ok(__hr) => {
+                                            __try_ret_8 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_9 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_9 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_9 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_9 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_8 {
+                        return __v;
+                    }
+                    if __try_jump_6 == 1 {
+                        break;
+                    } else if __try_jump_6 == 2 {
+                        continue;
+                    }
+                }
                 let mut character = self.character_of(user_id);
                 if character.is_none() {
                     continue;
                 }
-                let mut amount = std::cmp::max(-20, std::cmp::min(20, amount));
+                amount = std::cmp::max(-20, std::cmp::min(20, amount));
                 if kind.as_str() == Some("hp") {
                     character.as_mut().unwrap()["hp"] = serde_json::to_value(
                         &(std::cmp::max(
@@ -1522,7 +1699,34 @@ impl TrpgSession {
                         )),
                     )
                     .unwrap();
-                    applied.push(format!("{} の HP {}（{}/{}）", __str_of(&(character.clone().unwrap()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), todo!("UNIMPLEMENTED: f-string format spec `+d` on a value whose type is not statically known is unsupported"), __str_of(&(character.clone().unwrap()).get("hp").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hp"))).clone()), __str_of(&(character.clone().unwrap()).get("max_hp").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_hp"))).clone())));
+                    applied.push(format!(
+                        "{} の HP {}（{}/{}）",
+                        __str_of(
+                            &(character.clone().unwrap())
+                                .get("name")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "name")
+                                ))
+                                .clone()
+                        ),
+                        __xlate_pyformat_i64(amount, "+d"),
+                        __str_of(
+                            &(character.clone().unwrap())
+                                .get("hp")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hp")))
+                                .clone()
+                        ),
+                        __str_of(
+                            &(character.clone().unwrap())
+                                .get("max_hp")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "max_hp")
+                                ))
+                                .clone()
+                        )
+                    ));
                 } else if character.clone().unwrap().get("mental").is_some() {
                     character.as_mut().unwrap()["mental"] = serde_json::to_value(
                         &(std::cmp::max(
@@ -1545,10 +1749,99 @@ impl TrpgSession {
                         )),
                     )
                     .unwrap();
-                    applied.push(format!("{} の精神 {}（{}/{}）", __str_of(&(character.clone().unwrap()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), todo!("UNIMPLEMENTED: f-string format spec `+d` on a value whose type is not statically known is unsupported"), __str_of(&(character.clone().unwrap()).get("mental").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mental"))).clone()), __str_of(&(character.clone().unwrap()).get("max_mental").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_mental"))).clone())));
+                    applied.push(format!(
+                        "{} の精神 {}（{}/{}）",
+                        __str_of(
+                            &(character.clone().unwrap())
+                                .get("name")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "name")
+                                ))
+                                .clone()
+                        ),
+                        __xlate_pyformat_i64(amount, "+d"),
+                        __str_of(
+                            &(character.clone().unwrap())
+                                .get("mental")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "mental")
+                                ))
+                                .clone()
+                        ),
+                        __str_of(
+                            &(character.clone().unwrap())
+                                .get("max_mental")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "max_mental")
+                                ))
+                                .clone()
+                        )
+                    ));
                 }
             } else if kind.as_str() == Some("item") {
-                // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/trpg/session.py:139:16)
+                let mut user_id: i64 = 0i64;
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_13: Option<Vec<String>> = None;
+                    let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_11: u8 = 0;
+                    let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        || -> Option<Vec<String>> {
+                            user_id = (__get(&delta, "user_id") as i64);
+                            None
+                        },
+                    ));
+                    match __try_res_12 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_13 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                    let __h_res_15 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                                            {
+                                                __try_jump_11 = 2;
+                                                return None;
+                                            }
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_15 {
+                                        Ok(__hr) => {
+                                            __try_ret_13 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_14 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_14 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_14 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_14 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_13 {
+                        return __v;
+                    }
+                    if __try_jump_11 == 1 {
+                        break;
+                    } else if __try_jump_11 == 2 {
+                        continue;
+                    }
+                }
                 let mut character = self.character_of(user_id);
                 let mut item = __xlate_slice_str(
                     &__str_of(&{

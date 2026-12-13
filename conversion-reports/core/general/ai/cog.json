@@ -2,9 +2,9 @@
  "source": "core/general/ai/cog.py",
  "from": "python",
  "to": "rust",
- "total": 299,
- "full": 262,
- "partial": 24,
+ "total": 316,
+ "full": 279,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/general/ai/cog.py:13:0",
@@ -19,16 +19,10 @@
    "reason": "return type of `_reply_without_localization` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/ai/cog.py:112:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/ai/cog.py:117:23",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "src": "core/general/ai/cog.py:115:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `find` has no rule"
   },
   {
    "src": "core/general/ai/cog.py:166:0",

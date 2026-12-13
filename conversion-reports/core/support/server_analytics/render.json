@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1125,
- "full": 1013,
+ "full": 1015,
  "partial": 41,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/support/server_analytics/render.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fit_text, fmt_int"
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fit_text, fmt_int"
   },
   {
    "src": "core/support/server_analytics/render.py:35:0",
@@ -77,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `fit_text` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:126:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `board_safe_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_analytics/render.py:128:4",
@@ -323,12 +317,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.user_names` has unresolved symbol(s): fallback_name"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:290:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `board_safe_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_analytics/render.py:290:40",

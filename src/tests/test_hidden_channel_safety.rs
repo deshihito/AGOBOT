@@ -7681,7 +7681,10 @@ impl ServerLogDisplayTest {
         );
         hidden.guild = Some(serde_json::to_value(&(guild)).unwrap());
         (crate::core::support::server_assist::features::serverlog::on_guild_channel_create(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             hidden,
         ))
         .await;

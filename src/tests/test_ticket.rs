@@ -8076,7 +8076,9 @@ impl _FakeStore {
     }
 }
 
-// UNIMPLEMENTED: function `_settings` has unannotated parameter(s): raw (tests/test_ticket.py:32:0)
+pub fn _settings(raw: &Value) -> Value {
+    get_ticket_settings(_FakeStore::new(raw.clone()), 123)
+}
 
 pub struct IntListTests {
     pub __base: __XlateTestCase,
@@ -8126,10 +8128,16 @@ impl IntListTests {
     pub fn test_non_list_returns_empty(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (_int_list((), 25))
-                    .iter()
-                    .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
-                    .collect(),
+                (_int_list(
+                    {
+                        let _ = (());
+                        &serde_json::Value::Null
+                    },
+                    25,
+                ))
+                .iter()
+                .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -8137,7 +8145,7 @@ impl IntListTests {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (_int_list("123", 25))
+                (_int_list(&(serde_json::Value::String(("123").to_string())), 25))
                     .iter()
                     .map(|__pyv_3| __XlatePyVal::Int((*(__pyv_3)) as i128))
                     .collect(),
@@ -8276,7 +8284,7 @@ impl GetTicketSettingsTests {
         __errs
     }
     pub fn test_defaults_when_empty(&mut self) {
-        let mut s = _settings(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut s = _settings(&(serde_json::Value::Object(vec![].into_iter().collect())));
         __xlate_assert_false(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(s)),
@@ -8348,7 +8356,7 @@ impl GetTicketSettingsTests {
         );
     }
     pub fn test_non_dict_raw_falls_back_to_defaults(&mut self) {
-        let mut s = _settings("garbage");
+        let mut s = _settings(&(serde_json::Value::String(("garbage").to_string())));
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(s)),
@@ -8371,14 +8379,16 @@ impl GetTicketSettingsTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(_settings(serde_json::Value::Object(
-                        vec![(
-                            ("mode").to_string(),
-                            serde_json::to_value(&("bogus")).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))),
+                    &(_settings(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("mode").to_string(),
+                                serde_json::to_value(&("bogus")).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )),
                 ),
                 __XlatePyVal::Str(("mode").to_string()),
             ),
@@ -8389,14 +8399,16 @@ impl GetTicketSettingsTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(_settings(serde_json::Value::Object(
-                        vec![(
-                            ("mode").to_string(),
-                            serde_json::to_value(&("channel")).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))),
+                    &(_settings(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("mode").to_string(),
+                                serde_json::to_value(&("channel")).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )),
                 ),
                 __XlatePyVal::Str(("mode").to_string()),
             ),
@@ -8406,20 +8418,22 @@ impl GetTicketSettingsTests {
         );
     }
     pub fn test_invalid_ids_become_none(&mut self) {
-        let mut s = _settings(serde_json::Value::Object(
-            vec![
-                (
-                    ("panel_channel_id").to_string(),
-                    serde_json::to_value(&(-5)).unwrap(),
-                ),
-                (
-                    ("category_id").to_string(),
-                    serde_json::to_value(&("abc")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut s = _settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("panel_channel_id").to_string(),
+                        serde_json::to_value(&(-5)).unwrap(),
+                    ),
+                    (
+                        ("category_id").to_string(),
+                        serde_json::to_value(&("abc")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         {
             let __v = __xlate_py_subscript(
                 __xlate_py_from_json(&(s)),
@@ -8446,20 +8460,22 @@ impl GetTicketSettingsTests {
                 );
             }
         };
-        s = _settings(serde_json::Value::Object(
-            vec![
-                (
-                    ("panel_channel_id").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    ("category_id").to_string(),
-                    serde_json::to_value(&(42)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        s = _settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("panel_channel_id").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("category_id").to_string(),
+                        serde_json::to_value(&(42)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         {
             let __v = __xlate_py_subscript(
                 __xlate_py_from_json(&(s)),
@@ -8487,14 +8503,16 @@ impl GetTicketSettingsTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(_settings(serde_json::Value::Object(
-                        vec![(
-                            ("delete_after").to_string(),
-                            serde_json::to_value(&(12345)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))),
+                    &(_settings(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("delete_after").to_string(),
+                                serde_json::to_value(&(12345)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )),
                 ),
                 __XlatePyVal::Str(("delete_after").to_string()),
             ),
@@ -8516,14 +8534,16 @@ impl GetTicketSettingsTests {
             __xlate_assert_eq(
                 __xlate_py_subscript(
                     __xlate_py_from_json(
-                        &(_settings(serde_json::Value::Object(
-                            vec![(
-                                ("delete_after").to_string(),
-                                serde_json::to_value(&(opt)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))),
+                        &(_settings(
+                            &(serde_json::Value::Object(
+                                vec![(
+                                    ("delete_after").to_string(),
+                                    serde_json::to_value(&(opt)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            )),
+                        )),
                     ),
                     __XlatePyVal::Str(("delete_after").to_string()),
                 ),
@@ -8537,14 +8557,16 @@ impl GetTicketSettingsTests {
         {
             let __v = __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(_settings(serde_json::Value::Object(
-                        vec![(
-                            ("panel_message_id").to_string(),
-                            serde_json::to_value(&("999")).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))),
+                    &(_settings(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("panel_message_id").to_string(),
+                                serde_json::to_value(&("999")).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )),
                 ),
                 __XlatePyVal::Str(("panel_message_id").to_string()),
             );
@@ -8559,14 +8581,16 @@ impl GetTicketSettingsTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(_settings(serde_json::Value::Object(
-                        vec![(
-                            ("panel_message_id").to_string(),
-                            serde_json::to_value(&(999)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))),
+                    &(_settings(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("panel_message_id").to_string(),
+                                serde_json::to_value(&(999)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )),
                 ),
                 __XlatePyVal::Str(("panel_message_id").to_string()),
             ),
@@ -8625,20 +8649,22 @@ impl TicketEmbedTests {
         __errs
     }
     pub fn test_thread_mode_hides_category(&mut self) {
-        let mut s = _settings(serde_json::Value::Object(
-            vec![
-                (
-                    ("mode").to_string(),
-                    serde_json::to_value(&("thread")).unwrap(),
-                ),
-                (
-                    ("category_id").to_string(),
-                    serde_json::to_value(&(555)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut s = _settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("mode").to_string(),
+                        serde_json::to_value(&("thread")).unwrap(),
+                    ),
+                    (
+                        ("category_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut desc = _ticket_embed(&(s), { None }).description;
         __xlate_assert_in(
             __XlatePyVal::Str(("プライベートスレッド").to_string()),
@@ -8660,28 +8686,30 @@ impl TicketEmbedTests {
         );
     }
     pub fn test_channel_mode_shows_category_and_delete_label(&mut self) {
-        let mut s = _settings(serde_json::Value::Object(
-            vec![
-                (
-                    ("mode").to_string(),
-                    serde_json::to_value(&("channel")).unwrap(),
-                ),
-                (
-                    ("category_id").to_string(),
-                    serde_json::to_value(&(555)).unwrap(),
-                ),
-                (
-                    ("delete_after").to_string(),
-                    serde_json::to_value(&(86400)).unwrap(),
-                ),
-                (
-                    ("enabled").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut s = _settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("mode").to_string(),
+                        serde_json::to_value(&("channel")).unwrap(),
+                    ),
+                    (
+                        ("category_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    ),
+                    (
+                        ("delete_after").to_string(),
+                        serde_json::to_value(&(86400)).unwrap(),
+                    ),
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut desc = _ticket_embed(&(s), { None }).description;
         __xlate_assert_in(
             __XlatePyVal::Str(("専用チャンネル").to_string()),
@@ -8721,7 +8749,7 @@ impl TicketEmbedTests {
         );
     }
     pub fn test_notice_is_prepended(&mut self) {
-        let mut s = _settings(serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut s = _settings(&(serde_json::Value::Object(vec![].into_iter().collect())));
         __xlate_assert_true(
             __xlate_py_method(
                 match &(_ticket_embed(&(s), Some("更新しました".to_string())).description) {

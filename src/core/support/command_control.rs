@@ -490,13 +490,73 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
             if !(rule.is_object()) {
                 continue;
             }
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/command_control.py:94:12)
+            let mut count: i64 = 0i64;
+            let mut window: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<Value> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        count = (__get(&rule, "count") as i64);
+                        window = (__get(&rule, "window_seconds") as i64);
+                        None
+                    }));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        {
+                                            __try_jump_0 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
             if {
-                let __cmp_0 = count;
-                (1 <= __cmp_0) && (__cmp_0 <= RATE_MAX_COUNT)
+                let __cmp_5 = count;
+                (1 <= __cmp_5) && (__cmp_5 <= RATE_MAX_COUNT)
             } && {
-                let __cmp_1 = window;
-                (1 <= __cmp_1) && (__cmp_1 <= __data_RATE_MAX_WINDOW_SECONDS())
+                let __cmp_6 = window;
+                (1 <= __cmp_6) && (__cmp_6 <= __data_RATE_MAX_WINDOW_SECONDS())
             } {
                 rates.insert(
                     action_id.to_string(),

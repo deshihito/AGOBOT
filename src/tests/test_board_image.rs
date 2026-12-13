@@ -6508,7 +6508,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board (tests/test_board_image.py:15:0)
+pub use crate::core::game::hub::board_image::render_2048;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board (tests/test_board_image.py:15:0)
 
 // UNIMPLEMENTED: return type of `png_size` cannot be determined uniquely from its return statements (tests/test_board_image.py:21:0)
 
@@ -6817,13 +6818,15 @@ impl Render2048Test {
             vec![256, 512, 1024, 2048],
             vec![4096, 0, 2, 0],
         ];
-        let mut data = render_2048(board, 96, 10, 10);
+        let mut data = render_2048(Some(serde_json::to_value(&(board)).unwrap()), 96, 10, 10);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
             __XlatePyVal::Bytes((data).clone()),
-            __XlatePyVal::Bytes((render_2048(board, 96, 10, 10)).clone()),
+            __XlatePyVal::Bytes(
+                (render_2048(Some(serde_json::to_value(&(board)).unwrap()), 96, 10, 10)).clone(),
+            ),
             self.__base.long_message,
             None,
         );
@@ -6833,20 +6836,25 @@ impl Render2048Test {
             __xlate_py_method(
                 __XlatePyVal::Bytes(
                     (render_2048(
-                        (0..4)
-                            .collect::<Vec<i64>>()
-                            .iter()
-                            .map(|_| {
-                                let __seq = (vec![0]);
-                                let __n = (4).max(0) as usize;
-                                __seq
+                        Some(
+                            serde_json::to_value(
+                                &((0..4)
+                                    .collect::<Vec<i64>>()
                                     .iter()
-                                    .cloned()
-                                    .cycle()
-                                    .take(__seq.len() * __n)
-                                    .collect::<Vec<_>>()
-                            })
-                            .collect::<Vec<_>>(),
+                                    .map(|_| {
+                                        let __seq = (vec![0]);
+                                        let __n = (4).max(0) as usize;
+                                        __seq
+                                            .iter()
+                                            .cloned()
+                                            .cycle()
+                                            .take(__seq.len() * __n)
+                                            .collect::<Vec<_>>()
+                                    })
+                                    .collect::<Vec<_>>()),
+                            )
+                            .unwrap(),
+                        ),
                         96,
                         10,
                         10,

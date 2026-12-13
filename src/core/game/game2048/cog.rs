@@ -1332,7 +1332,8 @@ impl std::fmt::Display for __XlateInteraction {
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_cached (core/game/game2048/cog.py:20:0)
+pub use crate::core::game::hub::board_image::render_2048;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/game/game2048/cog.py:20:0)
 
 pub use crate::core::game::game2048::game2048::Game2048;
 

@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 398,
- "full": 357,
+ "full": 358,
  "partial": 8,
  "unsupported": [
-  {
-   "src": "core/general/miq/miq_ui.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `miq` has unresolved symbol(s): miq_resolve_format"
-  },
   {
    "src": "core/general/miq/miq_ui.py:23:8",
    "node": "Assign",

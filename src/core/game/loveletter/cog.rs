@@ -1266,7 +1266,8 @@ impl std::fmt::Display for __XlateInteraction {
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_loveletter_cards (core/game/loveletter/cog.py:18:0)
+pub use crate::core::game::hub::board_image::render_loveletter_cards;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/game/loveletter/cog.py:18:0)
 
 pub use crate::core::game::hub::game_v2::text_panel;
 pub use crate::core::game::hub::game_v2::GamePanelView;

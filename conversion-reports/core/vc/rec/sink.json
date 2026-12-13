@@ -58,7 +58,7 @@
    "src": "core/vc/rec/sink.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED"
   },
   {
    "src": "core/vc/rec/sink.py:32:0",

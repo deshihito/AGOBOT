@@ -3422,7 +3422,18 @@ pub const NAMESPACES: &[&str] = &[
     "worldbox_wars",
 ];
 
-// UNIMPLEMENTED: function dump_all: return type annotation has no Rust equivalent in v1 (tools/worldbox_backup.py:75:0)
+pub async fn dump_all() -> Value {
+    let mut out: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for ns in NAMESPACES.iter().copied() {
+        let mut store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut records = (store.load_all()).await;
+        out[ns] = serde_json::to_value(
+            &(serde_json::to_value(&(records)).unwrap_or(serde_json::Value::Null)),
+        )
+        .unwrap();
+    }
+    out
+}
 
 pub async fn restore_all(data: &Value, apply: bool) -> HashMap<String, i64> {
     let mut counts: HashMap<String, i64> = HashMap::new();

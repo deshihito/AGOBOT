@@ -8338,7 +8338,17 @@ impl TransientLogDeleteAfterTest {
             "send".to_string(),
             serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
         )]);
-        (Responder::new(source).send("ログ", (), (), (), false, false, false, 15)).await;
+        (Responder::new(source).send(
+            &(serde_json::Value::String(("ログ").to_string())),
+            (),
+            (),
+            (),
+            false,
+            false,
+            false,
+            15,
+        ))
+        .await;
         source.get_attr("send").assert_awaited_once_with();
     }
     pub async fn test_responder_passes_delete_after_to_followup(&mut self) {
@@ -8390,7 +8400,17 @@ impl TransientLogDeleteAfterTest {
             "send".to_string(),
             serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
         )]);
-        (Responder::new(source).send("通常", (), (), (), false, false, false, ())).await;
+        (Responder::new(source).send(
+            &(serde_json::Value::String(("通常").to_string())),
+            (),
+            (),
+            (),
+            false,
+            false,
+            false,
+            (),
+        ))
+        .await;
         source.get_attr("send").assert_awaited_once_with();
     }
 }

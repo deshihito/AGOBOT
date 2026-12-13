@@ -77,6 +77,8 @@
 
 use std::collections::HashMap;
 
+type Counter = Vec<(String, i64)>;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]

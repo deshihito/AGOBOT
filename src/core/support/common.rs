@@ -10,6 +10,19 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -134,6 +147,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -3577,7 +3682,108 @@ pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
 
 // UNIMPLEMENTED: function `_support_int` has unannotated parameter(s): value (core/support/common.py:293:0)
 
-// UNIMPLEMENTED: function `normalize_auth_questions` has unannotated parameter(s): value (core/support/common.py:299:0)
+pub fn normalize_auth_questions(value: &Value) -> Vec<Value> {
+    if !(value.is_array()) {
+        return Vec::<serde_json::Value>::new();
+    }
+    let mut result: Vec<Value> = Vec::<serde_json::Value>::new();
+    for item in __xlate_slice_vec(
+        &value.as_array().unwrap().clone(),
+        None,
+        Some(AUTH_MAX_QUESTIONS as i64),
+        None,
+    ) {
+        if !(item.is_object()) {
+            continue;
+        }
+        let mut label = __str_of(&{
+            let __v = (__get(&item, "label")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
+        if !(!(label).is_empty()) {
+            continue;
+        }
+        let mut placeholder = __str_of(&{
+            let __v = (__get(&item, "placeholder")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
+        let mut max_length = {
+            let __v = (_support_int(__get(&item, "max_length"))).clone();
+            if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
+                __v.unwrap()
+            } else {
+                200
+            }
+        };
+        max_length = std::cmp::max(1, std::cmp::min(1000, max_length));
+        let mut style_raw = __str_of(&{
+            let __v = (__get(&item, "style")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("short").to_string())
+            }
+        })
+        .trim()
+        .to_string()
+        .to_lowercase();
+        let mut style = if std::collections::HashSet::from([
+            "paragraph".to_string(),
+            "long".to_string(),
+            "長い".to_string(),
+        ])
+        .contains(&style_raw)
+        {
+            "paragraph"
+        } else {
+            "short"
+        };
+        let mut required = __get_or(&item, "required", serde_json::to_value(&(true)).unwrap());
+        if !(required.is_boolean()) {
+            required = serde_json::to_value(&(true)).unwrap();
+        }
+        result.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("label").to_string(),
+                    serde_json::to_value(&(__xlate_slice_str(&label, None, Some(45 as i64), None)))
+                        .unwrap(),
+                ),
+                (
+                    ("placeholder").to_string(),
+                    serde_json::to_value(
+                        &(__xlate_slice_str(&placeholder, None, Some(100 as i64), None)),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("max_length").to_string(),
+                    serde_json::to_value(&(max_length)).unwrap(),
+                ),
+                (
+                    ("style").to_string(),
+                    serde_json::to_value(&(style)).unwrap(),
+                ),
+                (("required").to_string(), (required).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    result
+}
 
 pub fn get_auth_settings(
     store: crate::core::support::guild_settings::GuildSettings,
@@ -3607,7 +3813,8 @@ pub fn get_auth_settings(
     let mut raw_questions = __get(&raw, "questions");
     let mut questions: Vec<Value> = Vec::new();
     if raw_questions.is_none() {
-        questions = normalize_auth_questions(AUTH_DEFAULT_QUESTIONS);
+        questions =
+            normalize_auth_questions(&(serde_json::to_value(&(AUTH_DEFAULT_QUESTIONS)).unwrap()));
     } else {
         questions = normalize_auth_questions(raw_questions);
     }

@@ -18,6 +18,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -44,6 +46,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
@@ -72,6 +79,17 @@ fn __floordiv(a: i64, b: i64) -> i64 {
         q - 1
     } else {
         q
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
     }
 }
 #[derive(Debug, Clone)]
@@ -193,6 +211,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
@@ -1300,11 +1326,74 @@ pub const TILE2048_COLORS: &[(i64, (i64, i64, i64))] = &[
 
 pub const TILE2048_SUPER: (i64, i64, i64) = (62, 58, 50);
 
-// UNIMPLEMENTED: function `render_2048` has unannotated parameter(s): board (core/game/hub/board_image.py:247:0)
+pub fn render_2048(board: Option<Value>, tile: i64, gap: i64, pad: i64) -> Vec<u8> {
+    let mut n = ((board).len() as i64);
+    let mut size = pad * 2 + n * tile + (n - 1) * gap;
+    let mut img = __XlateImage::new(
+        "RGB",
+        (size),
+        (size),
+        __XlatePilColor::Tuple(vec![(187), (173), (160)]),
+    );
+    let mut draw = __XlateImageDraw { img: (img).clone() };
+    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+    for r in 0..n {
+        for c in 0..n {
+            let mut v = (board[r as usize])
+                .get((c) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone();
+            let (mut x, mut y) = (pad + c * (tile + gap), pad + r * (tile + gap));
+            let mut color = TILE2048_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == v)
+                .map(|(_, __v)| *__v)
+                .unwrap_or(TILE2048_SUPER);
+            todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+            if __truthy(&(v)) {
+                let mut digits = ((__str_of(&v)).chars().count() as i64);
+                let mut font = _font(if digits <= 2 {
+                    44
+                } else {
+                    if digits == 3 {
+                        36
+                    } else {
+                        if digits == 4 {
+                            29
+                        } else {
+                            24
+                        }
+                    }
+                });
+                let mut fill = if v <= 4 {
+                    (119, 110, 101)
+                } else {
+                    (249, 246, 242)
+                };
+                _centered(
+                    draw,
+                    x + __floordiv(tile, 2),
+                    y + __floordiv(tile, 2),
+                    __str_of(&v),
+                    font,
+                    fill,
+                );
+            }
+        }
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
+    buf.getvalue()
+}
 
 // UNIMPLEMENTED: function `render_sudoku` has unannotated parameter(s): board, givens, selected (core/game/hub/board_image.py:271:0)
 
-// UNIMPLEMENTED: function `render_nonogram` has unannotated parameter(s): row_clues, col_clues, grid, selected (core/game/hub/board_image.py:319:0)
+// UNIMPLEMENTED: function `render_nonogram` has unannotated parameter(s): selected (core/game/hub/board_image.py:319:0)
 
 pub const WIRE_HIDDEN: (i64, i64, i64) = (96, 110, 130);
 
@@ -1390,7 +1479,17 @@ pub fn _card_stem(draw: __XlateImageDraw, cx: f64, cy: f64, size: f64, color: (i
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
 }
 
-// UNIMPLEMENTED: function `_draw_star` has unannotated parameter(s): cx, cy (core/game/hub/board_image.py:570:0)
+pub fn _draw_star(draw: __XlateImageDraw, cx: &Value, cy: &Value, r: f64, color: (i64, i64, i64)) {
+    // import math (mapped)
+    let mut pts = vec![];
+    for i in 0..10 {
+        let mut ang = __truediv(-std::f64::consts::PI, 2.0)
+            + __truediv((i as f64) * std::f64::consts::PI, 5.0);
+        let mut rad = if __pymod(i, 2) == 0 { r } else { r * 0.45 };
+        pts.push((cx + rad * (ang as f64).cos(), cy + rad * (ang as f64).sin()));
+    }
+    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+}
 
 // UNIMPLEMENTED: function `_card_corner` has unannotated parameter(s): spec (core/game/hub/board_image.py:581:0)
 
@@ -1584,7 +1683,63 @@ pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
 
 // UNIMPLEMENTED: function `render_hanafuda_hand` has unannotated parameter(s): cards, highlight (core/game/hub/board_image.py:1374:0)
 
-// UNIMPLEMENTED: function `render_hanafuda_rows` has unannotated parameter(s): rows (core/game/hub/board_image.py:1420:0)
+pub fn render_hanafuda_rows(
+    rows: Vec<Value>,
+    title: Option<String>,
+    card_w: i64,
+    max_width: i64,
+) -> Vec<u8> {
+    let (mut w, mut h) = hanafuda_size(card_w);
+    let mut label_h = 26;
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        32
+    } else {
+        0
+    };
+    let mut per_row = std::cmp::max(1, __floordiv(max_width - PAD * 2 + GAP, w + GAP));
+    let mut chunks = vec![];
+    let mut height = PAD + title_h + PAD;
+    for (label, cards) in rows {
+        cards = cards.into_iter().collect::<Vec<_>>();
+        let mut n_chunks = std::cmp::max(1, -(__floordiv(-((cards).len() as i64), per_row)));
+        chunks.push((label, cards, n_chunks));
+        height += label_h + n_chunks * h + (n_chunks - 1) * GAP + GAP;
+    }
+    height -= GAP;
+    let mut img = __XlateImage::new(
+        "RGB",
+        (std::cmp::max(max_width, 200)),
+        (std::cmp::max(height, 100)),
+        {
+            let __pilcol_3 = BG;
+            __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2])
+        },
+    );
+    let mut draw = __XlateImageDraw { img: (img).clone() };
+    if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    }
+    let mut label_font = _font(19);
+    let mut y = PAD + title_h;
+    for (label, cards, n_chunks) in chunks {
+        todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        y += label_h;
+        for ci in 0..n_chunks {
+            let mut x = PAD;
+            for cid in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
+                _paint_hanafuda(img, x, y, w, h, cid);
+                x += w + GAP;
+            }
+            y += h + GAP;
+        }
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
+    buf.getvalue()
+}
 
 // UNIMPLEMENTED: function `_fit_font` has unannotated parameter(s): text, max_w (core/game/hub/board_image.py:1468:0)
 
@@ -1597,17 +1752,114 @@ pub const CODENAMES_COLORS: &[(&str, (i64, i64, i64))] = &[
 
 pub const CODENAMES_FACE: (i64, i64, i64) = (238, 233, 218);
 
-// UNIMPLEMENTED: function `render_codenames_board` has unannotated parameter(s): words, cells (core/game/hub/board_image.py:1488:0)
+// UNIMPLEMENTED: function `render_codenames_board` has unannotated parameter(s): cells (core/game/hub/board_image.py:1488:0)
 
-// UNIMPLEMENTED: function `codenames_public_cells` has unannotated parameter(s): key (core/game/hub/board_image.py:1528:0)
+pub fn codenames_public_cells(
+    key: Option<Value>,
+    revealed: Vec<bool>,
+) -> Vec<(Option<Value>, bool)> {
+    (0..25)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| {
+            (
+                if __xlate_index(&revealed, (*i) as i64) {
+                    Some(key[(*i) as usize])
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                },
+                __xlate_index(&revealed, (*i) as i64),
+            )
+        })
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function `codenames_key_cells` has unannotated parameter(s): key (core/game/hub/board_image.py:1533:0)
+pub fn codenames_key_cells(key: Option<Value>, revealed: Vec<bool>) -> Vec<(Value, bool)> {
+    (0..25)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| (key[(*i) as usize], __xlate_index(&revealed, (*i) as i64)))
+        .collect::<Vec<_>>()
+}
 
 pub const BINGO_DRAWN: (i64, i64, i64) = (232, 126, 32);
 
 pub const BINGO_UNDRAWN: (i64, i64, i64) = (52, 56, 68);
 
-// UNIMPLEMENTED: function `render_bingo_board` has unannotated parameter(s): drawn (core/game/hub/board_image.py:1546:0)
+pub fn render_bingo_board(mut drawn: &Value, cell: i64) -> Vec<u8> {
+    drawn = {
+        let __v = (drawn);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|n| (n as i64))
+    .collect::<std::collections::HashSet<_>>();
+    let mut header_h = 34;
+    let mut width = PAD * 2 + 5 * cell + 4 * GAP;
+    let mut height = PAD * 2 + header_h + 15 * cell + 14 * GAP;
+    let mut img = __XlateImage::new("RGB", (width), (height), {
+        let __pilcol_4 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2])
+    });
+    let mut draw = __XlateImageDraw { img: (img).clone() };
+    let mut head_font = _font(24);
+    let mut num_font = _font(21);
+    for (col, letter) in "BINGO"
+        .chars()
+        .map(|__c| __c.to_string())
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let mut x = PAD + col * (cell + GAP);
+        _centered(
+            draw,
+            x + __floordiv(cell, 2),
+            PAD + __floordiv(header_h, 2),
+            letter,
+            head_font,
+            FG,
+        );
+        for row in 0..15 {
+            let mut n = col * 15 + row + 1;
+            let mut y = PAD + header_h + row * (cell + GAP);
+            let mut color: (i64, i64, i64) = (0i64, 0i64, 0i64);
+            if drawn.get(&n).is_some() {
+                todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+                color = (255, 255, 255);
+            } else {
+                todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+                color = (148, 154, 168);
+            }
+            _centered(
+                draw,
+                x + __floordiv(cell, 2),
+                y + __floordiv(cell, 2),
+                format!("{}", n),
+                num_font,
+                color,
+            );
+        }
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
+    buf.getvalue()
+}
 
 pub const BAR_BG: (i64, i64, i64) = (246, 247, 250);
 
@@ -1645,7 +1897,88 @@ pub const LOVELETTER_COLORS: &[(i64, (i64, i64, i64))] = &[
     (8, (210, 170, 60)),
 ];
 
-// UNIMPLEMENTED: function `render_loveletter_cards` has unannotated parameter(s): cards (core/game/hub/board_image.py:1706:0)
+pub fn render_loveletter_cards(mut cards: Vec<(Value, String)>, title: Option<String>) -> Vec<u8> {
+    cards = {
+        let __src: Vec<(i64, String)> = (cards
+            .iter()
+            .filter_map(|__comp_item| {
+                let (rank, name) = __comp_item.clone();
+                Some(((rank as i64), format!("{}", name)))
+            })
+            .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| {
+                let __t = (__x);
+                (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
+            })
+            .collect::<Vec<(Value, String)>>()
+    };
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        34
+    } else {
+        0
+    };
+    let mut width = PAD * 2
+        + ((cards).len() as i64) * LOVELETTER_W
+        + std::cmp::max(0, ((cards).len() as i64) - 1) * GAP;
+    let mut height = PAD * 2 + title_h + LOVELETTER_H;
+    let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+    let mut draw = __XlateImageDraw { img: (img).clone() };
+    let mut y = PAD;
+    if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        y += title_h;
+    }
+    let mut rank_font = _font(52);
+    for (i, (rank, name)) in cards
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let mut x = PAD + i * (LOVELETTER_W + GAP);
+        let mut color = LOVELETTER_COLORS
+            .iter()
+            .find(|(__k, _)| *__k == rank)
+            .map(|(_, __v)| *__v)
+            .unwrap_or((100, 104, 118));
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rectangle is unsupported (box shape not proven)");
+        _centered(
+            draw,
+            x + __floordiv(LOVELETTER_W, 2),
+            y + 22,
+            format!("{}", rank),
+            _font(26),
+            (255, 255, 255),
+        );
+        _centered(
+            draw,
+            x + __floordiv(LOVELETTER_W, 2),
+            y + 96,
+            format!("{}", rank),
+            rank_font,
+            color,
+        );
+        let mut font = _fit_font(draw, name, LOVELETTER_W - 12, 24, 10);
+        _centered(
+            draw,
+            x + __floordiv(LOVELETTER_W, 2),
+            y + 148,
+            name,
+            font,
+            (43, 45, 56),
+        );
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
+    buf.getvalue()
+}
 
 pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
     let mut disc = 46;
@@ -1680,8 +2013,8 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
         (std::cmp::min(width, 1024)),
         (std::cmp::max(height, 80)),
         {
-            let __pilcol_3 = BG;
-            __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2])
+            let __pilcol_5 = BG;
+            __XlatePilColor::Tuple(vec![__pilcol_5.0, __pilcol_5.1, __pilcol_5.2])
         },
     );
     let mut draw = __XlateImageDraw { img: (img).clone() };
@@ -1721,8 +2054,8 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
                 _draw_star(
                     draw,
-                    x + __floordiv(disc, 2),
-                    cy,
+                    &(serde_json::to_value(&(x + __floordiv(disc, 2))).unwrap()),
+                    &(serde_json::to_value(&(cy)).unwrap()),
                     (disc as f64) * 0.3,
                     (120, 84, 8),
                 );

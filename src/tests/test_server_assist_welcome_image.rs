@@ -7364,7 +7364,14 @@ impl WelcomeImageSettingsTest {
             ),
             ("replace".to_string(), serde_json::Value::Null),
         ]);
-        (crate::core::support::server_assist::features::welcome::on_member_join((), member)).await;
+        (crate::core::support::server_assist::features::welcome::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         (guild.channel.send).assert_awaited_once();
         let mut kwargs = ((guild.channel.send).await_args()).kwargs_pyval();
         __xlate_assert_in(
@@ -7421,7 +7428,10 @@ impl WelcomeImageSettingsTest {
         .await;
         let mut guild = FakeGuild::new(1);
         (crate::core::support::server_assist::features::welcome::on_member_join(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMember::new(guild, false),
         ))
         .await;
@@ -8333,7 +8343,10 @@ impl WelcomeSendLoggingTest {
         );
         let __ut_res_10 = __xlate_catch_future(async {
             (crate::core::support::server_assist::features::welcome::on_member_join(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 FakeMember::new(guild, false),
             ))
             .await;
@@ -8403,7 +8416,10 @@ impl WelcomeSendLoggingTest {
         );
         let __ut_res_15 = __xlate_catch_future(async {
             (crate::core::support::server_assist::features::welcome::on_member_join(
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 FakeMember::new(guild, false),
             ))
             .await;

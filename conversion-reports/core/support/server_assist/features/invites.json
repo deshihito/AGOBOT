@@ -33,8 +33,8 @@
   {
    "src": "core/support/server_assist/features/invites.py:60:8",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (invites) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/invites.py:69:11",

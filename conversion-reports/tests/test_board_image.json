@@ -10,7 +10,7 @@
    "src": "tests/test_board_image.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board"
   },
   {
    "src": "tests/test_board_image.py:21:0",

@@ -3399,7 +3399,19 @@ impl _Worker {
     }
 }
 
-// UNIMPLEMENTED: function _make_worker: return type annotation has no Rust equivalent in v1 (tests/test_periodic_api_error_logging.py:51:0)
+pub fn _make_worker(reconcile_error: BaseException) -> _Worker {
+    let mut worker = _Worker::new();
+    worker._sync_ntp_if_due = __XlateMock::new("AsyncMock");
+    worker._reconcile = {
+        let __mock = __XlateMock::new("AsyncMock");
+        {
+            let _ = &(reconcile_error);
+        }
+        __mock
+    };
+    worker._log_clock_if_due = __XlateMock::new("Mock");
+    worker
+}
 
 pub struct ReminderWorkerLoggingTests {
     pub __base: __XlateTestCase,

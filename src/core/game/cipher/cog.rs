@@ -3534,10 +3534,11 @@ impl std::fmt::Display for __XlateInteraction {
 
 // project import `core.game.hub` resolved via crate::
 
+pub use crate::core::game::cipher::cipher::code_label;
 pub use crate::core::game::cipher::cipher::CipherGame;
 pub use crate::core::game::cipher::cipher::MAX_ROUNDS;
 pub use crate::core::game::cipher::cipher::WORDS;
-// UNIMPLEMENTED: project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES, code_label (core/game/cipher/cog.py:17:0)
+// UNIMPLEMENTED: project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES (core/game/cipher/cog.py:17:0)
 
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
@@ -3789,7 +3790,13 @@ impl CodeSelectView {
         let mut options = ALL_CODES
             .iter()
             .map(|c| {
-                __XlateSelectOption::new(code_label((*c)), code_label((*c)), None, None, false)
+                __XlateSelectOption::new(
+                    code_label(serde_json::to_value(&(*c)).unwrap()),
+                    code_label(serde_json::to_value(&(*c)).unwrap()),
+                    None,
+                    None,
+                    false,
+                )
             })
             .collect::<Vec<_>>();
         let mut select = {

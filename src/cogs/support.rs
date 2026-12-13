@@ -883,6 +883,8 @@ pub use crate::core::support::server_assist::discover_features;
 pub use crate::core::support::server_assist::has_manage_permission;
 
 pub use crate::core::support::server_setup::cog::build_welcome_view;
+pub use crate::core::support::server_setup::cog::can_post;
+pub use crate::core::support::server_setup::cog::can_post_v2;
 pub use crate::core::support::server_setup::cog::format_onboarding_report;
 pub use crate::core::support::server_setup::cog::format_permission_report;
 pub use crate::core::support::server_setup::cog::has_missing_permissions;
@@ -894,7 +896,7 @@ pub use crate::core::support::server_setup::cog::ONBOARDING_SECTION;
 pub use crate::core::support::server_setup::cog::SITE_URL;
 pub use crate::core::support::server_setup::cog::SUPPORT_SERVER_URL;
 pub use crate::core::support::server_setup::cog::WELCOME_VERSION;
-// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, _missing, check_permissions, check_onboarding_permissions (cogs/support.py:234:0)
+// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): pick_welcome_channel, pick_welcome_channel_v2, _missing, check_permissions, check_onboarding_permissions (cogs/support.py:234:0)
 
 pub use crate::core::support::stat::cog::SystemInfoCog;
 

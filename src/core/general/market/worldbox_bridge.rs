@@ -1791,10 +1791,50 @@ impl WorldBoxMarketBridge {
                 .as_str()
                 != Some(key.as_str())
         {
-            (self._kv.set(
-                key,
-                todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
-            ))
+            (self._kv.set(key, {
+                let mut __dict_4 = serde_json::Map::new();
+                match &(raw) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_4.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_4.insert(
+                    ("status").to_string(),
+                    serde_json::to_value(&("failed")).unwrap(),
+                );
+                __dict_4.insert(
+                    ("error").to_string(),
+                    serde_json::to_value(&("取引の形式が正しくありません。")).unwrap(),
+                );
+                __dict_4.insert(
+                    ("appliedAt").to_string(),
+                    serde_json::to_value(&(_now_ms())).unwrap(),
+                );
+                serde_json::Value::Object(__dict_4)
+            }))
             .await;
             return true;
         }
@@ -1802,10 +1842,50 @@ impl WorldBoxMarketBridge {
             .iter()
             .map(|__b| format!("{:02x}", __b))
             .collect::<String>();
-        (self._kv.set(
-            key,
-            todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
-        ))
+        (self._kv.set(key, {
+            let mut __dict_5 = serde_json::Map::new();
+            match &(raw) {
+                serde_json::Value::Object(__dm) => {
+                    for (__dk, __dv) in __dm {
+                        __dict_5.insert(__dk.clone(), __dv.clone());
+                    }
+                }
+                __other => {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "'{}' object is not a mapping",
+                            match __other {
+                                serde_json::Value::Null => "NoneType",
+                                serde_json::Value::Bool(_) => "bool",
+                                serde_json::Value::Number(__n) =>
+                                    if __n.is_i64() || __n.is_u64() {
+                                        "int"
+                                    } else {
+                                        "float"
+                                    },
+                                serde_json::Value::String(_) => "str",
+                                serde_json::Value::Array(_) => "list",
+                                serde_json::Value::Object(_) => "dict",
+                            }
+                        ),
+                    );
+                }
+            }
+            __dict_5.insert(
+                ("status").to_string(),
+                serde_json::to_value(&("processing")).unwrap(),
+            );
+            __dict_5.insert(
+                ("claim").to_string(),
+                serde_json::to_value(&(claim)).unwrap(),
+            );
+            __dict_5.insert(
+                ("processingAt").to_string(),
+                serde_json::to_value(&(_now_ms())).unwrap(),
+            );
+            serde_json::Value::Object(__dict_5)
+        }))
         .await;
         let mut current = (self._kv.load_one(key)).await;
         if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
@@ -1820,9 +1900,101 @@ impl WorldBoxMarketBridge {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/general/market/worldbox_bridge.py:201:8)
         let mut record: Value = serde_json::Value::Null;
         if result.get("ok") {
-            record = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+            record = {
+                let mut __dict_6 = serde_json::Map::new();
+                match &(raw) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_6.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_6.insert(
+                    ("status").to_string(),
+                    serde_json::to_value(&("done")).unwrap(),
+                );
+                __dict_6.insert(
+                    ("result").to_string(),
+                    serde_json::to_value(&(result)).unwrap(),
+                );
+                __dict_6.insert(
+                    ("appliedAt").to_string(),
+                    serde_json::to_value(&(_now_ms())).unwrap(),
+                );
+                serde_json::Value::Object(__dict_6)
+            };
         } else {
-            record = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+            record = {
+                let mut __dict_7 = serde_json::Map::new();
+                match &(raw) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_7.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_7.insert(
+                    ("status").to_string(),
+                    serde_json::to_value(&("failed")).unwrap(),
+                );
+                __dict_7.insert(
+                    ("error").to_string(),
+                    serde_json::to_value(
+                        &(format!(
+                            "{}",
+                            result.get("error") || !("取引できませんでした。").is_empty()
+                        )),
+                    )
+                    .unwrap(),
+                );
+                __dict_7.insert(
+                    ("appliedAt").to_string(),
+                    serde_json::to_value(&(_now_ms())).unwrap(),
+                );
+                serde_json::Value::Object(__dict_7)
+            };
         }
         (self._kv.set(key, record)).await;
         true

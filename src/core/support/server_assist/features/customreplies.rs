@@ -4484,7 +4484,15 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     let mut min_role_id = __get(&current, "min_role_id");
-    if min_role_id.is_some() && !(_has_min_role(author, min_role_id)) {
+    if min_role_id.is_some()
+        && !(_has_min_role(
+            {
+                let _ = (author);
+                &serde_json::Value::Null
+            },
+            min_role_id,
+        ))
+    {
         return;
     }
     let mut reply = match_reply(
@@ -4539,10 +4547,27 @@ pub async fn on_message(cog: &Value, message: &Value) {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "response")))
                 .clone()),
         )),
-        author,
-        guild,
+        {
+            let _ = (author);
+            &serde_json::Value::Null
+        },
+        {
+            let _ = (guild);
+            &serde_json::Value::Null
+        },
     );
-    (_grant_role(guild, author, __get(&reply.clone().unwrap(), "role_id"))).await;
+    (_grant_role(
+        {
+            let _ = (guild);
+            &serde_json::Value::Null
+        },
+        {
+            let _ = (author);
+            &serde_json::Value::Null
+        },
+        __get(&reply.clone().unwrap(), "role_id"),
+    ))
+    .await;
     (_add_reaction(message, __get(&reply.clone().unwrap(), "reaction"))).await;
     {
         __xlate_install_exc_hook();

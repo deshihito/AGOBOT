@@ -2,9 +2,9 @@
  "source": "core/leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 342,
- "full": 304,
- "partial": 6,
+ "total": 364,
+ "full": 325,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/leaderboard_image.py:24:0",
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL Image.getextrema is unsupported (no proven rule)"
-  },
-  {
-   "src": "core/leaderboard_image.py:98:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `board_safe_name` has unannotated parameter(s): name"
   },
   {
    "src": "core/leaderboard_image.py:111:0",
@@ -235,6 +229,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_BOARD_FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/leaderboard_image.py:98:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `board_safe_name` inferred from same-module call sites/defaults: name: Option<String>"
+  },
+  {
+   "src": "core/leaderboard_image.py:105:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3496,
- "full": 3252,
- "partial": 118,
+ "total": 3760,
+ "full": 3506,
+ "partial": 126,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:45:0",
@@ -43,10 +43,10 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:391:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/support/server_assist/features/luna_ai.py:392:12",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:481:8",
@@ -577,46 +577,64 @@
    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1413:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_record_turn` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1428:29",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1426:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_flush_appends` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1428:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1432:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_touch_idle_timer` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1434:24",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1437:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_idle_integration` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1438:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1458:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_worker` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1459:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1504:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_integrate_memory` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1514:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `ai_deepai_code.DeepAICodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1548:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_seed_if_needed` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1530:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1531:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1537:65",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1559:8",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1630:4",
@@ -637,10 +655,10 @@
    "reason": "method `delete` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1671:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_generate_and_send` has unannotated parameter(s): runtime"
+   "src": "core/support/server_assist/features/luna_ai.py:1673:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1785:8",
@@ -755,12 +773,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `reopen` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1353:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_runtimes` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -889,6 +901,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:400:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:404:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:458:12",
@@ -1155,10 +1179,16 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1363:14",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
+   "src": "core/support/server_assist/features/luna_ai.py:1353:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1353:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1368:4",
@@ -1177,6 +1207,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1562:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1564:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": ":0:0",

@@ -10,7 +10,7 @@
    "src": "core/game/loveletter/cog.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_loveletter_cards"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
    "src": "core/game/loveletter/cog.py:19:0",

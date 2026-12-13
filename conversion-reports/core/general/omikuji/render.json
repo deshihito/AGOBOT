@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/render.py",
  "from": "python",
  "to": "rust",
- "total": 550,
- "full": 504,
- "partial": 23,
+ "total": 631,
+ "full": 587,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/general/omikuji/render.py:22:0",
@@ -28,7 +28,7 @@
    "src": "core/general/omikuji/render.py:124:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_vertical` has unannotated parameter(s): font, fill"
+   "reason": "function `_draw_vertical` has unannotated parameter(s): font"
   },
   {
    "src": "core/general/omikuji/render.py:156:4",
@@ -137,12 +137,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save` has no rule"
-  },
-  {
-   "src": "core/general/omikuji/render.py:62:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_THEMES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -191,12 +185,6 @@
   {
    "src": "core/general/omikuji/render.py:178:0",
    "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_draw_base` inferred from same-module call sites/defaults: theme: _Theme"
-  },
-  {
-   "src": "core/general/omikuji/render.py:178:0",
-   "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_draw_base` inferred as `__XlateImage`"
   },
@@ -217,12 +205,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/omikuji/render.py:218:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_accent_layer` inferred from same-module call sites/defaults: theme: _Theme"
   },
   {
    "src": "core/general/omikuji/render.py:218:0",
@@ -277,6 +259,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/omikuji/render.py:62:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

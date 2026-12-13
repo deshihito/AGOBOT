@@ -2,9 +2,9 @@
  "source": "core/general/exp/levelup.py",
  "from": "python",
  "to": "rust",
- "total": 903,
- "full": 823,
- "partial": 18,
+ "total": 917,
+ "full": 835,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/general/exp/levelup.py:6:0",
@@ -19,10 +19,10 @@
    "reason": "function `get_levelup_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/general/exp/levelup.py:110:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/general/exp/levelup.py:111:16",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/exp/levelup.py:129:4",
@@ -31,10 +31,10 @@
    "reason": "global variable has no statically known type/initial value"
   },
   {
-   "src": "core/general/exp/levelup.py:138:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/general/exp/levelup.py:139:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/exp/levelup.py:151:0",
@@ -411,6 +411,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/exp/levelup.py:113:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/exp/levelup.py:132:4",
    "node": "Import",
    "rule": "py-pil",
@@ -421,6 +427,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/levelup.py:141:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/exp/levelup.py:203:4",

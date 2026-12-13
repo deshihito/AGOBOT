@@ -2,8 +2,8 @@
  "source": "core/vc/vc_feature_restore.py",
  "from": "python",
  "to": "rust",
- "total": 190,
- "full": 169,
+ "total": 199,
+ "full": 179,
  "partial": 15,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:98:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/vc/vc_feature_restore.py:115:0",

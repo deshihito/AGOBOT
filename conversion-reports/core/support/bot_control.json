@@ -2,8 +2,8 @@
  "source": "core/support/bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 175,
- "full": 163,
+ "total": 184,
+ "full": 174,
  "partial": 7,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/bot_control.py:57:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/support/bot_control.py:77:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/bot_control.py:93:0",

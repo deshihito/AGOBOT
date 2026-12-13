@@ -9304,7 +9304,7 @@ impl AllCommandsTest {
                 continue;
             }
             let mut module = __xlate_slice_str(&name, None, Some(-3 as i64), None);
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tests/test_all_commands.py:471:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (optional) escape into enclosing scope (tests/test_all_commands.py:471:12)
         }
         *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({
             let _ =
@@ -9416,7 +9416,7 @@ impl AllCommandsTest {
                 "-",
                 __xlate_py_set_of(
                     match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) {
-                        Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
+                        Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                         None => __XlatePyVal::Null,
                     },
                 ),
@@ -9470,7 +9470,7 @@ impl AllCommandsTest {
                 .collect::<std::collections::HashSet<_>>()
                     - loaded_or_optional)
                     .iter()
-                    .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
+                    .map(|__pyv_22| __xlate_py_from_json((__pyv_22)))
                     .collect(),
             )),
             __XlatePyVal::List(vec![]),
@@ -9483,7 +9483,7 @@ impl AllCommandsTest {
                 __xlate_py_set_of(__xlate_py_from_json(&(PREFIX_ARGUMENTS))),
                 __xlate_py_set_of(
                     match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) {
-                        Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
+                        Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
                         None => __XlatePyVal::Null,
                     },
                 ),

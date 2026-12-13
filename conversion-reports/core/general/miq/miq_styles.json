@@ -760,7 +760,7 @@
    "src": "core/general/miq/miq_styles.py:466:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_star4` has unannotated parameter(s): draw, cx, cy, fill"
+   "reason": "function `_miq_star4` has unannotated parameter(s): draw, cx, cy"
   },
   {
    "src": "core/general/miq/miq_styles.py:478:0",
@@ -772,7 +772,7 @@
    "src": "core/general/miq/miq_styles.py:488:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_heart` has unannotated parameter(s): draw, cx, cy, size, fill"
+   "reason": "function `_miq_heart` has unannotated parameter(s): draw, cx, cy"
   },
   {
    "src": "core/general/miq/miq_styles.py:498:0",

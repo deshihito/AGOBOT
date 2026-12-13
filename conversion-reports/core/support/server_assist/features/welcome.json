@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 1057,
- "full": 975,
+ "total": 1060,
+ "full": 978,
  "partial": 34,
  "unsupported": [
   {
@@ -37,10 +37,10 @@
    "reason": "global variable has no statically known type/initial value"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:114:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "src": "core/support/server_assist/features/welcome.py:115:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:134:0",

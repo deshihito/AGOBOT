@@ -9088,7 +9088,14 @@ impl ServerAssistSettingsTest {
         .await;
         let mut guild = FakeGuild::new(1);
         let mut member = FakeMember::new(guild, false);
-        (crate::core::support::server_assist::features::welcome::on_member_join((), member)).await;
+        (crate::core::support::server_assist::features::welcome::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         (guild.channel.send).assert_awaited_once();
         let mut kwargs = ((guild.channel.send).await_args()).kwargs_pyval();
         let mut embed =
@@ -9143,7 +9150,10 @@ impl ServerAssistSettingsTest {
         .await;
         let mut guild = FakeGuild::new(1);
         (crate::core::support::server_assist::features::welcome::on_member_join(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMember::new(guild, false),
         ))
         .await;
@@ -9167,7 +9177,10 @@ impl ServerAssistSettingsTest {
         .await;
         let mut guild = FakeGuild::new(1);
         (crate::core::support::server_assist::features::welcome::on_member_join(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMember::new(guild, true),
         ))
         .await;
@@ -9199,7 +9212,10 @@ impl ServerAssistSettingsTest {
         .await;
         let mut guild = FakeGuild::new(1);
         (crate::core::support::server_assist::features::welcome::on_member_remove(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMember::new(guild, false),
         ))
         .await;

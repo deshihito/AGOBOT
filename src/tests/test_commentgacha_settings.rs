@@ -8224,7 +8224,10 @@ impl NormalizeTest {
     pub fn test_defaults(&mut self) {
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(crate::core::general::commentgacha::settings::normalize_settings(())),
+                &(crate::core::general::commentgacha::settings::normalize_settings({
+                    let _ = (());
+                    &serde_json::Value::Null
+                })),
             ),
             __XlatePyVal::Dict(vec![
                 (
@@ -8254,7 +8257,10 @@ impl NormalizeTest {
                 )),
             ),
             __xlate_py_from_json(
-                &(crate::core::general::commentgacha::settings::normalize_settings(())),
+                &(crate::core::general::commentgacha::settings::normalize_settings({
+                    let _ = (());
+                    &serde_json::Value::Null
+                })),
             ),
             self.__base.long_message,
             None,
@@ -8806,7 +8812,10 @@ pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
 // UNIMPLEMENTED: class FakeMessage: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:191:0)
 
 pub fn settings_dict(overrides: HashMap<String, Value>) -> Value {
-    let mut base = crate::core::general::commentgacha::settings::normalize_settings(());
+    let mut base = crate::core::general::commentgacha::settings::normalize_settings({
+        let _ = (());
+        &serde_json::Value::Null
+    });
     {
         let __src = serde_json::to_value(&(overrides)).unwrap();
         if let Some(__o) = __src.as_object() {

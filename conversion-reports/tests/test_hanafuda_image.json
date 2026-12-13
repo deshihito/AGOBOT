@@ -16,7 +16,7 @@
    "src": "tests/test_hanafuda_image.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda, render_hanafuda_hand, render_hanafuda_rows"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda, render_hanafuda_hand"
   },
   {
    "src": "tests/test_hanafuda_image.py:21:0",

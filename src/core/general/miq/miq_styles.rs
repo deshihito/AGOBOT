@@ -4006,11 +4006,11 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
 
 // UNIMPLEMENTED: return type of `_miq_rounded_avatar` cannot be determined uniquely from its return statements (core/general/miq/miq_styles.py:455:0)
 
-// UNIMPLEMENTED: function `_miq_star4` has unannotated parameter(s): draw, cx, cy, fill (core/general/miq/miq_styles.py:466:0)
+// UNIMPLEMENTED: function `_miq_star4` has unannotated parameter(s): draw, cx, cy (core/general/miq/miq_styles.py:466:0)
 
 // UNIMPLEMENTED: function `_miq_star5` has unannotated parameter(s): draw, cx, cy (core/general/miq/miq_styles.py:478:0)
 
-// UNIMPLEMENTED: function `_miq_heart` has unannotated parameter(s): draw, cx, cy, size, fill (core/general/miq/miq_styles.py:488:0)
+// UNIMPLEMENTED: function `_miq_heart` has unannotated parameter(s): draw, cx, cy (core/general/miq/miq_styles.py:488:0)
 
 // UNIMPLEMENTED: function `_miq_glow_lines` has unannotated parameter(s): img, lines, x, y, lh, font, core, glow (core/general/miq/miq_styles.py:498:0)
 
@@ -4478,7 +4478,17 @@ pub fn render_miq_tate_png(
     let mut disp_name = _miq_truncate_units(d, shown_name, font_path, 27, 300, true);
     let mut nw = _miq_units_width(d, disp_name, font_path, 27);
     _miq_draw_name_units(img, d, 62, 408, disp_name, 27, font_path, ink, "la", 0);
-    _miq_heart(d, 62.0 + nw + 22.0, 424, 16, (196, 80, 90));
+    _miq_heart(
+        d,
+        62.0 + nw + 22.0,
+        424,
+        serde_json::to_value(&(16)).unwrap(),
+        (
+            serde_json::to_value(&(196)).unwrap(),
+            serde_json::to_value(&(80)).unwrap(),
+            serde_json::to_value(&(90)).unwrap(),
+        ),
+    );
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
             img,
@@ -4505,8 +4515,12 @@ pub fn render_miq_tate_png(
             __xlate_index(&stamp, 1 as i64) + __xlate_index(&stamp, 3 as i64),
             2,
         ) + 2,
-        40,
-        (255, 255, 255),
+        serde_json::to_value(&(40)).unwrap(),
+        (
+            serde_json::to_value(&(255)).unwrap(),
+            serde_json::to_value(&(255)).unwrap(),
+            serde_json::to_value(&(255)).unwrap(),
+        ),
     );
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     let (mut body_top, mut body_h) = (84, 500);

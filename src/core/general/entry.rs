@@ -1395,10 +1395,11 @@ pub use crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
 pub use crate::core::general::miq::miq_styles::_miq_circle_avatar;
 pub use crate::core::general::miq::miq_styles::_miq_date_str;
 pub use crate::core::general::miq::miq_styles::_miq_hash_int;
+pub use crate::core::general::miq::miq_styles::_miq_heart;
 pub use crate::core::general::miq::miq_styles::_miq_rng;
 pub use crate::core::general::miq::miq_styles::_miq_rounded_avatar;
 pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
-// UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_draw_vertical, _miq_fit_vertical, _miq_heart, _miq_star4, _miq_star5, _miq_vertical_columns (core/general/entry.py:73:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_draw_vertical, _miq_fit_vertical, _miq_star4, _miq_star5, _miq_vertical_columns (core/general/entry.py:73:0)
 
 pub use crate::core::general::miq::miq_cards::_miq_pick_card_rarity;
 pub use crate::core::general::miq::miq_cards::_miq_pick_ticket_palette;

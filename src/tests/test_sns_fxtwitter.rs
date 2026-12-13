@@ -5924,12 +5924,12 @@ pub fn _status(
     author: &Value,
     text: String,
     ts: Option<i64>,
-    reposted_by: Option<Value>,
-    replying_to: Option<Value>,
-    quote: Option<Value>,
+    reposted_by: &Value,
+    replying_to: &Value,
+    quote: &Value,
     created_at: String,
-    metrics: Option<Value>,
-    media: Option<Value>,
+    metrics: &Value,
+    media: &Value,
 ) -> Value {
     let mut row = serde_json::Value::Object(
         vec![
@@ -5966,14 +5966,8 @@ pub fn _status(
                 serde_json::to_value(&(created_at)).unwrap(),
             ),
             (("author").to_string(), (author).clone()),
-            (
-                ("reposted_by").to_string(),
-                serde_json::to_value(&(reposted_by)).unwrap(),
-            ),
-            (
-                ("replying_to").to_string(),
-                serde_json::to_value(&(replying_to)).unwrap(),
-            ),
+            (("reposted_by").to_string(), (reposted_by).clone()),
+            (("replying_to").to_string(), (replying_to).clone()),
         ]
         .into_iter()
         .collect(),
@@ -5982,11 +5976,11 @@ pub fn _status(
         row["created_timestamp"] = serde_json::to_value(&(ts.unwrap())).unwrap();
     }
     if quote.is_some() {
-        row["quote"] = serde_json::to_value(&(quote.clone().unwrap())).unwrap();
+        row["quote"] = serde_json::to_value(&(quote)).unwrap();
     }
     if metrics.is_some() {
         {
-            let __src = metrics.clone().unwrap();
+            let __src = (metrics).clone();
             if let Some(__o) = __src.as_object() {
                 for (__k, __v) in __o {
                     (row)
@@ -5998,7 +5992,7 @@ pub fn _status(
         };
     }
     if media.is_some() {
-        row["media"] = serde_json::to_value(&(media.clone().unwrap())).unwrap();
+        row["media"] = serde_json::to_value(&(media)).unwrap();
     }
     row
 }
@@ -6223,12 +6217,27 @@ impl ParseFxStatusesTest {
                             )),
                             "hello".to_string(),
                             Some(1794030109),
-                            { None },
-                            { None },
-                            { None },
+                            {
+                                let _ = (());
+                                &serde_json::Value::Null
+                            },
+                            {
+                                let _ = (());
+                                &serde_json::Value::Null
+                            },
+                            {
+                                let _ = (());
+                                &serde_json::Value::Null
+                            },
                             ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                            { None },
-                            { None },
+                            {
+                                let _ = (());
+                                &serde_json::Value::Null
+                            },
+                            {
+                                let _ = (());
+                                &serde_json::Value::Null
+                            },
                         )]),
                     )
                     .unwrap(),
@@ -7911,14 +7920,23 @@ pub fn main() {
                         &(vec![
                             _status(
                                 3001,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 ("with photos").to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("views").to_string(),
@@ -7936,7 +7954,7 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 )),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("all").to_string(),
@@ -7965,14 +7983,23 @@ pub fn main() {
                             ),
                             _status(
                                 3002,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 ("with video").to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("views").to_string(),
@@ -7990,7 +8017,7 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 )),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("all").to_string(),
@@ -8013,14 +8040,23 @@ pub fn main() {
                             ),
                             _status(
                                 3003,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 ("with gif").to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("views").to_string(),
@@ -8038,7 +8074,7 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 )),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![(
                                         ("all").to_string(),
                                         serde_json::to_value(
@@ -8052,12 +8088,18 @@ pub fn main() {
                             ),
                             _status(
                                 3004,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "quoting".to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                Some(serde_json::Value::Object(
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("id").to_string(),
@@ -8088,7 +8130,7 @@ pub fn main() {
                                     .collect(),
                                 )),
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("views").to_string(),
@@ -8106,30 +8148,54 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 )),
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                             _status(
                                 3005,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "plain".to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                Some(serde_json::Value::Object(vec![].into_iter().collect())),
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                &(serde_json::Value::Object(vec![].into_iter().collect())),
                             ),
                             _status(
                                 3006,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "weird".to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("views").to_string(),
@@ -8147,7 +8213,7 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 )),
-                                Some(serde_json::Value::Object(
+                                &(serde_json::Value::Object(
                                     vec![(
                                         ("all").to_string(),
                                         serde_json::to_value(
@@ -8212,47 +8278,89 @@ pub fn main() {
                         &(vec![
                             _status(
                                 1001,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 ("first post").to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                             _status(
                                 1002,
-                                OTHER,
+                                &(serde_json::to_value(&(OTHER)).unwrap()),
                                 "hello".to_string(),
                                 Some(1794030109),
-                                OWNER,
-                                { None },
-                                { None },
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                             _status(
                                 1001,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "hello".to_string(),
                                 Some(1794030109),
-                                OWNER,
-                                { None },
-                                { None },
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                             _status(
                                 1003,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "hello".to_string(),
                                 Some(1794030109),
-                                { None },
-                                Some(serde_json::Value::Object(
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("screen_name").to_string(),
@@ -8266,18 +8374,30 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 )),
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                             _status(
                                 1004,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "hello".to_string(),
                                 Some(1794030109),
-                                { None },
-                                Some(serde_json::Value::Object(
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("screen_name").to_string(),
@@ -8291,19 +8411,34 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 )),
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                             _status(
                                 1005,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "hello".to_string(),
                                 Some(1794030109),
-                                { None },
-                                { None },
-                                Some(serde_json::Value::Object(
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                &(serde_json::Value::Object(
                                     vec![
                                         (
                                             ("id").to_string(),
@@ -8318,20 +8453,41 @@ pub fn main() {
                                     .collect(),
                                 )),
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                             _status(
                                 1006,
-                                OWNER,
+                                &(serde_json::to_value(&(OWNER)).unwrap()),
                                 "hello".to_string(),
                                 { None },
-                                { None },
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                                 ("Sat Nov 07 08:41:49 +0000 2026").to_string(),
-                                { None },
-                                { None },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
+                                {
+                                    let _ = (());
+                                    &serde_json::Value::Null
+                                },
                             ),
                         ]),
                     )

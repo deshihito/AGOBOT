@@ -4,6 +4,8 @@
 //! 募集は各ゲームの cog の ``start_recruit(interaction)`` をそのまま呼ぶので、個別のコマンド
 //! （!doubt）と同じ流れになる。案内文は core/game/hub/game_guides.py。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use serde_json::Value;
@@ -5618,8 +5620,154 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut GAME_GENRE_BY_GAME =
-            todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+        let mut GAME_GENRE_BY_GAME = {
+            let mut __dict_57 = serde_json::Map::new();
+            for (__dk, __dv) in ({
+                let __t = ((
+                    "uno".to_string(),
+                    "doubt".to_string(),
+                    "babanuki".to_string(),
+                    "janken".to_string(),
+                    "bingo".to_string(),
+                    "thirtyone".to_string(),
+                    "loveletter".to_string(),
+                    "ruins".to_string(),
+                    "hanabi".to_string(),
+                    "hoshi".to_string(),
+                    "wirecut".to_string(),
+                    "liardice".to_string(),
+                    "mendou".to_string(),
+                    "nyokki".to_string(),
+                    "trpg".to_string(),
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                    __t.5.clone(),
+                    __t.6.clone(),
+                    __t.7.clone(),
+                    __t.8.clone(),
+                    __t.9.clone(),
+                    __t.10.clone(),
+                    __t.11.clone(),
+                    __t.12.clone(),
+                    __t.13.clone(),
+                    __t.14.clone(),
+                ]
+                .into_iter()
+            }
+            .map(|game| (game, "party"))
+            .collect::<std::collections::HashMap<_, _>>())
+            {
+                __dict_57.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+            }
+            for (__dk, __dv) in ({
+                let __t = ((
+                    "jinrou".to_string(),
+                    "wordwolf".to_string(),
+                    "ngword".to_string(),
+                    "shiritori".to_string(),
+                    "quiz".to_string(),
+                    "liequiz".to_string(),
+                    "cipher".to_string(),
+                    "justone".to_string(),
+                    "ito".to_string(),
+                    "insider".to_string(),
+                    "codenames".to_string(),
+                    "twochoice".to_string(),
+                    "majority".to_string(),
+                    "onenight".to_string(),
+                    "gauge".to_string(),
+                    "yotsuba".to_string(),
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                    __t.5.clone(),
+                    __t.6.clone(),
+                    __t.7.clone(),
+                    __t.8.clone(),
+                    __t.9.clone(),
+                    __t.10.clone(),
+                    __t.11.clone(),
+                    __t.12.clone(),
+                    __t.13.clone(),
+                    __t.14.clone(),
+                    __t.15.clone(),
+                ]
+                .into_iter()
+            }
+            .map(|game| (game, "word"))
+            .collect::<std::collections::HashMap<_, _>>())
+            {
+                __dict_57.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+            }
+            for (__dk, __dv) in ({
+                let __t = ((
+                    "wordle".to_string(),
+                    "shinkei".to_string(),
+                    "guess".to_string(),
+                    "flash".to_string(),
+                    "minesweeper".to_string(),
+                    "sudoku".to_string(),
+                    "game2048".to_string(),
+                    "nonogram".to_string(),
+                    "highlow".to_string(),
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                    __t.5.clone(),
+                    __t.6.clone(),
+                    __t.7.clone(),
+                    __t.8.clone(),
+                ]
+                .into_iter()
+            }
+            .map(|game| (game, "solo"))
+            .collect::<std::collections::HashMap<_, _>>())
+            {
+                __dict_57.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+            }
+            for (__dk, __dv) in ({
+                let __t = ((
+                    "daifugo".to_string(),
+                    "othello".to_string(),
+                    "poker".to_string(),
+                    "shogi".to_string(),
+                    "chess".to_string(),
+                    "koikoi".to_string(),
+                    "gomoku".to_string(),
+                    "connect4".to_string(),
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                    __t.5.clone(),
+                    __t.6.clone(),
+                    __t.7.clone(),
+                ]
+                .into_iter()
+            }
+            .map(|game| (game, "board"))
+            .collect::<std::collections::HashMap<_, _>>())
+            {
+                __dict_57.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap());
+            }
+            serde_json::Value::Object(__dict_57)
+        };
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

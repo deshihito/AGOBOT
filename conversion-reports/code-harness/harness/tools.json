@@ -93,8 +93,8 @@
   {
    "src": "code-harness/harness/tools.py:195:16",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (i, line) escape into enclosing scope"
   },
   {
    "src": "code-harness/harness/tools.py:209:15",
@@ -165,8 +165,8 @@
   {
    "src": "code-harness/harness/tools.py:252:12",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (page, resp) escape into enclosing scope"
   },
   {
    "src": "code-harness/harness/tools.py:258:22",

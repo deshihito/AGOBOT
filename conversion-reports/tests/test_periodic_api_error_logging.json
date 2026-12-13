@@ -2,8 +2,8 @@
  "source": "tests/test_periodic_api_error_logging.py",
  "from": "python",
  "to": "rust",
- "total": 256,
- "full": 217,
+ "total": 270,
+ "full": 231,
  "partial": 9,
  "unsupported": [
   {
@@ -37,10 +37,10 @@
    "reason": "unknown function `Fake` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_periodic_api_error_logging.py:51:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _make_worker: return type annotation has no Rust equivalent in v1"
+   "src": "tests/test_periodic_api_error_logging.py:54:24",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:65:8",

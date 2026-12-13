@@ -2,33 +2,15 @@
  "source": "core/general/ai/ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 756,
- "full": 706,
- "partial": 34,
+ "total": 791,
+ "full": 740,
+ "partial": 38,
  "unsupported": [
-  {
-   "src": "core/general/ai/ai_deepai_code.py:94:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:137:61",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
   {
    "src": "core/general/ai/ai_deepai_code.py:151:4",
    "node": "AsyncWith",
    "rule": null,
    "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:263:22",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:272:44",
@@ -165,6 +147,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/ai/ai_deepai_code.py:95:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "core/general/ai/ai_deepai_code.py:135:64",
    "node": "SetLit",
    "rule": "py-set",
@@ -199,6 +187,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:269:17",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "tuple/list distinction is lost in the Value model"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:268:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:286:8",

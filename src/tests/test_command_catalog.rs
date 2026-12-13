@@ -8954,8 +8954,8 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 pub use crate::core::help::help::command_catalog::build_catalog;
 pub use crate::core::help::help::command_catalog::command_key;
+pub use crate::core::help::help::command_catalog::registered_commands;
 pub use crate::core::help::help::command_catalog::validate_catalog;
-// UNIMPLEMENTED: project import `core.help.help.command_catalog` has unresolved symbol(s): registered_commands (tests/test_command_catalog.py:31:0)
 
 pub const LIMITS: &[(&str, i64)] = &[
     ("title", 256),
@@ -8967,7 +8967,7 @@ pub const LIMITS: &[(&str, i64)] = &[
     ("footer", 2048),
 ];
 
-// UNIMPLEMENTED: function `assert_embed_ok` has unannotated parameter(s): test, embed, label (tests/test_command_catalog.py:37:0)
+// UNIMPLEMENTED: function `assert_embed_ok` has unannotated parameter(s): test, embed (tests/test_command_catalog.py:37:0)
 
 // UNIMPLEMENTED: function `assert_view_ok` has unannotated parameter(s): view (tests/test_command_catalog.py:48:0)
 
@@ -10558,7 +10558,11 @@ impl CommandCatalogTest {
                 { None },
             );
             self.assertIn("今北産業", overview.embed().description);
-            assert_embed_ok(self, overview.embed(), "overview");
+            assert_embed_ok(
+                self,
+                overview.embed(),
+                serde_json::Value::String(("overview").to_string()),
+            );
             assert_view_ok(self, overview, "overview".to_string());
             for category in {
                 let __v = ((self.catalog)
@@ -10599,19 +10603,22 @@ impl CommandCatalogTest {
                     assert_embed_ok(
                         self,
                         page,
-                        format!(
-                            "{} p{}",
-                            __str_of(
-                                &(category)
-                                    .get("id")
-                                    .unwrap_or_else(|| __xlate_raise(
-                                        "KeyError",
-                                        format!("'{}'", "id")
-                                    ))
-                                    .clone()
-                            ),
-                            number + 1
-                        ),
+                        serde_json::to_value(
+                            &(format!(
+                                "{} p{}",
+                                __str_of(
+                                    &(category)
+                                        .get("id")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "id")
+                                        ))
+                                        .clone()
+                                ),
+                                number + 1
+                            )),
+                        )
+                        .unwrap(),
                     );
                     let mut view = crate::core::help::help::cog::HelpView::new(
                         &(self.catalog),
@@ -10758,7 +10765,7 @@ impl CommandCatalogTest {
                 assert_embed_ok(
                     self,
                     crate::core::help::help::cog::command_embed(&(entry), Some(self.catalog)),
-                    label,
+                    serde_json::to_value(&(label)).unwrap(),
                 );
                 assert_view_ok(
                     self,
@@ -10786,7 +10793,7 @@ impl CommandCatalogTest {
                                     .clone()),
                             ),
                         ),
-                        format!("{}{}", label, " guide"),
+                        serde_json::to_value(&(format!("{}{}", label, " guide"))).unwrap(),
                     );
                 }
             }
@@ -10863,7 +10870,7 @@ impl CommandCatalogTest {
             None,
         );
         for page in pages {
-            assert_embed_ok(self, page, "many");
+            assert_embed_ok(self, page, serde_json::Value::String(("many").to_string()));
         }
     }
     pub fn test_autocomplete(&mut self) {

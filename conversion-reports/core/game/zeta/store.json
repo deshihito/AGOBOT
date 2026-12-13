@@ -2,9 +2,9 @@
  "source": "core/game/zeta/store.py",
  "from": "python",
  "to": "rust",
- "total": 235,
- "full": 196,
- "partial": 25,
+ "total": 256,
+ "full": 214,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/game/zeta/store.py:14:0",
@@ -73,22 +73,22 @@
    "reason": "function `_mutate` has unannotated parameter(s): fn"
   },
   {
-   "src": "core/game/zeta/store.py:117:4",
+   "src": "core/game/zeta/store.py:118:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `add` cannot be determined uniquely from its return statements"
+   "reason": "function `op` has unannotated parameter(s): entries"
   },
   {
-   "src": "core/game/zeta/store.py:126:4",
+   "src": "core/game/zeta/store.py:127:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `update` cannot be determined uniquely from its return statements"
+   "reason": "function `op` has unannotated parameter(s): entries"
   },
   {
-   "src": "core/game/zeta/store.py:135:4",
+   "src": "core/game/zeta/store.py:136:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `delete` cannot be determined uniquely from its return statements"
+   "reason": "function `op` has unannotated parameter(s): entries"
   }
  ],
  "partial_notes": [
@@ -211,6 +211,24 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/zeta/store.py:117:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `add` inferred as `(Value, Option<String>)`"
+  },
+  {
+   "src": "core/game/zeta/store.py:126:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `update` inferred as `(Value, Option<String>)`"
+  },
+  {
+   "src": "core/game/zeta/store.py:135:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `(Value, Option<String>)`"
   }
  ],
  "llm_filled": 0,

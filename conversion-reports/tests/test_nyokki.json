@@ -2,9 +2,9 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 1389,
- "full": 1332,
- "partial": 19,
+ "total": 1403,
+ "full": 1345,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_nyokki.py:16:0",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `types_of` has unannotated parameter(s): events"
-  },
-  {
-   "src": "tests/test_nyokki.py:31:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_session` has unannotated parameter(s): players"
   },
   {
    "src": "tests/test_nyokki.py:54:29",
@@ -259,6 +253,18 @@
    "node": "Import",
    "rule": "py-discord-data",
    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_nyokki.py:31:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_session` inferred from same-module call sites/defaults: players: Value, cpus: HashSet<i64>, seed: i64, start: f64"
+  },
+  {
+   "src": "tests/test_nyokki.py:31:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_session` inferred as `NyokkiSession`"
   },
   {
    "src": "tests/test_nyokki.py:53:8",

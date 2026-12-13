@@ -34,6 +34,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1902,9 +1907,28 @@ impl GameRecordsStore {
     }
     // UNIMPLEMENTED: function `record_wordle_daily` has unannotated parameter(s): user_id, guild_id (core/game/hub/game_records.py:444:4)
     // UNIMPLEMENTED: function `wordle_daily_for` has unannotated parameter(s): guild_id (core/game/hub/game_records.py:461:4)
-    // UNIMPLEMENTED: function `get_guess` has unannotated parameter(s): user_id (core/game/hub/game_records.py:469:4)
-    pub fn record_justone(&self, user_id: i64, successes: i64) -> Value {
+    pub fn get_guess(&self, user_id: &Value) -> Option<HashMap<String, i64>> {
         let __lock_11 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
+        let mut entry = __get(
+            &(self._data)
+                .get("guess")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guess")))
+                .clone(),
+            &__str_of(&user_id),
+        );
+        return if entry.is_some() {
+            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+        } else {
+            ()
+        };
+        drop(__lock_11);
+    }
+    pub fn record_justone(&self, user_id: i64, successes: i64) -> Value {
+        let __lock_12 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -1959,12 +1983,12 @@ impl GameRecordsStore {
             }
             __d
         };
-        drop(__lock_11);
+        drop(__lock_12);
         self._maybe_flush();
         result
     }
     pub fn get_justone(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_12 = {
+        let __lock_13 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -1981,10 +2005,10 @@ impl GameRecordsStore {
         } else {
             ()
         };
-        drop(__lock_12);
+        drop(__lock_13);
     }
     pub fn record_ito(&self, user_id: i64, clears: i64, rounds: i64) -> Value {
-        let __lock_13 = {
+        let __lock_14 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2015,13 +2039,13 @@ impl GameRecordsStore {
             .clone() += (clears as i64);
         self._dirty += 1;
         let mut result = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
-        drop(__lock_13);
+        drop(__lock_14);
         self._maybe_flush();
         result
     }
     // UNIMPLEMENTED: function `get_ito` has unannotated parameter(s): user_id (core/game/hub/game_records.py:506:4)
     pub fn record_hanabi(&self, user_id: i64, score: i64) -> Value {
-        let __lock_14 = {
+        let __lock_15 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2076,12 +2100,12 @@ impl GameRecordsStore {
             }
             __d
         };
-        drop(__lock_14);
+        drop(__lock_15);
         self._maybe_flush();
         result
     }
     pub fn get_hanabi(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_15 = {
+        let __lock_16 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2098,10 +2122,10 @@ impl GameRecordsStore {
         } else {
             ()
         };
-        drop(__lock_15);
+        drop(__lock_16);
     }
     pub fn record_wirecut(&self, user_id: i64, cleared: bool) -> Value {
-        let __lock_16 = {
+        let __lock_17 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2134,12 +2158,12 @@ impl GameRecordsStore {
         }
         self._dirty += 1;
         let mut result = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
-        drop(__lock_16);
+        drop(__lock_17);
         self._maybe_flush();
         result
     }
     pub fn get_wirecut(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_17 = {
+        let __lock_18 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2156,10 +2180,10 @@ impl GameRecordsStore {
         } else {
             ()
         };
-        drop(__lock_17);
+        drop(__lock_18);
     }
     pub fn record_yotsuba(&self, user_id: i64, score: i64) -> Value {
-        let __lock_18 = {
+        let __lock_19 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2214,12 +2238,12 @@ impl GameRecordsStore {
             }
             __d
         };
-        drop(__lock_18);
+        drop(__lock_19);
         self._maybe_flush();
         result
     }
     pub fn get_yotsuba(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_19 = {
+        let __lock_20 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2236,7 +2260,7 @@ impl GameRecordsStore {
         } else {
             ()
         };
-        drop(__lock_19);
+        drop(__lock_20);
     }
 }
 
@@ -2359,19 +2383,19 @@ pub fn record_flash_safely(
 ) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_21: Option<Option<Value>> = None;
-        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_20 =
+        let mut __try_ret_22: Option<Option<Value>> = None;
+        let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_21 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                 return Some(Some(
                     shared().record_flash(user_id, count, digits, interval, correct),
                 ));
                 None
             }));
-        match __try_res_20 {
+        match __try_res_21 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_21 = __r;
+                    __try_ret_22 = __r;
                 } else {
                 }
             }
@@ -2379,33 +2403,33 @@ pub fn record_flash_safely(
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger().debug(&format!("{}", "flash record failed"));
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_23 {
+                        match __h_res_24 {
                             Ok(__hr) => {
-                                __try_ret_21 = __hr;
+                                __try_ret_22 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_22 = Some(__hp);
+                                __try_pend_23 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_23 = Some(__payload);
                     }
                 } else {
-                    __try_pend_22 = Some(__payload);
+                    __try_pend_23 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_22 {
+        if let Some(__p) = __try_pend_23 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_21 {
+        if let Some(__v) = __try_ret_22 {
             return __v;
         }
     }
@@ -2558,17 +2582,17 @@ pub fn format_timed_line(entry: &Value, label: String) -> String {
 pub fn record_justone_safely(user_id: i64, successes: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_25: Option<Option<Value>> = None;
-        let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_24 =
+        let mut __try_ret_26: Option<Option<Value>> = None;
+        let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_25 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                 return Some(Some(shared().record_justone(user_id, successes)));
                 None
             }));
-        match __try_res_24 {
+        match __try_res_25 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_25 = __r;
+                    __try_ret_26 = __r;
                 } else {
                 }
             }
@@ -2576,33 +2600,33 @@ pub fn record_justone_safely(user_id: i64, successes: i64) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger().debug(&format!("{}", "justone record failed"));
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_27 {
+                        match __h_res_28 {
                             Ok(__hr) => {
-                                __try_ret_25 = __hr;
+                                __try_ret_26 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_26 = Some(__hp);
+                                __try_pend_27 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_26 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 } else {
-                    __try_pend_26 = Some(__payload);
+                    __try_pend_27 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_26 {
+        if let Some(__p) = __try_pend_27 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_25 {
+        if let Some(__v) = __try_ret_26 {
             return __v;
         }
     }
@@ -2612,17 +2636,17 @@ pub fn record_justone_safely(user_id: i64, successes: i64) -> Option<Value> {
 pub fn record_ito_safely(user_id: i64, clears: i64, rounds: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_29: Option<Option<Value>> = None;
-        let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_28 =
+        let mut __try_ret_30: Option<Option<Value>> = None;
+        let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_29 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                 return Some(Some(shared().record_ito(user_id, clears, rounds)));
                 None
             }));
-        match __try_res_28 {
+        match __try_res_29 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_29 = __r;
+                    __try_ret_30 = __r;
                 } else {
                 }
             }
@@ -2630,33 +2654,33 @@ pub fn record_ito_safely(user_id: i64, clears: i64, rounds: i64) -> Option<Value
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger().debug(&format!("{}", "ito record failed"));
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_31 {
+                        match __h_res_32 {
                             Ok(__hr) => {
-                                __try_ret_29 = __hr;
+                                __try_ret_30 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_30 = Some(__hp);
+                                __try_pend_31 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_30 = Some(__payload);
+                        __try_pend_31 = Some(__payload);
                     }
                 } else {
-                    __try_pend_30 = Some(__payload);
+                    __try_pend_31 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_30 {
+        if let Some(__p) = __try_pend_31 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_29 {
+        if let Some(__v) = __try_ret_30 {
             return __v;
         }
     }
@@ -2666,17 +2690,17 @@ pub fn record_ito_safely(user_id: i64, clears: i64, rounds: i64) -> Option<Value
 pub fn record_hanabi_safely(user_id: i64, score: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_33: Option<Option<Value>> = None;
-        let mut __try_pend_34: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_32 =
+        let mut __try_ret_34: Option<Option<Value>> = None;
+        let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_33 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                 return Some(Some(shared().record_hanabi(user_id, score)));
                 None
             }));
-        match __try_res_32 {
+        match __try_res_33 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_33 = __r;
+                    __try_ret_34 = __r;
                 } else {
                 }
             }
@@ -2684,33 +2708,33 @@ pub fn record_hanabi_safely(user_id: i64, score: i64) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_35 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_36 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger().debug(&format!("{}", "hanabi record failed"));
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_35 {
+                        match __h_res_36 {
                             Ok(__hr) => {
-                                __try_ret_33 = __hr;
+                                __try_ret_34 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_34 = Some(__hp);
+                                __try_pend_35 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_34 = Some(__payload);
+                        __try_pend_35 = Some(__payload);
                     }
                 } else {
-                    __try_pend_34 = Some(__payload);
+                    __try_pend_35 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_34 {
+        if let Some(__p) = __try_pend_35 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_33 {
+        if let Some(__v) = __try_ret_34 {
             return __v;
         }
     }
@@ -2720,17 +2744,17 @@ pub fn record_hanabi_safely(user_id: i64, score: i64) -> Option<Value> {
 pub fn record_wirecut_safely(user_id: i64, cleared: bool) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_37: Option<Option<Value>> = None;
-        let mut __try_pend_38: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_36 =
+        let mut __try_ret_38: Option<Option<Value>> = None;
+        let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_37 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                 return Some(Some(shared().record_wirecut(user_id, cleared)));
                 None
             }));
-        match __try_res_36 {
+        match __try_res_37 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_37 = __r;
+                    __try_ret_38 = __r;
                 } else {
                 }
             }
@@ -2738,33 +2762,33 @@ pub fn record_wirecut_safely(user_id: i64, cleared: bool) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_39 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_40 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger().debug(&format!("{}", "wirecut record failed"));
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_39 {
+                        match __h_res_40 {
                             Ok(__hr) => {
-                                __try_ret_37 = __hr;
+                                __try_ret_38 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_38 = Some(__hp);
+                                __try_pend_39 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_38 = Some(__payload);
+                        __try_pend_39 = Some(__payload);
                     }
                 } else {
-                    __try_pend_38 = Some(__payload);
+                    __try_pend_39 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_38 {
+        if let Some(__p) = __try_pend_39 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_37 {
+        if let Some(__v) = __try_ret_38 {
             return __v;
         }
     }
@@ -2774,17 +2798,17 @@ pub fn record_wirecut_safely(user_id: i64, cleared: bool) -> Option<Value> {
 pub fn record_yotsuba_safely(user_id: i64, score: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_41: Option<Option<Value>> = None;
-        let mut __try_pend_42: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_40 =
+        let mut __try_ret_42: Option<Option<Value>> = None;
+        let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_41 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                 return Some(Some(shared().record_yotsuba(user_id, score)));
                 None
             }));
-        match __try_res_40 {
+        match __try_res_41 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_41 = __r;
+                    __try_ret_42 = __r;
                 } else {
                 }
             }
@@ -2792,33 +2816,33 @@ pub fn record_yotsuba_safely(user_id: i64, score: i64) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_43 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_44 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger().debug(&format!("{}", "yotsuba record failed"));
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_43 {
+                        match __h_res_44 {
                             Ok(__hr) => {
-                                __try_ret_41 = __hr;
+                                __try_ret_42 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_42 = Some(__hp);
+                                __try_pend_43 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_42 = Some(__payload);
+                        __try_pend_43 = Some(__payload);
                     }
                 } else {
-                    __try_pend_42 = Some(__payload);
+                    __try_pend_43 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_42 {
+        if let Some(__p) = __try_pend_43 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_41 {
+        if let Some(__v) = __try_ret_42 {
             return __v;
         }
     }
@@ -2833,18 +2857,18 @@ pub fn record_guess_safely(
 ) -> Option<HashMap<String, i64>> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_45: Option<Option<HashMap<String, i64>>> = None;
-        let mut __try_pend_46: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_44 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_46: Option<Option<HashMap<String, i64>>> = None;
+        let mut __try_pend_47: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_45 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<Option<HashMap<String, i64>>> {
                 return Some(Some(shared().record_guess(user_id, bet, won, delta)));
                 None
             },
         ));
-        match __try_res_44 {
+        match __try_res_45 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_45 = __r;
+                    __try_ret_46 = __r;
                 } else {
                 }
             }
@@ -2852,33 +2876,33 @@ pub fn record_guess_safely(
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_47 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_48 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<HashMap<String, i64>>> {
                                 __data_logger().debug(&format!("{}", "guess record failed"));
                                 return Some({ None });
                                 None
                             },
                         ));
-                        match __h_res_47 {
+                        match __h_res_48 {
                             Ok(__hr) => {
-                                __try_ret_45 = __hr;
+                                __try_ret_46 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_46 = Some(__hp);
+                                __try_pend_47 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_46 = Some(__payload);
+                        __try_pend_47 = Some(__payload);
                     }
                 } else {
-                    __try_pend_46 = Some(__payload);
+                    __try_pend_47 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_46 {
+        if let Some(__p) = __try_pend_47 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_45 {
+        if let Some(__v) = __try_ret_46 {
             return __v;
         }
     }

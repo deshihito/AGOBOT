@@ -1437,9 +1437,42 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 } else {
                     db_api
                         .table(RATINGS_TABLE)
-                        .insert(todo!(
-                            "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-                        ))
+                        .insert({
+                            let mut __dict_7 = serde_json::Map::new();
+                            __dict_7.insert(
+                                ("player_id").to_string(),
+                                serde_json::to_value(&(player_id)).unwrap(),
+                            );
+                            match &(values) {
+                                serde_json::Value::Object(__dm) => {
+                                    for (__dk, __dv) in __dm {
+                                        __dict_7.insert(__dk.clone(), __dv.clone());
+                                    }
+                                }
+                                __other => {
+                                    __xlate_raise(
+                                        "TypeError",
+                                        format!(
+                                            "'{}' object is not a mapping",
+                                            match __other {
+                                                serde_json::Value::Null => "NoneType",
+                                                serde_json::Value::Bool(_) => "bool",
+                                                serde_json::Value::Number(__n) =>
+                                                    if __n.is_i64() || __n.is_u64() {
+                                                        "int"
+                                                    } else {
+                                                        "float"
+                                                    },
+                                                serde_json::Value::String(_) => "str",
+                                                serde_json::Value::Array(_) => "list",
+                                                serde_json::Value::Object(_) => "dict",
+                                            }
+                                        ),
+                                    );
+                                }
+                            }
+                            serde_json::Value::Object(__dict_7)
+                        })
                         .execute();
                 }
                 None
@@ -1456,7 +1489,7 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let e: String = __exc.msg.clone();
                                 __data_logger()
@@ -1464,7 +1497,7 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_8 {
                             Ok(__hr) => {
                                 __try_ret_5 = __hr;
                             }

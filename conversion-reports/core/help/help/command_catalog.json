@@ -2,9 +2,9 @@
  "source": "core/help/help/command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 1161,
- "full": 1075,
- "partial": 46,
+ "total": 1187,
+ "full": 1097,
+ "partial": 48,
  "unsupported": [
   {
    "src": "core/help/help/command_catalog.py:27:0",
@@ -97,10 +97,22 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/help/help/command_catalog.py:266:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function registered_commands: return type annotation has no Rust equivalent in v1"
+   "src": "core/help/help/command_catalog.py:269:19",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .walk_commands() is unsupported"
+  },
+  {
+   "src": "core/help/help/command_catalog.py:270:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/help/help/command_catalog.py:272:19",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .walk_commands() is unsupported"
   },
   {
    "src": "core/help/help/command_catalog.py:298:18",
@@ -328,6 +340,18 @@
   },
   {
    "src": "core/help/help/command_catalog.py:243:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/command_catalog.py:269:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/command_catalog.py:272:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

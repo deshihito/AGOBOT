@@ -598,7 +598,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
             continue;
         }
         if me.is_some() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/__init__.py:90:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (perms) escape into enclosing scope (core/support/server_assist/__init__.py:90:12)
         }
         usable.push(serde_json::to_value(&(channel.clone())).unwrap());
     }
@@ -644,7 +644,66 @@ pub fn can_assign_roles(interaction: &Value, guild: &Value, role_ids: Vec<i64>) 
         if role.is_none() {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/__init__.py:114:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_7: Option<bool> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_5: u8 = 0;
+            let __try_res_6 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                    if role >= top_role {
+                        return Some(false);
+                    }
+                    None
+                }));
+            match __try_res_6 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_7 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError") {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<bool> {
+                                    {
+                                        __try_jump_5 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_7 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_8 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_8 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_8 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_8 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_7 {
+                return __v;
+            }
+            if __try_jump_5 == 1 {
+                break;
+            } else if __try_jump_5 == 2 {
+                continue;
+            }
+        }
     }
     true
 }
@@ -806,7 +865,7 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
             continue;
         }
         let mut module_name = format!("{}.{}", FEATURE_PACKAGE, info.name);
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/__init__.py:163:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (feature, module) escape into enclosing scope (core/support/server_assist/__init__.py:163:8)
     }
     *__global__features().lock().unwrap() = Some({
         let mut __v = found.clone();

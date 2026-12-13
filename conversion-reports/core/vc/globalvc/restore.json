@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/restore.py",
  "from": "python",
  "to": "rust",
- "total": 244,
- "full": 204,
+ "total": 248,
+ "full": 209,
  "partial": 24,
  "unsupported": [
   {
@@ -34,7 +34,7 @@
    "src": "core/vc/globalvc/restore.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED"
   },
   {
    "src": "core/vc/globalvc/restore.py:22:0",
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_restore_text_links` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/globalvc/restore.py:56:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/vc/globalvc/restore.py:74:16",

@@ -22,7 +22,7 @@
    "src": "core/support/entry.py:53:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.quest` has unresolved symbol(s): _quest_country, _quest_from_discord, _quest_http_url"
+   "reason": "project import `core.support.quest` has unresolved symbol(s): _quest_country, _quest_http_url"
   },
   {
    "src": "core/support/entry.py:129:14",

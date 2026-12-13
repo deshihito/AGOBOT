@@ -9069,8 +9069,14 @@ impl CustomReplySettingsTest {
         ))
         .await;
         let mut message = FakeMessage::new("おはよう".to_string(), false);
-        (crate::core::support::server_assist::features::customreplies::on_message((), message))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            message,
+        ))
+        .await;
         (message.reply).assert_awaited_once();
     }
     pub async fn test_on_message_sends_selected_random_response(&mut self) {
@@ -9162,8 +9168,14 @@ impl CustomReplySettingsTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            (crate::core::support::server_assist::features::customreplies::on_message((), message))
-                .await;
+            (crate::core::support::server_assist::features::customreplies::on_message(
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+                message,
+            ))
+            .await;
             (message.reply).assert_not_awaited();
         }
     }
@@ -9202,9 +9214,22 @@ impl CustomReplySettingsTest {
         .await;
         let mut first = FakeMessage::new("ping".to_string(), false);
         let mut second = FakeMessage::new("ping".to_string(), false);
-        (crate::core::support::server_assist::features::customreplies::on_message((), first)).await;
-        (crate::core::support::server_assist::features::customreplies::on_message((), second))
-            .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            first,
+        ))
+        .await;
+        (crate::core::support::server_assist::features::customreplies::on_message(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            second,
+        ))
+        .await;
         (first.reply).assert_awaited_once();
         (second.reply).assert_not_awaited();
     }

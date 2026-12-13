@@ -2,21 +2,15 @@
  "source": "core/game/jinrou/jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 233,
- "full": 220,
- "partial": 8,
+ "total": 264,
+ "full": 248,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/jinrou/jinrou_guide.py:9:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `urllib.parse` has no Rust mapping"
-  },
-  {
-   "src": "core/game/jinrou/jinrou_guide.py:73:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `register_roles` has unannotated parameter(s): help_roles"
   },
   {
    "src": "core/game/jinrou/jinrou_guide.py:86:11",
@@ -85,6 +79,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/jinrou/jinrou_guide.py:73:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `register_roles` inferred from same-module call sites/defaults: help_roles: Vec<Value>"
+  },
+  {
+   "src": "core/game/jinrou/jinrou_guide.py:75:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

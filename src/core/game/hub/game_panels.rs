@@ -1,5 +1,7 @@
 //! ゲーム用の公開操作パネルをチャンネルごとに置き換える。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -258,7 +260,13 @@ pub fn __data_log() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.game.hub.game_panels"))
 }
 
-pub async fn _delete(message: &Value) {
+pub fn __global__active() -> &'static std::sync::Mutex<HashMap<(i64, String), Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, String), Value>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
+pub async fn _delete(message: Option<Value>) {
     if message.is_none() {
         return;
     }
@@ -267,7 +275,7 @@ pub async fn _delete(message: &Value) {
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-            (message.delete()).await;
+            (message.clone().unwrap().delete()).await;
             None
         })())
         .await;
@@ -321,19 +329,4 @@ pub async fn _delete(message: &Value) {
 
 // UNIMPLEMENTED: function `clear` has unannotated parameter(s): channel (core/game/hub/game_panels.py:56:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_active` has an unsupported type annotation (core/game/hub/game_panels.py:7:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

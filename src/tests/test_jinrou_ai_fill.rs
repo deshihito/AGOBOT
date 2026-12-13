@@ -7,6 +7,8 @@
 
 use std::collections::HashSet;
 
+type Counter = Vec<(String, i64)>;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;

@@ -2,9 +2,9 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 681,
- "full": 631,
- "partial": 22,
+ "total": 832,
+ "full": 779,
+ "partial": 26,
  "unsupported": [
   {
    "src": "code-harness/harness/deepai.py:27:0",
@@ -23,18 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from urllib.request.HTTPRedirectHandler is not supported in v1"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:53:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:58:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
   },
   {
    "src": "code-harness/harness/deepai.py:62:0",
@@ -67,52 +55,58 @@
    "reason": "method `add_surrogate_to_request` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:109:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_call` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:159:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_request` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:184:36",
+   "src": "code-harness/harness/deepai.py:123:14",
    "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "code-harness/harness/deepai.py:186:35",
+   "src": "code-harness/harness/deepai.py:123:14",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `get` has no rule"
+   "reason": "method `Request` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:186:18",
+   "src": "code-harness/harness/deepai.py:128:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:137:23",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `get` has no rule"
+   "reason": "method `read` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:187:71",
+   "src": "code-harness/harness/deepai.py:137:23",
    "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "code-harness/harness/deepai.py:187:47",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "src": "code-harness/harness/deepai.py:137:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:278:32",
+   "src": "code-harness/harness/deepai.py:137:23",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:142:35",
    "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:142:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
    "src": "code-harness/harness/deepai.py:299:14",
@@ -223,6 +217,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:54:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "code-harness/harness/deepai.py:69:0",

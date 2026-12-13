@@ -1030,7 +1030,26 @@ pub const MAX_ROUNDS: i64 = 8;
 
 pub const LOSE_TOKENS: i64 = 2;
 
-// UNIMPLEMENTED: function `code_label` has unannotated parameter(s): code (core/game/cipher/cipher.py:42:0)
+pub fn code_label(code: &Value) -> String {
+    ({
+        let __v = (code);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|d| __str_of(&d)))
+    .collect::<Vec<_>>()
+    .join("-")
+}
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct CipherGame {

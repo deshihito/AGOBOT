@@ -148,6 +148,98 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     }
     __chars[__i as usize].to_string()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
@@ -3252,11 +3344,80 @@ pub fn _first_json_object(text: String) -> Option<Value> {
         if end < 0 {
             return { None };
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/cog.py:112:8)
-        return if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            data
+        let mut data: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<Option<Value>> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_0: u8 = 0;
+            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<Value>> {
+                    data = serde_json::from_str::<serde_json::Value>(&__xlate_slice_str(
+                        &text,
+                        Some(start as i64),
+                        Some(end + 1 as i64),
+                        None,
+                    ))
+                    .unwrap();
+                    None
+                },
+            ));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    start = text.find("{", start + 1);
+                                    {
+                                        __try_jump_0 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+            if __try_jump_0 == 1 {
+                break;
+            } else if __try_jump_0 == 2 {
+                continue;
+            }
+        }
+        return if (data.is_object()) {
+            Some(data)
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
     }
     {
@@ -3355,17 +3516,17 @@ pub fn _parse_history_decision(text: String) -> i64 {
     let mut count: i64 = 0i64;
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<i64> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_6: Option<i64> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 count = (count_value as i64);
                 None
             }));
-        match __try_res_0 {
+        match __try_res_5 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_6 = __r;
                 } else {
                 }
             }
@@ -3373,32 +3534,32 @@ pub fn _parse_history_decision(text: String) -> i64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 count = HISTORY_AUTO_DEFAULT;
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_8 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_6 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_7 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_7 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_6 {
             return __v;
         }
     }
@@ -3475,17 +3636,17 @@ impl AiChatPromptModal {
     }
     pub fn new(cog: AICog) -> Self {
         let __item_prompt: __XlateTextInput = {
-            let __ui_4 = Some("質問・依頼".to_string());
-            let __ui_5 = 2i64;
-            let __ui_6 = Some(4000);
-            let __ui_7 = Some("例: Discord Botの作り方を教えて".to_string());
+            let __ui_9 = Some("質問・依頼".to_string());
+            let __ui_10 = 2i64;
+            let __ui_11 = Some(4000);
+            let __ui_12 = Some("例: Discord Botの作り方を教えて".to_string());
             __XlateTextInput::new(
-                __ui_4, __ui_5, None, __ui_7, None, true, None, __ui_6, None, None,
+                __ui_9, __ui_10, None, __ui_12, None, true, None, __ui_11, None, None,
             )
         };
         let __base: __XlateModal = {
-            let __ui_8 = Some("AIチャット（!ai）".to_string());
-            __XlateModal::new(__ui_8, None, None)
+            let __ui_13 = Some("AIチャット（!ai）".to_string());
+            __XlateModal::new(__ui_13, None, None)
         };
         let mut __this = Self {
             __base,
@@ -3493,8 +3654,8 @@ impl AiChatPromptModal {
             cog: AICog::__xlate_placeholder(),
         };
         __this.__base = {
-            let __ui_9 = Some("AIチャット（!ai）".to_string());
-            __XlateModal::new(__ui_9, None, None)
+            let __ui_14 = Some("AIチャット（!ai）".to_string());
+            __XlateModal::new(__ui_14, None, None)
         };
         __this
             .__base

@@ -2,16 +2,10 @@
  "source": "core/support/command_control.py",
  "from": "python",
  "to": "rust",
- "total": 384,
- "full": 355,
+ "total": 395,
+ "full": 367,
  "partial": 24,
  "unsupported": [
-  {
-   "src": "core/support/command_control.py:94:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
   {
    "src": "core/support/command_control.py:137:4",
    "node": "Function",

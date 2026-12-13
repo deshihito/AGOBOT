@@ -3,32 +3,20 @@
  "from": "python",
  "to": "rust",
  "total": 214,
- "full": 191,
+ "full": 193,
  "partial": 10,
  "unsupported": [
   {
    "src": "core/game/cipher/cog.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES, code_label"
+   "reason": "project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES"
   },
   {
    "src": "core/game/cipher/cog.py:61:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `on_submit` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/game/cipher/cog.py:78:46",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `code_label` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/cipher/cog.py:78:67",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `code_label` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/cipher/cog.py:83:8",

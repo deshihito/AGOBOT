@@ -4295,12 +4295,14 @@ pub fn __data_MERGE_SUBJECT_RE() -> &'static __XlatePattern {
 
 pub fn _git(repo: String, args: Vec<String>) -> String {
     let mut result = __xlate_subprocess_run(
-        &vec![
-            "git",
-            "-C",
-            repo,
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ],
+        &{
+            let mut __star_0: Vec<String> = Vec::new();
+            __star_0.push("git".to_string());
+            __star_0.push("-C".to_string());
+            __star_0.push(repo);
+            __star_0.extend(args.iter().cloned());
+            __star_0
+        },
         true,
         false,
         None,
@@ -4330,9 +4332,9 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
     if !(base).is_empty() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<Vec<Value>> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_2: Option<Vec<Value>> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                     log = _git(
                         repo,
@@ -4344,10 +4346,10 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                     );
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_2 = __r;
                     } else {
                     }
                 }
@@ -4355,32 +4357,32 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Vec<Value>> {
                                     log = "";
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_4 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_2 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_3 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_3 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_3 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_2 {
                 return __v;
             }
         }
@@ -4388,9 +4390,9 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
     if !(!(log.trim().to_string()).is_empty()) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<Vec<Value>> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 =
+            let mut __try_ret_6: Option<Vec<Value>> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                     log = _git(
                         repo,
@@ -4403,10 +4405,10 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                     );
                     None
                 }));
-            match __try_res_4 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
@@ -4414,32 +4416,32 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Vec<Value>> {
                                     return Some(Vec::<serde_json::Value>::new());
                                     None
                                 },
                             ));
-                            match __h_res_7 {
+                            match __h_res_8 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_6 {
                 return __v;
             }
         }
@@ -4562,9 +4564,9 @@ pub fn __py_main() -> i64 {
     if !(!(head).is_empty()) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<i64> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 =
+            let mut __try_ret_10: Option<i64> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_9 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                     head = _git(
                         args.clone().get_string("repo"),
@@ -4574,10 +4576,10 @@ pub fn __py_main() -> i64 {
                     .to_string();
                     None
                 }));
-            match __try_res_8 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -4585,32 +4587,32 @@ pub fn __py_main() -> i64 {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_12 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                     head = "".to_string();
                                     None
                                 }),
                             );
-                            match __h_res_11 {
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_10 {
                 return __v;
             }
         }

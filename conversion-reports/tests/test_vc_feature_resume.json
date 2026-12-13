@@ -258,7 +258,7 @@
    "src": "tests/test_vc_feature_resume.py:164:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `entry` inferred from same-module call sites/defaults: settings: Option<Value>, voice_channel_id: i64, text_channel_id: i64, user_id: i64"
+   "reason": "parameter type(s) of `entry` inferred from same-module call sites/defaults: settings: Value, voice_channel_id: i64, text_channel_id: i64, user_id: i64"
   },
   {
    "src": "tests/test_vc_feature_resume.py:164:0",

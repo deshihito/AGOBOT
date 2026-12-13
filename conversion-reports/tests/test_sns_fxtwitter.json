@@ -138,7 +138,7 @@
    "src": "tests/test_sns_fxtwitter.py:32:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_status` inferred from same-module call sites/defaults: post_id: i64, author: Value, text: String, ts: Option<i64>, reposted_by: Option<Value>, replying_to: Option<Value>, quote: Option<Value>, created_at: String, metrics: Option<Value>, media: Option<Value>"
+   "reason": "parameter type(s) of `_status` inferred from same-module call sites/defaults: post_id: i64, author: Value, text: String, ts: Option<i64>, reposted_by: Value, replying_to: Value, quote: Value, created_at: String, metrics: Value, media: Value"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:32:0",

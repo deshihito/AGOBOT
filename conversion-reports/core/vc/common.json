@@ -2,8 +2,8 @@
  "source": "core/vc/common.py",
  "from": "python",
  "to": "rust",
- "total": 499,
- "full": 464,
+ "total": 500,
+ "full": 466,
  "partial": 25,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.cpu_count` has no rule"
-  },
-  {
-   "src": "core/vc/common.py:184:75",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
   }
  ],
  "partial_notes": [

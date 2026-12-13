@@ -10,7 +10,7 @@
    "src": "cogs/help.py:10:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, registered_commands, edit_panel_v2, HelpView, BackView, CatalogHelpCommand"
+   "reason": "project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, edit_panel_v2, HelpView, BackView, CatalogHelpCommand"
   }
  ],
  "partial_notes": [],

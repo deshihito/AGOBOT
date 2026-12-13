@@ -16,7 +16,7 @@
    "src": "core/game/bingo/cog.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_board, render_bingo_card, render_cached"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached"
   },
   {
    "src": "core/game/bingo/cog.py:26:0",

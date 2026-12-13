@@ -2,46 +2,10 @@
  "source": "tests/test_worldbox_market_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 438,
- "full": 412,
+ "total": 456,
+ "full": 436,
  "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_worldbox_market_bridge.py:51:49",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:52:49",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:53:49",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:54:49",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:55:49",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:56:49",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
   {
    "src": "tests/test_worldbox_market_bridge.py:69:4",
    "node": "Function",

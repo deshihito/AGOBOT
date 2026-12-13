@@ -2,9 +2,9 @@
  "source": "core/support/guild_registry.py",
  "from": "python",
  "to": "rust",
- "total": 501,
- "full": 462,
- "partial": 31,
+ "total": 531,
+ "full": 489,
+ "partial": 33,
  "unsupported": [
   {
    "src": "core/support/guild_registry.py:31:11",
@@ -21,8 +21,8 @@
   {
    "src": "core/support/guild_registry.py:46:8",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (when) escape into enclosing scope"
   },
   {
    "src": "core/support/guild_registry.py:51:19",
@@ -37,10 +37,16 @@
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/support/guild_registry.py:118:11",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+   "src": "core/support/guild_registry.py:122:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `now` has no rule"
+  },
+  {
+   "src": "core/support/guild_registry.py:122:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "core/support/guild_registry.py:129:24",

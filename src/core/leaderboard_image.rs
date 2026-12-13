@@ -13,6 +13,16 @@
 
 use std::path::PathBuf;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -900,6 +910,192 @@ impl __XlateImageDraw {
     }
 }
 
+fn __xlate_unicode_normalize(__form: &str, __s: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    match __form {
+        "NFC" => __s.nfc().collect(),
+        "NFD" => __s.nfd().collect(),
+        "NFKC" => __s.nfkc().collect(),
+        "NFKD" => __s.nfkd().collect(),
+        _ => __xlate_raise(
+            "ValueError",
+            format!("invalid normalization form {:?}", __form),
+        ),
+    }
+}
+fn __xlate_html_unescape(__s: &str) -> String {
+    fn named(__name: &str) -> Option<&'static str> {
+        Some(match __name {
+            "amp" => "&",
+            "lt" => "<",
+            "gt" => ">",
+            "quot" => "\"",
+            "apos" => "'",
+            "nbsp" => "\u{a0}",
+            "copy" => "\u{a9}",
+            "reg" => "\u{ae}",
+            "trade" => "\u{2122}",
+            "hellip" => "\u{2026}",
+            "mdash" => "\u{2014}",
+            "ndash" => "\u{2013}",
+            "lsquo" => "\u{2018}",
+            "rsquo" => "\u{2019}",
+            "ldquo" => "\u{201c}",
+            "rdquo" => "\u{201d}",
+            "laquo" => "\u{ab}",
+            "raquo" => "\u{bb}",
+            "times" => "\u{d7}",
+            "divide" => "\u{f7}",
+            "plusmn" => "\u{b1}",
+            "deg" => "\u{b0}",
+            "micro" => "\u{b5}",
+            "para" => "\u{b6}",
+            "middot" => "\u{b7}",
+            "bull" => "\u{2022}",
+            "dagger" => "\u{2020}",
+            "Dagger" => "\u{2021}",
+            "permil" => "\u{2030}",
+            "prime" => "\u{2032}",
+            "Prime" => "\u{2033}",
+            "euro" => "\u{20ac}",
+            "pound" => "\u{a3}",
+            "yen" => "\u{a5}",
+            "cent" => "\u{a2}",
+            "curren" => "\u{a4}",
+            "sect" => "\u{a7}",
+            "uml" => "\u{a8}",
+            "ordf" => "\u{aa}",
+            "ordm" => "\u{ba}",
+            "iexcl" => "\u{a1}",
+            "iquest" => "\u{bf}",
+            "szlig" => "\u{df}",
+            "agrave" => "\u{e0}",
+            "aacute" => "\u{e1}",
+            "acirc" => "\u{e2}",
+            "atilde" => "\u{e3}",
+            "auml" => "\u{e4}",
+            "aring" => "\u{e5}",
+            "aelig" => "\u{e6}",
+            "ccedil" => "\u{e7}",
+            "egrave" => "\u{e8}",
+            "eacute" => "\u{e9}",
+            "ecirc" => "\u{ea}",
+            "euml" => "\u{eb}",
+            "igrave" => "\u{ec}",
+            "iacute" => "\u{ed}",
+            "icirc" => "\u{ee}",
+            "iuml" => "\u{ef}",
+            "ntilde" => "\u{f1}",
+            "ograve" => "\u{f2}",
+            "oacute" => "\u{f3}",
+            "ocirc" => "\u{f4}",
+            "otilde" => "\u{f5}",
+            "ouml" => "\u{f6}",
+            "oslash" => "\u{f8}",
+            "ugrave" => "\u{f9}",
+            "uacute" => "\u{fa}",
+            "ucirc" => "\u{fb}",
+            "uuml" => "\u{fc}",
+            "yacute" => "\u{fd}",
+            "yuml" => "\u{ff}",
+            "alpha" => "\u{3b1}",
+            "beta" => "\u{3b2}",
+            "gamma" => "\u{3b3}",
+            "delta" => "\u{3b4}",
+            "epsilon" => "\u{3b5}",
+            "lambda" => "\u{3bb}",
+            "mu" => "\u{3bc}",
+            "pi" => "\u{3c0}",
+            "sigma" => "\u{3c3}",
+            "omega" => "\u{3c9}",
+            "infin" => "\u{221e}",
+            "ne" => "\u{2260}",
+            "le" => "\u{2264}",
+            "ge" => "\u{2265}",
+            "minus" => "\u{2212}",
+            "lowast" => "\u{2217}",
+            "radic" => "\u{221a}",
+            "prop" => "\u{221d}",
+            "part" => "\u{2202}",
+            "int" => "\u{222b}",
+            "asymp" => "\u{2248}",
+            "equiv" => "\u{2261}",
+            "isin" => "\u{2208}",
+            "notin" => "\u{2209}",
+            "prod" => "\u{220f}",
+            "sum" => "\u{2211}",
+            "larr" => "\u{2190}",
+            "uarr" => "\u{2191}",
+            "rarr" => "\u{2192}",
+            "darr" => "\u{2193}",
+            "harr" => "\u{2194}",
+            "spades" => "\u{2660}",
+            "clubs" => "\u{2663}",
+            "hearts" => "\u{2665}",
+            "diams" => "\u{2666}",
+            "check" => "\u{2713}",
+            "cross" => "\u{2717}",
+            "star" => "\u{2605}",
+            "phone" => "\u{260e}",
+            "female" => "\u{2640}",
+            "male" => "\u{2642}",
+            "music" => "\u{266b}",
+            _ => return None,
+        })
+    }
+    let mut __out = String::new();
+    let mut __rest = __s;
+    while let Some(__amp) = __rest.find('&') {
+        __out.push_str(&__rest[..__amp]);
+        let __tail = &__rest[__amp + 1..];
+        let __semi = __tail.find(';').filter(|__i| *__i <= 32);
+        match __semi {
+            Some(__i) => {
+                let __ent = &__tail[..__i];
+                let __decoded: Option<String> = if let Some(__num) = __ent.strip_prefix('#') {
+                    let __cp = if let Some(__hex) = __num.strip_prefix(['x', 'X']) {
+                        u32::from_str_radix(__hex, 16).ok()
+                    } else {
+                        __num.parse::<u32>().ok()
+                    };
+                    __cp.and_then(char::from_u32).map(|__c| __c.to_string())
+                } else {
+                    named(__ent).map(|__v| __v.to_string())
+                };
+                match __decoded {
+                    Some(__d) => {
+                        __out.push_str(&__d);
+                        __rest = &__tail[__i + 1..];
+                    }
+                    None => {
+                        __out.push('&');
+                        __rest = __tail;
+                    }
+                }
+            }
+            None => {
+                __out.push('&');
+                __rest = __tail;
+            }
+        }
+    }
+    __out.push_str(__rest);
+    __out
+}
+fn __xlate_html_escape(__s: &str, __quote: bool) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '&' => __out.push_str("&amp;"),
+            '<' => __out.push_str("&lt;"),
+            '>' => __out.push_str("&gt;"),
+            '"' if __quote => __out.push_str("&quot;"),
+            '\'' if __quote => __out.push_str("&#x27;"),
+            _ => __out.push(__c),
+        }
+    }
+    __out
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -1102,7 +1298,41 @@ pub fn _has_ink(text: String) -> bool {
     todo!("UNIMPLEMENTED: PIL Image.getextrema is unsupported (no proven rule)")[1 as usize] > 0
 }
 
-// UNIMPLEMENTED: function `board_safe_name` has unannotated parameter(s): name (core/leaderboard_image.py:98:0)
+pub fn board_safe_name(name: Option<String>, fallback: String) -> String {
+    let mut folded = __xlate_unicode_normalize(
+        &"NFKC",
+        &format!("{}", {
+            let __v = (name).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                "".to_string()
+            }
+        }),
+    )
+    .trim()
+    .to_string();
+    if __truthy(
+        &({
+            let __v = (folded).clone();
+            if !(__v).is_empty() {
+                serde_json::to_value(&(_has_ink(folded))).unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
+        return folded;
+    }
+    format!("{}", {
+        let __v = (fallback).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "".to_string()
+        }
+    })
+}
 
 // UNIMPLEMENTED: function `fit_text` has unannotated parameter(s): font (core/leaderboard_image.py:111:0)
 

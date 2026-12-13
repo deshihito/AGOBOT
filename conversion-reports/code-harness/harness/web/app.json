@@ -2,8 +2,8 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 1944,
- "full": 1805,
+ "total": 1945,
+ "full": 1807,
  "partial": 107,
  "unsupported": [
   {
@@ -83,12 +83,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:107:50",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "code-harness/harness/web/app.py:167:20",

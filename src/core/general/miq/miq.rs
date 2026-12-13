@@ -1903,7 +1903,72 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
             continue;
         }
         let mut path = entry.to_string_lossy().into_owned();
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:195:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_10: Option<Vec<(String, String, String)>> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_8: u8 = 0;
+            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Vec<(String, String, String)>> {
+                    todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                    None
+                },
+            ));
+            match __try_res_9 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_10 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_12 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Vec<(String, String, String)>> {
+                                        crate::core::general::common::__data_logger().debug(
+                                            &format!(
+                                                "{}",
+                                                "MIQ: フォント探索中の読み込みに失敗しました"
+                                            ),
+                                        );
+                                        {
+                                            __try_jump_8 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    },
+                                ));
+                            match __h_res_12 {
+                                Ok(__hr) => {
+                                    __try_ret_10 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_11 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_11 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_11 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_11 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_10 {
+                return __v;
+            }
+            if __try_jump_8 == 1 {
+                break;
+            } else if __try_jump_8 == 2 {
+                continue;
+            }
+        }
         if !(_font_covers_japanese(path)) {
             continue;
         }
@@ -1958,7 +2023,72 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
             if !(path) || !(std::path::Path::new(&path).exists()) {
                 continue;
             }
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:225:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_15: Option<Vec<(String, String, Option<String>)>> = None;
+                let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_13: u8 = 0;
+                let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<(String, String, Option<String>)>> {
+                        todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                        None
+                    },
+                ));
+                match __try_res_14 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_15 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_17 =
+                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                        || -> Option<Vec<(String, String, Option<String>)>> {
+                                            crate::core::general::common::__data_logger().debug(
+                                                &format!(
+                                                    "{}",
+                                                    "MIQ: フォント候補の読み込みに失敗しました"
+                                                ),
+                                            );
+                                            {
+                                                __try_jump_13 = 2;
+                                                return None;
+                                            }
+                                            None
+                                        },
+                                    ));
+                                match __h_res_17 {
+                                    Ok(__hr) => {
+                                        __try_ret_15 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_16 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_16 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_16 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_16 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_15 {
+                    return __v;
+                }
+                if __try_jump_13 == 1 {
+                    break;
+                } else if __try_jump_13 == 2 {
+                    continue;
+                }
+            }
             if !(_font_covers_japanese(path)) {
                 continue;
             }
@@ -2009,9 +2139,9 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         ) {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_9: Option<Vec<(String, String, Option<String>)>> = None;
-                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                let mut __try_ret_19: Option<Vec<(String, String, Option<String>)>> = None;
+                let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<Vec<(String, String, Option<String>)>> {
                         todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
                         if _font_covers_japanese(repo) {
@@ -2027,10 +2157,10 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                         None
                     },
                 ));
-                match __try_res_8 {
+                match __try_res_18 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_9 = __r;
+                            __try_ret_19 = __r;
                         } else {
                         }
                     }
@@ -2038,7 +2168,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_11 =
+                                let __h_res_21 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<Vec<(String, String, Option<String>)>> {
                                             crate::core::general::common::__data_logger().debug(
@@ -2050,26 +2180,26 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                                             None
                                         },
                                     ));
-                                match __h_res_11 {
+                                match __h_res_21 {
                                     Ok(__hr) => {
-                                        __try_ret_9 = __hr;
+                                        __try_ret_19 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_10 = Some(__hp);
+                                        __try_pend_20 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_10 = Some(__payload);
+                                __try_pend_20 = Some(__payload);
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_20 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_10 {
+                if let Some(__p) = __try_pend_20 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_9 {
+                if let Some(__v) = __try_ret_19 {
                     return __v;
                 }
             }
@@ -2147,7 +2277,7 @@ pub fn _miq_emoji_font_path() -> Option<String> {
             cand.to_string()
         };
         if std::path::Path::new(&p).exists() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:304:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_MIQ_EMOJI_PATH_CACHE) escape into enclosing scope (core/general/miq/miq.py:304:12)
         }
     }
     {
@@ -2184,18 +2314,18 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
     let mut cmap = ();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_13: Option<Option<Value>> = None;
-        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_12 =
+        let mut __try_ret_24: Option<Option<Value>> = None;
+        let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_23 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                 // UNIMPLEMENTED: import `fontTools.ttLib` has no Rust mapping (core/general/miq/miq.py:321:8)
                 cmap = TTFont(path).getBestCmap();
                 None
             }));
-        match __try_res_12 {
+        match __try_res_23 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_13 = __r;
+                    __try_ret_24 = __r;
                 } else {
                 }
             }
@@ -2203,7 +2333,7 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 crate::core::general::common::__data_logger().debug(&format!(
                                     "{}",
@@ -2213,26 +2343,26 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
                                 None
                             },
                         ));
-                        match __h_res_15 {
+                        match __h_res_26 {
                             Ok(__hr) => {
-                                __try_ret_13 = __hr;
+                                __try_ret_24 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_14 = Some(__hp);
+                                __try_pend_25 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_25 = Some(__payload);
                     }
                 } else {
-                    __try_pend_14 = Some(__payload);
+                    __try_pend_25 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_14 {
+        if let Some(__p) = __try_pend_25 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_13 {
+        if let Some(__v) = __try_ret_24 {
             return __v;
         }
     }
@@ -2265,8 +2395,8 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
         while i < n {
             let mut o = __xlate_ord(&__xlate_str_index(&text, i as i64));
             if (65039, 65038).contains(&o) || {
-                let __cmp_16 = o;
-                (127995 <= __cmp_16) && (__cmp_16 <= 127999)
+                let __cmp_27 = o;
+                (127995 <= __cmp_27) && (__cmp_27 <= 127999)
             } {
                 unit.push_str(&__xlate_str_index(&text, i as i64));
                 i += 1;
@@ -2300,8 +2430,8 @@ pub fn _miq_unit_bases(unit: String) -> String {
         .filter(|ch| {
             !(65039, 65038, 8205, 8419).contains(&__xlate_ord(&ch))
                 && !({
-                    let __cmp_17 = __xlate_ord(&ch);
-                    (127995 <= __cmp_17) && (__cmp_17 <= 127999)
+                    let __cmp_28 = __xlate_ord(&ch);
+                    (127995 <= __cmp_28) && (__cmp_28 <= 127999)
                 })
         })
         .map(|ch| ch))
@@ -2334,19 +2464,19 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
     _add(primary_path);
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_19: Option<Vec<String>> = None;
-        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_18 =
+        let mut __try_ret_30: Option<Vec<String>> = None;
+        let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_29 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
                 for (_k, _l, path) in _miq_available_fonts() {
                     _add(path);
                 }
                 None
             }));
-        match __try_res_18 {
+        match __try_res_29 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_19 = __r;
+                    __try_ret_30 = __r;
                 } else {
                 }
             }
@@ -2354,7 +2484,7 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<String>> {
                                 crate::core::general::common::__data_logger().debug(&format!(
                                     "{}",
@@ -2363,26 +2493,26 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
                                 None
                             },
                         ));
-                        match __h_res_21 {
+                        match __h_res_32 {
                             Ok(__hr) => {
-                                __try_ret_19 = __hr;
+                                __try_ret_30 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_20 = Some(__hp);
+                                __try_pend_31 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_20 = Some(__payload);
+                        __try_pend_31 = Some(__payload);
                     }
                 } else {
-                    __try_pend_20 = Some(__payload);
+                    __try_pend_31 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_20 {
+        if let Some(__p) = __try_pend_31 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_19 {
+        if let Some(__v) = __try_ret_30 {
             return __v;
         }
     }
@@ -2401,9 +2531,9 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
 pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_23: Option<f64> = None;
-        let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_34: Option<f64> = None;
+        let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<f64> {
                 // PIL import (subset mapped)
                 let mut font = todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2427,10 +2557,10 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                 None
             },
         ));
-        match __try_res_22 {
+        match __try_res_33 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_23 = __r;
+                    __try_ret_34 = __r;
                 } else {
                 }
             }
@@ -2438,7 +2568,7 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_36 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<f64> {
                                 crate::core::general::common::__data_logger()
                                     .debug(&format!("{}", "MIQ: 絵文字幅の計測に失敗しました"));
@@ -2446,26 +2576,26 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                                 None
                             },
                         ));
-                        match __h_res_25 {
+                        match __h_res_36 {
                             Ok(__hr) => {
-                                __try_ret_23 = __hr;
+                                __try_ret_34 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_24 = Some(__hp);
+                                __try_pend_35 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_24 = Some(__payload);
+                        __try_pend_35 = Some(__payload);
                     }
                 } else {
-                    __try_pend_24 = Some(__payload);
+                    __try_pend_35 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_24 {
+        if let Some(__p) = __try_pend_35 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_23 {
+        if let Some(__v) = __try_ret_34 {
             return __v;
         }
     }
@@ -2488,7 +2618,7 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
 
 // UNIMPLEMENTED: function `_miq_truncate_units` has unannotated parameter(s): draw (core/general/miq/miq.py:611:0)
 
-// UNIMPLEMENTED: function `_miq_draw_name_units` has unannotated parameter(s): layer, draw, fill (core/general/miq/miq.py:641:0)
+// UNIMPLEMENTED: function `_miq_draw_name_units` has unannotated parameter(s): layer, draw (core/general/miq/miq.py:641:0)
 
 pub fn _miq_display_text(text: Option<String>) -> String {
     if !((text).as_ref().is_some_and(|__x| !__x.is_empty())) {
@@ -2522,17 +2652,17 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
     }));
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_27: Option<String> = None;
-        let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_26 =
+        let mut __try_ret_38: Option<String> = None;
+        let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_37 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 text = discord.utils.remove_markdown(text.clone().unwrap());
                 None
             }));
-        match __try_res_26 {
+        match __try_res_37 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_27 = __r;
+                    __try_ret_38 = __r;
                 } else {
                 }
             }
@@ -2540,33 +2670,33 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_40 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
                                 crate::core::general::common::__data_logger()
                                     .debug(&format!("{}", "MIQ: マークダウン除去に失敗しました"));
                                 None
                             },
                         ));
-                        match __h_res_29 {
+                        match __h_res_40 {
                             Ok(__hr) => {
-                                __try_ret_27 = __hr;
+                                __try_ret_38 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_28 = Some(__hp);
+                                __try_pend_39 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_28 = Some(__payload);
+                        __try_pend_39 = Some(__payload);
                     }
                 } else {
-                    __try_pend_28 = Some(__payload);
+                    __try_pend_39 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_28 {
+        if let Some(__p) = __try_pend_39 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_27 {
+        if let Some(__v) = __try_ret_38 {
             return __v;
         }
     }
@@ -2995,9 +3125,9 @@ pub fn _miq_lock() -> Lock {
 pub fn _miq_read_file() -> Value {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_31: Option<Value> = None;
-        let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_30 =
+        let mut __try_ret_42: Option<Value> = None;
+        let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_41 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 let f = MIQ_FILE.to_string();
                 let mut data = json.load(f);
@@ -3010,10 +3140,10 @@ pub fn _miq_read_file() -> Value {
                 );
                 None
             }));
-        match __try_res_30 {
+        match __try_res_41 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_31 = __r;
+                    __try_ret_42 = __r;
                 } else {
                 }
             }
@@ -3021,7 +3151,7 @@ pub fn _miq_read_file() -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                        let __h_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_44 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
                                 if !((std::env::var(&"MIQ_DATA_PATH").ok())
                                     .as_ref()
@@ -3030,11 +3160,11 @@ pub fn _miq_read_file() -> Value {
                                 {
                                     {
                                         __xlate_install_exc_hook();
-                                        let mut __try_ret_35: Option<Value> = None;
-                                        let mut __try_pend_36: Option<
+                                        let mut __try_ret_46: Option<Value> = None;
+                                        let mut __try_pend_47: Option<
                                             Box<dyn std::any::Any + Send>,
                                         > = None;
-                                        let __try_res_34 = std::panic::catch_unwind(
+                                        let __try_res_45 = std::panic::catch_unwind(
                                             std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                                 let f = __data__MIQ_STRAY_FILE().to_string();
                                                 let mut data = json.load(f);
@@ -3042,10 +3172,10 @@ pub fn _miq_read_file() -> Value {
                                                 None
                                             }),
                                         );
-                                        match __try_res_34 {
+                                        match __try_res_45 {
                                             Ok(__r) => {
                                                 if __r.is_some() {
-                                                    __try_ret_35 = __r;
+                                                    __try_ret_46 = __r;
                                                 } else {
                                                 }
                                             }
@@ -3055,7 +3185,7 @@ pub fn _miq_read_file() -> Value {
                                                 {
                                                     let __exc = __exc.clone();
                                                     if __xlate_exc_matches(&__exc, "Exception") {
-                                                        let __h_res_37 = std::panic::catch_unwind(
+                                                        let __h_res_48 = std::panic::catch_unwind(
                                                             std::panic::AssertUnwindSafe(
                                                                 || -> Option<Value> {
                                                                     crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 旧保存先の読み込みに失敗しました"));
@@ -3063,26 +3193,26 @@ pub fn _miq_read_file() -> Value {
                                                                 },
                                                             ),
                                                         );
-                                                        match __h_res_37 {
+                                                        match __h_res_48 {
                                                             Ok(__hr) => {
-                                                                __try_ret_35 = __hr;
+                                                                __try_ret_46 = __hr;
                                                             }
                                                             Err(__hp) => {
-                                                                __try_pend_36 = Some(__hp);
+                                                                __try_pend_47 = Some(__hp);
                                                             }
                                                         }
                                                     } else {
-                                                        __try_pend_36 = Some(__payload);
+                                                        __try_pend_47 = Some(__payload);
                                                     }
                                                 } else {
-                                                    __try_pend_36 = Some(__payload);
+                                                    __try_pend_47 = Some(__payload);
                                                 }
                                             }
                                         }
-                                        if let Some(__p) = __try_pend_36 {
+                                        if let Some(__p) = __try_pend_47 {
                                             std::panic::resume_unwind(__p);
                                         }
-                                        if let Some(__v) = __try_ret_35 {
+                                        if let Some(__v) = __try_ret_46 {
                                             return Some(__v);
                                         }
                                     }
@@ -3093,24 +3223,24 @@ pub fn _miq_read_file() -> Value {
                                 None
                             },
                         ));
-                        match __h_res_33 {
+                        match __h_res_44 {
                             Ok(__hr) => {
-                                __try_ret_31 = __hr;
+                                __try_ret_42 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_32 = Some(__hp);
+                                __try_pend_43 = Some(__hp);
                             }
                         }
                     } else if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_38 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_49 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
                                 crate::core::general::common::__data_logger().exception(&format!("MIQ: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", MIQ_FILE));
                                 {
                                     __xlate_install_exc_hook();
-                                    let mut __try_ret_40: Option<Value> = None;
-                                    let mut __try_pend_41: Option<Box<dyn std::any::Any + Send>> =
+                                    let mut __try_ret_51: Option<Value> = None;
+                                    let mut __try_pend_52: Option<Box<dyn std::any::Any + Send>> =
                                         None;
-                                    let __try_res_39 = std::panic::catch_unwind(
+                                    let __try_res_50 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                             std::fs::rename(
                                                 &MIQ_FILE,
@@ -3136,10 +3266,10 @@ pub fn _miq_read_file() -> Value {
                                             None
                                         }),
                                     );
-                                    match __try_res_39 {
+                                    match __try_res_50 {
                                         Ok(__r) => {
                                             if __r.is_some() {
-                                                __try_ret_40 = __r;
+                                                __try_ret_51 = __r;
                                             } else {
                                             }
                                         }
@@ -3149,7 +3279,7 @@ pub fn _miq_read_file() -> Value {
                                             {
                                                 let __exc = __exc.clone();
                                                 if __xlate_exc_matches(&__exc, "OSError") {
-                                                    let __h_res_42 = std::panic::catch_unwind(
+                                                    let __h_res_53 = std::panic::catch_unwind(
                                                         std::panic::AssertUnwindSafe(
                                                             || -> Option<Value> {
                                                                 crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 壊れたファイルの退避に失敗しました"));
@@ -3157,26 +3287,26 @@ pub fn _miq_read_file() -> Value {
                                                             },
                                                         ),
                                                     );
-                                                    match __h_res_42 {
+                                                    match __h_res_53 {
                                                         Ok(__hr) => {
-                                                            __try_ret_40 = __hr;
+                                                            __try_ret_51 = __hr;
                                                         }
                                                         Err(__hp) => {
-                                                            __try_pend_41 = Some(__hp);
+                                                            __try_pend_52 = Some(__hp);
                                                         }
                                                     }
                                                 } else {
-                                                    __try_pend_41 = Some(__payload);
+                                                    __try_pend_52 = Some(__payload);
                                                 }
                                             } else {
-                                                __try_pend_41 = Some(__payload);
+                                                __try_pend_52 = Some(__payload);
                                             }
                                         }
                                     }
-                                    if let Some(__p) = __try_pend_41 {
+                                    if let Some(__p) = __try_pend_52 {
                                         std::panic::resume_unwind(__p);
                                     }
-                                    if let Some(__v) = __try_ret_40 {
+                                    if let Some(__v) = __try_ret_51 {
                                         return Some(__v);
                                     }
                                 }
@@ -3186,26 +3316,26 @@ pub fn _miq_read_file() -> Value {
                                 None
                             },
                         ));
-                        match __h_res_38 {
+                        match __h_res_49 {
                             Ok(__hr) => {
-                                __try_ret_31 = __hr;
+                                __try_ret_42 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_32 = Some(__hp);
+                                __try_pend_43 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_32 = Some(__payload);
+                        __try_pend_43 = Some(__payload);
                     }
                 } else {
-                    __try_pend_32 = Some(__payload);
+                    __try_pend_43 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_32 {
+        if let Some(__p) = __try_pend_43 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_31 {
+        if let Some(__v) = __try_ret_42 {
             return __v;
         }
     }

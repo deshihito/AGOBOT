@@ -3312,7 +3312,17 @@ impl ResponderTest {
             serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
         )]);
         let mut responder = Responder::new(source);
-        (responder.send("ユーザー入力", (), (), (), false, false, true, ())).await;
+        (responder.send(
+            &(serde_json::Value::String(("ユーザー入力").to_string())),
+            (),
+            (),
+            (),
+            false,
+            false,
+            true,
+            (),
+        ))
+        .await;
         source.get_attr("send").assert_awaited_once_with();
     }
 }

@@ -178,6 +178,12 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1542,14 +1548,77 @@ impl VoiceTriggerCog {
             if !(guild_dir.is_dir()) {
                 continue;
             }
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/trigger.py:142:12)
+            let mut guild_id: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_10: Option<()> = None;
+                let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_8: u8 = 0;
+                let __try_res_9 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        guild_id = __xlate_parse_int(
+                            &guild_dir
+                                .file_name()
+                                .map(|__s| __s.to_string_lossy().into_owned())
+                                .unwrap_or_default(),
+                        );
+                        None
+                    }));
+                match __try_res_9 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_10 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "ValueError") {
+                                let __h_res_12 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        {
+                                            __try_jump_8 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_12 {
+                                    Ok(__hr) => {
+                                        __try_ret_10 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_11 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_11 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_11 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_11 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_10 {
+                    return;
+                }
+                if __try_jump_8 == 1 {
+                    break;
+                } else if __try_jump_8 == 2 {
+                    continue;
+                }
+            }
             let mut meta_path = guild_dir.join("meta.json");
             if meta_path.exists() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_9: Option<()> = None;
-                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_8 =
+                    let mut __try_ret_14: Option<()> = None;
+                    let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_13 =
                         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             self.triggers.insert(
                                 guild_id,
@@ -1560,10 +1629,10 @@ impl VoiceTriggerCog {
                             );
                             None
                         }));
-                    match __try_res_8 {
+                    match __try_res_13 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_9 = __r;
+                                __try_ret_14 = __r;
                             } else {
                             }
                         }
@@ -1571,7 +1640,7 @@ impl VoiceTriggerCog {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_11 = std::panic::catch_unwind(
+                                    let __h_res_16 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> {
                                             __data_logger().exception(&format!(
                                                 "トリガー設定の読み込みに失敗 (guild={})",
@@ -1580,26 +1649,26 @@ impl VoiceTriggerCog {
                                             None
                                         }),
                                     );
-                                    match __h_res_11 {
+                                    match __h_res_16 {
                                         Ok(__hr) => {
-                                            __try_ret_9 = __hr;
+                                            __try_ret_14 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_10 = Some(__hp);
+                                            __try_pend_15 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_10 = Some(__payload);
+                                    __try_pend_15 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_10 = Some(__payload);
+                                __try_pend_15 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_10 {
+                    if let Some(__p) = __try_pend_15 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_9 {
+                    if let Some(__v) = __try_ret_14 {
                         return;
                     }
                 }

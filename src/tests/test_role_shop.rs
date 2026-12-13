@@ -6910,10 +6910,10 @@ impl _Role {
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _Member {
     pub id: i64,
-    pub roles: Vec<String>,
+    pub roles: Vec<_Role>,
     pub guild_permissions: __XlateNamespace,
-    pub added: Vec<String>,
-    pub removed: Vec<String>,
+    pub added: Vec<_Role>,
+    pub removed: Vec<_Role>,
 }
 impl _Member {
     pub fn __xlate_placeholder() -> Self {
@@ -6928,13 +6928,13 @@ impl _Member {
     pub fn new(user_id: i64, manage_roles: bool) -> Self {
         Self {
             id: user_id,
-            roles: Vec::<String>::new(),
+            roles: Vec::<_Role>::new(),
             guild_permissions: __XlateNamespace::new(vec![(
                 "manage_roles".to_string(),
                 serde_json::to_value(&(manage_roles)).unwrap(),
             )]),
-            added: Vec::<String>::new(),
-            removed: Vec::<String>::new(),
+            added: Vec::<_Role>::new(),
+            removed: Vec::<_Role>::new(),
         }
     }
     // UNIMPLEMENTED: function `add_roles` has unannotated parameter(s): role, reason (tests/test_role_shop.py:48:4)
@@ -7824,7 +7824,37 @@ impl RegisterAndBuyTest {
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
+                    .map(|__pyv_56| {
+                        let __pyo_57 = (__pyv_56);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_57),
+                            "_Role".to_string(),
+                            vec![
+                                (
+                                    "id".to_string(),
+                                    match (&__pyo_57.id) {
+                                        Some(__pyv_58) => __xlate_py_from_json((__pyv_58)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "name".to_string(),
+                                    match (&__pyo_57.name) {
+                                        Some(__pyv_59) => __xlate_py_from_json((__pyv_59)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "position".to_string(),
+                                    match (&__pyo_57.position) {
+                                        Some(__pyv_60) => __xlate_py_from_json((__pyv_60)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                            ],
+                            vec!["_Role".to_string()],
+                        )
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -7842,7 +7872,7 @@ impl RegisterAndBuyTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
-                    Some(__pyv_55) => __xlate_py_from_json((__pyv_55)),
+                    Some(__pyv_63) => __xlate_py_from_json((__pyv_63)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("1").to_string()),
@@ -7854,8 +7884,8 @@ impl RegisterAndBuyTest {
         __td_39.exit();
     }
     pub async fn test_buy_insufficient_funds(&mut self) {
-        let __td_56 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_56.name();
+        let __td_64 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_64.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -7879,7 +7909,37 @@ impl RegisterAndBuyTest {
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
+                    .map(|__pyv_70| {
+                        let __pyo_71 = (__pyv_70);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_71),
+                            "_Role".to_string(),
+                            vec![
+                                (
+                                    "id".to_string(),
+                                    match (&__pyo_71.id) {
+                                        Some(__pyv_72) => __xlate_py_from_json((__pyv_72)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "name".to_string(),
+                                    match (&__pyo_71.name) {
+                                        Some(__pyv_73) => __xlate_py_from_json((__pyv_73)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "position".to_string(),
+                                    match (&__pyo_71.position) {
+                                        Some(__pyv_74) => __xlate_py_from_json((__pyv_74)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                            ],
+                            vec!["_Role".to_string()],
+                        )
+                    })
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7889,11 +7949,11 @@ impl RegisterAndBuyTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        __td_56.exit();
+        __td_64.exit();
     }
     pub async fn test_buy_blocked_while_imprisoned(&mut self) {
-        let __td_59 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_59.name();
+        let __td_75 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_75.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -7915,7 +7975,7 @@ impl RegisterAndBuyTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
-                    Some(__pyv_62) => __xlate_py_from_json((__pyv_62)),
+                    Some(__pyv_78) => __xlate_py_from_json((__pyv_78)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("1").to_string()),
@@ -7928,14 +7988,44 @@ impl RegisterAndBuyTest {
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string()))
+                    .map(|__pyv_84| {
+                        let __pyo_85 = (__pyv_84);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_85),
+                            "_Role".to_string(),
+                            vec![
+                                (
+                                    "id".to_string(),
+                                    match (&__pyo_85.id) {
+                                        Some(__pyv_86) => __xlate_py_from_json((__pyv_86)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "name".to_string(),
+                                    match (&__pyo_85.name) {
+                                        Some(__pyv_87) => __xlate_py_from_json((__pyv_87)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "position".to_string(),
+                                    match (&__pyo_85.position) {
+                                        Some(__pyv_88) => __xlate_py_from_json((__pyv_88)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                            ],
+                            vec!["_Role".to_string()],
+                        )
+                    })
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        __td_59.exit();
+        __td_75.exit();
     }
 }
 
@@ -8019,8 +8109,8 @@ impl SweepTest {
         __errs
     }
     pub async fn test_sweep_removes_expired_role(&mut self) {
-        let __td_65 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_65.name();
+        let __td_89 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_89.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -8047,7 +8137,37 @@ impl SweepTest {
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string()))
+                    .map(|__pyv_95| {
+                        let __pyo_96 = (__pyv_95);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_96),
+                            "_Role".to_string(),
+                            vec![
+                                (
+                                    "id".to_string(),
+                                    match (&__pyo_96.id) {
+                                        Some(__pyv_97) => __xlate_py_from_json((__pyv_97)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "name".to_string(),
+                                    match (&__pyo_96.name) {
+                                        Some(__pyv_98) => __xlate_py_from_json((__pyv_98)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "position".to_string(),
+                                    match (&__pyo_96.position) {
+                                        Some(__pyv_99) => __xlate_py_from_json((__pyv_99)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                            ],
+                            vec!["_Role".to_string()],
+                        )
+                    })
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8058,33 +8178,63 @@ impl SweepTest {
             __XlatePyVal::List(
                 (member.removed)
                     .iter()
-                    .map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string()))
+                    .map(|__pyv_105| {
+                        let __pyo_106 = (__pyv_105);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_106),
+                            "_Role".to_string(),
+                            vec![
+                                (
+                                    "id".to_string(),
+                                    match (&__pyo_106.id) {
+                                        Some(__pyv_107) => __xlate_py_from_json((__pyv_107)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "name".to_string(),
+                                    match (&__pyo_106.name) {
+                                        Some(__pyv_108) => __xlate_py_from_json((__pyv_108)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "position".to_string(),
+                                    match (&__pyo_106.position) {
+                                        Some(__pyv_109) => __xlate_py_from_json((__pyv_109)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                            ],
+                            vec!["_Role".to_string()],
+                        )
+                    })
                     .collect(),
             ),
             __XlatePyVal::List(vec![{
-                let __pyo_78 = &(role);
+                let __pyo_118 = &(role);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_78),
+                    format!("{:?}", __pyo_118),
                     "_Role".to_string(),
                     vec![
                         (
                             "id".to_string(),
-                            match (&__pyo_78.id) {
-                                Some(__pyv_79) => __xlate_py_from_json((__pyv_79)),
+                            match (&__pyo_118.id) {
+                                Some(__pyv_119) => __xlate_py_from_json((__pyv_119)),
                                 None => __XlatePyVal::Null,
                             },
                         ),
                         (
                             "name".to_string(),
-                            match (&__pyo_78.name) {
-                                Some(__pyv_80) => __xlate_py_from_json((__pyv_80)),
+                            match (&__pyo_118.name) {
+                                Some(__pyv_120) => __xlate_py_from_json((__pyv_120)),
                                 None => __XlatePyVal::Null,
                             },
                         ),
                         (
                             "position".to_string(),
-                            match (&__pyo_78.position) {
-                                Some(__pyv_81) => __xlate_py_from_json((__pyv_81)),
+                            match (&__pyo_118.position) {
+                                Some(__pyv_121) => __xlate_py_from_json((__pyv_121)),
                                 None => __XlatePyVal::Null,
                             },
                         ),
@@ -8098,11 +8248,11 @@ impl SweepTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_65.exit();
+        __td_89.exit();
     }
     pub async fn test_sweep_keeps_active_grants(&mut self) {
-        let __td_82 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_82.name();
+        let __td_122 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_122.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -8128,33 +8278,63 @@ impl SweepTest {
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_84| __XlatePyVal::Str((__pyv_84).to_string()))
+                    .map(|__pyv_128| {
+                        let __pyo_129 = (__pyv_128);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_129),
+                            "_Role".to_string(),
+                            vec![
+                                (
+                                    "id".to_string(),
+                                    match (&__pyo_129.id) {
+                                        Some(__pyv_130) => __xlate_py_from_json((__pyv_130)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "name".to_string(),
+                                    match (&__pyo_129.name) {
+                                        Some(__pyv_131) => __xlate_py_from_json((__pyv_131)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "position".to_string(),
+                                    match (&__pyo_129.position) {
+                                        Some(__pyv_132) => __xlate_py_from_json((__pyv_132)),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                            ],
+                            vec!["_Role".to_string()],
+                        )
+                    })
                     .collect(),
             ),
             __XlatePyVal::List(vec![{
-                let __pyo_93 = &(role);
+                let __pyo_141 = &(role);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_93),
+                    format!("{:?}", __pyo_141),
                     "_Role".to_string(),
                     vec![
                         (
                             "id".to_string(),
-                            match (&__pyo_93.id) {
-                                Some(__pyv_94) => __xlate_py_from_json((__pyv_94)),
+                            match (&__pyo_141.id) {
+                                Some(__pyv_142) => __xlate_py_from_json((__pyv_142)),
                                 None => __XlatePyVal::Null,
                             },
                         ),
                         (
                             "name".to_string(),
-                            match (&__pyo_93.name) {
-                                Some(__pyv_95) => __xlate_py_from_json((__pyv_95)),
+                            match (&__pyo_141.name) {
+                                Some(__pyv_143) => __xlate_py_from_json((__pyv_143)),
                                 None => __XlatePyVal::Null,
                             },
                         ),
                         (
                             "position".to_string(),
-                            match (&__pyo_93.position) {
-                                Some(__pyv_96) => __xlate_py_from_json((__pyv_96)),
+                            match (&__pyo_141.position) {
+                                Some(__pyv_144) => __xlate_py_from_json((__pyv_144)),
                                 None => __XlatePyVal::Null,
                             },
                         ),
@@ -8165,7 +8345,7 @@ impl SweepTest {
             self.__base.long_message,
             None,
         );
-        __td_82.exit();
+        __td_122.exit();
     }
 }
 

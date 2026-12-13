@@ -78,7 +78,7 @@
    "src": "tests/test_worldbox_discord.py:26:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `make_worker` inferred from same-module call sites/defaults: nations: Option<Value>, settings: Option<Value>, directory: Option<Value>, board: Option<Value>, guild_channels: Option<Vec<(String, Vec<Value>)>>, global_ids: Option<HashSet<String>>"
+   "reason": "parameter type(s) of `make_worker` inferred from same-module call sites/defaults: nations: Value, settings: Value, directory: Value, board: Value, guild_channels: Option<Vec<(String, Vec<Value>)>>, global_ids: Option<HashSet<String>>"
   },
   {
    "src": "tests/test_worldbox_discord.py:26:0",

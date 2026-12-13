@@ -9049,7 +9049,7 @@ impl EmbedBuilderTest {
         {
             let __v =
                 match &(crate::core::support::server_assist::features::embedbuilder::parse_color(
-                    "",
+                    &(serde_json::Value::String(("").to_string())),
                 )) {
                     Some(__pyv_6) => __XlatePyVal::Int((*(__pyv_6)) as i128),
                     None => __XlatePyVal::Null,
@@ -9064,7 +9064,7 @@ impl EmbedBuilderTest {
         };
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::embedbuilder::parse_color(
-                "#5865F2",
+                &(serde_json::Value::String(("#5865F2").to_string())),
             )) {
                 Some(__pyv_8) => __XlatePyVal::Int((*(__pyv_8)) as i128),
                 None => __XlatePyVal::Null,
@@ -9075,7 +9075,7 @@ impl EmbedBuilderTest {
         );
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::embedbuilder::parse_color(
-                "5865f2",
+                &(serde_json::Value::String(("5865f2").to_string())),
             )) {
                 Some(__pyv_10) => __XlatePyVal::Int((*(__pyv_10)) as i128),
                 None => __XlatePyVal::Null,
@@ -9085,7 +9085,9 @@ impl EmbedBuilderTest {
             None,
         );
         let __ut_res_11 = __xlate_catch(|| {
-            crate::core::support::server_assist::features::embedbuilder::parse_color("blue");
+            crate::core::support::server_assist::features::embedbuilder::parse_color(
+                &(serde_json::Value::String(("blue").to_string())),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_11,

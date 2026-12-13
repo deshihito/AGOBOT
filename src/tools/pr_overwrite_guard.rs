@@ -36,6 +36,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+type Counter = Vec<(String, i64)>;
+
 use serde_json::Value;
 
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
@@ -3927,10 +3929,12 @@ pub fn __data_TRIVIAL() -> &'static __XlatePattern {
 
 pub fn git(args: Vec<String>) -> String {
     let mut proc = __xlate_subprocess_run(
-        &vec![
-            "git",
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ],
+        &{
+            let mut __star_0: Vec<String> = Vec::new();
+            __star_0.push("git".to_string());
+            __star_0.extend(args.iter().cloned());
+            __star_0
+        },
         true,
         false,
         None,
@@ -4114,9 +4118,9 @@ pub fn __py_main() -> i64 {
     let mut pr_authors: HashSet<String> = std::collections::HashSet::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<i64> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_2: Option<i64> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 merge_base = git(vec![
                     "merge-base".to_string(),
@@ -4152,10 +4156,10 @@ pub fn __py_main() -> i64 {
                 ]));
                 None
             }));
-        match __try_res_0 {
+        match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_2 = __r;
                 } else {
                 }
             }
@@ -4163,7 +4167,7 @@ pub fn __py_main() -> i64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "RuntimeError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 let exc: String = __exc.msg.clone();
                                 eprintln!("overwrite-guard: {}", exc);
@@ -4171,26 +4175,26 @@ pub fn __py_main() -> i64 {
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_4 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_2 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_3 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_3 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_3 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_2 {
             return __v;
         }
     }
@@ -4259,15 +4263,134 @@ pub fn __py_main() -> i64 {
         if !(!(deleted).is_empty()) {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tools/pr_overwrite_guard.py:181:8)
+        let mut head_content: String = String::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_7: Option<i64> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_5: u8 = 0;
+            let __try_res_6 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                    head_content = git(vec![
+                        "show".to_string(),
+                        format!("{}:{}", args.clone().get_string("head"), path),
+                    ]);
+                    None
+                }));
+            match __try_res_6 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_7 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "RuntimeError") {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<i64> {
+                                    {
+                                        __try_jump_5 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_7 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_8 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_8 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_8 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_8 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_7 {
+                return __v;
+            }
+            if __try_jump_5 == 1 {
+                break;
+            } else if __try_jump_5 == 2 {
+                continue;
+            }
+        }
         let mut head_lines = Counter(
-            head_content
-                .splitlines()
-                .into_iter()
-                .filter(|ln| ln.strip())
-                .map(|ln| ln.strip()),
+            __xlate_splitlines(&head_content)
+                .iter()
+                .cloned()
+                .filter(|ln| !(ln.trim().to_string()).is_empty())
+                .map(|ln| ln.trim().to_string()),
         );
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tools/pr_overwrite_guard.py:188:8)
+        let mut blame: HashMap<i64, (String, String, i64)> = std::collections::HashMap::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_12: Option<i64> = None;
+            let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_10: u8 = 0;
+            let __try_res_11 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                    blame = blame_map(merge_base, path);
+                    None
+                }));
+            match __try_res_11 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_12 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "RuntimeError") {
+                            let __h_res_14 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                    {
+                                        __try_jump_10 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_14 {
+                                Ok(__hr) => {
+                                    __try_ret_12 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_13 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_13 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_13 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_13 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_12 {
+                return __v;
+            }
+            if __try_jump_10 == 1 {
+                break;
+            } else if __try_jump_10 == 2 {
+                continue;
+            }
+        }
         let mut foreign: Vec<(i64, String, String)> = Vec::<(i64, String, String)>::new();
         let mut recent = 0;
         let mut subjects: HashMap<String, String> = HashMap::new();
@@ -4297,15 +4420,15 @@ pub fn __py_main() -> i64 {
                     .unwrap_or(0) -= 1;
                 continue;
             }
-            let mut info = blame.get(lineno);
+            let mut info = blame.get(&lineno).cloned();
             if info.is_none() {
                 continue;
             }
-            let (mut sha, mut author, mut atime) = info;
-            let mut age_days = if atime {
+            let (mut sha, mut author, mut atime) = info.clone().unwrap();
+            let mut age_days = if (atime != 0) {
                 __truediv((head_time - atime as f64), 86400.0)
             } else {
-                9999
+                ((9999) as f64)
             };
             let mut author_foreign = !(pr_authors.iter().any(|token| {
                 __truthy(
@@ -4319,17 +4442,17 @@ pub fn __py_main() -> i64 {
                     }),
                 )
             }));
-            if age_days <= BULK_DAYS {
+            if age_days <= (BULK_DAYS as f64) {
                 recent += 1;
             }
-            if age_days <= FOREIGN_DAYS && author_foreign {
+            if age_days <= (FOREIGN_DAYS as f64) && author_foreign {
                 foreign.push((lineno, sha, stripped));
                 if !subjects.contains_key(&sha) {
                     {
                         __xlate_install_exc_hook();
-                        let mut __try_ret_5: Option<i64> = None;
-                        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-                        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let mut __try_ret_16: Option<i64> = None;
+                        let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 subjects.insert(
                                     sha,
@@ -4345,10 +4468,10 @@ pub fn __py_main() -> i64 {
                                 None
                             },
                         ));
-                        match __try_res_4 {
+                        match __try_res_15 {
                             Ok(__r) => {
                                 if __r.is_some() {
-                                    __try_ret_5 = __r;
+                                    __try_ret_16 = __r;
                                 } else {
                                 }
                             }
@@ -4356,32 +4479,32 @@ pub fn __py_main() -> i64 {
                                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                     let __exc = __exc.clone();
                                     if __xlate_exc_matches(&__exc, "RuntimeError") {
-                                        let __h_res_7 = std::panic::catch_unwind(
+                                        let __h_res_18 = std::panic::catch_unwind(
                                             std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                                 subjects.insert(sha, "".to_string());
                                                 None
                                             }),
                                         );
-                                        match __h_res_7 {
+                                        match __h_res_18 {
                                             Ok(__hr) => {
-                                                __try_ret_5 = __hr;
+                                                __try_ret_16 = __hr;
                                             }
                                             Err(__hp) => {
-                                                __try_pend_6 = Some(__hp);
+                                                __try_pend_17 = Some(__hp);
                                             }
                                         }
                                     } else {
-                                        __try_pend_6 = Some(__payload);
+                                        __try_pend_17 = Some(__payload);
                                     }
                                 } else {
-                                    __try_pend_6 = Some(__payload);
+                                    __try_pend_17 = Some(__payload);
                                 }
                             }
                         }
-                        if let Some(__p) = __try_pend_6 {
+                        if let Some(__p) = __try_pend_17 {
                             std::panic::resume_unwind(__p);
                         }
-                        if let Some(__v) = __try_ret_5 {
+                        if let Some(__v) = __try_ret_16 {
                             return __v;
                         }
                     }

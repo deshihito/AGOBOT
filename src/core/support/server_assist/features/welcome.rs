@@ -4693,7 +4693,65 @@ pub fn _pick_card_font_path() -> Option<String> {
         if !(!(path).is_empty()) || !(std::path::PathBuf::from(path).is_file()) {
             continue;
         }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/welcome.py:114:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_10: Option<Option<String>> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_8: u8 = 0;
+            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<String>> {
+                    todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                    None
+                },
+            ));
+            match __try_res_9 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_10 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_12 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    {
+                                        __try_jump_8 = 2;
+                                        return None;
+                                    }
+                                    None
+                                }),
+                            );
+                            match __h_res_12 {
+                                Ok(__hr) => {
+                                    __try_ret_10 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_11 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_11 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_11 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_11 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_10 {
+                return __v;
+            }
+            if __try_jump_8 == 1 {
+                break;
+            } else if __try_jump_8 == 2 {
+                continue;
+            }
+        }
         if fallback.is_none() {
             fallback = Some(path);
         }
@@ -4733,8 +4791,8 @@ pub fn _card_safe_name(name: String) -> String {
         let mut o = __xlate_ord(&ch);
         if o >= 126976
             || {
-                let __cmp_8 = o;
-                (8592 <= __cmp_8) && (__cmp_8 <= 11263)
+                let __cmp_13 = o;
+                (8592 <= __cmp_13) && (__cmp_13 <= 11263)
             }
             || (8205, 65039, 65038).contains(&o)
             || o < 32
@@ -4814,18 +4872,18 @@ pub fn render_welcome_card(
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_10: Option<Vec<u8>> = None;
-            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_15: Option<Vec<u8>> = None;
+            let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Vec<u8>> {
                     avatar = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA").resize((D, D), Image.LANCZOS);
                     None
                 },
             ));
-            match __try_res_9 {
+            match __try_res_14 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_10 = __r;
+                        __try_ret_15 = __r;
                     } else {
                     }
                 }
@@ -4833,7 +4891,7 @@ pub fn render_welcome_card(
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_12 = std::panic::catch_unwind(
+                            let __h_res_17 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
                                     __data_logger().debug(&format!(
                                         "{}",
@@ -4843,26 +4901,26 @@ pub fn render_welcome_card(
                                     None
                                 }),
                             );
-                            match __h_res_12 {
+                            match __h_res_17 {
                                 Ok(__hr) => {
-                                    __try_ret_10 = __hr;
+                                    __try_ret_15 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_11 = Some(__hp);
+                                    __try_pend_16 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_11 = Some(__payload);
+                            __try_pend_16 = Some(__payload);
                         }
                     } else {
-                        __try_pend_11 = Some(__payload);
+                        __try_pend_16 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_11 {
+            if let Some(__p) = __try_pend_16 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_10 {
+            if let Some(__v) = __try_ret_15 {
                 return __v;
             }
         }
@@ -5144,7 +5202,7 @@ impl WelcomeMessageButton {
         };
         __this.kind = kind.clone();
         __this.__base = {
-            let __ui_13 = Some(
+            let __ui_18 = Some(
                 if kind.as_str() == "welcome" {
                     "参加文を編集"
                 } else {
@@ -5152,10 +5210,10 @@ impl WelcomeMessageButton {
                 }
                 .to_string(),
             );
-            let __ui_14 = 1i64;
-            let __ui_15 = Some(2);
+            let __ui_19 = 1i64;
+            let __ui_20 = Some(2);
             __XlateButton::new(
-                __ui_14, __ui_13, false, None, None, None, __ui_15, None, None,
+                __ui_19, __ui_18, false, None, None, None, __ui_20, None, None,
             )
         };
         __this
@@ -5241,11 +5299,11 @@ impl WelcomeTestButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_16 = Some("テスト送信".to_string());
-            let __ui_17 = 3i64;
-            let __ui_18 = Some(2);
+            let __ui_21 = Some("テスト送信".to_string());
+            let __ui_22 = 3i64;
+            let __ui_23 = Some(2);
             __XlateButton::new(
-                __ui_17, __ui_16, false, None, None, None, __ui_18, None, None,
+                __ui_22, __ui_21, false, None, None, None, __ui_23, None, None,
             )
         };
         __this
@@ -5331,11 +5389,11 @@ impl WelcomeImageThemeButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_19 = Some("画像テーマ切替".to_string());
-            let __ui_20 = 2i64;
-            let __ui_21 = Some(3);
+            let __ui_24 = Some("画像テーマ切替".to_string());
+            let __ui_25 = 2i64;
+            let __ui_26 = Some(3);
             __XlateButton::new(
-                __ui_20, __ui_19, false, None, None, None, __ui_21, None, None,
+                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
             )
         };
         __this
@@ -5423,18 +5481,18 @@ pub async fn _welcome_image_file(
     if avatar.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_23: Option<Option<__XlateDiscordFile>> = None;
-            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_22 =
+            let mut __try_ret_28: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_27 =
                 __xlate_catch_future((async || -> Option<Option<__XlateDiscordFile>> {
                     avatar_bytes = (avatar.replace().read()).await;
                     None
                 })())
                 .await;
-            match __try_res_22 {
+            match __try_res_27 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_23 = __r;
+                        __try_ret_28 = __r;
                     } else {
                     }
                 }
@@ -5442,7 +5500,7 @@ pub async fn _welcome_image_file(
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_25 =
+                            let __h_res_30 =
                                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                     || -> Option<Option<__XlateDiscordFile>> {
                                         __data_logger().debug(&format!(
@@ -5452,26 +5510,26 @@ pub async fn _welcome_image_file(
                                         None
                                     },
                                 ));
-                            match __h_res_25 {
+                            match __h_res_30 {
                                 Ok(__hr) => {
-                                    __try_ret_23 = __hr;
+                                    __try_ret_28 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_24 = Some(__hp);
+                                    __try_pend_29 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_24 = Some(__payload);
+                            __try_pend_29 = Some(__payload);
                         }
                     } else {
-                        __try_pend_24 = Some(__payload);
+                        __try_pend_29 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_24 {
+            if let Some(__p) = __try_pend_29 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_23 {
+            if let Some(__v) = __try_ret_28 {
                 return __v;
             }
         }
@@ -5539,9 +5597,9 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
     if me.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_27: Option<bool> = None;
-            let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_32: Option<bool> = None;
+            let mut __try_pend_33: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<bool> {
                     if !(channel.permissions_for(me).send_messages) {
                         __data_logger().warning(&format!("参加・退出メッセージの送信権限がありません: guild={} channel={} kind={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), channel_id, kind));
@@ -5550,10 +5608,10 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                     None
                 },
             ));
-            match __try_res_26 {
+            match __try_res_31 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_27 = __r;
+                        __try_ret_32 = __r;
                     } else {
                     }
                 }
@@ -5561,29 +5619,29 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_29 = std::panic::catch_unwind(
+                            let __h_res_34 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
                             );
-                            match __h_res_29 {
+                            match __h_res_34 {
                                 Ok(__hr) => {
-                                    __try_ret_27 = __hr;
+                                    __try_ret_32 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_28 = Some(__hp);
+                                    __try_pend_33 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_28 = Some(__payload);
+                            __try_pend_33 = Some(__payload);
                         }
                     } else {
-                        __try_pend_28 = Some(__payload);
+                        __try_pend_33 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_28 {
+            if let Some(__p) = __try_pend_33 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_27 {
+            if let Some(__v) = __try_ret_32 {
                 return __v;
             }
         }
@@ -5640,17 +5698,17 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_31: Option<bool> = None;
-        let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_30 = __xlate_catch_future((async || -> Option<bool> {
+        let mut __try_ret_36: Option<bool> = None;
+        let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_35 = __xlate_catch_future((async || -> Option<bool> {
             (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
             None
         })())
         .await;
-        match __try_res_30 {
+        match __try_res_35 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_31 = __r;
+                    __try_ret_36 = __r;
                 } else {
                 }
             }
@@ -5658,7 +5716,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_38 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 __data_logger().exception(&format!(
                                     "参加・退出メッセージを送信できませんでした: guild={}",
@@ -5671,26 +5729,26 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                                 None
                             },
                         ));
-                        match __h_res_33 {
+                        match __h_res_38 {
                             Ok(__hr) => {
-                                __try_ret_31 = __hr;
+                                __try_ret_36 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_32 = Some(__hp);
+                                __try_pend_37 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_32 = Some(__payload);
+                        __try_pend_37 = Some(__payload);
                     }
                 } else {
-                    __try_pend_32 = Some(__payload);
+                    __try_pend_37 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_32 {
+        if let Some(__p) = __try_pend_37 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_31 {
+        if let Some(__v) = __try_ret_36 {
             return __v;
         }
     }
@@ -5717,7 +5775,16 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "welcome_enabled")))
             .clone()),
     ) {
-        (_send(guild, member, "welcome".to_string(), &(current))).await;
+        (_send(
+            {
+                let _ = (guild);
+                &serde_json::Value::Null
+            },
+            member,
+            "welcome".to_string(),
+            &(current),
+        ))
+        .await;
     }
 }
 
@@ -5741,7 +5808,16 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "goodbye_enabled")))
             .clone()),
     ) {
-        (_send(guild, member, "goodbye".to_string(), &(current))).await;
+        (_send(
+            {
+                let _ = (guild);
+                &serde_json::Value::Null
+            },
+            member,
+            "goodbye".to_string(),
+            &(current),
+        ))
+        .await;
     }
 }
 

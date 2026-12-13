@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 447,
- "full": 410,
+ "full": 411,
  "partial": 15,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup"
-  },
-  {
-   "src": "core/general/circulation/cog.py:53:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): circulation_action_failed"
   },
   {
    "src": "core/general/circulation/cog.py:62:0",

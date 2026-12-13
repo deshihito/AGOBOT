@@ -1,5 +1,7 @@
 //! 2048（core/game/game2048/game2048.py）のテスト。合体・スポーン・ゲームオーバー判定。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

@@ -2,8 +2,8 @@
  "source": "core/game/jinrou/entry.py",
  "from": "python",
  "to": "rust",
- "total": 181,
- "full": 137,
+ "total": 184,
+ "full": 141,
  "partial": 12,
  "unsupported": [
   {
@@ -161,12 +161,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `table` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:64:47",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "core/game/jinrou/entry.py:64:12",

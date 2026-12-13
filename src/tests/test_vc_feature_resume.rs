@@ -7535,12 +7535,7 @@ pub fn make_world(
     (bot, guild, alice, voice, text, target)
 }
 
-pub fn entry(
-    settings: Option<Value>,
-    voice_channel_id: i64,
-    text_channel_id: i64,
-    user_id: i64,
-) -> Value {
+pub fn entry(settings: &Value, voice_channel_id: i64, text_channel_id: i64, user_id: i64) -> Value {
     serde_json::Value::Object(
         vec![
             (
@@ -7563,8 +7558,8 @@ pub fn entry(
                 ("settings").to_string(),
                 ({
                     let __v = (settings).clone();
-                    if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
-                        __v.unwrap()
+                    if __truthy(&(__v)) {
+                        (__v).clone()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
                     }
@@ -7642,7 +7637,7 @@ impl FeatureStoreTest {
             "karaoke".to_string(),
             10,
             &(entry(
-                Some(serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![(
                         ("target_lyrics").to_string(),
                         serde_json::to_value(&("歌詞")).unwrap(),
@@ -7658,7 +7653,15 @@ impl FeatureStoreTest {
         crate::core::vc::vc_feature_restore::save_feature(
             "record".to_string(),
             10,
-            &(entry({ None }, 910, 510, 110)),
+            &(entry(
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+                910,
+                510,
+                110,
+            )),
         );
         let mut entries =
             crate::core::vc::vc_feature_restore::feature_entries("karaoke".to_string());
@@ -7731,7 +7734,7 @@ impl FeatureStoreTest {
             "changer".to_string(),
             10,
             &(entry(
-                Some(serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![(
                         ("semitones").to_string(),
                         serde_json::to_value(&(1.0)).unwrap(),

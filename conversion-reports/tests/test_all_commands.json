@@ -471,8 +471,8 @@
   {
    "src": "tests/test_all_commands.py:471:12",
    "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (optional) escape into enclosing scope"
   },
   {
    "src": "tests/test_all_commands.py:479:50",

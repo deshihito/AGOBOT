@@ -3563,7 +3563,17 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
             });
             false
         }) {
-            (_delete_temp(guild, before_channel)).await;
+            (_delete_temp(
+                {
+                    let _ = (guild);
+                    &serde_json::Value::Null
+                },
+                {
+                    let _ = (before_channel);
+                    &serde_json::Value::Null
+                },
+            ))
+            .await;
         }
     }
     let mut join_channel = guild.get_channel(
@@ -3581,7 +3591,17 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if after_channel.is_some() && after_channel.id == join_channel.id {
         if before_channel.is_none() || before_channel.id != join_channel.id {
-            (_create_temp(cog, guild, member, join_channel, &(current))).await;
+            (_create_temp(
+                cog,
+                {
+                    let _ = (guild);
+                    &serde_json::Value::Null
+                },
+                member,
+                join_channel,
+                &(current),
+            ))
+            .await;
         }
     }
 }

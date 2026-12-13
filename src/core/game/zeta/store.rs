@@ -699,9 +699,23 @@ impl CustomSituationStore {
         )
     }
     // UNIMPLEMENTED: function `_mutate` has unannotated parameter(s): fn (core/game/zeta/store.py:102:4)
-    // UNIMPLEMENTED: return type of `add` cannot be determined uniquely from its return statements (core/game/zeta/store.py:117:4)
-    // UNIMPLEMENTED: return type of `update` cannot be determined uniquely from its return statements (core/game/zeta/store.py:126:4)
-    // UNIMPLEMENTED: return type of `delete` cannot be determined uniquely from its return statements (core/game/zeta/store.py:135:4)
+    pub async fn add(&self, user_id: i64, fields: &Value) -> (Value, Option<String>) {
+        // UNIMPLEMENTED: function `op` has unannotated parameter(s): entries (core/game/zeta/store.py:118:8)
+        (self._mutate(user_id, op)).await
+    }
+    pub async fn update(
+        &self,
+        user_id: i64,
+        entry_id: String,
+        fields: &Value,
+    ) -> (Value, Option<String>) {
+        // UNIMPLEMENTED: function `op` has unannotated parameter(s): entries (core/game/zeta/store.py:127:8)
+        (self._mutate(user_id, op)).await
+    }
+    pub async fn delete(&self, user_id: i64, entry_id: String) -> (Value, Option<String>) {
+        // UNIMPLEMENTED: function `op` has unannotated parameter(s): entries (core/game/zeta/store.py:136:8)
+        (self._mutate(user_id, op)).await
+    }
 }
 
 fn main() {}

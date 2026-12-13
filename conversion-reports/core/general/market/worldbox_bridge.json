@@ -2,8 +2,8 @@
  "source": "core/general/market/worldbox_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 527,
- "full": 466,
+ "total": 560,
+ "full": 502,
  "partial": 19,
  "unsupported": [
   {
@@ -169,12 +169,6 @@
    "reason": "method `set` has no rule"
   },
   {
-   "src": "core/general/market/worldbox_bridge.py:182:36",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
    "src": "core/general/market/worldbox_bridge.py:182:18",
    "node": "Call",
    "rule": null,
@@ -185,12 +179,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set` has no rule"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:191:32",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "core/general/market/worldbox_bridge.py:191:14",
@@ -235,16 +223,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/market/worldbox_bridge.py:212:21",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:214:21",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+   "src": "core/general/market/worldbox_bridge.py:217:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/market/worldbox_bridge.py:220:14",

@@ -160,6 +160,12 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
     })
     .await
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -2621,7 +2627,67 @@ pub fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
     let mut result: HashMap<i64, f64> = HashMap::new();
     if (stored.is_object()) {
         for (raw_id, raw_ts) in stored.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/stats.py:83:12)
+            let mut channel_id: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<HashMap<i64, f64>> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<HashMap<i64, f64>> {
+                        channel_id = __xlate_parse_int(raw_id);
+                        None
+                    },
+                ));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_4 =
+                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                        || -> Option<HashMap<i64, f64>> {
+                                            {
+                                                __try_jump_0 = 2;
+                                                return None;
+                                            }
+                                            None
+                                        },
+                                    ));
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
             let mut epoch = _as_epoch(raw_ts);
             if epoch > 0.0 {
                 result.insert(channel_id, epoch);
@@ -2648,9 +2714,9 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
         .collect::<std::collections::HashMap<_, _>>();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<()> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+        let mut __try_ret_6: Option<()> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
             (update_settings(
                 guild_id,
                 KEY.to_string(),
@@ -2660,10 +2726,10 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
             None
         })())
         .await;
-        match __try_res_0 {
+        match __try_res_5 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_6 = __r;
                 } else {
                 }
             }
@@ -2671,7 +2737,7 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger().debug(&format!(
                                     "サーバースタッツの改名時刻を記録できませんでした: guild={}",
@@ -2680,26 +2746,26 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_8 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_6 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_7 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_7 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_6 {
             return;
         }
     }
@@ -2782,16 +2848,16 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_10: Option<()> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_9 = __xlate_catch_future((async || -> Option<()> {
                 (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
                 None
             })()).await;
-            match __try_res_4 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -2799,7 +2865,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.RateLimited") {
-                            let __h_res_7 = __xlate_catch_future((async || -> Option<()> {
+                            let __h_res_12 = __xlate_catch_future((async || -> Option<()> {
                                 __data_logger().warning(&format!("サーバースタッツの改名がレートリミットに当たったため、このチャンネルの改名を1時間止めます: guild={} channel={}", guild_id, channel_id));
                                 if ({ let _ = &guild_id; false }) {
                                     // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/stats.py:142:16)
@@ -2807,59 +2873,59 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
                                 }
                                 None
                             })()).await;
-                            match __h_res_7 {
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "TimeoutError") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
+                            let __h_res_13 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().debug(&format!("サーバースタッツの更新がタイムアウトしました: guild={} channel={}", guild_id, channel_id));
                                     None
-                                },
-                            ));
-                            match __h_res_8 {
+                                }),
+                            );
+                            match __h_res_13 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(
                             &__exc,
                             "discord.Forbidden|discord.HTTPException",
                         ) {
-                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
+                            let __h_res_14 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().debug(&format!("サーバースタッツを更新できませんでした: guild={} channel={}", guild_id, channel_id));
                                     None
-                                },
-                            ));
-                            match __h_res_9 {
+                                }),
+                            );
+                            match __h_res_14 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_10 {
                 return;
             }
         }
@@ -2923,11 +2989,11 @@ impl StatsRefreshButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_10 = Some("今すぐ更新".to_string());
-            let __ui_11 = 3i64;
-            let __ui_12 = Some(3);
+            let __ui_15 = Some("今すぐ更新".to_string());
+            let __ui_16 = 3i64;
+            let __ui_17 = Some(3);
             __XlateButton::new(
-                __ui_11, __ui_10, false, None, None, None, __ui_12, None, None,
+                __ui_16, __ui_15, false, None, None, None, __ui_17, None, None,
             )
         };
         __this

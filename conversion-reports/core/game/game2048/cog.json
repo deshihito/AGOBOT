@@ -10,7 +10,7 @@
    "src": "core/game/game2048/cog.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_cached"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
    "src": "core/game/game2048/cog.py:23:0",

@@ -2,8 +2,8 @@
  "source": "core/game/doubt/cog.py",
  "from": "python",
  "to": "rust",
- "total": 389,
- "full": 327,
+ "total": 390,
+ "full": 329,
  "partial": 29,
  "unsupported": [
   {
@@ -95,12 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `safe_delete` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/doubt/cog.py:289:12",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "core/game/doubt/cog.py:292:21",

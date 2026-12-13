@@ -539,12 +539,14 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, String)> {
                 let mut proc = __xlate_subprocess_run(
-                    &vec![
-                        "git",
-                        "-C",
-                        d.to_string_lossy().into_owned(),
-                        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-                    ],
+                    &{
+                        let mut __star_3: Vec<String> = Vec::new();
+                        __star_3.push("git".to_string());
+                        __star_3.push("-C".to_string());
+                        __star_3.push(d.to_string_lossy().into_owned());
+                        __star_3.extend(args.iter().cloned());
+                        __star_3
+                    },
                     true,
                     false,
                     None,
@@ -569,13 +571,13 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<(i64, String)> {
                                 return Some((127, ("git not found").to_string()));
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_4 {
                             Ok(__hr) => {
                                 __try_ret_1 = __hr;
                             }
@@ -584,13 +586,13 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
                             }
                         }
                     } else if __xlate_exc_matches(&__exc, "subprocess.TimeoutExpired") {
-                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<(i64, String)> {
                                 return Some((124, ("git command timed out").to_string()));
                                 None
                             },
                         ));
-                        match __h_res_4 {
+                        match __h_res_5 {
                             Ok(__hr) => {
                                 __try_ret_1 = __hr;
                             }
@@ -815,18 +817,18 @@ impl GatewayGitBackend {
         let mut req = urllib.request.Request(format!("{}{}", self.base_url, path));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_6: Option<(i64, Value)> = None;
-            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_7: Option<(i64, Value)> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<(i64, Value)> {
                     // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/gitpub.py:154:12)
                     None
                 },
             ));
-            match __try_res_5 {
+            match __try_res_6 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_6 = __r;
+                        __try_ret_7 = __r;
                     } else {
                     }
                 }
@@ -834,17 +836,17 @@ impl GatewayGitBackend {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<(i64, Value)> {
                                     let exc: String = __exc.msg.clone();
                                     let mut raw = exc.read().decode("utf-8");
                                     {
                                         __xlate_install_exc_hook();
-                                        let mut __try_ret_10: Option<(i64, Value)> = None;
-                                        let mut __try_pend_11: Option<
+                                        let mut __try_ret_11: Option<(i64, Value)> = None;
+                                        let mut __try_pend_12: Option<
                                             Box<dyn std::any::Any + Send>,
                                         > = None;
-                                        let __try_res_9 =
+                                        let __try_res_10 =
                                             std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                                 || -> Option<(i64, Value)> {
                                                     return Some((
@@ -857,10 +859,10 @@ impl GatewayGitBackend {
                                                     None
                                                 },
                                             ));
-                                        match __try_res_9 {
+                                        match __try_res_10 {
                                             Ok(__r) => {
                                                 if __r.is_some() {
-                                                    __try_ret_10 = __r;
+                                                    __try_ret_11 = __r;
                                                 } else {
                                                 }
                                             }
@@ -873,7 +875,7 @@ impl GatewayGitBackend {
                                                         &__exc,
                                                         "json.JSONDecodeError",
                                                     ) {
-                                                        let __h_res_12 = std::panic::catch_unwind(
+                                                        let __h_res_13 = std::panic::catch_unwind(
                                                             std::panic::AssertUnwindSafe(
                                                                 || -> Option<(i64, Value)> {
                                                                     return Some((exc.code, serde_json::Value::Object(vec![(("error").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })].into_iter().collect())));
@@ -881,42 +883,42 @@ impl GatewayGitBackend {
                                                                 },
                                                             ),
                                                         );
-                                                        match __h_res_12 {
+                                                        match __h_res_13 {
                                                             Ok(__hr) => {
-                                                                __try_ret_10 = __hr;
+                                                                __try_ret_11 = __hr;
                                                             }
                                                             Err(__hp) => {
-                                                                __try_pend_11 = Some(__hp);
+                                                                __try_pend_12 = Some(__hp);
                                                             }
                                                         }
                                                     } else {
-                                                        __try_pend_11 = Some(__payload);
+                                                        __try_pend_12 = Some(__payload);
                                                     }
                                                 } else {
-                                                    __try_pend_11 = Some(__payload);
+                                                    __try_pend_12 = Some(__payload);
                                                 }
                                             }
                                         }
-                                        if let Some(__p) = __try_pend_11 {
+                                        if let Some(__p) = __try_pend_12 {
                                             std::panic::resume_unwind(__p);
                                         }
-                                        if let Some(__v) = __try_ret_10 {
+                                        if let Some(__v) = __try_ret_11 {
                                             return Some(__v);
                                         }
                                     }
                                     None
                                 },
                             ));
-                            match __h_res_8 {
+                            match __h_res_9 {
                                 Ok(__hr) => {
-                                    __try_ret_6 = __hr;
+                                    __try_ret_7 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
+                                    __try_pend_8 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_13 = std::panic::catch_unwind(
+                            let __h_res_14 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
                                     let exc: String = __exc.msg.clone();
                                     return Some((
@@ -940,26 +942,26 @@ impl GatewayGitBackend {
                                     None
                                 }),
                             );
-                            match __h_res_13 {
+                            match __h_res_14 {
                                 Ok(__hr) => {
-                                    __try_ret_6 = __hr;
+                                    __try_ret_7 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
+                                    __try_pend_8 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_7 = Some(__payload);
+                            __try_pend_8 = Some(__payload);
                         }
                     } else {
-                        __try_pend_7 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_7 {
+            if let Some(__p) = __try_pend_8 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_6 {
+            if let Some(__v) = __try_ret_7 {
                 return __v;
             }
         }

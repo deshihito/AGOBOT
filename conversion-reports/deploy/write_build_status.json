@@ -2,16 +2,10 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 298,
- "full": 268,
+ "total": 299,
+ "full": 270,
  "partial": 25,
  "unsupported": [
-  {
-   "src": "deploy/write_build_status.py:33:28",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
   {
    "src": "deploy/write_build_status.py:107:4",
    "node": "Try",

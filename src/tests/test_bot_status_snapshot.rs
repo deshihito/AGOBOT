@@ -6819,14 +6819,26 @@ impl BuildHistoryTest {
             &(serde_json::to_value(&(42)).unwrap()),
             Some(__data_STARTED()),
             Some(__data_NOW()),
-            (),
-            (),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         )
     }
     pub fn test_first_sample_creates_today(&mut self) {
         let mut history = build_history(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             &(self.snapshot(3, 1234)),
             &(serde_json::Value::Object(vec![].into_iter().collect())),
             Some(__data_NOW()),
@@ -6868,7 +6880,10 @@ impl BuildHistoryTest {
     }
     pub fn test_same_day_accumulates_and_refreshes_counts(&mut self) {
         let mut first = build_history(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             &(self.snapshot(3, 1234)),
             &(serde_json::Value::Object(vec![].into_iter().collect())),
             Some(__data_NOW()),
@@ -7078,9 +7093,18 @@ impl BuildSnapshotTest {
             &(serde_json::to_value(&(42)).unwrap()),
             Some(__data_STARTED()),
             Some(__data_NOW()),
-            (),
-            (),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(snapshot)),
@@ -7114,12 +7138,24 @@ impl BuildSnapshotTest {
         let mut snapshot = build_snapshot(
             &(serde_json::to_value(&(0)).unwrap()),
             &(serde_json::to_value(&(0)).unwrap()),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             { None },
             Some(__data_NOW()),
-            (),
-            (),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         );
         {
             let __v = __xlate_py_subscript(
@@ -7151,13 +7187,22 @@ impl BuildSnapshotTest {
     pub fn test_bad_counts_are_clamped(&mut self) {
         let mut snapshot = build_snapshot(
             &(serde_json::to_value(&(-5)).unwrap()),
-            "abc",
+            &(serde_json::Value::String(("abc").to_string())),
             &(serde_json::to_value(&(-1)).unwrap()),
             Some(__data_STARTED()),
             Some(__data_NOW()),
-            (),
-            (),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         );
         __xlate_assert_eq(
             __xlate_py_subscript(

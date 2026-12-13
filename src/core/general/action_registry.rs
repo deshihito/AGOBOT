@@ -1714,7 +1714,10 @@ pub fn __data__CHANGER_PARAMS() -> &'static (ParamSpec, ParamSpec, ParamSpec) {
                 "ピッチ（半音）".to_string(),
                 "number".to_string(),
                 false,
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(-24.0),
                 Some(24.0),
                 "声の高さのずらし幅".to_string(),
@@ -1724,7 +1727,10 @@ pub fn __data__CHANGER_PARAMS() -> &'static (ParamSpec, ParamSpec, ParamSpec) {
                 "目標バッファ（ms）".to_string(),
                 "number".to_string(),
                 false,
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(20.0),
                 Some(2000.0),
                 "".to_string(),
@@ -1734,7 +1740,10 @@ pub fn __data__CHANGER_PARAMS() -> &'static (ParamSpec, ParamSpec, ParamSpec) {
                 "上限バッファ（ms）".to_string(),
                 "number".to_string(),
                 false,
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
                 Some(20.0),
                 Some(4000.0),
                 "".to_string(),
@@ -1745,7 +1754,7 @@ pub fn __data__CHANGER_PARAMS() -> &'static (ParamSpec, ParamSpec, ParamSpec) {
 
 pub fn __data_VC_ACTION_PARAMS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("echo_start").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), false, (), Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("karaoke_start").to_string(), serde_json::to_value(&((ParamSpec::new("lyrics".to_string(), "お題の歌詞".to_string(), "text".to_string(), true, (), { None }, { None }, "カラオケのお題にする歌詞".to_string()),))).unwrap()), (("changer_start").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("changer_status").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("echo_delay").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), true, (), Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("gvc_room_create").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()), ParamSpec::new("max_servers".to_string(), "最大参加サーバー数（0=無制限）".to_string(), "int".to_string(), false, (), Some(((0) as f64)), Some(((9999) as f64)), "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, (), { None }, { None }, "入力すると非公開ルーム".to_string()), ParamSpec::new("desc".to_string(), "説明".to_string(), "text".to_string(), false, (), { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), false, (), { None }, { None }, "話の話題（空欄でテーマなし）".to_string())))).unwrap()), (("gvc_lang_setting").to_string(), serde_json::to_value(&((ParamSpec::new("lang".to_string(), "表示言語".to_string(), "text".to_string(), false, (), { None }, { None }, ("空欄=サーバーの言語設定と同じ / all=すべて表示 / ja・en・zh・ko・id・th・ar・hi").to_string()),))).unwrap()), (("gvc_room_theme").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), true, (), { None }, { None }, "「自動」で日替わり、「なし」でテーマなし、それ以外はそのテーマで固定".to_string())))).unwrap()), (("gvc_room_info").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()),))).unwrap()), (("gvc_room_delete").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()),))).unwrap()), (("gvc_chat_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, (), { None }, { None }, "非公開ルームのみ".to_string())))).unwrap()), (("gvc_auto_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "".to_string()),))).unwrap()), (("global_start").to_string(), serde_json::to_value(&((ParamSpec::new("room".to_string(), "ルーム名".to_string(), "text".to_string(), true, (), { None }, { None }, "参加するグローバルVCルーム名".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, (), { None }, { None }, "非公開ルームのパスワード".to_string())))).unwrap())].into_iter().collect()))
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("echo_start").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("karaoke_start").to_string(), serde_json::to_value(&((ParamSpec::new("lyrics".to_string(), "お題の歌詞".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "カラオケのお題にする歌詞".to_string()),))).unwrap()), (("changer_start").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("changer_status").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("echo_delay").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), true, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("gvc_room_create").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("max_servers".to_string(), "最大参加サーバー数（0=無制限）".to_string(), "int".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(((0) as f64)), Some(((9999) as f64)), "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "入力すると非公開ルーム".to_string()), ParamSpec::new("desc".to_string(), "説明".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "話の話題（空欄でテーマなし）".to_string())))).unwrap()), (("gvc_lang_setting").to_string(), serde_json::to_value(&((ParamSpec::new("lang".to_string(), "表示言語".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, ("空欄=サーバーの言語設定と同じ / all=すべて表示 / ja・en・zh・ko・id・th・ar・hi").to_string()),))).unwrap()), (("gvc_room_theme").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "「自動」で日替わり、「なし」でテーマなし、それ以外はそのテーマで固定".to_string())))).unwrap()), (("gvc_room_info").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()),))).unwrap()), (("gvc_room_delete").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()),))).unwrap()), (("gvc_chat_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのみ".to_string())))).unwrap()), (("gvc_auto_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()),))).unwrap()), (("global_start").to_string(), serde_json::to_value(&((ParamSpec::new("room".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "参加するグローバルVCルーム名".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのパスワード".to_string())))).unwrap())].into_iter().collect()))
 }
 
 pub fn build_vc_actions() -> Vec<ActionSpec> {
@@ -1943,7 +1952,10 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (core/general/action_registry.py:653:4)
     use crate::core::game::hub::game_guides::GAME_ORDER;
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
-    specs.extend(build_general_actions(GENERAL_ACTIONS, GENERAL_GENRES));
+    specs.extend(build_general_actions(
+        &(serde_json::to_value(&(GENERAL_ACTIONS)).unwrap()),
+        &(serde_json::to_value(&(GENERAL_GENRES)).unwrap()),
+    ));
     specs.extend(build_vc_actions());
     specs.extend(build_game_actions(
         (GAME_ORDER)
@@ -1958,7 +1970,7 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     specs.extend(build_support_actions(
         crate::core::support::common::__data_SUPPORT_ACTIONS(),
         SUPPORT_ACTIONS_BY_GENRE,
-        SUPPORT_GENRES,
+        &(serde_json::to_value(&(SUPPORT_GENRES)).unwrap()),
     ));
     specs.extend(build_help_actions());
     specs

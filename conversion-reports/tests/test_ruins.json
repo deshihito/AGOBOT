@@ -2,9 +2,9 @@
  "source": "tests/test_ruins.py",
  "from": "python",
  "to": "rust",
- "total": 354,
- "full": 339,
- "partial": 11,
+ "total": 374,
+ "full": 358,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_ruins.py:5:0",
@@ -23,12 +23,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ruins.py:22:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `forced_game` has unannotated parameter(s): deck_cards"
   }
  ],
  "partial_notes": [
@@ -61,6 +55,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_ruins.py:22:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `forced_game` inferred from same-module call sites/defaults: deck_cards: Vec<(String, Value)>"
+  },
+  {
+   "src": "tests/test_ruins.py:22:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `forced_game` inferred as `RuinsGame`"
   },
   {
    "src": "tests/test_ruins.py:59:8",

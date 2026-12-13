@@ -1710,7 +1710,20 @@ impl PlaylistsMixin {
             None,
         );
         let mut view = PlaylistLibraryView(self, embed);
-        (r.send((), (), as_panel_v2(view), (), true, false, false, ())).await;
+        (r.send(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            (),
+            as_panel_v2(view),
+            (),
+            true,
+            false,
+            false,
+            (),
+        ))
+        .await;
     }
     pub fn _serialize_personal_playlist(&self, guild_id: i64) -> Vec<String> {
         let mut state = self.get_state(guild_id);

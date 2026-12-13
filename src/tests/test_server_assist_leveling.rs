@@ -9083,7 +9083,10 @@ impl LevelingRewardsTest {
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(1);
         (crate::core::support::server_assist::features::leveling::handle_level_rewards(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             guild,
             member,
             1,
@@ -9119,7 +9122,10 @@ impl LevelingRewardsTest {
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(1);
         (crate::core::support::server_assist::features::leveling::handle_level_rewards(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             guild,
             member,
             1,
@@ -9166,7 +9172,10 @@ impl LevelingRewardsTest {
         let mut member = FakeMember::new(1);
         member.roles = vec![guild.high_role];
         (crate::core::support::server_assist::features::leveling::handle_level_rewards(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             guild,
             member,
             1,
@@ -9198,7 +9207,10 @@ impl LevelingRewardsTest {
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(1);
         (crate::core::support::server_assist::features::leveling::handle_level_rewards(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             guild,
             member,
             1,
@@ -9230,7 +9242,10 @@ impl LevelingRewardsTest {
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(1);
         (crate::core::support::server_assist::features::leveling::handle_level_rewards(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             guild,
             member,
             5,

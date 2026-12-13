@@ -6491,7 +6491,7 @@ impl ApplyWordTest {
                 let __pyt_1 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
                         &(self.state),
-                        "りんご",
+                        &(serde_json::Value::String(("りんご").to_string())),
                         &(serde_json::to_value(&(1)).unwrap()),
                     ))
                     .clone();
@@ -6514,7 +6514,7 @@ impl ApplyWordTest {
                 let __pyt_3 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
                         &(self.state),
-                        "ごりら",
+                        &(serde_json::Value::String(("ごりら").to_string())),
                         &(serde_json::to_value(&(2)).unwrap()),
                     ))
                     .clone();
@@ -6537,7 +6537,7 @@ impl ApplyWordTest {
                 let __pyt_5 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
                         &(self.state),
-                        "らくだ",
+                        &(serde_json::Value::String(("らくだ").to_string())),
                         &(serde_json::to_value(&(1)).unwrap()),
                     ))
                     .clone();
@@ -6586,13 +6586,13 @@ impl ApplyWordTest {
     pub fn test_wrong_start_breaks_chain(&mut self) {
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
             &(self.state),
-            "りんご",
+            &(serde_json::Value::String(("りんご").to_string())),
             &(serde_json::to_value(&(1)).unwrap()),
         );
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
                 &(self.state),
-                "すし",
+                &(serde_json::Value::String(("すし").to_string())),
                 &(serde_json::to_value(&(2)).unwrap()),
             );
         __xlate_assert_eq(
@@ -6639,18 +6639,18 @@ impl ApplyWordTest {
     pub fn test_n_ending_breaks_chain(&mut self) {
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
             &(self.state),
-            "りんご",
+            &(serde_json::Value::String(("りんご").to_string())),
             &(serde_json::to_value(&(1)).unwrap()),
         );
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
             &(self.state),
-            "ごりら",
+            &(serde_json::Value::String(("ごりら").to_string())),
             &(serde_json::to_value(&(1)).unwrap()),
         );
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
                 &(self.state),
-                "らっぱん",
+                &(serde_json::Value::String(("らっぱん").to_string())),
                 &(serde_json::to_value(&(1)).unwrap()),
             );
         __xlate_assert_eq(
@@ -6727,7 +6727,7 @@ impl ApplyWordTest {
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
                 &(self.state),
-                "らくだ",
+                &(serde_json::Value::String(("らくだ").to_string())),
                 &(serde_json::to_value(&(1)).unwrap()),
             );
         __xlate_assert_eq(
@@ -6753,7 +6753,7 @@ impl ApplyWordTest {
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
                 &(self.state),
-                "らいおん",
+                &(serde_json::Value::String(("らいおん").to_string())),
                 &(serde_json::to_value(&(1)).unwrap()),
             );
         __xlate_assert_eq(
@@ -6790,12 +6790,12 @@ impl ApplyWordTest {
     pub fn test_break_then_new_chain_starts_fresh(&mut self) {
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
             &(self.state),
-            "りんご",
+            &(serde_json::Value::String(("りんご").to_string())),
             &(serde_json::to_value(&(1)).unwrap()),
         );
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
             &(self.state),
-            "すし",
+            &(serde_json::Value::String(("すし").to_string())),
             &(serde_json::to_value(&(1)).unwrap()),
         );
         __xlate_assert_eq(
@@ -6803,7 +6803,7 @@ impl ApplyWordTest {
                 let __pyt_9 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
                         &(self.state),
-                        "しか",
+                        &(serde_json::Value::String(("しか").to_string())),
                         &(serde_json::to_value(&(2)).unwrap()),
                     ))
                     .clone();
@@ -7183,7 +7183,10 @@ impl ResidentSettingsTest {
             serde_json::Value::Null,
         );
         (crate::core::support::server_assist::features::shiritori_resident::on_message(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             message,
         ))
         .await;
@@ -7195,7 +7198,10 @@ impl ResidentSettingsTest {
         );
         message2.channel = message.channel;
         (crate::core::support::server_assist::features::shiritori_resident::on_message(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             message2,
         ))
         .await;
@@ -7233,7 +7239,10 @@ impl ResidentSettingsTest {
         );
         breaker.channel = message.channel;
         (crate::core::support::server_assist::features::shiritori_resident::on_message(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             breaker,
         ))
         .await;
@@ -7267,7 +7276,10 @@ impl ResidentSettingsTest {
     pub async fn test_non_kana_and_other_channels_ignored(&mut self) {
         (self._enable()).await;
         (crate::core::support::server_assist::features::shiritori_resident::on_message(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMessage::new(
                 serde_json::to_value(&("こんにちは、今日はいい天気ですね")).unwrap(),
                 10,
@@ -7276,7 +7288,10 @@ impl ResidentSettingsTest {
         ))
         .await;
         (crate::core::support::server_assist::features::shiritori_resident::on_message(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMessage::new(
                 serde_json::to_value(&("りんご")).unwrap(),
                 99,
@@ -7325,7 +7340,10 @@ impl ResidentSettingsTest {
         ))
         .await;
         (crate::core::support::server_assist::features::shiritori_resident::on_message(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMessage::new(
                 serde_json::to_value(&("りんご")).unwrap(),
                 10,
@@ -7336,7 +7354,10 @@ impl ResidentSettingsTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::shiritori_resident::settings(1))), __XlatePyVal::Str(("channels").to_string())), __XlatePyVal::Int(((10)) as i128)), __XlatePyVal::Str(("chain").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         (self._enable()).await;
         (crate::core::support::server_assist::features::shiritori_resident::on_message(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             FakeMessage::new(
                 serde_json::to_value(&("りんご")).unwrap(),
                 10,

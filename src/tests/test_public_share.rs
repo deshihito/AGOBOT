@@ -5,6 +5,8 @@
 //! - EXPステータスは本人だけが操作でき、「公開で出す」で公開できる
 //! - 公開化した EXPランキングの「更新」は誰が押しても同じ公開データを再表示する
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

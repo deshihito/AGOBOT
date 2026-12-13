@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1203,
- "full": 1070,
- "partial": 87,
+ "total": 1202,
+ "full": 1072,
+ "partial": 86,
  "unsupported": [
   {
    "src": "core/general/ai/ai_latex.py:121:43",
@@ -185,18 +185,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:334:70",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:330:84",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/ai/ai_latex.py:345:4",
@@ -649,12 +637,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:319:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_resolve` inferred from same-module call sites/defaults: formula: String"
   },
   {
    "src": "core/general/ai/ai_latex.py:330:12",

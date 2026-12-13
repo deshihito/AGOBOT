@@ -40,7 +40,7 @@
    "src": "core/vc/saito.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fetch_avatar_bytes, render_leaderboard_png"
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
   },
   {
    "src": "core/vc/saito.py:41:0",

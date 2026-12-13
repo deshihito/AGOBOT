@@ -2945,8 +2945,9 @@ pub use crate::core::vc::voice_media::FRAME_BYTES;
 pub use crate::core::vc::match_image::render_match_card;
 // UNIMPLEMENTED: project import `core.vc.match_image` has unresolved symbol(s): fetch_guild_icon_bytes (core/vc/saito.py:30:0)
 
+pub use crate::core::leaderboard_image::board_safe_name;
 pub use crate::core::leaderboard_image::BoardRow;
-// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fetch_avatar_bytes, render_leaderboard_png (core/vc/saito.py:31:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png (core/vc/saito.py:31:0)
 
 pub const MEMBERS_BOARD_MAX: i64 = 60;
 

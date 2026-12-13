@@ -487,10 +487,10 @@ impl FakeKV {
 }
 
 pub fn make_worker(
-    nations: Option<Value>,
-    settings: Option<Value>,
-    directory: Option<Value>,
-    board: Option<Value>,
+    nations: &Value,
+    settings: &Value,
+    directory: &Value,
+    board: &Value,
     guild_channels: Option<Vec<(String, Vec<Value>)>>,
     global_ids: Option<HashSet<String>>,
 ) -> (
@@ -498,22 +498,10 @@ pub fn make_worker(
     HashMap<String, FakeKV>,
 ) {
     let mut kvs = HashMap::from([
-        (
-            "directory".to_string(),
-            FakeKV::new(serde_json::to_value(&(directory)).unwrap()),
-        ),
-        (
-            "nations".to_string(),
-            FakeKV::new(serde_json::to_value(&(nations)).unwrap()),
-        ),
-        (
-            "settings".to_string(),
-            FakeKV::new(serde_json::to_value(&(settings)).unwrap()),
-        ),
-        (
-            "board".to_string(),
-            FakeKV::new(serde_json::to_value(&(board)).unwrap()),
-        ),
+        ("directory".to_string(), FakeKV::new(directory.clone())),
+        ("nations".to_string(), FakeKV::new(nations.clone())),
+        ("settings".to_string(), FakeKV::new(settings.clone())),
+        ("board".to_string(), FakeKV::new(board.clone())),
     ]);
     let mut worker =
         crate::core::general::circulation::worldbox_discord::WorldBoxDiscordWorker::new(
@@ -831,13 +819,16 @@ pub fn test_parse_nation_guild_ids() {
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(crate::core::general::circulation::worldbox_discord::parse_nation_guild_ids(())
-        == std::collections::HashSet::new())
+    if !(crate::core::general::circulation::worldbox_discord::parse_nation_guild_ids({
+        let _ = (());
+        &serde_json::Value::Null
+    }) == std::collections::HashSet::new())
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(crate::core::general::circulation::worldbox_discord::parse_nation_guild_ids("not json")
-        == std::collections::HashSet::new())
+    if !(crate::core::general::circulation::worldbox_discord::parse_nation_guild_ids(
+        &(serde_json::Value::String(("not json").to_string())),
+    ) == std::collections::HashSet::new())
     {
         __xlate_raise("AssertionError", String::new());
     }
@@ -942,10 +933,19 @@ pub fn test_publish_directory_only_for_nations() {
         ),
     ];
     let (mut worker, mut kvs) = make_worker(
-        Some(nations),
-        { None },
-        { None },
-        { None },
+        &(nations),
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
         Some(guild_channels),
         Some(std::collections::HashSet::from([GLOBAL_CID.to_string()])),
     );
@@ -1099,8 +1099,10 @@ pub fn test_parse_union_link_modes_and_legacy() {
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(crate::core::general::circulation::worldbox_discord::parse_union_link(())
-        == ("none".to_string(), ()))
+    if !(crate::core::general::circulation::worldbox_discord::parse_union_link({
+        let _ = (());
+        &serde_json::Value::Null
+    }) == ("none".to_string(), ()))
     {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1377,10 +1379,20 @@ pub fn test_handle_message_appends_to_board() {
         .into_iter()
         .collect(),
     );
-    let (mut worker, mut kvs) =
-        make_worker({ None }, Some(settings), { None }, Some(board), { None }, {
-            None
-        });
+    let (mut worker, mut kvs) = make_worker(
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        &(settings),
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        &(board),
+        { None },
+        { None },
+    );
     if !(__xlate_block_on(worker.handle_message(&(snapshot(HashMap::new())))) == true) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1466,10 +1478,20 @@ pub fn test_handle_message_filters() {
         .into_iter()
         .collect(),
     );
-    let (mut worker, mut kvs) =
-        make_worker({ None }, Some(settings), { None }, Some(board), { None }, {
-            None
-        });
+    let (mut worker, mut kvs) = make_worker(
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        &(settings),
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        &(board),
+        { None },
+        { None },
+    );
     if !(__xlate_block_on(worker.handle_message(
         &(snapshot(HashMap::from([(
             "author_is_bot".to_string(),
@@ -1602,10 +1624,13 @@ pub fn test_handle_message_global_mode_uses_directory() {
         .collect(),
     );
     let (mut worker, mut kvs) = make_worker(
-        { None },
-        Some(settings),
-        Some(directory),
-        Some(board),
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        &(settings),
+        &(directory),
+        &(board),
         { None },
         { None },
     );
@@ -1654,9 +1679,23 @@ pub fn test_handle_message_no_link() {
         .into_iter()
         .collect(),
     );
-    let (mut worker, mut kvs) = make_worker({ None }, { None }, { None }, Some(board), { None }, {
-        None
-    });
+    let (mut worker, mut kvs) = make_worker(
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
+        &(board),
+        { None },
+        { None },
+    );
     if !(__xlate_block_on(worker.handle_message(&(snapshot(HashMap::new())))) == false) {
         __xlate_raise("AssertionError", String::new());
     }

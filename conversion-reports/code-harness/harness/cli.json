@@ -2,9 +2,9 @@
  "source": "code-harness/harness/cli.py",
  "from": "python",
  "to": "rust",
- "total": 398,
- "full": 350,
- "partial": 34,
+ "total": 403,
+ "full": 359,
+ "partial": 36,
  "unsupported": [
   {
    "src": "code-harness/harness/cli.py:9:0",
@@ -53,42 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stat` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:70:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:74:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:74:53",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:75:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:75:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:75:58",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   }
  ],
  "partial_notes": [
@@ -139,6 +103,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/cli.py:71:27",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "code-harness/harness/cli.py:146:11",

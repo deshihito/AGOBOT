@@ -7231,7 +7231,7 @@ impl MemeAttachmentTest {
             let __v = match &(crate::core::general::meme::_meme_image_attachment(todo!(
                 "UNIMPLEMENTED: TestCase method `_Msg` is unsupported"
             ))) {
-                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -7246,7 +7246,7 @@ impl MemeAttachmentTest {
             let __v = match &(crate::core::general::meme::_meme_image_attachment(todo!(
                 "UNIMPLEMENTED: TestCase method `_Msg` is unsupported"
             ))) {
-                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {

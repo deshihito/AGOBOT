@@ -8733,7 +8733,11 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_39 = (crate::core::support::worldbox::link::parse_union_link(())).clone();
+                let __pyt_39 = (crate::core::support::worldbox::link::parse_union_link({
+                    let _ = (());
+                    &serde_json::Value::Null
+                }))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_39.0).to_string()),
                     match (&__pyt_39.1) {
@@ -8751,8 +8755,10 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_43 =
-                    (crate::core::support::worldbox::link::parse_union_link("not json")).clone();
+                let __pyt_43 = (crate::core::support::worldbox::link::parse_union_link(
+                    &(serde_json::Value::String(("not json").to_string())),
+                ))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_43.0).to_string()),
                     match (&__pyt_43.1) {
@@ -8843,10 +8849,13 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Set(
-                (crate::core::support::worldbox::link::parse_nation_guild_ids(()))
-                    .iter()
-                    .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
-                    .collect(),
+                (crate::core::support::worldbox::link::parse_nation_guild_ids({
+                    let _ = (());
+                    &serde_json::Value::Null
+                }))
+                .iter()
+                .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
+                .collect(),
             ),
             __XlatePyVal::Set(vec![]),
             self.__base.long_message,
@@ -8877,7 +8886,7 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             match &(crate::core::support::worldbox::link::global_reuse_channel_id(
                 vec![10, 55, 77],
-                std::collections::HashSet::from([55]),
+                Some(std::collections::HashSet::from([55])),
             )) {
                 Some(__pyv_56) => __XlatePyVal::Int((*(__pyv_56)) as i128),
                 None => __XlatePyVal::Null,
@@ -8889,7 +8898,7 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             match &(crate::core::support::worldbox::link::global_reuse_channel_id(
                 vec![10],
-                std::collections::HashSet::from(["55".to_string()]),
+                Some(std::collections::HashSet::from(["55".to_string()])),
             )) {
                 Some(__pyv_58) => __XlatePyVal::Int((*(__pyv_58)) as i128),
                 None => __XlatePyVal::Null,
@@ -8901,7 +8910,10 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             match &(crate::core::support::worldbox::link::global_reuse_channel_id(
                 vec![55],
-                std::collections::HashSet::from(["55".to_string(), "77".to_string()]),
+                Some(std::collections::HashSet::from([
+                    "55".to_string(),
+                    "77".to_string(),
+                ])),
             )) {
                 Some(__pyv_60) => __XlatePyVal::Int((*(__pyv_60)) as i128),
                 None => __XlatePyVal::Null,
@@ -8913,7 +8925,7 @@ impl RecordFormatTest {
         {
             let __v = match &(crate::core::support::worldbox::link::global_reuse_channel_id(
                 Vec::<i64>::new(),
-                std::collections::HashSet::from([55]),
+                Some(std::collections::HashSet::from([55])),
             )) {
                 Some(__pyv_62) => __XlatePyVal::Int((*(__pyv_62)) as i128),
                 None => __XlatePyVal::Null,
@@ -8927,13 +8939,13 @@ impl RecordFormatTest {
             }
         };
         {
-            let __v = match &(crate::core::support::worldbox::link::global_reuse_channel_id(
-                vec![55],
-                (),
-            )) {
-                Some(__pyv_64) => __XlatePyVal::Int((*(__pyv_64)) as i128),
-                None => __XlatePyVal::Null,
-            };
+            let __v =
+                match &(crate::core::support::worldbox::link::global_reuse_channel_id(vec![55], {
+                    None
+                })) {
+                    Some(__pyv_64) => __XlatePyVal::Int((*(__pyv_64)) as i128),
+                    None => __XlatePyVal::Null,
+                };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,

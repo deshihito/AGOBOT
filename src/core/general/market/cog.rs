@@ -1805,9 +1805,9 @@ pub use crate::core::support::storage::KVStore;
 
 // project import `core.game.hub` resolved via crate::
 
+pub use crate::core::support::messages::market_trade_failed;
 pub use crate::core::support::messages::COIN_UPDATE_FAILED_RETRY;
 pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): market_trade_failed (core/general/market/cog.py:36:0)
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view (core/general/market/cog.py:37:0)
@@ -1863,7 +1863,7 @@ pub fn _market_changes(state: &Value) -> (f64, f64) {
         __v.reverse();
         __v
     } {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/market/cog.py:81:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (at) escape into enclosing scope (core/general/market/cog.py:81:8)
         if at <= ((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))) {
             change_1h = __truediv(
                 rate,
@@ -2041,9 +2041,9 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
     );
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Option<Vec<u8>>> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_2: Option<Option<Vec<u8>>> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<Option<Vec<u8>>> {
                 return Some(render_market_chart_png(
                     buckets,
@@ -2055,10 +2055,10 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
                 None
             },
         ));
-        match __try_res_0 {
+        match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_2 = __r;
                 } else {
                 }
             }
@@ -2066,7 +2066,7 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Vec<u8>>> {
                                 __data_logger().exception(&format!(
                                     "{}",
@@ -2076,26 +2076,26 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_4 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_2 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_3 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_3 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_3 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_2 {
             return __v;
         }
     }

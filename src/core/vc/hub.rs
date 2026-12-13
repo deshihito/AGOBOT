@@ -134,6 +134,19 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
     })
     .await
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateChoice {
+    name: String,
+    value: serde_json::Value,
+}
+impl __XlateChoice {
+    fn new(name: String, value: serde_json::Value) -> Self {
+        Self { name, value }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        serde_json::json!({ "name": self.name, "value": self.value })
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1258,7 +1271,123 @@ impl VoiceHub {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: class variable `VOICE_ACTIONS` has no determinable type (core/vc/hub.py:34:4)
+    pub fn __classvar_VOICE_ACTIONS() -> Vec<__XlateChoice> {
+        static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            let mut __star_0: Vec<__XlateChoice> = Vec::new();
+            __star_0.push(__XlateChoice::new(
+                "VC参加".to_string(),
+                serde_json::to_value(&("join")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "VC退出".to_string(),
+                serde_json::to_value(&("leave")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "VC状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "音楽操作パネル".to_string(),
+                serde_json::to_value(&("music_panel")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ラジオ".to_string(),
+                serde_json::to_value(&("radio_panel")).unwrap(),
+            ));
+            __star_0.extend(
+                {
+                    let __t = ((
+                        ("開始".to_string(), "start".to_string()),
+                        ("停止".to_string(), "stop".to_string()),
+                        ("状態".to_string(), "status".to_string()),
+                        ("音程解析".to_string(), "pitch".to_string()),
+                    ));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (label, value) = __comp_item.clone();
+                    Some(__XlateChoice::new(
+                        format!("録音: {}", label),
+                        serde_json::to_value(&(format!("record_{}", value))).unwrap(),
+                    ))
+                })
+                .collect::<Vec<_>>()
+                .iter()
+                .cloned(),
+            );
+            __star_0.extend(
+                {
+                    let __t = ((
+                        ("開始".to_string(), "start".to_string()),
+                        ("停止".to_string(), "stop".to_string()),
+                        ("遅延変更".to_string(), "delay".to_string()),
+                    ));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (label, value) = __comp_item.clone();
+                    Some(__XlateChoice::new(
+                        format!("やまびこ: {}", label),
+                        serde_json::to_value(&(format!("echo_{}", value))).unwrap(),
+                    ))
+                })
+                .collect::<Vec<_>>()
+                .iter()
+                .cloned(),
+            );
+            __star_0.push(__XlateChoice::new(
+                "文字起こし: 開始".to_string(),
+                serde_json::to_value(&("transcribe_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "文字起こし: 停止".to_string(),
+                serde_json::to_value(&("transcribe_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "カラオケ: 開始".to_string(),
+                serde_json::to_value(&("karaoke_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "カラオケ: 停止".to_string(),
+                serde_json::to_value(&("karaoke_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "カラオケ: 採点".to_string(),
+                serde_json::to_value(&("karaoke_score")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ボイスチェンジャー: 開始".to_string(),
+                serde_json::to_value(&("changer_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ボイスチェンジャー: 停止".to_string(),
+                serde_json::to_value(&("changer_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ボイスチェンジャー: 状態/設定".to_string(),
+                serde_json::to_value(&("changer_status")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ランダム通話: 開始/参加".to_string(),
+                serde_json::to_value(&("match_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ランダム通話: 終了/退出".to_string(),
+                serde_json::to_value(&("match_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "グローバルVC: 開始/参加".to_string(),
+                serde_json::to_value(&("global_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "グローバルVC: 終了/退出".to_string(),
+                serde_json::to_value(&("global_stop")).unwrap(),
+            ));
+            __star_0
+        })
+        .clone()
+    }
     // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): interaction (core/vc/hub.py:65:4)
     pub async fn _try_load_cog(&self, key: String) -> Option<Value> {
         let mut module_name = LAZY_EXTENSIONS
@@ -1271,32 +1400,32 @@ impl VoiceHub {
         let mut extension = format!("cogs.{}", module_name);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<Option<Value>> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = __xlate_catch_future((async || -> Option<Option<Value>> {
+            let mut __try_ret_2: Option<Option<Value>> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 = __xlate_catch_future((async || -> Option<Option<Value>> {
                 (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported"))
                     .await;
                 None
             })())
             .await;
-            match __try_res_0 {
+            match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_2 = __r;
                     } else {
-                        let __else_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __else_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger()
                                     .info(&format!("拡張 {} を遅延ロードしました", extension));
                                 None
                             },
                         ));
-                        match __else_res_3 {
+                        match __else_res_4 {
                             Ok(__er) => {
-                                __try_ret_1 = __er;
+                                __try_ret_2 = __er;
                             }
                             Err(__ep) => {
-                                __try_pend_2 = Some(__ep);
+                                __try_pend_3 = Some(__ep);
                             }
                         }
                     }
@@ -1305,7 +1434,7 @@ impl VoiceHub {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "commands.ExtensionAlreadyLoaded") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<Value>> {
                                     __data_logger().warning(&format!(
                                         "{} は読み込み済みですが Cog {} が見つかりません",
@@ -1321,16 +1450,16 @@ impl VoiceHub {
                                     None
                                 },
                             ));
-                            match __h_res_4 {
+                            match __h_res_5 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_2 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_3 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<Value>> {
                                     __data_logger().exception(&format!(
                                         "拡張 {} の読み込みに失敗しました（Cog: {}）",
@@ -1347,26 +1476,26 @@ impl VoiceHub {
                                     None
                                 },
                             ));
-                            match __h_res_5 {
+                            match __h_res_6 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_2 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_3 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_3 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_3 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_2 {
                 return __v;
             }
         }
@@ -1389,19 +1518,19 @@ impl VoiceHub {
         let mut deferred = true;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_7: Option<()> = None;
-            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_8: Option<()> = None;
+            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_7 = __xlate_catch_future((async || -> Option<()> {
                 (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported")
                     .defer())
                 .await;
                 None
             })())
             .await;
-            match __try_res_6 {
+            match __try_res_7 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_7 = __r;
+                        __try_ret_8 = __r;
                     } else {
                     }
                 }
@@ -1409,8 +1538,8 @@ impl VoiceHub {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.NotFound") {
-                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
+                            let __h_res_10 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let exc: String = __exc.msg.clone();
                                     if exc.code != 10062 {
                                         __xlate_raise(&__exc.kind, __exc.msg.clone());
@@ -1418,28 +1547,28 @@ impl VoiceHub {
                                     deferred = false;
                                     __data_logger().warning(&format!("/vc の応答が期限切れでした。パネルを通常メッセージで出します（ユーザー {}）", todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id));
                                     None
-                                },
-                            ));
-                            match __h_res_9 {
+                                }),
+                            );
+                            match __h_res_10 {
                                 Ok(__hr) => {
-                                    __try_ret_7 = __hr;
+                                    __try_ret_8 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_8 = Some(__hp);
+                                    __try_pend_9 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_8 = Some(__payload);
+                            __try_pend_9 = Some(__payload);
                         }
                     } else {
-                        __try_pend_8 = Some(__payload);
+                        __try_pend_9 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_8 {
+            if let Some(__p) = __try_pend_9 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_7 {
+            if let Some(__v) = __try_ret_8 {
                 return;
             }
         }

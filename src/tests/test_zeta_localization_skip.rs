@@ -6056,7 +6056,7 @@ impl ZetaWebhookSkipTest {
     }
     pub async fn test_webhook_send_skips_localization(&mut self) {
         let mut cog = ZetaModoki(__XlateNamespace::new(vec![]));
-        cog.active_personas[555] = serde_json::to_value(&(_persona())).unwrap();
+        cog.active_personas.insert(555, _persona());
         let mut webhook = __XlateNamespace::new(vec![(
             "send".to_string(),
             serde_json::to_value(
@@ -6172,7 +6172,7 @@ impl ZetaHistoryOriginalTest {
     }
     pub async fn test_history_keeps_generated_text_verbatim(&mut self) {
         let mut cog = ZetaModoki(__XlateNamespace::new(vec![]));
-        cog.active_personas[777] = serde_json::to_value(&(_persona())).unwrap();
+        cog.active_personas.insert(777, _persona());
         let mut original = "（笑顔で）やあ！今日は良い天気だね。設定の話は後にしよう。";
         async fn fake_chat(_args: Vec<Value>, _kwargs: HashMap<String, Value>) -> String {
             original.to_string()
@@ -6181,14 +6181,20 @@ impl ZetaHistoryOriginalTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut history = (cog.chat_histories)
-            .get((777) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        let mut history = cog
+            .chat_histories
+            .get(&777)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 777)))
             .clone();
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(history)),
+                    __XlatePyVal::List(
+                        (history)
+                            .iter()
+                            .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
+                            .collect(),
+                    ),
                     __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
                 ),
                 __XlatePyVal::Str(("bot").to_string()),
@@ -6200,7 +6206,12 @@ impl ZetaHistoryOriginalTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(history)),
+                    __XlatePyVal::List(
+                        (history)
+                            .iter()
+                            .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
+                            .collect(),
+                    ),
                     __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
                 ),
                 __XlatePyVal::Str(("user").to_string()),

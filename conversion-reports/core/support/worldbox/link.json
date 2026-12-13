@@ -2,21 +2,15 @@
  "source": "core/support/worldbox/link.py",
  "from": "python",
  "to": "rust",
- "total": 278,
- "full": 266,
- "partial": 10,
+ "total": 302,
+ "full": 288,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/worldbox/link.py:119:61",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isdigit` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/link.py:122:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `global_reuse_channel_id` has unannotated parameter(s): global_channel_ids"
   }
  ],
  "partial_notes": [
@@ -61,6 +55,24 @@
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/worldbox/link.py:122:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `global_reuse_channel_id` inferred from same-module call sites/defaults: global_channel_ids: Option<HashSet<Value>>"
+  },
+  {
+   "src": "core/support/worldbox/link.py:128:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/worldbox/link.py:129:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

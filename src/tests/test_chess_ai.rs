@@ -1,5 +1,7 @@
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -119,6 +121,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -5979,8 +6073,29 @@ impl ChessAiTest {
     pub fn test_apply_move_does_not_mutate_original(&mut self) {
         let mut r#move = ((6, 4), (4, 4));
         let mut board = apply_move(START_BOARD, r#move, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (START_BOARD)
+                            .iter()
+                            .map(|__pyv_6| {
+                                __XlatePyVal::List(
+                                    (__pyv_6)
+                                        .iter()
+                                        .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                                        .collect(),
+                                )
+                            })
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((6) as i128),
+                ),
+                __XlatePyVal::Int((4) as i128),
+            ),
+            __XlatePyVal::Str(("P").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -5999,13 +6114,13 @@ impl ChessAiTest {
                     .map(|option| (option.value as i64))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
                 .collect(),
             ),
             __xlate_py_list_of(__XlatePyVal::List(
                 ((1..11).collect::<Vec<i64>>())
                     .iter()
-                    .map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128))
+                    .map(|__pyv_12| __XlatePyVal::Int((*(__pyv_12)) as i128))
                     .collect(),
             )),
             self.__base.long_message,
@@ -6040,7 +6155,7 @@ impl ChessAiTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7)))
+                    .map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15)))
                     .collect(),
                 )],
             ),
@@ -6056,7 +6171,7 @@ impl ChessAiTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_10| __XlatePyVal::Bool(*(__pyv_10)))
+                    .map(|__pyv_18| __XlatePyVal::Bool(*(__pyv_18)))
                     .collect(),
                 )],
             ),
@@ -6112,17 +6227,17 @@ impl ChessBoardSetupTest {
         __errs
     }
     pub fn test_start_board_empty_rows_are_independent(&mut self) {
-        let mut rows = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+        let mut rows = __xlate_slice_vec(&START_BOARD, Some(2 as i64), Some(6 as i64), None);
         __xlate_assert_eq(
             __xlate_py_builtin(
                 "len",
                 vec![__XlatePyVal::Set(
                     (rows
-                        .into_iter()
-                        .map(|row| id(row))
+                        .iter()
+                        .map(|row| id((*row)))
                         .collect::<std::collections::HashSet<_>>())
                     .iter()
-                    .map(|__pyv_13| __XlatePyVal::Int((*(__pyv_13)) as i128))
+                    .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
                     .collect(),
                 )],
             ),
@@ -6130,13 +6245,58 @@ impl ChessBoardSetupTest {
             self.__base.long_message,
             None,
         );
-        let mut board = START_BOARD.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:51:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut board = START_BOARD
+            .iter()
+            .map(|row| __xlate_slice_vec(&(*row), None, None, None))
+            .collect::<Vec<_>>();
+        board[2 as usize][0 as usize] = "X";
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (board)
+                            .iter()
+                            .map(|__pyv_28| {
+                                __XlatePyVal::List(
+                                    (__pyv_28)
+                                        .iter()
+                                        .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                                        .collect(),
+                                )
+                            })
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((3) as i128),
+                ),
+                __XlatePyVal::Int((0) as i128),
+            ),
+            __XlatePyVal::Str((".").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (START_BOARD)
+                            .iter()
+                            .map(|__pyv_36| {
+                                __XlatePyVal::List(
+                                    (__pyv_36)
+                                        .iter()
+                                        .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
+                                        .collect(),
+                                )
+                            })
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                __XlatePyVal::Int((0) as i128),
+            ),
+            __XlatePyVal::Str((".").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_white_sprite_mapping_uses_measured_rows(&mut self) {
@@ -6162,7 +6322,14 @@ impl ChessBoardSetupTest {
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_render_board_returns_800x800_png(&mut self) {
-        let mut out = render_board(START_BOARD.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>(), (), ());
+        let mut out = render_board(
+            START_BOARD
+                .iter()
+                .map(|row| __xlate_slice_vec(&(*row), None, None, None))
+                .collect::<Vec<_>>(),
+            (),
+            (),
+        );
         let mut image = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6248,7 +6415,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6268,7 +6435,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6306,7 +6473,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6326,7 +6493,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .map(|__pyv_45| __XlatePyVal::Str((__pyv_45).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6357,7 +6524,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                    .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6377,7 +6544,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6466,7 +6633,7 @@ impl ChessEnPassantTest {
             __XlatePyVal::List(
                 (legal_moves(board, "white", (), (2, 3)))
                     .iter()
-                    .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
+                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6486,7 +6653,7 @@ impl ChessEnPassantTest {
             __XlatePyVal::List(
                 (legal_moves(board, "white", (), ()))
                     .iter()
-                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6564,7 +6731,10 @@ impl ChessEndgameTest {
         __errs
     }
     pub fn test_checkmate_position_has_no_legal_moves(&mut self) {
-        let mut board = START_BOARD.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
+        let mut board = START_BOARD
+            .iter()
+            .map(|row| __xlate_slice_vec(&(*row), None, None, None))
+            .collect::<Vec<_>>();
         let mut castling = std::collections::HashSet::from([
             "K".to_string(),
             "Q".to_string(),
@@ -6595,7 +6765,7 @@ impl ChessEndgameTest {
             __XlatePyVal::List(
                 (legal_moves(board, "white", castling, ep))
                     .iter()
-                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6617,7 +6787,7 @@ impl ChessEndgameTest {
             __XlatePyVal::List(
                 (legal_moves(board, "black", (), ()))
                     .iter()
-                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
+                    .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6635,7 +6805,7 @@ pub fn queen_board() -> Vec<Vec<String>> {
     board
 }
 
-// UNIMPLEMENTED: function `queen_destinations` has unannotated parameter(s): board (tests/test_chess_ai.py:177:0)
+// UNIMPLEMENTED: return type of `queen_destinations` cannot be determined uniquely from its return statements (tests/test_chess_ai.py:177:0)
 
 pub struct ChessPaginationTest {
     pub __base: __XlateTestCase,
@@ -6685,7 +6855,8 @@ impl ChessPaginationTest {
         __errs
     }
     pub fn test_queen_destinations_are_all_reachable_across_pages(&mut self) {
-        let mut destinations = queen_destinations(queen_board());
+        let mut destinations =
+            queen_destinations(Some(serde_json::to_value(&(queen_board())).unwrap()));
         __xlate_assert_cmp(
             __XlatePyVal::Int(((destinations).len() as i64) as i128),
             __XlatePyVal::Int((25) as i128),
@@ -6937,7 +7108,7 @@ impl ChessPageTurnTest {
         );
         __xlate_assert_eq(
             match &(g.selected) {
-                Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
+                Some(__pyv_63) => __xlate_py_from_json((__pyv_63)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Tuple(vec![
@@ -7008,7 +7179,7 @@ impl ChessPageTurnTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     match &(g.board) {
-                        Some(__pyv_44) => __xlate_py_from_json((__pyv_44)),
+                        Some(__pyv_68) => __xlate_py_from_json((__pyv_68)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Int((4) as i128),

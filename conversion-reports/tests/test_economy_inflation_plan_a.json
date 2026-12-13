@@ -150,7 +150,7 @@
    "src": "tests/test_economy_inflation_plan_a.py:126:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_total` inferred from same-module call sites/defaults: wallet: _FakeWallet, economy: EconomyPoolStore"
+   "reason": "parameter type(s) of `_total` inferred from same-module call sites/defaults: economy: EconomyPoolStore"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:128:15",

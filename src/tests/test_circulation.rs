@@ -9782,7 +9782,7 @@ impl CogFlowTest {
         __arg3: __T3,
         __arg4: __T4,
     ) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `wallet`")
+        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `mining_rng`")
     }
     pub fn test_mining_flow_pays_from_pool(&mut self) {
         let __td_130 = __XlateTempDir::new(None, None, None, false, true);

@@ -4376,12 +4376,15 @@ pub async fn handle_close(cog: &Value, interaction: __XlateNamespace) {
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/events.py:385:4)
     if changed {
         (_sync_delete(
-            interaction
-                .attrs
-                .iter()
-                .find(|(k, _)| k == "guild")
-                .map(|(_, v)| v.clone())
-                .unwrap_or(serde_json::to_value(&(())).unwrap()),
+            {
+                let _ = (interaction
+                    .attrs
+                    .iter()
+                    .find(|(k, _)| k == "guild")
+                    .map(|(_, v)| v.clone())
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()));
+                &serde_json::Value::Null
+            },
             entry,
         ))
         .await;

@@ -8121,8 +8121,10 @@ impl LocalizationTest {
     pub fn test_normalize_locale_uses_supported_base_language_and_japanese_default(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::localization::localization::normalize_locale("ja-JP"))
-                    .to_string(),
+                (crate::core::support::localization::localization::normalize_locale(
+                    &(serde_json::Value::String(("ja-JP").to_string())),
+                ))
+                .to_string(),
             ),
             __XlatePyVal::Str(("ja").to_string()),
             self.__base.long_message,
@@ -8130,8 +8132,10 @@ impl LocalizationTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::localization::localization::normalize_locale("ar-SA"))
-                    .to_string(),
+                (crate::core::support::localization::localization::normalize_locale(
+                    &(serde_json::Value::String(("ar-SA").to_string())),
+                ))
+                .to_string(),
             ),
             __XlatePyVal::Str(("ar").to_string()),
             self.__base.long_message,
@@ -8139,8 +8143,10 @@ impl LocalizationTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::localization::localization::normalize_locale("fr-FR"))
-                    .to_string(),
+                (crate::core::support::localization::localization::normalize_locale(
+                    &(serde_json::Value::String(("fr-FR").to_string())),
+                ))
+                .to_string(),
             ),
             __XlatePyVal::Str(("ja").to_string()),
             self.__base.long_message,

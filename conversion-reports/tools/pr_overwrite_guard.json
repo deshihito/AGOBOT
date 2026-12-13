@@ -2,16 +2,10 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 652,
- "full": 605,
+ "total": 667,
+ "full": 627,
  "partial": 37,
  "unsupported": [
-  {
-   "src": "tools/pr_overwrite_guard.py:64:16",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
   {
    "src": "tools/pr_overwrite_guard.py:123:35",
    "node": "MethodCall",
@@ -19,46 +13,10 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "tools/pr_overwrite_guard.py:181:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
    "src": "tools/pr_overwrite_guard.py:185:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Counter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:186:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:186:62",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:186:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:188:8",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:203:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:238:43",

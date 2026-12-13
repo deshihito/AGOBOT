@@ -684,7 +684,7 @@
    "src": "tests/test_seizon.py:70:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: users: Option<Value>"
+   "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: users: Value"
   },
   {
    "src": "tests/test_seizon.py:70:0",

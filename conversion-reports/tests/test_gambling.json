@@ -34,7 +34,7 @@
    "src": "tests/test_gambling.py:559:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
-   "reason": "method `_cog` has unannotated parameter `wallet`"
+   "reason": "method `_cog` has unannotated parameter `rng`"
   },
   {
    "src": "tests/test_gambling.py:742:4",
@@ -58,7 +58,7 @@
    "src": "tests/test_gambling.py:794:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
-   "reason": "method `_cog` has unannotated parameter `wallet`"
+   "reason": "method `_cog` has unannotated parameter `rng`"
   },
   {
    "src": "tests/test_gambling.py:810:19",

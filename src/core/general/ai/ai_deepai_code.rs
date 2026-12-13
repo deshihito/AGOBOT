@@ -16,6 +16,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -1767,8 +1769,69 @@ pub fn _raw_machine_id() -> String {
         ));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/ai_deepai_code.py:94:8)
-        if value {
+        let mut value: String = String::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<String> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_0: u8 = 0;
+            let __try_res_1 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    value = std::fs::read_to_string(&std::path::PathBuf::from(path))
+                        .unwrap()
+                        .trim()
+                        .to_string();
+                    None
+                }));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "OSError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<String> {
+                                    {
+                                        __try_jump_0 = 2;
+                                        return None;
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+            if __try_jump_0 == 1 {
+                break;
+            } else if __try_jump_0 == 2 {
+                continue;
+            }
+        }
+        if !(value).is_empty() {
             return value;
         }
     }
@@ -1843,8 +1906,9 @@ pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
     ) {
         return messages;
     }
-    vec![
-        serde_json::Value::Object(
+    {
+        let mut __star_5: Vec<serde_json::Value> = Vec::new();
+        __star_5.push(serde_json::Value::Object(
             vec![
                 (
                     ("role").to_string(),
@@ -1857,18 +1921,19 @@ pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
             ]
             .into_iter()
             .collect(),
-        ),
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-    ]
+        ));
+        __star_5.extend(messages.iter().cloned());
+        __star_5
+    }
 }
 
 pub fn _retry_after(value: Option<String>) -> f64 {
     let mut seconds: f64 = 0.0f64;
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<f64> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_7: Option<f64> = None;
+        let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_6 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
                 seconds = if value.is_some() {
                     __xlate_parse_float(&value.clone().unwrap())
@@ -1877,10 +1942,10 @@ pub fn _retry_after(value: Option<String>) -> f64 {
                 };
                 None
             }));
-        match __try_res_0 {
+        match __try_res_6 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_7 = __r;
                 } else {
                 }
             }
@@ -1888,32 +1953,32 @@ pub fn _retry_after(value: Option<String>) -> f64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<f64> {
                                 seconds = 30.0;
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_9 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_7 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_8 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_8 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_8 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_7 {
             return __v;
         }
     }
@@ -2052,19 +2117,19 @@ pub async fn _models_with_lane(session: ClientSession) -> (String, Vec<Value>) {
 pub fn _is_free(theos_per_request: &Value) -> bool {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<bool> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_11: Option<bool> = None;
+        let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_10 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 return Some(
                     __xlate_parse_float(&__str_of(&theos_per_request).trim().to_string()) == 0.0,
                 );
                 None
             }));
-        match __try_res_4 {
+        match __try_res_10 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_11 = __r;
                 } else {
                 }
             }
@@ -2072,32 +2137,32 @@ pub fn _is_free(theos_per_request: &Value) -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 return Some(false);
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_13 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_11 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_12 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_12 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_12 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_12 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_11 {
             return __v;
         }
     }
@@ -2186,9 +2251,94 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
                 serde_json::Value::Array(vec![])
             }
         };
-        models.push(todo!(
-            "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-        ));
+        models.push({
+            let mut __dict_14 = serde_json::Map::new();
+            match &(item) {
+                serde_json::Value::Object(__dm) => {
+                    for (__dk, __dv) in __dm {
+                        __dict_14.insert(__dk.clone(), __dv.clone());
+                    }
+                }
+                __other => {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "'{}' object is not a mapping",
+                            match __other {
+                                serde_json::Value::Null => "NoneType",
+                                serde_json::Value::Bool(_) => "bool",
+                                serde_json::Value::Number(__n) =>
+                                    if __n.is_i64() || __n.is_u64() {
+                                        "int"
+                                    } else {
+                                        "float"
+                                    },
+                                serde_json::Value::String(_) => "str",
+                                serde_json::Value::Array(_) => "list",
+                                serde_json::Value::Object(_) => "dict",
+                            }
+                        ),
+                    );
+                }
+            }
+            __dict_14.insert(
+                ("id").to_string(),
+                serde_json::to_value(&(model_id)).unwrap(),
+            );
+            __dict_14.insert(
+                ("name").to_string(),
+                serde_json::to_value(
+                    &(__str_of(&{
+                        let __v = (__get(&item, "name")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::to_value(&(model_id)).unwrap()
+                        }
+                    })),
+                )
+                .unwrap(),
+            );
+            __dict_14.insert(
+                ("supports_images").to_string(),
+                serde_json::to_value(
+                    &(if (inputs.is_array() || inputs.is_array() || false) {
+                        serde_json::to_value(
+                            &({
+                                let __v = (inputs);
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .any(|value| {
+                                std::collections::HashSet::from([
+                                    "image".to_string(),
+                                    "images".to_string(),
+                                    "vision".to_string(),
+                                ])
+                                .contains(&__str_of(&(*value)).to_lowercase())
+                            })),
+                        )
+                        .unwrap()
+                    } else {
+                        serde_json::to_value(&(false)).unwrap()
+                    }),
+                )
+                .unwrap(),
+            );
+            __dict_14.insert(("free").to_string(), serde_json::to_value(&(true)).unwrap());
+            serde_json::Value::Object(__dict_14)
+        });
     }
     {
         let mut __v = models.clone();
@@ -2211,17 +2361,17 @@ pub async fn fetch_models() -> Vec<Value> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<Vec<Value>> = None;
-        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 =
+        let mut __try_ret_16: Option<Vec<Value>> = None;
+        let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_15 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:281:8)
                 None
             }));
-        match __try_res_8 {
+        match __try_res_15 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_9 = __r;
+                    __try_ret_16 = __r;
                 } else {
                 }
             }
@@ -2229,22 +2379,22 @@ pub async fn fetch_models() -> Vec<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "DeepAICodeError") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> {
                                 __xlate_raise(&__exc.kind, __exc.msg.clone());
                                 None
                             },
                         ));
-                        match __h_res_11 {
+                        match __h_res_18 {
                             Ok(__hr) => {
-                                __try_ret_9 = __hr;
+                                __try_ret_16 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_10 = Some(__hp);
+                                __try_pend_17 = Some(__hp);
                             }
                         }
                     } else if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> {
                                 __data_logger().warning(&format!(
                                     "{}",
@@ -2254,26 +2404,26 @@ pub async fn fetch_models() -> Vec<Value> {
                                 None
                             },
                         ));
-                        match __h_res_12 {
+                        match __h_res_19 {
                             Ok(__hr) => {
-                                __try_ret_9 = __hr;
+                                __try_ret_16 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_10 = Some(__hp);
+                                __try_pend_17 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_17 = Some(__payload);
                     }
                 } else {
-                    __try_pend_10 = Some(__payload);
+                    __try_pend_17 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_10 {
+        if let Some(__p) = __try_pend_17 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_9 {
+        if let Some(__v) = __try_ret_16 {
             return __v;
         }
     }
@@ -2288,18 +2438,18 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
     let mut models: Vec<Value> = Vec::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_14: Option<Vec<HashMap<String, String>>> = None;
-        let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_13 =
+        let mut __try_ret_21: Option<Vec<HashMap<String, String>>> = None;
+        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_20 =
             __xlate_catch_future((async || -> Option<Vec<HashMap<String, String>>> {
                 models = (fetch_models()).await;
                 None
             })())
             .await;
-        match __try_res_13 {
+        match __try_res_20 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_14 = __r;
+                    __try_ret_21 = __r;
                 } else {
                 }
             }
@@ -2307,7 +2457,7 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "DeepAICodeError") {
-                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<HashMap<String, String>>> {
                                 __data_logger().warning(&format!(
                                     "{}",
@@ -2317,26 +2467,26 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
                                 None
                             },
                         ));
-                        match __h_res_16 {
+                        match __h_res_23 {
                             Ok(__hr) => {
-                                __try_ret_14 = __hr;
+                                __try_ret_21 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_15 = Some(__hp);
+                                __try_pend_22 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_15 = Some(__payload);
+                        __try_pend_22 = Some(__payload);
                     }
                 } else {
-                    __try_pend_15 = Some(__payload);
+                    __try_pend_22 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_15 {
+        if let Some(__p) = __try_pend_22 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_14 {
+        if let Some(__v) = __try_ret_21 {
             return __v;
         }
     }

@@ -2,16 +2,10 @@
  "source": "core/general/ai/coder_service.py",
  "from": "python",
  "to": "rust",
- "total": 283,
- "full": 251,
- "partial": 19,
+ "total": 288,
+ "full": 256,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/general/ai/coder_service.py:79:12",
-   "node": "Try",
-   "rule": "py-try-loop-jump",
-   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
   {
    "src": "core/general/ai/coder_service.py:86:24",
    "node": "Call",
@@ -157,6 +151,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:80:23",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "core/general/ai/coder_service.py:97:8",

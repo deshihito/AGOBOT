@@ -275,7 +275,8 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::support::messages::room_not_found;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/globalvc/manage.py:22:0)
+pub use crate::core::support::messages::voice_connection_failed;
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/globalvc/manage.py:22:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/manage.py:23:0)
 
@@ -310,8 +311,9 @@ pub use crate::core::vc::globalvc::lang::LOCALE_LABELS;
 
 // project import `core.support` resolved via crate::
 
+pub use crate::core::leaderboard_image::board_safe_name;
 pub use crate::core::leaderboard_image::BoardRow;
-// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fetch_avatar_bytes, render_leaderboard_png (core/vc/globalvc/manage.py:40:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png (core/vc/globalvc/manage.py:40:0)
 
 pub use crate::core::support::panel_v2::as_embed_v2;
 

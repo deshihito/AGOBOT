@@ -133,7 +133,8 @@ pub use crate::core::support::legacy::Responder;
 
 // project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/voicechanger/source.py:12:0)
+pub use crate::core::support::messages::voice_connection_failed;
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/voicechanger/source.py:12:0)
 
 pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/voicechanger/source.py:13:0)

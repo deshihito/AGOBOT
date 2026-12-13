@@ -1,5 +1,7 @@
 use std::collections::HashSet;
 
+type Counter = Vec<(String, i64)>;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,

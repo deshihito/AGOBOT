@@ -282,6 +282,12 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -2841,7 +2847,64 @@ pub fn settings(guild_id: i64) -> Value {
     let mut raw_channels = __get(&raw, "channels");
     if (raw_channels.is_object()) {
         for (channel_id, state) in raw_channels.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/shiritori_resident.py:76:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_2: Option<Value> = None;
+                let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_0: u8 = 0;
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        channels.insert(__xlate_parse_int(channel_id), _normalize_state(state));
+                        None
+                    }));
+                match __try_res_1 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_2 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        {
+                                            __try_jump_0 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_4 {
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_3 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_2 {
+                    return __v;
+                }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
+            }
         }
     }
     serde_json::Value::Object(
@@ -3122,10 +3185,13 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }
     let (mut kind, mut reason, mut achieved) = apply_word(
         state,
-        message
-            .get("content")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&("")).unwrap()),
+        &(serde_json::Value::String(
+            (message
+                .get("content")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("")).unwrap()))
+            .to_string(),
+        )),
         &(serde_json::to_value(
             &({
                 let _ = &author;
@@ -3156,17 +3222,17 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<()> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+        let mut __try_ret_6: Option<()> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
             (channel.send(text)).await;
             None
         })())
         .await;
-        match __try_res_0 {
+        match __try_res_5 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_6 = __r;
                 } else {
                 }
             }
@@ -3174,7 +3240,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 __data_logger().debug(&format!(
                                     "常駐しりとりの通知を送信できませんでした: guild={}",
@@ -3183,26 +3249,26 @@ pub async fn on_message(cog: &Value, message: &Value) {
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_8 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_6 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_7 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_7 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_6 {
             return;
         }
     }
@@ -3254,23 +3320,23 @@ impl ShiritoriChannelSelect {
         };
         __this.parent_view = parent.clone();
         __this.__base = {
-            let __ui_4 = Some("対象チャンネルを選ぶ".to_string());
-            let __ui_5 = vec![0i64];
-            let __ui_6 = 1;
-            let __ui_7 = 1;
-            let __ui_8 = Some(0);
+            let __ui_9 = Some("対象チャンネルを選ぶ".to_string());
+            let __ui_10 = vec![0i64];
+            let __ui_11 = 1;
+            let __ui_12 = 1;
+            let __ui_13 = Some(0);
             __XlateSelect::new(
                 8i64,
                 None,
-                __ui_4,
-                __ui_6,
-                __ui_7,
+                __ui_9,
+                __ui_11,
+                __ui_12,
                 false,
                 false,
                 Vec::new(),
-                __ui_5,
+                __ui_10,
                 Vec::new(),
-                __ui_8,
+                __ui_13,
                 None,
             )
         };
@@ -3375,11 +3441,11 @@ impl ShiritoriRegisterButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_9 = Some("登録 / 解除".to_string());
-            let __ui_10 = 1i64;
-            let __ui_11 = Some(1);
+            let __ui_14 = Some("登録 / 解除".to_string());
+            let __ui_15 = 1i64;
+            let __ui_16 = Some(1);
             __XlateButton::new(
-                __ui_10, __ui_9, false, None, None, None, __ui_11, None, None,
+                __ui_15, __ui_14, false, None, None, None, __ui_16, None, None,
             )
         };
         __this
@@ -3465,11 +3531,11 @@ impl ShiritoriResetButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_12 = Some("チェーンをリセット".to_string());
-            let __ui_13 = 2i64;
-            let __ui_14 = Some(1);
+            let __ui_17 = Some("チェーンをリセット".to_string());
+            let __ui_18 = 2i64;
+            let __ui_19 = Some(1);
             __XlateButton::new(
-                __ui_13, __ui_12, false, None, None, None, __ui_14, None, None,
+                __ui_18, __ui_17, false, None, None, None, __ui_19, None, None,
             )
         };
         __this

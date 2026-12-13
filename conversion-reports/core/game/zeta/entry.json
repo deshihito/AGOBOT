@@ -28,7 +28,7 @@
    "src": "core/game/zeta/entry.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE"
+   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): PRESETS, CUSTOM_FILE"
   },
   {
    "src": "core/game/zeta/entry.py:16:0",

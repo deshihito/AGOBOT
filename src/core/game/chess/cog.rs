@@ -1844,26 +1844,49 @@ pub fn main() {
             .chars()
             .map(|__c| __c.to_string())
             .collect::<Vec<_>>();
-        let mut START_BOARD = vec![
-            BACK_RANK
-                .to_lowercase()
-                .chars()
-                .map(|__c| __c.to_string())
-                .collect::<Vec<_>>(),
-            "pppppppp"
-                .chars()
-                .map(|__c| __c.to_string())
-                .collect::<Vec<_>>(),
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-            "PPPPPPPP"
-                .chars()
-                .map(|__c| __c.to_string())
-                .collect::<Vec<_>>(),
-            BACK_RANK
-                .chars()
-                .map(|__c| __c.to_string())
-                .collect::<Vec<_>>(),
-        ];
+        let mut START_BOARD = {
+            let mut __star_4: Vec<Vec<String>> = Vec::new();
+            __star_4.push(
+                BACK_RANK
+                    .to_lowercase()
+                    .chars()
+                    .map(|__c| __c.to_string())
+                    .collect::<Vec<_>>(),
+            );
+            __star_4.push(
+                "pppppppp"
+                    .chars()
+                    .map(|__c| __c.to_string())
+                    .collect::<Vec<_>>(),
+            );
+            __star_4.extend(
+                (0..4)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|_| {
+                        "........"
+                            .chars()
+                            .map(|__c| __c.to_string())
+                            .collect::<Vec<_>>()
+                    })
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .cloned(),
+            );
+            __star_4.push(
+                "PPPPPPPP"
+                    .chars()
+                    .map(|__c| __c.to_string())
+                    .collect::<Vec<_>>(),
+            );
+            __star_4.push(
+                BACK_RANK
+                    .chars()
+                    .map(|__c| __c.to_string())
+                    .collect::<Vec<_>>(),
+            );
+            __star_4
+        };
         let mut ChessMoveView = ChessMovePanel;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

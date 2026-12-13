@@ -58,19 +58,19 @@
    "src": "core/vc/auto_start.py:164:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_start_tts` has unannotated parameter(s): bot, ctx"
+   "reason": "function `_start_tts` has unannotated parameter(s): bot"
   },
   {
    "src": "core/vc/auto_start.py:172:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_start_transcribe` has unannotated parameter(s): bot, ctx"
+   "reason": "function `_start_transcribe` has unannotated parameter(s): bot"
   },
   {
    "src": "core/vc/auto_start.py:185:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_start_music_panel` has unannotated parameter(s): bot, ctx"
+   "reason": "function `_start_music_panel` has unannotated parameter(s): bot"
   },
   {
    "src": "core/vc/auto_start.py:194:0",

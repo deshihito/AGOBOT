@@ -52,7 +52,7 @@
    "src": "core/vc/rec/echo.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED"
   },
   {
    "src": "core/vc/rec/echo.py:27:0",

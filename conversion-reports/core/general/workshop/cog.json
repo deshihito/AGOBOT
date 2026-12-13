@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 954,
- "full": 873,
+ "full": 874,
  "partial": 28,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.economy_image` has unresolved symbol(s): render_panel_png"
-  },
-  {
-   "src": "core/general/workshop/cog.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.messages` has unresolved symbol(s): craft_action_failed, workshop_action_failed"
   },
   {
    "src": "core/general/workshop/cog.py:41:0",

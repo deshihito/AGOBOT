@@ -4296,7 +4296,250 @@ impl QuestItem {
     }
 }
 
-// UNIMPLEMENTED: function _quest_from_discord: return type annotation has no Rust equivalent in v1 (core/support/quest.py:140:0)
+pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
+    let mut cfg = if ({
+        let __v = &(__get(&row, "config"));
+        (__v.is_object())
+    }) {
+        __get(&row, "config")
+    } else {
+        row
+    };
+    let mut raw_id = {
+        let __v = (__get(&row, "id")).clone();
+        if __truthy(&(__v)) {
+            __v
+        } else {
+            __get(&cfg, "id")
+        }
+    };
+    if (raw_id.is_boolean())
+        || !(raw_id.is_string() || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))
+        || !(!(__str_of(&raw_id).trim().to_string()).is_empty())
+    {
+        return { None };
+    }
+    if __get(&row, "preview") == true {
+        return { None };
+    }
+    let mut features = __get(&cfg, "features");
+    if (features.is_array())
+        && features
+            .as_array()
+            .unwrap()
+            .clone()
+            .contains(&(serde_json::to_value(&(21)).unwrap()))
+    {
+        return { None };
+    }
+    let mut msgs = if ({
+        let __v = &(__get(&cfg, "messages"));
+        (__v.is_object())
+    }) {
+        (__get(&cfg, "messages")).clone()
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    let mut rewards_cfg = if ({
+        let __v = &(__get(&cfg, "rewards_config"));
+        (__v.is_object())
+    }) {
+        (__get(&cfg, "rewards_config")).clone()
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    let mut rewards = {
+        let __v = ({
+            let __v = (__get(&rewards_cfg, "rewards")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Array(vec![])
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .filter(|r| (r.is_object()))
+    .map(|r| r)
+    .collect::<Vec<_>>();
+    let mut orbs = 0;
+    let mut names: Vec<String> = Vec::<String>::new();
+    let mut reward_type = "";
+    for r in rewards {
+        let mut qty = __get(&r, "orb_quantity");
+        if __get(&r, "type") == 4
+            || ((qty.is_boolean() || qty.is_i64() || qty.is_u64())
+                && !({
+                    let _ = &{
+                        let __v = &(qty);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    };
+                    false
+                })
+                && {
+                    let __v = &(qty);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                } > 0)
+        {
+            reward_type = "orbs";
+            if (qty.is_boolean() || qty.is_i64() || qty.is_u64())
+                && !({
+                    let _ = &{
+                        let __v = &(qty);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    };
+                    false
+                })
+            {
+                orbs = std::cmp::max(orbs, {
+                    let __v = &(qty);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                });
+            }
+        } else if !(!(reward_type).is_empty()) && __get(&r, "type").is_some() {
+            reward_type = __str_of(&__get(&r, "type"));
+        }
+        let mut r_msgs = if ({
+            let __v = &(__get(&r, "messages"));
+            (__v.is_object())
+        }) {
+            (__get(&r, "messages")).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        };
+        if __truthy(&(__get(&r_msgs, "name"))) {
+            names.push(__str_of(
+                &(r_msgs)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone(),
+            ));
+        }
+    }
+    let mut parts = (if (orbs != 0) {
+        vec![format!("{} Orbs", __xlate_pyformat_i64(orbs, ","))]
+    } else {
+        vec![]
+    })
+    .iter()
+    .cloned()
+    .chain(
+        (names
+            .iter()
+            .filter(|n| {
+                !({
+                    let __v = (orbs).clone();
+                    if (__v != 0) {
+                        (((**n).to_lowercase().contains("orb")) as i64)
+                    } else {
+                        __v
+                    }
+                } != 0)
+            })
+            .map(|n| (*n).clone())
+            .collect::<Vec<_>>())
+        .iter()
+        .cloned(),
+    )
+    .collect::<Vec<_>>();
+    let mut cta = if ({
+        let __v = &(__get(&cfg, "cta_config"));
+        (__v.is_object())
+    }) {
+        (__get(&cfg, "cta_config")).clone()
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    Some(QuestItem::new(
+        __xlate_slice_str(
+            &__str_of(&raw_id).trim().to_string(),
+            None,
+            Some(100 as i64),
+            None,
+        ),
+        __xlate_slice_str(
+            &__str_of(&{
+                let __v = (__get(&msgs, "quest_name")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            })
+            .trim()
+            .to_string(),
+            None,
+            Some(200 as i64),
+            None,
+        ),
+        {
+            let __v = (_quest_http_url(__get(&cta, "link"))).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                "".to_string()
+            }
+        },
+        __xlate_slice_str(&parts.join(", "), None, Some(100 as i64), None),
+        reward_type.to_string(),
+        __xlate_slice_str(
+            &__str_of(&{
+                let __v = (__get(&msgs, "game_title")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            })
+            .trim()
+            .to_string(),
+            None,
+            Some(100 as i64),
+            None,
+        ),
+        if __truthy(&(__get(&cfg, "expires_at"))) {
+            Some(__str_of(
+                &(cfg)
+                    .get("expires_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "expires_at")))
+                    .clone(),
+            ))
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        },
+        { None },
+    ))
+}
 
 pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
     data = data.removeprefix(vec![239u8, 187u8, 191u8]);

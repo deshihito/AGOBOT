@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1060,
- "full": 997,
+ "full": 999,
  "partial": 23,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/help/help/cog.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.help.help.command_catalog` has unresolved symbol(s): registered_commands"
   },
   {
    "src": "core/help/help/cog.py:19:0",
@@ -131,12 +125,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.HelpCommand is not supported in v1"
-  },
-  {
-   "src": "core/help/help/cog.py:499:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
   },
   {
    "src": "core/help/help/cog.py:500:34",

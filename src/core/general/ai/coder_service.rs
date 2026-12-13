@@ -7,6 +7,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -866,17 +868,76 @@ pub fn _extract_result(stdout: String) -> (String, String) {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut path = std::path::PathBuf::from(run_dir).join(&name);
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/coder_service.py:79:12)
-            if !(text) {
+            let mut text: String = String::new();
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_6: Option<(String, String)> = None;
+                let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_4: u8 = 0;
+                let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<(String, String)> {
+                        text = std::fs::read_to_string(&path).unwrap().trim().to_string();
+                        None
+                    },
+                ));
+                match __try_res_5 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_6 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "OSError") {
+                                let __h_res_8 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<(String, String)> {
+                                        {
+                                            __try_jump_4 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
+                                match __h_res_8 {
+                                    Ok(__hr) => {
+                                        __try_ret_6 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_7 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_7 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_7 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_6 {
+                    return __v;
+                }
+                if __try_jump_4 == 1 {
+                    break;
+                } else if __try_jump_4 == 2 {
+                    continue;
+                }
+            }
+            if !(!(text).is_empty()) {
                 continue;
             }
             if name.as_str() == "walkthrough.md" {
                 let mut r#match = re.search("## Result\\s*\\n(.*?)(?:\\n## |\\Z)", text, re.DOTALL);
                 if (r#match).as_ref().is_some_and(|__x| true) {
-                    let mut text = r#match.clone().unwrap().group(1).trim().to_string();
+                    text = r#match.clone().unwrap().group(1).trim().to_string();
                 }
             }
-            if text {
+            if !(text).is_empty() {
                 return (status.to_string(), text);
             }
         }

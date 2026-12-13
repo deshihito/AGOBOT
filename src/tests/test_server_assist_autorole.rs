@@ -9105,7 +9105,14 @@ impl AutoRoleSettingsTest {
         .await;
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, false);
-        (crate::core::support::server_assist::features::autorole::on_member_join((), member)).await;
+        (crate::core::support::server_assist::features::autorole::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         (member.add_roles).assert_awaited_once();
         let mut args = ((member.add_roles).await_args()).args_pyval();
         __xlate_assert_eq(
@@ -9126,7 +9133,14 @@ impl AutoRoleSettingsTest {
     pub async fn test_disabled_does_nothing(&mut self) {
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, false);
-        (crate::core::support::server_assist::features::autorole::on_member_join((), member)).await;
+        (crate::core::support::server_assist::features::autorole::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         (member.add_roles).assert_not_awaited();
     }
     pub async fn test_bot_is_ignored_by_default(&mut self) {
@@ -9146,7 +9160,14 @@ impl AutoRoleSettingsTest {
         ))
         .await;
         let mut member = FakeMember::new(FakeGuild::new(), 1, true);
-        (crate::core::support::server_assist::features::autorole::on_member_join((), member)).await;
+        (crate::core::support::server_assist::features::autorole::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         (member.add_roles).assert_not_awaited();
     }
     pub async fn test_bot_can_be_included(&mut self) {
@@ -9170,7 +9191,14 @@ impl AutoRoleSettingsTest {
         ))
         .await;
         let mut member = FakeMember::new(FakeGuild::new(), 1, true);
-        (crate::core::support::server_assist::features::autorole::on_member_join((), member)).await;
+        (crate::core::support::server_assist::features::autorole::on_member_join(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            member,
+        ))
+        .await;
         (member.add_roles).assert_awaited_once();
     }
     pub async fn test_forbidden_is_swallowed(&mut self) {
@@ -9224,8 +9252,14 @@ impl AutoRoleSettingsTest {
             30i64,
         );
         let __ut_res_10 = __xlate_catch_future(async {
-            (crate::core::support::server_assist::features::autorole::on_member_join((), member))
-                .await;
+            (crate::core::support::server_assist::features::autorole::on_member_join(
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+                member,
+            ))
+            .await;
         })
         .await;
         let __ut_records_11 = __xlate_log_capture_end();

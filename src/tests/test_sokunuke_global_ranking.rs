@@ -6209,10 +6209,13 @@ impl GlobalBestRecordsTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (_global_best_records(()))
-                    .iter()
-                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
-                    .collect(),
+                (_global_best_records({
+                    let _ = (());
+                    &serde_json::Value::Null
+                }))
+                .iter()
+                .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,

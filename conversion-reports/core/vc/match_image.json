@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 221,
- "full": 192,
+ "full": 193,
  "partial": 9,
  "unsupported": [
-  {
-   "src": "core/vc/match_image.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name"
-  },
   {
    "src": "core/vc/match_image.py:29:0",
    "node": "Function",

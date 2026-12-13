@@ -575,11 +575,11 @@ impl _CaptureContext {
 
 // UNIMPLEMENTED: class _PostingContext: inheritance from _CaptureContext is not supported in v1 (core/vc/auto_start.py:154:0)
 
-// UNIMPLEMENTED: function `_start_tts` has unannotated parameter(s): bot, ctx (core/vc/auto_start.py:164:0)
+// UNIMPLEMENTED: function `_start_tts` has unannotated parameter(s): bot (core/vc/auto_start.py:164:0)
 
-// UNIMPLEMENTED: function `_start_transcribe` has unannotated parameter(s): bot, ctx (core/vc/auto_start.py:172:0)
+// UNIMPLEMENTED: function `_start_transcribe` has unannotated parameter(s): bot (core/vc/auto_start.py:172:0)
 
-// UNIMPLEMENTED: function `_start_music_panel` has unannotated parameter(s): bot, ctx (core/vc/auto_start.py:185:0)
+// UNIMPLEMENTED: function `_start_music_panel` has unannotated parameter(s): bot (core/vc/auto_start.py:185:0)
 
 // UNIMPLEMENTED: function `_start_global` has unannotated parameter(s): bot (core/vc/auto_start.py:194:0)
 

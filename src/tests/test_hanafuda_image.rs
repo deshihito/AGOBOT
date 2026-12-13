@@ -7279,8 +7279,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `core.game.hub` resolved via crate::
 
+pub use crate::core::game::hub::board_image::render_hanafuda_rows;
 pub use crate::core::game::hub::board_image::PAD;
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda, render_hanafuda_hand, render_hanafuda_rows (tests/test_hanafuda_image.py:20:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda, render_hanafuda_hand (tests/test_hanafuda_image.py:20:0)
 
 pub use crate::core::game::koikoi::koikoi::KoikoiMatch;
 // UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS (tests/test_hanafuda_image.py:21:0)
@@ -7679,10 +7680,35 @@ impl HanafudaComposeTest {
             ),
             (("あいて のカス（3枚）").to_string(), vec![10, 11, 46]),
         ];
-        let mut data = render_hanafuda_rows(rows, (), 60, 1024);
+        let mut data = render_hanafuda_rows(
+            {
+                let __src: Vec<(String, Vec<i64>)> = (rows);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            },
+            { None },
+            60,
+            1024,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Bytes((data).clone()),
-            __XlatePyVal::Bytes((render_hanafuda_rows(rows, (), 60, 1024)).clone()),
+            __XlatePyVal::Bytes(
+                (render_hanafuda_rows(
+                    {
+                        let __src: Vec<(String, Vec<i64>)> = (rows);
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    },
+                    { None },
+                    60,
+                    1024,
+                ))
+                .clone(),
+            ),
             self.__base.long_message,
             None,
         );
@@ -7694,8 +7720,14 @@ impl HanafudaComposeTest {
                 "len",
                 vec![__XlatePyVal::Bytes(
                     (render_hanafuda_rows(
-                        vec![("場の札".to_string(), Vec::<String>::new())],
-                        (),
+                        vec![serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("場の札").to_string()),
+                                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                            )),
+                        )
+                        .unwrap()],
+                        { None },
                         60,
                         1024,
                     ))
@@ -7708,21 +7740,40 @@ impl HanafudaComposeTest {
             None,
         );
         let mut single = render_hanafuda_rows(
-            vec![("カス（3枚）".to_string(), vec![2, 6, 10])],
-            (),
+            vec![serde_json::to_value(
+                &((
+                    serde_json::Value::String(("カス（3枚）").to_string()),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(2)).unwrap(),
+                            serde_json::to_value(&(6)).unwrap(),
+                            serde_json::to_value(&(10)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                )),
+            )
+            .unwrap()],
+            { None },
             60,
             1024,
         );
         let mut wrapped = render_hanafuda_rows(
-            vec![(
-                "カス（24枚）".to_string(),
-                (20..44)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .cloned()
-                    .collect::<Vec<_>>(),
-            )],
-            (),
+            vec![serde_json::to_value(
+                &((
+                    serde_json::Value::String(("カス（24枚）").to_string()),
+                    serde_json::to_value(
+                        &((20..44)
+                            .collect::<Vec<i64>>()
+                            .iter()
+                            .cloned()
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                )),
+            )
+            .unwrap()],
+            { None },
             60,
             1024,
         );

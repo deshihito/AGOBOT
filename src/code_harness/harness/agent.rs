@@ -816,12 +816,14 @@ pub fn _slug(text: String, limit: i64) -> String {
 
 pub fn _git(root: &PathBuf, args: Vec<String>) -> (i64, String) {
     let mut proc = __xlate_subprocess_run(
-        &vec![
-            "git",
-            "-C",
-            root.to_string_lossy().into_owned(),
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ],
+        &{
+            let mut __star_0: Vec<String> = Vec::new();
+            __star_0.push("git".to_string());
+            __star_0.push("-C".to_string());
+            __star_0.push(root.to_string_lossy().into_owned());
+            __star_0.extend(args.iter().cloned());
+            __star_0
+        },
         true,
         false,
         None,
@@ -976,7 +978,39 @@ pub fn _compacted(messages: Vec<Value>, keep_recent: i64, cap: i64) -> Vec<Value
             && (content.is_string())
             && ((content.as_str().unwrap().to_string()).chars().count() as i64) > cap
         {
-            m = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+            m = {
+                let mut __dict_1 = serde_json::Map::new();
+                match &(m) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_1.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_1.insert(("content").to_string(), serde_json::to_value(&(format!("{}{}", __xlate_slice_str(&content.as_str().unwrap().to_string(), None, Some(cap as i64), None), "\n... [older tool result compacted by the harness for the wrap-up call]"))).unwrap());
+                serde_json::Value::Object(__dict_1)
+            };
         }
         out.push(m.clone());
     }
@@ -986,9 +1020,9 @@ pub fn _compacted(messages: Vec<Value>, keep_recent: i64, cap: i64) -> Vec<Value
 pub fn _est_tokens(messages: Vec<Value>) -> i64 {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<i64> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_3: Option<i64> = None;
+        let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_2 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 return Some(__floordiv(
                     ((serde_json::to_string(&messages).unwrap()).chars().count() as i64),
@@ -996,10 +1030,10 @@ pub fn _est_tokens(messages: Vec<Value>) -> i64 {
                 ));
                 None
             }));
-        match __try_res_0 {
+        match __try_res_2 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_3 = __r;
                 } else {
                 }
             }
@@ -1007,32 +1041,32 @@ pub fn _est_tokens(messages: Vec<Value>) -> i64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 return Some(0);
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_5 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_3 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_4 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_4 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_4 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_4 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_3 {
             return __v;
         }
     }

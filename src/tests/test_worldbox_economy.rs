@@ -6220,35 +6220,23 @@ impl FakeKV {
         }
     }
     pub fn new() -> Self {
-        let mut __this = Self {
-            store: serde_json::Value::Null,
+        Self {
+            store: serde_json::Value::Object(vec![].into_iter().collect()),
             fail_load: false,
-            set_calls: 0i64,
+            set_calls: 0,
             fail_set_call_numbers: std::collections::HashSet::new(),
-            deleted: Vec::new(),
-        };
-        __this.store = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.fail_load = false;
-        __this.set_calls = 0;
-        __this.fail_set_call_numbers = std::collections::HashSet::new();
-        __this.deleted = Vec::<String>::new();
-        __this
+            deleted: Vec::<String>::new(),
+        }
     }
-    pub async fn load_all(&mut self) -> Value {
+    pub async fn load_all(&self) -> Value {
         if self.fail_load {
             __xlate_raise("ConnectionError", format!("{}", "down"));
         }
         serde_json::to_value(&(self.store)).unwrap_or(serde_json::Value::Null)
     }
-    pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `load_one` has unannotated parameter `key`")
-    }
-    pub async fn set<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
-    }
-    pub async fn delete<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `key`")
-    }
+    // UNIMPLEMENTED: function `load_one` has unannotated parameter(s): key (tests/test_worldbox_economy.py:33:4)
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_worldbox_economy.py:36:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_worldbox_economy.py:42:4)
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -6757,9 +6745,68 @@ impl TestParseOp {
         ] {
             {
                 let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(
-                    &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+                    &({
+                        let mut __dict_7 = serde_json::Map::new();
+                        match &(base) {
+                            serde_json::Value::Object(__dm) => {
+                                for (__dk, __dv) in __dm {
+                                    __dict_7.insert(__dk.clone(), __dv.clone());
+                                }
+                            }
+                            __other => {
+                                __xlate_raise(
+                                    "TypeError",
+                                    format!(
+                                        "'{}' object is not a mapping",
+                                        match __other {
+                                            serde_json::Value::Null => "NoneType",
+                                            serde_json::Value::Bool(_) => "bool",
+                                            serde_json::Value::Number(__n) =>
+                                                if __n.is_i64() || __n.is_u64() {
+                                                    "int"
+                                                } else {
+                                                    "float"
+                                                },
+                                            serde_json::Value::String(_) => "str",
+                                            serde_json::Value::Array(_) => "list",
+                                            serde_json::Value::Object(_) => "dict",
+                                        }
+                                    ),
+                                );
+                            }
+                        }
+                        match &(patch) {
+                            serde_json::Value::Object(__dm) => {
+                                for (__dk, __dv) in __dm {
+                                    __dict_7.insert(__dk.clone(), __dv.clone());
+                                }
+                            }
+                            __other => {
+                                __xlate_raise(
+                                    "TypeError",
+                                    format!(
+                                        "'{}' object is not a mapping",
+                                        match __other {
+                                            serde_json::Value::Null => "NoneType",
+                                            serde_json::Value::Bool(_) => "bool",
+                                            serde_json::Value::Number(__n) =>
+                                                if __n.is_i64() || __n.is_u64() {
+                                                    "int"
+                                                } else {
+                                                    "float"
+                                                },
+                                            serde_json::Value::String(_) => "str",
+                                            serde_json::Value::Array(_) => "list",
+                                            serde_json::Value::Object(_) => "dict",
+                                        }
+                                    ),
+                                );
+                            }
+                        }
+                        serde_json::Value::Object(__dict_7)
+                    }),
                 )) {
-                    Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                    Some(__pyv_8) => __xlate_py_from_json((__pyv_8)),
                     None => __XlatePyVal::Null,
                 };
                 if !matches!(__v, __XlatePyVal::Null) {
@@ -6772,23 +6819,10 @@ impl TestParseOp {
             };
         }
         {
-            let __v =
-                match &(crate::core::general::circulation::worldbox_economy::parse_op("壊れた"))
-                {
-                    Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
-                    None => __XlatePyVal::Null,
-                };
-            if !matches!(__v, __XlatePyVal::Null) {
-                __xlate_assert_fail(
-                    self.__base.long_message,
-                    format!("{} is not None", __xlate_py_repr(&__v)),
-                    None,
-                );
-            }
-        };
-        {
-            let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(())) {
-                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+            let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(
+                &(serde_json::Value::String(("壊れた").to_string())),
+            )) {
+                Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6799,13 +6833,67 @@ impl TestParseOp {
                 );
             }
         };
-        let mut transfer =
-            todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+        {
+            let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op({
+                let _ = (());
+                &serde_json::Value::Null
+            })) {
+                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        let mut transfer = {
+            let mut __dict_13 = serde_json::Map::new();
+            match &(base) {
+                serde_json::Value::Object(__dm) => {
+                    for (__dk, __dv) in __dm {
+                        __dict_13.insert(__dk.clone(), __dv.clone());
+                    }
+                }
+                __other => {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "'{}' object is not a mapping",
+                            match __other {
+                                serde_json::Value::Null => "NoneType",
+                                serde_json::Value::Bool(_) => "bool",
+                                serde_json::Value::Number(__n) =>
+                                    if __n.is_i64() || __n.is_u64() {
+                                        "int"
+                                    } else {
+                                        "float"
+                                    },
+                                serde_json::Value::String(_) => "str",
+                                serde_json::Value::Array(_) => "list",
+                                serde_json::Value::Object(_) => "dict",
+                            }
+                        ),
+                    );
+                }
+            }
+            __dict_13.insert(
+                ("kind").to_string(),
+                serde_json::to_value(&("transfer")).unwrap(),
+            );
+            __dict_13.insert(
+                ("toDiscordId").to_string(),
+                serde_json::to_value(&(ME)).unwrap(),
+            );
+            serde_json::Value::Object(__dict_13)
+        };
         {
             let __v =
                 match &(crate::core::general::circulation::worldbox_economy::parse_op(&(transfer)))
                 {
-                    Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                    Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6818,9 +6906,44 @@ impl TestParseOp {
         };
         {
             let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+                &({
+                    let mut __dict_17 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_17.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_17.insert(
+                        ("kind").to_string(),
+                        serde_json::to_value(&("steal")).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_17)
+                }),
             )) {
-                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6833,9 +6956,48 @@ impl TestParseOp {
         };
         {
             let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(
-                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+                &({
+                    let mut __dict_20 = serde_json::Map::new();
+                    match &(base) {
+                        serde_json::Value::Object(__dm) => {
+                            for (__dk, __dv) in __dm {
+                                __dict_20.insert(__dk.clone(), __dv.clone());
+                            }
+                        }
+                        __other => {
+                            __xlate_raise(
+                                "TypeError",
+                                format!(
+                                    "'{}' object is not a mapping",
+                                    match __other {
+                                        serde_json::Value::Null => "NoneType",
+                                        serde_json::Value::Bool(_) => "bool",
+                                        serde_json::Value::Number(__n) =>
+                                            if __n.is_i64() || __n.is_u64() {
+                                                "int"
+                                            } else {
+                                                "float"
+                                            },
+                                        serde_json::Value::String(_) => "str",
+                                        serde_json::Value::Array(_) => "list",
+                                        serde_json::Value::Object(_) => "dict",
+                                    }
+                                ),
+                            );
+                        }
+                    }
+                    __dict_20.insert(
+                        ("kind").to_string(),
+                        serde_json::to_value(&("steal")).unwrap(),
+                    );
+                    __dict_20.insert(
+                        ("fromDiscordId").to_string(),
+                        serde_json::to_value(&(ME)).unwrap(),
+                    );
+                    serde_json::Value::Object(__dict_20)
+                }),
             )) {
-                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6847,12 +7009,51 @@ impl TestParseOp {
             }
         };
         let mut steal = crate::core::general::circulation::worldbox_economy::parse_op(
-            &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+            &({
+                let mut __dict_22 = serde_json::Map::new();
+                match &(base) {
+                    serde_json::Value::Object(__dm) => {
+                        for (__dk, __dv) in __dm {
+                            __dict_22.insert(__dk.clone(), __dv.clone());
+                        }
+                    }
+                    __other => {
+                        __xlate_raise(
+                            "TypeError",
+                            format!(
+                                "'{}' object is not a mapping",
+                                match __other {
+                                    serde_json::Value::Null => "NoneType",
+                                    serde_json::Value::Bool(_) => "bool",
+                                    serde_json::Value::Number(__n) =>
+                                        if __n.is_i64() || __n.is_u64() {
+                                            "int"
+                                        } else {
+                                            "float"
+                                        },
+                                    serde_json::Value::String(_) => "str",
+                                    serde_json::Value::Array(_) => "list",
+                                    serde_json::Value::Object(_) => "dict",
+                                }
+                            ),
+                        );
+                    }
+                }
+                __dict_22.insert(
+                    ("kind").to_string(),
+                    serde_json::to_value(&("steal")).unwrap(),
+                );
+                __dict_22.insert(
+                    ("fromDiscordId").to_string(),
+                    serde_json::to_value(&(OTHER)).unwrap(),
+                );
+                serde_json::Value::Object(__dict_22)
+            }),
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(steal) {
-                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
+                    Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("fromDiscordId").to_string()),
@@ -7042,13 +7243,13 @@ impl TestSpend {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_23| {
-                        let __pyt_24 = (__pyv_23);
+                    .map(|__pyv_28| {
+                        let __pyt_29 = (__pyv_28);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_24.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_24.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_24.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_24.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_29.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_29.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_29.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_29.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -7116,13 +7317,13 @@ impl TestSpend {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_27| {
-                        let __pyt_28 = (__pyv_27);
+                    .map(|__pyv_32| {
+                        let __pyt_33 = (__pyv_32);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_28.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_28.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_28.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_28.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_33.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_33.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_33.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_33.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -7156,11 +7357,11 @@ impl TestSpend {
                 vec![__XlatePyVal::List(
                     (self.wallet.change_calls)
                         .iter()
-                        .map(|__pyv_33| {
-                            let __pyt_34 = (__pyv_33);
+                        .map(|__pyv_38| {
+                            let __pyt_39 = (__pyv_38);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_34.0).to_string()),
-                                __XlatePyVal::Int((*(&__pyt_34.1)) as i128),
+                                __XlatePyVal::Str((&__pyt_39.0).to_string()),
+                                __XlatePyVal::Int((*(&__pyt_39.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -7588,13 +7789,13 @@ impl TestEarn {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_37| {
-                        let __pyt_38 = (__pyv_37);
+                    .map(|__pyv_42| {
+                        let __pyt_43 = (__pyv_42);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_38.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_38.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_38.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_38.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_43.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_43.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_43.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_43.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -7719,11 +7920,11 @@ impl TestEarn {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_41| {
-                        let __pyt_42 = (__pyv_41);
+                    .map(|__pyv_46| {
+                        let __pyt_47 = (__pyv_46);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_42.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_42.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_47.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_47.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -7736,13 +7937,13 @@ impl TestEarn {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_45| {
-                        let __pyt_46 = (__pyv_45);
+                    .map(|__pyv_50| {
+                        let __pyt_51 = (__pyv_50);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_46.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_46.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_46.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_46.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_51.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_51.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_51.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_51.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -7801,13 +8002,13 @@ impl TestEarn {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_49| {
-                        let __pyt_50 = (__pyv_49);
+                    .map(|__pyv_54| {
+                        let __pyt_55 = (__pyv_54);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_50.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_50.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_50.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_50.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_55.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_55.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_55.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_55.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -8532,13 +8733,13 @@ impl TestTransfer {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_53| {
-                        let __pyt_54 = (__pyv_53);
+                    .map(|__pyv_58| {
+                        let __pyt_59 = (__pyv_58);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_54.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_54.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_54.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_54.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_59.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_59.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_59.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_59.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -8632,10 +8833,10 @@ impl TestTransfer {
             __XlatePyVal::Dict(
                 (self.wallet.balances)
                     .iter()
-                    .map(|(__pyk_57, __pyv_58)| {
+                    .map(|(__pyk_62, __pyv_63)| {
                         (
-                            __XlatePyVal::Str((__pyk_57).to_string()),
-                            __XlatePyVal::Int((*(__pyv_58)) as i128),
+                            __XlatePyVal::Str((__pyk_62).to_string()),
+                            __XlatePyVal::Int((*(__pyv_63)) as i128),
                         )
                     })
                     .collect(),
@@ -8647,13 +8848,13 @@ impl TestTransfer {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_61| {
-                        let __pyt_62 = (__pyv_61);
+                    .map(|__pyv_66| {
+                        let __pyt_67 = (__pyv_66);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_62.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_62.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_62.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_62.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_67.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_67.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_67.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_67.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -8710,10 +8911,10 @@ impl TestTransfer {
             __XlatePyVal::Dict(
                 (self.wallet.balances)
                     .iter()
-                    .map(|(__pyk_65, __pyv_66)| {
+                    .map(|(__pyk_70, __pyv_71)| {
                         (
-                            __XlatePyVal::Str((__pyk_65).to_string()),
-                            __XlatePyVal::Int((*(__pyv_66)) as i128),
+                            __XlatePyVal::Str((__pyk_70).to_string()),
+                            __XlatePyVal::Int((*(__pyv_71)) as i128),
                         )
                     })
                     .collect(),
@@ -9036,13 +9237,13 @@ impl TestSteal {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_69| {
-                        let __pyt_70 = (__pyv_69);
+                    .map(|__pyv_74| {
+                        let __pyt_75 = (__pyv_74);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_70.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_70.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_70.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_70.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_75.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_75.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_75.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_75.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -9116,13 +9317,13 @@ impl TestSteal {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_73| {
-                        let __pyt_74 = (__pyv_73);
+                    .map(|__pyv_78| {
+                        let __pyt_79 = (__pyv_78);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_74.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_74.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_74.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_74.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_79.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_79.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_79.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_79.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -9168,11 +9369,11 @@ impl TestSteal {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_77| {
-                        let __pyt_78 = (__pyv_77);
+                    .map(|__pyv_82| {
+                        let __pyt_83 = (__pyv_82);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_78.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_78.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_83.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_83.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -9185,13 +9386,13 @@ impl TestSteal {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_81| {
-                        let __pyt_82 = (__pyv_81);
+                    .map(|__pyv_86| {
+                        let __pyt_87 = (__pyv_86);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_82.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_82.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_82.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_82.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_87.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_87.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_87.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_87.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -9600,13 +9801,13 @@ impl TestGamble {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_85| {
-                        let __pyt_86 = (__pyv_85);
+                    .map(|__pyv_90| {
+                        let __pyt_91 = (__pyv_90);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_86.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_86.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_86.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_86.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_91.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_91.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_91.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_91.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -9811,13 +10012,13 @@ impl TestGamble {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_89| {
-                        let __pyt_90 = (__pyv_89);
+                    .map(|__pyv_94| {
+                        let __pyt_95 = (__pyv_94);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_90.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_90.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_90.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_90.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_95.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_95.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_95.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_95.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -10338,13 +10539,13 @@ impl TestGamblePrepaid {
             __XlatePyVal::List(
                 (self.history)
                     .iter()
-                    .map(|__pyv_93| {
-                        let __pyt_94 = (__pyv_93);
+                    .map(|__pyv_98| {
+                        let __pyt_99 = (__pyv_98);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_94.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_94.1).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_94.2)) as i128),
-                            __XlatePyVal::Str((&__pyt_94.3).to_string()),
+                            __XlatePyVal::Str((&__pyt_99.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_99.1).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_99.2)) as i128),
+                            __XlatePyVal::Str((&__pyt_99.3).to_string()),
                         ])
                     })
                     .collect(),
@@ -10976,11 +11177,11 @@ impl TestQueueBehavior {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_97| {
-                        let __pyt_98 = (__pyv_97);
+                    .map(|__pyv_102| {
+                        let __pyt_103 = (__pyv_102);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_98.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_98.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_103.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_103.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -11724,11 +11925,11 @@ impl TestAppliedLedger {
                 vec![__XlatePyVal::List(
                     (self.wallet.change_calls)
                         .iter()
-                        .map(|__pyv_103| {
-                            let __pyt_104 = (__pyv_103);
+                        .map(|__pyv_108| {
+                            let __pyt_109 = (__pyv_108);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_104.0).to_string()),
-                                __XlatePyVal::Int((*(&__pyt_104.1)) as i128),
+                                __XlatePyVal::Str((&__pyt_109.0).to_string()),
+                                __XlatePyVal::Int((*(&__pyt_109.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -11783,11 +11984,11 @@ impl TestAppliedLedger {
                 vec![__XlatePyVal::List(
                     (self.worker._metric_buffer)
                         .iter()
-                        .map(|__pyv_109| {
-                            let __pyt_110 = (__pyv_109);
+                        .map(|__pyv_114| {
+                            let __pyt_115 = (__pyv_114);
                             __XlatePyVal::Tuple(vec![
-                                __xlate_py_from_json((&__pyt_110.0)),
-                                __XlatePyVal::Int((*(&__pyt_110.1)) as i128),
+                                __xlate_py_from_json((&__pyt_115.0)),
+                                __XlatePyVal::Int((*(&__pyt_115.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -11852,11 +12053,11 @@ impl TestAppliedLedger {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_113| {
-                        let __pyt_114 = (__pyv_113);
+                    .map(|__pyv_118| {
+                        let __pyt_119 = (__pyv_118);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_114.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_114.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_119.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_119.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -11910,11 +12111,11 @@ impl TestAppliedLedger {
                 vec![__XlatePyVal::List(
                     (self.worker._metric_buffer)
                         .iter()
-                        .map(|__pyv_119| {
-                            let __pyt_120 = (__pyv_119);
+                        .map(|__pyv_124| {
+                            let __pyt_125 = (__pyv_124);
                             __XlatePyVal::Tuple(vec![
-                                __xlate_py_from_json((&__pyt_120.0)),
-                                __XlatePyVal::Int((*(&__pyt_120.1)) as i128),
+                                __xlate_py_from_json((&__pyt_125.0)),
+                                __XlatePyVal::Int((*(&__pyt_125.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -11986,11 +12187,11 @@ impl TestAppliedLedger {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_123| {
-                        let __pyt_124 = (__pyv_123);
+                    .map(|__pyv_128| {
+                        let __pyt_129 = (__pyv_128);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_124.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_124.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_129.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_129.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -12020,11 +12221,11 @@ impl TestAppliedLedger {
                 vec![__XlatePyVal::List(
                     (self.worker._metric_buffer)
                         .iter()
-                        .map(|__pyv_129| {
-                            let __pyt_130 = (__pyv_129);
+                        .map(|__pyv_134| {
+                            let __pyt_135 = (__pyv_134);
                             __XlatePyVal::Tuple(vec![
-                                __xlate_py_from_json((&__pyt_130.0)),
-                                __XlatePyVal::Int((*(&__pyt_130.1)) as i128),
+                                __xlate_py_from_json((&__pyt_135.0)),
+                                __XlatePyVal::Int((*(&__pyt_135.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -12081,11 +12282,11 @@ impl TestAppliedLedger {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_133| {
-                        let __pyt_134 = (__pyv_133);
+                    .map(|__pyv_138| {
+                        let __pyt_139 = (__pyv_138);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_134.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_134.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_139.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_139.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -12184,11 +12385,11 @@ impl TestAppliedLedger {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_137| {
-                        let __pyt_138 = (__pyv_137);
+                    .map(|__pyv_142| {
+                        let __pyt_143 = (__pyv_142);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_138.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_138.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_143.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_143.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -12327,11 +12528,11 @@ impl TestAppliedLedger {
                 vec![__XlatePyVal::List(
                     (self.wallet.change_calls)
                         .iter()
-                        .map(|__pyv_143| {
-                            let __pyt_144 = (__pyv_143);
+                        .map(|__pyv_148| {
+                            let __pyt_149 = (__pyv_148);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_144.0).to_string()),
-                                __XlatePyVal::Int((*(&__pyt_144.1)) as i128),
+                                __XlatePyVal::Str((&__pyt_149.0).to_string()),
+                                __XlatePyVal::Int((*(&__pyt_149.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -12399,11 +12600,11 @@ impl TestAppliedLedger {
                 vec![__XlatePyVal::List(
                     (self.wallet.change_calls)
                         .iter()
-                        .map(|__pyv_149| {
-                            let __pyt_150 = (__pyv_149);
+                        .map(|__pyv_154| {
+                            let __pyt_155 = (__pyv_154);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_150.0).to_string()),
-                                __XlatePyVal::Int((*(&__pyt_150.1)) as i128),
+                                __XlatePyVal::Str((&__pyt_155.0).to_string()),
+                                __XlatePyVal::Int((*(&__pyt_155.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -12485,11 +12686,11 @@ impl TestAppliedLedger {
                 vec![__XlatePyVal::List(
                     (self.wallet.change_calls)
                         .iter()
-                        .map(|__pyv_155| {
-                            let __pyt_156 = (__pyv_155);
+                        .map(|__pyv_160| {
+                            let __pyt_161 = (__pyv_160);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_156.0).to_string()),
-                                __XlatePyVal::Int((*(&__pyt_156.1)) as i128),
+                                __XlatePyVal::Str((&__pyt_161.0).to_string()),
+                                __XlatePyVal::Int((*(&__pyt_161.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -12530,11 +12731,11 @@ impl TestAppliedLedger {
             __XlatePyVal::List(
                 (self.wallet.change_calls)
                     .iter()
-                    .map(|__pyv_159| {
-                        let __pyt_160 = (__pyv_159);
+                    .map(|__pyv_164| {
+                        let __pyt_165 = (__pyv_164);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_160.0).to_string()),
-                            __XlatePyVal::Int((*(&__pyt_160.1)) as i128),
+                            __XlatePyVal::Str((&__pyt_165.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_165.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -12679,7 +12880,10 @@ impl TestAppliedLedger {
                 &(serde_json::to_value(&(NEW_USER_BALANCE)).unwrap()),
                 (),
                 self.metrics,
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
             );
         self.wallet.balances.insert(ME.to_string(), 1000);
         let mut op = self.add_op(HashMap::from([(
@@ -12776,7 +12980,7 @@ impl TestParseApplied {
     }
     pub fn test_none_is_absent(&mut self) {
         {
-            let __v = match &(crate::core::general::circulation::worldbox_economy::WorldBoxEconomyWorker::_parse_applied(())) { Some(__pyv_162) => __xlate_py_from_json((__pyv_162)), None => __XlatePyVal::Null };
+            let __v = match &(crate::core::general::circulation::worldbox_economy::WorldBoxEconomyWorker::_parse_applied({ let _ = (()); &serde_json::Value::Null })) { Some(__pyv_167) => __xlate_py_from_json((__pyv_167)), None => __XlatePyVal::Null };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -12790,7 +12994,7 @@ impl TestParseApplied {
         let mut entry = crate::core::general::circulation::worldbox_economy::WorldBoxEconomyWorker::_parse_applied(&(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("applied")).unwrap()), (("appliedAmount").to_string(), serde_json::to_value(&(300)).unwrap()), (("metricRecorded").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())));
         __xlate_assert_eq(
             match &(entry) {
-                Some(__pyv_164) => __xlate_py_from_json((__pyv_164)),
+                Some(__pyv_169) => __xlate_py_from_json((__pyv_169)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![
@@ -12943,7 +13147,7 @@ impl TestNextPollDelay {
                         }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_168| __XlatePyVal::Bool(*(__pyv_168)))
+                    .map(|__pyv_173| __XlatePyVal::Bool(*(__pyv_173)))
                     .collect(),
                 )],
             ),
@@ -13165,7 +13369,10 @@ impl TestAdaptiveEconomyLoop {
 pub fn test_apply_metric_aggregates_by_reason() {
     use crate::core::general::circulation::worldbox_economy::apply_metric;
     let mut rec = apply_metric(
-        (),
+        {
+            let _ = (());
+            &serde_json::Value::Null
+        },
         &(serde_json::Value::Object(
             vec![
                 (
@@ -13627,7 +13834,10 @@ impl TestPendingFastPath {
                 &(serde_json::to_value(&(NEW_USER_BALANCE)).unwrap()),
                 (),
                 self.metrics,
-                (),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
             );
         self._seq = 0;
     }
@@ -13780,7 +13990,7 @@ impl TestPendingFastPath {
             __xlate_py_sorted_of(__XlatePyVal::List(
                 (self.kv.__base.deleted)
                     .iter()
-                    .map(|__pyv_171| __XlatePyVal::Str((__pyv_171).to_string()))
+                    .map(|__pyv_176| __XlatePyVal::Str((__pyv_176).to_string()))
                     .collect(),
             )),
             __XlatePyVal::List(vec![

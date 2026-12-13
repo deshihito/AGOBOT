@@ -451,15 +451,19 @@ impl HarnessConfig {
             let mut known = todo!("UNIMPLEMENTED: attribute `__dataclass_fields__` of class `GlobalSettings` is not a proven associated item (nested classes are not emitted as Rust types)").into_iter().map(|f| f).collect::<std::collections::HashSet<_>>();
             cfg.settings = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         }
-        for prof in vec![
-            cfg.main,
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ] {
-            if !prof.tools.contains(&"list_files") {
-                prof.tools = vec![
-                    "list_files",
-                    todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-                ];
+        for prof in {
+            let mut __star_0: Vec<AgentProfile> = Vec::new();
+            __star_0.push(cfg.main);
+            __star_0.extend(cfg.subagents.iter().cloned());
+            __star_0
+        } {
+            if !prof.tools.contains(&("list_files".to_string())) {
+                prof.tools = {
+                    let mut __star_1: Vec<String> = Vec::new();
+                    __star_1.push("list_files".to_string());
+                    __star_1.extend(prof.tools.iter().cloned());
+                    __star_1
+                };
             }
         }
         for prof in cfg.subagents {
@@ -529,9 +533,9 @@ pub fn load_config(explicit: Option<String>) -> (HarnessConfig, PathBuf) {
     if path.exists() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<(HarnessConfig, PathBuf)> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_3: Option<(HarnessConfig, PathBuf)> = None;
+            let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_2 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<(HarnessConfig, PathBuf)> {
                     return Some((
                         HarnessConfig::from_dict(
@@ -545,10 +549,10 @@ pub fn load_config(explicit: Option<String>) -> (HarnessConfig, PathBuf) {
                     None
                 },
             ));
-            match __try_res_0 {
+            match __try_res_2 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_3 = __r;
                     } else {
                     }
                 }
@@ -557,29 +561,29 @@ pub fn load_config(explicit: Option<String>) -> (HarnessConfig, PathBuf) {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "json.JSONDecodeError|TypeError|ValueError")
                         {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<(HarnessConfig, PathBuf)> { None },
                             ));
-                            match __h_res_3 {
+                            match __h_res_5 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_3 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_4 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_4 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_4 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_4 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_3 {
                 return __v;
             }
         }

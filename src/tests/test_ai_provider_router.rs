@@ -6919,9 +6919,42 @@ impl AiProviderRouterTest {
                     &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
-                            (todo!(
-                                "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-                            ))
+                            ({
+                                let mut __dict_67 = serde_json::Map::new();
+                                match &(zero) {
+                                    serde_json::Value::Object(__dm) => {
+                                        for (__dk, __dv) in __dm {
+                                            __dict_67.insert(__dk.clone(), __dv.clone());
+                                        }
+                                    }
+                                    __other => {
+                                        __xlate_raise(
+                                            "TypeError",
+                                            format!(
+                                                "'{}' object is not a mapping",
+                                                match __other {
+                                                    serde_json::Value::Null => "NoneType",
+                                                    serde_json::Value::Bool(_) => "bool",
+                                                    serde_json::Value::Number(__n) =>
+                                                        if __n.is_i64() || __n.is_u64() {
+                                                            "int"
+                                                        } else {
+                                                            "float"
+                                                        },
+                                                    serde_json::Value::String(_) => "str",
+                                                    serde_json::Value::Array(_) => "list",
+                                                    serde_json::Value::Object(_) => "dict",
+                                                }
+                                            ),
+                                        );
+                                    }
+                                }
+                                __dict_67.insert(
+                                    ("input_cache_write").to_string(),
+                                    serde_json::to_value(&("0.5")).unwrap(),
+                                );
+                                serde_json::Value::Object(__dict_67)
+                            })
                             .clone(),
                         )]
                         .into_iter()
@@ -6938,9 +6971,42 @@ impl AiProviderRouterTest {
                     &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
-                            (todo!(
-                                "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-                            ))
+                            ({
+                                let mut __dict_68 = serde_json::Map::new();
+                                match &(zero) {
+                                    serde_json::Value::Object(__dm) => {
+                                        for (__dk, __dv) in __dm {
+                                            __dict_68.insert(__dk.clone(), __dv.clone());
+                                        }
+                                    }
+                                    __other => {
+                                        __xlate_raise(
+                                            "TypeError",
+                                            format!(
+                                                "'{}' object is not a mapping",
+                                                match __other {
+                                                    serde_json::Value::Null => "NoneType",
+                                                    serde_json::Value::Bool(_) => "bool",
+                                                    serde_json::Value::Number(__n) =>
+                                                        if __n.is_i64() || __n.is_u64() {
+                                                            "int"
+                                                        } else {
+                                                            "float"
+                                                        },
+                                                    serde_json::Value::String(_) => "str",
+                                                    serde_json::Value::Array(_) => "list",
+                                                    serde_json::Value::Object(_) => "dict",
+                                                }
+                                            ),
+                                        );
+                                    }
+                                }
+                                __dict_68.insert(
+                                    ("prompt").to_string(),
+                                    serde_json::to_value(&("0.000001")).unwrap(),
+                                );
+                                serde_json::Value::Object(__dict_68)
+                            })
                             .clone(),
                         )]
                         .into_iter()
@@ -7006,9 +7072,42 @@ impl AiProviderRouterTest {
                     &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
-                            (todo!(
-                                "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-                            ))
+                            ({
+                                let mut __dict_69 = serde_json::Map::new();
+                                match &(zero) {
+                                    serde_json::Value::Object(__dm) => {
+                                        for (__dk, __dv) in __dm {
+                                            __dict_69.insert(__dk.clone(), __dv.clone());
+                                        }
+                                    }
+                                    __other => {
+                                        __xlate_raise(
+                                            "TypeError",
+                                            format!(
+                                                "'{}' object is not a mapping",
+                                                match __other {
+                                                    serde_json::Value::Null => "NoneType",
+                                                    serde_json::Value::Bool(_) => "bool",
+                                                    serde_json::Value::Number(__n) =>
+                                                        if __n.is_i64() || __n.is_u64() {
+                                                            "int"
+                                                        } else {
+                                                            "float"
+                                                        },
+                                                    serde_json::Value::String(_) => "str",
+                                                    serde_json::Value::Array(_) => "list",
+                                                    serde_json::Value::Object(_) => "dict",
+                                                }
+                                            ),
+                                        );
+                                    }
+                                }
+                                __dict_69.insert(
+                                    ("prompt").to_string(),
+                                    serde_json::to_value(&("not-a-number")).unwrap(),
+                                );
+                                serde_json::Value::Object(__dict_69)
+                            })
                             .clone(),
                         )]
                         .into_iter()
@@ -7022,18 +7121,18 @@ impl AiProviderRouterTest {
     }
     pub async fn test_numes_paid_model_is_blocked_at_execution(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/numes/api/v1");
-        let __patcher_67 = __XlateMockPatcher::for_env(
+        let __patcher_70 = __XlateMockPatcher::for_env(
             vec![
                 ("AI_NUMES_BASE_URL".to_string(), base),
                 ("NUMES_API_KEY".to_string(), "numes-secret".to_string()),
             ],
             false,
         );
-        let _ = __patcher_67.start();
-        let __patchguard_68 = __XlatePatchGuard {
-            patcher: __patcher_67,
+        let _ = __patcher_70.start();
+        let __patchguard_71 = __XlatePatchGuard {
+            patcher: __patcher_70,
         };
-        let __ut_res_69 = __xlate_catch_future(async {
+        let __ut_res_72 = __xlate_catch_future(async {
             (crate::core::general::ai::ai_provider_router::chat_with_model(
                 "numes".to_string(),
                 "zeta/example-chat".to_string(),
@@ -7058,14 +7157,14 @@ impl AiProviderRouterTest {
         })
         .await;
         let raised = __xlate_check_raises(
-            __ut_res_69,
+            __ut_res_72,
             "ModelNotAllowedError",
             "ModelNotAllowedError",
             None,
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_68);
+        drop(__patchguard_71);
         __xlate_assert_in(
             __XlatePyVal::Str(("free").to_string()),
             __XlatePyVal::Str((format!("{}", raised.exception)).to_string()),
@@ -7087,7 +7186,7 @@ impl AiProviderRouterTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_71| __xlate_py_from_json((__pyv_71)))
+                .map(|__pyv_74| __xlate_py_from_json((__pyv_74)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("numes-models").to_string())]),
@@ -7097,18 +7196,18 @@ impl AiProviderRouterTest {
     }
     pub async fn test_apinex_non_free_model_is_blocked_at_execution(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/apinex/v1");
-        let __patcher_72 = __XlateMockPatcher::for_env(
+        let __patcher_75 = __XlateMockPatcher::for_env(
             vec![
                 ("AI_APINEX_BASE_URL".to_string(), base),
                 ("AI_APINEX_API_KEY".to_string(), "apinex-secret".to_string()),
             ],
             false,
         );
-        let _ = __patcher_72.start();
-        let __patchguard_73 = __XlatePatchGuard {
-            patcher: __patcher_72,
+        let _ = __patcher_75.start();
+        let __patchguard_76 = __XlatePatchGuard {
+            patcher: __patcher_75,
         };
-        let __ut_res_74 = __xlate_catch_future(async {
+        let __ut_res_77 = __xlate_catch_future(async {
             (crate::core::general::ai::ai_provider_router::chat_with_model(
                 "apinex".to_string(),
                 "gpt-6-sol".to_string(),
@@ -7133,14 +7232,14 @@ impl AiProviderRouterTest {
         })
         .await;
         let raised = __xlate_check_raises(
-            __ut_res_74,
+            __ut_res_77,
             "ModelNotAllowedError",
             "ModelNotAllowedError",
             None,
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_73);
+        drop(__patchguard_76);
         __xlate_assert_in(
             __XlatePyVal::Str(("Free").to_string()),
             __XlatePyVal::Str((format!("{}", raised.exception)).to_string()),
@@ -7151,7 +7250,7 @@ impl AiProviderRouterTest {
             __XlatePyVal::List(
                 (self.calls)
                     .iter()
-                    .map(|__pyv_76| __xlate_py_from_json((__pyv_76)))
+                    .map(|__pyv_79| __xlate_py_from_json((__pyv_79)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),

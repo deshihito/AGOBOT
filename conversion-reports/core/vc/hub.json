@@ -2,9 +2,9 @@
  "source": "core/vc/hub.py",
  "from": "python",
  "to": "rust",
- "total": 193,
- "full": 126,
- "partial": 22,
+ "total": 305,
+ "full": 236,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/vc/hub.py:7:0",
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `get_manager` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/hub.py:34:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `VOICE_ACTIONS` has no determinable type"
   },
   {
    "src": "core/vc/hub.py:65:4",
@@ -373,6 +367,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/hub.py:34:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/vc/hub.py:39:9",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/hub.py:41:9",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/vc/hub.py:73:4",

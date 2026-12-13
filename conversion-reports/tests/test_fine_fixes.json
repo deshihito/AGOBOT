@@ -372,7 +372,7 @@
    "src": "tests/test_fine_fixes.py:84:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_circulation` inferred from same-module call sites/defaults: wallet: _FakeWallet, steal_rng: Option<_ScriptedRandom>"
+   "reason": "parameter type(s) of `_circulation` inferred from same-module call sites/defaults: steal_rng: Option<_ScriptedRandom>"
   },
   {
    "src": "tests/test_fine_fixes.py:84:0",

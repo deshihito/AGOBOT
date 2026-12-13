@@ -8090,9 +8090,18 @@ impl SnapshotMemoryFieldsTest {
             &(serde_json::to_value(&(42)).unwrap()),
             { None },
             Some(SnapshotMemoryFieldsTest::__classvar_NOW()),
-            (),
-            (),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         );
         __xlate_assert_eq(
             __xlate_py_set_of(__xlate_py_from_json(&(snap))),

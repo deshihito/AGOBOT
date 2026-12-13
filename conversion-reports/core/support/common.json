@@ -2,9 +2,9 @@
  "source": "core/support/common.py",
  "from": "python",
  "to": "rust",
- "total": 722,
- "full": 674,
- "partial": 25,
+ "total": 823,
+ "full": 773,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/support/common.py:11:0",
@@ -71,12 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_support_int` has unannotated parameter(s): value"
-  },
-  {
-   "src": "core/support/common.py:299:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `normalize_auth_questions` has unannotated parameter(s): value"
   },
   {
    "src": "core/support/common.py:394:0",
@@ -259,6 +253,24 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/common.py:299:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `normalize_auth_questions` inferred from same-module call sites/defaults: value: Value"
+  },
+  {
+   "src": "core/support/common.py:304:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/common.py:317:44",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/common.py:336:0",

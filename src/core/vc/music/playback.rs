@@ -1513,7 +1513,10 @@ impl PlaybackMixin {
         });
         embed.description = Some(__xlate_slice_str(&desc, None, Some(4000 as i64), None));
         (r.send(
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
             (),
             as_embed_v2(Some(embed)),
             (),

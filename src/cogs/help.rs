@@ -41,12 +41,13 @@ pub use crate::core::help::help::command_catalog::build_catalog;
 pub use crate::core::help::help::command_catalog::command_key;
 pub use crate::core::help::help::command_catalog::find_command;
 pub use crate::core::help::help::command_catalog::permission_label;
+pub use crate::core::help::help::command_catalog::registered_commands;
 pub use crate::core::help::help::command_catalog::visible_commands;
 pub use crate::core::support::emojis::BACK;
 pub use crate::core::support::emojis::BOOK;
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
 pub use crate::core::support::panel_v2::as_panel_v2;
-// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, registered_commands, edit_panel_v2, HelpView, BackView, CatalogHelpCommand (cogs/help.py:10:0)
+// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, edit_panel_v2, HelpView, BackView, CatalogHelpCommand (cogs/help.py:10:0)
 
 fn main() {}

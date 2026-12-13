@@ -6181,24 +6181,14 @@ impl EchoSinkTest {
             false,
             2.0,
         );
-        {
-            let __v = {
-                let _ = (sink.echo_source);
-                __XlatePyVal::Null
-            };
-            if !matches!(__v, __XlatePyVal::Null) {
-                __xlate_assert_fail(
-                    self.__base.long_message,
-                    format!("{} is not None", __xlate_py_repr(&__v)),
-                    None,
-                );
-            }
-        };
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (sink._echo_tasks)
                     .iter()
-                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6323,9 +6313,9 @@ impl ChangerSinkTest {
         let mut sink = self.make_sink(vc);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_11: Option<()> = None;
-            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_13: Option<()> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<()> {
                     __xlate_assert_cmp(
                         __XlatePyVal::Int((sink._play_error_count) as i128),
@@ -6346,23 +6336,23 @@ impl ChangerSinkTest {
                     None
                 },
             ));
-            match __try_res_10 {
+            match __try_res_12 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_11 = __r;
+                        __try_ret_13 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_12 = Some(__payload);
+                    __try_pend_14 = Some(__payload);
                 }
             }
             sink.cleanup();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if let Some(__p) = __try_pend_12 {
+            if let Some(__p) = __try_pend_14 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_11 {
+            if let Some(__v) = __try_ret_13 {
                 return;
             }
         }
@@ -6371,9 +6361,9 @@ impl ChangerSinkTest {
         let mut sink = self.make_sink(FakeVC::new(false));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_14: Option<()> = None;
-            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_13 =
+            let mut __try_ret_16: Option<()> = None;
+            let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_15 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     sink._resolve_pcm = |user_id, data| {
                         let __seq = (vec![0u8]);
@@ -6412,23 +6402,23 @@ impl ChangerSinkTest {
                     );
                     None
                 }));
-            match __try_res_13 {
+            match __try_res_15 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_14 = __r;
+                        __try_ret_16 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_15 = Some(__payload);
+                    __try_pend_17 = Some(__payload);
                 }
             }
             sink.cleanup();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if let Some(__p) = __try_pend_15 {
+            if let Some(__p) = __try_pend_17 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_14 {
+            if let Some(__v) = __try_ret_16 {
                 return;
             }
         }
@@ -6437,9 +6427,9 @@ impl ChangerSinkTest {
         let mut sink = self.make_sink(FakeVC::new(false));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_17: Option<()> = None;
-            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_16 =
+            let mut __try_ret_19: Option<()> = None;
+            let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_18 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     sink._resolve_pcm = |user_id, data| {
                         let __seq = (vec![0u8]);
@@ -6477,23 +6467,23 @@ impl ChangerSinkTest {
                     );
                     None
                 }));
-            match __try_res_16 {
+            match __try_res_18 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_17 = __r;
+                        __try_ret_19 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_18 = Some(__payload);
+                    __try_pend_20 = Some(__payload);
                 }
             }
             sink.cleanup();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if let Some(__p) = __try_pend_18 {
+            if let Some(__p) = __try_pend_20 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_17 {
+            if let Some(__v) = __try_ret_19 {
                 return;
             }
         }

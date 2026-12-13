@@ -2,9 +2,9 @@
  "source": "core/support/api_client.py",
  "from": "python",
  "to": "rust",
- "total": 257,
- "full": 199,
- "partial": 10,
+ "total": 441,
+ "full": 402,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/api_client.py:10:0",
@@ -59,138 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/api_client.py:70:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function select: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:74:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function insert: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:78:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function upsert: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:82:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function update: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:86:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function delete: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:90:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _filter: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:94:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function eq: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:97:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function neq: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:100:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function gt: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:103:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function gte: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:106:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function lt: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:109:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function lte: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:112:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function like: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:115:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function ilike: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:118:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function contains: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:121:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function is_: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:124:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function in_: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:127:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function order: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:131:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function limit: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:135:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function range: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:163:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function table: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/api_client.py:166:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function rpc: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/api_client.py:170:8",
@@ -331,6 +199,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/api_client.py:75:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/api_client.py:79:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/api_client.py:83:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/support/api_client.py:147:0",
