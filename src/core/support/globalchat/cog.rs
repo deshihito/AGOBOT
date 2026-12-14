@@ -539,7 +539,7 @@ impl GlobalChatCog {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "GlobalChatCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    pub fn load_channels(&self) -> HashSet<Value> {
+    pub fn load_channels(&mut self) -> HashSet<Value> {
         self._load_failed = false;
         if std::path::Path::new(&self.save_file).exists() {
             {

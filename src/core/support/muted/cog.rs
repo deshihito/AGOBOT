@@ -973,7 +973,7 @@ impl Muted {
     pub fn cog_unload(&self) {
         self.check_mute_expiry.cancel();
     }
-    pub fn _apply(&self, data: &Value, replace: bool) {
+    pub fn _apply(&mut self, data: &Value, replace: bool) {
         if replace {
             self.mute_tasks.clear();
             self.admin_roles.clear();

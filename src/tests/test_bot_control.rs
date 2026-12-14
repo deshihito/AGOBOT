@@ -4999,7 +4999,7 @@ impl FakeMessage {
     pub fn new(guild_id: i64, channel_id: i64, author_id: i64, author_bot: bool, webhook_id: i64, application_id: i64, fail_delete: bool) -> Self {
         Self { guild: if guild_id.is_some() { Some(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(guild_id)).unwrap())])) } else { { let _ = (()); None } }, channel: __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(channel_id)).unwrap())]), author: __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(author_id)).unwrap()), ("bot".to_string(), serde_json::to_value(&(author_bot)).unwrap())]), webhook_id, application_id, fail_delete, deleted: false }
     }
-    pub async fn delete(&self) {
+    pub async fn delete(&mut self) {
         if self.fail_delete {
             __xlate_raise("RuntimeError", format!("{}", "no permission"));
         }

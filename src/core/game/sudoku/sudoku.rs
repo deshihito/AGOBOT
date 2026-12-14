@@ -1180,7 +1180,11 @@ pub fn _full_solution(rng: __XlateRandom) -> Vec<Vec<i64>> {
         if (found.is_none() || found[(0) as usize].is_none()) {
             return true;
         }
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/sudoku/sudoku.py:94:8)
+        let __unpack_0 = found;
+        let __unpack_1 = __unpack_0.0;
+        let mut r = __unpack_1.0;
+        let mut c = __unpack_1.1;
+        let mut cands = __unpack_0.1;
         let mut order = cands.into_iter().collect::<Vec<_>>();
         rng.shuffle(order);
         for n in order {

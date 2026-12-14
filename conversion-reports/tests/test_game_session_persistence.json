@@ -102,13 +102,13 @@
       "src": "tests/test_game_session_persistence.py:54:0",
       "node": "Function",
       "rule": "param-type-inference",
-      "reason": "parameter type(s) of `make_world` inferred from same-module call sites/defaults: channel_id: i64, guild_id: i64, user_ids: (i64, i64)"
+      "reason": "parameter type(s) of `make_world` inferred from same-module call sites/defaults: channel_id: i64, guild_id: i64, user_ids: Value"
     },
     {
       "src": "tests/test_game_session_persistence.py:54:0",
       "node": "Function",
       "rule": "return-type-inference",
-      "reason": "return type of `make_world` inferred as `(FakeBot, FakeGuild, FetchChannel, HashMap<i64, FakeMember>)`"
+      "reason": "return type of `make_world` inferred as `(FakeBot, FakeGuild, FetchChannel, HashMap<Value, FakeMember>)`"
     },
     {
       "src": ":0:0",

@@ -3991,17 +3991,17 @@ impl QuestFetcher {
     pub fn new(session: ClientSession) -> Self {
         Self { session, _etag: None, _last_modified: None, _items: Vec::<QuestItem>::new(), regions: HashMap::new(), _regions_etag: None, _next_allowed: 0.0, _failures: 0, last_ok: None, last_error: None }
     }
-    pub fn _defer(&self, seconds: f64) {
+    pub fn _defer(&mut self, seconds: f64) {
         self._next_allowed = __xlate_monotonic() + seconds * __xlate_rand_uniform(1.0, 1.3);
     }
-    pub fn _fail(&self, message: String, retry_after: Option<f64>) -> QuestError {
+    pub fn _fail(&mut self, message: String, retry_after: Option<f64>) -> QuestError {
         self._failures += 1;
         let mut delay = if (retry_after).as_ref().is_some_and(|__x| (*__x != 0.0)) { retry_after.unwrap() } else { std::cmp::min(3600, QUEST_POLL_SECONDS * todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)")) };
         self._defer(std::cmp::max(delay, QUEST_POLL_SECONDS));
         self.last_error = Some(message.clone());
         QuestError::new(message)
     }
-    pub async fn fetch(&self) -> Vec<QuestItem> {
+    pub async fn fetch(&mut self) -> Vec<QuestItem> {
         let mut url = _quest_feed_url();
         if !(!(url).is_empty()) {
             __xlate_raise("QuestError|Exception|Exception", format!("{}", "QUEST_FEED_URL のURLが不正です。"));
@@ -4131,7 +4131,7 @@ impl QuestFetcher {
         (self._fetch_regions()).await;
         self._items.iter().cloned().collect::<Vec<_>>()
     }
-    pub async fn _fetch_regions(&self) {
+    pub async fn _fetch_regions(&mut self) {
         let mut headers = serde_json::Value::Object(vec![(("User-Agent").to_string(), serde_json::to_value(&(QUEST_USER_AGENT)).unwrap()), (("Accept").to_string(), serde_json::to_value(&("application/json")).unwrap())].into_iter().collect());
         if { let __v = (self._regions_etag).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { self.regions } else { __v } } {
             headers["If-None-Match"] = serde_json::to_value(&(self._regions_etag)).unwrap();
@@ -4274,7 +4274,7 @@ pub struct QuestSupportMixin {
 }
 impl QuestSupportMixin {
     pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub fn quest_lock(&self, guild_id: i64) -> Lock {
+    pub fn quest_lock(&mut self, guild_id: i64) -> Lock {
         self._quest_locks.setdefault(guild_id, todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))
     }
     pub fn quest_last_error(&self) -> Option<String> {

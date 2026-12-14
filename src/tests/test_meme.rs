@@ -6649,7 +6649,14 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `core.general.entry` resolved via crate::
 
-// UNIMPLEMENTED: function `_image_bytes` has unannotated parameter(s): color (tests/test_meme.py:22:0)
+pub fn _image_bytes(size: (i64, i64), color: (i64, i64, i64)) -> Vec<u8> {
+    let mut img = __XlateImage::new("RGB", { let __pilpt_0 = size; __pilpt_0.0 }, { let __pilpt_0 = size; __pilpt_0.1 }, { let __pilcol_1 = color; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) });
+    let mut draw = __XlateImageDraw { img: (img).clone() };
+    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    buf.getvalue()
+}
 
 pub fn _font_path() -> Option<String> {
     let mut path = crate::core::general::meme::_meme_font_path();
@@ -6722,24 +6729,24 @@ impl RenderMemeTest {
     }
     pub fn test_both_texts_empty_raise(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
-        let __ut_res_0 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png(Some(base), "".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
-        });
-        let _ = __xlate_check_raises(__ut_res_0, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_1 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png(Some(base), ("  ").to_string(), (), (self.font_path).map(|__x| __str_of(&(__x))));
-        });
-        let _ = __xlate_check_raises(__ut_res_1, "ValueError", "ValueError", None, self.__base.long_message, None);
-    }
-    pub fn test_invalid_image_raises(&mut self) {
         let __ut_res_2 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png(Some(vec![110u8, 111u8, 116u8, 32u8, 97u8, 110u8, 32u8, 105u8, 109u8, 97u8, 103u8, 101u8]), "上".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+            crate::core::general::meme::render_meme_png(Some(base), "".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
         });
         let _ = __xlate_check_raises(__ut_res_2, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_3 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png({ None }, "上".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+            crate::core::general::meme::render_meme_png(Some(base), ("  ").to_string(), (), (self.font_path).map(|__x| __str_of(&(__x))));
         });
         let _ = __xlate_check_raises(__ut_res_3, "ValueError", "ValueError", None, self.__base.long_message, None);
+    }
+    pub fn test_invalid_image_raises(&mut self) {
+        let __ut_res_4 = __xlate_catch(|| {
+            crate::core::general::meme::render_meme_png(Some(vec![110u8, 111u8, 116u8, 32u8, 97u8, 110u8, 32u8, 105u8, 109u8, 97u8, 103u8, 101u8]), "上".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        });
+        let _ = __xlate_check_raises(__ut_res_4, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let __ut_res_5 = __xlate_catch(|| {
+            crate::core::general::meme::render_meme_png({ None }, "上".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        });
+        let _ = __xlate_check_raises(__ut_res_5, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_large_image_is_scaled_down(&mut self) {
         let mut base = _image_bytes((2400, 1800), (70, 130, 200));
@@ -6813,7 +6820,7 @@ impl MemeFontTest {
     }
     pub fn test_meme_font_path_found(&mut self) {
         let mut path = crate::core::general::meme::_meme_font_path();
-        { let __v = match &(path) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(path) { Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_true(__XlatePyVal::Bool((std::path::Path::new(&path).exists())), self.__base.long_message, None);
     }
 }
@@ -6859,8 +6866,8 @@ impl MemeAttachmentTest {
     }
     pub fn test_skips_non_image(&mut self) {
         let mut att = todo!("UNIMPLEMENTED: TestCase method `_Att` is unsupported");
-        { let __v = match &(crate::core::general::meme::_meme_image_attachment(todo!("UNIMPLEMENTED: TestCase method `_Msg` is unsupported"))) { Some(__pyv_7) => __xlate_py_from_json((__pyv_7)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         { let __v = match &(crate::core::general::meme::_meme_image_attachment(todo!("UNIMPLEMENTED: TestCase method `_Msg` is unsupported"))) { Some(__pyv_9) => __xlate_py_from_json((__pyv_9)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::general::meme::_meme_image_attachment(todo!("UNIMPLEMENTED: TestCase method `_Msg` is unsupported"))) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
 }
 
@@ -6900,9 +6907,9 @@ impl MemeRegistryTest {
         __errs
     }
     pub fn test_genre_and_actions_registered(&mut self) {
-        __xlate_assert_not_in(__XlatePyVal::Str(("meme").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_13| { let __pyt_14 = (__pyv_13); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_14.0).to_string()), { let __pyt_15 = (&__pyt_14.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_15.0).to_string()), __XlatePyVal::Str((&__pyt_15.1).to_string())]) }]) }).collect()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("meme").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_ACTIONS)).iter().map(|__pyv_20| { let __pyt_21 = (__pyv_20); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_21.0).to_string()), __XlatePyVal::List(((&__pyt_21.1)).iter().map(|__pyv_22| { let __pyt_23 = (__pyv_22); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_23.0).to_string()), __XlatePyVal::Str((&__pyt_23.1).to_string())]) }).collect())]) }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("make_image").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_27| { let __pyt_28 = (__pyv_27); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_28.0).to_string()), { let __pyt_29 = (&__pyt_28.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_29.0).to_string()), __XlatePyVal::Str((&__pyt_29.1).to_string())]) }]) }).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("meme").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_15| { let __pyt_16 = (__pyv_15); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_16.0).to_string()), { let __pyt_17 = (&__pyt_16.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_17.0).to_string()), __XlatePyVal::Str((&__pyt_17.1).to_string())]) }]) }).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("meme").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_ACTIONS)).iter().map(|__pyv_22| { let __pyt_23 = (__pyv_22); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_23.0).to_string()), __XlatePyVal::List(((&__pyt_23.1)).iter().map(|__pyv_24| { let __pyt_25 = (__pyv_24); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_25.0).to_string()), __XlatePyVal::Str((&__pyt_25.1).to_string())]) }).collect())]) }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("make_image").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_29| { let __pyt_30 = (__pyv_29); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_30.0).to_string()), { let __pyt_31 = (&__pyt_30.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_31.0).to_string()), __XlatePyVal::Str((&__pyt_31.1).to_string())]) }]) }).collect()), self.__base.long_message, None);
         let mut values = crate::core::general::common::GENERAL_ACTIONS.iter().find(|(__k, _)| *__k == "make_image").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))).into_iter().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(value) }).collect::<std::collections::HashSet<_>>();
         __xlate_assert_true(__XlatePyVal::Bool((std::collections::HashSet::from(["meme_create".to_string(), "meme_help".to_string()]) <= values)), self.__base.long_message, None);
     }
@@ -6910,13 +6917,13 @@ impl MemeRegistryTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut general_ids = registry.by_root("general".to_string()).iter().map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("general:meme_create").to_string()), __XlatePyVal::Set((general_ids).iter().map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("general:meme_help").to_string()), __XlatePyVal::Set((general_ids).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("general:meme_create").to_string()), __XlatePyVal::Set((general_ids).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("general:meme_help").to_string()), __XlatePyVal::Set((general_ids).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_meme_create_not_in_ai_candidates(&mut self) {
         // project import `core.general` resolved via crate::
-        __xlate_assert_not_in(__XlatePyVal::Str(("general:meme_create").to_string()), __XlatePyVal::Set((_ai_candidate_ids()).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("general:meme_create").to_string()), __XlatePyVal::Set((crate::core::general::action_registry::__data_AI_BLOCKED_IDS()).iter().map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("general:meme_create").to_string()), __XlatePyVal::Set((_ai_candidate_ids()).iter().map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("general:meme_create").to_string()), __XlatePyVal::Set((crate::core::general::action_registry::__data_AI_BLOCKED_IDS()).iter().map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string())).collect()), self.__base.long_message, None);
     }
 }
 

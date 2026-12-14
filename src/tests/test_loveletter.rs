@@ -6425,12 +6425,12 @@ pub use crate::core::game::loveletter::loveletter::TARGET_TOKENS;
 pub use crate::core::game::loveletter::loveletter::LoveLetterGame;
 pub use crate::core::game::loveletter::loveletter::build_deck;
 
-pub fn make_game(hands: HashMap<i64, i64>, deck: Vec<i64>, players: (i64, i64), turn: i64) -> crate::core::game::loveletter::loveletter::LoveLetterGame {
-    let mut game = LoveLetterGame::new(serde_json::to_value(&({ let __t = (players); vec![__t.0.clone(), __t.1.clone()].into_iter() }.collect::<Vec<_>>())).unwrap(), __XlateRandom::new_seeded(0));
+pub fn make_game(hands: HashMap<i64, i64>, deck: Vec<i64>, players: &Value, turn: i64) -> crate::core::game::loveletter::loveletter::LoveLetterGame {
+    let mut game = LoveLetterGame::new(serde_json::to_value(&({ let __v = (players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap(), __XlateRandom::new_seeded(0));
     game.hands = Some(serde_json::to_value(&(hands.clone())).unwrap());
     game.deck = Some(serde_json::to_value(&(deck.iter().cloned().collect::<Vec<_>>())).unwrap());
-    game.discards = { let __t = (players); vec![__t.0.clone(), __t.1.clone()].into_iter() }.map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>();
-    game.alive = Some(serde_json::to_value(&({ let __t = (players); vec![__t.0.clone(), __t.1.clone()].into_iter() }.collect::<Vec<_>>())).unwrap());
+    game.discards = { let __v = (players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>();
+    game.alive = Some(serde_json::to_value(&({ let __v = (players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap());
     game.protected = std::collections::HashSet::new();
     game.turn_index = Some(serde_json::to_value(&(turn)).unwrap());
     game.drawn = { let _ = (()); None };
@@ -6529,21 +6529,21 @@ impl CardEffectTest {
         __errs
     }
     pub fn test_guard_hit_eliminates(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         let mut ev = game.play(1, 2, 5);
         __xlate_assert_in(__XlatePyVal::Int(((2)) as i128), __xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("eliminated").to_string())), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Int(((2)) as i128), match &(game.alive) { Some(__pyv_9) => __xlate_py_from_json((__pyv_9)), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
     pub fn test_guard_miss(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         let mut ev = game.play(1, 2, 3);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("eliminated").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Int(((2)) as i128), match &(game.alive) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
     pub fn test_guard_requires_guess(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         let __ut_res_12 = __xlate_catch(|| {
             game.play(1, 2, ());
@@ -6555,13 +6555,13 @@ impl CardEffectTest {
         let _ = __xlate_check_raises(__ut_res_13, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_spy_peek(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 2), (2, 6), (3, 4)]), vec![3], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 2), (2, 6), (3, 4)]), vec![3], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         let mut ev = game.play(2, 2, ());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("peek").to_string())), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((6)) as i128), self.__base.long_message, None);
     }
     pub fn test_knight_lower_loses(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 3), (2, 2), (3, 4)]), vec![5], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 3), (2, 2), (3, 4)]), vec![5], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         let mut ev = game.play(3, 2, ());
         __xlate_assert_in(__XlatePyVal::Int(((2)) as i128), __xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("eliminated").to_string())), self.__base.long_message, None);
@@ -6569,14 +6569,14 @@ impl CardEffectTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("peek").to_string())), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
     }
     pub fn test_knight_tie_no_elimination(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 3), (2, 5), (3, 4)]), vec![6], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 3), (2, 5), (3, 4)]), vec![6], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         game.hands.as_mut().unwrap()[2] = serde_json::to_value(&(6)).unwrap();
         let mut ev = game.play(3, 2, ());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("eliminated").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_handmaid_protects_and_expires(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 4), (2, 1), (3, 3)]), vec![2, 6, 3], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 4), (2, 1), (3, 3)]), vec![2, 6, 3], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         game.play(4, (), ());
         __xlate_assert_in(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Set((game.protected).iter().map(|__pyv_15| __xlate_py_from_json((__pyv_15))).collect()), self.__base.long_message, None);
@@ -6587,14 +6587,14 @@ impl CardEffectTest {
         __xlate_assert_not_in(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Set((game.protected).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect()), self.__base.long_message, None);
     }
     pub fn test_jester_drops_princess_eliminates(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 5), (2, 8), (3, 4)]), vec![2, 3], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 5), (2, 8), (3, 4)]), vec![2, 3], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         let mut ev = game.play(5, 2, ());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("dropped").to_string())), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Int(((2)) as i128), __xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("eliminated").to_string())), self.__base.long_message, None);
     }
     pub fn test_jester_drops_and_redraws(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 5), (2, 3), (3, 4)]), vec![6, 2], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 5), (2, 3), (3, 4)]), vec![6, 2], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         let mut ev = game.play(5, 2, ());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("dropped").to_string())), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
@@ -6602,14 +6602,14 @@ impl CardEffectTest {
         __xlate_assert_in(__XlatePyVal::Int(((2)) as i128), match &(game.alive) { Some(__pyv_26) => __xlate_py_from_json((__pyv_26)), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
     pub fn test_prince_swaps(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 6), (2, 2), (3, 4)]), vec![3], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 6), (2, 2), (3, 4)]), vec![3], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         game.play(6, 2, ());
         __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_29) => __xlate_py_from_json((__pyv_29)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_32) => __xlate_py_from_json((__pyv_32)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
     pub fn test_countess_constraint(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 7), (2, 2), (3, 4)]), vec![5], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 7), (2, 2), (3, 4)]), vec![5], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         __xlate_assert_eq(__XlatePyVal::List((game.legal_cards()).iter().map(|__pyv_34| __xlate_py_from_json((__pyv_34))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((7)) as i128)]), self.__base.long_message, None);
         let __ut_res_35 = __xlate_catch(|| {
@@ -6618,7 +6618,7 @@ impl CardEffectTest {
         let _ = __xlate_check_raises(__ut_res_35, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_protected_target_rejected(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.protected = { let __src: HashSet<i64> = (std::collections::HashSet::from([2])); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<HashSet<Value>>() };
         game.begin_turn();
         let __ut_res_36 = __xlate_catch(|| {
@@ -6627,7 +6627,7 @@ impl CardEffectTest {
         let _ = __xlate_check_raises(__ut_res_36, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_all_protected_no_effect(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], (1, 2, 3), 0);
+        let mut game = make_game(HashMap::from([(1, 1), (2, 5), (3, 4)]), vec![2], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.protected = { let __src: HashSet<i64> = (std::collections::HashSet::from([2, 3])); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<HashSet<Value>>() };
         game.begin_turn();
         let mut ev = game.play(1, (), ());
@@ -6665,7 +6665,7 @@ impl RoundEndTest {
         __errs
     }
     pub fn test_last_survivor_wins_round_and_gets_token(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 1), (2, 5)]), vec![2], (1, 2), 0);
+        let mut game = make_game(HashMap::from([(1, 1), (2, 5)]), vec![2], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         game.play(1, 2, 5);
         __xlate_assert_true(__XlatePyVal::Bool((game.round_over)), self.__base.long_message, None);
@@ -6673,14 +6673,14 @@ impl RoundEndTest {
         __xlate_assert_eq(__xlate_py_subscript(match &(game.tokens) { Some(__pyv_41) => __xlate_py_from_json((__pyv_41)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_deck_out_highest_hand_wins(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 4), (2, 6)]), Vec::<i64>::new(), (1, 2), 0);
+        let mut game = make_game(HashMap::from([(1, 4), (2, 6)]), Vec::<i64>::new(), &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         game.play(4, (), ());
         __xlate_assert_true(__XlatePyVal::Bool((game.round_over)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((game.round_winners).iter().map(|__pyv_43| __xlate_py_from_json((__pyv_43))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_deck_out_tie_break_by_discards(&mut self) {
-        let mut game = make_game(HashMap::from([(1, 4), (2, 4)]), Vec::<i64>::new(), (1, 2), 0);
+        let mut game = make_game(HashMap::from([(1, 4), (2, 4)]), Vec::<i64>::new(), &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), 0);
         game.begin_turn();
         game.play(4, (), ());
         __xlate_assert_true(__XlatePyVal::Bool((game.round_over)), self.__base.long_message, None);

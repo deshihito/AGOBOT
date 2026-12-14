@@ -5833,7 +5833,7 @@ pub fn _normalize_custom(raw: &Value) -> Option<Value> {
 }
 
 pub fn new_persona_id() -> String {
-    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+    __xlate_slice_str(&(__xlate_uuid4()).replace('-', ""), None, Some(16 as i64), None)
 }
 
 pub fn persona_key(custom: &Value) -> String {

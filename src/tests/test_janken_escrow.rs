@@ -3187,10 +3187,10 @@ impl JankenEscrowTest {
         cog.escrow_ledger = crate::core::game::janken::cog::EscrowLedger::new(self.path);
         cog
     }
-    pub fn make_game(&mut self, wager: i64, players: (i64)) -> crate::core::game::janken::cog::JankenGame {
+    pub fn make_game(&mut self, wager: i64, players: (i64, i64, i64)) -> crate::core::game::janken::cog::JankenGame {
         let mut game = crate::core::game::janken::cog::JankenGame::new(700, 77, 1);
         game.wager = wager;
-        game.players = serde_json::to_value(&({ let __t = (players); vec![__t.0.clone()].into_iter() }.map(|uid| (uid, __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(uid)).unwrap())]))).collect::<std::collections::HashMap<_, _>>())).unwrap();
+        game.players = serde_json::to_value(&({ let __t = (players); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|uid| (uid, __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(uid)).unwrap())]))).collect::<std::collections::HashMap<_, _>>())).unwrap();
         game
     }
     pub fn reload_entries(&mut self) -> HashMap<i64, Value> {

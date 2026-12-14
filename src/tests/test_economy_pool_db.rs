@@ -6811,7 +6811,7 @@ impl _FakeDbClient {
     }
     // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_economy_pool_db.py:94:4)
     // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_economy_pool_db.py:97:4)
-    pub fn _ensure_row(&self) {
+    pub fn _ensure_row(&mut self) {
         if self.row.is_none() {
             self.row = Some(serde_json::to_value(&({ let __t = (_STATE_KEYS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone()].into_iter() }.map(|key| (key.to_string(), if key == "last_release_date" { { let _ = (()); None } } else { Some(0) })).collect::<std::collections::HashMap<_, _>>())).unwrap());
         }

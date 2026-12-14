@@ -5515,7 +5515,7 @@ impl FakeGuild {
     // UNIMPLEMENTED: function `get_role` has unannotated parameter(s): role_id (tests/test_server_assist_customreplies_match.py:97:4)
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub content: Option<Value>,
     pub author: Option<Value>,
@@ -5525,9 +5525,9 @@ pub struct FakeMessage {
     pub add_reaction: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("MagicMock"), add_reaction: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("Mock"), add_reaction: __XlateMock::new("Mock") } }
     pub fn new(content: Value, author: Value, guild: Value) -> Self {
-        let mut __this = Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("MagicMock"), add_reaction: __XlateMock::new("MagicMock") };
+        let mut __this = Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("Mock"), add_reaction: __XlateMock::new("Mock") };
         __this.content = Some(content);
         __this.author = Some(author);
         __this.guild = Some(guild);

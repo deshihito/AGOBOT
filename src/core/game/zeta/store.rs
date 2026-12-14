@@ -1381,13 +1381,13 @@ impl CustomSituationStore {
     pub fn new(path: &PathBuf) -> Self {
         Self { path: (path).clone(), _data: None, _lock: None }
     }
-    pub fn _get_lock(&self) -> Lock {
+    pub fn _get_lock(&mut self) -> Lock {
         if self._lock.is_none() {
             self._lock = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
         }
         (self._lock).unwrap()
     }
-    pub fn _root(&self) -> Value {
+    pub fn _root(&mut self) -> Value {
         if self._data.is_none() {
             self._data = Some(self._load());
         }

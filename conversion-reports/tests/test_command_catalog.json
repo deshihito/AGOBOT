@@ -2,9 +2,9 @@
   "source": "tests/test_command_catalog.py",
   "from": "python",
   "to": "rust",
-  "total": 1514,
-  "full": 1323,
-  "partial": 107,
+  "total": 1518,
+  "full": 1326,
+  "partial": 109,
   "unsupported": [
     {
       "src": "tests/test_command_catalog.py:37:0",
@@ -47,12 +47,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `run_until_complete` has no rule"
-    },
-    {
-      "src": "tests/test_command_catalog.py:84:12",
-      "node": "Assign",
-      "rule": "py-assign-target",
-      "reason": "assignment target is unsupported"
     },
     {
       "src": "tests/test_command_catalog.py:86:22",
@@ -589,6 +583,18 @@
       "node": "Function",
       "rule": "return-type-inference",
       "reason": "return type of `is_done` inferred as `bool`"
+    },
+    {
+      "src": "tests/test_command_catalog.py:84:12",
+      "node": "Name",
+      "rule": "py-stdlib-unittest",
+      "reason": "cls lowered to the class name"
+    },
+    {
+      "src": "tests/test_command_catalog.py:84:21",
+      "node": "Name",
+      "rule": "py-stdlib-unittest",
+      "reason": "cls lowered to the class name"
     },
     {
       "src": "tests/test_command_catalog.py:85:40",

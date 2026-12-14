@@ -8191,7 +8191,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub guild: Option<Value>,
@@ -8202,9 +8202,9 @@ pub struct FakeMessage {
     pub create_thread: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), thread: None, create_thread: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), thread: None, create_thread: __XlateMock::new("Mock") } }
     pub fn new(guild: Value, channel: Value, author: Value, content: String, message_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), thread: None, create_thread: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), thread: None, create_thread: __XlateMock::new("Mock") };
         __this.id = message_id;
         __this.guild = Some(guild);
         __this.channel = Some(({ let __v = (channel).clone(); if __truthy(&(__v)) { __v } else { guild.get("channel").cloned().unwrap_or(serde_json::Value::Null) } }));
@@ -8412,7 +8412,7 @@ impl AutoThreadTest {
         __xlate_assert_eq(__XlatePyVal::Int((((first.create_thread).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (second.create_thread).assert_not_awaited();
         (crate::core::support::server_assist::features::autothread::shutdown({ let _ = (()); &serde_json::Value::Null })).await;
-        todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        { let __v = &(crate::core::support::server_assist::features::autothread::__global__tasks().lock().unwrap().clone()); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set is not false".to_string(), None); } };
     }
     pub async fn test_settings_view_controls_and_updates(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autothread::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;

@@ -655,7 +655,7 @@ impl WorkerMixin {
     pub async fn before_reminder_worker(&self) {
         (self.bot.wait_until_ready()).await;
     }
-    pub async fn _reconcile(&self) {
+    pub async fn _reconcile(&mut self) {
         if self._unmarked {
             (self._mark_sent(self._unmarked.into_iter().collect::<Vec<_>>())).await;
         }
@@ -701,7 +701,7 @@ impl WorkerMixin {
             (self._mark_sent(expire)).await;
         }
     }
-    pub async fn _sync_ntp_if_due(&self) {
+    pub async fn _sync_ntp_if_due(&mut self) {
         let mut m = __xlate_monotonic();
         if (m < self._next_ntp || ((self._ntp_task.is_some() && !(self._ntp_task.done())))) {
             return;
@@ -709,11 +709,11 @@ impl WorkerMixin {
         self._next_ntp = m + NTP_REFRESH_SECONDS;
         self._ntp_task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }
-    pub async fn _refresh_ntp(&self) {
+    pub async fn _refresh_ntp(&mut self) {
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (delay, offset) escape into enclosing scope (core/game/rta/worker.py:113:8)
     }
-    pub fn _log_clock_if_due(&self) {
+    pub fn _log_clock_if_due(&mut self) {
         let mut m = __xlate_monotonic();
         if m < self._next_clock_log {
             return;

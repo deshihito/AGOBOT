@@ -268,7 +268,7 @@
       "src": "core/game/hub/board_image.py:858:0",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `_hana_blossom` has unannotated parameter(s): draw, cx, cy, r, petal, center"
+      "reason": "function `_hana_blossom` has unannotated parameter(s): draw, cx, cy, r, petal"
     },
     {
       "src": "core/game/hub/board_image.py:869:0",

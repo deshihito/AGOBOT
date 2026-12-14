@@ -1349,7 +1349,13 @@ pub fn render_miq_card_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = { let __v = (_miq_display_text(Some(text))).clone(); if !(__v).is_empty() { __v } else { text } };
-    // UNIMPLEMENTED: assignment target is unsupported (core/general/miq/miq_cards.py:53:4)
+    let __unpack_0 = _miq_pick_card_rarity({ None });
+    let mut _rw = __unpack_0.0;
+    let __unpack_1 = __unpack_0.1;
+    let mut star_lo = __unpack_1.0;
+    let mut star_hi = __unpack_1.1;
+    let mut stat_mult = __unpack_0.2;
+    let mut frame_key = __unpack_0.3;
     let mut img = __XlateImage::new("RGB", (W), (H), __XlatePilColor::Tuple(vec![(26), (10), (46)]));
     let mut bd = __XlateImageDraw { img: (img).clone() };
     for yy in 0..H {
@@ -1788,19 +1794,19 @@ pub fn render_miq_glass_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut emoji_path = ();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Vec<u8>> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
+        let mut __try_ret_3: Option<Vec<u8>> = None;
+        let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_2 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
             use crate::core::general::miq::miq_line::_miq_unicode_emoji_supported;
             if _miq_unicode_emoji_supported() {
                 emoji_path = _miq_emoji_font_path();
             }
             None
         }));
-        match __try_res_0 {
+        match __try_res_2 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_3 = __r;
                 } else {
                 }
             }
@@ -1808,27 +1814,27 @@ pub fn render_miq_glass_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
+                        let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
                             crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: Unicode絵文字対応の判定に失敗しました"));
                             emoji_path = ();
                             None
                         }));
-                        match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                        match __h_res_5 {
+                            Ok(__hr) => { __try_ret_3 = __hr; }
+                            Err(__hp) => { __try_pend_4 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_4 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_4 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_4 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_3 {
             return __v;
         }
     }

@@ -9278,7 +9278,7 @@ impl LunaSettingsStoreTest {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub name: Option<Value>,
     pub avatar: Option<Value>,
@@ -9286,9 +9286,9 @@ pub struct FakeWebhook {
     pub sent: Vec<Value>,
 }
 impl FakeWebhook {
-    pub fn __xlate_placeholder() -> Self { Self { name: None, avatar: None, edit: __XlateMock::new("MagicMock"), sent: Vec::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { name: None, avatar: None, edit: __XlateMock::new("Mock"), sent: Vec::new() } }
     pub fn new(name: Value, avatar: Value) -> Self {
-        let mut __this = Self { name: None, avatar: None, edit: __XlateMock::new("MagicMock"), sent: Vec::new() };
+        let mut __this = Self { name: None, avatar: None, edit: __XlateMock::new("Mock"), sent: Vec::new() };
         __this.name = Some(name);
         __this.avatar = Some(avatar);
         __this.edit = __XlateMock::new("AsyncMock");
@@ -10185,7 +10185,7 @@ impl FakeLoadingMessage {
     pub fn new() -> Self {
         Self { deleted: false }
     }
-    pub async fn delete(&self) {
+    pub async fn delete(&mut self) {
         self.deleted = true;
     }
 }

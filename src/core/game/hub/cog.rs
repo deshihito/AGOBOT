@@ -3594,7 +3594,7 @@ impl GameHubView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     pub const delete_message_on_timeout: bool = true;
-    pub fn refresh(&self) {
+    pub fn refresh(&mut self) {
         self.clone().clear_items();
         let mut offset = 0;
         let mut history_select = ();

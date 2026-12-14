@@ -5938,7 +5938,7 @@ pub struct SarashinaTestCase {
 }
 impl SarashinaTestCase {
     pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub fn setUp(&self) {
+    pub fn setUp(&mut self) {
         self._saved_env = ENV_NAMES.into_iter().map(|name| (name, std::env::var(&name).ok())).collect::<std::collections::HashMap<_, _>>();
         for name in ENV_NAMES {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };

@@ -4531,7 +4531,7 @@ pub struct SnsSupportMixin {
 }
 impl SnsSupportMixin {
     pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub fn sns_lock(&self, guild_id: i64) -> Lock {
+    pub fn sns_lock(&mut self, guild_id: i64) -> Lock {
         self._sns_locks.setdefault(guild_id, todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))
     }
     // UNIMPLEMENTED: function `show_sns_notify_settings` has unannotated parameter(s): interaction (core/support/sns.py:1196:4)

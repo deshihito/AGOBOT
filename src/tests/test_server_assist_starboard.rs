@@ -7055,6 +7055,7 @@ pub struct FakeChannel {
     pub fetch_message: __XlateMock,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("Mock"), fetch_message: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String, board_message: FakeMessage) -> Self {
         Self { id: channel_id, name, mention: format!("<#{}>", channel_id), message: board_message, send: { let __mock = __XlateMock::new("AsyncMock"); { let _ = &(board_message); } __mock }, fetch_message: { let __mock = __XlateMock::new("AsyncMock"); { let _ = &(board_message); } __mock } }
     }
@@ -7071,9 +7072,9 @@ pub struct FakeGuild {
     pub text_channels: Option<Value>,
 }
 impl FakeGuild {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), source: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), board: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), channels: serde_json::Value::Null, text_channels: None } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), source: FakeChannel::__xlate_placeholder(), board: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null, text_channels: None } }
     pub fn new() -> Self {
-        let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), source: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), board: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), channels: serde_json::Value::Null, text_channels: None };
+        let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), source: FakeChannel::__xlate_placeholder(), board: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null, text_channels: None };
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]);
         __this.source = FakeChannel::new(10, "一般", ());

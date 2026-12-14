@@ -8094,7 +8094,7 @@ pub struct _PinnedKey {
 }
 impl _PinnedKey {
     pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub fn setUp(&self) {
+    pub fn setUp(&mut self) {
         self._env = __XlateMockPatcher::for_env(vec![("BOT_API_KEY".to_string(), "test-key".to_string())], false);
         (self._env).start();
         self.addCleanup(self._env.stop);
@@ -8212,7 +8212,7 @@ impl _FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeMessage {
     pub author: _FakeUser,
     pub channel: _FakeChannel,
@@ -8221,9 +8221,9 @@ pub struct _FakeMessage {
     pub delete: __XlateMock,
 }
 impl _FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { author: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), attachments: None, replies: Vec::new(), delete: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { author: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), attachments: None, replies: Vec::new(), delete: __XlateMock::new("Mock") } }
     pub fn new(user_id: Value, channel_id: Value, attachments: Value) -> Self {
-        let mut __this = Self { author: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), attachments: None, replies: Vec::new(), delete: __XlateMock::new("MagicMock") };
+        let mut __this = Self { author: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), attachments: None, replies: Vec::new(), delete: __XlateMock::new("Mock") };
         __this.author = _FakeUser::new(user_id);
         __this.channel = _FakeChannel::new(channel_id);
         __this.attachments = Some(attachments);
@@ -8237,7 +8237,7 @@ impl _FakeMessage {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeInteraction {
     pub user: _FakeUser,
     pub channel: _FakeChannel,
@@ -8245,9 +8245,9 @@ pub struct _FakeInteraction {
     pub edit_original_response: __XlateMock,
 }
 impl _FakeInteraction {
-    pub fn __xlate_placeholder() -> Self { Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), response: __XlateMock::new("MagicMock"), edit_original_response: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), response: __XlateMock::new("Mock"), edit_original_response: __XlateMock::new("Mock") } }
     pub fn new(user_id: i64, channel_id: i64) -> Self {
-        let mut __this = Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), response: __XlateMock::new("MagicMock"), edit_original_response: __XlateMock::new("MagicMock") };
+        let mut __this = Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), response: __XlateMock::new("Mock"), edit_original_response: __XlateMock::new("Mock") };
         __this.user = _FakeUser::new(serde_json::to_value(&(user_id)).unwrap());
         __this.channel = _FakeChannel::new(serde_json::to_value(&(channel_id)).unwrap());
         __this.response = __XlateMock::new("MagicMock");
@@ -8419,15 +8419,15 @@ pub fn _find_button(view: crate::core::general::fast_html::FastHtmlResultView, n
     __xlate_raise("LookupError", format!("{}", name));
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _ButtonInteraction {
     pub user: _FakeUser,
     pub response: __XlateMock,
 }
 impl _ButtonInteraction {
-    pub fn __xlate_placeholder() -> Self { Self { user: _FakeUser::__xlate_placeholder(), response: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { user: _FakeUser::__xlate_placeholder(), response: __XlateMock::new("Mock") } }
     pub fn new(user_id: Value) -> Self {
-        let mut __this = Self { user: _FakeUser::__xlate_placeholder(), response: __XlateMock::new("MagicMock") };
+        let mut __this = Self { user: _FakeUser::__xlate_placeholder(), response: __XlateMock::new("Mock") };
         __this.user = _FakeUser::new(user_id);
         __this.response = __XlateMock::new("MagicMock");
         { let __mock = (__this.response).clone(); __mock.set_attr_mock("send_message", (__XlateMock::new("AsyncMock")).clone()); }

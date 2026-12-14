@@ -2670,7 +2670,7 @@ impl TTSCog {
             (self._session.close()).await;
         }
     }
-    pub fn _load_settings(&self) {
+    pub fn _load_settings(&mut self) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -2796,7 +2796,7 @@ impl TTSCog {
         }
         (self._speaker_name(cfg.speaker)).await
     }
-    pub async fn _apply_config(&self, user_id: i64, speaker: Option<i64>, pitch: Option<f64>, speed: Option<f64>, mut engine: Option<String>, sarashina_voice: Option<String>) -> String {
+    pub async fn _apply_config(&mut self, user_id: i64, speaker: Option<i64>, pitch: Option<f64>, speed: Option<f64>, mut engine: Option<String>, sarashina_voice: Option<String>) -> String {
         let mut cfg = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         if engine.is_some() {
             engine = Some(engine.clone().unwrap().trim().to_string().to_lowercase());
@@ -2837,13 +2837,13 @@ impl TTSCog {
         }
         format!("🗣️ 読み上げ設定\n話者: **{}**（ID {}）\nピッチ: **{}** 半音 / 話速: **{}** 倍", (self._speaker_name(cfg.speaker)).await, cfg.speaker, __xlate_pyformat_f64(cfg.pitch, "+g"), __xlate_pyformat_f64(cfg.speed, "g"))
     }
-    pub async fn _get_session(&self) -> ClientSession {
+    pub async fn _get_session(&mut self) -> ClientSession {
         if (self._session.is_none() || self._session.closed) {
             self._session = aiohttp.ClientSession();
         }
         (self._session).unwrap()
     }
-    pub async fn _load_speakers(&self) -> Vec<Value> {
+    pub async fn _load_speakers(&mut self) -> Vec<Value> {
         if self._speakers.is_some() {
             return (self._speakers).unwrap();
         }
@@ -3108,7 +3108,7 @@ impl TTSCog {
     }
     // UNIMPLEMENTED: return type of `_cleanup_tts` cannot be determined uniquely from its return statements (core/vc/tts.py:482:4)
     // UNIMPLEMENTED: return type of `_start_impl` cannot be determined uniquely from its return statements (core/vc/tts.py:498:4)
-    pub async fn _stop_impl(&self, r: crate::core::support::legacy::Responder) {
+    pub async fn _stop_impl(&mut self, r: crate::core::support::legacy::Responder) {
         let mut guild_id = r.guild().get("id").cloned().unwrap_or(serde_json::Value::Null);
         let mut was_active = self.read_channels.remove(&guild_id).map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }).is_some();
         let mut queue = self.queues.get(&guild_id).cloned();

@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 514,
-  "full": 463,
+  "full": 464,
   "partial": 46,
   "unsupported": [
     {
@@ -11,12 +11,6 @@
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "function `__ge__` has unannotated parameter(s): other"
-    },
-    {
-      "src": "tests/test_server_assist_reactionroles.py:57:29",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
     },
     {
       "src": "tests/test_server_assist_reactionroles.py:59:4",

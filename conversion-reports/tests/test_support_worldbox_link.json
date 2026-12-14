@@ -2,9 +2,9 @@
   "source": "tests/test_support_worldbox_link.py",
   "from": "python",
   "to": "rust",
-  "total": 860,
-  "full": 777,
-  "partial": 64,
+  "total": 902,
+  "full": 809,
+  "partial": 75,
   "unsupported": [
     {
       "src": "tests/test_support_worldbox_link.py:22:0",
@@ -59,12 +59,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `set` has unannotated parameter `key`"
-    },
-    {
-      "src": "tests/test_support_worldbox_link.py:173:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_guild` has unannotated parameter(s): channel_ids"
     },
     {
       "src": "tests/test_support_worldbox_link.py:224:25",
@@ -301,6 +295,48 @@
       "node": "Call",
       "rule": "py-builtin-set",
       "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_support_worldbox_link.py:173:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_guild` inferred from same-module call sites/defaults: channel_ids: (i64, i64)"
+    },
+    {
+      "src": "tests/test_support_worldbox_link.py:173:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_guild` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_support_worldbox_link.py:174:12",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_support_worldbox_link.py:176:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_support_worldbox_link.py:177:13",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_support_worldbox_link.py:178:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_support_worldbox_link.py:182:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
     },
     {
       "src": "tests/test_support_worldbox_link.py:187:0",

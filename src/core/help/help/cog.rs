@@ -3882,14 +3882,14 @@ impl HelpCog {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "HelpCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    pub async fn cog_load(&self) {
+    pub async fn cog_load(&mut self) {
         self._original_help = self.bot.help_command;
         self.bot.help_command = CatalogHelpCommand::new(HashMap::new());
     }
-    pub async fn cog_unload(&self) {
+    pub async fn cog_unload(&mut self) {
         self.bot.help_command = self._original_help;
     }
-    pub fn catalog(&self) -> Value {
+    pub fn catalog(&mut self) -> Value {
         let mut signature = { let mut __v = registered_commands(self.bot).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().collect::<Vec<_>>();
         if (self._cache.is_none() || self._cache[(0) as usize] != signature) {
             self._cache = (signature, build_catalog(self.bot, { None }, { None }, { None }));

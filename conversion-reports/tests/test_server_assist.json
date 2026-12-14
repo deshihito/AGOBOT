@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 815,
-  "full": 713,
-  "partial": 81,
+  "full": 714,
+  "partial": 80,
   "unsupported": [
     {
       "src": "tests/test_server_assist.py:20:0",
@@ -15,8 +15,8 @@
     {
       "src": "tests/test_server_assist.py:36:4",
       "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `permissions_for` has unannotated parameter `member`"
+      "rule": "py-fn-def",
+      "reason": "function `permissions_for` has unannotated parameter(s): member"
     },
     {
       "src": "tests/test_server_assist.py:49:4",
@@ -157,12 +157,6 @@
       "node": "Import",
       "rule": "py-import-types",
       "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-    },
-    {
-      "src": "tests/test_server_assist.py:29:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
     },
     {
       "src": "tests/test_server_assist.py:40:0",

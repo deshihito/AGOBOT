@@ -2537,7 +2537,7 @@ impl EarthquakeCog {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "EarthquakeCog".to_string() }
     pub fn get_description(&self) -> String { "P2P地震情報をポーリングし、設定済みサーバーへ投稿する。".to_string() }
-    pub async fn cog_load(&self) {
+    pub async fn cog_load(&mut self) {
         self._http = aiohttp.ClientSession();
         self.poll_loop.start();
     }
@@ -2617,7 +2617,7 @@ impl EarthquakeCog {
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/earthquake/cog.py:236:8)
         crate::core::support::earthquake::feed::parse_history(payload)
     }
-    pub async fn _poll_once(&self) -> Vec<crate::core::support::earthquake::feed::QuakeEvent> {
+    pub async fn _poll_once(&mut self) -> Vec<crate::core::support::earthquake::feed::QuakeEvent> {
         let mut events = (self._fetch_events()).await;
         let mut now = __XlateDatetime::now(Some(crate::core::support::earthquake::feed::__data_JST()));
         let mut state = crate::core::support::earthquake::feed::prune_state(&(self.posted.load()), now, timedelta());

@@ -4896,16 +4896,14 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: function `make_author` has unannotated parameter(s): bot (tests/test_commentgacha.py:20:0)
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub send: __XlateMock,
 }
 impl FakeWebhook {
-    pub fn __xlate_placeholder() -> Self { Self { send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { send: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { send: __XlateMock::new("MagicMock") };
-        __this.send = __XlateMock::new("AsyncMock");
-        __this
+        Self { send: __XlateMock::new("AsyncMock") }
     }
 }
 

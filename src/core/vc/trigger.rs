@@ -1238,7 +1238,7 @@ impl VoiceTriggerCog {
     pub fn _meta_path(&self, guild_id: i64) -> PathBuf {
         self._guild_dir(guild_id).join("meta.json")
     }
-    pub fn _load(&self) {
+    pub fn _load(&mut self) {
         if !(__data_VOICE_TRIGGER_DIR().exists()) {
             return;
         }

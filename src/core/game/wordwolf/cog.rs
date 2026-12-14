@@ -6374,7 +6374,7 @@ impl CustomWordWolf {
         }
         { None }
     }
-    pub async fn start_recruit(&self, interaction: FakeInteraction, wordlist: String) {
+    pub async fn start_recruit(&mut self, interaction: FakeInteraction, wordlist: String) {
         let mut channel = interaction.channel;
         if self.sessions.contains_key(&channel.id) {
             (interaction.response.send_message()).await;

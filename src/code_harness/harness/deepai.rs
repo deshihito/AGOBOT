@@ -2368,7 +2368,7 @@ impl FakeDeepAIClient {
             __xlate_raise("NotFreeModelError|DeepAIError|RuntimeError|Exception", format!("{}", "fake client only serves fake-1"));
         }
     }
-    pub fn chat(&self, model: String, messages: Vec<Value>, tools: Option<Vec<Value>>, max_tokens: Option<i64>, tool_choice: String) -> Value {
+    pub fn chat(&mut self, model: String, messages: Vec<Value>, tools: Option<Vec<Value>>, max_tokens: Option<i64>, tool_choice: String) -> Value {
         self.calls += 1;
         if ({ let __v = (self.calls == 1).clone(); if __v { (tools).map(|__x| serde_json::to_value(&(__x)).unwrap()) } else { Some(serde_json::to_value(&(__v)).unwrap()) } }).as_ref().is_some_and(|__x| __truthy(__x)) {
             let mut msg = serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("assistant")).unwrap()), (("content").to_string(), serde_json::to_value(&(())).unwrap()), (("tool_calls").to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("fake1")).unwrap()), (("type").to_string(), serde_json::to_value(&("function")).unwrap()), (("function").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("edit_file")).unwrap()), (("arguments").to_string(), serde_json::to_value(&(serde_json::to_string(&serde_json::Value::Object(vec![(("path").to_string(), serde_json::to_value(&("calc.py")).unwrap()), (("old_text").to_string(), serde_json::to_value(&("return a - b")).unwrap()), (("new_text").to_string(), serde_json::to_value(&("return a + b")).unwrap())].into_iter().collect())).unwrap())).unwrap())].into_iter().collect())).clone())].into_iter().collect())])).unwrap())].into_iter().collect());

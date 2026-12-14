@@ -5374,7 +5374,7 @@ impl _FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeInteraction {
     pub user: _FakeUser,
     pub channel: _FakeChannel,
@@ -5383,9 +5383,9 @@ pub struct _FakeInteraction {
     pub followup: __XlateMock,
 }
 impl _FakeInteraction {
-    pub fn __xlate_placeholder() -> Self { Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), guild_id: 0i64, response: __XlateMock::new("MagicMock"), followup: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), guild_id: 0i64, response: __XlateMock::new("Mock"), followup: __XlateMock::new("Mock") } }
     pub fn new(user_id: i64, channel_id: i64, guild_id: i64) -> Self {
-        let mut __this = Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), guild_id: 0i64, response: __XlateMock::new("MagicMock"), followup: __XlateMock::new("MagicMock") };
+        let mut __this = Self { user: _FakeUser::__xlate_placeholder(), channel: _FakeChannel::__xlate_placeholder(), guild_id: 0i64, response: __XlateMock::new("Mock"), followup: __XlateMock::new("Mock") };
         __this.user = _FakeUser::new(serde_json::to_value(&(user_id)).unwrap(), "tester".to_string());
         __this.channel = _FakeChannel::new(serde_json::to_value(&(channel_id)).unwrap());
         __this.guild_id = guild_id;

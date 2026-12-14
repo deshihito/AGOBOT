@@ -3816,13 +3816,13 @@ impl GardenView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/garden/cog.py:68:4)
-    pub fn load(&self) {
+    pub fn load(&mut self) {
         let mut now = _now();
         self.cog.store.settle_user(&(serde_json::to_value(&(self.user_id)).unwrap()), now);
         self.snapshot = self.cog.store.snapshot(&(serde_json::to_value(&(self.user_id)).unwrap()));
         self._png = Some(render_garden_png((self.snapshot).get("pots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pots"))).clone(), now));
     }
-    pub async fn load_async(&self) {
+    pub async fn load_async(&mut self) {
         let mut now = _now();
         self.cog.store.settle_user(&(serde_json::to_value(&(self.user_id)).unwrap()), now);
         self.snapshot = self.cog.store.snapshot(&(serde_json::to_value(&(self.user_id)).unwrap()));

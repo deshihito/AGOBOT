@@ -1838,7 +1838,7 @@ impl ActionRegistry {
         self.register_many(specs);
         Self { _by_id: HashMap::new() }
     }
-    pub fn register(&self, spec: ActionSpec) -> ActionSpec {
+    pub fn register(&mut self, spec: ActionSpec) -> ActionSpec {
         if self._by_id.contains_key(&spec.id) {
             __xlate_raise("ValueError", format!("{}", format!("アクション id が重複しています: {}", spec.id)));
         }

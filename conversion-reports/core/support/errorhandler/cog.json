@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 426,
   "full": 376,
-  "partial": 8,
+  "partial": 9,
   "unsupported": [
     {
       "src": "core/support/errorhandler/cog.py:17:0",
@@ -17,12 +17,6 @@
       "node": "Import",
       "rule": "py-import-external",
       "reason": "import `discord.ext` has no Rust mapping"
-    },
-    {
-      "src": "core/support/errorhandler/cog.py:27:11",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
     },
     {
       "src": "core/support/errorhandler/cog.py:30:0",
@@ -287,6 +281,12 @@
     {
       "src": "core/support/errorhandler/cog.py:27:11",
       "node": "Call",
+      "rule": "py-stdlib-uuid",
+      "reason": "UUID modelled as its canonical string form"
+    },
+    {
+      "src": "core/support/errorhandler/cog.py:27:11",
+      "node": "Attribute",
       "rule": "py-stdlib-uuid",
       "reason": "UUID modelled as its canonical string form"
     },

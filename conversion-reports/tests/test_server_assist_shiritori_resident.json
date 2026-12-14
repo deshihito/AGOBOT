@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 595,
-  "full": 577,
-  "partial": 18,
+  "full": 578,
+  "partial": 17,
   "unsupported": [],
   "partial_notes": [
     {
@@ -39,12 +39,6 @@
     },
     {
       "src": "tests/test_server_assist_shiritori_resident.py:81:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-    },
-    {
-      "src": "tests/test_server_assist_shiritori_resident.py:88:0",
       "node": "Class",
       "rule": "py-class-data",
       "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

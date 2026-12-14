@@ -4267,7 +4267,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
         }
         { seen_names.insert(__xlate_casefold(&name)); };
         let mut category_id = (__get(&item, "category_id")).clone();
-        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", (__truthy(&(__get(&item, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if (((category_id.is_boolean() || category_id.is_i64() || category_id.is_u64())) && !(({ let _ = &{ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { serde_json::to_value(&({ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
+        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&item, "id")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(__xlate_slice_str(&(__xlate_uuid4()).replace('-', ""), None, Some(8 as i64), None))).unwrap() } }))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if (((category_id.is_boolean() || category_id.is_i64() || category_id.is_u64())) && !(({ let _ = &{ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { serde_json::to_value(&({ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
         if ((result).len() as i64) >= MAX_TICKET_TYPES {
             break;
         }
@@ -4297,7 +4297,7 @@ pub fn parse_ticket_types(text: String) -> Vec<Value> {
                 }
             }
         }
-        parsed.push(serde_json::Value::Object(vec![(("id").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null }), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(category_id)).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(role_ids)).unwrap())].into_iter().collect()));
+        parsed.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(__xlate_slice_str(&(__xlate_uuid4()).replace('-', ""), None, Some(8 as i64), None))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(category_id)).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(role_ids)).unwrap())].into_iter().collect()));
     }
     _normalize_types(&(serde_json::to_value(&(parsed)).unwrap()))
 }
@@ -4481,7 +4481,7 @@ impl TicketCog {
     // UNIMPLEMENTED: function `close_room` has unannotated parameter(s): interaction (core/support/ticket/cog.py:746:4)
     // UNIMPLEMENTED: function `reopen_room` has unannotated parameter(s): interaction (core/support/ticket/cog.py:778:4)
     // UNIMPLEMENTED: function `delete_room` has unannotated parameter(s): interaction (core/support/ticket/cog.py:806:4)
-    pub async fn _delete_later(&self, room_id: i64, delay: i64) {
+    pub async fn _delete_later(&mut self, room_id: i64, delay: i64) {
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/support/ticket/cog.py:832:8)
     }
     // UNIMPLEMENTED: function `on_interaction` has unannotated parameter(s): interaction (core/support/ticket/cog.py:850:4)

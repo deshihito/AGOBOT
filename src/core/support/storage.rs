@@ -2184,7 +2184,7 @@ impl KVStore {
     pub fn has_pending(&self) -> bool {
         __truthy(&(self._pending))
     }
-    pub fn _remote_failed(&self, action: String, error: Exception) {
+    pub fn _remote_failed(&mut self, action: String, error: Exception) {
         if is_missing_table(error) {
             self._remote_disabled = true;
         }
@@ -2196,7 +2196,7 @@ impl KVStore {
             __data_logger().debug(&format!("自前API の {} を {} できませんでした: {}", TABLE, action, error));
         }
     }
-    pub fn _remote_recovered(&self, action: String) {
+    pub fn _remote_recovered(&mut self, action: String) {
         if self._remote_down {
             self._remote_down = false;
             __data_logger().info(&format!("自前API の {} への接続が復旧しました（{}）", TABLE, action));
@@ -2335,14 +2335,14 @@ impl KVStore {
     pub async fn _delete_remote(&self, key: String) {
         (self._run(|| self.client.table(TABLE).delete().eq("namespace", self.namespace).eq("key", key))).await;
     }
-    pub fn _lock_for_key(&self, key: String) -> Lock {
+    pub fn _lock_for_key(&mut self, key: String) -> Lock {
         let mut lock = self._locks.get(&key).cloned();
         if lock.is_none() {
             // UNIMPLEMENTED: chained assignment with an unproven value type is unsupported (core/support/storage.py:229:12)
         }
         (lock).unwrap()
     }
-    pub fn _spawn(&self, coro: Option<bool>) -> Task {
+    pub fn _spawn(&mut self, coro: Option<bool>) -> Task {
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         { self._tasks.insert(task); };
         task.add_done_callback(self._tasks.discard);
@@ -2358,7 +2358,7 @@ impl KVStore {
             self._schedule_retry();
         }
     }
-    pub fn _schedule_retry(&self) {
+    pub fn _schedule_retry(&mut self) {
         if (!(__truthy(&(self._pending))) || !(self.remote_enabled())) {
             return;
         }
@@ -2557,7 +2557,7 @@ impl KVStore {
         self._write_file(&(data));
         drop(__lock_28);
     }
-    pub fn _record_pending(&self, key: String, item: &Value) -> bool {
+    pub fn _record_pending(&mut self, key: String, item: &Value) -> bool {
         if (__xlate_value_compare("is", &self.client, &{ let _ = (()); serde_json::Value::Null }) && !(__truthy(&(self._pending)))) {
             return false;
         }
@@ -2569,7 +2569,7 @@ impl KVStore {
     }
     // UNIMPLEMENTED: function `_update_local_async` has unannotated parameter(s): change (core/support/storage.py:409:4)
     // UNIMPLEMENTED: function `_write_local_state` has unannotated parameter(s): change (core/support/storage.py:412:4)
-    pub fn _bump(&self, key: String) {
+    pub fn _bump(&mut self, key: String) {
         self._local_versions.insert(key, self._local_versions.get(&key).cloned().unwrap_or(0) + 1);
     }
     pub async fn load_all(&self) -> Value {

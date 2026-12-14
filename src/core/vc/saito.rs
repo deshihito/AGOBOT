@@ -3370,7 +3370,7 @@ impl SaitoRelay {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "SaitoRelay".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    pub fn _forget_link(&self, guild_id: i64) {
+    pub fn _forget_link(&mut self, guild_id: i64) {
         self.peers.remove(&guild_id).map(|__v| Some(__v)).unwrap_or({ let _ = (()); None });
         let mut link = self._match_links.remove(&guild_id).map(|__v| Some(__v)).unwrap_or({ let _ = (()); None });
         if link.is_some() {

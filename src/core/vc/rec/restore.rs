@@ -309,7 +309,7 @@ impl RestoreMixin {
         }
         crate::core::vc::vc_feature_restore::flush_store();
     }
-    pub async fn _restore_session(&self, guild_id: i64, snapshot: &Value) -> bool {
+    pub async fn _restore_session(&mut self, guild_id: i64, snapshot: &Value) -> bool {
         let mut guild = self.bot.get_guild(guild_id);
         if guild.is_none() {
             return false;

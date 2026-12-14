@@ -118,7 +118,7 @@ impl ReminderMixin {
     // UNIMPLEMENTED: return type of `_send_lead` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:26:4)
     // UNIMPLEMENTED: function `_observe_send` has unannotated parameter(s): source, started, message (core/game/rta/reminder.py:35:4)
     // UNIMPLEMENTED: function `_send_timed` has unannotated parameter(s): channel (core/game/rta/reminder.py:44:4)
-    pub fn _register(&self, rem: crate::core::game::rta::types::_Reminder) -> bool {
+    pub fn _register(&mut self, rem: crate::core::game::rta::types::_Reminder) -> bool {
         let mut mid = rem.message_id;
         if (self._timers.contains(&mid) || self._done.contains(&mid)) {
             return false;
@@ -135,12 +135,12 @@ impl ReminderMixin {
     // UNIMPLEMENTED: function `_mark_sent` has unannotated parameter(s): message_ids (core/game/rta/reminder.py:129:4)
     // UNIMPLEMENTED: function `_sleep_until` has unannotated parameter(s): target_fn (core/game/rta/reminder.py:143:4)
     // UNIMPLEMENTED: return type of `_fire_target` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:157:4)
-    pub async fn _run_reminder(&self, mut rem: crate::core::game::rta::types::_Reminder) {
+    pub async fn _run_reminder(&mut self, mut rem: crate::core::game::rta::types::_Reminder) {
         let mut mid = rem.message_id;
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/game/rta/reminder.py:163:8)
     }
     // UNIMPLEMENTED: return type of `_resolve_channel` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:182:4)
-    pub async fn _finish(&self, rem: crate::core::game::rta::types::_Reminder, reason: String, level: i64) {
+    pub async fn _finish(&mut self, rem: crate::core::game::rta::types::_Reminder, reason: String, level: i64) {
         self._done.add(rem.message_id);
         __data_logger().log(level, "Reminder finished without a send: message=%s kind=%s reason=%s", rem.message_id, rem.kind, reason);
         (self._mark_sent(vec![rem.message_id])).await;

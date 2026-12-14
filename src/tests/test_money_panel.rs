@@ -7823,7 +7823,7 @@ impl _FakeFollowup {
     pub fn new() -> Self {
         Self { sent: Vec::<serde_json::Value>::new() }
     }
-    pub async fn send(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
+    pub async fn send(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
         self.sent.push(serde_json::to_value(&((args, kwargs))).unwrap());
     }
 }
@@ -7837,7 +7837,7 @@ impl _FakeMessage {
     pub fn new() -> Self {
         Self { edits: Vec::<serde_json::Value>::new() }
     }
-    pub async fn edit(&self, kwargs: HashMap<String, Value>) {
+    pub async fn edit(&mut self, kwargs: HashMap<String, Value>) {
         self.edits.push(serde_json::to_value(&(kwargs.clone())).unwrap());
     }
 }

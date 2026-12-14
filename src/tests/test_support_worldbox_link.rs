@@ -14,6 +14,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
@@ -7837,7 +7841,19 @@ pub fn _gc_cog(channels: (i64)) -> __XlateNamespace {
     __XlateNamespace::new(vec![("active_channels".to_string(), serde_json::to_value(&({ let __t = (channels); vec![__t.0.clone()].into_iter() }.copied().collect::<std::collections::HashSet<_>>())).unwrap()), ("save_channels".to_string(), serde_json::to_value(&(__XlateMock::new("MagicMock"))).unwrap())])
 }
 
-// UNIMPLEMENTED: function `_guild` has unannotated parameter(s): channel_ids (tests/test_support_worldbox_link.py:173:0)
+pub fn _guild(channel_ids: (i64, i64)) -> __XlateNamespace {
+    let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(__xlate_parse_int(GID))).unwrap()), ("name".to_string(), serde_json::to_value(&("テストサーバー")).unwrap())]);
+    let mut channels = serde_json::Value::Object(vec![].into_iter().collect());
+    for cid in { let __t = (channel_ids); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
+        let mut ch = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(cid)).unwrap()), ("name".to_string(), serde_json::to_value(&(format!("ch{}", cid))).unwrap()), ("guild".to_string(), serde_json::to_value(&(guild)).unwrap())]);
+        ch.set_attr("permissions_for", serde_json::Value::Null);
+        channels[cid] = serde_json::to_value(&(ch)).unwrap();
+    }
+    guild.set_attr("get_channel", serde_json::Value::Null);
+    guild.set_attr("me", serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]))).unwrap());
+    guild.set_attr("channels", channels);
+    guild
+}
 
 pub fn _interaction(can_manage: bool) -> __XlateNamespace {
     __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_guild".to_string(), serde_json::to_value(&(can_manage)).unwrap()), ("administrator".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(__xlate_parse_int(GID))).unwrap())])

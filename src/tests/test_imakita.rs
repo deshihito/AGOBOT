@@ -4797,7 +4797,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub content: String,
@@ -4805,6 +4805,7 @@ pub struct FakeMessage {
     pub reply: __XlateMock,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, content: String::new(), author: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("Mock") } }
     pub fn new(message_id: i64, content: String, name: String, bot: bool) -> Self {
         Self { id: message_id, content, author: __XlateNamespace::new(vec![("display_name".to_string(), serde_json::to_value(&(name)).unwrap()), ("bot".to_string(), serde_json::to_value(&(bot)).unwrap())]), reply: __XlateMock::new("AsyncMock") }
     }

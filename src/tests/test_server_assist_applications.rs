@@ -8134,7 +8134,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeUser {
     pub id: i64,
     pub display_name: String,
@@ -8145,36 +8145,25 @@ pub struct FakeUser {
     pub send: __XlateMock,
 }
 impl FakeUser {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, display_name: String::new(), name: String::new(), mention: String::new(), bot: false, guild_permissions: __XlateNamespace::new(Vec::new()), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, display_name: String::new(), name: String::new(), mention: String::new(), bot: false, guild_permissions: __XlateNamespace::new(Vec::new()), send: __XlateMock::new("Mock") } }
     pub fn new(user_id: i64, name: String) -> Self {
-        let mut __this = Self { id: 0i64, display_name: String::new(), name: String::new(), mention: String::new(), bot: false, guild_permissions: __XlateNamespace::new(Vec::new()), send: __XlateMock::new("MagicMock") };
-        __this.id = user_id;
-        __this.display_name = name;
-        __this.name = name;
-        __this.mention = format!("<@{}>", user_id);
-        __this.bot = false;
-        __this.guild_permissions = __XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]);
-        __this.send = __XlateMock::new("AsyncMock");
-        __this
+        Self { id: user_id, display_name: name, name, mention: format!("<@{}>", user_id), bot: false, guild_permissions: __XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]), send: __XlateMock::new("AsyncMock") }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub edit: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, edit: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, edit: __XlateMock::new("Mock") } }
     pub fn new(message_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, edit: __XlateMock::new("MagicMock") };
-        __this.id = message_id;
-        __this.edit = __XlateMock::new("AsyncMock");
-        __this
+        Self { id: message_id, edit: __XlateMock::new("AsyncMock") }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -8183,14 +8172,14 @@ pub struct FakeChannel {
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String) -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("Mock") };
         __this.id = channel_id;
         __this.name = name;
         __this.mention = format!("<#{}>", channel_id);
         __this.message = FakeMessage::new(500);
-        __this.send = __XlateMock::new("AsyncMock");
+        __this.send = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_2 = &((__this.message)); __XlatePyVal::Object(format!("{:?}", __pyo_2), "FakeMessage".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_2.id)) as i128)), ("edit".to_string(), ((&__pyo_2.edit)).pyval())], vec!["FakeMessage".to_string()]) }); __mock };
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -8198,7 +8187,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,
@@ -8318,7 +8307,7 @@ impl ApplicationSettingsTest {
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("applications").to_string()), __XlatePyVal::List((keys).iter().map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("applications").to_string()), __XlatePyVal::List((keys).iter().map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_defaults(&mut self) {
         __xlate_assert_eq(__xlate_py_from_json(&(crate::core::support::server_assist::features::applications::settings(1))), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((false))), (__XlatePyVal::Str(("panel_channel_id").to_string()), __XlatePyVal::Null), (__XlatePyVal::Str(("review_channel_id").to_string()), __XlatePyVal::Null)]), self.__base.long_message, None);
@@ -8342,7 +8331,7 @@ impl ApplicationSettingsTest {
         (crate::core::support::server_assist::features::applications::_put_entry(500, &(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("app-1")).unwrap()), (("guild_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("applicant_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("applicant_name").to_string(), serde_json::to_value(&("あおい")).unwrap()), (("name").to_string(), serde_json::to_value(&("あおい")).unwrap()), (("reason").to_string(), serde_json::to_value(&("理由")).unwrap()), (("experience").to_string(), serde_json::to_value(&("経験")).unwrap()), (("status").to_string(), serde_json::to_value(&("pending")).unwrap()), (("decided_by").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())))).await;
         let mut guild = FakeGuild::new();
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("client".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(FakeMessage::new(500))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("client".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_9 = &((guild.member)); __XlatePyVal::Object(format!("{:?}", __pyo_9), "FakeUser".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_9.id)) as i128)), ("display_name".to_string(), __XlatePyVal::Str((&__pyo_9.display_name).to_string())), ("name".to_string(), __XlatePyVal::Str((&__pyo_9.name).to_string())), ("mention".to_string(), __XlatePyVal::Str((&__pyo_9.mention).to_string())), ("bot".to_string(), __XlatePyVal::Bool(*(&__pyo_9.bot))), ("guild_permissions".to_string(), { let __pyo_10 = (&__pyo_9.guild_permissions); __XlatePyVal::Object(format!("{:?}", __pyo_10), "SimpleNamespace".to_string(), __pyo_10.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }), ("send".to_string(), ((&__pyo_9.send)).pyval())], vec!["FakeUser".to_string()]) }); __mock })).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(FakeMessage::new(500))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::applications::handle_review(&(serde_json::to_value(&(cog)).unwrap()), interaction, "accept".to_string())).await;
         let mut entry = ((crate::core::support::server_assist::features::applications::_cache_data()).await).get("500").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "500"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("status").to_string())), __XlatePyVal::Str(("accepted").to_string()), self.__base.long_message, None);
@@ -8387,7 +8376,7 @@ impl ApplicationSettingsTest {
         message.edit = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_list(vec![__XlateMockSideItem::Exc("RuntimeError".to_string(), __xlate_py_str(&__XlatePyVal::Str(("edit failed").to_string()))), __XlateMockSideItem::Py(__XlatePyVal::Null), __XlateMockSideItem::Py(__XlatePyVal::Null)]); __mock };
         guild.member.send = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_list(vec![__XlateMockSideItem::Exc("RuntimeError".to_string(), __xlate_py_str(&__XlatePyVal::Str(("dm failed").to_string()))), __XlateMockSideItem::Py(__XlatePyVal::Null)]); __mock };
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("client".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(message)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("client".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_15 = &((guild.member)); __XlatePyVal::Object(format!("{:?}", __pyo_15), "FakeUser".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_15.id)) as i128)), ("display_name".to_string(), __XlatePyVal::Str((&__pyo_15.display_name).to_string())), ("name".to_string(), __XlatePyVal::Str((&__pyo_15.name).to_string())), ("mention".to_string(), __XlatePyVal::Str((&__pyo_15.mention).to_string())), ("bot".to_string(), __XlatePyVal::Bool(*(&__pyo_15.bot))), ("guild_permissions".to_string(), { let __pyo_16 = (&__pyo_15.guild_permissions); __XlatePyVal::Object(format!("{:?}", __pyo_16), "SimpleNamespace".to_string(), __pyo_16.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }), ("send".to_string(), ((&__pyo_15.send)).pyval())], vec!["FakeUser".to_string()]) }); __mock })).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(message)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::applications::handle_review(&(serde_json::to_value(&(cog)).unwrap()), interaction, "accept".to_string())).await;
         let mut entry = ((crate::core::support::server_assist::features::applications::_cache_data()).await).get("500").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "500"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("status").to_string())), __XlatePyVal::Str(("accepted").to_string()), self.__base.long_message, None);
@@ -8405,7 +8394,7 @@ impl ApplicationSettingsTest {
         let mut message = FakeMessage::new(500);
         let mut fetched = FakeUser::new(2, "あおい".to_string());
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(3, "あおい".to_string()))).unwrap()), ("client".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(message)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(3, "あおい".to_string()))).unwrap()), ("client".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_list(vec![__XlateMockSideItem::Exc("RuntimeError".to_string(), __xlate_py_str(&__XlatePyVal::Str(("api").to_string()))), __XlateMockSideItem::Py({ let __pyo_21 = &((fetched)); __XlatePyVal::Object(format!("{:?}", __pyo_21), "FakeUser".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_21.id)) as i128)), ("display_name".to_string(), __XlatePyVal::Str((&__pyo_21.display_name).to_string())), ("name".to_string(), __XlatePyVal::Str((&__pyo_21.name).to_string())), ("mention".to_string(), __XlatePyVal::Str((&__pyo_21.mention).to_string())), ("bot".to_string(), __XlatePyVal::Bool(*(&__pyo_21.bot))), ("guild_permissions".to_string(), { let __pyo_22 = (&__pyo_21.guild_permissions); __XlatePyVal::Object(format!("{:?}", __pyo_22), "SimpleNamespace".to_string(), __pyo_22.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }), ("send".to_string(), ((&__pyo_21.send)).pyval())], vec!["FakeUser".to_string()]) })]); __mock })).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(message)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::applications::handle_review(&(serde_json::to_value(&(cog)).unwrap()), interaction, "accept".to_string())).await;
         let mut entry = ((crate::core::support::server_assist::features::applications::_cache_data()).await).get("500").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "500"))).clone();
         __xlate_assert_false(__xlate_py_method(__xlate_py_from_json(&(entry)), "get", vec![__XlatePyVal::Str(("notified").to_string())]), self.__base.long_message, None);
@@ -8431,7 +8420,7 @@ impl ApplicationSettingsTest {
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_eq(__XlatePyVal::Int((((guild.review.send).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut rejected = __xlate_value_binop("+", &first.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null), &second.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null));
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __v = (rejected); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|call| __str_of(&call).contains("審査中"))).collect::<Vec<_>>()).iter().map(|__pyv_6| __XlatePyVal::Bool(*(__pyv_6))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __v = (rejected); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|call| __str_of(&call).contains("審査中"))).collect::<Vec<_>>()).iter().map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_apply_cooldown_rejects_rapid_repeat(&mut self) {
         applications.APPLY_COOLDOWN = 100.0;
@@ -8469,8 +8458,8 @@ impl ApplicationSettingsTest {
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
         let mut view = crate::core::support::server_assist::features::applications::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         let mut labels = view.clone().get_children().iter().filter(|item| ({ let __t = &((**item)); (__t.is_ui_kind("Button")) })).map(|item| ((*item).clone().get_label()).clone()).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("応募フォーム").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_9| match (__pyv_9) { Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("パネルを送信").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_13| match (__pyv_13) { Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("応募フォーム").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_28| match (__pyv_28) { Some(__pyv_29) => __XlatePyVal::Str((__pyv_29).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("パネルを送信").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_32| match (__pyv_32) { Some(__pyv_33) => __XlatePyVal::Str((__pyv_33).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut panel_button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "パネルを送信").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;

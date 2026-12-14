@@ -3046,7 +3046,7 @@ impl AIDefaultView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/ai_ui.py:87:4)
-    pub fn refresh_select(&self) {
+    pub fn refresh_select(&mut self) {
         self.clone().remove_item(&self.select.into_item());
         self.select = AIDefaultSelect::new(self.user_id, self.models, self.page);
         self.clone().add_item(self.select.into_item());

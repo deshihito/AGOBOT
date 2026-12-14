@@ -3194,7 +3194,7 @@ impl PanelLayoutView {
     pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
-    pub fn track_message(&self, message: __XlateNamespace) {
+    pub fn track_message(&mut self, message: __XlateNamespace) {
         if message.is_some() {
             self._tracked_message = message.clone();
         }
@@ -3269,7 +3269,7 @@ impl PanelLayoutView {
         let mut container = todo!("UNIMPLEMENTED: discord.ui.Container argument types are not provable");
         self.clone().add_item(container.clone().into_item());
     }
-    pub async fn interaction_check(&self, interaction: __XlateNamespace) -> bool {
+    pub async fn interaction_check(&mut self, interaction: __XlateNamespace) -> bool {
         let mut message = interaction.attrs.iter().find(|(k, _)| k == "message").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
         if __xlate_value_compare("is-not", &message, &{ let _ = (()); serde_json::Value::Null }) {
             self._tracked_message = message.clone();

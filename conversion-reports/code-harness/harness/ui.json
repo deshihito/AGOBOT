@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 131,
   "full": 110,
-  "partial": 12,
+  "partial": 13,
   "unsupported": [
     {
       "src": "code-harness/harness/ui.py:12:0",
@@ -17,12 +17,6 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `agent` has unresolved symbol(s): AgentRunner"
-    },
-    {
-      "src": "code-harness/harness/ui.py:25:13",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
     },
     {
       "src": "code-harness/harness/ui.py:44:4",
@@ -101,6 +95,12 @@
     {
       "src": "code-harness/harness/ui.py:25:13",
       "node": "Call",
+      "rule": "py-stdlib-uuid",
+      "reason": "UUID modelled as its canonical string form"
+    },
+    {
+      "src": "code-harness/harness/ui.py:25:13",
+      "node": "Attribute",
       "rule": "py-stdlib-uuid",
       "reason": "UUID modelled as its canonical string form"
     },

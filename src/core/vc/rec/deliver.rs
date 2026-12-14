@@ -2120,7 +2120,7 @@ impl DeliverMixin {
         let mut wav = (r#loop.run_in_executor((), _pcm_to_wav, pcm)).await;
         (wav, "wav".to_string())
     }
-    pub async fn to_mp3(&self, pcm: Vec<u8>) -> Option<Vec<u8>> {
+    pub async fn to_mp3(&mut self, pcm: Vec<u8>) -> Option<Vec<u8>> {
         if self._ffmpeg_available == false {
             return { None };
         }

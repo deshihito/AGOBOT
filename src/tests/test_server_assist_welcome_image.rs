@@ -9039,7 +9039,7 @@ impl WelcomeChannelSelectTest {
         let mut interaction = __XlateMock::new("MagicMock");
         { let __mock = (((interaction).attr("user")).attr("guild_permissions")).clone(); __mock.set_attr_py("administrator", __XlatePyVal::Bool((true))); }
         { let __mock = (((interaction).attr("user")).attr("guild_permissions")).clone(); __mock.set_attr_py("manage_guild", __XlatePyVal::Bool((true))); }
-        { let _ = &(guild); }
+        { let __mock = (interaction).clone(); __mock.set_attr_py("guild", { let __pyo_18 = &((guild)); __XlatePyVal::Object(format!("{:?}", __pyo_18), "FakeGuild".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_18.id)) as i128)), ("name".to_string(), __XlatePyVal::Str((&__pyo_18.name).to_string())), ("member_count".to_string(), __XlatePyVal::Int((*(&__pyo_18.member_count)) as i128)), ("me".to_string(), { let __pyo_19 = (&__pyo_18.me); __XlatePyVal::Object(format!("{:?}", __pyo_19), "SimpleNamespace".to_string(), __pyo_19.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }), ("channel".to_string(), { let __pyo_20 = (&__pyo_18.channel); __XlatePyVal::Object(format!("{:?}", __pyo_20), "FakeChannel".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_20.id)) as i128)), ("name".to_string(), __XlatePyVal::Str((&__pyo_20.name).to_string())), ("mention".to_string(), __XlatePyVal::Str((&__pyo_20.mention).to_string())), ("send".to_string(), ((&__pyo_20.send)).pyval())], vec!["FakeChannel".to_string()]) }), ("text_channels".to_string(), match (&__pyo_18.text_channels) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null })], vec!["FakeGuild".to_string()]) }); }
         { let __mock = ((interaction).attr("response")).clone(); __mock.set_attr_mock("send_message", (__XlateMock::new("AsyncMock")).clone()); }
         // UNIMPLEMENTED: assignment to mock attribute .is_done with a value whose type cannot be proven is unsupported (tests/test_server_assist_welcome_image.py:213:8)
         { let __mock = (interaction).clone(); __mock.set_attr_mock("edit_original_response", (__XlateMock::new("AsyncMock")).clone()); }
@@ -9158,12 +9158,12 @@ impl WelcomeSendLoggingTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::welcome::KEY, HashMap::from([("welcome_enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("welcome_channel_id".to_string(), serde_json::to_value(&(555)).unwrap())]))).await;
         let mut guild = FakeGuild::new(1);
         __xlate_log_capture_begin(Some(crate::core::support::server_assist::features::welcome::__data_logger().name.clone()), 30i64);
-        let __ut_res_11 = __xlate_catch_future(async {
+        let __ut_res_22 = __xlate_catch_future(async {
             (crate::core::support::server_assist::features::welcome::on_member_join({ let _ = (()); &serde_json::Value::Null }, FakeMember::new(guild, false))).await;
         }).await;
-        let __ut_records_12 = __xlate_log_capture_end();
-        let logs = __xlate_check_logs(__ut_res_11, __ut_records_12, crate::core::support::server_assist::features::welcome::__data_logger().name.clone(), 30i64, false, self.__base.long_message);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("見つかりません"))).collect::<Vec<_>>()).iter().map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15))).collect())]), self.__base.long_message, None);
+        let __ut_records_23 = __xlate_log_capture_end();
+        let logs = __xlate_check_logs(__ut_res_22, __ut_records_23, crate::core::support::server_assist::features::welcome::__data_logger().name.clone(), 30i64, false, self.__base.long_message);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("見つかりません"))).collect::<Vec<_>>()).iter().map(|__pyv_26| __XlatePyVal::Bool(*(__pyv_26))).collect())]), self.__base.long_message, None);
         (guild.channel.send).assert_not_awaited();
     }
     pub async fn test_no_send_permission_logs_warning(&mut self) {
@@ -9171,12 +9171,12 @@ impl WelcomeSendLoggingTest {
         let mut guild = FakeGuild::new(1);
         guild.channel.permissions_for = |_me| __XlateNamespace::new(vec![("send_messages".to_string(), serde_json::to_value(&(false)).unwrap())]);
         __xlate_log_capture_begin(Some(crate::core::support::server_assist::features::welcome::__data_logger().name.clone()), 30i64);
-        let __ut_res_16 = __xlate_catch_future(async {
+        let __ut_res_27 = __xlate_catch_future(async {
             (crate::core::support::server_assist::features::welcome::on_member_join({ let _ = (()); &serde_json::Value::Null }, FakeMember::new(guild, false))).await;
         }).await;
-        let __ut_records_17 = __xlate_log_capture_end();
-        let logs = __xlate_check_logs(__ut_res_16, __ut_records_17, crate::core::support::server_assist::features::welcome::__data_logger().name.clone(), 30i64, false, self.__base.long_message);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("送信権限がありません"))).collect::<Vec<_>>()).iter().map(|__pyv_20| __XlatePyVal::Bool(*(__pyv_20))).collect())]), self.__base.long_message, None);
+        let __ut_records_28 = __xlate_log_capture_end();
+        let logs = __xlate_check_logs(__ut_res_27, __ut_records_28, crate::core::support::server_assist::features::welcome::__data_logger().name.clone(), 30i64, false, self.__base.long_message);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("送信権限がありません"))).collect::<Vec<_>>()).iter().map(|__pyv_31| __XlatePyVal::Bool(*(__pyv_31))).collect())]), self.__base.long_message, None);
         (guild.channel.send).assert_not_awaited();
     }
 }

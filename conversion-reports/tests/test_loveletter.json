@@ -30,7 +30,7 @@
       "src": "tests/test_loveletter.py:10:0",
       "node": "Function",
       "rule": "param-type-inference",
-      "reason": "parameter type(s) of `make_game` inferred from same-module call sites/defaults: hands: HashMap<i64, i64>, deck: Vec<i64>, players: (i64, i64), turn: i64"
+      "reason": "parameter type(s) of `make_game` inferred from same-module call sites/defaults: hands: HashMap<i64, i64>, deck: Vec<i64>, players: Value, turn: i64"
     },
     {
       "src": "tests/test_loveletter.py:10:0",

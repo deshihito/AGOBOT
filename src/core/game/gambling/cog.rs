@@ -2992,7 +2992,7 @@ impl _SessionPanel {
     pub fn embed(&self) -> __XlateEmbed {
         self._build_embed(_SessionPanel::__classvar__last_balance())
     }
-    pub async fn refresh_message(&self) {
+    pub async fn refresh_message(&mut self) {
         if _SessionPanel::__classvar_message().is_none() {
             return;
         }

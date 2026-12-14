@@ -548,7 +548,7 @@ impl PublicRankingCog {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "PublicRankingCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    pub async fn cog_load(&self) {
+    pub async fn cog_load(&mut self) {
         self.publish_loop.start();
         self._initial_task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }

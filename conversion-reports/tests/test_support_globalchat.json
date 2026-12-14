@@ -156,7 +156,7 @@
       "src": "tests/test_support_globalchat.py:32:0",
       "node": "Function",
       "rule": "param-type-inference",
-      "reason": "parameter type(s) of `_guild` inferred from same-module call sites/defaults: channel_ids: (i64)"
+      "reason": "parameter type(s) of `_guild` inferred from same-module call sites/defaults: channel_ids: (i64,)"
     },
     {
       "src": "tests/test_support_globalchat.py:32:0",

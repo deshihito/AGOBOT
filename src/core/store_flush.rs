@@ -126,7 +126,7 @@ pub struct DirtyFlushMixin {
 }
 impl DirtyFlushMixin {
     pub fn __xlate_placeholder() -> Self { Self { _dirty: 0i64, _last_flush: 0.0f64, _flush_every: 0i64, _flush_interval: 0.0f64 } }
-    pub fn _mark_dirty(&self) {
+    pub fn _mark_dirty(&mut self) {
         self._dirty += 1;
         if (self._dirty >= self._flush_every || __xlate_monotonic() - self._last_flush >= self._flush_interval) {
             self.flush();

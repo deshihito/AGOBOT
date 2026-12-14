@@ -6684,16 +6684,14 @@ pub fn make_author(name: String, bot: bool, user_id: i64) -> __XlateNamespace {
     __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap()), ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()), ("display_name".to_string(), serde_json::to_value(&(name)).unwrap()), ("display_avatar".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("url".to_string(), serde_json::to_value(&("https://example.com/avatar.png")).unwrap())]))).unwrap())])
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub send: __XlateMock,
 }
 impl FakeWebhook {
-    pub fn __xlate_placeholder() -> Self { Self { send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { send: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { send: __XlateMock::new("MagicMock") };
-        __this.send = __XlateMock::new("AsyncMock");
-        __this
+        Self { send: __XlateMock::new("AsyncMock") }
     }
 }
 
