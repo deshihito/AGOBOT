@@ -6992,20 +6992,18 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { send: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { send: __XlateMock::new("MagicMock") };
-        __this.send = __XlateMock::new("AsyncMock");
-        __this
+        Self { send: __XlateMock::new("AsyncMock") }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub content: String,
     pub guild: __XlateNamespace,
@@ -7014,6 +7012,7 @@ pub struct FakeMessage {
     pub reply: __XlateMock,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self { Self { content: String::new(), guild: __XlateNamespace::new(Vec::new()), author: __XlateNamespace::new(Vec::new()), channel: FakeChannel::__xlate_placeholder(), reply: __XlateMock::new("Mock") } }
     pub fn new(content: String, bot: bool) -> Self {
         Self { content, guild: __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]), author: __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(2)).unwrap()), ("bot".to_string(), serde_json::to_value(&(bot)).unwrap())]), channel: FakeChannel::new(), reply: __XlateMock::new("AsyncMock") }
     }

@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 323,
-  "full": 299,
-  "partial": 23,
+  "full": 300,
+  "partial": 22,
   "unsupported": [
     {
       "src": "tests/test_server_assist_warnings_escalation.py:55:0",
@@ -67,12 +67,6 @@
       "node": "DictLit",
       "rule": "py-dict",
       "reason": "dict literal lowered to HashMap"
-    },
-    {
-      "src": "tests/test_server_assist_warnings_escalation.py:49:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
     },
     {
       "src": ":0:0",

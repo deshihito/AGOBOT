@@ -7094,7 +7094,7 @@ impl _JackpotRng {
         Self { _uniform_value: uniform_value, _randoms: vec![0.99, 0.0] }
     }
     // UNIMPLEMENTED: function `randint` has unannotated parameter(s): a, b (tests/test_economy_inflation_plan_a.py:200:4)
-    pub fn random(&self) -> f64 {
+    pub fn random(&mut self) -> f64 {
         if !(self._randoms).is_empty() { { let __i = 0; let __len = self._randoms.len() as i64; let __pos = if __i < 0 { __len + __i } else { __i }; if __pos < 0 || __pos >= __len { __xlate_raise("IndexError", "pop index out of range".to_string()); } self._randoms.remove(__pos as usize) } } else { 0.99 }
     }
     // UNIMPLEMENTED: function `uniform` has unannotated parameter(s): a, b (tests/test_economy_inflation_plan_a.py:206:4)

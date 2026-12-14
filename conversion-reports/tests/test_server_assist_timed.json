@@ -3,14 +3,14 @@
   "from": "python",
   "to": "rust",
   "total": 561,
-  "full": 514,
-  "partial": 41,
+  "full": 515,
+  "partial": 40,
   "unsupported": [
     {
       "src": "tests/test_server_assist_timed.py:32:4",
       "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `permissions_for` has unannotated parameter `member`"
+      "rule": "py-fn-def",
+      "reason": "function `permissions_for` has unannotated parameter(s): member"
     },
     {
       "src": "tests/test_server_assist_timed.py:43:4",
@@ -79,12 +79,6 @@
       "node": "Import",
       "rule": "py-discord-data",
       "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-    },
-    {
-      "src": "tests/test_server_assist_timed.py:25:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
     },
     {
       "src": "tests/test_server_assist_timed.py:36:0",

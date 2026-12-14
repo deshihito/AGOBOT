@@ -4217,7 +4217,7 @@ impl ServerAnalyticsView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/support/server_analytics/cog.py:78:4)
-    pub async fn prepare(&self) {
+    pub async fn prepare(&mut self) {
         self._png = { let _ = (()); None };
         if !(self.enabled) {
             self._sync_controls();

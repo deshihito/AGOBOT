@@ -7012,7 +7012,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_autorole.py:36:4)
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub guild: FakeGuild,
     pub id: i64,
@@ -7021,6 +7021,7 @@ pub struct FakeMember {
     pub add_roles: __XlateMock,
 }
 impl FakeMember {
+    pub fn __xlate_placeholder() -> Self { Self { guild: FakeGuild::__xlate_placeholder(), id: 0i64, bot: false, roles: Vec::new(), add_roles: __XlateMock::new("Mock") } }
     pub fn new(guild: FakeGuild, member_id: i64, bot: bool) -> Self {
         Self { guild, id: member_id, bot, roles: Vec::<String>::new(), add_roles: __XlateMock::new("AsyncMock") }
     }

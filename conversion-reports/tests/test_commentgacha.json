@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 894,
-  "full": 853,
-  "partial": 16,
+  "full": 854,
+  "partial": 15,
   "unsupported": [
     {
       "src": "tests/test_commentgacha.py:17:0",
@@ -181,12 +181,6 @@
       "node": "Import",
       "rule": "py-discord-data",
       "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-    },
-    {
-      "src": "tests/test_commentgacha.py:29:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
     },
     {
       "src": "tests/test_commentgacha.py:86:0",

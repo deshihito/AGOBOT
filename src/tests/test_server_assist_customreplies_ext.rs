@@ -5395,7 +5395,7 @@ impl FakeRole {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeAuthor {
     pub id: i64,
     pub bot: bool,
@@ -5407,9 +5407,9 @@ pub struct FakeAuthor {
     pub add_roles: __XlateMock,
 }
 impl FakeAuthor {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, bot: false, mention: String::new(), display_name: String::new(), name: String::new(), roles: None, guild_permissions: __XlateNamespace::new(Vec::new()), add_roles: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, bot: false, mention: String::new(), display_name: String::new(), name: String::new(), roles: None, guild_permissions: __XlateNamespace::new(Vec::new()), add_roles: __XlateMock::new("Mock") } }
     pub fn new(roles: Value, admin: bool, user_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, bot: false, mention: String::new(), display_name: String::new(), name: String::new(), roles: None, guild_permissions: __XlateNamespace::new(Vec::new()), add_roles: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, bot: false, mention: String::new(), display_name: String::new(), name: String::new(), roles: None, guild_permissions: __XlateNamespace::new(Vec::new()), add_roles: __XlateMock::new("Mock") };
         __this.id = user_id;
         __this.bot = false;
         __this.mention = format!("<@{}>", user_id);
@@ -5449,7 +5449,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub content: Option<Value>,
     pub author: Option<Value>,
@@ -5458,9 +5458,9 @@ pub struct FakeMessage {
     pub reply: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("Mock") } }
     pub fn new(content: Value, author: Value, guild: Value) -> Self {
-        let mut __this = Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("MagicMock") };
+        let mut __this = Self { content: None, author: None, guild: None, channel: __XlateNamespace::new(Vec::new()), reply: __XlateMock::new("Mock") };
         __this.content = Some(content);
         __this.author = Some(author);
         __this.guild = Some(guild);

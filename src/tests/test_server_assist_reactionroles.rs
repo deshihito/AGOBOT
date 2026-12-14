@@ -4837,7 +4837,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_reactionroles.py:32:4)
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub id: i64,
     pub bot: bool,
@@ -4846,21 +4846,22 @@ pub struct FakeMember {
     pub remove_roles: __XlateMock,
 }
 impl FakeMember {
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, bot: false, roles: Vec::new(), add_roles: __XlateMock::new("Mock"), remove_roles: __XlateMock::new("Mock") } }
     pub fn new(member_id: i64, bot: bool) -> Self {
         Self { id: member_id, bot, roles: Vec::<String>::new(), add_roles: __XlateMock::new("AsyncMock"), remove_roles: __XlateMock::new("AsyncMock") }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub reactions: Vec<Value>,
     pub add_reaction: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, reactions: Vec::new(), add_reaction: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, reactions: Vec::new(), add_reaction: __XlateMock::new("Mock") } }
     pub fn new(message_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, reactions: Vec::new(), add_reaction: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, reactions: Vec::new(), add_reaction: __XlateMock::new("Mock") };
         __this.id = message_id;
         __this.reactions = Vec::<serde_json::Value>::new();
         __this.add_reaction = __XlateMock::new("AsyncMock");
@@ -4868,7 +4869,7 @@ impl FakeMessage {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -4876,13 +4877,13 @@ pub struct FakeChannel {
     pub fetch_message: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), message: FakeMessage::__xlate_placeholder(), fetch_message: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), message: FakeMessage::__xlate_placeholder(), fetch_message: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String) -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), message: FakeMessage::__xlate_placeholder(), fetch_message: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, name: String::new(), message: FakeMessage::__xlate_placeholder(), fetch_message: __XlateMock::new("Mock") };
         __this.id = channel_id;
         __this.name = name;
         __this.message = FakeMessage::new(50);
-        __this.fetch_message = __XlateMock::new("AsyncMock");
+        __this.fetch_message = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_4 = &((__this.message)); __XlatePyVal::Object(format!("{:?}", __pyo_4), "FakeMessage".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_4.id)) as i128)), ("reactions".to_string(), __XlatePyVal::List((&__pyo_4.reactions).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect())), ("add_reaction".to_string(), ((&__pyo_4.add_reaction)).pyval())], vec!["FakeMessage".to_string()]) }); __mock };
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -4890,7 +4891,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,
@@ -4901,9 +4902,9 @@ pub struct FakeGuild {
     pub channels: Value,
 }
 impl FakeGuild {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), role: FakeRole::__xlate_placeholder(), high_role: FakeRole::__xlate_placeholder(), member: FakeMember::new(0i64, serde_json::Value::Null, false), channel: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), role: FakeRole::__xlate_placeholder(), high_role: FakeRole::__xlate_placeholder(), member: FakeMember::__xlate_placeholder(), channel: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null } }
     pub fn new() -> Self {
-        let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), role: FakeRole::__xlate_placeholder(), high_role: FakeRole::__xlate_placeholder(), member: FakeMember::new(0i64, serde_json::Value::Null, false), channel: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null };
+        let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), role: FakeRole::__xlate_placeholder(), high_role: FakeRole::__xlate_placeholder(), member: FakeMember::__xlate_placeholder(), channel: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null };
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, ((false) as i64)))).unwrap())]);
         __this.role = FakeRole::new(10, "role".to_string(), 10, ((false) as i64));
@@ -5002,17 +5003,17 @@ impl ReactionRoleSettingsTest {
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("reactionroles").to_string()), __XlatePyVal::List((keys).iter().map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("reactionroles").to_string()), __XlatePyVal::List((keys).iter().map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_defaults(&mut self) {
         __xlate_assert_eq(__xlate_py_from_json(&(crate::core::support::server_assist::features::reactionroles::settings(1))), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((false))), (__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Null), (__XlatePyVal::Str(("message_id").to_string()), __XlatePyVal::Null), (__XlatePyVal::Str(("mappings").to_string()), __XlatePyVal::Dict(vec![]))]), self.__base.long_message, None);
     }
     pub fn test_parse_mappings(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::Dict((crate::core::support::server_assist::features::reactionroles::parse_mappings("<:game:1564624331663745034>=10\n📚=20".to_string())).iter().map(|(__pyk_5, __pyv_6)| (__XlatePyVal::Str((__pyk_5).to_string()), __XlatePyVal::Int((*(__pyv_6)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("<:game:1564624331663745034>").to_string()), __XlatePyVal::Int(((10)) as i128)), (__XlatePyVal::Str(("📚").to_string()), __XlatePyVal::Int(((20)) as i128))]), self.__base.long_message, None);
-        let __ut_res_7 = __xlate_catch(|| {
+        __xlate_assert_eq(__XlatePyVal::Dict((crate::core::support::server_assist::features::reactionroles::parse_mappings("<:game:1564624331663745034>=10\n📚=20".to_string())).iter().map(|(__pyk_10, __pyv_11)| (__XlatePyVal::Str((__pyk_10).to_string()), __XlatePyVal::Int((*(__pyv_11)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("<:game:1564624331663745034>").to_string()), __XlatePyVal::Int(((10)) as i128)), (__XlatePyVal::Str(("📚").to_string()), __XlatePyVal::Int(((20)) as i128))]), self.__base.long_message, None);
+        let __ut_res_12 = __xlate_catch(|| {
             crate::core::support::server_assist::features::reactionroles::parse_mappings("bad".to_string());
         });
-        let _ = __xlate_check_raises(__ut_res_7, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_12, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub async fn test_reaction_add_and_remove(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::reactionroles::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap()), ("mappings".to_string(), serde_json::Value::Object(vec![(("<:game:1564624331663745034>").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect()))]))).await;
@@ -5064,11 +5065,11 @@ impl ReactionRoleSettingsTest {
         let mut view = crate::core::support::server_assist::features::reactionroles::build_view(&(serde_json::to_value(&(cog)).unwrap()), guild.id);
         __xlate_assert_eq(__XlatePyVal::Int(((((view.clone().get_children().iter().filter(|item| ({ let __t = &((**item)); (__t.is_ui_kind("Select") || __t.is_ui_kind("ChannelSelect") || __t.is_ui_kind("RoleSelect") || __t.is_ui_kind("UserSelect") || __t.is_ui_kind("MentionableSelect")) })).map(|item| ((*item)).clone()).collect::<Vec<_>>()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut labels = view.clone().get_children().iter().filter(|item| ({ let __t = &((**item)); (__t.is_ui_kind("Button")) })).map(|item| ((*item).clone().get_label()).clone()).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("対象メッセージ").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_10| match (__pyv_10) { Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("絵文字とロール").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_14| match (__pyv_14) { Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("リアクションを反映").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_18| match (__pyv_18) { Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("リアクションロール").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_22| match (__pyv_22) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("サポートへ戻る").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_26| match (__pyv_26) { Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("対象メッセージ").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_15| match (__pyv_15) { Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("絵文字とロール").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_19| match (__pyv_19) { Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("リアクションを反映").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_23| match (__pyv_23) { Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("リアクションロール").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_27| match (__pyv_27) { Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("サポートへ戻る").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_31| match (__pyv_31) { Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
     }
     pub fn test_actor_role_hierarchy_check(&mut self) {
         let mut guild = FakeGuild::new();

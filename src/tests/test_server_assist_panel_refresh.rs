@@ -4852,6 +4852,7 @@ pub struct FakeChannel {
     pub set_permissions: __XlateMock,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), guild: FakeGuild::__xlate_placeholder(), members: Vec::new(), r#type: String::new(), send: __XlateMock::new("Mock"), edit: __XlateMock::new("Mock"), delete: __XlateMock::new("Mock"), set_permissions: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String, guild: FakeGuild) -> Self {
         Self { id: channel_id, name, mention: format!("<#{}>", channel_id), guild, members: Vec::<String>::new(), r#type: "text".to_string(), send: __XlateMock::new("AsyncMock"), edit: __XlateMock::new("AsyncMock"), delete: __XlateMock::new("AsyncMock"), set_permissions: __XlateMock::new("AsyncMock") }
     }
@@ -4879,9 +4880,9 @@ pub struct FakeGuild {
     pub members: Vec<__XlateNamespace>,
 }
 impl FakeGuild {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), member_count: 0i64, premium_subscription_count: 0i64, me: __XlateNamespace::new(Vec::new()), normal: FakeRole::__xlate_placeholder(), reaction: FakeRole::__xlate_placeholder(), default_role: FakeRole::__xlate_placeholder(), roles: None, text: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), voice: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), join: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), text_channels: None, voice_channels: None, members: Vec::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), member_count: 0i64, premium_subscription_count: 0i64, me: __XlateNamespace::new(Vec::new()), normal: FakeRole::__xlate_placeholder(), reaction: FakeRole::__xlate_placeholder(), default_role: FakeRole::__xlate_placeholder(), roles: None, text: FakeChannel::__xlate_placeholder(), voice: FakeChannel::__xlate_placeholder(), join: FakeChannel::__xlate_placeholder(), text_channels: None, voice_channels: None, members: Vec::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), member_count: 0i64, premium_subscription_count: 0i64, me: __XlateNamespace::new(Vec::new()), normal: FakeRole::__xlate_placeholder(), reaction: FakeRole::__xlate_placeholder(), default_role: FakeRole::__xlate_placeholder(), roles: None, text: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), voice: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), join: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null), text_channels: None, voice_channels: None, members: Vec::new() };
+        let mut __this = Self { id: 0i64, name: String::new(), member_count: 0i64, premium_subscription_count: 0i64, me: __XlateNamespace::new(Vec::new()), normal: FakeRole::__xlate_placeholder(), reaction: FakeRole::__xlate_placeholder(), default_role: FakeRole::__xlate_placeholder(), roles: None, text: FakeChannel::__xlate_placeholder(), voice: FakeChannel::__xlate_placeholder(), join: FakeChannel::__xlate_placeholder(), text_channels: None, voice_channels: None, members: Vec::new() };
         __this.id = 1;
         __this.name = "test".to_string();
         __this.member_count = 10;

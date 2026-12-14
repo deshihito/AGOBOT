@@ -7004,16 +7004,16 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
 // UNIMPLEMENTED: class FakeMember: field `status` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_stats.py:25:0)
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVoiceChannel {
     pub id: Option<Value>,
     pub name: Option<Value>,
     pub edit: __XlateMock,
 }
 impl FakeVoiceChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: None, name: None, edit: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: None, name: None, edit: __XlateMock::new("Mock") } }
     pub fn new(channel_id: Value, name: Value) -> Self {
-        let mut __this = Self { id: None, name: None, edit: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: None, name: None, edit: __XlateMock::new("Mock") };
         __this.id = Some(channel_id);
         __this.name = Some(name);
         __this.edit = __XlateMock::new("AsyncMock");

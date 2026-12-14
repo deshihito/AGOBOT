@@ -4807,22 +4807,19 @@ impl FakeSettingsStore {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVoiceChannel {
     pub connect: __XlateMock,
     pub voice_states: Value,
 }
 impl FakeVoiceChannel {
-    pub fn __xlate_placeholder() -> Self { Self { connect: __XlateMock::new("MagicMock"), voice_states: serde_json::Value::Null } }
+    pub fn __xlate_placeholder() -> Self { Self { connect: __XlateMock::new("Mock"), voice_states: serde_json::Value::Null } }
     pub fn new() -> Self {
-        let mut __this = Self { connect: __XlateMock::new("MagicMock"), voice_states: serde_json::Value::Null };
-        __this.connect = __XlateMock::new("AsyncMock");
-        __this.voice_states = serde_json::Value::Object(vec![].into_iter().collect());
-        __this
+        Self { connect: __XlateMock::new("AsyncMock"), voice_states: serde_json::Value::Object(vec![].into_iter().collect()) }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub voice_client: Option<Value>,

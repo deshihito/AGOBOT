@@ -1448,7 +1448,7 @@ impl RestoreMixin {
         }
         crate::core::vc::vc_feature_restore::flush_store();
     }
-    pub async fn _restore_session(&self, guild_id: i64, snapshot: &Value) -> bool {
+    pub async fn _restore_session(&mut self, guild_id: i64, snapshot: &Value) -> bool {
         if !((crate::core::general::ai::sarashina::api_key()).as_ref().is_some_and(|__x| !__x.is_empty())) {
             __data_logger().info(&format!("guild {}: SARASHINA_API_KEY が無いため文字起こしを再開しません", guild_id));
             return false;

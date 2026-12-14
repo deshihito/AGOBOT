@@ -4413,7 +4413,7 @@ impl WorkshopView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/workshop/cog.py:258:4)
-    pub fn panel_png(&self) -> Option<Vec<u8>> {
+    pub fn panel_png(&mut self) -> Option<Vec<u8>> {
         if !(self._png_ready) {
             self._png_ready = true;
             {
@@ -4462,7 +4462,7 @@ impl WorkshopView {
         }
         self._png.clone()
     }
-    pub async fn prepare_png(&self) {
+    pub async fn prepare_png(&mut self) {
         if !(self._png_ready) {
             self._png_ready = true;
             {
@@ -4579,7 +4579,7 @@ impl CraftView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/workshop/cog.py:349:4)
-    pub fn panel_png(&self) -> Option<Vec<u8>> {
+    pub fn panel_png(&mut self) -> Option<Vec<u8>> {
         if !(self._png_ready) {
             self._png_ready = true;
             {
@@ -4628,7 +4628,7 @@ impl CraftView {
         }
         self._png.clone()
     }
-    pub async fn prepare_png(&self) {
+    pub async fn prepare_png(&mut self) {
         if !(self._png_ready) {
             self._png_ready = true;
             {

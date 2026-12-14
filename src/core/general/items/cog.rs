@@ -4454,7 +4454,7 @@ impl ItemsView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/items/cog.py:308:4)
-    pub fn panel_png(&self) -> Option<Vec<u8>> {
+    pub fn panel_png(&mut self) -> Option<Vec<u8>> {
         if !(self._png_ready) {
             self._png_ready = true;
             {
@@ -4503,7 +4503,7 @@ impl ItemsView {
         }
         self._png.clone()
     }
-    pub async fn prepare_png(&self) {
+    pub async fn prepare_png(&mut self) {
         if !(self._png_ready) {
             self._png_ready = true;
             {
@@ -4655,7 +4655,7 @@ impl ItemsCog {
     pub async fn _record_history(&self, sender_id: String, receiver_id: String, amount: i64, reason: String) {
         (crate::core::general::economy_helpers::record_transaction_history(sender_id, receiver_id, amount, reason, "items".to_string())).await;
     }
-    pub async fn execute_buy(&self, user_id: i64, item_id: String, count: i64) -> String {
+    pub async fn execute_buy(&mut self, user_id: i64, item_id: String, count: i64) -> String {
         let mut uid = format!("{}", user_id);
         {
             __xlate_install_exc_hook();
@@ -4785,7 +4785,7 @@ impl ItemsCog {
         }
         unreachable!();
     }
-    pub async fn execute_sell(&self, user_id: i64, item_id: String, count: i64) -> String {
+    pub async fn execute_sell(&mut self, user_id: i64, item_id: String, count: i64) -> String {
         let mut uid = format!("{}", user_id);
         {
             __xlate_install_exc_hook();

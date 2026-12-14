@@ -4235,7 +4235,7 @@ pub struct AdsStateMixin {
 }
 impl AdsStateMixin {
     pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub fn setUp(&self) {
+    pub fn setUp(&mut self) {
         self._old = (crate::core::ads::__data__slot_counter(), crate::core::ads::__data__house_counter(), crate::core::ads::__data__partner_counter(), crate::core::ads::__global__partner_creatives().lock().unwrap().clone(), crate::core::ads::__global__partner_loaded_at().lock().unwrap().clone(), crate::core::ads::__global__kv_factory().lock().unwrap().clone());
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:69:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:70:8)

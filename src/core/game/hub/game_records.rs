@@ -1611,7 +1611,7 @@ impl GameRecordsStore {
         }
         (crate::core::support::data_paths::read_json(&(self._path))).unwrap()
     }
-    pub fn flush(&self) {
+    pub fn flush(&mut self) {
         let __lock_0 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut payload = self._data.clone();
         self._dirty = 0;
@@ -1676,7 +1676,7 @@ impl GameRecordsStore {
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
         drop(__lock_5);
     }
-    pub fn record_guess(&self, user_id: &Value, bet: i64, won: bool, delta: i64) -> HashMap<String, i64> {
+    pub fn record_guess(&mut self, user_id: &Value, bet: i64, won: bool, delta: i64) -> HashMap<String, i64> {
         let __lock_6 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("guess").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guess"))).clone()).as_object_mut().unwrap().entry(__str_of(&user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_bet").to_string(), serde_json::to_value(&(0)).unwrap()), (("net").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
         (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
@@ -1746,7 +1746,7 @@ impl GameRecordsStore {
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
         drop(__lock_13);
     }
-    pub fn record_justone(&self, user_id: i64, successes: i64) -> Value {
+    pub fn record_justone(&mut self, user_id: i64, successes: i64) -> Value {
         let __lock_14 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("justone").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "justone"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("best_successes").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_successes").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
         (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
@@ -1767,7 +1767,7 @@ impl GameRecordsStore {
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
         drop(__lock_15);
     }
-    pub fn record_ito(&self, user_id: i64, clears: i64, rounds: i64) -> Value {
+    pub fn record_ito(&mut self, user_id: i64, clears: i64, rounds: i64) -> Value {
         let __lock_16 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("ito").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ito"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("clears").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
         (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
@@ -1779,7 +1779,7 @@ impl GameRecordsStore {
         result
     }
     // UNIMPLEMENTED: function `get_ito` has unannotated parameter(s): user_id (core/game/hub/game_records.py:506:4)
-    pub fn record_hanabi(&self, user_id: i64, score: i64) -> Value {
+    pub fn record_hanabi(&mut self, user_id: i64, score: i64) -> Value {
         let __lock_17 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("hanabi").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hanabi"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("best_score").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_score").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
         (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
@@ -1800,7 +1800,7 @@ impl GameRecordsStore {
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
         drop(__lock_18);
     }
-    pub fn record_wirecut(&self, user_id: i64, cleared: bool) -> Value {
+    pub fn record_wirecut(&mut self, user_id: i64, cleared: bool) -> Value {
         let __lock_19 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("wirecut").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wirecut"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("clears").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
         (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
@@ -1819,7 +1819,7 @@ impl GameRecordsStore {
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
         drop(__lock_20);
     }
-    pub fn record_yotsuba(&self, user_id: i64, score: i64) -> Value {
+    pub fn record_yotsuba(&mut self, user_id: i64, score: i64) -> Value {
         let __lock_21 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("yotsuba").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "yotsuba"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("best_score").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_score").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
         (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;

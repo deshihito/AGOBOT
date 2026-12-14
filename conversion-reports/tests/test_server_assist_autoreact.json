@@ -2,8 +2,8 @@
   "source": "tests/test_server_assist_autoreact.py",
   "from": "python",
   "to": "rust",
-  "total": 660,
-  "full": 591,
+  "total": 663,
+  "full": 597,
   "partial": 44,
   "unsupported": [
     {
@@ -109,12 +109,6 @@
       "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
     },
     {
-      "src": "tests/test_server_assist_autoreact.py:219:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_server_assist_autoreact.py:225:15",
       "node": "Call",
       "rule": "py-asyncio-runtime",
@@ -139,22 +133,10 @@
       "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
     },
     {
-      "src": "tests/test_server_assist_autoreact.py:234:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_server_assist_autoreact.py:235:14",
       "node": "Call",
       "rule": null,
       "reason": "unknown function `ServerAssistCog` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_server_assist_autoreact.py:238:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

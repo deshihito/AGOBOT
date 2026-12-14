@@ -2475,7 +2475,7 @@ pub const HANA_TAN_PLAIN: (i64, i64, i64) = (238, 228, 196);
 
 // UNIMPLEMENTED: function `_hana_lens` has unannotated parameter(s): draw, cx, cy, length, width, ang_deg, fill (core/game/hub/board_image.py:839:0)
 
-// UNIMPLEMENTED: function `_hana_blossom` has unannotated parameter(s): draw, cx, cy, r, petal, center (core/game/hub/board_image.py:858:0)
+// UNIMPLEMENTED: function `_hana_blossom` has unannotated parameter(s): draw, cx, cy, r, petal (core/game/hub/board_image.py:858:0)
 
 // UNIMPLEMENTED: function `_hana_bird` has unannotated parameter(s): draw, cx, cy, s, body (core/game/hub/board_image.py:869:0)
 

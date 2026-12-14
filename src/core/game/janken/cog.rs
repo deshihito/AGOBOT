@@ -4392,7 +4392,7 @@ impl Janken {
         g.escrow = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         self.escrow_ledger.clear_channel(g.channel_id);
     }
-    pub async fn _refund_orphaned(&self) {
+    pub async fn _refund_orphaned(&mut self) {
         if self._refunded {
             return;
         }

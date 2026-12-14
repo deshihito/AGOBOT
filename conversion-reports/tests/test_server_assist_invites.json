@@ -3,14 +3,14 @@
   "from": "python",
   "to": "rust",
   "total": 469,
-  "full": 427,
-  "partial": 38,
+  "full": 428,
+  "partial": 37,
   "unsupported": [
     {
       "src": "tests/test_server_assist_invites.py:46:4",
       "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `permissions_for` has unannotated parameter `member`"
+      "rule": "py-fn-def",
+      "reason": "function `permissions_for` has unannotated parameter(s): member"
     },
     {
       "src": "tests/test_server_assist_invites.py:59:4",
@@ -70,12 +70,6 @@
     },
     {
       "src": "tests/test_server_assist_invites.py:31:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-    },
-    {
-      "src": "tests/test_server_assist_invites.py:39:0",
       "node": "Class",
       "rule": "py-class-data",
       "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

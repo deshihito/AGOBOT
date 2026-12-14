@@ -2,15 +2,15 @@
   "source": "tests/test_miq_formats.py",
   "from": "python",
   "to": "rust",
-  "total": 3262,
-  "full": 3033,
-  "partial": 123,
+  "total": 3292,
+  "full": 3061,
+  "partial": 125,
   "unsupported": [
     {
-      "src": "tests/test_miq_formats.py:31:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_avatar_bytes` has unannotated parameter(s): color"
+      "src": "tests/test_miq_formats.py:34:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
     },
     {
       "src": "tests/test_miq_formats.py:46:0",
@@ -703,6 +703,18 @@
       "node": "Import",
       "rule": "py-pil",
       "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:31:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_avatar_bytes` inferred from same-module call sites/defaults: color: (i64, i64, i64)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:37:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
     },
     {
       "src": "tests/test_miq_formats.py:41:0",

@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 704,
   "full": 621,
-  "partial": 40,
+  "partial": 42,
   "unsupported": [
     {
       "src": "core/support/ticket/cog.py:11:0",
@@ -29,18 +29,6 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-    },
-    {
-      "src": "core/support/ticket/cog.py:57:40",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "core/support/ticket/cog.py:90:18",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
     },
     {
       "src": "core/support/ticket/cog.py:124:16",
@@ -363,6 +351,12 @@
       "reason": "UUID modelled as its canonical string form"
     },
     {
+      "src": "core/support/ticket/cog.py:57:40",
+      "node": "Attribute",
+      "rule": "py-stdlib-uuid",
+      "reason": "UUID modelled as its canonical string form"
+    },
+    {
       "src": "core/support/ticket/cog.py:74:4",
       "node": "For",
       "rule": "py-for-iter",
@@ -395,6 +389,12 @@
     {
       "src": "core/support/ticket/cog.py:90:18",
       "node": "Call",
+      "rule": "py-stdlib-uuid",
+      "reason": "UUID modelled as its canonical string form"
+    },
+    {
+      "src": "core/support/ticket/cog.py:90:18",
+      "node": "Attribute",
       "rule": "py-stdlib-uuid",
       "reason": "UUID modelled as its canonical string form"
     },

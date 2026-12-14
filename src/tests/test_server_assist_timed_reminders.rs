@@ -7358,22 +7358,19 @@ pub fn __data_NOW() -> __XlateDatetime {
     *DATA.get_or_init(|| __XlateDatetime::new(2026, 10, 26, 12, 0, 0, 0, Some(__XlateTimezone::utc())))
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, send: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, send: __XlateMock::new("MagicMock") };
-        __this.id = channel_id;
-        __this.send = __XlateMock::new("AsyncMock");
-        __this
+        Self { id: channel_id, send: __XlateMock::new("AsyncMock") }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub channel: FakeChannel,

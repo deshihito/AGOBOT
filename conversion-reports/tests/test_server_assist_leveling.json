@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 610,
-  "full": 541,
+  "full": 542,
   "partial": 53,
   "unsupported": [
     {
@@ -83,12 +83,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_server_assist_leveling.py:213:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "assert_awaited_once_with argument type cannot be proven"
     },
     {
       "src": "tests/test_server_assist_leveling.py:218:8",

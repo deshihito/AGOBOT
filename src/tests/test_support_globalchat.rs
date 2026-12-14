@@ -8047,7 +8047,7 @@ pub use crate::core::support::storage::KVStore;
 
 // UNIMPLEMENTED: function `_gc_cog` has unannotated parameter(s): channels (tests/test_support_globalchat.py:28:0)
 
-pub fn _guild(channel_ids: (i64)) -> __XlateNamespace {
+pub fn _guild(channel_ids: (i64,)) -> __XlateNamespace {
     let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(10)).unwrap()), ("name".to_string(), serde_json::to_value(&("テストサーバー")).unwrap())]);
     let mut channels = { let __t = (channel_ids); vec![__t.0.clone()].into_iter() }.map(|cid| (cid, __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(cid)).unwrap()), ("name".to_string(), serde_json::to_value(&(format!("ch{}", cid))).unwrap()), ("guild".to_string(), serde_json::to_value(&(guild)).unwrap())]))).collect::<std::collections::HashMap<_, _>>();
     guild.set_attr("get_channel", serde_json::Value::Null);

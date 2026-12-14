@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 765,
-  "full": 681,
-  "partial": 70,
+  "full": 682,
+  "partial": 69,
   "unsupported": [
     {
       "src": "tests/test_server_assist_customreplies.py:71:8",
@@ -121,12 +121,6 @@
       "node": "Import",
       "rule": "py-discord-data",
       "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-    },
-    {
-      "src": "tests/test_server_assist_customreplies.py:24:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
     },
     {
       "src": "tests/test_server_assist_customreplies.py:32:21",

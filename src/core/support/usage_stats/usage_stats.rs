@@ -1905,7 +1905,7 @@ impl UsageStatsStore {
         data["hourly"] = serde_json::to_value(&(_clean_hourly(__get(&raw, "hourly")))).unwrap();
         data
     }
-    pub fn flush(&self) {
+    pub fn flush(&mut self) {
         let __lock_0 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut payload = self._data.clone();
         self._dirty = 0;
@@ -1962,7 +1962,7 @@ impl UsageStatsStore {
             }
         }
     }
-    pub fn _record(&self, kind: String, key: String, mut now: Option<__XlateDatetime>) {
+    pub fn _record(&mut self, kind: String, key: String, mut now: Option<__XlateDatetime>) {
         if !(!(key).is_empty()) {
             return;
         }
@@ -1996,7 +1996,7 @@ impl UsageStatsStore {
     pub fn record_action(&self, action_id: String, now: Option<__XlateDatetime>) {
         self._record("actions".to_string(), action_id, Some(now.clone().unwrap()));
     }
-    pub fn reset(&self, now: Option<__XlateDatetime>) {
+    pub fn reset(&mut self, now: Option<__XlateDatetime>) {
         let __lock_6 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         self._data = _empty_data({ let __v = (now.clone().unwrap()).clone(); if { let _ = &(__v); true } { __v } else { __XlateDatetime::now(Some(__data_JST())) } });
         self._dirty = 0;

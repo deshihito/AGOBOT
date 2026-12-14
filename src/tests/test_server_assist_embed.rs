@@ -7017,7 +7017,7 @@ impl FakeMessage {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -7025,21 +7025,14 @@ pub struct FakeChannel {
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), send: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String) -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), send: __XlateMock::new("MagicMock") };
-        __this.id = channel_id;
-        __this.name = name;
-        __this.mention = format!("<#{}>", channel_id);
-        __this.send = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_2 = &((FakeMessage::new(500))); __XlatePyVal::Object(format!("{:?}", __pyo_2), "FakeMessage".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_2.id)) as i128))], vec!["FakeMessage".to_string()]) }); __mock };
-        __this
+        Self { id: channel_id, name, mention: format!("<#{}>", channel_id), send: { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_2 = &((FakeMessage::new(500))); __XlatePyVal::Object(format!("{:?}", __pyo_2), "FakeMessage".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_2.id)) as i128))], vec!["FakeMessage".to_string()]) }); __mock } }
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
-    }
+    // UNIMPLEMENTED: function `permissions_for` has unannotated parameter(s): member (tests/test_server_assist_embed.py:44:4)
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,

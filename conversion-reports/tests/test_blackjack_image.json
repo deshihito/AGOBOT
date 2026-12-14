@@ -2,9 +2,9 @@
   "source": "tests/test_blackjack_image.py",
   "from": "python",
   "to": "rust",
-  "total": 610,
-  "full": 568,
-  "partial": 34,
+  "total": 623,
+  "full": 580,
+  "partial": 36,
   "unsupported": [
     {
       "src": "tests/test_blackjack_image.py:79:11",
@@ -35,12 +35,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `blackjack_final_state` has unannotated parameter `user_id`"
-    },
-    {
-      "src": "tests/test_blackjack_image.py:138:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_session` has unannotated parameter(s): player"
     },
     {
       "src": "tests/test_blackjack_image.py:145:8",
@@ -199,6 +193,18 @@
       "node": "Assign",
       "rule": "py-class-var",
       "reason": "class variable lowered to a lazily initialised static; access clones the value"
+    },
+    {
+      "src": "tests/test_blackjack_image.py:138:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_session` inferred from same-module call sites/defaults: player: (i64, i64), dealer: (i64, i64), bet: i64"
+    },
+    {
+      "src": "tests/test_blackjack_image.py:138:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_session` inferred as `Value`"
     },
     {
       "src": "tests/test_blackjack_image.py:144:4",

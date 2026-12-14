@@ -2,15 +2,15 @@
   "source": "tests/test_meme.py",
   "from": "python",
   "to": "rust",
-  "total": 443,
-  "full": 387,
-  "partial": 17,
+  "total": 462,
+  "full": 404,
+  "partial": 19,
   "unsupported": [
     {
-      "src": "tests/test_meme.py:22:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_image_bytes` has unannotated parameter(s): color"
+      "src": "tests/test_meme.py:25:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
     },
     {
       "src": "tests/test_meme.py:47:14",
@@ -265,6 +265,18 @@
       "node": "Import",
       "rule": "py-pil",
       "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "tests/test_meme.py:22:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_image_bytes` inferred from same-module call sites/defaults: size: (i64, i64), color: (i64, i64, i64)"
+    },
+    {
+      "src": "tests/test_meme.py:28:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
     },
     {
       "src": "tests/test_meme.py:32:0",

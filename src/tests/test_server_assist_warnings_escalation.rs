@@ -5713,18 +5713,15 @@ impl EscalationLogicTest {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub timeout: __XlateMock,
     pub kick: __XlateMock,
 }
 impl FakeMember {
-    pub fn __xlate_placeholder() -> Self { Self { timeout: __XlateMock::new("MagicMock"), kick: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { timeout: __XlateMock::new("Mock"), kick: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { timeout: __XlateMock::new("MagicMock"), kick: __XlateMock::new("MagicMock") };
-        __this.timeout = __XlateMock::new("AsyncMock");
-        __this.kick = __XlateMock::new("AsyncMock");
-        __this
+        Self { timeout: __XlateMock::new("AsyncMock"), kick: __XlateMock::new("AsyncMock") }
     }
 }
 

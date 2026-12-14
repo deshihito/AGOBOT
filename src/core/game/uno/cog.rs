@@ -4132,7 +4132,7 @@ impl CardSelect {
     pub fn set_id(&self, __v: Option<i64>) { self.__base.set_id(__v) }
     pub fn get_width(&self) -> i64 { self.__base.get_width() }
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/game/uno/cog.py:198:4)
-    pub async fn process_card_effect(&self, card: String, base_msg: String) {
+    pub async fn process_card_effect(&mut self, card: String, base_msg: String) {
         let mut current_player_id = __xlate_index(&(self.game.players), self.game.current_player_idx as i64);
         if __len(&(self.game.hands).get((current_player_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", current_player_id))).clone()) == 0 {
             (self.cog.finish_game(((self.game.channel_id).unwrap()).as_i64().unwrap(), (current_player_id).as_i64().unwrap())).await;

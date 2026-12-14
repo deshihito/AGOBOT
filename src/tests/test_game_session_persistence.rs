@@ -13,6 +13,8 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -5217,10 +5219,10 @@ pub use crate::core::game::shogi::shogi_engine::Color as ShogiColor;
 
 // UNIMPLEMENTED: class FetchChannel: inheritance from FakeChannel is not supported in v1 (tests/test_game_session_persistence.py:34:0)
 
-pub fn make_world(channel_id: i64, guild_id: i64, user_ids: (i64, i64)) -> (FakeBot, crate::tests::game_fakes::FakeGuild, FetchChannel, HashMap<i64, crate::tests::game_fakes::FakeMember>) {
+pub fn make_world(channel_id: i64, guild_id: i64, user_ids: &Value) -> (FakeBot, crate::tests::game_fakes::FakeGuild, FetchChannel, HashMap<Value, crate::tests::game_fakes::FakeMember>) {
     let mut guild = FakeGuild::new(guild_id);
     let mut channel = FetchChannel::new(vec![serde_json::to_value(&(channel_id)).unwrap(), guild], HashMap::new());
-    let mut members = { let __t = (user_ids); vec![__t.0.clone(), __t.1.clone()].into_iter() }.map(|uid| (uid, FakeMember::new(serde_json::to_value(&(uid)).unwrap(), guild, { let _ = (()); serde_json::Value::Null }))).collect::<std::collections::HashMap<_, _>>();
+    let mut members = { let __v = (user_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|uid| (uid, FakeMember::new(uid, guild, { let _ = (()); serde_json::Value::Null }))).collect::<std::collections::HashMap<_, _>>();
     let mut bot = FakeBot::new(vec![channel]);
     (bot, guild, channel, members)
 }

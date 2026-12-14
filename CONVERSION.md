@@ -2,37 +2,37 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `f2f3de3`（PR #55 マージ済み）、
+エンジン：deshihito/code-xlate main `41be096`（PR #56 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 
 ## 1. カバレッジ
 
-| 項目 | 今回（2026-12-14 / PR #55） | 前回（2026-12-14 / PR #54） |
+| 項目 | 今回（2026-12-14 / PR #56） | 前回（2026-12-14 / PR #55） |
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 353,616 | 352,738 |
-| 変換済みノード | 340,540（96.30%） | 339,486（96.24%） |
-| うち full | 319,860 | 318,869 |
-| うち partial | 20,680 | 20,617 |
-| 未対応ノード | 13,076（3.70%） | 13,252（3.76%） |
+| 総ノード数 | 353,725 | 353,616 |
+| 変換済みノード | 340,682（96.31%） | 340,540（96.30%） |
+| うち full | 319,997 | 319,860 |
+| うち partial | 20,685 | 20,680 |
+| 未対応ノード | 13,043（3.69%） | 13,076（3.70%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
-PR #55（batch40）で、プロジェクト内 re-export 追跡（`__init__.py` やファサード経由のシンボル・関数・定数・クラスの再エクスポート解決）、`tuple[T, ...]` と複数要素タプル / `Value.items()` ネストタプル反復・ネスト添字代入の型強制、`Enum` サブクラス定義と属性・メンバー参照、`for` ループのタプル分解と型推論を拡充した。PR #54 比で変換済み +1,054・総ノード +878・未対応 **-176 純減**（13,252 → 13,076、**変換率 96.30% / +0.06pp**）。K=16 cargo は新規変換ノード露出分を含めても生合計 8,339（+4）、較正推定 7,133（+3）、エラー密度は **2.45%（-0.01pp）** へ低下した。
+PR #56（batch41）で、汎用タプル展開代入（ネストタプル・ワイルドカード `_`・属性/添字ターゲット）と通常クラスメソッドの `&mut self` 自動判定（`E0594` 31→0 全廃）、タプルリテラル既定引数/フィールド型推論・`Mock` フィールド推論、`uuid.uuid4().hex`、型付きコンテナ（`Vec<T>`・`HashMap<K, V>`・`HashSet<T>`）の空比較・真偽 `unittest` アサーションを追加した。PR #55 比で変換済み +142・総ノード +109・未対応 **-33 純減**（13,076 → 13,043、**変換率 96.31% / +0.01pp**）。K=16 cargo は生合計 **8,289（-50）**、較正推定 **7,091（-42）**、エラー密度 **2.43%（-0.02pp）** へ改善した。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
 | ノード | 件数 |
 |---|---|
-| Call | 4,821 |
+| Call | 4,804 |
 | MethodCall | 2,528 |
-| Function | 2,521 |
+| Function | 2,517 |
 | Import | 1,373 |
 | Class | 561 |
-| Assign | 366 |
+| Assign | 362 |
 | With | 361 |
 | Try | 124 |
-| Slice | 91 |
+| Slice | 83 |
 | Decorator | 74 |
 | AsyncWith | 60 |
 | Attribute | 37 |
@@ -41,7 +41,7 @@ PR #55（batch40）で、プロジェクト内 re-export 追跡（`__init__.py` 
 
 | 件数 | 理由 |
 |---|---|
-| 1,688 | argument type cannot be proven for assertion comparison |
+| 1,684 | argument type cannot be proven for assertion comparison |
 | 521 | keyword arguments are not supported |
 | 207 | isinstance target/class is not statically known |
 | 187 | method `get` has no rule |
@@ -50,8 +50,8 @@ PR #55（batch40）で、プロジェクト内 re-export 追跡（`__init__.py` 
 | 129 | PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical) |
 | 114 | method `assert_awaited_once` has no rule |
 | 99 | function `callback` has unannotated parameter(s): interaction |
-| 88 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
 | 83 | import `numpy` has no Rust mapping |
+| 80 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
 | 79 | unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) |
 | 77 | assignment to discord UI .callback attribute is unsupported |
 | 77 | inheritance from discord.ui.View is not supported in v1 |
@@ -66,34 +66,35 @@ PR #55（batch40）で、プロジェクト内 re-export 追跡（`__init__.py` 
 ## 3. ビルド到達点（cargo check / rustc シャード計測）
 
 - 結果：失敗。フル cargo check はVM資源制約で完走不可。
-- 同一条件 K=16 シャード（leaf `.rs` を `i % 16` 分割し `rustc --emit=metadata` 実行、較正比 1.169）での PR #54 との直接比較：
-  - PR #54（`7c17c9f`）：生合計 8,335、較正推定 7,130、エラー密度 2.46%（8,335 / 339,486）
-  - PR #55（`f2f3de3`）：**生合計 8,339（+4）**、較正推定 **7,133（+3）**、エラー密度 **2.45%（-0.01pp）**
+- 同一条件 K=16 シャード（leaf `.rs` を `i % 16` 分割し `rustc --emit=metadata` 実行、較正比 1.169）での PR #55 との直接比較：
+  - PR #55（`f2f3de3`）：生合計 8,339、較正推定 7,133、エラー密度 2.45%（8,339 / 340,540）
+  - PR #56（`41be096`）：**生合計 8,289（-50）**、較正推定 **7,091（-42）**、エラー密度 **2.43%（-0.02pp）**
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde / serde_json / unicode-normalization / zip。
 
-### エラーの切り分け（K=16 シャード `rustc` エラーコード別、PR #54 → PR #55）
+### エラーの切り分け（K=16 シャード `rustc` エラーコード別、PR #55 → PR #56）
 
-| コード | 件数 | PR #54 比 | 内容 |
+| コード | 件数 | PR #55 比 | 内容 |
 |---|---:|---:|---|
-| E0432 | 2,683 | +21 | 未解決の import（シャード起因・露出増含む） |
-| E0599 | 1,584 | -2 | メソッドなし |
-| E0308 | 1,553 | -54 | 型不一致 |
-| E0609 | 610 | +0 | フィールドなし |
-| E0433 | 581 | +22 | 未解決のモジュール/クレート |
-| E0277 | 438 | -1 | トレイト未実装 |
-| E0382 | 131 | +1 | ムーブ後使用 |
+| E0432 | 2,683 | +0 | 未解決の import（シャード起因・露出増含む） |
+| E0599 | 1,585 | +1 | メソッドなし |
+| E0308 | 1,534 | -19 | 型不一致 |
+| E0609 | 612 | +2 | フィールドなし |
+| E0433 | 581 | +0 | 未解決のモジュール/クレート |
+| E0277 | 438 | +0 | トレイト未実装 |
+| E0382 | 133 | +2 | ムーブ後使用 |
 | E0434 | 110 | +0 | 動的環境キャプチャ |
-| E0061 | 60 | +5 | 引数個数不一致 |
-| E0615 | 56 | +0 | フィールドへの呼び出し |
-| E0507 | 52 | +2 | 参照からのムーブ |
+| E0061 | 54 | -6 | 引数個数不一致 |
+| E0615 | 54 | -2 | フィールドへの呼び出し |
+| E0507 | 52 | +0 | 参照からのムーブ |
 | E0067 | 51 | +0 | 不正な代入左辺 |
 | E0271 | 45 | +0 | 関連型不一致 |
 | E0368 | 44 | +0 | 複合代入トレイト未実装 |
-| E0282 | 32 | +1 | 型注釈不足 |
-| E0594 | 31 | +0 | 不変参照への代入 |
+| E0282 | 32 | +0 | 型注釈不足 |
+| E0596 | 31 | +3 | 不変束縛の可変借用 |
 | E0600 | 30 | +0 |  |
 | E0689 | 29 | +0 |  |
+| E0594 | 0 | -31 | 不変参照への代入 |
 
 ## 4. 前回からの構成差分
 

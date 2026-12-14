@@ -4773,10 +4773,10 @@ impl _FakePool {
     pub fn new(_kwargs: HashMap<String, Value>) -> Self {
         Self { opened: false }
     }
-    pub fn open(&self, wait: bool) {
+    pub fn open(&mut self, wait: bool) {
         self.opened = true;
     }
-    pub fn close(&self) {
+    pub fn close(&mut self) {
         self.opened = false;
     }
     // UNIMPLEMENTED: decorator `@contextmanager` is unsupported by default (tests/test_api_fast_html.py:62:4)

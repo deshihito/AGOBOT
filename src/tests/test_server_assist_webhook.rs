@@ -7010,7 +7010,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub name: Option<Value>,
     pub user: __XlateNamespace,
@@ -7018,9 +7018,9 @@ pub struct FakeWebhook {
     pub send: __XlateMock,
 }
 impl FakeWebhook {
-    pub fn __xlate_placeholder() -> Self { Self { name: None, user: __XlateNamespace::new(Vec::new()), token: String::new(), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { name: None, user: __XlateNamespace::new(Vec::new()), token: String::new(), send: __XlateMock::new("Mock") } }
     pub fn new(name: Value, owner_id: i64) -> Self {
-        let mut __this = Self { name: None, user: __XlateNamespace::new(Vec::new()), token: String::new(), send: __XlateMock::new("MagicMock") };
+        let mut __this = Self { name: None, user: __XlateNamespace::new(Vec::new()), token: String::new(), send: __XlateMock::new("Mock") };
         __this.name = Some(name);
         __this.user = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(owner_id)).unwrap())]);
         __this.token = "tok".to_string();

@@ -4830,7 +4830,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub id: i64,
     pub mention: String,
@@ -4839,12 +4839,13 @@ pub struct FakeMember {
     pub timeout: __XlateMock,
 }
 impl FakeMember {
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, mention: String::new(), bot: false, guild_permissions: __XlateNamespace::new(Vec::new()), timeout: __XlateMock::new("Mock") } }
     pub fn new(member_id: i64, bot: bool, administrator: bool, manage_messages: bool) -> Self {
         Self { id: member_id, mention: format!("<@{}>", member_id), bot, guild_permissions: __XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(administrator)).unwrap()), ("manage_messages".to_string(), serde_json::to_value(&(manage_messages)).unwrap())]), timeout: __XlateMock::new("AsyncMock") }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -4852,21 +4853,14 @@ pub struct FakeChannel {
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), send: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String) -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), send: __XlateMock::new("MagicMock") };
-        __this.id = channel_id;
-        __this.name = name;
-        __this.mention = format!("<#{}>", channel_id);
-        __this.send = __XlateMock::new("AsyncMock");
-        __this
+        Self { id: channel_id, name, mention: format!("<#{}>", channel_id), send: __XlateMock::new("AsyncMock") }
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
-    }
+    // UNIMPLEMENTED: function `permissions_for` has unannotated parameter(s): member (tests/test_server_assist_automod.py:42:4)
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,
@@ -4890,7 +4884,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub guild: Option<Value>,
@@ -4901,9 +4895,9 @@ pub struct FakeMessage {
     pub delete: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), mentions: None, delete: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), mentions: None, delete: __XlateMock::new("Mock") } }
     pub fn new(guild: Value, content: String, mentions: Value, author: Value) -> Self {
-        let mut __this = Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), mentions: None, delete: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), mentions: None, delete: __XlateMock::new("Mock") };
         __this.id = 50;
         __this.guild = Some(guild);
         __this.channel = Some(guild.get("channel").cloned().unwrap_or(serde_json::Value::Null));

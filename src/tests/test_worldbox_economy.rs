@@ -5983,7 +5983,7 @@ impl FakeEconomyStore {
     pub fn new(pool: i64, treasury: i64) -> Self {
         Self { pool, treasury, pay_calls: 0 }
     }
-    pub fn pay_house(&self, amount: i64) -> Value {
+    pub fn pay_house(&mut self, amount: i64) -> Value {
         self.pay_calls += 1;
         let mut paid = std::cmp::min(amount, self.pool + self.treasury);
         let mut from_pool = std::cmp::min(self.pool, paid);
@@ -5992,7 +5992,7 @@ impl FakeEconomyStore {
         serde_json::Value::Object(vec![(("paid").to_string(), serde_json::to_value(&(paid)).unwrap()), (("pool").to_string(), serde_json::to_value(&(from_pool)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(paid - from_pool)).unwrap())].into_iter().collect())
     }
     // UNIMPLEMENTED: function `refund_house` has unannotated parameter(s): breakdown (tests/test_worldbox_economy.py:110:4)
-    pub fn add_loss(&self, amount: i64) -> Value {
+    pub fn add_loss(&mut self, amount: i64) -> Value {
         let mut pool_part = (((amount as f64) * 0.7) as i64);
         self.pool += pool_part;
         self.treasury += amount - pool_part;

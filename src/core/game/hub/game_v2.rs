@@ -1931,7 +1931,7 @@ impl GamePanelView {
             self.clone().add_item(row.clone().into_item());
         }
     }
-    pub fn set_content(&self, title: Option<String>, body: Option<String>) {
+    pub fn set_content(&mut self, title: Option<String>, body: Option<String>) {
         if title.is_some() {
             self._title = title.clone().unwrap().clone();
         }
@@ -1940,17 +1940,17 @@ impl GamePanelView {
         }
         self._rebuild();
     }
-    pub fn add_row(&self, items: Vec<__XlateUiItem>) -> __XlateActionRow {
+    pub fn add_row(&mut self, items: Vec<__XlateUiItem>) -> __XlateActionRow {
         let mut row = __XlateActionRow::new(items.clone(), None);
         self._rows.push(row.clone());
         self._rebuild();
         row
     }
-    pub fn clear_rows(&self) {
+    pub fn clear_rows(&mut self) {
         self._rows = vec![];
         self._rebuild();
     }
-    pub fn add_extra(&self, item: __XlateUiItem) {
+    pub fn add_extra(&mut self, item: __XlateUiItem) {
         self._extra.push(item.clone());
         self._rebuild();
     }

@@ -6526,7 +6526,7 @@ pub use crate::core::support::server_assist::usable_text_channels;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub name: Option<Value>,
@@ -6540,9 +6540,9 @@ pub struct FakeChannel {
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: None, name: None, position: 0i64, perms: None, mention: String::new(), r#type: String::new(), guild: None, _overwrite: None, set_permissions: __XlateMock::new("MagicMock"), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: None, name: None, position: 0i64, perms: None, mention: String::new(), r#type: String::new(), guild: None, _overwrite: None, set_permissions: __XlateMock::new("Mock"), send: __XlateMock::new("Mock") } }
     pub fn new(channel_id: Value, name: Value, position: i64, perms: Value, overwrite: Value) -> Self {
-        let mut __this = Self { id: None, name: None, position: 0i64, perms: None, mention: String::new(), r#type: String::new(), guild: None, _overwrite: None, set_permissions: __XlateMock::new("MagicMock"), send: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: None, name: None, position: 0i64, perms: None, mention: String::new(), r#type: String::new(), guild: None, _overwrite: None, set_permissions: __XlateMock::new("Mock"), send: __XlateMock::new("Mock") };
         __this.id = Some(channel_id);
         __this.name = Some(name);
         __this.position = position;

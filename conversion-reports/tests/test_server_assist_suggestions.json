@@ -3,15 +3,9 @@
   "from": "python",
   "to": "rust",
   "total": 500,
-  "full": 440,
-  "partial": 52,
+  "full": 442,
+  "partial": 51,
   "unsupported": [
-    {
-      "src": "tests/test_server_assist_suggestions.py:44:20",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
-    },
     {
       "src": "tests/test_server_assist_suggestions.py:46:4",
       "node": "Function",
@@ -91,12 +85,6 @@
       "node": "Call",
       "rule": "py-import-types",
       "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-    },
-    {
-      "src": "tests/test_server_assist_suggestions.py:32:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
     },
     {
       "src": "tests/test_server_assist_suggestions.py:38:0",

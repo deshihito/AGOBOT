@@ -7055,7 +7055,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub guild: Option<Value>,
@@ -7065,9 +7065,9 @@ pub struct FakeMessage {
     pub add_reaction: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), add_reaction: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), add_reaction: __XlateMock::new("Mock") } }
     pub fn new(guild: Value, channel: Value, author: Value, message_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), add_reaction: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, guild: None, channel: None, author: None, content: String::new(), add_reaction: __XlateMock::new("Mock") };
         __this.id = message_id;
         __this.guild = Some(guild);
         __this.channel = Some(({ let __v = (channel).clone(); if __truthy(&(__v)) { __v } else { guild.get("channel").cloned().unwrap_or(serde_json::Value::Null) } }));
@@ -7268,7 +7268,7 @@ impl AutoReactTest {
         __xlate_assert_eq(__XlatePyVal::Int((((first.add_reaction).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (second.add_reaction).assert_not_awaited();
         (crate::core::support::server_assist::features::autoreact::shutdown({ let _ = (()); &serde_json::Value::Null })).await;
-        todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set is not false".to_string(), None); } };
     }
     pub async fn test_cog_unload_cancels_reaction_tasks(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
@@ -7278,11 +7278,11 @@ impl AutoReactTest {
         message.add_reaction = __XlateMock::new("AsyncMock");
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if __v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set() is not true".to_string(), None); } };
         let mut cog = ServerAssistCog(__XlateNamespace::new(vec![]));
         cog.modules = serde_json::Value::Object(vec![(("autoreact").to_string(), serde_json::to_value(&(autoreact)).unwrap())].into_iter().collect());
         (cog.cog_unload()).await;
-        todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+        { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set is not false".to_string(), None); } };
     }
 }
 

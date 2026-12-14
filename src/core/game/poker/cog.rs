@@ -2950,7 +2950,7 @@ impl Poker {
         self.custody.set(t.channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
         true
     }
-    pub async fn _refund_orphaned(&self) {
+    pub async fn _refund_orphaned(&mut self) {
         if self._refunded {
             return;
         }

@@ -542,14 +542,14 @@ impl ModelGateway {
         }
         Self { _tokens: HashMap::new(), _lock: __XlateLock::new(), client: serde_json::Value::Null }
     }
-    pub fn register(&self, job_id: String) -> String {
+    pub fn register(&mut self, job_id: String) -> String {
         let mut token = String::from_utf8(__xlate_b64encode(&__xlate_random_bytes(24 as usize), true)).unwrap().trim_end_matches('=').to_string();
         let __lock_0 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         self._tokens.insert(token, job_id);
         drop(__lock_0);
         token
     }
-    pub fn revoke(&self, token: String) {
+    pub fn revoke(&mut self, token: String) {
         let __lock_1 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         self._tokens.remove(&token).map(|__v| Some(__v)).unwrap_or({ let _ = (()); None });
         drop(__lock_1);

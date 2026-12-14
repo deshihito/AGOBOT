@@ -8879,7 +8879,7 @@ impl FakeRole {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub mention: String,
     pub send: __XlateMock,
@@ -8887,9 +8887,9 @@ pub struct FakeChannel {
     pub created: Vec<Value>,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { mention: String::new(), send: __XlateMock::new("MagicMock"), hooks: Vec::new(), created: Vec::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { mention: String::new(), send: __XlateMock::new("Mock"), hooks: Vec::new(), created: Vec::new() } }
     pub fn new(channel_id: Value, name: Value, position: i64, perms: Value) -> Self {
-        let mut __this = Self { mention: String::new(), send: __XlateMock::new("MagicMock"), hooks: Vec::new(), created: Vec::new() };
+        let mut __this = Self { mention: String::new(), send: __XlateMock::new("Mock"), hooks: Vec::new(), created: Vec::new() };
         __this.id = channel_id.clone();
         __this.name = name.clone();
         __this.position = position;
@@ -8911,15 +8911,15 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub user: Option<__XlateNamespace>,
     pub send: __XlateMock,
 }
 impl FakeWebhook {
-    pub fn __xlate_placeholder() -> Self { Self { user: None, send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { user: None, send: __XlateMock::new("Mock") } }
     pub fn new(owner_id: Value, name: String, token: String) -> Self {
-        let mut __this = Self { user: None, send: __XlateMock::new("MagicMock") };
+        let mut __this = Self { user: None, send: __XlateMock::new("Mock") };
         __this.user = if __truthy(&(owner_id)) { Some(__XlateNamespace::new(vec![("id".to_string(), owner_id)])) } else { { let _ = (()); None } };
         __this.name = name.clone();
         __this.token = token.clone();
@@ -8928,7 +8928,7 @@ impl FakeWebhook {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub top: FakeRole,
@@ -8968,7 +8968,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub edit_message: __XlateMock,
     pub send_message: __XlateMock,
@@ -8976,14 +8976,9 @@ pub struct FakeResponse {
     pub defer: __XlateMock,
 }
 impl FakeResponse {
-    pub fn __xlate_placeholder() -> Self { Self { edit_message: __XlateMock::new("MagicMock"), send_message: __XlateMock::new("MagicMock"), send_modal: __XlateMock::new("MagicMock"), defer: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { edit_message: __XlateMock::new("Mock"), send_message: __XlateMock::new("Mock"), send_modal: __XlateMock::new("Mock"), defer: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { edit_message: __XlateMock::new("MagicMock"), send_message: __XlateMock::new("MagicMock"), send_modal: __XlateMock::new("MagicMock"), defer: __XlateMock::new("MagicMock") };
-        __this.edit_message = __XlateMock::new("AsyncMock");
-        __this.send_message = __XlateMock::new("AsyncMock");
-        __this.send_modal = __XlateMock::new("AsyncMock");
-        __this.defer = __XlateMock::new("AsyncMock");
-        __this
+        Self { edit_message: __XlateMock::new("AsyncMock"), send_message: __XlateMock::new("AsyncMock"), send_modal: __XlateMock::new("AsyncMock"), defer: __XlateMock::new("AsyncMock") }
     }
 }
 

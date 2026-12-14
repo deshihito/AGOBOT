@@ -2014,7 +2014,7 @@ impl RadioCog {
             }
         }
     }
-    pub fn _state(&self, guild_id: i64) -> RadioState {
+    pub fn _state(&mut self, guild_id: i64) -> RadioState {
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_none() {
             // UNIMPLEMENTED: chained assignment with an unproven value type is unsupported (core/vc/radio.py:133:12)

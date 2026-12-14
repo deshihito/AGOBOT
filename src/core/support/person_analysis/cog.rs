@@ -4331,7 +4331,7 @@ impl PersonAnalysisView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/support/person_analysis/cog.py:140:4)
-    pub async fn prepare(&self) {
+    pub async fn prepare(&mut self) {
         self._png = { let _ = (()); None };
         self._partner_options = vec![];
         self._has_center_data = false;

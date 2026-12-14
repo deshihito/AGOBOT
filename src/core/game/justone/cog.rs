@@ -3981,7 +3981,7 @@ impl JustOne {
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/justone/cog.py:110:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/game/justone/cog.py:133:4)
     // UNIMPLEMENTED: function `_round_panel` has unannotated parameter(s): channel (core/game/justone/cog.py:161:4)
-    pub async fn maybe_reveal(&self, channel_id: i64, force: bool) {
+    pub async fn maybe_reveal(&mut self, channel_id: i64, force: bool) {
         let mut session = self.channels.get(&channel_id).cloned();
         if (session.is_none() || self.revealed.contains(&channel_id)) {
             return;

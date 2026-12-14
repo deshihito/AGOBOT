@@ -3406,7 +3406,7 @@ pub struct MiqMixin {
 }
 impl MiqMixin {
     pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub fn _miq_cooldown_ok(&self, user_id: i64) -> bool {
+    pub fn _miq_cooldown_ok(&mut self, user_id: i64) -> bool {
         let mut now = __xlate_monotonic();
         if now - self._miq_last.get(user_id, 0.0) < MIQ_COOLDOWN {
             return false;
@@ -3417,7 +3417,7 @@ impl MiqMixin {
         }
         true
     }
-    pub fn _miq_pillow_missing(&self) {
+    pub fn _miq_pillow_missing(&mut self) {
         if !(self._levelup_pillow_warned) {
             self._levelup_pillow_warned = true;
             crate::core::general::common::__data_logger().warning(&format!("{}", "MIQ: Pillow が未インストールです (pip install pillow)"));

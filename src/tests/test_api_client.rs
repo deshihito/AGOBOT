@@ -2536,9 +2536,9 @@ pub struct APIClientTest {
     pub response: __XlateMock,
 }
 impl APIClientTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), client: APIClient::__xlate_placeholder(), response: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), client: APIClient::__xlate_placeholder(), response: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), client: APIClient::__xlate_placeholder(), response: __XlateMock::new("MagicMock") };
+        let mut __this = Self { __base: __XlateTestCase::new(), client: APIClient::__xlate_placeholder(), response: __XlateMock::new("Mock") };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {

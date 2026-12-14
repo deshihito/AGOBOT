@@ -5393,7 +5393,9 @@ impl _FakeCog {
     }
 }
 
-// UNIMPLEMENTED: function `_session` has unannotated parameter(s): player (tests/test_blackjack_image.py:138:0)
+pub fn _session(player: (i64, i64), dealer: (i64, i64), bet: i64) -> Value {
+    serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("blackjack")).unwrap()), (("bet").to_string(), serde_json::to_value(&(bet)).unwrap()), (("player").to_string(), serde_json::to_value(&({ let __t = (player); vec![__t.0.clone(), __t.1.clone()].into_iter() }.collect::<Vec<_>>())).unwrap()), (("dealer").to_string(), serde_json::to_value(&({ let __t = (dealer); vec![__t.0.clone(), __t.1.clone()].into_iter() }.collect::<Vec<_>>())).unwrap())].into_iter().collect())
+}
 
 pub struct BlackjackViewBoardTest {
     pub __base: __XlateTestCase,

@@ -1911,7 +1911,7 @@ impl TrpgSession {
     pub fn character_of(&self, user_id: i64) -> Option<Value> {
         Some((__get(&self.characters, &format!("{}", user_id))).clone())
     }
-    pub fn add_declaration(&self, user_id: i64, mut text: String) -> bool {
+    pub fn add_declaration(&mut self, user_id: i64, mut text: String) -> bool {
         if (self.phase.as_str() != "playing" || __xlate_value_compare("not-in", &serde_json::to_value(&(format!("{}", user_id))).unwrap(), &self.characters)) {
             return false;
         }
@@ -1922,7 +1922,7 @@ impl TrpgSession {
         self.declarations.push(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(((user_id) as i64))).unwrap()), (("name").to_string(), (((self.characters).get(format!("{}", user_id).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", format!("{}", user_id).as_str()))).clone()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).clone()), (("text").to_string(), serde_json::to_value(&(__xlate_slice_str(&text, None, Some(1000 as i64), None))).unwrap())].into_iter().collect()));
         true
     }
-    pub fn set_pending_checks(&self, requests: Vec<Value>) -> Vec<Value> {
+    pub fn set_pending_checks(&mut self, requests: Vec<Value>) -> Vec<Value> {
         let mut accepted: Vec<Value> = Vec::new();
         for req in { let __v = (requests).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } } {
             if !((req.is_object())) {
@@ -1986,7 +1986,7 @@ impl TrpgSession {
         self.pending_checks = accepted.clone();
         accepted
     }
-    pub fn roll_pending_check(&self, user_id: i64, rng: Option<__XlateRandom>) -> Option<Value> {
+    pub fn roll_pending_check(&mut self, user_id: i64, rng: Option<__XlateRandom>) -> Option<Value> {
         for (index, check) in self.pending_checks.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             if __xlate_value_compare("!=", &(check).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone(), &serde_json::to_value(&(((user_id) as i64))).unwrap()) {
                 continue;
@@ -2004,7 +2004,7 @@ impl TrpgSession {
         }
         { None }
     }
-    pub fn apply_deltas(&self, deltas: Vec<Value>) -> Vec<String> {
+    pub fn apply_deltas(&mut self, deltas: Vec<Value>) -> Vec<String> {
         let mut applied: Vec<String> = Vec::new();
         for delta in { let __v = (deltas).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } } {
             if !((delta.is_object())) {
@@ -2146,7 +2146,7 @@ impl TrpgSession {
         }
         applied
     }
-    pub fn reveal(&self, clue_ids: Vec<String>) -> Vec<String> {
+    pub fn reveal(&mut self, clue_ids: Vec<String>) -> Vec<String> {
         let mut texts = vec![];
         for clue in { let __v = (__get_or(&self.scenario, "clues", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if (__xlate_value_compare("in", &(__get(&clue, "id")).clone(), &serde_json::to_value(&({ let __v = (clue_ids).clone(); if !(__v).is_empty() { __v } else { vec![] } })).unwrap()) && __xlate_value_compare("not-in", &(clue).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone(), &serde_json::to_value(&(self.revealed)).unwrap())) {

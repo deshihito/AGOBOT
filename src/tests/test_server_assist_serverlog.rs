@@ -5234,7 +5234,7 @@ impl FakeMember {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -5244,9 +5244,9 @@ pub struct FakeChannel {
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), guild: None, r#type: String::new(), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), guild: None, r#type: String::new(), send: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String, guild: Value) -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), guild: None, r#type: String::new(), send: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), guild: None, r#type: String::new(), send: __XlateMock::new("Mock") };
         __this.id = channel_id;
         __this.name = name;
         __this.mention = format!("<#{}>", channel_id);
@@ -5260,7 +5260,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,

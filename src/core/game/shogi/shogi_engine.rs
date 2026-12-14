@@ -256,7 +256,7 @@ impl ShogiGame {
         self._setup_initial();
         Self { board: (0..9).collect::<Vec<i64>>().iter().map(|_| (0..9).collect::<Vec<i64>>().iter().map(|_| ()).collect::<Vec<_>>()).collect::<Vec<_>>(), hands: HashMap::from([(Color::SENTE, PieceType::__xlate_members().into_iter().map(|pt| (pt, 0)).collect::<std::collections::HashMap<_, _>>()), (Color::GOTE, PieceType::__xlate_members().into_iter().map(|pt| (pt, 0)).collect::<std::collections::HashMap<_, _>>())]), turn: Color::SENTE, move_history: Vec::<String>::new() }
     }
-    pub fn _setup_initial(&self) {
+    pub fn _setup_initial(&mut self) {
         let mut sente_back = vec![PieceType::LANCE, PieceType::KNIGHT, PieceType::SILVER, PieceType::GOLD, PieceType::KING, PieceType::GOLD, PieceType::SILVER, PieceType::KNIGHT, PieceType::LANCE];
         for (f, pt) in sente_back.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             self.board[8 as usize][f as usize] = Some(Piece::new(pt, Color::SENTE, false));
@@ -403,7 +403,7 @@ impl ShogiGame {
         }
         squares
     }
-    pub fn _apply_move_unchecked(&self, from_pos: Option<(i64, i64)>, to_pos: (i64, i64), promote: bool, drop_type: Option<PieceType>) {
+    pub fn _apply_move_unchecked(&mut self, from_pos: Option<(i64, i64)>, to_pos: (i64, i64), promote: bool, drop_type: Option<PieceType>) {
         let (mut tr, mut tf) = to_pos;
         if (drop_type).as_ref().is_some_and(|__x| true) {
             self.board[tr as usize][tf as usize] = Some(Piece::new(drop_type.clone().unwrap(), self.turn, false));
@@ -506,7 +506,7 @@ impl ShogiGame {
         let mut king = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().next();
         (king.is_some() && self.is_square_attacked(king, if color == Color::SENTE { Color::GOTE } else { Color::SENTE }))
     }
-    pub fn has_legal_move(&self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
+    pub fn has_legal_move(&mut self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
         color = Some({ let __v = (color).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { self.turn } });
         let mut original_turn = self.turn;
         self.turn = color.clone().unwrap().clone();

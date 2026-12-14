@@ -4923,16 +4923,16 @@ impl GenreListTest {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeResponse {
     pub done: bool,
     pub modal: Option<Value>,
     pub send_modal: __XlateMock,
 }
 impl _FakeResponse {
-    pub fn __xlate_placeholder() -> Self { Self { done: false, modal: None, send_modal: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { done: false, modal: None, send_modal: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { done: false, modal: None, send_modal: __XlateMock::new("MagicMock") };
+        let mut __this = Self { done: false, modal: None, send_modal: __XlateMock::new("Mock") };
         __this.done = false;
         __this.modal = None;
         __this.send_modal = __XlateMock::new("AsyncMock");
@@ -4952,7 +4952,7 @@ impl _FakeResponse {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeInteraction {
     pub guild: __XlateNamespace,
     pub guild_id: i64,

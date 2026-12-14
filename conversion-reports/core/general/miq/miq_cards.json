@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 2562,
-  "full": 2402,
+  "full": 2403,
   "partial": 20,
   "unsupported": [
     {
@@ -23,12 +23,6 @@
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "return type of `_miq_pick_card_rarity` cannot be determined uniquely from its return statements"
-    },
-    {
-      "src": "core/general/miq/miq_cards.py:53:4",
-      "node": "Assign",
-      "rule": "py-assign-target",
-      "reason": "assignment target is unsupported"
     },
     {
       "src": "core/general/miq/miq_cards.py:59:8",

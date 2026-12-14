@@ -7014,22 +7014,19 @@ impl FakeUser {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub edit: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, edit: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, edit: __XlateMock::new("Mock") } }
     pub fn new(message_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, edit: __XlateMock::new("MagicMock") };
-        __this.id = message_id;
-        __this.edit = __XlateMock::new("AsyncMock");
-        __this
+        Self { id: message_id, edit: __XlateMock::new("AsyncMock") }
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -7038,14 +7035,14 @@ pub struct FakeChannel {
     pub send: __XlateMock,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("Mock") } }
     pub fn new(channel_id: i64, name: String) -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, name: String::new(), mention: String::new(), message: FakeMessage::__xlate_placeholder(), send: __XlateMock::new("Mock") };
         __this.id = channel_id;
         __this.name = name;
         __this.mention = format!("<#{}>", channel_id);
         __this.message = FakeMessage::new(500);
-        __this.send = __XlateMock::new("AsyncMock");
+        __this.send = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_2 = &((__this.message)); __XlatePyVal::Object(format!("{:?}", __pyo_2), "FakeMessage".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_2.id)) as i128)), ("edit".to_string(), ((&__pyo_2.edit)).pyval())], vec!["FakeMessage".to_string()]) }); __mock };
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -7053,7 +7050,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub name: String,
@@ -7153,7 +7150,7 @@ impl SuggestionSettingsTest {
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("suggestions").to_string()), __XlatePyVal::List((keys).iter().map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("suggestions").to_string()), __XlatePyVal::List((keys).iter().map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_defaults(&mut self) {
         __xlate_assert_eq(__xlate_py_from_json(&(crate::core::support::server_assist::features::suggestions::settings(1))), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((false))), (__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Null)]), self.__base.long_message, None);
@@ -7161,7 +7158,7 @@ impl SuggestionSettingsTest {
     pub fn test_build_embed_has_vote_counts(&mut self) {
         let mut entry = serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&("イベント案")).unwrap()), (("body").to_string(), serde_json::to_value(&("新しいイベントがほしい")).unwrap()), (("author_name").to_string(), serde_json::to_value(&("あおい")).unwrap()), (("up").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()])).unwrap()), (("down").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap()])).unwrap()), (("status").to_string(), serde_json::to_value(&("受付中")).unwrap())].into_iter().collect());
         let mut embed = crate::core::support::server_assist::features::suggestions::build_embed(&(entry));
-        __xlate_assert_eq(match &(embed.title) { Some(__pyv_4) => __XlatePyVal::Str((__pyv_4).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("イベント案").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(embed.title) { Some(__pyv_6) => __XlatePyVal::Str((__pyv_6).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("イベント案").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(__xlate_index(&(embed.fields), 0 as i64).get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("2").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(__xlate_index(&(embed.fields), 1 as i64).get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("1").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(__xlate_index(&(embed.fields), 2 as i64).get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("受付中").to_string()), self.__base.long_message, None);
@@ -7208,9 +7205,9 @@ impl SuggestionSettingsTest {
         let mut view = crate::core::support::server_assist::features::suggestions::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         __xlate_assert_eq(__XlatePyVal::Int(((((view.clone().get_children().iter().filter(|item| ({ let __t = &((**item)); (__t.is_ui_kind("Select") || __t.is_ui_kind("ChannelSelect") || __t.is_ui_kind("RoleSelect") || __t.is_ui_kind("UserSelect") || __t.is_ui_kind("MentionableSelect")) })).map(|item| ((*item)).clone()).collect::<Vec<_>>()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut labels = view.clone().get_children().iter().filter(|item| ({ let __t = &((**item)); (__t.is_ui_kind("Button")) })).map(|item| ((*item).clone().get_label()).clone()).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("提案箱").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_7| match (__pyv_7) { Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("パネルを送信").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_11| match (__pyv_11) { Some(__pyv_12) => __XlatePyVal::Str((__pyv_12).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("サポートへ戻る").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_15| match (__pyv_15) { Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("提案箱").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_9| match (__pyv_9) { Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("パネルを送信").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_13| match (__pyv_13) { Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("サポートへ戻る").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_17| match (__pyv_17) { Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut panel_button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "パネルを送信").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;

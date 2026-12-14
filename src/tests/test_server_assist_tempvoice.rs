@@ -7451,20 +7451,16 @@ impl FakeRole {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub edit: __XlateMock,
     pub delete: __XlateMock,
 }
 impl FakeMessage {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, edit: __XlateMock::new("MagicMock"), delete: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, edit: __XlateMock::new("Mock"), delete: __XlateMock::new("Mock") } }
     pub fn new(message_id: i64) -> Self {
-        let mut __this = Self { id: 0i64, edit: __XlateMock::new("MagicMock"), delete: __XlateMock::new("MagicMock") };
-        __this.id = message_id;
-        __this.edit = __XlateMock::new("AsyncMock");
-        __this.delete = __XlateMock::new("AsyncMock");
-        __this
+        Self { id: message_id, edit: __XlateMock::new("AsyncMock"), delete: __XlateMock::new("AsyncMock") }
     }
 }
 
@@ -7483,9 +7479,9 @@ pub struct FakeGuild {
     pub create_voice_channel: __XlateMock,
 }
 impl FakeGuild {
-    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), me: __XlateNamespace::new(Vec::new()), default_role: FakeRole::__xlate_placeholder(), join: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, 0i64), temp: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, 0i64), channels: serde_json::Value::Null, voice_channels: None, create_voice_channel: __XlateMock::new("MagicMock") } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), me: __XlateNamespace::new(Vec::new()), default_role: FakeRole::__xlate_placeholder(), join: FakeChannel::__xlate_placeholder(), temp: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null, voice_channels: None, create_voice_channel: __XlateMock::new("Mock") } }
     pub fn new() -> Self {
-        let mut __this = Self { id: 0i64, name: String::new(), me: __XlateNamespace::new(Vec::new()), default_role: FakeRole::__xlate_placeholder(), join: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, 0i64), temp: FakeChannel::new(serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, serde_json::Value::Null, 0i64), channels: serde_json::Value::Null, voice_channels: None, create_voice_channel: __XlateMock::new("MagicMock") };
+        let mut __this = Self { id: 0i64, name: String::new(), me: __XlateNamespace::new(Vec::new()), default_role: FakeRole::__xlate_placeholder(), join: FakeChannel::__xlate_placeholder(), temp: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null, voice_channels: None, create_voice_channel: __XlateMock::new("Mock") };
         __this.id = 1;
         __this.name = "テストサーバー".to_string();
         __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]);

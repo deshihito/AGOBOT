@@ -4258,7 +4258,7 @@ impl TrpgCog {
     pub fn _clear(&self, session: crate::core::game::trpg::session::TrpgSession) {
         crate::core::game::hub::game_restore::clear_session(GAME_ID.to_string(), { let __v = (session.thread_id).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { session.channel_id } });
     }
-    pub async fn restore_after_restart(&self) {
+    pub async fn restore_after_restart(&mut self) {
         for (key, entry) in crate::core::game::hub::game_restore::session_entries(GAME_ID.to_string()).iter() {
             let mut state = { let __v = (__get(&entry, "state")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
             let mut restored = false;
