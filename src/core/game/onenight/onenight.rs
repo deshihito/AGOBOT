@@ -37,10 +37,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -49,29 +46,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -81,10 +66,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -94,9 +76,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -111,18 +92,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -133,62 +106,40 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-struct __XlateMt19937 {
-    mt: [u32; 624],
-    index: usize,
-}
+struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
         let mut mt = [0u32; 624];
         mt[0] = 19650218u32;
         for i in 1..624 {
-            mt[i] = 1812433253u32
-                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
-                .wrapping_add(i as u32);
+            mt[i] = 1812433253u32.wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_add(i as u32);
         }
         let mut i: usize = 1;
         let mut j: usize = 0;
         let k = if 624 > key.len() { 624 } else { key.len() };
         for _ in 0..k {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
-                .wrapping_add(key[j])
-                .wrapping_add(j as u32);
-            i += 1;
-            j += 1;
-            if i >= 624 {
-                mt[0] = mt[623];
-                i = 1;
-            }
-            if j >= key.len() {
-                j = 0;
-            }
+                .wrapping_add(key[j]).wrapping_add(j as u32);
+            i += 1; j += 1;
+            if i >= 624 { mt[0] = mt[623]; i = 1; }
+            if j >= key.len() { j = 0; }
         }
         for _ in 0..623 {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
                 .wrapping_sub(i as u32);
             i += 1;
-            if i >= 624 {
-                mt[0] = mt[623];
-                i = 1;
-            }
+            if i >= 624 { mt[0] = mt[623]; i = 1; }
         }
         mt[0] = 0x80000000u32;
         Self { mt, index: 624 }
     }
     fn from_u128(mut v: u128) -> Self {
         let mut key = Vec::new();
-        while v > 0 {
-            key.push((v & 0xffffffff) as u32);
-            v >>= 32;
-        }
-        if key.is_empty() {
-            key.push(0);
-        }
+        while v > 0 { key.push((v & 0xffffffff) as u32); v >>= 32; }
+        if key.is_empty() { key.push(0); }
         Self::from_seed_words(&key)
     }
-    fn from_i64(seed: i64) -> Self {
-        Self::from_u128(seed.unsigned_abs() as u128)
-    }
+    fn from_i64(seed: i64) -> Self { Self::from_u128(seed.unsigned_abs() as u128) }
     fn genrand_u32(&mut self) -> u32 {
         const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
         if self.index >= 624 {
@@ -218,9 +169,7 @@ impl __XlateMt19937 {
         (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
     }
     fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
-        if k == 0 {
-            return 0;
-        }
+        if k == 0 { return 0; }
         let mut res: u128 = 0;
         let mut shift: u32 = 0;
         while k > 32 {
@@ -232,73 +181,43 @@ impl __XlateMt19937 {
         res
     }
     fn randbelow_u128(&mut self, n: u128) -> u128 {
-        if n <= 1 {
-            return 0;
-        }
+        if n <= 1 { return 0; }
         let k = 128 - n.leading_zeros();
         loop {
             let r = self.getrandbits_u128(k);
-            if r < n {
-                return r;
-            }
+            if r < n { return r; }
         }
     }
-    fn randbelow(&mut self, n: u64) -> u64 {
-        self.randbelow_u128(n as u128) as u64
-    }
+    fn randbelow(&mut self, n: u64) -> u64 { self.randbelow_u128(n as u128) as u64 }
 }
 fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
     static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
     RNG.get_or_init(|| {
-        let ns = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos() as i64)
-            .unwrap_or(0);
+        let ns = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as i64).unwrap_or(0);
         std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
     })
 }
-fn __xlate_rand_seed(seed: i64) {
-    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
-}
-fn __xlate_rand_seed_u128(seed: u128) {
-    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
-}
-fn __xlate_rand_random() -> f64 {
-    __xlate_rng().lock().unwrap().genrand_res53()
-}
-fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
-    a + (b - a) * __xlate_rand_random()
-}
+fn __xlate_rand_seed(seed: i64) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed); }
+fn __xlate_rand_seed_u128(seed: u128) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed); }
+fn __xlate_rand_random() -> f64 { __xlate_rng().lock().unwrap().genrand_res53() }
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 { a + (b - a) * __xlate_rand_random() }
 fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
-    if a > b {
-        __xlate_raise("ValueError", "empty range for randrange()".to_string());
-    }
+    if a > b { __xlate_raise("ValueError", "empty range for randrange()".to_string()); }
     let span: u128 = (b as i128 - a as i128 + 1) as u128;
     let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
     (a as i128 + r as i128) as i64
 }
 fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
-    if step == 0 {
-        __xlate_raise("ValueError", "zero step for randrange()".to_string());
-    }
+    if step == 0 { __xlate_raise("ValueError", "zero step for randrange()".to_string()); }
     let width = stop as i128 - start as i128;
-    let n = if step > 0 && width > 0 {
-        (width + step as i128 - 1) / step as i128
-    } else if step < 0 && width < 0 {
-        (width + step as i128 + 1) / step as i128
-    } else {
-        __xlate_raise("ValueError", "empty range for randrange()".to_string());
-    };
+    let n = if step > 0 && width > 0 { (width + step as i128 - 1) / step as i128 }
+            else if step < 0 && width < 0 { (width + step as i128 + 1) / step as i128 }
+            else { __xlate_raise("ValueError", "empty range for randrange()".to_string()); };
     let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
     (start as i128 + (step as i128) * (r as i128)) as i64
 }
 fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
-    if xs.is_empty() {
-        __xlate_raise(
-            "IndexError",
-            "Cannot choose from an empty sequence".to_string(),
-        );
-    }
+    if xs.is_empty() { __xlate_raise("IndexError", "Cannot choose from an empty sequence".to_string()); }
     let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
     xs[idx].clone()
 }
@@ -324,7 +243,9 @@ impl std::fmt::Debug for __XlateRandom {
 impl __XlateRandom {
     fn new_seeded(__seed: i64) -> Self {
         Self {
-            mt: std::rc::Rc::new(std::cell::RefCell::new(__XlateMt19937::from_i64(__seed))),
+            mt: std::rc::Rc::new(std::cell::RefCell::new(
+                __XlateMt19937::from_i64(__seed),
+            )),
             gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
         }
     }
@@ -337,8 +258,10 @@ impl __XlateRandom {
     }
     fn reseed_unseeded(&self) {
         let __fresh = Self::new_unseeded();
-        *self.mt.borrow_mut() =
-            std::mem::replace(&mut *__fresh.mt.borrow_mut(), __XlateMt19937::from_i64(0));
+        *self.mt.borrow_mut() = std::mem::replace(
+            &mut *__fresh.mt.borrow_mut(),
+            __XlateMt19937::from_i64(0),
+        );
         *self.gauss_next.borrow_mut() = None;
     }
     fn seed(&self, __seed: i64) {
@@ -378,7 +301,10 @@ impl __XlateRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            );
         }
         let __span: u128 = (__b as i128 - __a as i128 + 1) as u128;
         let __r = self.mt.borrow_mut().randbelow_u128(__span);
@@ -394,7 +320,10 @@ impl __XlateRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            )
         };
         let __r = self.mt.borrow_mut().randbelow_u128(__n as u128);
         (__start as i128 + (__step as i128) * (__r as i128)) as i64
@@ -457,7 +386,12 @@ impl __XlateRandom {
         }
         __result
     }
-    fn sample_counts<T: Clone>(&self, __pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+    fn sample_counts<T: Clone>(
+        &self,
+        __pop: &[T],
+        __k: i64,
+        __counts: &[i64],
+    ) -> Vec<T> {
         if __counts.len() != __pop.len() {
             __xlate_raise(
                 "ValueError",
@@ -541,7 +475,10 @@ impl __XlateRandom {
             );
         }
         if !__total.is_finite() {
-            __xlate_raise("ValueError", "Total of weights must be finite".to_string());
+            __xlate_raise(
+                "ValueError",
+                "Total of weights must be finite".to_string(),
+            );
         }
         (0..__k)
             .map(|_| {
@@ -607,7 +544,10 @@ impl __XlateSystemRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            );
         }
         let __span = (__b as i128 - __a as i128 + 1) as u64;
         __a + self.randbelow(__span) as i64
@@ -622,7 +562,10 @@ impl __XlateSystemRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            )
         };
         __start + __step * self.randbelow(__n as u64) as i64
     }
@@ -688,7 +631,11 @@ fn __xlate_rand_sample<T: Clone>(__pop: &[T], __k: i64) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample(__pop, __k))
 }
 #[allow(dead_code)]
-fn __xlate_rand_sample_counts<T: Clone>(__pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+fn __xlate_rand_sample_counts<T: Clone>(
+    __pop: &[T],
+    __k: i64,
+    __counts: &[i64],
+) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample_counts(__pop, __k, __counts))
 }
 #[allow(dead_code)]
@@ -718,6 +665,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
+
+
 // import random (mapped)
 
 pub const WOLF: &str = "人狼";
@@ -738,43 +687,12 @@ pub const MIN_PLAYERS: i64 = 3;
 pub const MAX_PLAYERS: i64 = 6;
 
 pub fn build_deck(player_count: i64, rng: __XlateRandom) -> Vec<Value> {
-    if !({
-        let __cmp_0 = player_count;
-        (MIN_PLAYERS <= __cmp_0) && (__cmp_0 <= MAX_PLAYERS)
-    }) {
+    if !({ let __cmp_0 = player_count; (MIN_PLAYERS <= __cmp_0) && (__cmp_0 <= MAX_PLAYERS) }) {
         __xlate_raise("ValueError", format!("{}", "player_count out of range"));
     }
-    let mut deck = (vec![
-        WOLF.to_string(),
-        WOLF.to_string(),
-        SEER.to_string(),
-        ROBBER.to_string(),
-    ])
-    .iter()
-    .cloned()
-    .chain(
-        ({
-            let __seq = (vec![VILLAGER.to_string()]);
-            let __n = (player_count + 2 - 4).max(0) as usize;
-            __seq
-                .iter()
-                .cloned()
-                .cycle()
-                .take(__seq.len() * __n)
-                .collect::<Vec<_>>()
-        })
-        .iter()
-        .cloned(),
-    )
-    .collect::<Vec<_>>();
+    let mut deck = (vec![WOLF.to_string(), WOLF.to_string(), SEER.to_string(), ROBBER.to_string()]).iter().cloned().chain(({ let __seq = (vec![VILLAGER.to_string()]); let __n = ((player_count + 2 - 4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }).iter().cloned()).collect::<Vec<_>>();
     rng.shuffle(&mut deck);
-    {
-        let __src: Vec<String> = (deck);
-        __src
-            .into_iter()
-            .map(|__x| serde_json::to_value(&(__x)).unwrap())
-            .collect::<Vec<Value>>()
-    }
+    { let __src: Vec<String> = (deck); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
 }
 
 // UNIMPLEMENTED: class OneNightSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/onenight/onenight.py:41:0)

@@ -56,10 +56,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -68,29 +65,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -100,10 +85,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -113,9 +95,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -130,18 +111,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -153,12 +126,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
     })
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -168,27 +138,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -201,24 +158,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -234,35 +176,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -291,17 +217,7 @@ pub fn data_path(filename: String) -> PathBuf {
 }
 
 pub fn stray_path(module_file: &PathBuf, filename: String) -> PathBuf {
-    std::path::PathBuf::from(module_file)
-        .canonicalize()
-        .unwrap_or_else(|_| std::path::PathBuf::from(module_file).to_path_buf())
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .parent()
-        .unwrap_or(std::path::Path::new(""))
-        .to_path_buf()
-        .join("data")
-        .join(&filename)
+    std::path::PathBuf::from(module_file).canonicalize().unwrap_or_else(|_| std::path::PathBuf::from(module_file).to_path_buf()).parent().unwrap_or(std::path::Path::new("")).to_path_buf().parent().unwrap_or(std::path::Path::new("")).to_path_buf().join("data").join(&filename)
 }
 
 pub fn read_json(path: &PathBuf) -> Option<Value> {
@@ -309,16 +225,10 @@ pub fn read_json(path: &PathBuf) -> Option<Value> {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Option<Value>> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                return Some(Some(
-                    serde_json::from_str::<serde_json::Value>(
-                        &std::fs::read_to_string(&std::path::PathBuf::from(path)).unwrap(),
-                    )
-                    .unwrap(),
-                ));
-                None
-            }));
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+            return Some(Some(serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&std::path::PathBuf::from(path)).unwrap()).unwrap()));
+            None
+        }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -330,19 +240,13 @@ pub fn read_json(path: &PathBuf) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<Value>> {
-                                return Some({ None });
-                                None
-                            },
-                        ));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                            return Some({ None });
+                            None
+                        }));
                         match __h_res_3 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_1 = __hr; }
+                            Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -363,52 +267,29 @@ pub fn read_json(path: &PathBuf) -> Option<Value> {
 }
 
 pub fn __global__warned_strays() -> &'static std::sync::Mutex<HashSet<String>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<String>>> =
-        std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashSet<String>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
 
 pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
-    let mut key = std::path::PathBuf::from(stray)
-        .to_string_lossy()
-        .into_owned();
-    if __global__warned_strays()
-        .lock()
-        .unwrap()
-        .clone()
-        .contains(&key)
-    {
+    let mut key = std::path::PathBuf::from(stray).to_string_lossy().into_owned();
+    if __global__warned_strays().lock().unwrap().clone().contains(&key) {
         return;
     }
-    {
-        let __ga0 = key;
-        let mut __g = __global__warned_strays().lock().unwrap();
-        __g.add(__ga0)
-    };
+    { let __ga0 = key; let mut __g = __global__warned_strays().lock().unwrap(); __g.add(__ga0) };
     __data_logger().warning(&format!("data_paths: 旧保存先 {} にデータが残っていますが、正規保存先 {} が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", stray, canonical));
 }
 
 pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
-    if (!(canonical.is_object()) || !(stray.is_object())) {
+    if (!((canonical.is_object())) || !((stray.is_object()))) {
         return (stray).clone();
     }
     let mut merged: Value = serde_json::to_value(&(canonical)).unwrap_or(serde_json::Value::Null);
     for (key, stray_value) in stray.as_object().unwrap().iter() {
         let mut canonical_value = (__get(&merged, key)).clone();
         if ((canonical_value.is_object()) && (stray_value.is_object())) {
-            let mut inner =
-                serde_json::to_value(&(canonical_value)).unwrap_or(serde_json::Value::Null);
-            {
-                let __src = (stray_value).clone();
-                if let Some(__o) = __src.as_object() {
-                    for (__k, __v) in __o {
-                        (inner)
-                            .as_object_mut()
-                            .unwrap()
-                            .insert(__k.clone(), __v.clone());
-                    }
-                }
-            };
+            let mut inner = serde_json::to_value(&(canonical_value)).unwrap_or(serde_json::Value::Null);
+            { let __src = (stray_value).clone(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (inner).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
             merged[key] = serde_json::to_value(&(inner)).unwrap();
         } else {
             merged[key] = serde_json::to_value(&(stray_value)).unwrap();
@@ -420,9 +301,7 @@ pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
 pub fn load_migrated(path: &PathBuf, stray: &PathBuf, fill: bool) -> Option<Value> {
     let mut canonical_raw = read_json(path);
     if canonical_raw.is_some() {
-        if (std::path::PathBuf::from(stray) != std::path::PathBuf::from(path)
-            && read_json(stray).is_some())
-        {
+        if (std::path::PathBuf::from(stray) != std::path::PathBuf::from(path) && read_json(stray).is_some()) {
             note_stray_ignored(stray, Some((path).clone()));
         }
         return Some(canonical_raw.clone().unwrap());
@@ -430,9 +309,7 @@ pub fn load_migrated(path: &PathBuf, stray: &PathBuf, fill: bool) -> Option<Valu
     if std::path::PathBuf::from(stray) != std::path::PathBuf::from(path) {
         return read_json(stray);
     }
-    {
-        None
-    }
+    { None }
 }
 
 pub fn main() {

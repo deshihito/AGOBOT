@@ -7,8 +7,8 @@ pub use crate::core::support::common::*;
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
-pub use crate::core::vc::auto_start::get_vc_auto_start_settings;
 pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
+pub use crate::core::vc::auto_start::get_vc_auto_start_settings;
 
 // UNIMPLEMENTED: class VcAutoStartToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/support/vc_auto_start.py:14:0)
 
@@ -19,11 +19,10 @@ pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
 // UNIMPLEMENTED: class VcAutoStartPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/vc_auto_start.py:62:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
-pub struct VcAutoStartSupportMixin {}
+pub struct VcAutoStartSupportMixin {
+}
 impl VcAutoStartSupportMixin {
-    pub fn __xlate_placeholder() -> Self {
-        Self {}
-    }
+    pub fn __xlate_placeholder() -> Self { Self {  } }
     // UNIMPLEMENTED: function `show_vc_auto_start_settings` has unannotated parameter(s): interaction (core/support/vc_auto_start.py:144:4)
 }
 

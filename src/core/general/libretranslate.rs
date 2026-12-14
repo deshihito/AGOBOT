@@ -26,10 +26,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -38,29 +35,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -70,10 +55,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -83,9 +65,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -100,18 +81,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -193,254 +166,113 @@ macro_rules! __xlate_flag_type {
         }
     };
 }
-__xlate_flag_type!(
-    __XlatePermissions,
-    "permission",
-    ("create_instant_invite", 1),
-    ("kick_members", 2),
-    ("ban_members", 4),
-    ("administrator", 8),
-    ("manage_channels", 16),
-    ("manage_guild", 32),
-    ("add_reactions", 64),
-    ("view_audit_log", 128),
-    ("priority_speaker", 256),
-    ("stream", 512),
-    ("read_messages", 1024),
-    ("view_channel", 1024),
-    ("send_messages", 2048),
-    ("send_tts_messages", 4096),
-    ("manage_messages", 8192),
-    ("embed_links", 16384),
-    ("attach_files", 32768),
-    ("read_message_history", 65536),
-    ("mention_everyone", 131072),
-    ("external_emojis", 262144),
-    ("use_external_emojis", 262144),
-    ("view_guild_insights", 524288),
-    ("connect", 1048576),
-    ("speak", 2097152),
-    ("mute_members", 4194304),
-    ("deafen_members", 8388608),
-    ("move_members", 16777216),
-    ("use_voice_activation", 33554432),
-    ("change_nickname", 67108864),
-    ("manage_nicknames", 134217728),
-    ("manage_roles", 268435456),
-    ("manage_permissions", 268435456),
-    ("manage_webhooks", 536870912),
-    ("manage_expressions", 1073741824),
-    ("manage_emojis", 1073741824),
-    ("manage_emojis_and_stickers", 1073741824),
-    ("use_application_commands", 2147483648),
-    ("request_to_speak", 4294967296),
-    ("manage_events", 8589934592),
-    ("manage_threads", 17179869184),
-    ("create_public_threads", 34359738368),
-    ("create_private_threads", 68719476736),
-    ("external_stickers", 137438953472),
-    ("use_external_stickers", 137438953472),
-    ("send_messages_in_threads", 274877906944),
-    ("use_embedded_activities", 549755813888),
-    ("moderate_members", 1099511627776),
+__xlate_flag_type!(__XlatePermissions, "permission",
+    ("create_instant_invite", 1), ("kick_members", 2), ("ban_members", 4),
+    ("administrator", 8), ("manage_channels", 16), ("manage_guild", 32),
+    ("add_reactions", 64), ("view_audit_log", 128), ("priority_speaker", 256),
+    ("stream", 512), ("read_messages", 1024), ("view_channel", 1024),
+    ("send_messages", 2048), ("send_tts_messages", 4096), ("manage_messages", 8192),
+    ("embed_links", 16384), ("attach_files", 32768), ("read_message_history", 65536),
+    ("mention_everyone", 131072), ("external_emojis", 262144),
+    ("use_external_emojis", 262144), ("view_guild_insights", 524288),
+    ("connect", 1048576), ("speak", 2097152), ("mute_members", 4194304),
+    ("deafen_members", 8388608), ("move_members", 16777216),
+    ("use_voice_activation", 33554432), ("change_nickname", 67108864),
+    ("manage_nicknames", 134217728), ("manage_roles", 268435456),
+    ("manage_permissions", 268435456), ("manage_webhooks", 536870912),
+    ("manage_expressions", 1073741824), ("manage_emojis", 1073741824),
+    ("manage_emojis_and_stickers", 1073741824), ("use_application_commands", 2147483648),
+    ("request_to_speak", 4294967296), ("manage_events", 8589934592),
+    ("manage_threads", 17179869184), ("create_public_threads", 34359738368),
+    ("create_private_threads", 68719476736), ("external_stickers", 137438953472),
+    ("use_external_stickers", 137438953472), ("send_messages_in_threads", 274877906944),
+    ("use_embedded_activities", 549755813888), ("moderate_members", 1099511627776),
     ("view_creator_monetization_analytics", 2199023255552),
-    ("use_soundboard", 4398046511104),
-    ("create_expressions", 8796093022208),
-    ("create_events", 17592186044416),
-    ("use_external_sounds", 35184372088832),
-    ("send_voice_messages", 70368744177664),
-    ("set_voice_channel_status", 281474976710656),
-    ("send_polls", 562949953421312),
-    ("create_polls", 562949953421312),
-    ("use_external_apps", 1125899906842624),
-    ("pin_messages", 2251799813685248),
-    ("bypass_slowmode", 4503599627370496)
-);
+    ("use_soundboard", 4398046511104), ("create_expressions", 8796093022208),
+    ("create_events", 17592186044416), ("use_external_sounds", 35184372088832),
+    ("send_voice_messages", 70368744177664), ("set_voice_channel_status", 281474976710656),
+    ("send_polls", 562949953421312), ("create_polls", 562949953421312),
+    ("use_external_apps", 1125899906842624), ("pin_messages", 2251799813685248),
+    ("bypass_slowmode", 4503599627370496));
 impl __XlatePermissions {
-    fn all() -> Self {
-        Self::new(8866461766385663)
-    }
-    fn none() -> Self {
-        Self::new(0)
-    }
-    fn general() -> Self {
-        Self::new(10996995851440)
-    }
-    fn membership() -> Self {
-        Self::new(1099712954375)
-    }
-    fn text() -> Self {
-        Self::new(8515152769448000)
-    }
-    fn voice() -> Self {
-        Self::new(321607217185536)
-    }
-    fn stage() -> Self {
-        Self::new(4294967296)
-    }
-    fn stage_moderator() -> Self {
-        Self::new(20971536)
-    }
-    fn elevated() -> Self {
-        Self::new(1118570553406)
-    }
-    fn apps() -> Self {
-        Self::new(1126451810140160)
-    }
-    fn events() -> Self {
-        Self::new(17600775979008)
-    }
-    fn advanced() -> Self {
-        Self::new(8)
-    }
-    fn all_channel() -> Self {
-        Self::new(8555290110197585)
-    }
-    fn is_subset(&self, __o: Self) -> bool {
-        self.value & __o.value == self.value
-    }
-    fn is_superset(&self, __o: Self) -> bool {
-        self.value & __o.value == __o.value
-    }
-    fn is_strict_subset(&self, __o: Self) -> bool {
-        self.is_subset(__o) && self.value != __o.value
-    }
-    fn is_strict_superset(&self, __o: Self) -> bool {
-        self.is_superset(__o) && self.value != __o.value
-    }
-    fn update(&mut self, __flags: Vec<(&str, bool)>) {
-        *self = self.with_flags(__flags);
-    }
+    fn all() -> Self { Self::new(8866461766385663) }
+    fn none() -> Self { Self::new(0) }
+    fn general() -> Self { Self::new(10996995851440) }
+    fn membership() -> Self { Self::new(1099712954375) }
+    fn text() -> Self { Self::new(8515152769448000) }
+    fn voice() -> Self { Self::new(321607217185536) }
+    fn stage() -> Self { Self::new(4294967296) }
+    fn stage_moderator() -> Self { Self::new(20971536) }
+    fn elevated() -> Self { Self::new(1118570553406) }
+    fn apps() -> Self { Self::new(1126451810140160) }
+    fn events() -> Self { Self::new(17600775979008) }
+    fn advanced() -> Self { Self::new(8) }
+    fn all_channel() -> Self { Self::new(8555290110197585) }
+    fn is_subset(&self, __o: Self) -> bool { self.value & __o.value == self.value }
+    fn is_superset(&self, __o: Self) -> bool { self.value & __o.value == __o.value }
+    fn is_strict_subset(&self, __o: Self) -> bool { self.is_subset(__o) && self.value != __o.value }
+    fn is_strict_superset(&self, __o: Self) -> bool { self.is_superset(__o) && self.value != __o.value }
+    fn update(&mut self, __flags: Vec<(&str, bool)>) { *self = self.with_flags(__flags); }
     fn handle_overwrite(&mut self, __allow: i64, __deny: i64) {
         self.value = (self.value & !__deny) | __allow;
     }
 }
-__xlate_flag_type!(
-    __XlateIntents,
-    "flag",
-    ("guilds", 1),
-    ("members", 2),
-    ("moderation", 4),
-    ("bans", 4),
-    ("emojis", 8),
-    ("emojis_and_stickers", 8),
-    ("expressions", 8),
-    ("integrations", 16),
-    ("webhooks", 32),
-    ("invites", 64),
-    ("voice_states", 128),
-    ("presences", 256),
-    ("messages", 4608),
-    ("guild_messages", 512),
-    ("dm_messages", 4096),
-    ("reactions", 9216),
-    ("guild_reactions", 1024),
-    ("dm_reactions", 8192),
-    ("typing", 18432),
-    ("guild_typing", 2048),
-    ("dm_typing", 16384),
-    ("message_content", 32768),
-    ("guild_scheduled_events", 65536),
-    ("auto_moderation", 3145728),
-    ("auto_moderation_configuration", 1048576),
-    ("auto_moderation_execution", 2097152),
-    ("polls", 50331648),
-    ("guild_polls", 16777216),
-    ("dm_polls", 33554432)
-);
+__xlate_flag_type!(__XlateIntents, "flag",
+    ("guilds", 1), ("members", 2), ("moderation", 4), ("bans", 4),
+    ("emojis", 8), ("emojis_and_stickers", 8), ("expressions", 8),
+    ("integrations", 16), ("webhooks", 32), ("invites", 64),
+    ("voice_states", 128), ("presences", 256), ("messages", 4608),
+    ("guild_messages", 512), ("dm_messages", 4096), ("reactions", 9216),
+    ("guild_reactions", 1024), ("dm_reactions", 8192), ("typing", 18432),
+    ("guild_typing", 2048), ("dm_typing", 16384), ("message_content", 32768),
+    ("guild_scheduled_events", 65536), ("auto_moderation", 3145728),
+    ("auto_moderation_configuration", 1048576), ("auto_moderation_execution", 2097152),
+    ("polls", 50331648), ("guild_polls", 16777216), ("dm_polls", 33554432));
 impl __XlateIntents {
-    fn all() -> Self {
-        Self::new(53608447)
-    }
-    fn default_intents() -> Self {
-        Self::new(53575421)
-    }
-    fn none() -> Self {
-        Self::new(0)
-    }
+    fn all() -> Self { Self::new(53608447) }
+    fn default_intents() -> Self { Self::new(53575421) }
+    fn none() -> Self { Self::new(0) }
 }
-__xlate_flag_type!(
-    __XlateMessageFlags,
-    "flag",
-    ("crossposted", 1),
-    ("is_crossposted", 2),
-    ("suppress_embeds", 4),
-    ("source_message_deleted", 8),
-    ("urgent", 16),
-    ("has_thread", 32),
-    ("ephemeral", 64),
-    ("loading", 128),
-    ("failed_to_mention_some_roles_in_thread", 256),
-    ("suppress_notifications", 4096),
-    ("silent", 4096),
-    ("voice", 8192),
-    ("forwarded", 16384),
-    ("components_v2", 32768)
-);
+__xlate_flag_type!(__XlateMessageFlags, "flag",
+    ("crossposted", 1), ("is_crossposted", 2), ("suppress_embeds", 4),
+    ("source_message_deleted", 8), ("urgent", 16), ("has_thread", 32),
+    ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
+    ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
+    ("forwarded", 16384), ("components_v2", 32768));
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
-struct __XlatePermissionOverwrite {
-    allow: i64,
-    deny: i64,
-}
+struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
-    fn new() -> Self {
-        Self { allow: 0, deny: 0 }
-    }
+    fn new() -> Self { Self { allow: 0, deny: 0 } }
     fn from_flags(__flags: Vec<(&str, Option<bool>)>) -> Self {
         let mut __s = Self::new();
         __s.update(__flags);
         __s
     }
     fn from_pair(__allow: __XlatePermissions, __deny: __XlatePermissions) -> Self {
-        Self {
-            allow: __allow.value,
-            deny: __deny.value,
-        }
+        Self { allow: __allow.value, deny: __deny.value }
     }
     fn pair(&self) -> (__XlatePermissions, __XlatePermissions) {
-        (
-            __XlatePermissions::new(self.allow),
-            __XlatePermissions::new(self.deny),
-        )
+        (__XlatePermissions::new(self.allow), __XlatePermissions::new(self.deny))
     }
-    fn is_empty(&self) -> bool {
-        self.allow == 0 && self.deny == 0
-    }
+    fn is_empty(&self) -> bool { self.allow == 0 && self.deny == 0 }
     fn get_flag(&self, __n: &str) -> Option<bool> {
         let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
-        if self.allow & __bit != 0 {
-            Some(true)
-        } else if self.deny & __bit != 0 {
-            Some(false)
-        } else {
-            None
-        }
+        if self.allow & __bit != 0 { Some(true) }
+        else if self.deny & __bit != 0 { Some(false) }
+        else { None }
     }
     fn set_flag(&mut self, __n: &str, __v: Option<bool>) {
         let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
         match __v {
-            Some(true) => {
-                self.allow |= __bit;
-                self.deny &= !__bit;
-            }
-            Some(false) => {
-                self.deny |= __bit;
-                self.allow &= !__bit;
-            }
-            None => {
-                self.allow &= !__bit;
-                self.deny &= !__bit;
-            }
+            Some(true) => { self.allow |= __bit; self.deny &= !__bit; }
+            Some(false) => { self.deny |= __bit; self.allow &= !__bit; }
+            None => { self.allow &= !__bit; self.deny &= !__bit; }
         }
     }
     fn update(&mut self, __flags: Vec<(&str, Option<bool>)>) {
         for (__n, __v) in __flags {
             // PermissionOverwrite raises ValueError for unknown names.
-            if __XlatePermissions::new(0)
-                .flag_items()
-                .iter()
-                .all(|(__f, _)| __f != __n)
-            {
+            if __XlatePermissions::new(0).flag_items().iter().all(|(__f, _)| __f != __n) {
                 __xlate_raise("ValueError", format!("no permission called {}.", __n));
             }
             self.set_flag(__n, __v);
@@ -449,41 +281,22 @@ impl __XlatePermissionOverwrite {
 }
 impl std::fmt::Display for __XlatePermissionOverwrite {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            __f,
-            "<PermissionOverwrite allow={} deny={}>",
-            self.allow, self.deny
-        )
+        write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-struct __XlateDiscordObject {
-    id: i64,
-}
+struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
-    fn new(id: i64) -> Self {
-        Self { id }
-    }
-    fn get_id(&self) -> i64 {
-        self.id
-    }
+    fn new(id: i64) -> Self { Self { id } }
+    fn get_id(&self) -> i64 { self.id }
 }
 impl std::fmt::Display for __XlateDiscordObject {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            __f,
-            "<Object id={} type=<class 'discord.object.Object'>>",
-            self.id
-        )
+        write!(__f, "<Object id={} type=<class 'discord.object.Object'>>", self.id)
     }
 }
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
-enum __XlateMentionSet {
-    Default,
-    All,
-    None_,
-    Ids(Vec<i64>),
-}
+enum __XlateMentionSet { Default, All, None_, Ids(Vec<i64>) }
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
@@ -492,97 +305,41 @@ struct __XlateAllowedMentions {
     replied_user: Option<bool>,
 }
 impl __XlateAllowedMentions {
-    fn new(
-        everyone: Option<bool>,
-        users: __XlateMentionSet,
-        roles: __XlateMentionSet,
-        replied_user: Option<bool>,
-    ) -> Self {
-        Self {
-            everyone,
-            users,
-            roles,
-            replied_user,
-        }
+    fn new(everyone: Option<bool>, users: __XlateMentionSet, roles: __XlateMentionSet, replied_user: Option<bool>) -> Self {
+        Self { everyone, users, roles, replied_user }
     }
     fn all() -> Self {
-        Self::new(
-            Some(true),
-            __XlateMentionSet::All,
-            __XlateMentionSet::All,
-            Some(true),
-        )
+        Self::new(Some(true), __XlateMentionSet::All, __XlateMentionSet::All, Some(true))
     }
     fn none() -> Self {
-        Self::new(
-            Some(false),
-            __XlateMentionSet::None_,
-            __XlateMentionSet::None_,
-            Some(false),
-        )
+        Self::new(Some(false), __XlateMentionSet::None_, __XlateMentionSet::None_, Some(false))
     }
-    fn get_everyone(&self) -> bool {
-        self.everyone.unwrap_or(true)
-    }
-    fn get_replied_user(&self) -> bool {
-        self.replied_user.unwrap_or(true)
-    }
+    fn get_everyone(&self) -> bool { self.everyone.unwrap_or(true) }
+    fn get_replied_user(&self) -> bool { self.replied_user.unwrap_or(true) }
     fn merge(&self, __o: Self) -> Self {
         Self {
-            everyone: if __o.everyone.is_none() {
-                self.everyone
-            } else {
-                __o.everyone
-            },
-            users: if __o.users == __XlateMentionSet::Default {
-                self.users.clone()
-            } else {
-                __o.users
-            },
-            roles: if __o.roles == __XlateMentionSet::Default {
-                self.roles.clone()
-            } else {
-                __o.roles
-            },
-            replied_user: if __o.replied_user.is_none() {
-                self.replied_user
-            } else {
-                __o.replied_user
-            },
+            everyone: if __o.everyone.is_none() { self.everyone } else { __o.everyone },
+            users: if __o.users == __XlateMentionSet::Default { self.users.clone() } else { __o.users },
+            roles: if __o.roles == __XlateMentionSet::Default { self.roles.clone() } else { __o.roles },
+            replied_user: if __o.replied_user.is_none() { self.replied_user } else { __o.replied_user },
         }
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut __parse: Vec<serde_json::Value> = Vec::new();
         let mut __m = serde_json::Map::new();
-        if self.get_everyone() {
-            __parse.push(serde_json::json!("everyone"));
-        }
+        if self.get_everyone() { __parse.push(serde_json::json!("everyone")); }
         match &self.users {
-            __XlateMentionSet::Default | __XlateMentionSet::All => {
-                __parse.push(serde_json::json!("users"))
-            }
+            __XlateMentionSet::Default | __XlateMentionSet::All => __parse.push(serde_json::json!("users")),
             __XlateMentionSet::None_ => {}
             __XlateMentionSet::Ids(__ids) => {
-                __m.insert(
-                    "users".to_string(),
-                    serde_json::Value::Array(
-                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
-                    ),
-                );
+                __m.insert("users".to_string(), serde_json::Value::Array(__ids.iter().map(|__i| serde_json::json!(__i)).collect()));
             }
         }
         match &self.roles {
-            __XlateMentionSet::Default | __XlateMentionSet::All => {
-                __parse.push(serde_json::json!("roles"))
-            }
+            __XlateMentionSet::Default | __XlateMentionSet::All => __parse.push(serde_json::json!("roles")),
             __XlateMentionSet::None_ => {}
             __XlateMentionSet::Ids(__ids) => {
-                __m.insert(
-                    "roles".to_string(),
-                    serde_json::Value::Array(
-                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
-                    ),
-                );
+                __m.insert("roles".to_string(), serde_json::Value::Array(__ids.iter().map(|__i| serde_json::json!(__i)).collect()));
             }
         }
         if self.get_replied_user() {
@@ -594,12 +351,7 @@ impl __XlateAllowedMentions {
 }
 impl std::fmt::Display for __XlateAllowedMentions {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            __f,
-            "AllowedMentions(everyone={}, replied_user={})",
-            self.get_everyone(),
-            self.get_replied_user()
-        )
+        write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
 #[derive(Clone, Debug, PartialEq)]
@@ -611,19 +363,10 @@ struct __XlateDiscordFile {
     original_pos: usize,
 }
 impl __XlateDiscordFile {
-    fn __finish(
-        __data: Vec<u8>,
-        __filename: Option<String>,
-        __default_name: String,
-        __spoiler: Option<bool>,
-        __description: Option<String>,
-        __pos: usize,
-    ) -> Self {
+    fn __finish(__data: Vec<u8>, __filename: Option<String>, __default_name: String, __spoiler: Option<bool>, __description: Option<String>, __pos: usize) -> Self {
         let __name = __filename.unwrap_or(__default_name);
         let mut __stripped = __name.as_str();
-        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
-            __stripped = __rest;
-        }
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") { __stripped = __rest; }
         let __filename_spoiler = __stripped != __name;
         Self {
             data: __data,
@@ -633,70 +376,37 @@ impl __XlateDiscordFile {
             original_pos: __pos,
         }
     }
-    fn from_bytesio(
-        __fp: __XlateBytesIO,
-        __filename: Option<String>,
-        __spoiler: Option<bool>,
-        __description: Option<String>,
-    ) -> Self {
+    fn from_bytesio(__fp: __XlateBytesIO, __filename: Option<String>, __spoiler: Option<bool>, __description: Option<String>) -> Self {
         let __pos = __fp.pos;
-        Self::__finish(
-            __fp.buf,
-            __filename,
-            "untitled".to_string(),
-            __spoiler,
-            __description,
-            __pos,
-        )
+        Self::__finish(__fp.buf, __filename, "untitled".to_string(), __spoiler, __description, __pos)
     }
-    fn from_path(
-        __path: String,
-        __filename: Option<String>,
-        __spoiler: Option<bool>,
-        __description: Option<String>,
-    ) -> Self {
+    fn from_path(__path: String, __filename: Option<String>, __spoiler: Option<bool>, __description: Option<String>) -> Self {
         let __data = match std::fs::read(&__path) {
             Ok(__d) => __d,
-            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => __xlate_raise(
-                "FileNotFoundError",
-                format!("[Errno 2] No such file or directory: '{}'", __path),
-            ),
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => {
+                __xlate_raise("FileNotFoundError", format!("[Errno 2] No such file or directory: '{}'", __path))
+            }
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         };
         let __default = __path.rsplit('/').next().unwrap_or(&__path).to_string();
         Self::__finish(__data, __filename, __default, __spoiler, __description, 0)
     }
     fn get_filename(&self) -> String {
-        if self.spoiler {
-            format!("SPOILER_{}", self.filename)
-        } else {
-            self.filename.clone()
-        }
+        if self.spoiler { format!("SPOILER_{}", self.filename) } else { self.filename.clone() }
     }
     fn set_filename(&mut self, __v: String) {
         let mut __stripped = __v.as_str();
-        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
-            __stripped = __rest;
-        }
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") { __stripped = __rest; }
         self.spoiler = __stripped != __v;
         self.filename = __stripped.to_string();
     }
-    fn get_uri(&self) -> String {
-        format!("attachment://{}", self.get_filename())
-    }
-    fn get_spoiler(&self) -> bool {
-        self.spoiler
-    }
-    fn get_description(&self) -> Option<String> {
-        self.description.clone()
-    }
+    fn get_uri(&self) -> String { format!("attachment://{}", self.get_filename()) }
+    fn get_spoiler(&self) -> bool { self.spoiler }
+    fn get_description(&self) -> Option<String> { self.description.clone() }
     fn to_dict(&self, __index: i64) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
         __m.insert("id".to_string(), serde_json::json!(__index));
-        __m.insert(
-            "filename".to_string(),
-            serde_json::json!(self.get_filename()),
-        );
+        __m.insert("filename".to_string(), serde_json::json!(self.get_filename()));
         if let Some(__d) = &self.description {
             __m.insert("description".to_string(), serde_json::json!(__d));
         }
@@ -719,36 +429,14 @@ struct __XlateClientTimeout {
     ceil_threshold: f64,
 }
 impl __XlateClientTimeout {
-    fn new(
-        total: Option<f64>,
-        connect: Option<f64>,
-        sock_read: Option<f64>,
-        sock_connect: Option<f64>,
-        ceil_threshold: f64,
-    ) -> Self {
-        Self {
-            total,
-            connect,
-            sock_read,
-            sock_connect,
-            ceil_threshold,
-        }
+    fn new(total: Option<f64>, connect: Option<f64>, sock_read: Option<f64>, sock_connect: Option<f64>, ceil_threshold: f64) -> Self {
+        Self { total, connect, sock_read, sock_connect, ceil_threshold }
     }
-    fn get_total(&self) -> Option<f64> {
-        self.total
-    }
-    fn get_connect(&self) -> Option<f64> {
-        self.connect
-    }
-    fn get_sock_read(&self) -> Option<f64> {
-        self.sock_read
-    }
-    fn get_sock_connect(&self) -> Option<f64> {
-        self.sock_connect
-    }
-    fn get_ceil_threshold(&self) -> f64 {
-        self.ceil_threshold
-    }
+    fn get_total(&self) -> Option<f64> { self.total }
+    fn get_connect(&self) -> Option<f64> { self.connect }
+    fn get_sock_read(&self) -> Option<f64> { self.sock_read }
+    fn get_sock_connect(&self) -> Option<f64> { self.sock_connect }
+    fn get_ceil_threshold(&self) -> f64 { self.ceil_threshold }
 }
 impl std::fmt::Display for __XlateClientTimeout {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -758,156 +446,89 @@ impl std::fmt::Display for __XlateClientTimeout {
 }
 
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
+struct __XlateStringIO { buf: Vec<char>, pos: usize }
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
+    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
+        if chars.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
         for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
+    fn getvalue(&self) -> String { self.buf.iter().collect() }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if self.pos >= self.buf.len() { return String::new(); }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
+struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
+    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
+        if b.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
         for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
+    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if self.pos >= self.buf.len() { return Vec::new(); }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
@@ -925,19 +546,11 @@ pub struct LibreTranslateError {
     pub message: String,
 }
 impl LibreTranslateError {
-    pub fn new(message: String) -> Self {
-        Self { message }
-    }
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            message: String::new(),
-        }
-    }
+    pub fn new(message: String) -> Self { Self { message } }
+    pub fn __xlate_placeholder() -> Self { Self { message: String::new() } }
 }
 impl std::fmt::Display for LibreTranslateError {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self.message)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
 }
 
 #[derive(Clone)]
@@ -947,67 +560,16 @@ pub struct LibreTranslateClient {
     pub timeout: __XlateClientTimeout,
 }
 impl LibreTranslateClient {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            base_url: String::new(),
-            api_key: None,
-            timeout: __XlateClientTimeout::new(None, None, None, None, 5.0f64),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { base_url: String::new(), api_key: None, timeout: __XlateClientTimeout::new(None, None, None, None, 5.0f64) } }
     pub fn new(base_url: Option<String>, api_key: Option<String>, timeout: f64) -> Self {
-        let mut __this = Self {
-            base_url: String::new(),
-            api_key: None,
-            timeout: __XlateClientTimeout::new(None, None, None, None, 5.0f64),
-        };
-        __this.base_url = {
-            let __chars = "/";
-            {
-                let __v = (base_url).clone();
-                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                    __v.unwrap()
-                } else {
-                    std::env::var(&"LIBRETRANSLATE_URL")
-                        .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
-                }
-            }
-            .trim_end_matches(|__c: char| __chars.contains(__c))
-            .to_string()
-        };
-        __this.api_key = Some(if api_key.is_some() {
-            Some(api_key.clone().unwrap())
-        } else {
-            Some(std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string()))
-        });
+        let mut __this = Self { base_url: String::new(), api_key: None, timeout: __XlateClientTimeout::new(None, None, None, None, 5.0f64) };
+        __this.base_url = { let __chars = "/"; { let __v = (base_url).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { std::env::var(&"LIBRETRANSLATE_URL").unwrap_or_else(|_| "http://127.0.0.1:18080".to_string()) } }.trim_end_matches(|__c: char| __chars.contains(__c)).to_string() };
+        __this.api_key = Some(if api_key.is_some() { Some(api_key.clone().unwrap()) } else { Some(std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string())) });
         __this.timeout = __XlateClientTimeout::new(Some(timeout), None, None, None, 5.0f64);
         __this
     }
-    pub async fn translate(
-        &mut self,
-        text: String,
-        source: String,
-        target: String,
-        fmt: String,
-    ) -> String {
-        let mut payload: Value = serde_json::Value::Object(
-            vec![
-                (("q").to_string(), serde_json::to_value(&(text)).unwrap()),
-                (
-                    ("source").to_string(),
-                    serde_json::to_value(&(source)).unwrap(),
-                ),
-                (
-                    ("target").to_string(),
-                    serde_json::to_value(&(target)).unwrap(),
-                ),
-                (
-                    ("format").to_string(),
-                    serde_json::to_value(&(fmt)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
+    pub async fn translate(&mut self, text: String, source: String, target: String, fmt: String) -> String {
+        let mut payload: Value = serde_json::Value::Object(vec![(("q").to_string(), serde_json::to_value(&(text)).unwrap()), (("source").to_string(), serde_json::to_value(&(source)).unwrap()), (("target").to_string(), serde_json::to_value(&(target)).unwrap()), (("format").to_string(), serde_json::to_value(&(fmt)).unwrap())].into_iter().collect());
         if (self.api_key).as_ref().is_some_and(|__x| !__x.is_empty()) {
             payload["api_key"] = serde_json::to_value(&(self.api_key)).unwrap();
         }
@@ -1015,11 +577,10 @@ impl LibreTranslateClient {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<String> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/libretranslate.py:32:12)
-                    None
-                }));
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/libretranslate.py:32:12)
+                None
+            }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1031,29 +592,14 @@ impl LibreTranslateClient {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "aiohttp.ClientError|TimeoutError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<String> {
-                                    let exc: String = __exc.msg.clone();
-                                    __xlate_raise(
-                                        "LibreTranslateError|RuntimeError|Exception",
-                                        format!(
-                                            "{}",
-                                            format!(
-                                                "Could not reach LibreTranslate at {}",
-                                                self.base_url
-                                            )
-                                        ),
-                                    );
-                                    None
-                                },
-                            ));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise("LibreTranslateError|RuntimeError|Exception", format!("{}", format!("Could not reach LibreTranslate at {}", self.base_url)));
+                                None
+                            }));
                             match __h_res_3 {
-                                Ok(__hr) => {
-                                    __try_ret_1 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_1 = __hr; }
+                                Err(__hp) => { __try_pend_2 = Some(__hp); }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -1070,20 +616,9 @@ impl LibreTranslateClient {
                 return __v;
             }
         }
-        let mut translated =
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                data.get("translatedText")
-            } else {
-                ()
-            };
+        let mut translated = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { data.get("translatedText") } else { () };
         if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
-            __xlate_raise(
-                "LibreTranslateError|RuntimeError|Exception",
-                format!(
-                    "{}",
-                    format!("LibreTranslate returned an invalid response: {}", data)
-                ),
-            );
+            __xlate_raise("LibreTranslateError|RuntimeError|Exception", format!("{}", format!("LibreTranslate returned an invalid response: {}", data)));
         }
         translated
     }
@@ -1092,11 +627,10 @@ impl LibreTranslateClient {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<bool> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/libretranslate.py:48:12)
-                    None
-                }));
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/libretranslate.py:48:12)
+                None
+            }));
             match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1108,19 +642,13 @@ impl LibreTranslateClient {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "aiohttp.ClientError|TimeoutError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<bool> {
-                                    return Some(false);
-                                    None
-                                },
-                            ));
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                return Some(false);
+                                None
+                            }));
                             match __h_res_7 {
-                                Ok(__hr) => {
-                                    __try_ret_5 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_5 = __hr; }
+                                Err(__hp) => { __try_pend_6 = Some(__hp); }
                             }
                         } else {
                             __try_pend_6 = Some(__payload);

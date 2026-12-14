@@ -18,11 +18,7 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -152,7 +148,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -173,7 +172,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -201,7 +203,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -212,7 +217,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -220,14 +229,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -242,14 +257,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -261,7 +281,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -300,8 +321,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -311,16 +338,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -331,10 +355,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -350,7 +380,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -372,7 +406,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -423,8 +459,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -432,7 +474,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -471,7 +515,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -483,7 +529,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -520,7 +569,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -567,31 +619,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -601,7 +634,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -634,24 +670,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -775,7 +825,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -839,25 +890,15 @@ fn __truediv(a: f64, b: f64) -> f64 {
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
+        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) {
-        q - 1
-    } else {
-        q
-    }
+    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
 }
 fn __pypow_f64(__a: f64, __b: f64) -> f64 {
     if __a == 0.0 && __b < 0.0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "0.0 cannot be raised to a negative power".to_string(),
-        );
+        __xlate_raise("ZeroDivisionError", "0.0 cannot be raised to a negative power".to_string());
     }
     __a.powf(__b)
 }
@@ -885,10 +926,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -897,29 +935,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -929,10 +955,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -942,9 +965,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -959,18 +981,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -998,115 +1012,32 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     }
     __chars[__i as usize].to_string()
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1132,17 +1063,11 @@ fn __xlate_fmt_f64(__v: f64) -> String {
 }
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
-    START
-        .get_or_init(std::time::Instant::now)
-        .elapsed()
-        .as_secs_f64()
+    START.get_or_init(std::time::Instant::now).elapsed().as_secs_f64()
 }
 fn __xlate_time_sleep(secs: f64) {
     if secs < 0.0 {
-        __xlate_raise(
-            "ValueError",
-            "sleep length must be non-negative".to_string(),
-        );
+        __xlate_raise("ValueError", "sleep length must be non-negative".to_string());
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
@@ -1166,11 +1091,7 @@ struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
 impl std::fmt::Debug for __XlateImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let im = self.0.borrow();
-        write!(
-            f,
-            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
-            im.mode, im.w, im.h, im.px
-        )
+        write!(f, "<PIL.Image.Image mode={} size={}x{} px={:?}>", im.mode, im.w, im.h, im.px)
     }
 }
 #[derive(Clone, Debug)]
@@ -1194,11 +1115,7 @@ fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
     if let Some(hex) = lower.strip_prefix('#') {
         if hex.len() == 6 {
             if let Ok(v) = u32::from_str_radix(hex, 16) {
-                return Some((
-                    ((v >> 16) & 255) as u8,
-                    ((v >> 8) & 255) as u8,
-                    (v & 255) as u8,
-                ));
+                return Some((((v >> 16) & 255) as u8, ((v >> 8) & 255) as u8, (v & 255) as u8));
             }
         }
         if hex.len() == 3 {
@@ -1242,9 +1159,7 @@ impl __XlatePilColor {
             __XlatePilColor::Name(name) => {
                 let (r, g, b) = match __pil_named_color(name) {
                     Some(c) => c,
-                    None => {
-                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
-                    }
+                    None => __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name)),
                 };
                 match mode {
                     "L" => vec![__pil_l_of(r, g, b)],
@@ -1258,13 +1173,7 @@ impl __XlatePilColor {
                 // value, clamped per channel by masking.
                 let bytes = (*v as u32).to_le_bytes();
                 match mode {
-                    "L" => vec![if *v > 255 {
-                        255
-                    } else if *v < 0 {
-                        0
-                    } else {
-                        *v as u8
-                    }],
+                    "L" => vec![if *v > 255 { 255 } else if *v < 0 { 0 } else { *v as u8 }],
                     _ => bytes[..ch].to_vec(),
                 }
             }
@@ -1275,10 +1184,7 @@ impl __XlatePilColor {
                     _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
                 };
                 if !ok {
-                    __xlate_raise(
-                        "TypeError",
-                        "color must be int or tuple of matching length".to_string(),
-                    );
+                    __xlate_raise("TypeError", "color must be int or tuple of matching length".to_string());
                 }
                 let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
                 if mode == "RGBA" && out.len() == 3 {
@@ -1304,26 +1210,22 @@ impl __XlateImage {
         for _ in 0..(w * h) {
             px.extend_from_slice(&px0);
         }
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateImageInner {
-                mode: mode.to_string(),
-                w,
-                h,
-                px,
-                format: None,
-            },
-        )))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
+            mode: mode.to_string(),
+            w,
+            h,
+            px,
+            format: None,
+        })))
     }
     fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateImageInner {
-                mode: mode.to_string(),
-                w,
-                h,
-                px,
-                format: None,
-            },
-        )))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
+            mode: mode.to_string(),
+            w,
+            h,
+            px,
+            format: None,
+        })))
     }
     fn mode(&self) -> String {
         self.0.borrow().mode.clone()
@@ -1405,10 +1307,7 @@ impl __XlateImage {
                 }
                 "RGB" => out.extend_from_slice(&[r, g, b]),
                 "RGBA" => out.extend_from_slice(&[r, g, b, a]),
-                _ => __xlate_raise(
-                    "ValueError",
-                    format!("conversion from {} to {} not supported", im.mode, mode),
-                ),
+                _ => __xlate_raise("ValueError", format!("conversion from {} to {} not supported", im.mode, mode)),
             }
         }
         __XlateImage::from_inner(mode, im.w, im.h, out)
@@ -1436,11 +1335,7 @@ impl __XlateImage {
         // source must already match, except L/RGB/RGBA promotion
         // through convert is pixel-identical for the proven modes).
         let dst_mode = self.mode();
-        let src_c = if src.mode() == dst_mode {
-            src.copy()
-        } else {
-            src.convert(&dst_mode)
-        };
+        let src_c = if src.mode() == dst_mode { src.copy() } else { src.convert(&dst_mode) };
         let (sw, sh) = src_c.size();
         if let Some(m) = mask {
             if m.size() != (sw, sh) {
@@ -1469,11 +1364,7 @@ impl __XlateImage {
                     Some((mw, _mh, mpx, mch)) => {
                         // Mask value: L band, or alpha band of LA/RGBA.
                         let mi = ((sy * mw + sx) as usize) * mch;
-                        let mv = if *mch == 1 {
-                            mpx[mi]
-                        } else {
-                            mpx[mi + mch - 1]
-                        } as u32;
+                        let mv = if *mch == 1 { mpx[mi] } else { mpx[mi + mch - 1] } as u32;
                         for c in 0..ch {
                             let s = src_px[si + c] as u32;
                             let d = im.px[di + c] as u32;
@@ -1582,11 +1473,7 @@ impl __XlateImage {
             for &byte in data {
                 crc ^= byte as u32;
                 for _ in 0..8 {
-                    crc = if crc & 1 != 0 {
-                        (crc >> 1) ^ 0xedb88320
-                    } else {
-                        crc >> 1
-                    };
+                    crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb88320 } else { crc >> 1 };
                 }
             }
             !crc
@@ -1634,10 +1521,7 @@ fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
         __xlate_raise("ValueError", "band count does not match mode".to_string());
     }
     let (w, h) = bands[0].size();
-    let band_px: Vec<Vec<u8>> = bands
-        .iter()
-        .map(|b| b.convert("L").0.borrow().px.clone())
-        .collect();
+    let band_px: Vec<Vec<u8>> = bands.iter().map(|b| b.convert("L").0.borrow().px.clone()).collect();
     let mut px = vec![0u8; (w * h) as usize * ch];
     for n in 0..(w * h) as usize {
         for c in 0..ch {
@@ -1651,12 +1535,7 @@ fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
     if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
         __xlate_raise("ValueError", "images do not match".to_string());
     }
-    let px: Vec<u8> = ai
-        .px
-        .iter()
-        .zip(bi.px.iter())
-        .map(|(&x, &y)| x.abs_diff(y))
-        .collect();
+    let px: Vec<u8> = ai.px.iter().zip(bi.px.iter()).map(|(&x, &y)| x.abs_diff(y)).collect();
     __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
 }
 fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
@@ -1703,27 +1582,12 @@ impl __XlateImageDraw {
         let i = ((y * im.w + x) as usize) * ch;
         im.px[i..i + ch].copy_from_slice(color);
     }
-    fn rectangle(
-        &self,
-        x0: i64,
-        y0: i64,
-        x1: i64,
-        y1: i64,
-        fill: Option<__XlatePilColor>,
-        outline: Option<__XlatePilColor>,
-        width: i64,
-    ) {
+    fn rectangle(&self, x0: i64, y0: i64, x1: i64, y1: i64, fill: Option<__XlatePilColor>, outline: Option<__XlatePilColor>, width: i64) {
         if x1 < x0 {
-            __xlate_raise(
-                "ValueError",
-                "x1 must be greater than or equal to x0".to_string(),
-            );
+            __xlate_raise("ValueError", "x1 must be greater than or equal to x0".to_string());
         }
         if y1 < y0 {
-            __xlate_raise(
-                "ValueError",
-                "y1 must be greater than or equal to y0".to_string(),
-            );
+            __xlate_raise("ValueError", "y1 must be greater than or equal to y0".to_string());
         }
         let mode = self.img.mode();
         if let Some(f) = &fill {
@@ -1790,156 +1654,89 @@ impl __XlateImageDraw {
 }
 
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
+struct __XlateStringIO { buf: Vec<char>, pos: usize }
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
+    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
+        if chars.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
         for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
+    fn getvalue(&self) -> String { self.buf.iter().collect() }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if self.pos >= self.buf.len() { return String::new(); }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
+struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
+    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
+        if b.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
         for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
+    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if self.pos >= self.buf.len() { return Vec::new(); }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
@@ -2114,11 +1911,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -2138,12 +1931,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -2163,12 +1955,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -2223,10 +2014,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -2264,10 +2052,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -2292,9 +2077,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -2347,7 +2130,8 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated)
+                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -2447,9 +2231,7 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re
-            .replace_all(__text, __translated.as_str())
-            .into_owned()
+        self.re.replace_all(__text, __translated.as_str()).into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -2479,10 +2261,7 @@ fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
 }
 fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
     if __b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
+        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
     }
     let __q = __floordiv(__a, __b);
     (__q, __a - __q * __b)
@@ -2493,19 +2272,12 @@ fn __xlate_ord(__s: &str) -> i64 {
         (Some(__c), None) => __c as i64,
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "ord() expected a character, but string of length {} found",
-                __s.chars().count()
-            ),
+            format!("ord() expected a character, but string of length {} found", __s.chars().count()),
         ),
     }
 }
 fn __xlate_chr(__n: i64) -> String {
-    match if (0..0x110000).contains(&__n) {
-        char::from_u32(__n as u32)
-    } else {
-        None
-    } {
+    match if (0..0x110000).contains(&__n) { char::from_u32(__n as u32) } else { None } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
     }
@@ -2527,6 +2299,12 @@ pub use crate::core::general::exp::levelup::_levelup_pick_font;
 pub use crate::core::general::exp::levelup::_levelup_safe_name;
 // UNIMPLEMENTED: project import `exp.levelup` has unresolved symbol(s): _levelup_font (core/general/miq/miq.py:9:0)
 
+pub const MIQ_W: i64 = 1200;
+pub const MIQ_H: i64 = 630;
+
+pub const MIQ_NEW_W: i64 = 1200;
+pub const MIQ_NEW_H: i64 = 675;
+
 pub const MIQ_MAX_CHARS: i64 = 400;
 
 pub const MIQ_COOLDOWN: f64 = 3.0;
@@ -2539,301 +2317,17 @@ pub const MIQ_LINE_MAX_IMAGES: i64 = 2;
 
 pub fn __data_MIQ_FORMATS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        serde_json::Value::Object(
-            vec![
-                (
-                    ("random").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ランダム").to_string()),
-                            serde_json::to_value(&(DICE)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("quote").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("引用 (従来)").to_string()),
-                            serde_json::Value::String(("🖼️").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("manga").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("漫画風").to_string()),
-                            serde_json::Value::String(("💥").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("music").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("音楽再生風").to_string()),
-                            serde_json::to_value(&(MUSIC)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("line").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("LINE風").to_string()),
-                            serde_json::Value::String(("💬").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("news").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ニュース速報風").to_string()),
-                            serde_json::Value::String(("📺").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("xpost").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("X投稿風").to_string()),
-                            serde_json::Value::String(("🐦").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("rpg").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("RPG風").to_string()),
-                            serde_json::to_value(&(GAME)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("blueprint").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("設計図風").to_string()),
-                            serde_json::Value::String(("📐").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("pixel").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("レトロゲーム風").to_string()),
-                            serde_json::Value::String(("👾").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("card").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("トレカ風").to_string()),
-                            serde_json::Value::String(("🎴").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("neon").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ネオン風").to_string()),
-                            serde_json::Value::String(("🌃").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("dark").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ダーク風").to_string()),
-                            serde_json::Value::String(("🎬").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("pop").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ポップ風").to_string()),
-                            serde_json::Value::String(("💛").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("pastel").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("パステル風").to_string()),
-                            serde_json::Value::String(("🌸").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("ticket").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("チケット風").to_string()),
-                            serde_json::to_value(&(AGO_TICKET)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("note").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ノート風").to_string()),
-                            serde_json::Value::String(("📓").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("pair").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ペアハート風").to_string()),
-                            serde_json::Value::String(("💞").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("versus").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("VS対決風").to_string()),
-                            serde_json::Value::String(("⚔️").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("luxury").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("ゴールド縦書き風").to_string()),
-                            serde_json::Value::String(("👑").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("tate").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("和風縦書き風").to_string()),
-                            serde_json::Value::String(("🎋").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("novel").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("小説風").to_string()),
-                            serde_json::to_value(&(BOOK)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("glass").to_string(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("グラスカード風").to_string()),
-                            serde_json::Value::String(("💠").to_string()),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    })
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("random").to_string(), serde_json::to_value(&((serde_json::Value::String(("ランダム").to_string()), serde_json::to_value(&(DICE)).unwrap()))).unwrap()), (("quote").to_string(), serde_json::to_value(&((serde_json::Value::String(("引用 (従来)").to_string()), serde_json::Value::String(("🖼️").to_string())))).unwrap()), (("manga").to_string(), serde_json::to_value(&((serde_json::Value::String(("漫画風").to_string()), serde_json::Value::String(("💥").to_string())))).unwrap()), (("music").to_string(), serde_json::to_value(&((serde_json::Value::String(("音楽再生風").to_string()), serde_json::to_value(&(MUSIC)).unwrap()))).unwrap()), (("line").to_string(), serde_json::to_value(&((serde_json::Value::String(("LINE風").to_string()), serde_json::Value::String(("💬").to_string())))).unwrap()), (("news").to_string(), serde_json::to_value(&((serde_json::Value::String(("ニュース速報風").to_string()), serde_json::Value::String(("📺").to_string())))).unwrap()), (("xpost").to_string(), serde_json::to_value(&((serde_json::Value::String(("X投稿風").to_string()), serde_json::Value::String(("🐦").to_string())))).unwrap()), (("rpg").to_string(), serde_json::to_value(&((serde_json::Value::String(("RPG風").to_string()), serde_json::to_value(&(GAME)).unwrap()))).unwrap()), (("blueprint").to_string(), serde_json::to_value(&((serde_json::Value::String(("設計図風").to_string()), serde_json::Value::String(("📐").to_string())))).unwrap()), (("pixel").to_string(), serde_json::to_value(&((serde_json::Value::String(("レトロゲーム風").to_string()), serde_json::Value::String(("👾").to_string())))).unwrap()), (("card").to_string(), serde_json::to_value(&((serde_json::Value::String(("トレカ風").to_string()), serde_json::Value::String(("🎴").to_string())))).unwrap()), (("neon").to_string(), serde_json::to_value(&((serde_json::Value::String(("ネオン風").to_string()), serde_json::Value::String(("🌃").to_string())))).unwrap()), (("dark").to_string(), serde_json::to_value(&((serde_json::Value::String(("ダーク風").to_string()), serde_json::Value::String(("🎬").to_string())))).unwrap()), (("pop").to_string(), serde_json::to_value(&((serde_json::Value::String(("ポップ風").to_string()), serde_json::Value::String(("💛").to_string())))).unwrap()), (("pastel").to_string(), serde_json::to_value(&((serde_json::Value::String(("パステル風").to_string()), serde_json::Value::String(("🌸").to_string())))).unwrap()), (("ticket").to_string(), serde_json::to_value(&((serde_json::Value::String(("チケット風").to_string()), serde_json::to_value(&(AGO_TICKET)).unwrap()))).unwrap()), (("note").to_string(), serde_json::to_value(&((serde_json::Value::String(("ノート風").to_string()), serde_json::Value::String(("📓").to_string())))).unwrap()), (("pair").to_string(), serde_json::to_value(&((serde_json::Value::String(("ペアハート風").to_string()), serde_json::Value::String(("💞").to_string())))).unwrap()), (("versus").to_string(), serde_json::to_value(&((serde_json::Value::String(("VS対決風").to_string()), serde_json::Value::String(("⚔️").to_string())))).unwrap()), (("luxury").to_string(), serde_json::to_value(&((serde_json::Value::String(("ゴールド縦書き風").to_string()), serde_json::Value::String(("👑").to_string())))).unwrap()), (("tate").to_string(), serde_json::to_value(&((serde_json::Value::String(("和風縦書き風").to_string()), serde_json::Value::String(("🎋").to_string())))).unwrap()), (("novel").to_string(), serde_json::to_value(&((serde_json::Value::String(("小説風").to_string()), serde_json::to_value(&(BOOK)).unwrap()))).unwrap()), (("glass").to_string(), serde_json::to_value(&((serde_json::Value::String(("グラスカード風").to_string()), serde_json::Value::String(("💠").to_string())))).unwrap())].into_iter().collect()))
 }
 
-pub const MIQ_RANDOM_POOL: (
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-    &str,
-) = (
-    "quote",
-    "manga",
-    "music",
-    "news",
-    "xpost",
-    "rpg",
-    "blueprint",
-    "pixel",
-    "card",
-    "neon",
-    "dark",
-    "pop",
-    "pastel",
-    "ticket",
-    "note",
-    "luxury",
-    "tate",
-    "novel",
-    "glass",
-);
+pub const MIQ_RANDOM_POOL: (&str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str) = ("quote", "manga", "music", "news", "xpost", "rpg", "blueprint", "pixel", "card", "neon", "dark", "pop", "pastel", "ticket", "note", "luxury", "tate", "novel", "glass");
 
 pub fn miq_resolve_format(prefs_or_format: &Value) -> String {
-    let mut fmt = (if (prefs_or_format.is_object()) {
-        __get(&prefs_or_format, "format")
-    } else {
-        prefs_or_format
-    })
-    .clone();
+    let mut fmt = (if (prefs_or_format.is_object()) { __get(&prefs_or_format, "format") } else { prefs_or_format }).clone();
     if __xlate_value_compare("==", &fmt, &serde_json::to_value(&("random")).unwrap()) {
         return random.choice(MIQ_RANDOM_POOL);
     }
-    if (__xlate_value_compare("in", &fmt, &__data_MIQ_FORMATS())
-        && __xlate_value_compare("!=", &fmt, &serde_json::to_value(&("random")).unwrap()))
-    {
+    if (__xlate_value_compare("in", &fmt, &__data_MIQ_FORMATS()) && __xlate_value_compare("!=", &fmt, &serde_json::to_value(&("random")).unwrap())) {
         return __str_of(&(fmt));
     }
     "quote".to_string()
@@ -2849,45 +2343,18 @@ pub fn __data__MIQ_ASSET_FONTS() -> &'static PathBuf {
 }
 
 pub fn _miq_af(name: String) -> String {
-    __data__MIQ_ASSET_FONTS()
-        .join(&name)
-        .to_string_lossy()
-        .into_owned()
+    __data__MIQ_ASSET_FONTS().join(&name).to_string_lossy().into_owned()
 }
 
 pub fn __data__MIQ_REPO_FONT() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        _MIQ_REPO_ROOT
-            .join("font.ttf")
-            .to_string_lossy()
-            .into_owned()
-    })
+    DATA.get_or_init(|| _MIQ_REPO_ROOT.join("font.ttf").to_string_lossy().into_owned())
 }
 
-pub const MIQ_THEMES: &[(&str, (&str, &str, (i64, i64, i64), (i64, i64, i64)))] = &[
-    (
-        "bw",
-        ("Black/White (default)", "🖤", (0, 0, 0), (255, 255, 255)),
-    ),
-    ("wb", ("White/Black", "🤍", (255, 255, 255), (0, 0, 0))),
-    ("navy", ("Navy/Ice", "💙", (9, 16, 38), (214, 232, 255))),
-    ("rose", ("Wine/Rose", "❤️", (46, 8, 20), (255, 224, 232))),
-    (
-        "forest",
-        ("Forest/Mint", "💚", (8, 30, 22), (212, 255, 232)),
-    ),
-    (
-        "sepia",
-        ("Paper/Brown", "🤎", (244, 235, 214), (62, 42, 22)),
-    ),
-];
+pub const MIQ_THEMES: &[(&str, (&str, &str, (i64, i64, i64), (i64, i64, i64)))] = &[("bw", ("Black/White (default)", "🖤", (0, 0, 0), (255, 255, 255))), ("wb", ("White/Black", "🤍", (255, 255, 255), (0, 0, 0))), ("navy", ("Navy/Ice", "💙", (9, 16, 38), (214, 232, 255))), ("rose", ("Wine/Rose", "❤️", (46, 8, 20), (255, 224, 232))), ("forest", ("Forest/Mint", "💚", (8, 30, 22), (212, 255, 232))), ("sepia", ("Paper/Brown", "🤎", (244, 235, 214), (62, 42, 22)))];
 
-pub fn __global__MIQ_FONTS_CACHE(
-) -> &'static std::sync::Mutex<Option<Vec<(String, String, Option<String>)>>> {
-    static DATA: std::sync::OnceLock<
-        std::sync::Mutex<Option<Vec<(String, String, Option<String>)>>>,
-    > = std::sync::OnceLock::new();
+pub fn __global__MIQ_FONTS_CACHE() -> &'static std::sync::Mutex<Option<Vec<(String, String, Option<String>)>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Vec<(String, String, Option<String>)>>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -2898,11 +2365,10 @@ pub fn _font_covers_japanese(path: String) -> bool {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<bool> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                // UNIMPLEMENTED: import `fontTools.ttLib` has no Rust mapping (core/general/miq/miq.py:162:8)
-                None
-            }));
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+            // UNIMPLEMENTED: import `fontTools.ttLib` has no Rust mapping (core/general/miq/miq.py:162:8)
+            None
+        }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -2914,19 +2380,13 @@ pub fn _font_covers_japanese(path: String) -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<bool> {
-                                return Some(true);
-                                None
-                            },
-                        ));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                            return Some(true);
+                            None
+                        }));
                         match __h_res_3 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_1 = __hr; }
+                            Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -2947,17 +2407,11 @@ pub fn _font_covers_japanese(path: String) -> bool {
         __xlate_install_exc_hook();
         let mut __try_ret_5: Option<bool> = None;
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope (core/general/miq/miq.py:166:8)
-                return Some(
-                    _MIQ_JP_PROBE
-                        .chars()
-                        .map(|__c| __c.to_string())
-                        .all(|ch| cmap.contains(&__xlate_ord(&(*ch)))),
-                );
-                None
-            }));
+        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope (core/general/miq/miq.py:166:8)
+            return Some(_MIQ_JP_PROBE.chars().map(|__c| __c.to_string()).all(|ch| cmap.contains(&__xlate_ord(&(*ch)))));
+            None
+        }));
         match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -2969,19 +2423,13 @@ pub fn _font_covers_japanese(path: String) -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<bool> {
-                                return Some(false);
-                                None
-                            },
-                        ));
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                            return Some(false);
+                            None
+                        }));
                         match __h_res_7 {
-                            Ok(__hr) => {
-                                __try_ret_5 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_5 = __hr; }
+                            Err(__hp) => { __try_pend_6 = Some(__hp); }
                         }
                     } else {
                         __try_pend_6 = Some(__payload);
@@ -3007,48 +2455,8 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         return Vec::<(String, String, String)>::new();
     }
     let mut discovered: Vec<(String, String, String)> = Vec::<(String, String, String)>::new();
-    for entry in {
-        let __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS())
-            .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
-            .filter_map(|__e| __e.ok().map(|__e| __e.path()))
-            .collect::<Vec<std::path::PathBuf>>()
-            .clone();
-        let __rev = false;
-        let __kf = |__xlate_elem: PathBuf| {
-            let p = __xlate_elem;
-            p.file_name()
-                .map(|__s| __s.to_string_lossy().into_owned())
-                .unwrap_or_default()
-                .to_lowercase()
-        };
-        let mut __d: Vec<_> = __v
-            .into_iter()
-            .map(|__x| (__kf(__x.clone()), __x))
-            .collect();
-        __d.sort_by(|__a, __b| {
-            let __o = __a
-                .0
-                .partial_cmp(&__b.0)
-                .unwrap_or(std::cmp::Ordering::Equal);
-            if __rev {
-                __o.reverse()
-            } else {
-                __o
-            }
-        });
-        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
-    } {
-        if (!(entry.is_file())
-            || !{
-                let __in_lhs = entry
-                    .extension()
-                    .map(|__s| format!(".{}", __s.to_string_lossy()))
-                    .unwrap_or_default()
-                    .to_lowercase();
-                let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string());
-                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
-            })
-        {
+    for entry in { let __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().clone(); let __rev = false; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() } {
+        if (!(entry.is_file()) || !{ let __in_lhs = entry.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default().to_lowercase(); let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }) {
             continue;
         }
         let mut path = entry.to_string_lossy().into_owned();
@@ -3057,12 +2465,10 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
             let mut __try_ret_10: Option<Vec<(String, String, String)>> = None;
             let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
             let mut __try_jump_8: u8 = 0;
-            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<Vec<(String, String, String)>> {
-                    todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                    None
-                },
-            ));
+            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<(String, String, String)>> {
+                todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                None
+            }));
             match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3074,29 +2480,14 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_12 =
-                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                    || -> Option<Vec<(String, String, String)>> {
-                                        crate::core::general::common::__data_logger().debug(
-                                            &format!(
-                                                "{}",
-                                                "MIQ: フォント探索中の読み込みに失敗しました"
-                                            ),
-                                        );
-                                        {
-                                            __try_jump_8 = 2;
-                                            return None;
-                                        }
-                                        None
-                                    },
-                                ));
+                            let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<(String, String, String)>> {
+                                crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: フォント探索中の読み込みに失敗しました"));
+                                { __try_jump_8 = 2; return None; }
+                                None
+                            }));
                             match __h_res_12 {
-                                Ok(__hr) => {
-                                    __try_ret_10 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_11 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_10 = __hr; }
+                                Err(__hp) => { __try_pend_11 = Some(__hp); }
                             }
                         } else {
                             __try_pend_11 = Some(__payload);
@@ -3112,61 +2503,23 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
             if let Some(__v) = __try_ret_10 {
                 return __v;
             }
-            if __try_jump_8 == 1 {
-                break;
-            } else if __try_jump_8 == 2 {
-                continue;
-            }
+            if __try_jump_8 == 1 { break; } else if __try_jump_8 == 2 { continue; }
         }
         if !(_font_covers_japanese(path)) {
             continue;
         }
-        let mut key = {
-            let __v = ({
-                let __chars = "_";
-                __XlatePattern::new(&"[^a-z0-9]+")
-                    .sub(
-                        &"_",
-                        &entry
-                            .file_stem()
-                            .map(|__s| __s.to_string_lossy().into_owned())
-                            .unwrap_or_default()
-                            .to_lowercase(),
-                    )
-                    .trim_matches(|__c: char| __chars.contains(__c))
-                    .to_string()
-            })
-            .clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                "asset".to_string()
-            }
-        };
-        discovered.push((
-            key,
-            entry
-                .file_stem()
-                .map(|__s| __s.to_string_lossy().into_owned())
-                .unwrap_or_default(),
-            path,
-        ));
+        let mut key = { let __v = ({ let __chars = "_"; __XlatePattern::new(&"[^a-z0-9]+").sub(&"_", &entry.file_stem().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase()).trim_matches(|__c: char| __chars.contains(__c)).to_string() }).clone(); if !(__v).is_empty() { __v } else { "asset".to_string() } };
+        discovered.push((key, entry.file_stem().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), path));
     }
     discovered
 }
 
 pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
-    if __global__MIQ_FONTS_CACHE()
-        .lock()
-        .unwrap()
-        .clone()
-        .is_some()
-    {
+    if __global__MIQ_FONTS_CACHE().lock().unwrap().clone().is_some() {
         return (__global__MIQ_FONTS_CACHE().lock().unwrap().clone()).unwrap();
     }
     // PIL import (subset mapped)
-    let mut found: Vec<(String, String, Option<String>)> =
-        Vec::<(String, String, Option<String>)>::new();
+    let mut found: Vec<(String, String, Option<String>)> = Vec::<(String, String, Option<String>)>::new();
     for (key, label, paths) in _MIQ_FONT_DEFS {
         for path in paths {
             if (!(path) || !(std::path::Path::new(&path).exists())) {
@@ -3177,12 +2530,10 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                 let mut __try_ret_15: Option<Vec<(String, String, Option<String>)>> = None;
                 let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_13: u8 = 0;
-                let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                    || -> Option<Vec<(String, String, Option<String>)>> {
-                        todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                        None
-                    },
-                ));
+                let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<(String, String, Option<String>)>> {
+                    todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                    None
+                }));
                 match __try_res_14 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -3194,29 +2545,14 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_17 =
-                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                        || -> Option<Vec<(String, String, Option<String>)>> {
-                                            crate::core::general::common::__data_logger().debug(
-                                                &format!(
-                                                    "{}",
-                                                    "MIQ: フォント候補の読み込みに失敗しました"
-                                                ),
-                                            );
-                                            {
-                                                __try_jump_13 = 2;
-                                                return None;
-                                            }
-                                            None
-                                        },
-                                    ));
+                                let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<(String, String, Option<String>)>> {
+                                    crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: フォント候補の読み込みに失敗しました"));
+                                    { __try_jump_13 = 2; return None; }
+                                    None
+                                }));
                                 match __h_res_17 {
-                                    Ok(__hr) => {
-                                        __try_ret_15 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_16 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_15 = __hr; }
+                                    Err(__hp) => { __try_pend_16 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_16 = Some(__payload);
@@ -3232,11 +2568,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                 if let Some(__v) = __try_ret_15 {
                     return __v;
                 }
-                if __try_jump_13 == 1 {
-                    break;
-                } else if __try_jump_13 == 2 {
-                    continue;
-                }
+                if __try_jump_13 == 1 { break; } else if __try_jump_13 == 2 { continue; }
             }
             if !(_font_covers_japanese(path)) {
                 continue;
@@ -3245,71 +2577,30 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
             break;
         }
     }
-    let mut _seen_paths = found
-        .iter()
-        .filter_map(|__comp_item| {
-            let (_k, _l, path) = __comp_item.clone();
-            if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                Some(path)
-            } else {
-                None
-            }
-        })
-        .collect::<std::collections::HashSet<_>>();
-    let mut _seen_keys = found
-        .iter()
-        .filter_map(|__comp_item| {
-            let (key, _l, _p) = __comp_item.clone();
-            Some(key)
-        })
-        .collect::<std::collections::HashSet<_>>();
+    let mut _seen_paths = found.iter().filter_map(|__comp_item| { let (_k, _l, path) = __comp_item.clone(); if (path).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(path) } else { None } }).collect::<std::collections::HashSet<_>>();
+    let mut _seen_keys = found.iter().filter_map(|__comp_item| { let (key, _l, _p) = __comp_item.clone(); Some(key) }).collect::<std::collections::HashSet<_>>();
     for (key, label, path) in _miq_discover_asset_fonts() {
         if (_seen_paths.contains(&path) || _seen_keys.contains(&key)) {
             continue;
         }
-        found.push({
-            let __t = ((key, label, path));
-            (__t.0, __t.1, Some(__t.2))
-        });
-        {
-            _seen_paths.insert(Some(path));
-        };
-        {
-            _seen_keys.insert(key);
-        };
+        found.push({ let __t = ((key, label, path)); (__t.0, __t.1, Some(__t.2)) });
+        { _seen_paths.insert(Some(path)); };
+        { _seen_keys.insert(key); };
     }
     if !(!(found).is_empty()) {
         let mut repo = __data__MIQ_REPO_FONT();
-        if __truthy(
-            &({
-                let __v = (repo).clone();
-                if !(__v).is_empty() {
-                    serde_json::to_value(&(std::path::Path::new(&repo).exists())).unwrap()
-                } else {
-                    serde_json::to_value(&(__v)).unwrap()
-                }
-            }),
-        ) {
+        if __truthy(&({ let __v = (repo).clone(); if !(__v).is_empty() { serde_json::to_value(&(std::path::Path::new(&repo).exists())).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_19: Option<Vec<(String, String, Option<String>)>> = None;
                 let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                    || -> Option<Vec<(String, String, Option<String>)>> {
-                        todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                        if _font_covers_japanese(repo) {
-                            found.push({
-                                let __t = ((
-                                    "hachi".to_string(),
-                                    ("Hachi Maru Pop (リポジトリ同梱)").to_string(),
-                                    repo,
-                                ));
-                                (__t.0, __t.1, Some(__t.2))
-                            });
-                        }
-                        None
-                    },
-                ));
+                let __try_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<(String, String, Option<String>)>> {
+                    todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+                    if _font_covers_japanese(repo) {
+                        found.push({ let __t = (("hachi".to_string(), ("Hachi Maru Pop (リポジトリ同梱)").to_string(), repo)); (__t.0, __t.1, Some(__t.2)) });
+                    }
+                    None
+                }));
                 match __try_res_18 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -3321,25 +2612,13 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_21 =
-                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                        || -> Option<Vec<(String, String, Option<String>)>> {
-                                            crate::core::general::common::__data_logger().debug(
-                                                &format!(
-                                                    "{}",
-                                                    "MIQ: フォント情報の読み込みに失敗しました"
-                                                ),
-                                            );
-                                            None
-                                        },
-                                    ));
+                                let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<(String, String, Option<String>)>> {
+                                    crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: フォント情報の読み込みに失敗しました"));
+                                    None
+                                }));
                                 match __h_res_21 {
-                                    Ok(__hr) => {
-                                        __try_ret_19 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_20 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_19 = __hr; }
+                                    Err(__hp) => { __try_pend_20 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_20 = Some(__payload);
@@ -3359,11 +2638,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         }
     }
     if !(!(found).is_empty()) {
-        found.push((
-            "default".to_string(),
-            "Default".to_string(),
-            (_levelup_pick_font()).0,
-        ));
+        found.push(("default".to_string(), "Default".to_string(), (_levelup_pick_font()).0));
     }
     *__global__MIQ_FONTS_CACHE().lock().unwrap() = Some(found);
     found
@@ -3373,32 +2648,18 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
 
 pub const _MIQ_EMOJI_SIZE: i64 = 109;
 
-pub const _MIQ_EMOJI_PATHS: (&str, &str, &str, &str) = (
-    "assets/fonts/NotoColorEmoji.ttf",
-    "assets/fonts/emoji.ttf",
-    "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
-    "/usr/share/fonts/truetype/noto/NotoColorEmoji-Regular.ttf",
-);
+pub const _MIQ_EMOJI_PATHS: (&str, &str, &str, &str) = ("assets/fonts/NotoColorEmoji.ttf", "assets/fonts/emoji.ttf", "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", "/usr/share/fonts/truetype/noto/NotoColorEmoji-Regular.ttf");
 
-pub const _MIQ_SYMBOL_PATHS: (&str, &str, &str, &str) = (
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSansSymbols-Regular.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-);
+pub const _MIQ_SYMBOL_PATHS: (&str, &str, &str, &str) = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/noto/NotoSansSymbols-Regular.ttf", "/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf");
 
 pub fn __global__MIQ_FONT_CMAP_CACHE() -> &'static std::sync::Mutex<Value> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect()))
-    })
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
 }
 
 pub fn __global__MIQ_FONT_OBJ_CACHE() -> &'static std::sync::Mutex<Value> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect()))
-    })
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
 }
 
 pub fn __global__MIQ_EMOJI_PATH_CACHE() -> &'static std::sync::Mutex<()> {
@@ -3407,72 +2668,34 @@ pub fn __global__MIQ_EMOJI_PATH_CACHE() -> &'static std::sync::Mutex<()> {
 }
 
 pub fn _miq_emoji_font_path() -> Option<String> {
-    if __global__MIQ_EMOJI_PATH_CACHE()
-        .lock()
-        .unwrap()
-        .clone()
-        .is_some()
-    {
-        return {
-            let _ = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone());
-            None
-        };
+    if __global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone().is_some() {
+        return { let _ = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()); None };
     }
     *__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = "";
     let mut root = _MIQ_REPO_ROOT;
-    for cand in {
-        let __t = (_MIQ_EMOJI_PATHS);
-        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
-    } {
-        let mut p = if !(cand.starts_with(&"/")) {
-            root.join(cand).to_string_lossy().into_owned()
-        } else {
-            cand.to_string()
-        };
+    for cand in { let __t = (_MIQ_EMOJI_PATHS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
+        let mut p = if !(cand.starts_with(&"/")) { root.join(cand).to_string_lossy().into_owned() } else { cand.to_string() };
         if std::path::Path::new(&p).exists() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_MIQ_EMOJI_PATH_CACHE) escape into enclosing scope (core/general/miq/miq.py:304:12)
         }
     }
-    {
-        let _ = ({
-            let __v = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone();
-            if {
-                let _ = (__v);
-                false
-            } {
-                __v
-            } else {
-                ()
-            }
-        });
-        None
-    }
+    { let _ = ({ let __v = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } }); None }
 }
 
 pub fn _miq_font_cmap(path: String) -> Option<Value> {
-    if __xlate_value_compare(
-        "in",
-        &serde_json::to_value(&(path)).unwrap(),
-        &__global__MIQ_FONT_CMAP_CACHE().lock().unwrap().clone(),
-    ) {
-        return Some(
-            (__global__MIQ_FONT_CMAP_CACHE().lock().unwrap().clone())
-                .get(path.as_str())
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", path.as_str())))
-                .clone(),
-        );
+    if __xlate_value_compare("in", &serde_json::to_value(&(path)).unwrap(), &__global__MIQ_FONT_CMAP_CACHE().lock().unwrap().clone()) {
+        return Some((__global__MIQ_FONT_CMAP_CACHE().lock().unwrap().clone()).get(path.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", path.as_str()))).clone());
     }
     let mut cmap = ();
     {
         __xlate_install_exc_hook();
         let mut __try_ret_24: Option<Option<Value>> = None;
         let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_23 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                // UNIMPLEMENTED: import `fontTools.ttLib` has no Rust mapping (core/general/miq/miq.py:321:8)
-                cmap = TTFont(path).getBestCmap();
-                None
-            }));
+        let __try_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+            // UNIMPLEMENTED: import `fontTools.ttLib` has no Rust mapping (core/general/miq/miq.py:321:8)
+            cmap = TTFont(path).getBestCmap();
+            None
+        }));
         match __try_res_23 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3484,23 +2707,14 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<Value>> {
-                                crate::core::general::common::__data_logger().debug(&format!(
-                                    "{}",
-                                    "MIQ: フォントの cmap 取得に失敗しました"
-                                ));
-                                cmap = ();
-                                None
-                            },
-                        ));
+                        let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                            crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: フォントの cmap 取得に失敗しました"));
+                            cmap = ();
+                            None
+                        }));
                         match __h_res_26 {
-                            Ok(__hr) => {
-                                __try_ret_24 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_25 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_24 = __hr; }
+                            Err(__hp) => { __try_pend_25 = Some(__hp); }
                         }
                     } else {
                         __try_pend_25 = Some(__payload);
@@ -3517,26 +2731,8 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
             return __v;
         }
     }
-    {
-        let __k = path;
-        let __v = serde_json::to_value(&(cmap)).unwrap();
-        if let Some(__m) = __global__MIQ_FONT_CMAP_CACHE()
-            .lock()
-            .unwrap()
-            .as_object_mut()
-        {
-            __m.insert(__k.to_string(), __v);
-        } else {
-            __xlate_raise(
-                "TypeError",
-                "object does not support item assignment".to_string(),
-            );
-        }
-    }
-    {
-        let _ = (cmap);
-        None
-    }
+    { let __k = path; let __v = serde_json::to_value(&(cmap)).unwrap(); if let Some(__m) = __global__MIQ_FONT_CMAP_CACHE().lock().unwrap().as_object_mut() { __m.insert(__k.to_string(), __v); } else { __xlate_raise("TypeError", "object does not support item assignment".to_string()); } }
+    { let _ = (cmap); None }
 }
 
 pub fn _miq_font_has_char(path: String, ch: String) -> bool {
@@ -3544,11 +2740,7 @@ pub fn _miq_font_has_char(path: String, ch: String) -> bool {
     if cmap.is_none() {
         return true;
     }
-    __xlate_value_compare(
-        "in",
-        &serde_json::to_value(&(__xlate_ord(&ch))).unwrap(),
-        &cmap.clone().unwrap(),
-    )
+    __xlate_value_compare("in", &serde_json::to_value(&(__xlate_ord(&ch))).unwrap(), &cmap.clone().unwrap())
 }
 
 pub fn _miq_split_units(text: String) -> Vec<String> {
@@ -3560,24 +2752,13 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
         i += 1;
         while i < n {
             let mut o = __xlate_ord(&__xlate_str_index(&text, i as i64));
-            if ({
-                let __in_lhs = o;
-                let __in_t = (65039, 65038);
-                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
-            } || {
-                let __cmp_27 = o;
-                (127995 <= __cmp_27) && (__cmp_27 <= 127999)
-            }) {
+            if ({ let __in_lhs = o; let __in_t = (65039, 65038); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || { let __cmp_27 = o; (127995 <= __cmp_27) && (__cmp_27 <= 127999) }) {
                 unit.push_str(&__xlate_str_index(&text, i as i64));
                 i += 1;
                 continue;
             }
             if (o == 8205 && i + 1 < n) {
-                unit.push_str(&format!(
-                    "{}{}",
-                    __xlate_str_index(&text, i as i64),
-                    __xlate_str_index(&text, i + 1 as i64)
-                ));
+                unit.push_str(&format!("{}{}", __xlate_str_index(&text, i as i64), __xlate_str_index(&text, i + 1 as i64)));
                 i += 2;
                 continue;
             }
@@ -3594,25 +2775,7 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
 }
 
 pub fn _miq_unit_bases(unit: String) -> String {
-    (unit
-        .chars()
-        .map(|__c| __c.to_string())
-        .filter(|ch| {
-            (!{
-                let __in_lhs = __xlate_ord(&ch);
-                let __in_t = (65039, 65038, 8205, 8419);
-                __in_t.0 == __in_lhs
-                    || __in_t.1 == __in_lhs
-                    || __in_t.2 == __in_lhs
-                    || __in_t.3 == __in_lhs
-            } && !({
-                let __cmp_28 = __xlate_ord(&ch);
-                (127995 <= __cmp_28) && (__cmp_28 <= 127999)
-            }))
-        })
-        .map(|ch| ch))
-    .collect::<Vec<_>>()
-    .join("")
+    (unit.chars().map(|__c| __c.to_string()).filter(|ch| (!{ let __in_lhs = __xlate_ord(&ch); let __in_t = (65039, 65038, 8205, 8419); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs } && !({ let __cmp_28 = __xlate_ord(&ch); (127995 <= __cmp_28) && (__cmp_28 <= 127999) }))).map(|ch| ch)).collect::<Vec<_>>().join("")
 }
 
 pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
@@ -3627,10 +2790,7 @@ pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
     if (o < 8192 && !"©®".contains(&__xlate_str_index(&bases, 0 as i64))) {
         return false;
     }
-    _miq_font_has_char(
-        emoji_path.clone().unwrap(),
-        __xlate_str_index(&bases, 0 as i64),
-    )
+    _miq_font_has_char(emoji_path.clone().unwrap(), __xlate_str_index(&bases, 0 as i64))
 }
 
 pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<String> {
@@ -3642,13 +2802,12 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
         __xlate_install_exc_hook();
         let mut __try_ret_30: Option<Vec<String>> = None;
         let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_29 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-                for (_k, _l, path) in _miq_available_fonts() {
-                    _add(path);
-                }
-                None
-            }));
+        let __try_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+            for (_k, _l, path) in _miq_available_fonts() {
+                _add(path);
+            }
+            None
+        }));
         match __try_res_29 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3660,22 +2819,13 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Vec<String>> {
-                                crate::core::general::common::__data_logger().debug(&format!(
-                                    "{}",
-                                    "MIQ: フォールバックフォントの収集に失敗しました"
-                                ));
-                                None
-                            },
-                        ));
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                            crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: フォールバックフォントの収集に失敗しました"));
+                            None
+                        }));
                         match __h_res_32 {
-                            Ok(__hr) => {
-                                __try_ret_30 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_31 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_30 = __hr; }
+                            Err(__hp) => { __try_pend_31 = Some(__hp); }
                         }
                     } else {
                         __try_pend_31 = Some(__payload);
@@ -3693,10 +2843,7 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
         }
     }
     _add(__data__MIQ_REPO_FONT());
-    for cand in {
-        let __t = (_MIQ_SYMBOL_PATHS);
-        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
-    } {
+    for cand in { let __t = (_MIQ_SYMBOL_PATHS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
         _add(cand);
     }
     chain
@@ -3709,30 +2856,18 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
         __xlate_install_exc_hook();
         let mut __try_ret_34: Option<f64> = None;
         let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-            || -> Option<f64> {
-                // PIL import (subset mapped)
-                let mut font = todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                let mut tmp = __XlateImage::new(
-                    "RGBA",
-                    (160),
-                    (160),
-                    __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
-                );
-                todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                let mut bbox = (tmp).getbbox();
-                if !((bbox).as_ref().is_some_and(|__x| true)) {
-                    return Some(((size) as f64));
-                }
-                return Some(
-                    ((__truediv(
-                        (size * ((bbox.clone().unwrap()).2 - (bbox.clone().unwrap()).0) as f64),
-                        ((bbox.clone().unwrap()).3 - (bbox.clone().unwrap()).1 as f64),
-                    )) as f64),
-                );
-                None
-            },
-        ));
+        let __try_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
+            // PIL import (subset mapped)
+            let mut font = todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+            let mut tmp = __XlateImage::new("RGBA", (160), (160), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
+            todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+            let mut bbox = (tmp).getbbox();
+            if !((bbox).as_ref().is_some_and(|__x| true)) {
+                return Some(((size) as f64));
+            }
+            return Some(((__truediv((size * ((bbox.clone().unwrap()).2 - (bbox.clone().unwrap()).0) as f64), ((bbox.clone().unwrap()).3 - (bbox.clone().unwrap()).1 as f64))) as f64));
+            None
+        }));
         match __try_res_33 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3744,21 +2879,14 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_36 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<f64> {
-                                crate::core::general::common::__data_logger()
-                                    .debug(&format!("{}", "MIQ: 絵文字幅の計測に失敗しました"));
-                                return Some(((size) as f64));
-                                None
-                            },
-                        ));
+                        let __h_res_36 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
+                            crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 絵文字幅の計測に失敗しました"));
+                            return Some(((size) as f64));
+                            None
+                        }));
                         match __h_res_36 {
-                            Ok(__hr) => {
-                                __try_ret_34 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_35 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_34 = __hr; }
+                            Err(__hp) => { __try_pend_35 = Some(__hp); }
                         }
                     } else {
                         __try_pend_35 = Some(__payload);
@@ -3818,23 +2946,15 @@ pub fn __data__MIQ_CUSTOM_EMOJI() -> &'static __XlatePattern {
 }
 
 pub fn _miq_clean_text(mut text: Option<String>) -> String {
-    text = Some(__data__MIQ_CUSTOM_EMOJI().sub(&"", &{
-        let __v = (text).clone();
-        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            __v.unwrap()
-        } else {
-            "".to_string()
-        }
-    }));
+    text = Some(__data__MIQ_CUSTOM_EMOJI().sub(&"", &{ let __v = (text).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }));
     {
         __xlate_install_exc_hook();
         let mut __try_ret_38: Option<String> = None;
         let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_37 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                text = discord.utils.remove_markdown(text.clone().unwrap());
-                None
-            }));
+        let __try_res_37 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+            text = discord.utils.remove_markdown(text.clone().unwrap());
+            None
+        }));
         match __try_res_37 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3846,20 +2966,13 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_40 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<String> {
-                                crate::core::general::common::__data_logger()
-                                    .debug(&format!("{}", "MIQ: マークダウン除去に失敗しました"));
-                                None
-                            },
-                        ));
+                        let __h_res_40 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                            crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: マークダウン除去に失敗しました"));
+                            None
+                        }));
                         match __h_res_40 {
-                            Ok(__hr) => {
-                                __try_ret_38 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_39 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_38 = __hr; }
+                            Err(__hp) => { __try_pend_39 = Some(__hp); }
                         }
                     } else {
                         __try_pend_39 = Some(__payload);
@@ -3883,40 +2996,22 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
             out.push(ch);
         } else if (ch == "\t" || o < 32) {
             out.push((" ").to_string());
-        } else if {
-            let __in_lhs = o;
-            let __in_t = (8203, 65279);
-            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
-        } {
+        } else if { let __in_lhs = o; let __in_t = (8203, 65279); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
             continue;
         } else {
             out.push(ch);
         }
     }
-    let mut cleaned = __XlatePattern::new(&"\\n{3,}")
-        .sub(&"\n\n", &out.join(""))
-        .trim()
-        .to_string();
+    let mut cleaned = __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &out.join("")).trim().to_string();
     if ((cleaned).chars().count() as i64) > MIQ_MAX_CHARS {
-        cleaned = format!(
-            "{}{}",
-            __xlate_slice_str(&cleaned, None, Some(MIQ_MAX_CHARS - 1 as i64), None)
-                .trim_end()
-                .to_string(),
-            "…"
-        );
+        cleaned = format!("{}{}", __xlate_slice_str(&cleaned, None, Some(MIQ_MAX_CHARS - 1 as i64), None).trim_end().to_string(), "…");
     }
     cleaned
 }
 
 pub fn __data__MIQ_NO_LINE_START() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；"
-            .chars()
-            .map(|__c| __c.to_string())
-            .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；".chars().map(|__c| __c.to_string()).collect::<std::collections::HashSet<_>>())
 }
 
 // UNIMPLEMENTED: function `_miq_wrap` has unannotated parameter(s): font (core/general/miq/miq.py:733:0)
@@ -3929,72 +3024,23 @@ pub fn __data__MIQ_NO_LINE_START() -> &'static HashSet<String> {
 
 // UNIMPLEMENTED: function `_miq_contrast` has unannotated parameter(s): color (core/general/miq/miq.py:788:0)
 
-pub fn render_miq_frames(
-    frames: Vec<Value>,
-    text: String,
-    name: String,
-    username: String,
-    watermark: String,
-    grayscale: bool,
-    color_text: bool,
-    flip: bool,
-    bold: bool,
-    full: bool,
-    font_path: Option<String>,
-    theme: String,
-) -> Vec<Value> {
+pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, username: String, watermark: String, grayscale: bool, color_text: bool, flip: bool, bold: bool, full: bool, font_path: Option<String>, theme: String) -> Vec<Value> {
     // PIL import (subset mapped)
     let (mut W, mut H) = (MIQ_W, MIQ_H);
-    let (mut _label, mut _emoji, mut bg, mut fg) = {
-        let __v = (MIQ_THEMES
-            .iter()
-            .find(|(__k, _)| *__k == theme)
-            .map(|(_, __v)| *__v))
-        .clone();
-        if {
-            let _ = &(__v);
-            true
-        } {
-            __v
-        } else {
-            MIQ_THEMES
-                .iter()
-                .find(|(__k, _)| *__k == "bw")
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bw")))
-        }
-    };
+    let (mut _label, mut _emoji, mut bg, mut fg) = { let __v = (MIQ_THEMES.iter().find(|(__k, _)| *__k == theme).map(|(_, __v)| *__v)).clone(); if { let _ = &(__v); true } { __v } else { MIQ_THEMES.iter().find(|(__k, _)| *__k == "bw").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bw"))) } };
     let mut dark_bg = _miq_lum(bg) < 128.0;
-    if __truthy(
-        &({
-            let __v = (color_text).clone();
-            if __v {
-                serde_json::to_value(&(frames)).unwrap()
-            } else {
-                serde_json::to_value(&(__v)).unwrap()
-            }
-        }),
-    ) {
-        let mut avg = __xlate_index(&(frames), 0 as i64)
-            .convert("RGB")
-            .resize((1, 1), Image.BILINEAR)
-            .getpixel((0, 0));
+    if __truthy(&({ let __v = (color_text).clone(); if __v { serde_json::to_value(&(frames)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        let mut avg = __xlate_index(&(frames), 0 as i64).convert("RGB").resize((1, 1), Image.BILINEAR).getpixel((0, 0));
         fg = _miq_contrast(avg, dark_bg);
     }
     let mut sub = _miq_mix(fg, bg, 0.42);
-    let mut layer = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
-    let mut d = __XlateImageDraw {
-        img: (layer).clone(),
-    };
+    let mut layer = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
+    let mut d = __XlateImageDraw { img: (layer).clone() };
     if full {
         let (mut cx, mut text_w) = (__floordiv(W, 2), 960);
     } else {
         let mut side = W - H;
-        let mut cx = if flip {
-            __floordiv(side, 2)
-        } else {
-            H + __floordiv(side, 2)
-        };
+        let mut cx = if flip { __floordiv(side, 2) } else { H + __floordiv(side, 2) };
         let mut text_w = side - 80;
     }
     let mut _miq_can_cjk: bool = false;
@@ -4003,50 +3049,22 @@ pub fn render_miq_frames(
     } else {
         _miq_can_cjk = (_levelup_pick_font()).1;
     }
-    let mut shown_name = {
-        let __v = (_miq_display_text(Some(name))).clone();
-        if !(__v).is_empty() {
-            __v
-        } else {
-            {
-                let __v = (_miq_display_text(Some(username))).clone();
-                if !(__v).is_empty() {
-                    __v
-                } else {
-                    "unknown".to_string()
-                }
-            }
-        }
-    };
+    let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut shown_user = _miq_display_text(Some(username));
     let (mut font, mut lines, mut lh, mut size) = _miq_fit(d, text, font_path, text_w, 350, 72, 22);
     let mut name_size = 34;
     let mut name_font = _miq_load_font(font_path, name_size);
-    while (name_size > 18
-        && _miq_units_width(d, format!("- {}", shown_name), font_path, name_size) > text_w)
-    {
+    while (name_size > 18 && _miq_units_width(d, format!("- {}", shown_name), font_path, name_size) > text_w) {
         name_size -= 2;
         name_font = _miq_load_font(font_path, name_size);
     }
     let mut user_font = _miq_load_font(font_path, 22);
     let mut wm_font = _miq_load_font(font_path, 20);
     let (mut name_lh, mut user_lh, mut gap) = ((((name_size as f64) * 1.4) as i64), 32, 26);
-    let mut block_h = ((lines).len() as i64) * lh
-        + gap
-        + name_lh
-        + (if !(shown_user).is_empty() { user_lh } else { 0 });
+    let mut block_h = ((lines).len() as i64) * lh + gap + name_lh + (if !(shown_user).is_empty() { user_lh } else { 0 });
     let mut y = std::cmp::max(24, __floordiv(H - block_h, 2));
-    let mut sw = if bold {
-        std::cmp::max(1, __floordiv(size, 36))
-    } else {
-        0
-    };
-    let mut fg4 = {
-        let __t = (fg);
-        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-    }
-    .collect::<Vec<_>>()
-        + (255,);
+    let mut sw = if bold { std::cmp::max(1, __floordiv(size, 36)) } else { 0 };
+    let mut fg4 = { let __t = (fg); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.collect::<Vec<_>>() + (255,);
     for line in lines {
         if line {
             _miq_draw_centered(layer, d, cx, y, line, size, fg4, sw, font_path);
@@ -4055,30 +3073,10 @@ pub fn render_miq_frames(
     }
     y += gap;
     let mut nsw = if bold { 1 } else { 0 };
-    _miq_draw_centered(
-        layer,
-        d,
-        cx,
-        y,
-        format!("- {}", shown_name),
-        name_size,
-        fg4,
-        nsw,
-        font_path,
-    );
+    _miq_draw_centered(layer, d, cx, y, format!("- {}", shown_name), name_size, fg4, nsw, font_path);
     y += name_lh;
     if !(shown_user).is_empty() {
-        _miq_draw_centered(
-            layer,
-            d,
-            cx,
-            y,
-            format!("@{}", shown_user),
-            22,
-            sub.into_iter().collect::<Vec<_>>() + (255,),
-            0,
-            font_path,
-        );
+        _miq_draw_centered(layer, d, cx, y, format!("@{}", shown_user), 22, sub.into_iter().collect::<Vec<_>>() + (255,), 0, font_path);
     }
     if !(watermark).is_empty() {
         let mut wm = _levelup_safe_name(watermark, _miq_can_cjk);
@@ -4090,56 +3088,33 @@ pub fn render_miq_frames(
     }
     let mut mask = ();
     if !(full) {
-        mask = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
-        let mut md =
-            todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+        mask = __XlateImage::new("L", (H), (H), __XlatePilColor::Int(0));
+        let mut md = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
         for x in 0..H {
             let mut t = __truediv((x as f64), (H - 1 as f64));
-            let mut a = if t <= 0.32 {
-                255
-            } else {
-                ((255
-                    * __pypow_f64(
-                        ((0.0).max(1 - __truediv((t - 0.32 as f64), 0.68)) as f64),
-                        1.15,
-                    )) as i64)
-            };
+            let mut a = if t <= 0.32 { 255 } else { ((255.0 * __pypow_f64((0.0).max(1.0 - __truediv(t - 0.32, 0.68)), 1.15)) as i64) };
             let mut px = if flip { H - 1 - x } else { x };
-            todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (points shape not proven)");
+            (md).line(&vec![((px), (0)), ((px), (H))], __XlatePilColor::Int(a));
         }
     }
     let mut out = vec![];
     for frame in frames {
-        if __xlate_value_compare(
-            "in",
-            &frame
-                .get("mode")
-                .cloned()
-                .unwrap_or(serde_json::Value::Null),
-            &serde_json::to_value(&(("RGBA".to_string(), "LA".to_string(), "P".to_string())))
-                .unwrap(),
-        ) {
+        if __xlate_value_compare("in", &frame.get("mode").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(("RGBA".to_string(), "LA".to_string(), "P".to_string()))).unwrap()) {
             let mut rgba = frame.convert("RGBA");
-            let mut av =
-                todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+            let mut av = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
             todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (argument shape not proven)");
         } else {
             let mut av = frame.convert("RGB");
         }
         if grayscale {
-            let mut av = (todo!(
-                "UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)"
-            ))
-            .convert("RGB");
+            let mut av = (todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)")).convert("RGB");
         }
         if full {
             let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-            let mut base =
-                todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
+            let mut base = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
         } else {
             let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-            let mut base =
-                todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+            let mut base = __XlateImage::new("RGB", (W), (H), { let __pilcol_41 = bg; __XlatePilColor::Tuple(vec![__pilcol_41.0, __pilcol_41.1, __pilcol_41.2]) });
             todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
         }
         base.paste(layer, (0, 0), layer);
@@ -4150,19 +3125,10 @@ pub fn render_miq_frames(
 
 // UNIMPLEMENTED: return type of `_miq_open_avatar` cannot be determined uniquely from its return statements (core/general/miq/miq.py:911:0)
 
-pub fn render_miq_png(
-    avatar_bytes: Option<Vec<u8>>,
-    text: String,
-    name: String,
-    username: String,
-    opts: HashMap<String, Value>,
-) -> Vec<u8> {
+pub fn render_miq_png(avatar_bytes: Option<Vec<u8>>, text: String, name: String, username: String, opts: HashMap<String, Value>) -> Vec<u8> {
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut frame = src.convert("RGBA");
-    let mut img = __xlate_index(
-        &(todo!("UNIMPLEMENTED: keyword arguments are not supported")),
-        0 as i64,
-    );
+    let mut img = __xlate_index(&(todo!("UNIMPLEMENTED: keyword arguments are not supported")), 0 as i64);
     let mut buf = __XlateBytesIO::new(Vec::new());
     img.save(buf, "PNG");
     buf.getvalue()
@@ -4178,108 +3144,24 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
 // UNIMPLEMENTED: function `_miq_sticker_renderable` has unannotated parameter(s): sticker (core/general/miq/miq.py:940:0)
 
 pub fn _miq_is_image_attachment(att: &Value) -> bool {
-    let mut ct = {
-        let __v = (att
-            .get("content_type")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap()))
-        .clone();
-        if __truthy(&(__v)) {
-            __v
-        } else {
-            serde_json::Value::String(("").to_string())
-        }
-    }
-    .lower();
+    let mut ct = { let __v = (att.get("content_type").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.lower();
     if ct.startswith("image/") {
         return true;
     }
-    let mut fname = {
-        let __v = (att
-            .get("filename")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&("")).unwrap()))
-        .clone();
-        if __truthy(&(__v)) {
-            __v
-        } else {
-            serde_json::Value::String(("").to_string())
-        }
-    }
-    .lower();
-    fname.endswith((
-        ".png".to_string(),
-        ".jpg".to_string(),
-        ".jpeg".to_string(),
-        ".gif".to_string(),
-        ".webp".to_string(),
-        ".bmp".to_string(),
-    ))
+    let mut fname = { let __v = (att.get("filename").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.lower();
+    fname.endswith((".png".to_string(), ".jpg".to_string(), ".jpeg".to_string(), ".gif".to_string(), ".webp".to_string(), ".bmp".to_string()))
 }
 
 // UNIMPLEMENTED: function `_miq_line_message_has_media` has unannotated parameter(s): message (core/general/miq/miq.py:955:0)
 
 pub fn __data__MIQ_STRAY_FILE() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        __xlate_index(
-            &(std::env::current_exe()
-                .unwrap()
-                .ancestors()
-                .skip(1)
-                .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>()),
-            2 as i64,
-        )
-        .join("data")
-        .join("miq.json")
-    })
+    DATA.get_or_init(|| __xlate_index(&(std::env::current_exe().unwrap().ancestors().skip(1).map(|__p| __p.to_path_buf()).collect::<Vec<std::path::PathBuf>>()), 2 as i64).join("data").join("miq.json"))
 }
 
 pub fn __data_MIQ_DEFAULT_PREFS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        serde_json::Value::Object(
-            vec![
-                (
-                    ("grayscale").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    ("color_text").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("flip").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("bold").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("full").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (("gif").to_string(), serde_json::to_value(&(false)).unwrap()),
-                (("font").to_string(), serde_json::to_value(&(())).unwrap()),
-                (
-                    ("theme").to_string(),
-                    serde_json::to_value(&("bw")).unwrap(),
-                ),
-                (
-                    ("format").to_string(),
-                    serde_json::to_value(&("random")).unwrap(),
-                ),
-                (
-                    ("refuse").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    })
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("grayscale").to_string(), serde_json::to_value(&(true)).unwrap()), (("color_text").to_string(), serde_json::to_value(&(false)).unwrap()), (("flip").to_string(), serde_json::to_value(&(false)).unwrap()), (("bold").to_string(), serde_json::to_value(&(false)).unwrap()), (("full").to_string(), serde_json::to_value(&(false)).unwrap()), (("gif").to_string(), serde_json::to_value(&(false)).unwrap()), (("font").to_string(), serde_json::to_value(&(())).unwrap()), (("theme").to_string(), serde_json::to_value(&("bw")).unwrap()), (("format").to_string(), serde_json::to_value(&("random")).unwrap()), (("refuse").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect()))
 }
 
 pub fn __global__MIQ_DATA() -> &'static std::sync::Mutex<Option<Value>> {
@@ -4302,23 +3184,18 @@ pub fn _miq_lock() -> Lock {
 pub fn _miq_read_file() -> Value {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_42: Option<Value> = None;
-        let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_41 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                let f = MIQ_FILE.to_string();
-                let mut data = json.load(f);
-                return Some(if (data.is_object()) {
-                    data
-                } else {
-                    serde_json::Value::Object(vec![].into_iter().collect())
-                });
-                None
-            }));
-        match __try_res_41 {
+        let mut __try_ret_43: Option<Value> = None;
+        let mut __try_pend_44: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_42 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+            let f = MIQ_FILE.to_string();
+            let mut data = json.load(f);
+            return Some(if (data.is_object()) { data } else { serde_json::Value::Object(vec![].into_iter().collect()) });
+            None
+        }));
+        match __try_res_42 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_42 = __r;
+                    __try_ret_43 = __r;
                 } else {
                 }
             }
@@ -4326,197 +3203,124 @@ pub fn _miq_read_file() -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                        let __h_res_44 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Value> {
-                                if (!((std::env::var(&"MIQ_DATA_PATH").ok())
-                                    .as_ref()
-                                    .is_some_and(|__x| !__x.is_empty()))
-                                    && __data__MIQ_STRAY_FILE().is_file())
-                                {
-                                    {
-                                        __xlate_install_exc_hook();
-                                        let mut __try_ret_46: Option<Value> = None;
-                                        let mut __try_pend_47: Option<
-                                            Box<dyn std::any::Any + Send>,
-                                        > = None;
-                                        let __try_res_45 = std::panic::catch_unwind(
-                                            std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                                let f = __data__MIQ_STRAY_FILE().to_string();
-                                                let mut data = json.load(f);
-                                                return Some(if (data.is_object()) {
-                                                    data
-                                                } else {
-                                                    serde_json::Value::Object(
-                                                        vec![].into_iter().collect(),
-                                                    )
-                                                });
-                                                None
-                                            }),
-                                        );
-                                        match __try_res_45 {
-                                            Ok(__r) => {
-                                                if __r.is_some() {
-                                                    __try_ret_46 = __r;
-                                                } else {
-                                                }
-                                            }
-                                            Err(__payload) => {
-                                                if let Some(__exc) =
-                                                    __payload.downcast_ref::<__XlateExc>()
-                                                {
-                                                    let __exc = __exc.clone();
-                                                    if __xlate_exc_matches(&__exc, "Exception") {
-                                                        let __h_res_48 = std::panic::catch_unwind(
-                                                            std::panic::AssertUnwindSafe(
-                                                                || -> Option<Value> {
-                                                                    crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 旧保存先の読み込みに失敗しました"));
-                                                                    None
-                                                                },
-                                                            ),
-                                                        );
-                                                        match __h_res_48 {
-                                                            Ok(__hr) => {
-                                                                __try_ret_46 = __hr;
-                                                            }
-                                                            Err(__hp) => {
-                                                                __try_pend_47 = Some(__hp);
-                                                            }
-                                                        }
-                                                    } else {
-                                                        __try_pend_47 = Some(__payload);
-                                                    }
-                                                } else {
-                                                    __try_pend_47 = Some(__payload);
-                                                }
-                                            }
-                                        }
-                                        if let Some(__p) = __try_pend_47 {
-                                            std::panic::resume_unwind(__p);
-                                        }
-                                        if let Some(__v) = __try_ret_46 {
-                                            return Some(__v);
-                                        }
-                                    }
-                                }
-                                return Some(serde_json::Value::Object(
-                                    vec![].into_iter().collect(),
-                                ));
-                                None
-                            },
-                        ));
-                        match __h_res_44 {
-                            Ok(__hr) => {
-                                __try_ret_42 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_43 = Some(__hp);
-                            }
-                        }
-                    } else if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_49 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Value> {
-                                crate::core::general::common::__data_logger().exception(&format!("MIQ: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", MIQ_FILE));
+                        let __h_res_45 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                            if (!((std::env::var(&"MIQ_DATA_PATH").ok()).as_ref().is_some_and(|__x| !__x.is_empty())) && __data__MIQ_STRAY_FILE().is_file()) {
                                 {
                                     __xlate_install_exc_hook();
-                                    let mut __try_ret_51: Option<Value> = None;
-                                    let mut __try_pend_52: Option<Box<dyn std::any::Any + Send>> =
-                                        None;
-                                    let __try_res_50 = std::panic::catch_unwind(
-                                        std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                            std::fs::rename(
-                                                &MIQ_FILE,
-                                                &MIQ_FILE.with_file_name(&format!(
-                                                    "{}{}",
-                                                    MIQ_FILE
-                                                        .file_name()
-                                                        .map(|__s| __s
-                                                            .to_string_lossy()
-                                                            .into_owned())
-                                                        .unwrap_or_default(),
-                                                    format!(
-                                                        ".broken-{}",
-                                                        ((std::time::SystemTime::now()
-                                                            .duration_since(std::time::UNIX_EPOCH)
-                                                            .unwrap()
-                                                            .as_secs_f64())
-                                                            as i64)
-                                                    )
-                                                )),
-                                            )
-                                            .unwrap();
-                                            None
-                                        }),
-                                    );
-                                    match __try_res_50 {
+                                    let mut __try_ret_47: Option<Value> = None;
+                                    let mut __try_pend_48: Option<Box<dyn std::any::Any + Send>> = None;
+                                    let __try_res_46 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        let f = __data__MIQ_STRAY_FILE().to_string();
+                                        let mut data = json.load(f);
+                                        return Some(if (data.is_object()) { data } else { serde_json::Value::Object(vec![].into_iter().collect()) });
+                                        None
+                                    }));
+                                    match __try_res_46 {
                                         Ok(__r) => {
                                             if __r.is_some() {
-                                                __try_ret_51 = __r;
+                                                __try_ret_47 = __r;
                                             } else {
                                             }
                                         }
                                         Err(__payload) => {
-                                            if let Some(__exc) =
-                                                __payload.downcast_ref::<__XlateExc>()
-                                            {
+                                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                                 let __exc = __exc.clone();
-                                                if __xlate_exc_matches(&__exc, "OSError") {
-                                                    let __h_res_53 = std::panic::catch_unwind(
-                                                        std::panic::AssertUnwindSafe(
-                                                            || -> Option<Value> {
-                                                                crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 壊れたファイルの退避に失敗しました"));
-                                                                None
-                                                            },
-                                                        ),
-                                                    );
-                                                    match __h_res_53 {
-                                                        Ok(__hr) => {
-                                                            __try_ret_51 = __hr;
-                                                        }
-                                                        Err(__hp) => {
-                                                            __try_pend_52 = Some(__hp);
-                                                        }
+                                                if __xlate_exc_matches(&__exc, "Exception") {
+                                                    let __h_res_49 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                                        crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 旧保存先の読み込みに失敗しました"));
+                                                        None
+                                                    }));
+                                                    match __h_res_49 {
+                                                        Ok(__hr) => { __try_ret_47 = __hr; }
+                                                        Err(__hp) => { __try_pend_48 = Some(__hp); }
                                                     }
                                                 } else {
-                                                    __try_pend_52 = Some(__payload);
+                                                    __try_pend_48 = Some(__payload);
                                                 }
                                             } else {
-                                                __try_pend_52 = Some(__payload);
+                                                __try_pend_48 = Some(__payload);
                                             }
                                         }
                                     }
-                                    if let Some(__p) = __try_pend_52 {
+                                    if let Some(__p) = __try_pend_48 {
                                         std::panic::resume_unwind(__p);
                                     }
-                                    if let Some(__v) = __try_ret_51 {
+                                    if let Some(__v) = __try_ret_47 {
                                         return Some(__v);
                                     }
                                 }
-                                return Some(serde_json::Value::Object(
-                                    vec![].into_iter().collect(),
-                                ));
-                                None
-                            },
-                        ));
-                        match __h_res_49 {
-                            Ok(__hr) => {
-                                __try_ret_42 = __hr;
                             }
-                            Err(__hp) => {
-                                __try_pend_43 = Some(__hp);
+                            return Some(serde_json::Value::Object(vec![].into_iter().collect()));
+                            None
+                        }));
+                        match __h_res_45 {
+                            Ok(__hr) => { __try_ret_43 = __hr; }
+                            Err(__hp) => { __try_pend_44 = Some(__hp); }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_50 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                            crate::core::general::common::__data_logger().exception(&format!("MIQ: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", MIQ_FILE));
+                            {
+                                __xlate_install_exc_hook();
+                                let mut __try_ret_52: Option<Value> = None;
+                                let mut __try_pend_53: Option<Box<dyn std::any::Any + Send>> = None;
+                                let __try_res_51 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    std::fs::rename(&MIQ_FILE, &MIQ_FILE.with_file_name(&format!("{}{}", MIQ_FILE.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), format!(".broken-{}", ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64))))).unwrap();
+                                    None
+                                }));
+                                match __try_res_51 {
+                                    Ok(__r) => {
+                                        if __r.is_some() {
+                                            __try_ret_52 = __r;
+                                        } else {
+                                        }
+                                    }
+                                    Err(__payload) => {
+                                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                            let __exc = __exc.clone();
+                                            if __xlate_exc_matches(&__exc, "OSError") {
+                                                let __h_res_54 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                                    crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 壊れたファイルの退避に失敗しました"));
+                                                    None
+                                                }));
+                                                match __h_res_54 {
+                                                    Ok(__hr) => { __try_ret_52 = __hr; }
+                                                    Err(__hp) => { __try_pend_53 = Some(__hp); }
+                                                }
+                                            } else {
+                                                __try_pend_53 = Some(__payload);
+                                            }
+                                        } else {
+                                            __try_pend_53 = Some(__payload);
+                                        }
+                                    }
+                                }
+                                if let Some(__p) = __try_pend_53 {
+                                    std::panic::resume_unwind(__p);
+                                }
+                                if let Some(__v) = __try_ret_52 {
+                                    return Some(__v);
+                                }
                             }
+                            return Some(serde_json::Value::Object(vec![].into_iter().collect()));
+                            None
+                        }));
+                        match __h_res_50 {
+                            Ok(__hr) => { __try_ret_43 = __hr; }
+                            Err(__hp) => { __try_pend_44 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_43 = Some(__payload);
+                        __try_pend_44 = Some(__payload);
                     }
                 } else {
-                    __try_pend_43 = Some(__payload);
+                    __try_pend_44 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_43 {
+        if let Some(__p) = __try_pend_44 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_42 {
+        if let Some(__v) = __try_ret_43 {
             return __v;
         }
     }
@@ -4524,41 +3328,10 @@ pub fn _miq_read_file() -> Value {
 }
 
 pub fn _miq_write_file(payload: String) {
-    {
-        let __r = if true {
-            std::fs::create_dir_all(
-                &MIQ_FILE
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf(),
-            )
-        } else {
-            std::fs::create_dir(
-                &MIQ_FILE
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf(),
-            )
-        };
-        match __r {
-            Ok(()) => (),
-            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
-            Err(__e) => __xlate_raise("OSError", __e.to_string()),
-        }
-    };
-    let mut tmp = MIQ_FILE.with_file_name(&format!(
-        "{}{}",
-        MIQ_FILE
-            .file_name()
-            .map(|__s| __s.to_string_lossy().into_owned())
-            .unwrap_or_default(),
-        ".tmp"
-    ));
+    { let __r = if true { std::fs::create_dir_all(&MIQ_FILE.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&MIQ_FILE.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
+    let mut tmp = MIQ_FILE.with_file_name(&format!("{}{}", MIQ_FILE.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), ".tmp"));
     let mut f = std::fs::File::create(&tmp).unwrap();
-    {
-        use std::io::Write;
-        write!(f, "{}", payload).unwrap();
-    };
+    { use std::io::Write; write!(f, "{}", payload).unwrap(); };
     f.flush();
     os.fsync(f.fileno());
     std::fs::rename(&tmp, &MIQ_FILE).unwrap();
@@ -4567,13 +3340,8 @@ pub fn _miq_write_file(payload: String) {
 pub fn _miq_root() -> Value {
     if __global__MIQ_DATA().lock().unwrap().clone().is_none() {
         let mut data = _miq_read_file();
-        if !({
-            let __v = &(__get(&data, "users"));
-            (__v.is_object())
-        }) {
-            data["users"] =
-                serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                    .unwrap();
+        if !(({ let __v = &(__get(&data, "users")); (__v.is_object()) })) {
+            data["users"] = serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect()))).unwrap();
         }
         *__global__MIQ_DATA().lock().unwrap() = Some(data);
     }
@@ -4581,16 +3349,8 @@ pub fn _miq_root() -> Value {
 }
 
 pub fn miq_get_prefs(user_id: i64) -> Value {
-    let mut raw = (__get(
-        &(_miq_root())
-            .get("users")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
-            .clone(),
-        &format!("{}", user_id),
-    ))
-    .clone();
-    let mut prefs =
-        serde_json::to_value(&(__data_MIQ_DEFAULT_PREFS())).unwrap_or(serde_json::Value::Null);
+    let mut raw = (__get(&(_miq_root()).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone(), &format!("{}", user_id))).clone();
+    let mut prefs = serde_json::to_value(&(__data_MIQ_DEFAULT_PREFS())).unwrap_or(serde_json::Value::Null);
     if (raw.is_object()) {
         for (key, default) in __data_MIQ_DEFAULT_PREFS().as_object().unwrap().iter() {
             let mut value = (__get(&raw, key)).clone();
@@ -4599,11 +3359,7 @@ pub fn miq_get_prefs(user_id: i64) -> Value {
                     prefs[key] = serde_json::to_value(&(value.as_bool().unwrap())).unwrap();
                 }
             } else if key == "theme" {
-                if __xlate_value_compare(
-                    "in",
-                    &value,
-                    &serde_json::to_value(&(MIQ_THEMES)).unwrap(),
-                ) {
+                if __xlate_value_compare("in", &value, &serde_json::to_value(&(MIQ_THEMES)).unwrap()) {
                     prefs[key] = serde_json::to_value(&(value)).unwrap();
                 }
             } else if key == "format" {
@@ -4612,8 +3368,7 @@ pub fn miq_get_prefs(user_id: i64) -> Value {
                 }
             } else if key == "font" {
                 if (value.is_string()) {
-                    prefs[key] =
-                        serde_json::to_value(&(value.as_str().unwrap().to_string())).unwrap();
+                    prefs[key] = serde_json::to_value(&(value.as_str().unwrap().to_string())).unwrap();
                 }
             }
         }
@@ -4625,52 +3380,17 @@ pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
     if user_id.is_none() {
         return false;
     }
-    __truthy(
-        &((miq_get_prefs(user_id.unwrap()))
-            .get("refuse")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refuse")))
-            .clone()),
-    )
+    __truthy(&((miq_get_prefs(user_id.unwrap())).get("refuse").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refuse"))).clone()))
 }
 
 pub async fn miq_save_prefs(user_id: i64, prefs: &Value) -> bool {
-    let mut users = (_miq_root())
-        .get("users")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
-        .clone();
-    let mut clean = serde_json::Value::Object(
-        __data_MIQ_DEFAULT_PREFS()
-            .as_object()
-            .unwrap()
-            .iter()
-            .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<(String, serde_json::Value)>>()
-            .iter()
-            .filter_map(|__comp_item| {
-                let (key, default) = __comp_item.clone();
-                Some((key, (__get_or(&prefs, &key, default)).clone()))
-            })
-            .collect::<serde_json::Map<_, _>>(),
-    );
-    if __xlate_value_compare(
-        "not-in",
-        &(__get(&clean, "format")).clone(),
-        &__data_MIQ_FORMATS(),
-    ) {
-        clean["format"] = serde_json::to_value(
-            &((__data_MIQ_DEFAULT_PREFS())
-                .get("format")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "format")))
-                .clone()),
-        )
-        .unwrap();
+    let mut users = (_miq_root()).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone();
+    let mut clean = serde_json::Value::Object(__data_MIQ_DEFAULT_PREFS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (key, default) = __comp_item.clone(); Some((key, (__get_or(&prefs, &key, default)).clone())) }).collect::<serde_json::Map<_, _>>());
+    if __xlate_value_compare("not-in", &(__get(&clean, "format")).clone(), &__data_MIQ_FORMATS()) {
+        clean["format"] = serde_json::to_value(&((__data_MIQ_DEFAULT_PREFS()).get("format").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "format"))).clone())).unwrap();
     }
     if __xlate_value_compare("==", &clean, &__data_MIQ_DEFAULT_PREFS()) {
-        (users)
-            .as_object_mut()
-            .unwrap()
-            .shift_remove(&format!("{}", user_id))
-            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        (users).as_object_mut().unwrap().shift_remove(&format!("{}", user_id)).unwrap_or(serde_json::to_value(&(())).unwrap());
     } else {
         users[format!("{}", user_id)] = serde_json::to_value(&(clean)).unwrap();
     }
@@ -4682,11 +3402,10 @@ pub async fn miq_save_prefs(user_id: i64, prefs: &Value) -> bool {
 // UNIMPLEMENTED: function `is_miq_trigger` has unannotated parameter(s): message, bot_user (core/general/miq/miq.py:1112:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
-pub struct MiqMixin {}
+pub struct MiqMixin {
+}
 impl MiqMixin {
-    pub fn __xlate_placeholder() -> Self {
-        Self {}
-    }
+    pub fn __xlate_placeholder() -> Self { Self {  } }
     pub fn _miq_cooldown_ok(&self, user_id: i64) -> bool {
         let mut now = __xlate_monotonic();
         if now - self._miq_last.get(user_id, 0.0) < MIQ_COOLDOWN {
@@ -4694,29 +3413,14 @@ impl MiqMixin {
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/general/miq/miq.py:1138:8)
         if ((self._miq_last).len() as i64) > 500 {
-            self._miq_last = self
-                ._miq_last
-                .items()
-                .into_iter()
-                .filter_map(|__comp_item| {
-                    let (k, v) = __comp_item.clone();
-                    if now - v < 60 {
-                        Some((k, v))
-                    } else {
-                        None
-                    }
-                })
-                .collect::<std::collections::HashMap<_, _>>();
+            self._miq_last = self._miq_last.items().into_iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if now - v < 60 { Some((k, v)) } else { None } }).collect::<std::collections::HashMap<_, _>>();
         }
         true
     }
     pub fn _miq_pillow_missing(&self) {
         if !(self._levelup_pillow_warned) {
             self._levelup_pillow_warned = true;
-            crate::core::general::common::__data_logger().warning(&format!(
-                "{}",
-                "MIQ: Pillow が未インストールです (pip install pillow)"
-            ));
+            crate::core::general::common::__data_logger().warning(&format!("{}", "MIQ: Pillow が未インストールです (pip install pillow)"));
         }
     }
     // UNIMPLEMENTED: function `_miq_fetch_avatar_bytes` has unannotated parameter(s): author (core/general/miq/miq.py:1150:4)
@@ -4730,126 +3434,9 @@ impl MiqMixin {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let (mut MIQ_W, mut MIQ_H) = (1200, 630);
-        let (mut MIQ_NEW_W, mut MIQ_NEW_H) = (1200, 675);
         let mut _MIQ_REPO_ROOT = _miq_repo_root();
-        let mut _MIQ_FONT_DEFS = (
-            (
-                "mplus".to_string(),
-                ("M PLUS Rounded 1c").to_string(),
-                (
-                    {
-                        let __v = (std::env::var(&"MIQ_FONT_MPLUS").ok()).clone();
-                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                            __v.unwrap()
-                        } else {
-                            "".to_string()
-                        }
-                    },
-                    _miq_af("MPLUSRounded1c-Medium.ttf".to_string()),
-                    _miq_af("MPLUSRounded1c-Regular.ttf".to_string()),
-                    _miq_af("MPLUSRounded1c-Bold.ttf".to_string()),
-                    _miq_af("mplus.ttf".to_string()),
-                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Medium.ttf".to_string(),
-                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Regular.ttf".to_string(),
-                    "/usr/share/fonts/truetype/google-fonts/MPLUSRounded1c-Medium.ttf".to_string(),
-                    "C:/Windows/Fonts/MPLUSRounded1c-Medium.ttf".to_string(),
-                    __xlate_expandvars(
-                        &"%LOCALAPPDATA%/Microsoft/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
-                    ),
-                    __xlate_expanduser(&"~/.local/share/fonts/MPLUSRounded1c-Medium.ttf"),
-                ),
-            ),
-            (
-                "notosans".to_string(),
-                ("Noto Sans JP").to_string(),
-                (
-                    {
-                        let __v = (std::env::var(&"MIQ_FONT_NOTOSANS").ok()).clone();
-                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                            __v.unwrap()
-                        } else {
-                            "".to_string()
-                        }
-                    },
-                    _miq_af("NotoSansJP-Regular.ttf".to_string()),
-                    _miq_af("NotoSansJP-Medium.ttf".to_string()),
-                    _miq_af("NotoSansJP[wght].ttf".to_string()),
-                    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc".to_string(),
-                    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc".to_string(),
-                    "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc".to_string(),
-                    "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc".to_string(),
-                    "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf".to_string(),
-                ),
-            ),
-            (
-                "notoserif".to_string(),
-                ("Noto Serif JP").to_string(),
-                (
-                    {
-                        let __v = (std::env::var(&"MIQ_FONT_NOTOSERIF").ok()).clone();
-                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                            __v.unwrap()
-                        } else {
-                            "".to_string()
-                        }
-                    },
-                    _miq_af("NotoSerifJP-Regular.ttf".to_string()),
-                    _miq_af("NotoSerifJP-Medium.ttf".to_string()),
-                    _miq_af("NotoSerifJP[wght].ttf".to_string()),
-                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc".to_string(),
-                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc".to_string(),
-                    "/usr/share/fonts/truetype/noto/NotoSerifCJK-Regular.ttc".to_string(),
-                    "/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc".to_string(),
-                    "/usr/share/fonts/opentype/noto/NotoSerifCJKjp-Regular.otf".to_string(),
-                ),
-            ),
-            (
-                "yugothic".to_string(),
-                "游ゴシック".to_string(),
-                (
-                    "C:/Windows/Fonts/YuGothM.ttc".to_string(),
-                    "C:/Windows/Fonts/YuGothR.ttc".to_string(),
-                    "/System/Library/Fonts/Supplemental/YuGothic.ttc".to_string(),
-                ),
-            ),
-            (
-                "meiryo".to_string(),
-                "メイリオ".to_string(),
-                ("C:/Windows/Fonts/meiryo.ttc".to_string(),),
-            ),
-            (
-                "hiragino".to_string(),
-                "ヒラギノ角ゴ".to_string(),
-                (
-                    ("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc").to_string(),
-                    ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc").to_string(),
-                ),
-            ),
-            (
-                "hachi".to_string(),
-                ("Hachi Maru Pop (リポジトリ同梱)").to_string(),
-                (
-                    {
-                        let __v = (std::env::var(&"MIQ_FONT_HACHI").ok()).clone();
-                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                            __v.unwrap()
-                        } else {
-                            "".to_string()
-                        }
-                    },
-                    __data__MIQ_REPO_FONT(),
-                ),
-            ),
-        );
-        let mut MIQ_FILE = std::path::PathBuf::from({
-            let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone();
-            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                __v.unwrap()
-            } else {
-                _MIQ_REPO_ROOT.join("data").join("miq.json")
-            }
-        });
+        let mut _MIQ_FONT_DEFS = (("mplus".to_string(), ("M PLUS Rounded 1c").to_string(), ({ let __v = (std::env::var(&"MIQ_FONT_MPLUS").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, _miq_af("MPLUSRounded1c-Medium.ttf".to_string()), _miq_af("MPLUSRounded1c-Regular.ttf".to_string()), _miq_af("MPLUSRounded1c-Bold.ttf".to_string()), _miq_af("mplus.ttf".to_string()), "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Medium.ttf".to_string(), "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Regular.ttf".to_string(), "/usr/share/fonts/truetype/google-fonts/MPLUSRounded1c-Medium.ttf".to_string(), "C:/Windows/Fonts/MPLUSRounded1c-Medium.ttf".to_string(), __xlate_expandvars(&"%LOCALAPPDATA%/Microsoft/Windows/Fonts/MPLUSRounded1c-Medium.ttf"), __xlate_expanduser(&"~/.local/share/fonts/MPLUSRounded1c-Medium.ttf"))), ("notosans".to_string(), ("Noto Sans JP").to_string(), ({ let __v = (std::env::var(&"MIQ_FONT_NOTOSANS").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, _miq_af("NotoSansJP-Regular.ttf".to_string()), _miq_af("NotoSansJP-Medium.ttf".to_string()), _miq_af("NotoSansJP[wght].ttf".to_string()), "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc".to_string(), "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc".to_string(), "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc".to_string(), "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc".to_string(), "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf".to_string())), ("notoserif".to_string(), ("Noto Serif JP").to_string(), ({ let __v = (std::env::var(&"MIQ_FONT_NOTOSERIF").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, _miq_af("NotoSerifJP-Regular.ttf".to_string()), _miq_af("NotoSerifJP-Medium.ttf".to_string()), _miq_af("NotoSerifJP[wght].ttf".to_string()), "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc".to_string(), "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc".to_string(), "/usr/share/fonts/truetype/noto/NotoSerifCJK-Regular.ttc".to_string(), "/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc".to_string(), "/usr/share/fonts/opentype/noto/NotoSerifCJKjp-Regular.otf".to_string())), ("yugothic".to_string(), "游ゴシック".to_string(), ("C:/Windows/Fonts/YuGothM.ttc".to_string(), "C:/Windows/Fonts/YuGothR.ttc".to_string(), "/System/Library/Fonts/Supplemental/YuGothic.ttc".to_string())), ("meiryo".to_string(), "メイリオ".to_string(), ("C:/Windows/Fonts/meiryo.ttc".to_string(),)), ("hiragino".to_string(), "ヒラギノ角ゴ".to_string(), (("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc").to_string(), ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc").to_string())), ("hachi".to_string(), ("Hachi Maru Pop (リポジトリ同梱)").to_string(), ({ let __v = (std::env::var(&"MIQ_FONT_HACHI").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __data__MIQ_REPO_FONT())));
+        let mut MIQ_FILE = std::path::PathBuf::from({ let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { _MIQ_REPO_ROOT.join("data").join("miq.json") } });
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

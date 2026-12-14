@@ -18,11 +18,7 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -152,7 +148,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -173,7 +172,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -201,7 +203,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -212,7 +217,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -220,14 +229,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -242,14 +257,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -261,7 +281,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -300,8 +321,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -311,16 +338,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -331,10 +355,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -350,7 +380,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -372,7 +406,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -423,8 +459,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -432,7 +474,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -471,7 +515,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -483,7 +529,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -520,7 +569,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -567,31 +619,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -601,7 +634,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -634,24 +670,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -775,7 +825,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -852,10 +903,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -864,29 +912,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -896,10 +932,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -909,9 +942,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -926,18 +958,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -961,18 +985,10 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1067,11 +1083,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1091,12 +1103,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1116,12 +1127,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1176,10 +1186,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1217,10 +1224,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1245,9 +1249,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1276,30 +1278,11 @@ pub const LANGUAGE_SECTION: &str = "localization";
 
 pub const DEFAULT_LOCALE: &str = "ja";
 
-pub const SUPPORTED_LOCALES: (&str, &str, &str, &str, &str, &str, &str, &str) =
-    ("en", "ja", "zh", "ko", "id", "th", "ar", "hi");
+pub const SUPPORTED_LOCALES: (&str, &str, &str, &str, &str, &str, &str, &str) = ("en", "ja", "zh", "ko", "id", "th", "ar", "hi");
 
-pub const LOCALE_LABELS: &[(&str, &str)] = &[
-    ("en", "English"),
-    ("ja", "日本語"),
-    ("zh", "简体中文"),
-    ("ko", "한국어"),
-    ("id", "Bahasa Indonesia"),
-    ("th", "ภาษาไทย"),
-    ("ar", "العربية"),
-    ("hi", "हिन्दी"),
-];
+pub const LOCALE_LABELS: &[(&str, &str)] = &[("en", "English"), ("ja", "日本語"), ("zh", "简体中文"), ("ko", "한국어"), ("id", "Bahasa Indonesia"), ("th", "ภาษาไทย"), ("ar", "العربية"), ("hi", "हिन्दी")];
 
-pub const LOCALE_FLAGS: &[(&str, &str)] = &[
-    ("en", "🇺🇸"),
-    ("ja", "🇯🇵"),
-    ("zh", "🇨🇳"),
-    ("ko", "🇰🇷"),
-    ("id", "🇮🇩"),
-    ("th", "🇹🇭"),
-    ("ar", "🇸🇦"),
-    ("hi", "🇮🇳"),
-];
+pub const LOCALE_FLAGS: &[(&str, &str)] = &[("en", "🇺🇸"), ("ja", "🇯🇵"), ("zh", "🇨🇳"), ("ko", "🇰🇷"), ("id", "🇮🇩"), ("th", "🇹🇭"), ("ar", "🇸🇦"), ("hi", "🇮🇳")];
 
 pub const _TRANSLATIONS: &[(&str, &[(&str, &str)])] = &[("language_settings_title", &[("en", "Language settings"), ("ja", "言語設定"), ("zh", "语言设置"), ("ko", "언어 설정"), ("id", "Pengaturan bahasa"), ("th", "การตั้งค่าภาษา"), ("ar", "إعدادات اللغة"), ("hi", "भाषा सेटिंग्स")]), ("language_settings_description", &[("en", "Choose the language used by AGOBOT in this server. The setting is shared by all members."), ("ja", "このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。"), ("zh", "选择 AGOBOT 在此服务器中使用的语言。设置对所有成员生效。"), ("ko", "이 서버에서 AGOBOT이 사용할 언어를 선택하세요. 모든 멤버에게 적용됩니다."), ("id", "Pilih bahasa yang digunakan AGOBOT di server ini. Pengaturan berlaku untuk semua anggota."), ("th", "เลือกภาษาที่ AGOBOT จะใช้ในเซิร์ฟเวอร์นี้ การตั้งค่านี้มีผลกับสมาชิกทุกคน"), ("ar", "اختر اللغة التي سيستخدمها AGOBOT في هذا الخادم. ينطبق الإعداد على جميع الأعضاء."), ("hi", "इस सर्वर में AGOBOT द्वारा उपयोग की जाने वाली भाषा चुनें। यह सेटिंग सभी सदस्यों पर लागू होगी।")]), ("language_saved", &[("en", "Language changed to {language}."), ("ja", "言語を {language} に変更しました。"), ("zh", "语言已更改为 {language}。"), ("ko", "언어를 {language}(으)로 변경했습니다."), ("id", "Bahasa diubah menjadi {language}."), ("th", "เปลี่ยนภาษาเป็น {language} แล้ว"), ("ar", "تم تغيير اللغة إلى {language}."), ("hi", "भाषा {language} में बदल दी गई है।")]), ("welcome_language", &[("en", "Select a language for this server by reacting below. You can change it later from `/support` → Language settings."), ("ja", "下の国旗にリアクションして、このサーバーの言語を選択してください。後から `/support` → 言語設定で変更できます。"), ("zh", "点击下方国旗为服务器选择语言。之后可以通过 `/support` → 语言设置进行更改。"), ("ko", "아래 국기 리액션으로 서버 언어를 선택하세요. 나중에 `/support` → 언어 설정에서 변경할 수 있습니다."), ("id", "Pilih bahasa server dengan memberikan reaksi bendera di bawah. Anda dapat mengubahnya nanti melalui `/support` → Pengaturan bahasa."), ("th", "เลือกภาษาของเซิร์ฟเวอร์ด้วยการกดรีแอคชันธงด้านล่าง เปลี่ยนภายหลังได้ที่ `/support` → การตั้งค่าภาษา"), ("ar", "اختر لغة الخادم بالتفاعل مع العلم أدناه. يمكنك تغييرها لاحقًا من `/support` ← إعدادات اللغة."), ("hi", "नीचे झंडे पर प्रतिक्रिया देकर सर्वर की भाषा चुनें। बाद में `/support` → भाषा सेटिंग्स से बदल सकते हैं।")])];
 
@@ -1308,55 +1291,20 @@ pub fn __data__KEY_CATALOG_DIR() -> &'static PathBuf {
     DATA.get_or_init(|| _REPO_ROOT.join("locales"))
 }
 
-pub fn __global__KEY_CATALOGS(
-) -> &'static std::sync::Mutex<HashMap<String, HashMap<String, String>>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, HashMap<String, String>>>> =
-        std::sync::OnceLock::new();
+pub fn __global__KEY_CATALOGS() -> &'static std::sync::Mutex<HashMap<String, HashMap<String, String>>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, HashMap<String, String>>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn __data__CATALOG_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        _REPO_ROOT
-            .join("core")
-            .join("locales")
-            .join("ja_to_en.json")
-    })
+    DATA.get_or_init(|| _REPO_ROOT.join("core").join("locales").join("ja_to_en.json"))
 }
 
 pub fn normalize_locale(value: &Value) -> String {
     let mut value = value.clone();
-    value = serde_json::to_value(
-        &(__xlate_index(
-            &(__str_of(&{
-                let __v = (value).clone();
-                if __truthy(&(__v)) {
-                    __v
-                } else {
-                    serde_json::Value::String(("").to_string())
-                }
-            })
-            .to_lowercase()
-            .replace("-", "_")
-            .split(&"_")
-            .map(|__s| __s.to_string())
-            .collect::<Vec<String>>()),
-            0 as i64,
-        )),
-    )
-    .unwrap();
-    __str_of(
-        &(if __xlate_value_compare(
-            "in",
-            &value,
-            &serde_json::to_value(&(SUPPORTED_LOCALES)).unwrap(),
-        ) {
-            __str_of(&(value))
-        } else {
-            DEFAULT_LOCALE.to_string()
-        }),
-    )
+    value = serde_json::to_value(&(__xlate_index(&(__str_of(&{ let __v = (value).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }).to_lowercase().replace("-", "_").split(&"_").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64))).unwrap();
+    __str_of(&(if __xlate_value_compare("in", &value, &serde_json::to_value(&(SUPPORTED_LOCALES)).unwrap()) { __str_of(&(value)) } else { DEFAULT_LOCALE.to_string() }))
 }
 
 // UNIMPLEMENTED: function `locale_settings` has unannotated parameter(s): store (core/support/localization/localization.py:92:0)
@@ -1365,180 +1313,25 @@ pub fn normalize_locale(value: &Value) -> String {
 
 pub fn text(key: String, mut locale: String, values: HashMap<String, Value>) -> String {
     locale = normalize_locale(&(serde_json::to_value(&(locale)).unwrap()));
-    let mut result = (__get(
-        &__global__KEY_CATALOGS()
-            .lock()
-            .unwrap()
-            .clone()
-            .get(&locale)
-            .cloned()
-            .map(|__v| serde_json::to_value(&(__v)).unwrap())
-            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
-        &key,
-    ))
-    .clone();
-    if __xlate_value_compare("is", &result, &{
-        let _ = (());
-        serde_json::Value::Null
-    }) {
-        let mut translations = _TRANSLATIONS
-            .iter()
-            .find(|(__k, _)| *__k == key.as_str())
-            .map(|(_, __v)| *__v)
-            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
-        result = serde_json::Value::String(
-            (translations
-                .iter()
-                .find(|(__k, _)| *__k == locale.as_str())
-                .map(|(_, __v)| *__v)
-                .unwrap_or(
-                    translations
-                        .iter()
-                        .find(|(__k, _)| *__k == DEFAULT_LOCALE)
-                        .map(|(_, __v)| *__v)
-                        .unwrap_or(key),
-                ))
-            .to_string(),
-        );
+    let mut result = (__get(&__global__KEY_CATALOGS().lock().unwrap().clone().get(&locale).cloned().map(|__v| serde_json::to_value(&(__v)).unwrap()).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())), &key)).clone();
+    if __xlate_value_compare("is", &result, &{ let _ = (()); serde_json::Value::Null }) {
+        let mut translations = _TRANSLATIONS.iter().find(|(__k, _)| *__k == key.as_str()).map(|(_, __v)| *__v).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
+        result = serde_json::Value::String((translations.iter().find(|(__k, _)| *__k == locale.as_str()).map(|(_, __v)| *__v).unwrap_or(translations.iter().find(|(__k, _)| *__k == DEFAULT_LOCALE).map(|(_, __v)| *__v).unwrap_or(key))).to_string());
     }
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
-pub fn tr(
-    key: String,
-    guild_id: Option<i64>,
-    mut locale: Option<String>,
-    values: HashMap<String, Value>,
-) -> String {
+pub fn tr(key: String, guild_id: Option<i64>, mut locale: Option<String>, values: HashMap<String, Value>) -> String {
     if locale.is_none() {
-        locale = Some(if guild_id.is_some() {
-            guild_locale(guild_id.unwrap(), ())
-        } else {
-            DEFAULT_LOCALE.to_string()
-        });
+        locale = Some(if guild_id.is_some() { guild_locale(guild_id.unwrap(), ()) } else { DEFAULT_LOCALE.to_string() });
     }
-    locale = Some(normalize_locale(
-        &(serde_json::to_value(&(locale.clone().unwrap())).unwrap()),
-    ));
-    let mut result = {
-        let __v = (__get(
-            &__global__KEY_CATALOGS()
-                .lock()
-                .unwrap()
-                .clone()
-                .get(&locale.clone().unwrap())
-                .cloned()
-                .map(|__v| serde_json::to_value(&(__v)).unwrap())
-                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
-            &key,
-        ))
-        .clone();
-        if __truthy(&(__v)) {
-            (__v).clone()
-        } else {
-            {
-                let __v = (__get(
-                    &__global__KEY_CATALOGS()
-                        .lock()
-                        .unwrap()
-                        .clone()
-                        .get("en")
-                        .cloned()
-                        .map(|__v| serde_json::to_value(&(__v)).unwrap())
-                        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
-                    &key,
-                ))
-                .clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    {
-                        let __v = (__get(
-                            &__global__KEY_CATALOGS()
-                                .lock()
-                                .unwrap()
-                                .clone()
-                                .get(DEFAULT_LOCALE)
-                                .cloned()
-                                .map(|__v| serde_json::to_value(&(__v)).unwrap())
-                                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
-                            &key,
-                        ))
-                        .clone();
-                        if __truthy(&(__v)) {
-                            (__v).clone()
-                        } else {
-                            {
-                                let __v = (__get(
-                                    &__global__KEY_CATALOGS()
-                                        .lock()
-                                        .unwrap()
-                                        .clone()
-                                        .get("ja")
-                                        .cloned()
-                                        .map(|__v| serde_json::to_value(&(__v)).unwrap())
-                                        .unwrap_or(serde_json::Value::Object(
-                                            vec![].into_iter().collect(),
-                                        )),
-                                    &key,
-                                ))
-                                .clone();
-                                if __truthy(&(__v)) {
-                                    (__v).clone()
-                                } else {
-                                    {
-                                        let __v = (_TRANSLATIONS
-                                            .iter()
-                                            .find(|(__k, _)| *__k == key.as_str())
-                                            .map(|(_, __v)| *__v)
-                                            .unwrap_or(serde_json::Value::Object(
-                                                vec![].into_iter().collect(),
-                                            ))
-                                            .iter()
-                                            .find(|(__k, _)| *__k == locale.clone().unwrap())
-                                            .map(|(_, __v)| *__v))
-                                        .clone();
-                                        if !(__v).is_empty() {
-                                            serde_json::Value::String((__v).to_string())
-                                        } else {
-                                            {
-                                                let __v = (_TRANSLATIONS
-                                                    .iter()
-                                                    .find(|(__k, _)| *__k == key.as_str())
-                                                    .map(|(_, __v)| *__v)
-                                                    .unwrap_or(serde_json::Value::Object(
-                                                        vec![].into_iter().collect(),
-                                                    ))
-                                                    .iter()
-                                                    .find(|(__k, _)| *__k == DEFAULT_LOCALE)
-                                                    .map(|(_, __v)| *__v))
-                                                .clone();
-                                                if !(__v).is_empty() {
-                                                    serde_json::Value::String((__v).to_string())
-                                                } else {
-                                                    serde_json::to_value(&(key)).unwrap()
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    };
+    locale = Some(normalize_locale(&(serde_json::to_value(&(locale.clone().unwrap())).unwrap())));
+    let mut result = { let __v = (__get(&__global__KEY_CATALOGS().lock().unwrap().clone().get(&locale.clone().unwrap()).cloned().map(|__v| serde_json::to_value(&(__v)).unwrap()).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())), &key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&__global__KEY_CATALOGS().lock().unwrap().clone().get("en").cloned().map(|__v| serde_json::to_value(&(__v)).unwrap()).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())), &key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&__global__KEY_CATALOGS().lock().unwrap().clone().get(DEFAULT_LOCALE).cloned().map(|__v| serde_json::to_value(&(__v)).unwrap()).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())), &key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&__global__KEY_CATALOGS().lock().unwrap().clone().get("ja").cloned().map(|__v| serde_json::to_value(&(__v)).unwrap()).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())), &key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (_TRANSLATIONS.iter().find(|(__k, _)| *__k == key.as_str()).map(|(_, __v)| *__v).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter().find(|(__k, _)| *__k == locale.clone().unwrap()).map(|(_, __v)| *__v)).clone(); if !(__v).is_empty() { serde_json::Value::String((__v).to_string()) } else { { let __v = (_TRANSLATIONS.iter().find(|(__k, _)| *__k == key.as_str()).map(|(_, __v)| *__v).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter().find(|(__k, _)| *__k == DEFAULT_LOCALE).map(|(_, __v)| *__v)).clone(); if !(__v).is_empty() { serde_json::Value::String((__v).to_string()) } else { serde_json::to_value(&(key)).unwrap() } } } } } } } } } } } };
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 pub fn translate_text(value: String, locale: String) -> String {
-    if (!({
-        let _ = &value;
-        true
-    }) || normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() != "en"
-        || !(_ENGLISH_PAIRS))
-    {
+    if (!(({ let _ = &value; true })) || normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() != "en" || !(_ENGLISH_PAIRS)) {
         return value;
     }
     let mut result = value;
@@ -1551,195 +1344,59 @@ pub fn translate_text(value: String, locale: String) -> String {
 }
 
 pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
-    let mut guild = sender
-        .get("guild")
-        .cloned()
-        .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if (__xlate_value_compare("is-not", &guild, &{
-        let _ = (());
-        serde_json::Value::Null
-    }) && ({
-        let __v = &(guild
-            .get("id")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap()));
-        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
-    })) {
-        return Some(
-            (guild.get("id").cloned().unwrap_or(serde_json::Value::Null))
-                .as_i64()
-                .unwrap(),
-        );
+    let mut guild = sender.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
+    if (__xlate_value_compare("is-not", &guild, &{ let _ = (()); serde_json::Value::Null }) && ({ let __v = &(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) })) {
+        return Some((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
     }
-    let mut parent = sender
-        .get("_parent")
-        .cloned()
-        .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &parent, &{
-        let _ = (());
-        serde_json::Value::Null
-    }) {
-        let mut value = parent
-            .get("guild_id")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if (value.is_boolean() || value.is_i64() || value.is_u64()) {
-            return Some({
-                let __v = &(value);
-                if let Some(__b) = __v.as_bool() {
-                    __b as i64
-                } else {
-                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                }
-            });
+    let mut parent = sender.get("_parent").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
+    if __xlate_value_compare("is-not", &parent, &{ let _ = (()); serde_json::Value::Null }) {
+        let mut value = parent.get("guild_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
+        if ((value.is_boolean() || value.is_i64() || value.is_u64())) {
+            return Some({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } });
         }
     }
-    let mut value = sender
-        .get("guild_id")
-        .cloned()
-        .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if (value.is_boolean() || value.is_i64() || value.is_u64()) {
-        Some({
-            let __v = &(value);
-            if let Some(__b) = __v.as_bool() {
-                __b as i64
-            } else {
-                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-            }
-        })
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    let mut value = sender.get("guild_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
+    if ((value.is_boolean() || value.is_i64() || value.is_u64())) { Some({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) } else { { let _ = (()); None } }
 }
 
 pub fn _translate_embed(embed: &Value, locale: String) {
-    for attribute in {
-        let __t = (("title".to_string(), "description".to_string()));
-        vec![__t.0.clone(), __t.1.clone()].into_iter()
-    } {
+    for attribute in { let __t = (("title".to_string(), "description".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
         let mut value = getattr(embed, attribute, ());
-        if ({
-            let _ = &value;
-            false
-        }) {
+        if ({ let _ = &value; false }) {
             setattr(embed, attribute, translate_text(value, locale));
         }
     }
-    let mut footer = embed
-        .get("footer")
-        .cloned()
-        .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if (__xlate_value_compare("is-not", &footer, &{
-        let _ = (());
-        serde_json::Value::Null
-    }) && ({
-        let __v = &(footer
-            .get("text")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap()));
-        (__v.is_string())
-    })) {
+    let mut footer = embed.get("footer").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
+    if (__xlate_value_compare("is-not", &footer, &{ let _ = (()); serde_json::Value::Null }) && ({ let __v = &(footer.get("text").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())); (__v.is_string()) })) {
         embed.set_footer();
     }
-    let mut author = embed
-        .get("author")
-        .cloned()
-        .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if (__xlate_value_compare("is-not", &author, &{
-        let _ = (());
-        serde_json::Value::Null
-    }) && ({
-        let __v = &(author
-            .get("name")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap()));
-        (__v.is_string())
-    })) {
+    let mut author = embed.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
+    if (__xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) && ({ let __v = &(author.get("name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())); (__v.is_string()) })) {
         embed.set_author();
     }
-    for (index, field) in {
-        let __v = (embed
-            .get("fields")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap()));
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    }
-    .enumerate()
-    .map(|(__i, __x)| (__i as i64 + 0, __x))
-    {
+    for (index, field) in { let __v = (embed.get("fields").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         embed.set_field_at(index);
     }
 }
 
 pub fn _translate_view(view: &Value, locale: String) {
-    let mut visited: HashSet<i64> = {
-        let __src: HashSet<Value> = (std::collections::HashSet::new());
-        __src
-            .into_iter()
-            .map(|__x| (__x).as_i64().unwrap())
-            .collect::<HashSet<i64>>()
-    };
+    let mut visited: HashSet<i64> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() };
     fn visit(item: &Value) {
-        if (__xlate_value_compare("is", &(item).clone(), &{
-            let _ = (());
-            serde_json::Value::Null
-        }) || (item.is_string()
-            || false
-            || (item.is_boolean() || item.is_i64() || item.is_u64())
-            || item.is_f64()
-            || item.is_boolean())
-            || visited.contains(&id(item)))
-        {
+        if (__xlate_value_compare("is", &(item).clone(), &{ let _ = (()); serde_json::Value::Null }) || (item.is_string() || false || (item.is_boolean() || item.is_i64() || item.is_u64()) || item.is_f64() || item.is_boolean()) || visited.contains(&id(item))) {
             return;
         }
-        {
-            visited.insert(id(item));
-        };
-        for attribute in {
-            let __t = ((
-                "label".to_string(),
-                "placeholder".to_string(),
-                "title".to_string(),
-                "description".to_string(),
-                "content".to_string(),
-            ));
-            vec![
-                __t.0.clone(),
-                __t.1.clone(),
-                __t.2.clone(),
-                __t.3.clone(),
-                __t.4.clone(),
-            ]
-            .into_iter()
-        } {
+        { visited.insert(id(item)); };
+        for attribute in { let __t = (("label".to_string(), "placeholder".to_string(), "title".to_string(), "description".to_string(), "content".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
             let mut value = getattr(item, attribute, ());
-            if ({
-                let _ = &value;
-                false
-            }) {
+            if ({ let _ = &value; false }) {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_1: Option<()> = None;
                     let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_0 =
-                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            setattr(item, attribute, translate_text(value, locale));
-                            None
-                        }));
+                    let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        setattr(item, attribute, translate_text(value, locale));
+                        None
+                    }));
                     match __try_res_0 {
                         Ok(__r) => {
                             if __r.is_some() {
@@ -1751,16 +1408,12 @@ pub fn _translate_view(view: &Value, locale: String) {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "AttributeError|TypeError") {
-                                    let __h_res_3 = std::panic::catch_unwind(
-                                        std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
-                                    );
+                                    let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        None
+                                    }));
                                     match __h_res_3 {
-                                        Ok(__hr) => {
-                                            __try_ret_1 = __hr;
-                                        }
-                                        Err(__hp) => {
-                                            __try_pend_2 = Some(__hp);
-                                        }
+                                        Ok(__hr) => { __try_ret_1 = __hr; }
+                                        Err(__hp) => { __try_pend_2 = Some(__hp); }
                                     }
                                 } else {
                                     __try_pend_2 = Some(__payload);
@@ -1779,48 +1432,16 @@ pub fn _translate_view(view: &Value, locale: String) {
                 }
             }
         }
-        for option in {
-            let __v = (item
-                .get("options")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(())).unwrap()))
-            .clone();
-            if __truthy(&(__v)) {
-                Some(__v)
-            } else {
-                {
-                    let _ = (());
-                    None
-                }
-            }
-        }
-        .into_iter()
-        {
+        for option in { let __v = (item.get("options").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { Some(__v) } else { { let _ = (()); None } } }.into_iter() {
             visit(option);
         }
-        let mut accessory = item
-            .get("accessory")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if __xlate_value_compare("is-not", &accessory, &{
-            let _ = (());
-            serde_json::Value::Null
-        }) {
+        let mut accessory = item.get("accessory").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
+        if __xlate_value_compare("is-not", &accessory, &{ let _ = (()); serde_json::Value::Null }) {
             visit(&(accessory));
         }
-        for attribute in {
-            let __t = ((
-                "children".to_string(),
-                "items".to_string(),
-                "components".to_string(),
-            ));
-            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-        } {
+        for attribute in { let __t = (("children".to_string(), "items".to_string(), "components".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let mut children = getattr(item, attribute, ());
-            if {
-                let _ = (children);
-                false
-            } {
+            if { let _ = (children); false } {
                 for child in children.into_iter() {
                     visit(child);
                 }
@@ -1843,11 +1464,10 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
         __xlate_install_exc_hook();
         let mut __try_ret_5: Option<Value> = None;
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                locale = guild_locale(guild_id.unwrap(), ());
-                None
-            }));
+        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+            locale = guild_locale(guild_id.unwrap(), ());
+            None
+        }));
         match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1859,19 +1479,13 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Value> {
-                                return Some((kwargs).clone());
-                                None
-                            },
-                        ));
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                            return Some((kwargs).clone());
+                            None
+                        }));
                         match __h_res_7 {
-                            Ok(__hr) => {
-                                __try_ret_5 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_5 = __hr; }
+                            Err(__hp) => { __try_pend_6 = Some(__hp); }
                         }
                     } else {
                         __try_pend_6 = Some(__payload);
@@ -1892,64 +1506,28 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
         return (kwargs).clone();
     }
     let mut result = serde_json::to_value(&(kwargs)).unwrap_or(serde_json::Value::Null);
-    if ({
-        let __v = &(__get(&result, "content"));
-        (__v.is_string())
-    }) {
-        result["content"] = serde_json::to_value(
-            &(translate_text(
-                __str_of(
-                    &((result)
-                        .get("content")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "content")))
-                        .clone()),
-                ),
-                locale,
-            )),
-        )
-        .unwrap();
+    if ({ let __v = &(__get(&result, "content")); (__v.is_string()) }) {
+        result["content"] = serde_json::to_value(&(translate_text(__str_of(&((result).get("content").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "content"))).clone())), locale))).unwrap();
     }
     let mut embeds = (__get(&result, "embeds")).clone();
     if __truthy(&(embeds)) {
-        for embed in {
-            let __v = (embeds);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        } {
+        for embed in { let __v = (embeds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             _translate_embed(&(embed), locale);
         }
     }
     let mut embed = (__get(&result, "embed")).clone();
-    if __xlate_value_compare("is-not", &embed, &{
-        let _ = (());
-        serde_json::Value::Null
-    }) {
+    if __xlate_value_compare("is-not", &embed, &{ let _ = (()); serde_json::Value::Null }) {
         _translate_embed(&(embed), locale);
     }
     let mut view = (__get(&result, "view")).clone();
-    if __xlate_value_compare("is-not", &view, &{
-        let _ = (());
-        serde_json::Value::Null
-    }) {
+    if __xlate_value_compare("is-not", &view, &{ let _ = (()); serde_json::Value::Null }) {
         _translate_view(&(view), locale);
     }
     result
 }
 
 pub fn localize_object(value: &Value, locale: String) -> Value {
-    if (normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() == "en"
-        && value.get("children").is_some())
-    {
+    if (normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() == "en" && value.get("children").is_some()) {
         _translate_view(value, locale);
     }
     (value).clone()
@@ -1958,45 +1536,18 @@ pub fn localize_object(value: &Value, locale: String) -> Value {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FLAG_TO_LOCALE = LOCALE_FLAGS
-            .to_vec()
-            .iter()
-            .filter_map(|__comp_item| {
-                let (locale, flag) = __comp_item.clone();
-                Some((flag.to_string(), locale))
-            })
-            .collect::<std::collections::HashMap<_, _>>();
+        let mut FLAG_TO_LOCALE = LOCALE_FLAGS.to_vec().iter().filter_map(|__comp_item| { let (locale, flag) = __comp_item.clone(); Some((flag.to_string(), locale)) }).collect::<std::collections::HashMap<_, _>>();
         let mut _REPO_ROOT = crate::core::support::data_paths::repo_root();
-        for _locale in {
-            let __t = (SUPPORTED_LOCALES);
-            vec![
-                __t.0.clone(),
-                __t.1.clone(),
-                __t.2.clone(),
-                __t.3.clone(),
-                __t.4.clone(),
-                __t.5.clone(),
-                __t.6.clone(),
-                __t.7.clone(),
-            ]
-            .into_iter()
-        } {
+        for _locale in { let __t = (SUPPORTED_LOCALES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone()].into_iter() } {
             let mut _data: Value = serde_json::Value::Null;
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_9: Option<()> = None;
                 let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_8 =
-                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                        _data = serde_json::from_str::<serde_json::Value>(
-                            &std::fs::read_to_string(
-                                &__data__KEY_CATALOG_DIR().join(&format!("{}.json", _locale)),
-                            )
-                            .unwrap(),
-                        )
-                        .unwrap();
-                        None
-                    }));
+                let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    _data = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&__data__KEY_CATALOG_DIR().join(&format!("{}.json", _locale))).unwrap()).unwrap();
+                    None
+                }));
                 match __try_res_8 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -2008,20 +1559,13 @@ pub fn main() {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "FileNotFoundError|OSError|ValueError") {
-                                let __h_res_11 = std::panic::catch_unwind(
-                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                        _data =
-                                            serde_json::Value::Object(vec![].into_iter().collect());
-                                        None
-                                    }),
-                                );
+                                let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    _data = serde_json::Value::Object(vec![].into_iter().collect());
+                                    None
+                                }));
                                 match __h_res_11 {
-                                    Ok(__hr) => {
-                                        __try_ret_9 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_10 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_9 = __hr; }
+                                    Err(__hp) => { __try_pend_10 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_10 = Some(__payload);
@@ -2039,22 +1583,7 @@ pub fn main() {
                 }
             }
             if (_data.is_object()) {
-                {
-                    let __k = _locale.to_string();
-                    let __v = _data
-                        .as_object()
-                        .unwrap()
-                        .iter()
-                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                        .collect::<Vec<(String, serde_json::Value)>>()
-                        .iter()
-                        .filter_map(|__comp_item| {
-                            let (k, v) = __comp_item.clone();
-                            Some((format!("{}", k), __str_of(&v)))
-                        })
-                        .collect::<std::collections::HashMap<_, _>>();
-                    __global__KEY_CATALOGS().lock().unwrap().insert(__k, __v);
-                }
+                { let __k = _locale.to_string(); let __v = _data.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); Some((format!("{}", k), __str_of(&v))) }).collect::<std::collections::HashMap<_, _>>(); __global__KEY_CATALOGS().lock().unwrap().insert(__k, __v); }
             }
         }
         let mut _ENGLISH_CATALOG: Value = serde_json::Value::Null;
@@ -2062,15 +1591,10 @@ pub fn main() {
             __xlate_install_exc_hook();
             let mut __try_ret_13: Option<()> = None;
             let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_12 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    let mut _ENGLISH_CATALOG: HashMap<String, String> =
-                        serde_json::from_str::<serde_json::Value>(
-                            &std::fs::read_to_string(&__data__CATALOG_PATH()).unwrap(),
-                        )
-                        .unwrap();
-                    None
-                }));
+            let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut _ENGLISH_CATALOG: HashMap<String, String> = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&__data__CATALOG_PATH()).unwrap()).unwrap();
+                None
+            }));
             match __try_res_12 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2082,20 +1606,13 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError|OSError|ValueError") {
-                            let __h_res_15 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    _ENGLISH_CATALOG =
-                                        serde_json::Value::Object(vec![].into_iter().collect());
-                                    None
-                                }),
-                            );
+                            let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                _ENGLISH_CATALOG = serde_json::Value::Object(vec![].into_iter().collect());
+                                None
+                            }));
                             match __h_res_15 {
-                                Ok(__hr) => {
-                                    __try_ret_13 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_14 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_13 = __hr; }
+                                Err(__hp) => { __try_pend_14 = Some(__hp); }
                             }
                         } else {
                             __try_pend_14 = Some(__payload);
@@ -2112,69 +1629,7 @@ pub fn main() {
                 return;
             }
         }
-        let mut _ENGLISH_PAIRS = {
-            let __v = _ENGLISH_CATALOG
-                .as_object()
-                .unwrap()
-                .iter()
-                .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                .collect::<Vec<(String, serde_json::Value)>>()
-                .iter()
-                .cloned()
-                .filter_map(|__comp_item| {
-                    let (source, target) = __comp_item.clone();
-                    if __truthy(
-                        &({
-                            let __v = (source).clone();
-                            if !(__v).is_empty() {
-                                {
-                                    let __v = (target).clone();
-                                    if __truthy(&(__v)) {
-                                        serde_json::to_value(
-                                            &(__xlate_value_compare(
-                                                "!=",
-                                                &serde_json::to_value(&(source)).unwrap(),
-                                                &target,
-                                            )),
-                                        )
-                                        .unwrap()
-                                    } else {
-                                        __v
-                                    }
-                                }
-                            } else {
-                                serde_json::to_value(&(__v)).unwrap()
-                            }
-                        }),
-                    ) {
-                        Some((source, target))
-                    } else {
-                        None
-                    }
-                })
-                .clone();
-            let __rev = true;
-            let __kf = |__xlate_elem: (String, Value)| {
-                let pair = __xlate_elem;
-                (((pair).0).chars().count() as i64)
-            };
-            let mut __d: Vec<_> = __v
-                .into_iter()
-                .map(|__x| (__kf(__x.clone()), __x))
-                .collect();
-            __d.sort_by(|__a, __b| {
-                let __o = __a
-                    .0
-                    .partial_cmp(&__b.0)
-                    .unwrap_or(std::cmp::Ordering::Equal);
-                if __rev {
-                    __o.reverse()
-                } else {
-                    __o
-                }
-            });
-            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
-        };
+        let mut _ENGLISH_PAIRS = { let __v = _ENGLISH_CATALOG.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().filter_map(|__comp_item| { let (source, target) = __comp_item.clone(); if __truthy(&({ let __v = (source).clone(); if !(__v).is_empty() { { let __v = (target).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__xlate_value_compare("!=", &serde_json::to_value(&(source)).unwrap(), &target))).unwrap() } else { __v } } } else { serde_json::to_value(&(__v)).unwrap() } })) { Some((source, target)) } else { None } }).clone(); let __rev = true; let __kf = |__xlate_elem: (String, Value)| { let pair = __xlate_elem; (((pair).0).chars().count() as i64) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -14,11 +14,7 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -148,7 +144,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -169,7 +168,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -197,7 +199,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -208,7 +213,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -216,14 +225,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -238,14 +253,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -257,7 +277,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -296,8 +317,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -307,16 +334,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -327,10 +351,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -346,7 +376,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -368,7 +402,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -419,8 +455,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -428,7 +470,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -467,7 +511,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -479,7 +525,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -516,7 +565,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -563,31 +615,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -597,7 +630,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -630,24 +666,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -771,7 +821,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -851,10 +902,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -863,29 +911,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -895,10 +931,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -908,9 +941,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -925,18 +957,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -947,9 +971,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
-    __f: F,
-) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -969,115 +991,32 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1110,123 +1049,48 @@ fn __xlate_parse_int(s: &str) -> i64 {
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise(
-            "ValueError",
-            format!("could not convert string to float: '{}'", s),
-        ),
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct __XlateColor {
-    pub value: i64,
-}
+pub struct __XlateColor { pub value: i64 }
 impl __XlateColor {
-    fn new(value: i64) -> Self {
-        Self { value }
-    }
-    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
-        Self {
-            value: (r << 16) + (g << 8) + b,
-        }
-    }
-    fn teal() -> Self {
-        Self::new(0x1abc9c)
-    }
-    fn dark_teal() -> Self {
-        Self::new(0x11806a)
-    }
-    fn green() -> Self {
-        Self::new(0x2ecc71)
-    }
-    fn dark_green() -> Self {
-        Self::new(0x1f8b4c)
-    }
-    fn blue() -> Self {
-        Self::new(0x3498db)
-    }
-    fn dark_blue() -> Self {
-        Self::new(0x206694)
-    }
-    fn purple() -> Self {
-        Self::new(0x9b59b6)
-    }
-    fn dark_purple() -> Self {
-        Self::new(0x71368a)
-    }
-    fn magenta() -> Self {
-        Self::new(0xe91e63)
-    }
-    fn dark_magenta() -> Self {
-        Self::new(0xad1457)
-    }
-    fn gold() -> Self {
-        Self::new(0xf1c40f)
-    }
-    fn dark_gold() -> Self {
-        Self::new(0xc27c0e)
-    }
-    fn orange() -> Self {
-        Self::new(0xe67e22)
-    }
-    fn dark_orange() -> Self {
-        Self::new(0xa84300)
-    }
-    fn red() -> Self {
-        Self::new(0xe74c3c)
-    }
-    fn dark_red() -> Self {
-        Self::new(0x992d22)
-    }
-    fn lighter_grey() -> Self {
-        Self::new(0x95a5a6)
-    }
-    fn dark_grey() -> Self {
-        Self::new(0x607d8b)
-    }
-    fn light_grey() -> Self {
-        Self::new(0x979c9f)
-    }
-    fn darker_grey() -> Self {
-        Self::new(0x546e7a)
-    }
-    fn og_blurple() -> Self {
-        Self::new(0x7289da)
-    }
-    fn blurple() -> Self {
-        Self::new(0x5865f2)
-    }
-    fn greyple() -> Self {
-        Self::new(0x99aab5)
-    }
-    fn dark_theme() -> Self {
-        Self::new(0x1a1a1e)
-    }
-    fn fuchsia() -> Self {
-        Self::new(0xeb459e)
-    }
-    fn yellow() -> Self {
-        Self::new(0xfee75c)
-    }
-    fn brand_green() -> Self {
-        Self::new(0x57f287)
-    }
-    fn brand_red() -> Self {
-        Self::new(0xed4245)
-    }
-    fn pink() -> Self {
-        Self::new(0xeb459e)
-    }
-    fn default() -> Self {
-        Self::new(0)
-    }
-    fn random() -> Self {
-        Self::new(0)
-    }
+    fn new(value: i64) -> Self { Self { value } }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self { Self { value: (r << 16) + (g << 8) + b } }
+    fn teal() -> Self { Self::new(0x1abc9c) }
+    fn dark_teal() -> Self { Self::new(0x11806a) }
+    fn green() -> Self { Self::new(0x2ecc71) }
+    fn dark_green() -> Self { Self::new(0x1f8b4c) }
+    fn blue() -> Self { Self::new(0x3498db) }
+    fn dark_blue() -> Self { Self::new(0x206694) }
+    fn purple() -> Self { Self::new(0x9b59b6) }
+    fn dark_purple() -> Self { Self::new(0x71368a) }
+    fn magenta() -> Self { Self::new(0xe91e63) }
+    fn dark_magenta() -> Self { Self::new(0xad1457) }
+    fn gold() -> Self { Self::new(0xf1c40f) }
+    fn dark_gold() -> Self { Self::new(0xc27c0e) }
+    fn orange() -> Self { Self::new(0xe67e22) }
+    fn dark_orange() -> Self { Self::new(0xa84300) }
+    fn red() -> Self { Self::new(0xe74c3c) }
+    fn dark_red() -> Self { Self::new(0x992d22) }
+    fn lighter_grey() -> Self { Self::new(0x95a5a6) }
+    fn dark_grey() -> Self { Self::new(0x607d8b) }
+    fn light_grey() -> Self { Self::new(0x979c9f) }
+    fn darker_grey() -> Self { Self::new(0x546e7a) }
+    fn og_blurple() -> Self { Self::new(0x7289da) }
+    fn blurple() -> Self { Self::new(0x5865f2) }
+    fn greyple() -> Self { Self::new(0x99aab5) }
+    fn dark_theme() -> Self { Self::new(0x1a1a1e) }
+    fn fuchsia() -> Self { Self::new(0xeb459e) }
+    fn yellow() -> Self { Self::new(0xfee75c) }
+    fn brand_green() -> Self { Self::new(0x57f287) }
+    fn brand_red() -> Self { Self::new(0xed4245) }
+    fn pink() -> Self { Self::new(0xeb459e) }
+    fn default() -> Self { Self::new(0) }
+    fn random() -> Self { Self::new(0) }
 }
 impl std::fmt::Display for __XlateColor {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "#{:06x}", self.value)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "#{:06x}", self.value) }
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct __XlateEmbed {
@@ -1242,150 +1106,60 @@ pub struct __XlateEmbed {
     pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
-    fn new(
-        title: Option<String>,
-        description: Option<String>,
-        url: Option<String>,
-        color: Option<i64>,
-        timestamp: Option<String>,
-    ) -> Self {
-        Self {
-            title,
-            description,
-            url,
-            color,
-            timestamp,
-            footer: None,
-            image: None,
-            thumbnail: None,
-            author: None,
-            fields: Vec::new(),
-        }
+    fn new(title: Option<String>, description: Option<String>, url: Option<String>, color: Option<i64>, timestamp: Option<String>) -> Self {
+        Self { title, description, url, color, timestamp, footer: None, image: None, thumbnail: None, author: None, fields: Vec::new() }
     }
     fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
-        self.fields
-            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.fields.push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
         self.clone()
     }
     fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
-        let i = if index < 0 {
-            (self.fields.len() as i64 + index).max(0) as usize
-        } else {
-            (index as usize).min(self.fields.len())
-        };
-        self.fields.insert(
-            i,
-            serde_json::json!({ "inline": inline, "name": name, "value": value }),
-        );
+        let i = if index < 0 { (self.fields.len() as i64 + index).max(0) as usize } else { (index as usize).min(self.fields.len()) };
+        self.fields.insert(i, serde_json::json!({ "inline": inline, "name": name, "value": value }));
         self.clone()
     }
     fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
-        let i = if index < 0 {
-            (self.fields.len() as i64 + index) as usize
-        } else {
-            index as usize
-        };
+        let i = if index < 0 { (self.fields.len() as i64 + index) as usize } else { index as usize };
         self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
         self.clone()
     }
     fn remove_field(&mut self, index: i64) -> Self {
-        let i = if index < 0 {
-            (self.fields.len() as i64 + index) as usize
-        } else {
-            index as usize
-        };
-        if i < self.fields.len() {
-            self.fields.remove(i);
-        }
+        let i = if index < 0 { (self.fields.len() as i64 + index) as usize } else { index as usize };
+        if i < self.fields.len() { self.fields.remove(i); }
         self.clone()
     }
-    fn clear_fields(&mut self) -> Self {
-        self.fields.clear();
-        self.clone()
-    }
+    fn clear_fields(&mut self) -> Self { self.fields.clear(); self.clone() }
     fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
         let mut m = serde_json::Map::new();
-        if let Some(t) = text {
-            m.insert("text".to_string(), serde_json::Value::String(t));
-        }
-        if let Some(u) = icon_url {
-            m.insert("icon_url".to_string(), serde_json::Value::String(u));
-        }
+        if let Some(t) = text { m.insert("text".to_string(), serde_json::Value::String(t)); }
+        if let Some(u) = icon_url { m.insert("icon_url".to_string(), serde_json::Value::String(u)); }
         self.footer = Some(serde_json::Value::Object(m));
         self.clone()
     }
-    fn set_image(&mut self, url: String) -> Self {
-        self.image = Some(serde_json::json!({ "url": url }));
-        self.clone()
-    }
-    fn set_thumbnail(&mut self, url: String) -> Self {
-        self.thumbnail = Some(serde_json::json!({ "url": url }));
-        self.clone()
-    }
+    fn set_image(&mut self, url: String) -> Self { self.image = Some(serde_json::json!({ "url": url })); self.clone() }
+    fn set_thumbnail(&mut self, url: String) -> Self { self.thumbnail = Some(serde_json::json!({ "url": url })); self.clone() }
     fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
         let mut m = serde_json::Map::new();
         m.insert("name".to_string(), serde_json::Value::String(name));
-        if let Some(u) = url {
-            m.insert("url".to_string(), serde_json::Value::String(u));
-        }
-        if let Some(u) = icon_url {
-            m.insert("icon_url".to_string(), serde_json::Value::String(u));
-        }
+        if let Some(u) = url { m.insert("url".to_string(), serde_json::Value::String(u)); }
+        if let Some(u) = icon_url { m.insert("icon_url".to_string(), serde_json::Value::String(u)); }
         self.author = Some(serde_json::Value::Object(m));
         self.clone()
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut m = serde_json::Map::new();
-        if let Some(v) = &self.footer {
-            m.insert("footer".to_string(), v.clone());
-        }
-        if let Some(v) = &self.image {
-            m.insert("image".to_string(), v.clone());
-        }
-        if let Some(v) = &self.thumbnail {
-            m.insert("thumbnail".to_string(), v.clone());
-        }
-        if let Some(v) = &self.author {
-            m.insert("author".to_string(), v.clone());
-        }
-        if !self.fields.is_empty() {
-            m.insert(
-                "fields".to_string(),
-                serde_json::Value::Array(self.fields.clone()),
-            );
-        }
+        if let Some(v) = &self.footer { m.insert("footer".to_string(), v.clone()); }
+        if let Some(v) = &self.image { m.insert("image".to_string(), v.clone()); }
+        if let Some(v) = &self.thumbnail { m.insert("thumbnail".to_string(), v.clone()); }
+        if let Some(v) = &self.author { m.insert("author".to_string(), v.clone()); }
+        if !self.fields.is_empty() { m.insert("fields".to_string(), serde_json::Value::Array(self.fields.clone())); }
         m.insert("flags".to_string(), serde_json::json!(0));
-        if let Some(c) = self.color {
-            m.insert("color".to_string(), serde_json::json!(c));
-        }
-        if let Some(t) = &self.timestamp {
-            m.insert(
-                "timestamp".to_string(),
-                serde_json::Value::String(t.clone()),
-            );
-        }
-        m.insert(
-            "type".to_string(),
-            serde_json::Value::String("rich".to_string()),
-        );
-        if let Some(d) = &self.description {
-            if !d.is_empty() {
-                m.insert(
-                    "description".to_string(),
-                    serde_json::Value::String(d.clone()),
-                );
-            }
-        }
-        if let Some(u) = &self.url {
-            if !u.is_empty() {
-                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
-            }
-        }
-        if let Some(t) = &self.title {
-            if !t.is_empty() {
-                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
-            }
-        }
+        if let Some(c) = self.color { m.insert("color".to_string(), serde_json::json!(c)); }
+        if let Some(t) = &self.timestamp { m.insert("timestamp".to_string(), serde_json::Value::String(t.clone())); }
+        m.insert("type".to_string(), serde_json::Value::String("rich".to_string()));
+        if let Some(d) = &self.description { if !d.is_empty() { m.insert("description".to_string(), serde_json::Value::String(d.clone())); } }
+        if let Some(u) = &self.url { if !u.is_empty() { m.insert("url".to_string(), serde_json::Value::String(u.clone())); } }
+        if let Some(t) = &self.title { if !t.is_empty() { m.insert("title".to_string(), serde_json::Value::String(t.clone())); } }
         serde_json::Value::Object(m)
     }
 }
@@ -1398,137 +1172,49 @@ pub struct __XlateSelectOption {
     pub default: bool,
 }
 impl __XlateSelectOption {
-    fn new(
-        label: String,
-        value: String,
-        description: Option<String>,
-        emoji: Option<serde_json::Value>,
-        default: bool,
-    ) -> Self {
-        Self {
-            label,
-            value,
-            description,
-            emoji,
-            default,
-        }
+    fn new(label: String, value: String, description: Option<String>, emoji: Option<serde_json::Value>, default: bool) -> Self {
+        Self { label, value, description, emoji, default }
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut m = serde_json::Map::new();
-        m.insert(
-            "label".to_string(),
-            serde_json::Value::String(self.label.clone()),
-        );
-        m.insert(
-            "value".to_string(),
-            serde_json::Value::String(self.value.clone()),
-        );
+        m.insert("label".to_string(), serde_json::Value::String(self.label.clone()));
+        m.insert("value".to_string(), serde_json::Value::String(self.value.clone()));
         m.insert("default".to_string(), serde_json::json!(self.default));
-        if let Some(d) = &self.description {
-            m.insert(
-                "description".to_string(),
-                serde_json::Value::String(d.clone()),
-            );
-        }
-        if let Some(e) = &self.emoji {
-            m.insert("emoji".to_string(), e.clone());
-        }
+        if let Some(d) = &self.description { m.insert("description".to_string(), serde_json::Value::String(d.clone())); }
+        if let Some(e) = &self.emoji { m.insert("emoji".to_string(), e.clone()); }
         serde_json::Value::Object(m)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateTimedelta {
-    pub total_us: i128,
-}
+pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
-        Self {
-            total_us: (days as i128) * 86_400_000_000
-                + (seconds as i128) * 1_000_000
-                + (microseconds as i128),
-        }
+        Self { total_us: (days as i128) * 86_400_000_000 + (seconds as i128) * 1_000_000 + (microseconds as i128) }
     }
-    pub fn from_parts(
-        days: i64,
-        seconds: i64,
-        microseconds: i64,
-        milliseconds: i64,
-        minutes: i64,
-        hours: i64,
-        weeks: i64,
-    ) -> Self {
-        Self {
-            total_us: (weeks as i128) * 604_800_000_000
-                + (days as i128) * 86_400_000_000
-                + (hours as i128) * 3_600_000_000
-                + (minutes as i128) * 60_000_000
-                + (seconds as i128) * 1_000_000
-                + (milliseconds as i128) * 1_000
-                + (microseconds as i128),
-        }
+    pub fn from_parts(days: i64, seconds: i64, microseconds: i64, milliseconds: i64, minutes: i64, hours: i64, weeks: i64) -> Self {
+        Self { total_us: (weeks as i128) * 604_800_000_000 + (days as i128) * 86_400_000_000 + (hours as i128) * 3_600_000_000 + (minutes as i128) * 60_000_000 + (seconds as i128) * 1_000_000 + (milliseconds as i128) * 1_000 + (microseconds as i128) }
     }
-    pub fn from_parts_f64(
-        days: f64,
-        seconds: f64,
-        microseconds: f64,
-        milliseconds: f64,
-        minutes: f64,
-        hours: f64,
-        weeks: f64,
-    ) -> Self {
-        let total_us = weeks * 604_800_000_000.0
-            + days * 86_400_000_000.0
-            + hours * 3_600_000_000.0
-            + minutes * 60_000_000.0
-            + seconds * 1_000_000.0
-            + milliseconds * 1_000.0
-            + microseconds;
-        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
-            __xlate_raise(
-                "OverflowError",
-                "days=999999999; seconds=0; microseconds=0".to_string(),
-            );
-        }
-        Self {
-            total_us: total_us.round_ties_even() as i128,
-        }
+    pub fn from_parts_f64(days: f64, seconds: f64, microseconds: f64, milliseconds: f64, minutes: f64, hours: f64, weeks: f64) -> Self {
+        let total_us = weeks * 604_800_000_000.0 + days * 86_400_000_000.0 + hours * 3_600_000_000.0 + minutes * 60_000_000.0 + seconds * 1_000_000.0 + milliseconds * 1_000.0 + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 { __xlate_raise("OverflowError", "days=999999999; seconds=0; microseconds=0".to_string()); }
+        Self { total_us: total_us.round_ties_even() as i128 }
     }
-    pub fn total_seconds(&self) -> f64 {
-        (self.total_us as f64) / 1_000_000.0
-    }
-    pub fn days(&self) -> i64 {
-        self.total_us.div_euclid(86_400_000_000) as i64
-    }
-    pub fn seconds(&self) -> i64 {
-        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
-    }
-    pub fn microseconds(&self) -> i64 {
-        (self.total_us.rem_euclid(1_000_000)) as i64
-    }
+    pub fn total_seconds(&self) -> f64 { (self.total_us as f64) / 1_000_000.0 }
+    pub fn days(&self) -> i64 { self.total_us.div_euclid(86_400_000_000) as i64 }
+    pub fn seconds(&self) -> i64 { (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64 }
+    pub fn microseconds(&self) -> i64 { (self.total_us.rem_euclid(1_000_000)) as i64 }
 }
 impl std::ops::Add for __XlateTimedelta {
     type Output = Self;
-    fn add(self, rhs: Self) -> Self {
-        Self {
-            total_us: self.total_us + rhs.total_us,
-        }
-    }
+    fn add(self, rhs: Self) -> Self { Self { total_us: self.total_us + rhs.total_us } }
 }
 impl std::ops::Sub for __XlateTimedelta {
     type Output = Self;
-    fn sub(self, rhs: Self) -> Self {
-        Self {
-            total_us: self.total_us - rhs.total_us,
-        }
-    }
+    fn sub(self, rhs: Self) -> Self { Self { total_us: self.total_us - rhs.total_us } }
 }
 impl std::ops::Neg for __XlateTimedelta {
     type Output = Self;
-    fn neg(self) -> Self {
-        Self {
-            total_us: -self.total_us,
-        }
-    }
+    fn neg(self) -> Self { Self { total_us: -self.total_us } }
 }
 impl std::fmt::Display for __XlateTimedelta {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1541,11 +1227,8 @@ impl std::fmt::Display for __XlateTimedelta {
         let ss = secs % 60;
         if d != 0 {
             let unit = if d == 1 || d == -1 { "day" } else { "days" };
-            if us != 0 {
-                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
-            } else {
-                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
-            }
+            if us != 0 { write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us) }
+            else { write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss) }
         } else if us != 0 {
             write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
         } else {
@@ -1554,40 +1237,17 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateDate {
-    pub year: i64,
-    pub month: i64,
-    pub day: i64,
-}
+pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
-        if year < 1 || year > 9999 || month < 1 || month > 12 {
-            __xlate_raise("ValueError", "date out of range".to_string());
-        }
+        if year < 1 || year > 9999 || month < 1 || month > 12 { __xlate_raise("ValueError", "date out of range".to_string()); }
         let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
-        let dim = match month {
-            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
-            4 | 6 | 9 | 11 => 30,
-            2 => {
-                if leap {
-                    29
-                } else {
-                    28
-                }
-            }
-            _ => 0,
-        };
-        if day < 1 || day > dim {
-            __xlate_raise("ValueError", "day is out of range for month".to_string());
-        }
+        let dim = match month { 1|3|5|7|8|10|12 => 31, 4|6|9|11 => 30, 2 => if leap { 29 } else { 28 }, _ => 0 };
+        if day < 1 || day > dim { __xlate_raise("ValueError", "day is out of range for month".to_string()); }
         Self { year, month, day }
     }
-    pub fn isoformat(&self) -> String {
-        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
-    }
-    pub fn strftime(&self, fmt: &str) -> String {
-        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
-    }
+    pub fn isoformat(&self) -> String { format!("{:04}-{:02}-{:02}", self.year, self.month, self.day) }
+    pub fn strftime(&self, fmt: &str) -> String { __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt) }
     pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1597,9 +1257,7 @@ impl __XlateDate {
         era * 146097 + doe - 305
     }
     pub fn from_ordinal(ord: i64) -> Self {
-        if ord < 1 || ord > 3652059 {
-            __xlate_raise("OverflowError", "date value out of range".to_string());
-        }
+        if ord < 1 || ord > 3652059 { __xlate_raise("OverflowError", "date value out of range".to_string()); }
         let z = ord + 305;
         let era = z.div_euclid(146097);
         let doe = z - era * 146097;
@@ -1610,44 +1268,28 @@ impl __XlateDate {
         let d = doy - (153 * mp + 2) / 5 + 1;
         let m = mp + if mp < 10 { 3 } else { -9 };
         let y = y + if m <= 2 { 1 } else { 0 };
-        Self {
-            year: y,
-            month: m,
-            day: d,
-        }
+        Self { year: y, month: m, day: d }
     }
 }
 impl std::ops::Sub<__XlateDate> for __XlateDate {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
-        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
-    }
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta { __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0) }
 }
 impl std::ops::Add<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
-        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
-    }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() + rhs.days()) }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
-        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
-    }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() - rhs.days()) }
 }
 impl std::fmt::Display for __XlateDate {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct __XlateTimezone {
-    pub offset_min: i64,
-}
+pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
-    pub fn utc() -> Self {
-        Self { offset_min: 0 }
-    }
+    pub fn utc() -> Self { Self { offset_min: 0 } }
     pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
@@ -1666,42 +1308,21 @@ pub struct __XlateDatetime {
     pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    pub fn new(
-        year: i64,
-        month: i64,
-        day: i64,
-        hour: i64,
-        minute: i64,
-        second: i64,
-        microsecond: i64,
-        tz: Option<__XlateTimezone>,
-    ) -> Self {
-        if !(0..24).contains(&hour)
-            || !(0..60).contains(&minute)
-            || !(0..60).contains(&second)
-            || !(0..1_000_000).contains(&microsecond)
-        {
+    pub fn new(year: i64, month: i64, day: i64, hour: i64, minute: i64, second: i64, microsecond: i64, tz: Option<__XlateTimezone>) -> Self {
+        if !(0..24).contains(&hour) || !(0..60).contains(&minute) || !(0..60).contains(&second) || !(0..1_000_000).contains(&microsecond) {
             __xlate_raise("ValueError", "datetime component out of range".to_string());
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour,
-            minute,
-            second,
-            microsecond,
+            hour, minute, second, microsecond,
             offset_min: tz.map(|t| t.offset_min),
         }
     }
     pub fn isoformat(&self) -> String {
-        let base = format!(
-            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
-            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
-        );
+        let base = format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}", self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second);
         let base = if self.microsecond != 0 {
             format!("{}.{:06}", base, self.microsecond)
-        } else {
-            base
-        };
+        } else { base };
         match self.offset_min {
             Some(off) => {
                 let sign = if off < 0 { '-' } else { '+' };
@@ -1712,64 +1333,58 @@ impl __XlateDatetime {
         }
     }
     pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+
         let time = match timespec {
+
             "hours" => format!("{:02}", self.hour),
 
             "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
 
             "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
 
-            "milliseconds" => format!(
-                "{:02}:{:02}:{:02}.{:03}",
-                self.hour,
-                self.minute,
-                self.second,
-                self.microsecond / 1000
-            ),
+            "milliseconds" => format!("{:02}:{:02}:{:02}.{:03}", self.hour, self.minute, self.second, self.microsecond / 1000),
 
-            "microseconds" => format!(
-                "{:02}:{:02}:{:02}.{:06}",
-                self.hour, self.minute, self.second, self.microsecond
-            ),
+            "microseconds" => format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond),
 
             "auto" => {
+
                 if self.microsecond != 0 {
-                    format!(
-                        "{:02}:{:02}:{:02}.{:06}",
-                        self.hour, self.minute, self.second, self.microsecond
-                    )
+
+                    format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond)
+
                 } else {
+
                     format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+
                 }
+
             }
 
-            _ => __xlate_raise(
-                "ValueError",
-                format!("Unknown timespec value: {}", timespec),
-            ),
+            _ => __xlate_raise("ValueError", format!("Unknown timespec value: {}", timespec)),
+
         };
 
-        let base = format!(
-            "{:04}-{:02}-{:02}{}{}",
-            self.date.year, self.date.month, self.date.day, sep, time
-        );
+        let base = format!("{:04}-{:02}-{:02}{}{}", self.date.year, self.date.month, self.date.day, sep, time);
 
         match self.offset_min {
+
             Some(off) => {
+
                 let sign = if off < 0 { '-' } else { '+' };
 
                 let a = off.abs();
 
                 format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+
             }
 
             None => base,
+
         }
+
     }
 
-    pub fn date(&self) -> __XlateDate {
-        self.date
-    }
+    pub fn date(&self) -> __XlateDate { self.date }
     pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
@@ -1786,14 +1401,7 @@ impl __XlateDatetime {
         let minute = ((rem % 3600.0) / 60.0) as i64;
         let second = (rem % 60.0) as i64;
         let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
-        Self {
-            date,
-            hour,
-            minute,
-            second,
-            microsecond,
-            offset_min: tz.map(|t| t.offset_min),
-        }
+        Self { date, hour, minute, second, microsecond, offset_min: tz.map(|t| t.offset_min) }
     }
     pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
@@ -1803,17 +1411,14 @@ impl __XlateDatetime {
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
     pub fn fromisoformat(s: &str) -> Self {
-        let bad =
-            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let bad = || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
         let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
             Some((d, r)) => (d, Some(r)),
             None => (t, None),
         };
         let dp: Vec<&str> = date_part.split('-').collect();
-        if dp.len() != 3 {
-            bad();
-        }
+        if dp.len() != 3 { bad(); }
         let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
         let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
         let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
@@ -1831,19 +1436,13 @@ impl __XlateDatetime {
                     let off = &off[1..];
                     let parts: Vec<&str> = off.split(':').collect();
                     let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
-                    let om: i64 = if parts.len() > 1 {
-                        parts[1].parse().unwrap_or_else(|_| bad())
-                    } else {
-                        0
-                    };
+                    let om: i64 = if parts.len() > 1 { parts[1].parse().unwrap_or_else(|_| bad()) } else { 0 };
                     offset_min = Some(sign * (oh * 60 + om));
                     time_part = tp;
                 }
             }
             let tp: Vec<&str> = time_part.split(':').collect();
-            if tp.len() < 2 || tp.len() > 3 {
-                bad();
-            }
+            if tp.len() < 2 || tp.len() > 3 { bad(); }
             hour = tp[0].parse().unwrap_or_else(|_| bad());
             minute = tp[1].parse().unwrap_or_else(|_| bad());
             if tp.len() == 3 {
@@ -1854,20 +1453,14 @@ impl __XlateDatetime {
                 second = sec.parse().unwrap_or_else(|_| bad());
                 if let Some(frac) = frac {
                     let mut f = frac.to_string();
-                    while f.len() < 6 {
-                        f.push('0');
-                    }
+                    while f.len() < 6 { f.push('0'); }
                     microsecond = f[..6].parse().unwrap_or_else(|_| bad());
                 }
             }
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour,
-            minute,
-            second,
-            microsecond,
-            offset_min,
+            hour, minute, second, microsecond, offset_min,
         }
     }
     pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
@@ -1917,20 +1510,14 @@ impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn add(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() + rhs.total_seconds();
-        Self::from_timestamp(
-            ts,
-            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
-        )
+        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
     }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn sub(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() - rhs.total_seconds();
-        Self::from_timestamp(
-            ts,
-            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
-        )
+        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
     }
 }
 impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
@@ -1942,33 +1529,23 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
 }
 impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
-        *self + rhs
-    }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self + rhs }
 }
 impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
-        *self - rhs
-    }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self - rhs }
 }
 impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
-        *self - rhs
-    }
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta { *self - rhs }
 }
 impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
-        self - *rhs
-    }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { self - *rhs }
 }
 impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
-        *self - *rhs
-    }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { *self - *rhs }
 }
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1981,8 +1558,7 @@ fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __chars = __s.chars().peekable();
     while let Some(__c) = __chars.next() {
         match __c {
-            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
-            | '\u{2029}' => {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}' | '\u{2029}' => {
                 __out.push(std::mem::take(&mut __cur));
             }
             '\r' => {
@@ -2034,11 +1610,7 @@ fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> Strin
         "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
         "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
         "zfill" => {
-            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
-                1
-            } else {
-                0
-            };
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') { 1 } else { 0 };
             format!(
                 "{}{}{}",
                 &__s[..__sign_len],
@@ -2062,11 +1634,7 @@ fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, 
     if __sep.is_empty() {
         __xlate_raise("ValueError", "empty separator".to_string());
     }
-    let __pos = if __right {
-        __s.rfind(__sep)
-    } else {
-        __s.find(__sep)
-    };
+    let __pos = if __right { __s.rfind(__sep) } else { __s.find(__sep) };
     match __pos {
         Some(__b) => (
             __s[..__b].to_string(),
@@ -2239,11 +1807,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -2263,12 +1827,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -2288,12 +1851,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -2348,10 +1910,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -2389,10 +1948,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -2417,9 +1973,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -2436,51 +1990,21 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
     match __v {
         serde_json::Value::Number(__n) => {
-            if let Some(__i) = __n.as_i64() {
-                __i
-            } else if let Some(__f) = __n.as_f64() {
-                __f as i64
-            } else {
-                __xlate_raise(
-                    "ValueError",
-                    "cannot convert JSON number to int".to_string(),
-                )
-            }
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
         }
-        serde_json::Value::Bool(__b) => {
-            if *__b {
-                1
-            } else {
-                0
-            }
-        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
         serde_json::Value::String(__s) => __xlate_parse_int(__s),
-        _ => __xlate_raise(
-            "TypeError",
-            "int() argument must be a string, a bytes-like object or a real number".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
     }
 }
 fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
     match __v {
-        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
-            __xlate_raise(
-                "ValueError",
-                "cannot convert JSON number to float".to_string(),
-            )
-        }),
-        serde_json::Value::Bool(__b) => {
-            if *__b {
-                1.0
-            } else {
-                0.0
-            }
-        }
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
         serde_json::Value::String(__s) => __xlate_parse_float(__s),
-        _ => __xlate_raise(
-            "TypeError",
-            "float() argument must be a string or a real number".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
     }
 }
 #[derive(Clone, Debug)]
@@ -2522,7 +2046,8 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated)
+                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -2622,9 +2147,7 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re
-            .replace_all(__text, __translated.as_str())
-            .into_owned()
+        self.re.replace_all(__text, __translated.as_str()).into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -2672,11 +2195,7 @@ impl __XlatePartialEmoji {
     pub fn from_str(__s: String) -> Self {
         // PartialEmoji.from_str does not parse <:name:id> in 2.7.1;
         // the whole string becomes the name (oracle-measured).
-        Self {
-            name: __s,
-            id: None,
-            animated: false,
-        }
+        Self { name: __s, id: None, animated: false }
     }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
@@ -2687,33 +2206,18 @@ impl __XlatePartialEmoji {
                 None => serde_json::Value::Null,
             },
         );
-        __m.insert(
-            "name".to_string(),
-            serde_json::Value::String(self.name.clone()),
-        );
+        __m.insert("name".to_string(), serde_json::Value::String(self.name.clone()));
         if self.animated {
             __m.insert("animated".to_string(), serde_json::json!(true));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_name(&self) -> String {
-        self.name.clone()
-    }
-    pub fn set_name(&mut self, __v: String) {
-        self.name = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.id
-    }
-    pub fn set_id(&mut self, __v: Option<i64>) {
-        self.id = __v;
-    }
-    pub fn get_animated(&self) -> bool {
-        self.animated
-    }
-    pub fn set_animated(&mut self, __v: bool) {
-        self.animated = __v;
-    }
+    pub fn get_name(&self) -> String { self.name.clone() }
+    pub fn set_name(&mut self, __v: String) { self.name = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.id }
+    pub fn set_id(&mut self, __v: Option<i64>) { self.id = __v; }
+    pub fn get_animated(&self) -> bool { self.animated }
+    pub fn set_animated(&mut self, __v: bool) { self.animated = __v; }
 }
 impl std::fmt::Display for __XlatePartialEmoji {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2737,30 +2241,17 @@ pub struct __XlateSelectDefaultValue {
 }
 #[allow(dead_code)]
 impl __XlateSelectDefaultValue {
-    pub fn new(id: i64, kind: String) -> Self {
-        Self { id, kind }
-    }
+    pub fn new(id: i64, kind: String) -> Self { Self { id, kind } }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
         __m.insert("id".to_string(), serde_json::json!(self.id));
-        __m.insert(
-            "type".to_string(),
-            serde_json::Value::String(self.kind.clone()),
-        );
+        __m.insert("type".to_string(), serde_json::Value::String(self.kind.clone()));
         serde_json::Value::Object(__m)
     }
-    pub fn get_id(&self) -> i64 {
-        self.id
-    }
-    pub fn set_id(&mut self, __v: i64) {
-        self.id = __v;
-    }
-    pub fn get_type(&self) -> String {
-        self.kind.clone()
-    }
-    pub fn set_type(&mut self, __v: String) {
-        self.kind = __v;
-    }
+    pub fn get_id(&self) -> i64 { self.id }
+    pub fn set_id(&mut self, __v: i64) { self.id = __v; }
+    pub fn get_type(&self) -> String { self.kind.clone() }
+    pub fn set_type(&mut self, __v: String) { self.kind = __v; }
 }
 
 // ---- Button ----
@@ -2812,20 +2303,10 @@ impl __XlateButton {
             style = 6;
         }
         __xlate_discord_check_row(row);
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateButtonInner {
-                style,
-                label,
-                disabled,
-                custom_id,
-                url,
-                emoji,
-                row,
-                rendered_row: None,
-                sku_id,
-                id,
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateButtonInner {
+            style, label, disabled, custom_id, url, emoji, row,
+            rendered_row: None, sku_id, id,
+        })))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __b = self.0.borrow();
@@ -2838,26 +2319,17 @@ impl __XlateButton {
         }
         if let Some(__sku) = __b.sku_id {
             if __sku != 0 {
-                __m.insert(
-                    "sku_id".to_string(),
-                    serde_json::Value::String(__sku.to_string()),
-                );
+                __m.insert("sku_id".to_string(), serde_json::Value::String(__sku.to_string()));
             }
         }
         if let Some(__label) = &__b.label {
             if !__label.is_empty() {
-                __m.insert(
-                    "label".to_string(),
-                    serde_json::Value::String(__label.clone()),
-                );
+                __m.insert("label".to_string(), serde_json::Value::String(__label.clone()));
             }
         }
         if let Some(__cid) = &__b.custom_id {
             if !__cid.is_empty() {
-                __m.insert(
-                    "custom_id".to_string(),
-                    serde_json::Value::String(__cid.clone()),
-                );
+                __m.insert("custom_id".to_string(), serde_json::Value::String(__cid.clone()));
             }
         }
         if let Some(__url) = &__b.url {
@@ -2870,75 +2342,33 @@ impl __XlateButton {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_style(&self) -> i64 {
-        self.0.borrow().style
-    }
-    pub fn set_style(&self, __v: i64) {
-        self.0.borrow_mut().style = __v;
-    }
-    pub fn get_label(&self) -> Option<String> {
-        self.0.borrow().label.clone()
-    }
-    pub fn set_label(&self, __v: Option<String>) {
-        self.0.borrow_mut().label = __v;
-    }
-    pub fn get_disabled(&self) -> bool {
-        self.0.borrow().disabled
-    }
-    pub fn set_disabled(&self, __v: bool) {
-        self.0.borrow_mut().disabled = __v;
-    }
-    pub fn get_custom_id(&self) -> Option<String> {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: Option<String>) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_url(&self) -> Option<String> {
-        self.0.borrow().url.clone()
-    }
-    pub fn set_url(&self, __v: Option<String>) {
-        self.0.borrow_mut().url = __v;
-    }
-    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
-        self.0.borrow().emoji.clone()
-    }
-    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
-        self.0.borrow_mut().emoji = __v;
-    }
-    pub fn get_row(&self) -> Option<i64> {
-        self.0.borrow().row
-    }
+    pub fn get_style(&self) -> i64 { self.0.borrow().style }
+    pub fn set_style(&self, __v: i64) { self.0.borrow_mut().style = __v; }
+    pub fn get_label(&self) -> Option<String> { self.0.borrow().label.clone() }
+    pub fn set_label(&self, __v: Option<String>) { self.0.borrow_mut().label = __v; }
+    pub fn get_disabled(&self) -> bool { self.0.borrow().disabled }
+    pub fn set_disabled(&self, __v: bool) { self.0.borrow_mut().disabled = __v; }
+    pub fn get_custom_id(&self) -> Option<String> { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: Option<String>) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_url(&self) -> Option<String> { self.0.borrow().url.clone() }
+    pub fn set_url(&self, __v: Option<String>) { self.0.borrow_mut().url = __v; }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> { self.0.borrow().emoji.clone() }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) { self.0.borrow_mut().emoji = __v; }
+    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
     pub fn set_row(&self, __v: Option<i64>) {
         __xlate_discord_check_row(__v);
         self.0.borrow_mut().row = __v;
     }
-    pub fn get_sku_id(&self) -> Option<i64> {
-        self.0.borrow().sku_id
-    }
-    pub fn set_sku_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().sku_id = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().id
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().id = __v;
-    }
-    pub fn width(&self) -> i64 {
-        1
-    }
-    pub fn get_width(&self) -> i64 {
-        1
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Button(self)
-    }
+    pub fn get_sku_id(&self) -> Option<i64> { self.0.borrow().sku_id }
+    pub fn set_sku_id(&self, __v: Option<i64>) { self.0.borrow_mut().sku_id = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
+    pub fn width(&self) -> i64 { 1 }
+    pub fn get_width(&self) -> i64 { 1 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Button(self) }
 }
 impl PartialEq for __XlateButton {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateButton {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3003,33 +2433,19 @@ impl __XlateSelect {
         // discord.py Select stores row in a __slots__ attribute,
         // bypassing the Item.row validation (oracle-measured:
         // row=5 / row=-1 construct fine, add_item then errors).
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateSelectInner {
-                type_value,
-                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-                placeholder,
-                min_values,
-                max_values,
-                disabled,
-                required,
-                options,
-                channel_types,
-                default_values,
-                row,
-                rendered_row: None,
-                values: Vec::new(),
-                id,
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateSelectInner {
+            type_value,
+            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+            placeholder, min_values, max_values, disabled, required,
+            options, channel_types, default_values, row,
+            rendered_row: None, values: Vec::new(), id,
+        })))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __s = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(__s.type_value));
-        __m.insert(
-            "custom_id".to_string(),
-            serde_json::Value::String(__s.custom_id.clone()),
-        );
+        __m.insert("custom_id".to_string(), serde_json::Value::String(__s.custom_id.clone()));
         __m.insert("min_values".to_string(), serde_json::json!(__s.min_values));
         __m.insert("max_values".to_string(), serde_json::json!(__s.max_values));
         __m.insert("disabled".to_string(), serde_json::json!(__s.disabled));
@@ -3039,10 +2455,7 @@ impl __XlateSelect {
         }
         if let Some(__ph) = &__s.placeholder {
             if !__ph.is_empty() {
-                __m.insert(
-                    "placeholder".to_string(),
-                    serde_json::Value::String(__ph.clone()),
-                );
+                __m.insert("placeholder".to_string(), serde_json::Value::String(__ph.clone()));
             }
         }
         if !__s.options.is_empty() {
@@ -3055,10 +2468,7 @@ impl __XlateSelect {
             __m.insert(
                 "channel_types".to_string(),
                 serde_json::Value::Array(
-                    __s.channel_types
-                        .iter()
-                        .map(|__t| serde_json::json!(__t))
-                        .collect(),
+                    __s.channel_types.iter().map(|__t| serde_json::json!(__t)).collect(),
                 ),
             );
         }
@@ -3082,84 +2492,36 @@ impl __XlateSelect {
         }
         __s.options.push(__option);
     }
-    pub fn get_custom_id(&self) -> String {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: String) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_placeholder(&self) -> Option<String> {
-        self.0.borrow().placeholder.clone()
-    }
-    pub fn set_placeholder(&self, __v: Option<String>) {
-        self.0.borrow_mut().placeholder = __v;
-    }
-    pub fn get_min_values(&self) -> i64 {
-        self.0.borrow().min_values
-    }
-    pub fn set_min_values(&self, __v: i64) {
-        self.0.borrow_mut().min_values = __v;
-    }
-    pub fn get_max_values(&self) -> i64 {
-        self.0.borrow().max_values
-    }
-    pub fn set_max_values(&self, __v: i64) {
-        self.0.borrow_mut().max_values = __v;
-    }
-    pub fn get_disabled(&self) -> bool {
-        self.0.borrow().disabled
-    }
-    pub fn set_disabled(&self, __v: bool) {
-        self.0.borrow_mut().disabled = __v;
-    }
-    pub fn get_required(&self) -> bool {
-        self.0.borrow().required
-    }
-    pub fn set_required(&self, __v: bool) {
-        self.0.borrow_mut().required = __v;
-    }
-    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
-        self.0.borrow().options.clone()
-    }
-    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
-        self.0.borrow_mut().options = __v;
-    }
-    pub fn get_channel_types(&self) -> Vec<i64> {
-        self.0.borrow().channel_types.clone()
-    }
-    pub fn set_channel_types(&self, __v: Vec<i64>) {
-        self.0.borrow_mut().channel_types = __v;
-    }
+    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_placeholder(&self) -> Option<String> { self.0.borrow().placeholder.clone() }
+    pub fn set_placeholder(&self, __v: Option<String>) { self.0.borrow_mut().placeholder = __v; }
+    pub fn get_min_values(&self) -> i64 { self.0.borrow().min_values }
+    pub fn set_min_values(&self, __v: i64) { self.0.borrow_mut().min_values = __v; }
+    pub fn get_max_values(&self) -> i64 { self.0.borrow().max_values }
+    pub fn set_max_values(&self, __v: i64) { self.0.borrow_mut().max_values = __v; }
+    pub fn get_disabled(&self) -> bool { self.0.borrow().disabled }
+    pub fn set_disabled(&self, __v: bool) { self.0.borrow_mut().disabled = __v; }
+    pub fn get_required(&self) -> bool { self.0.borrow().required }
+    pub fn set_required(&self, __v: bool) { self.0.borrow_mut().required = __v; }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> { self.0.borrow().options.clone() }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) { self.0.borrow_mut().options = __v; }
+    pub fn get_channel_types(&self) -> Vec<i64> { self.0.borrow().channel_types.clone() }
+    pub fn set_channel_types(&self, __v: Vec<i64>) { self.0.borrow_mut().channel_types = __v; }
     pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
         self.0.borrow().default_values.clone()
     }
     pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
         self.0.borrow_mut().default_values = __v;
     }
-    pub fn get_values(&self) -> Vec<String> {
-        self.0.borrow().values.clone()
-    }
-    pub fn get_row(&self) -> Option<i64> {
-        self.0.borrow().row
-    }
-    pub fn set_row(&self, __v: Option<i64>) {
-        self.0.borrow_mut().row = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().id
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().id = __v;
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Select(self)
-    }
+    pub fn get_values(&self) -> Vec<String> { self.0.borrow().values.clone() }
+    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
+    pub fn set_row(&self, __v: Option<i64>) { self.0.borrow_mut().row = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Select(self) }
     // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
     // UserSelect/MentionableSelect are sibling BaseSelect
     // subclasses distinguished by component type value
@@ -3178,9 +2540,7 @@ impl __XlateSelect {
     }
 }
 impl PartialEq for __XlateSelect {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateSelect {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3235,21 +2595,19 @@ impl __XlateTextInput {
         id: Option<i64>,
     ) -> Self {
         __xlate_discord_check_row(row);
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateTextInputInner {
-                style,
-                label,
-                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-                placeholder,
-                value: default,
-                required,
-                min_length,
-                max_length,
-                row,
-                rendered_row: None,
-                id,
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateTextInputInner {
+            style,
+            label,
+            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+            placeholder,
+            value: default,
+            required,
+            min_length,
+            max_length,
+            row,
+            rendered_row: None,
+            id,
+        })))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
@@ -3263,20 +2621,14 @@ impl __XlateTextInput {
                 None => serde_json::Value::Null,
             },
         );
-        __m.insert(
-            "custom_id".to_string(),
-            serde_json::Value::String(__t.custom_id.clone()),
-        );
+        __m.insert("custom_id".to_string(), serde_json::Value::String(__t.custom_id.clone()));
         __m.insert("required".to_string(), serde_json::json!(__t.required));
         if let Some(__id) = __t.id {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         if let Some(__ph) = &__t.placeholder {
             if !__ph.is_empty() {
-                __m.insert(
-                    "placeholder".to_string(),
-                    serde_json::Value::String(__ph.clone()),
-                );
+                __m.insert("placeholder".to_string(), serde_json::Value::String(__ph.clone()));
             }
         }
         if let Some(__v) = &__t.value {
@@ -3296,84 +2648,36 @@ impl __XlateTextInput {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_label(&self) -> Option<String> {
-        self.0.borrow().label.clone()
-    }
-    pub fn set_label(&self, __v: Option<String>) {
-        self.0.borrow_mut().label = __v;
-    }
-    pub fn get_style(&self) -> i64 {
-        self.0.borrow().style
-    }
-    pub fn set_style(&self, __v: i64) {
-        self.0.borrow_mut().style = __v;
-    }
-    pub fn get_custom_id(&self) -> String {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: String) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_placeholder(&self) -> Option<String> {
-        self.0.borrow().placeholder.clone()
-    }
-    pub fn set_placeholder(&self, __v: Option<String>) {
-        self.0.borrow_mut().placeholder = __v;
-    }
-    pub fn get_default(&self) -> Option<String> {
-        self.0.borrow().value.clone()
-    }
-    pub fn set_default(&self, __v: Option<String>) {
-        self.0.borrow_mut().value = __v;
-    }
-    pub fn get_value(&self) -> Option<String> {
-        self.0.borrow().value.clone()
-    }
-    pub fn get_required(&self) -> bool {
-        self.0.borrow().required
-    }
-    pub fn set_required(&self, __v: bool) {
-        self.0.borrow_mut().required = __v;
-    }
-    pub fn get_min_length(&self) -> Option<i64> {
-        self.0.borrow().min_length
-    }
-    pub fn set_min_length(&self, __v: Option<i64>) {
-        self.0.borrow_mut().min_length = __v;
-    }
-    pub fn get_max_length(&self) -> Option<i64> {
-        self.0.borrow().max_length
-    }
-    pub fn set_max_length(&self, __v: Option<i64>) {
-        self.0.borrow_mut().max_length = __v;
-    }
-    pub fn get_row(&self) -> Option<i64> {
-        self.0.borrow().row
-    }
+    pub fn get_label(&self) -> Option<String> { self.0.borrow().label.clone() }
+    pub fn set_label(&self, __v: Option<String>) { self.0.borrow_mut().label = __v; }
+    pub fn get_style(&self) -> i64 { self.0.borrow().style }
+    pub fn set_style(&self, __v: i64) { self.0.borrow_mut().style = __v; }
+    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_placeholder(&self) -> Option<String> { self.0.borrow().placeholder.clone() }
+    pub fn set_placeholder(&self, __v: Option<String>) { self.0.borrow_mut().placeholder = __v; }
+    pub fn get_default(&self) -> Option<String> { self.0.borrow().value.clone() }
+    pub fn set_default(&self, __v: Option<String>) { self.0.borrow_mut().value = __v; }
+    pub fn get_value(&self) -> Option<String> { self.0.borrow().value.clone() }
+    pub fn get_required(&self) -> bool { self.0.borrow().required }
+    pub fn set_required(&self, __v: bool) { self.0.borrow_mut().required = __v; }
+    pub fn get_min_length(&self) -> Option<i64> { self.0.borrow().min_length }
+    pub fn set_min_length(&self, __v: Option<i64>) { self.0.borrow_mut().min_length = __v; }
+    pub fn get_max_length(&self) -> Option<i64> { self.0.borrow().max_length }
+    pub fn set_max_length(&self, __v: Option<i64>) { self.0.borrow_mut().max_length = __v; }
+    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
     pub fn set_row(&self, __v: Option<i64>) {
         __xlate_discord_check_row(__v);
         self.0.borrow_mut().row = __v;
     }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().id
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().id = __v;
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::TextInput(self)
-    }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::TextInput(self) }
 }
 impl PartialEq for __XlateTextInput {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateTextInput {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3407,46 +2711,25 @@ impl __XlateTextDisplay {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(10));
-        __m.insert(
-            "content".to_string(),
-            serde_json::Value::String(__t.0.clone()),
-        );
+        __m.insert("content".to_string(), serde_json::Value::String(__t.0.clone()));
         if let Some(__id) = __t.1 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_content(&self) -> String {
-        self.0.borrow().0.clone()
-    }
-    pub fn set_content(&self, __v: String) {
-        self.0.borrow_mut().0 = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::TextDisplay(self)
-    }
+    pub fn get_content(&self) -> String { self.0.borrow().0.clone() }
+    pub fn set_content(&self, __v: String) { self.0.borrow_mut().0 = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::TextDisplay(self) }
 }
 impl PartialEq for __XlateTextDisplay {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateTextDisplay {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateTextDisplay {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3459,9 +2742,7 @@ pub struct __XlateSeparator(std::rc::Rc<std::cell::RefCell<(bool, i64, Option<i6
 #[allow(dead_code)]
 impl __XlateSeparator {
     pub fn new(visible: bool, spacing: i64, id: Option<i64>) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new((
-            visible, spacing, id,
-        ))))
+        Self(std::rc::Rc::new(std::cell::RefCell::new((visible, spacing, id))))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
@@ -3474,43 +2755,21 @@ impl __XlateSeparator {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_visible(&self) -> bool {
-        self.0.borrow().0
-    }
-    pub fn set_visible(&self, __v: bool) {
-        self.0.borrow_mut().0 = __v;
-    }
-    pub fn get_spacing(&self) -> i64 {
-        self.0.borrow().1
-    }
-    pub fn set_spacing(&self, __v: i64) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().2
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().2 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Separator(self)
-    }
+    pub fn get_visible(&self) -> bool { self.0.borrow().0 }
+    pub fn set_visible(&self, __v: bool) { self.0.borrow_mut().0 = __v; }
+    pub fn get_spacing(&self) -> i64 { self.0.borrow().1 }
+    pub fn set_spacing(&self, __v: i64) { self.0.borrow_mut().1 = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().2 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().2 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Separator(self) }
 }
 impl PartialEq for __XlateSeparator {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateSeparator {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateSeparator {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3528,47 +2787,25 @@ pub struct __XlateMediaGalleryItem {
 #[allow(dead_code)]
 impl __XlateMediaGalleryItem {
     pub fn new(media: String, description: Option<String>, spoiler: bool) -> Self {
-        Self {
-            media,
-            description,
-            spoiler,
-        }
+        Self { media, description, spoiler }
     }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __media = serde_json::Map::new();
-        __media.insert(
-            "url".to_string(),
-            serde_json::Value::String(self.media.clone()),
-        );
+        __media.insert("url".to_string(), serde_json::Value::String(self.media.clone()));
         let mut __m = serde_json::Map::new();
         __m.insert("media".to_string(), serde_json::Value::Object(__media));
         __m.insert("spoiler".to_string(), serde_json::json!(self.spoiler));
         if let Some(__d) = &self.description {
-            __m.insert(
-                "description".to_string(),
-                serde_json::Value::String(__d.clone()),
-            );
+            __m.insert("description".to_string(), serde_json::Value::String(__d.clone()));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_media(&self) -> String {
-        self.media.clone()
-    }
-    pub fn set_media(&mut self, __v: String) {
-        self.media = __v;
-    }
-    pub fn get_description(&self) -> Option<String> {
-        self.description.clone()
-    }
-    pub fn set_description(&mut self, __v: Option<String>) {
-        self.description = __v;
-    }
-    pub fn get_spoiler(&self) -> bool {
-        self.spoiler
-    }
-    pub fn set_spoiler(&mut self, __v: bool) {
-        self.spoiler = __v;
-    }
+    pub fn get_media(&self) -> String { self.media.clone() }
+    pub fn set_media(&mut self, __v: String) { self.media = __v; }
+    pub fn get_description(&self) -> Option<String> { self.description.clone() }
+    pub fn set_description(&mut self, __v: Option<String>) { self.description = __v; }
+    pub fn get_spoiler(&self) -> bool { self.spoiler }
+    pub fn set_spoiler(&mut self, __v: bool) { self.spoiler = __v; }
 }
 impl std::fmt::Display for __XlateMediaGalleryItem {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3586,10 +2823,7 @@ impl __XlateMediaGallery {
         Self(std::rc::Rc::new(std::cell::RefCell::new((items, id))))
     }
     pub fn add_item(&self, media: String, description: Option<String>, spoiler: bool) -> Self {
-        self.0
-            .borrow_mut()
-            .0
-            .push(__XlateMediaGalleryItem::new(media, description, spoiler));
+        self.0.borrow_mut().0.push(__XlateMediaGalleryItem::new(media, description, spoiler));
         self.clone()
     }
     pub fn append_item(&self, __item: __XlateMediaGalleryItem) -> Self {
@@ -3600,21 +2834,11 @@ impl __XlateMediaGallery {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> {
-        self.0.borrow().0.clone()
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
+    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> { self.0.borrow().0.clone() }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
@@ -3628,19 +2852,13 @@ impl __XlateMediaGallery {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::MediaGallery(self)
-    }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::MediaGallery(self) }
 }
 impl PartialEq for __XlateMediaGallery {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateMediaGallery {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateMediaGallery {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3649,7 +2867,9 @@ impl std::fmt::Display for __XlateMediaGallery {
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-pub struct __XlateActionRow(std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>);
+pub struct __XlateActionRow(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>,
+);
 #[allow(dead_code)]
 impl __XlateActionRow {
     pub fn new(children: Vec<__XlateUiItem>, id: Option<i64>) -> Self {
@@ -3671,47 +2891,33 @@ impl __XlateActionRow {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.0.borrow().0.clone()
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().0.clone() }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(1));
         __m.insert(
             "components".to_string(),
-            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+            serde_json::Value::Array(
+                __t.0.iter().map(|__c| __c.to_component_dict()).collect(),
+            ),
         );
         if let Some(__id) = __t.1 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::ActionRow(self)
-    }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::ActionRow(self) }
 }
 impl PartialEq for __XlateActionRow {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateActionRow {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateActionRow {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3731,9 +2937,7 @@ impl __XlateContainer {
         spoiler: bool,
         id: Option<i64>,
     ) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new((
-            children, accent, spoiler, id,
-        ))))
+        Self(std::rc::Rc::new(std::cell::RefCell::new((children, accent, spoiler, id))))
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
         self.0.borrow_mut().0.push(__item);
@@ -3751,39 +2955,17 @@ impl __XlateContainer {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.0.borrow().0.clone()
-    }
-    pub fn get_accent_colour(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn get_accent_color(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_accent_colour(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn set_accent_color(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_spoiler(&self) -> bool {
-        self.0.borrow().2
-    }
-    pub fn set_spoiler(&self, __v: bool) {
-        self.0.borrow_mut().2 = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().3
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().3 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().0.clone() }
+    pub fn get_accent_colour(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn get_accent_color(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_accent_colour(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn set_accent_color(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_spoiler(&self) -> bool { self.0.borrow().2 }
+    pub fn set_spoiler(&self, __v: bool) { self.0.borrow_mut().2 = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().3 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().3 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
@@ -3798,26 +2980,22 @@ impl __XlateContainer {
         __m.insert("spoiler".to_string(), serde_json::json!(__t.2));
         __m.insert(
             "components".to_string(),
-            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+            serde_json::Value::Array(
+                __t.0.iter().map(|__c| __c.to_component_dict()).collect(),
+            ),
         );
         if let Some(__id) = __t.3 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Container(self)
-    }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Container(self) }
 }
 impl PartialEq for __XlateContainer {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateContainer {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateContainer {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3918,21 +3096,15 @@ impl __XlateUiItem {
             _ => {}
         }
     }
-    pub fn get_row(&self) -> Option<i64> {
-        self.row()
-    }
-    pub fn get_width(&self) -> i64 {
-        self.width()
-    }
+    pub fn get_row(&self) -> Option<i64> { self.row() }
+    pub fn get_width(&self) -> i64 { self.width() }
     pub fn get_value(&self) -> Option<String> {
         match self {
             __XlateUiItem::TextInput(__t) => __t.get_value(),
             _ => None,
         }
     }
-    pub fn get_default(&self) -> Option<String> {
-        self.get_value()
-    }
+    pub fn get_default(&self) -> Option<String> { self.get_value() }
     pub fn get_placeholder(&self) -> Option<String> {
         match self {
             __XlateUiItem::Select(__s) => __s.get_placeholder(),
@@ -3940,9 +3112,7 @@ impl __XlateUiItem {
             _ => None,
         }
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        self
-    }
+    pub fn into_item(self) -> __XlateUiItem { self }
     // isinstance against a discord.ui item class, following
     // the discord.py 2.7.1 hierarchy (every variant is an
     // Item; the select family splits by type value).
@@ -3971,13 +3141,24 @@ impl __XlateUiItem {
     // emoji only on Button; row/width/id on every item.
     pub fn has_ui_attr(&self, __attr: &str) -> bool {
         match __attr {
-            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "label" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)
+            ),
             "custom_id" => matches!(
                 self,
-                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+                __XlateUiItem::Button(_)
+                    | __XlateUiItem::Select(_)
+                    | __XlateUiItem::TextInput(_)
             ),
-            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
-            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "placeholder" => matches!(
+                self,
+                __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "disabled" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_)
+            ),
             "value" | "default" => {
                 matches!(self, __XlateUiItem::TextInput(_))
             }
@@ -4045,17 +3226,15 @@ impl __XlateView {
         Self::with_layout(timeout, true)
     }
     pub fn with_layout(timeout: Option<f64>, layout: bool) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateViewInner {
-                timeout,
-                children: Vec::new(),
-                weights: [0; 5],
-                layout,
-                stopped: None,
-                wait_started: false,
-                id: __xlate_discord_auto_id(),
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateViewInner {
+            timeout,
+            children: Vec::new(),
+            weights: [0; 5],
+            layout,
+            stopped: None,
+            wait_started: false,
+            id: __xlate_discord_auto_id(),
+        })))
     }
     // Initial (decorator / class-attribute) children: discord.py
     // computes row weights over children sorted by row (None last,
@@ -4201,23 +3380,14 @@ impl __XlateView {
     pub fn get_children(&self) -> Vec<__XlateUiItem> {
         self.0.borrow().children.clone()
     }
-    pub fn get_timeout(&self) -> Option<f64> {
-        self.0.borrow().timeout
-    }
-    pub fn set_timeout(&self, __v: Option<f64>) {
-        self.0.borrow_mut().timeout = __v;
-    }
-    pub fn get_id(&self) -> String {
-        self.0.borrow().id.clone()
-    }
+    pub fn get_timeout(&self) -> Option<f64> { self.0.borrow().timeout }
+    pub fn set_timeout(&self, __v: Option<f64>) { self.0.borrow_mut().timeout = __v; }
+    pub fn get_id(&self) -> String { self.0.borrow().id.clone() }
     pub fn to_components(&self) -> serde_json::Value {
         let __v = self.0.borrow();
         if __v.layout {
             return serde_json::Value::Array(
-                __v.children
-                    .iter()
-                    .map(|__c| __c.to_component_dict())
-                    .collect(),
+                __v.children.iter().map(|__c| __c.to_component_dict()).collect(),
             );
         }
         let mut __children: Vec<__XlateUiItem> = __v.children.clone();
@@ -4256,9 +3426,7 @@ impl __XlateView {
             __v.stopped = Some(false);
         }
     }
-    pub fn is_finished(&self) -> bool {
-        self.0.borrow().stopped.is_some()
-    }
+    pub fn is_finished(&self) -> bool { self.0.borrow().stopped.is_some() }
     pub fn wait(&self) -> bool {
         // Partial: no transport, so the timeout task discord.py
         // starts on send is modelled by sleeping here. stop() before
@@ -4289,9 +3457,7 @@ impl __XlateView {
     }
 }
 impl PartialEq for __XlateView {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateView {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -4335,17 +3501,15 @@ impl __XlateModal {
             Some(__t) => __t,
             None => __xlate_raise("ValueError", "Modal must have a title".to_string()),
         };
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateModalInner {
-                title,
-                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-                timeout,
-                children: Vec::new(),
-                stopped: None,
-                wait_started: false,
-                id: __xlate_discord_auto_id(),
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateModalInner {
+            title,
+            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+            timeout,
+            children: Vec::new(),
+            stopped: None,
+            wait_started: false,
+            id: __xlate_discord_auto_id(),
+        })))
     }
     pub fn init_children(&self, __items: Vec<__XlateUiItem>) {
         self.0.borrow_mut().children = __items;
@@ -4376,30 +3540,14 @@ impl __XlateModal {
         self.0.borrow_mut().children.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.0.borrow().children.clone()
-    }
-    pub fn get_title(&self) -> String {
-        self.0.borrow().title.clone()
-    }
-    pub fn set_title(&self, __v: String) {
-        self.0.borrow_mut().title = __v;
-    }
-    pub fn get_custom_id(&self) -> String {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: String) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_timeout(&self) -> Option<f64> {
-        self.0.borrow().timeout
-    }
-    pub fn set_timeout(&self, __v: Option<f64>) {
-        self.0.borrow_mut().timeout = __v;
-    }
-    pub fn get_id(&self) -> String {
-        self.0.borrow().id.clone()
-    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().children.clone() }
+    pub fn get_title(&self) -> String { self.0.borrow().title.clone() }
+    pub fn set_title(&self, __v: String) { self.0.borrow_mut().title = __v; }
+    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_timeout(&self) -> Option<f64> { self.0.borrow().timeout }
+    pub fn set_timeout(&self, __v: Option<f64>) { self.0.borrow_mut().timeout = __v; }
+    pub fn get_id(&self) -> String { self.0.borrow().id.clone() }
     pub fn to_components(&self) -> serde_json::Value {
         let mut __children: Vec<__XlateUiItem> = self.0.borrow().children.clone();
         // key: item._rendered_row or item.row or 0 (stable sort)
@@ -4445,9 +3593,7 @@ impl __XlateModal {
             __m.stopped = Some(false);
         }
     }
-    pub fn is_finished(&self) -> bool {
-        self.0.borrow().stopped.is_some()
-    }
+    pub fn is_finished(&self) -> bool { self.0.borrow().stopped.is_some() }
     pub fn wait(&self) -> bool {
         {
             let mut __m = self.0.borrow_mut();
@@ -4474,9 +3620,7 @@ impl __XlateModal {
     }
 }
 impl PartialEq for __XlateModal {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateModal {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -4522,21 +3666,10 @@ pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<i64> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                return Some(std::cmp::max(
-                    minimum,
-                    __xlate_val_to_i64(&{
-                        let __v = (std::env::var(&name).unwrap_or_else(|_| "".to_string())).clone();
-                        if !(__v).is_empty() {
-                            serde_json::to_value(&(__v)).unwrap()
-                        } else {
-                            serde_json::to_value(&(default)).unwrap()
-                        }
-                    }),
-                ));
-                None
-            }));
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+            return Some(std::cmp::max(minimum, __xlate_val_to_i64(&{ let __v = (std::env::var(&name).unwrap_or_else(|_| "".to_string())).clone(); if !(__v).is_empty() { serde_json::to_value(&(__v)).unwrap() } else { serde_json::to_value(&(default)).unwrap() } })));
+            None
+        }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -4548,19 +3681,13 @@ pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<i64> {
-                                return Some(default);
-                                None
-                            },
-                        ));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                            return Some(default);
+                            None
+                        }));
                         match __h_res_3 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_1 = __hr; }
+                            Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -4582,54 +3709,9 @@ pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
 
 pub const SNS_USER_AGENT: &str = "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
-pub const SNS_PLATFORMS: &[(&str, &[(&str, &str)])] = &[
-    (
-        "youtube",
-        &[
-            ("label", "YouTube"),
-            ("emoji", "▶️"),
-            ("color", 16711680),
-            ("noun", "動画"),
-            ("open", "YouTubeで開く"),
-        ],
-    ),
-    (
-        "x",
-        &[
-            ("label", "X"),
-            ("emoji", "𝕏"),
-            ("color", 16777215),
-            ("noun", "ポスト"),
-            ("open", "Xで開く"),
-        ],
-    ),
-    (
-        "github",
-        &[
-            ("label", "GitHub"),
-            ("emoji", "🐙"),
-            ("color", 2369839),
-            ("noun", "更新"),
-            ("open", "GitHubで開く"),
-        ],
-    ),
-    (
-        "rss",
-        &[
-            ("label", "RSS"),
-            ("emoji", "📰"),
-            ("color", 15885602),
-            ("noun", "記事"),
-            ("open", "記事を開く"),
-        ],
-    ),
-];
+pub const SNS_PLATFORMS: &[(&str, &[(&str, &str)])] = &[("youtube", &[("label", "YouTube"), ("emoji", "▶️"), ("color", 16711680), ("noun", "動画"), ("open", "YouTubeで開く")]), ("x", &[("label", "X"), ("emoji", "𝕏"), ("color", 16777215), ("noun", "ポスト"), ("open", "Xで開く")]), ("github", &[("label", "GitHub"), ("emoji", "🐙"), ("color", 2369839), ("noun", "更新"), ("open", "GitHubで開く")]), ("rss", &[("label", "RSS"), ("emoji", "📰"), ("color", 15885602), ("noun", "記事"), ("open", "記事を開く")])];
 
-pub const _SNS_NS: &[(&str, &str)] = &[
-    ("a", "http://www.w3.org/2005/Atom"),
-    ("yt", "http://www.youtube.com/xml/schemas/2015"),
-    ("media", "http://search.yahoo.com/mrss/"),
-];
+pub const _SNS_NS: &[(&str, &str)] = &[("a", "http://www.w3.org/2005/Atom"), ("yt", "http://www.youtube.com/xml/schemas/2015"), ("media", "http://search.yahoo.com/mrss/")];
 
 pub fn __data__YT_ID_RE() -> &'static __XlatePattern {
     static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
@@ -4651,430 +3733,90 @@ pub fn __data__GH_REPO_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"[A-Za-z0-9._-]{1,100}"))
 }
 
-pub const SNS_GITHUB_KINDS: &[(&str, &str)] =
-    &[("prs", "PR"), ("issues", "Issue"), ("commits", "コミット")];
+pub const SNS_GITHUB_KINDS: &[(&str, &str)] = &[("prs", "PR"), ("issues", "Issue"), ("commits", "コミット")];
 
 pub fn default_github_options() -> Value {
-    (SNS_GITHUB_KINDS)
-        .iter()
-        .cloned()
-        .map(|kind| (kind, true))
-        .collect::<std::collections::HashMap<_, _>>()
+    (SNS_GITHUB_KINDS).iter().cloned().map(|kind| (kind, true)).collect::<std::collections::HashMap<_, _>>()
 }
 
 // UNIMPLEMENTED: function `normalize_github_options` has unannotated parameter(s): raw (core/support/sns.py:54:0)
 
 pub fn parse_github_repo(raw: String) -> String {
-    let mut text = {
-        let __v = (raw).clone();
-        if !(__v).is_empty() {
-            __v
-        } else {
-            "".to_string()
-        }
-    }
-    .trim()
-    .to_string();
-    let mut r#match = re.r#match(
-        "^(?:https?://)?(?:www\\.)?github\\.com/([^/\\s]+)/([^/\\s#?]+)(?:[/?#].*)?$",
-        text,
-        re.I,
-    );
+    let mut text = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string();
+    let mut r#match = re.r#match("^(?:https?://)?(?:www\\.)?github\\.com/([^/\\s]+)/([^/\\s#?]+)(?:[/?#].*)?$", text, re.I);
     if (r#match).as_ref().is_some_and(|__x| true) {
-        let (mut owner, mut repo) = (
-            r#match.clone().unwrap().group(1),
-            r#match.clone().unwrap().group(2),
-        );
+        let (mut owner, mut repo) = (r#match.clone().unwrap().group(1), r#match.clone().unwrap().group(2));
     } else {
-        let mut parts = text
-            .split(&"/")
-            .map(|__s| __s.to_string())
-            .collect::<Vec<String>>();
+        let mut parts = text.split(&"/").map(|__s| __s.to_string()).collect::<Vec<String>>();
         if ((parts).len() as i64) != 2 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    "リポジトリを owner/repo の形式か、GitHubのリポジトリURLで入力してください。"
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "リポジトリを owner/repo の形式か、GitHubのリポジトリURLで入力してください。"));
         }
-        let (mut owner, mut repo) = {
-            let __seq = &(parts);
-            (__seq[0].clone(), __seq[1].clone())
-        };
+        let (mut owner, mut repo) = { let __seq = &(parts); (__seq[0].clone(), __seq[1].clone()) };
     }
     let mut repo = repo.removesuffix(".git");
-    if (!((__data__GH_OWNER_RE().fullmatch(&owner))
-        .as_ref()
-        .is_some_and(|__x| true))
-        || !((__data__GH_REPO_RE().fullmatch(&repo))
-            .as_ref()
-            .is_some_and(|__x| true))
-        || std::collections::HashSet::from([".".to_string(), "..".to_string()]).contains(&repo))
-    {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!(
-                "{}",
-                "リポジトリ名の形式が正しくありません（例: deshihito/BOT）。"
-            ),
-        );
+    if (!((__data__GH_OWNER_RE().fullmatch(&owner)).as_ref().is_some_and(|__x| true)) || !((__data__GH_REPO_RE().fullmatch(&repo)).as_ref().is_some_and(|__x| true)) || std::collections::HashSet::from([".".to_string(), "..".to_string()]).contains(&repo)) {
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", "リポジトリ名の形式が正しくありません（例: deshihito/BOT）。"));
     }
     format!("{}/{}", owner, repo)
 }
 
 pub fn github_items_from_pulls(pulls: &Value, full_name: String) -> Vec<Value> {
     let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
-    for pr in if (pulls.is_array()) {
-        pulls.as_array().unwrap().clone()
-    } else {
-        {
-            let __src: Vec<String> = (vec![]);
-            __src
-                .into_iter()
-                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                .collect::<Vec<Value>>()
-        }
-    } {
-        if !(pr.is_object()) {
+    for pr in if (pulls.is_array()) { pulls.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {
+        if !((pr.is_object())) {
             continue;
         }
         let mut number = (__get(&pr, "number")).clone();
-        if (!(number.is_boolean() || number.is_i64() || number.is_u64())
-            || ({
-                let _ = &{
-                    let __v = &(number);
-                    if let Some(__b) = __v.as_bool() {
-                        __b as i64
-                    } else {
-                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                    }
-                };
-                false
-            }))
-        {
+        if (!(((number.is_boolean() || number.is_i64() || number.is_u64()))) || ({ let _ = &{ let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) {
             continue;
         }
         let mut published = (__get(&pr, "created_at")).clone();
-        items.push(
-            serde_json::to_value(
-                &(SnsItem::new(
-                    format!("gh:pr:{}", {
-                        let __v = &(number);
-                        if let Some(__b) = __v.as_bool() {
-                            __b as i64
-                        } else {
-                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                        }
-                    }),
-                    format!(
-                        "新しいPR #{}: {}",
-                        {
-                            let __v = &(number);
-                            if let Some(__b) = __v.as_bool() {
-                                __b as i64
-                            } else {
-                                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                            }
-                        },
-                        __str_of(&{
-                            let __v = (__get(&pr, "title")).clone();
-                            if __truthy(&(__v)) {
-                                (__v).clone()
-                            } else {
-                                serde_json::Value::String(("").to_string())
-                            }
-                        })
-                        .trim()
-                        .to_string()
-                    ),
-                    __str_of(&{
-                        let __v = (__get(&pr, "html_url")).clone();
-                        if __truthy(&(__v)) {
-                            (__v).clone()
-                        } else {
-                            serde_json::to_value(
-                                &(format!("https://github.com/{}/pull/{}", full_name, {
-                                    let __v = &(number);
-                                    if let Some(__b) = __v.as_bool() {
-                                        __b as i64
-                                    } else {
-                                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                                    }
-                                })),
-                            )
-                            .unwrap()
-                        }
-                    }),
-                    full_name,
-                    if (published.is_string()) {
-                        Some(published.as_str().unwrap().to_string())
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    },
-                    { None },
-                    false,
-                    { None },
-                    { None },
-                    { None },
-                    (),
-                )),
-            )
-            .unwrap(),
-        );
+        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:pr:{}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }), format!("新しいPR #{}: {}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }, __str_of(&{ let __v = (__get(&pr, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()), __str_of(&{ let __v = (__get(&pr, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/pull/{}", full_name, { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, ()))).unwrap());
     }
     items
 }
 
 pub fn github_items_from_issues(issues: &Value, full_name: String) -> Vec<Value> {
     let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
-    for issue in if (issues.is_array()) {
-        issues.as_array().unwrap().clone()
-    } else {
-        {
-            let __src: Vec<String> = (vec![]);
-            __src
-                .into_iter()
-                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                .collect::<Vec<Value>>()
-        }
-    } {
-        if (!(issue.is_object())
-            || __xlate_value_compare(
-                "in",
-                &serde_json::to_value(&("pull_request")).unwrap(),
-                &issue,
-            ))
-        {
+    for issue in if (issues.is_array()) { issues.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {
+        if (!((issue.is_object())) || __xlate_value_compare("in", &serde_json::to_value(&("pull_request")).unwrap(), &issue)) {
             continue;
         }
         let mut number = (__get(&issue, "number")).clone();
-        if (!(number.is_boolean() || number.is_i64() || number.is_u64())
-            || ({
-                let _ = &{
-                    let __v = &(number);
-                    if let Some(__b) = __v.as_bool() {
-                        __b as i64
-                    } else {
-                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                    }
-                };
-                false
-            }))
-        {
+        if (!(((number.is_boolean() || number.is_i64() || number.is_u64()))) || ({ let _ = &{ let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) {
             continue;
         }
         let mut published = (__get(&issue, "created_at")).clone();
-        items.push(
-            serde_json::to_value(
-                &(SnsItem::new(
-                    format!("gh:issue:{}", {
-                        let __v = &(number);
-                        if let Some(__b) = __v.as_bool() {
-                            __b as i64
-                        } else {
-                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                        }
-                    }),
-                    format!(
-                        "新しいIssue #{}: {}",
-                        {
-                            let __v = &(number);
-                            if let Some(__b) = __v.as_bool() {
-                                __b as i64
-                            } else {
-                                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                            }
-                        },
-                        __str_of(&{
-                            let __v = (__get(&issue, "title")).clone();
-                            if __truthy(&(__v)) {
-                                (__v).clone()
-                            } else {
-                                serde_json::Value::String(("").to_string())
-                            }
-                        })
-                        .trim()
-                        .to_string()
-                    ),
-                    __str_of(&{
-                        let __v = (__get(&issue, "html_url")).clone();
-                        if __truthy(&(__v)) {
-                            (__v).clone()
-                        } else {
-                            serde_json::to_value(
-                                &(format!("https://github.com/{}/issues/{}", full_name, {
-                                    let __v = &(number);
-                                    if let Some(__b) = __v.as_bool() {
-                                        __b as i64
-                                    } else {
-                                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                                    }
-                                })),
-                            )
-                            .unwrap()
-                        }
-                    }),
-                    full_name,
-                    if (published.is_string()) {
-                        Some(published.as_str().unwrap().to_string())
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    },
-                    { None },
-                    false,
-                    { None },
-                    { None },
-                    { None },
-                    (),
-                )),
-            )
-            .unwrap(),
-        );
+        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:issue:{}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }), format!("新しいIssue #{}: {}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }, __str_of(&{ let __v = (__get(&issue, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()), __str_of(&{ let __v = (__get(&issue, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/issues/{}", full_name, { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, ()))).unwrap());
     }
     items
 }
 
 pub fn github_items_from_commits(commits: &Value, full_name: String) -> Vec<Value> {
     let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in if (commits.is_array()) {
-        commits.as_array().unwrap().clone()
-    } else {
-        {
-            let __src: Vec<String> = (vec![]);
-            __src
-                .into_iter()
-                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                .collect::<Vec<Value>>()
-        }
-    } {
-        if !(row.is_object()) {
+    for row in if (commits.is_array()) { commits.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {
+        if !((row.is_object())) {
             continue;
         }
-        let mut sha = __str_of(&{
-            let __v = (__get(&row, "sha")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("").to_string())
-            }
-        })
-        .trim()
-        .to_string();
+        let mut sha = __str_of(&{ let __v = (__get(&row, "sha")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string();
         if !(!(sha).is_empty()) {
             continue;
         }
-        let mut commit = if ({
-            let __v = &(__get(&row, "commit"));
-            (__v.is_object())
-        }) {
-            (__get(&row, "commit")).clone()
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        };
-        let mut lines = __xlate_splitlines(
-            &__str_of(&{
-                let __v = (__get(&commit, "message")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::Value::String(("").to_string())
-                }
-            })
-            .trim()
-            .to_string(),
-        );
-        let mut stamp = if ({
-            let __v = &(__get(&commit, "committer"));
-            (__v.is_object())
-        }) {
-            (__get(&commit, "committer")).clone()
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        };
+        let mut commit = if ({ let __v = &(__get(&row, "commit")); (__v.is_object()) }) { (__get(&row, "commit")).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
+        let mut lines = __xlate_splitlines(&__str_of(&{ let __v = (__get(&commit, "message")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string());
+        let mut stamp = if ({ let __v = &(__get(&commit, "committer")); (__v.is_object()) }) { (__get(&commit, "committer")).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
         let mut published = (__get(&stamp, "date")).clone();
-        if !(published.is_string()) {
-            let mut author = if ({
-                let __v = &(__get(&commit, "author"));
-                (__v.is_object())
-            }) {
-                (__get(&commit, "author")).clone()
-            } else {
-                serde_json::Value::Object(vec![].into_iter().collect())
-            };
+        if !((published.is_string())) {
+            let mut author = if ({ let __v = &(__get(&commit, "author")); (__v.is_object()) }) { (__get(&commit, "author")).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
             published = (__get(&author, "date")).clone();
         }
-        items.push(
-            serde_json::to_value(
-                &(SnsItem::new(
-                    format!("gh:commit:{}", sha),
-                    format!(
-                        "新しいコミット: {}",
-                        if !(lines).is_empty() {
-                            __xlate_index(&(lines), 0 as i64)
-                        } else {
-                            __xlate_slice_str(&sha, None, Some(7 as i64), None)
-                        }
-                    ),
-                    __str_of(&{
-                        let __v = (__get(&row, "html_url")).clone();
-                        if __truthy(&(__v)) {
-                            (__v).clone()
-                        } else {
-                            serde_json::to_value(
-                                &(format!("https://github.com/{}/commit/{}", full_name, sha)),
-                            )
-                            .unwrap()
-                        }
-                    }),
-                    full_name,
-                    if (published.is_string()) {
-                        Some(published.as_str().unwrap().to_string())
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    },
-                    { None },
-                    false,
-                    { None },
-                    { None },
-                    { None },
-                    (),
-                )),
-            )
-            .unwrap(),
-        );
+        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:commit:{}", sha), format!("新しいコミット: {}", if !(lines).is_empty() { __xlate_index(&(lines), 0 as i64) } else { __xlate_slice_str(&sha, None, Some(7 as i64), None) }), __str_of(&{ let __v = (__get(&row, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/commit/{}", full_name, sha))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, ()))).unwrap());
     }
     items
 }
 
 pub fn _sns_github_token() -> String {
-    {
-        let __v = (std::env::var(&"GITHUB_TOKEN").ok()).clone();
-        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            __v.unwrap()
-        } else {
-            {
-                let __v = (std::env::var(&"GH_TOKEN").ok()).clone();
-                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                    __v.unwrap()
-                } else {
-                    "".to_string()
-                }
-            }
-        }
-    }
-    .trim()
-    .to_string()
+    { let __v = (std::env::var(&"GITHUB_TOKEN").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"GH_TOKEN").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } } } }.trim().to_string()
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -5082,19 +3824,11 @@ pub struct SnsError {
     pub message: String,
 }
 impl SnsError {
-    pub fn new(message: String) -> Self {
-        Self { message }
-    }
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            message: String::new(),
-        }
-    }
+    pub fn new(message: String) -> Self { Self { message } }
+    pub fn __xlate_placeholder() -> Self { Self { message: String::new() } }
 }
 impl std::fmt::Display for SnsError {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self.message)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
@@ -5106,36 +3840,18 @@ pub struct SnsMedia {
 impl std::fmt::Display for SnsMedia {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "SnsMedia(")?;
-        write!(
-            __f,
-            "kind='{}'",
-            self.kind.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "kind='{}'", self.kind.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "url='{}'",
-            self.url.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "url='{}'", self.url.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "thumbnail={:?}", self.thumbnail)?;
         write!(__f, ")")
     }
 }
 impl SnsMedia {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            kind: String::new(),
-            url: String::new(),
-            thumbnail: None,
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { kind: String::new(), url: String::new(), thumbnail: None } }
     pub fn new(kind: String, url: String, thumbnail: Option<String>) -> Self {
-        Self {
-            kind,
-            url,
-            thumbnail,
-        }
+        Self { kind, url, thumbnail }
     }
 }
 
@@ -5156,29 +3872,13 @@ pub struct SnsItem {
 impl std::fmt::Display for SnsItem {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "SnsItem(")?;
-        write!(
-            __f,
-            "id='{}'",
-            self.id.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "id='{}'", self.id.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "title='{}'",
-            self.title.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "title='{}'", self.title.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "url='{}'",
-            self.url.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "url='{}'", self.url.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "author='{}'",
-            self.author.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "author='{}'", self.author.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "published={:?}", self.published)?;
         write!(__f, ", ")?;
@@ -5197,59 +3897,14 @@ impl std::fmt::Display for SnsItem {
     }
 }
 impl SnsItem {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            id: String::new(),
-            title: String::new(),
-            url: String::new(),
-            author: String::new(),
-            published: None,
-            thumbnail: None,
-            live: false,
-            views: None,
-            likes: None,
-            reposts: None,
-            media: Vec::new(),
-        }
-    }
-    pub fn new(
-        id: String,
-        title: String,
-        url: String,
-        author: String,
-        published: Option<String>,
-        thumbnail: Option<String>,
-        live: bool,
-        views: Option<i64>,
-        likes: Option<i64>,
-        reposts: Option<i64>,
-        media: Vec<SnsMedia>,
-    ) -> Self {
-        Self {
-            id,
-            title,
-            url,
-            author,
-            published,
-            thumbnail,
-            live,
-            views,
-            likes,
-            reposts,
-            media,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { id: String::new(), title: String::new(), url: String::new(), author: String::new(), published: None, thumbnail: None, live: false, views: None, likes: None, reposts: None, media: Vec::new() } }
+    pub fn new(id: String, title: String, url: String, author: String, published: Option<String>, thumbnail: Option<String>, live: bool, views: Option<i64>, likes: Option<i64>, reposts: Option<i64>, media: Vec<SnsMedia>) -> Self {
+        Self { id, title, url, author, published, thumbnail, live, views, likes, reposts, media }
     }
 }
 
 pub fn _sns_text(value: Option<String>) -> String {
-    let mut text = __XlatePattern::new(&"<br\\s*/?>").sub(&"\n", &{
-        let __v = (value).clone();
-        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            __v.unwrap()
-        } else {
-            "".to_string()
-        }
-    });
+    let mut text = __XlatePattern::new(&"<br\\s*/?>").sub(&"\n", &{ let __v = (value).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } });
     text = __XlatePattern::new(&"<[^>]+>").sub(&"", &text);
     _html.unescape(text).strip()
 }
@@ -5276,49 +3931,19 @@ pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
         }
         let mut link = entry.find("a:link[@rel='alternate']", _SNS_NS);
         let mut thumb = entry.find("media:group/media:thumbnail", _SNS_NS);
-        let mut thumb_url = (if thumb.is_some() {
-            thumb.get("url")
-        } else {
-            ()
-        } || !("").is_empty());
+        let mut thumb_url = (if thumb.is_some() { thumb.get("url") } else { () } || !("").is_empty());
         let mut star = entry.find("media:group/media:community/media:starRating", _SNS_NS);
         let mut is_live = (thumb_url.contains(&"_live") || star.is_none());
-        items.push(SnsItem::new(
-            video_id,
-            (entry.findtext("a:title") || !("").is_empty()).strip(),
-            (if link.is_some() { link.get("href") } else { () }
-                || !(format!("https://www.youtube.com/watch?v={}", video_id)).is_empty()),
-            name,
-            entry.findtext("a:published"),
-            (thumb_url
-                || !(format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id)).is_empty()),
-            is_live,
-            { None },
-            { None },
-            { None },
-            (),
-        ));
+        items.push(SnsItem::new(video_id, (entry.findtext("a:title") || !("").is_empty()).strip(), (if link.is_some() { link.get("href") } else { () } || !(format!("https://www.youtube.com/watch?v={}", video_id)).is_empty()), name, entry.findtext("a:published"), (thumb_url || !(format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id)).is_empty()), is_live, { None }, { None }, { None }, ()));
     }
     (name, items)
 }
 
 pub fn sns_youtube_kind_allowed(item: SnsItem, settings: &Value) -> bool {
     if item.live {
-        return __truthy(
-            &(__get_or(
-                &settings,
-                "live_enabled",
-                serde_json::to_value(&(true)).unwrap(),
-            )),
-        );
+        return __truthy(&(__get_or(&settings, "live_enabled", serde_json::to_value(&(true)).unwrap())));
     }
-    __truthy(
-        &(__get_or(
-            &settings,
-            "uploads_enabled",
-            serde_json::to_value(&(true)).unwrap(),
-        )),
-    )
+    __truthy(&(__get_or(&settings, "uploads_enabled", serde_json::to_value(&(true)).unwrap())))
 }
 
 pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
@@ -5328,75 +3953,25 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     for node in root.iter("item") {
         let mut link = (node.findtext("link") || !("").is_empty()).strip();
         let mut guid = (node.findtext("guid") || link).strip();
-        let mut r#match = {
-            let __v = (__XlatePattern::new(&"/status/(\\d+)").search(&link)).clone();
-            if (__v).as_ref().is_some_and(|__x| true) {
-                Some(__v.unwrap())
-            } else {
-                __XlatePattern::new(&"/status/(\\d+)").search(&guid)
-            }
-        };
-        let mut item_id = if (r#match).as_ref().is_some_and(|__x| true) {
-            r#match.clone().unwrap().group(1)
-        } else {
-            guid
-        };
+        let mut r#match = { let __v = (__XlatePattern::new(&"/status/(\\d+)").search(&link)).clone(); if (__v).as_ref().is_some_and(|__x| true) { Some(__v.unwrap()) } else { __XlatePattern::new(&"/status/(\\d+)").search(&guid) } };
+        let mut item_id = if (r#match).as_ref().is_some_and(|__x| true) { r#match.clone().unwrap().group(1) } else { guid };
         if !(item_id) {
             continue;
         }
-        let mut text = {
-            let __v = (_sns_text(node.findtext("description"))).clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                _sns_text(node.findtext("title"))
-            }
-        };
-        items.push(SnsItem::new(
-            item_id,
-            text,
-            link,
-            channel_title,
-            node.findtext("pubDate"),
-            { None },
-            false,
-            { None },
-            { None },
-            { None },
-            (),
-        ));
+        let mut text = { let __v = (_sns_text(node.findtext("description"))).clone(); if !(__v).is_empty() { __v } else { _sns_text(node.findtext("title")) } };
+        items.push(SnsItem::new(item_id, text, link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, ()));
     }
     (channel_title, items)
 }
 
 pub fn normalize_rss_url(raw: String) -> String {
-    let mut text = {
-        let __v = (raw).clone();
-        if !(__v).is_empty() {
-            __v
-        } else {
-            "".to_string()
-        }
-    }
-    .trim()
-    .to_string();
+    let mut text = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string();
     if ((text).chars().count() as i64) > 500 {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!("{}", "URLが長すぎます。"),
-        );
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", "URLが長すぎます。"));
     }
     let mut parsed = urlparse(text);
-    if (!{
-        let __in_lhs = parsed.scheme;
-        let __in_t = ("http".to_string(), "https".to_string());
-        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
-    } || !(parsed.hostname))
-    {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!("{}", "フィードのURL (http/https) を入力してください。"),
-        );
+    if (!{ let __in_lhs = parsed.scheme; let __in_t = ("http".to_string(), "https".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || !(parsed.hostname)) {
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", "フィードのURL (http/https) を入力してください。"));
     }
     text
 }
@@ -5411,11 +3986,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             if link_el.is_none() {
                 link_el = entry.find("a:link", _SNS_NS);
             }
-            let mut link = (if link_el.is_some() {
-                link_el.get("href")
-            } else {
-                ""
-            } || !("").is_empty());
+            let mut link = (if link_el.is_some() { link_el.get("href") } else { "" } || !("").is_empty());
             let mut item_id = (entry.findtext("a:id") || link).strip();
             if !(item_id) {
                 continue;
@@ -5432,376 +4003,100 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
         if !(guid) {
             continue;
         }
-        let mut item_title = {
-            let __v = (_sns_text(node.findtext("title"))).clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                _sns_text(node.findtext("description"))
-            }
-        };
+        let mut item_title = { let __v = (_sns_text(node.findtext("title"))).clone(); if !(__v).is_empty() { __v } else { _sns_text(node.findtext("description")) } };
         items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, ()));
     }
     (channel_title, items)
 }
 
 pub fn parse_x_username(mut raw: String) -> String {
-    raw = {
-        let __v = (raw).clone();
-        if !(__v).is_empty() {
-            __v
-        } else {
-            "".to_string()
-        }
-    }
-    .trim()
-    .to_string();
+    raw = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string();
     let mut r#match = re.r#match("^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/@?([A-Za-z0-9_]{1,15})(?:[/?#].*)?$", raw, re.I);
-    let mut name = if (r#match).as_ref().is_some_and(|__x| true) {
-        r#match.clone().unwrap().group(1)
-    } else {
-        {
-            let __chars = "@";
-            raw.trim_start_matches(|__c: char| __chars.contains(__c))
-                .to_string()
-        }
-    };
-    if !((__data__X_USER_RE().fullmatch(&name))
-        .as_ref()
-        .is_some_and(|__x| true))
-    {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!(
-                "{}",
-                "Xのユーザー名（@名前）またはプロフィールURLを入力してください。"
-            ),
-        );
+    let mut name = if (r#match).as_ref().is_some_and(|__x| true) { r#match.clone().unwrap().group(1) } else { { let __chars = "@"; raw.trim_start_matches(|__c: char| __chars.contains(__c)).to_string() } };
+    if !((__data__X_USER_RE().fullmatch(&name)).as_ref().is_some_and(|__x| true)) {
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", "Xのユーザー名（@名前）またはプロフィールURLを入力してください。"));
     }
     name
 }
 
 pub fn sns_x_since_id(seen: Vec<String>) -> Option<String> {
-    let mut ids = seen
-        .iter()
-        .filter(|s| (!(**s).is_empty() && (**s).chars().all(|__c| __c.is_numeric())))
-        .map(|s| (*s).clone())
-        .collect::<Vec<_>>();
-    if !(ids).is_empty() {
-        Some({
-            let __kf = |__xlate_elem: String| __xlate_parse_int(&__xlate_elem);
-            ids.iter()
-                .cloned()
-                .map(|__x| (__kf(__x.clone()), __x))
-                .reduce(|__a, __b| {
-                    if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) {
-                        __b
-                    } else {
-                        __a
-                    }
-                })
-                .map(|__p| __p.1)
-                .unwrap_or_else(|| {
-                    __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
-                })
-        })
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    let mut ids = seen.iter().filter(|s| (!(**s).is_empty() && (**s).chars().all(|__c| __c.is_numeric()))).map(|s| ((*s)).clone()).collect::<Vec<_>>();
+    if !(ids).is_empty() { Some({ let __kf = |__xlate_elem: String| __xlate_parse_int(&__xlate_elem); ids.iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) }) } else { { let _ = (()); None } }
 }
 
 pub fn _sns_fx_base() -> String {
-    {
-        let __chars = "/";
-        {
-            let __v = (std::env::var(&"FXTWITTER_API_BASE").ok()).clone();
-            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                __v.unwrap()
-            } else {
-                "https://api.fxtwitter.com".to_string()
-            }
-        }
-        .trim()
-        .to_string()
-        .trim_end_matches(|__c: char| __chars.contains(__c))
-        .to_string()
-    }
+    { let __chars = "/"; { let __v = (std::env::var(&"FXTWITTER_API_BASE").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "https://api.fxtwitter.com".to_string() } }.trim().to_string().trim_end_matches(|__c: char| __chars.contains(__c)).to_string() }
 }
 
 pub fn parse_fx_profile(payload: &Value, username: String) -> (String, String) {
-    if (!(payload.is_object())
-        || __xlate_value_compare(
-            "!=",
-            &(__get(&payload, "code")).clone(),
-            &serde_json::to_value(&(200)).unwrap(),
-        ))
-    {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!("{}", "Xのアカウント情報を取得できませんでした。"),
-        );
+    if (!((payload.is_object())) || __xlate_value_compare("!=", &(__get(&payload, "code")).clone(), &serde_json::to_value(&(200)).unwrap())) {
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", "Xのアカウント情報を取得できませんでした。"));
     }
     let mut user = (__get(&payload, "user")).clone();
-    if !(user.is_object()) {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!("{}", format!("@{} が見つかりませんでした。", username)),
-        );
+    if !((user.is_object())) {
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("@{} が見つかりませんでした。", username)));
     }
     if __truthy(&(__get(&user, "protected"))) {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!(
-                "{}",
-                format!(
-                    "@{} は鍵アカウントのため、ポストを取得できません。",
-                    username
-                )
-            ),
-        );
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("@{} は鍵アカウントのため、ポストを取得できません。", username)));
     }
-    let mut uid = __str_of(&{
-        let __v = (__get(&user, "id")).clone();
-        if __truthy(&(__v)) {
-            (__v).clone()
-        } else {
-            serde_json::Value::String(("").to_string())
-        }
-    });
-    let mut name = {
-        let __v = (__str_of(&{
-            let __v = (__get(&user, "name")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("").to_string())
-            }
-        })
-        .trim()
-        .to_string())
-        .clone();
-        if !(__v).is_empty() {
-            __v
-        } else {
-            format!("@{}", username)
-        }
-    };
+    let mut uid = __str_of(&{ let __v = (__get(&user, "id")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
+    let mut name = { let __v = (__str_of(&{ let __v = (__get(&user, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()).clone(); if !(__v).is_empty() { __v } else { format!("@{}", username) } };
     (uid, name)
 }
 
 pub fn _fx_count(row: &Value, key: String) -> Option<i64> {
     let mut value = (__get(&row, &key)).clone();
-    if ((value.is_boolean() || value.is_i64() || value.is_u64())
-        && !({
-            let _ = &{
-                let __v = &(value);
-                if let Some(__b) = __v.as_bool() {
-                    __b as i64
-                } else {
-                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                }
-            };
-            false
-        })
-        && {
-            let __v = &(value);
-            if let Some(__b) = __v.as_bool() {
-                __b as i64
-            } else {
-                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-            }
-        } >= 0)
-    {
-        return Some({
-            let __v = &(value);
-            if let Some(__b) = __v.as_bool() {
-                __b as i64
-            } else {
-                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-            }
-        });
+    if (((value.is_boolean() || value.is_i64() || value.is_u64())) && !(({ let _ = &{ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } >= 0) {
+        return Some({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } });
     }
-    {
-        None
-    }
+    { None }
 }
 
 pub fn _fx_media(row: &Value) -> Vec<SnsMedia> {
     let mut media = (__get(&row, "media")).clone();
-    if !(media.is_object()) {
+    if !((media.is_object())) {
         return ();
     }
     let mut found: Vec<SnsMedia> = Vec::<SnsMedia>::new();
-    for entry in {
-        let __v = ({
-            let __v = (__get(&media, "all")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::Array(vec![])
-            }
-        });
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
-        if !(entry.is_object()) {
+    for entry in { let __v = ({ let __v = (__get(&media, "all")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        if !((entry.is_object())) {
             continue;
         }
         let mut url = (__get(&entry, "url")).clone();
-        if (!(url.is_string())
-            || !(url.as_str().unwrap().to_string().starts_with(&"http://")
-                || url.as_str().unwrap().to_string().starts_with(&"https://")))
-        {
+        if (!((url.is_string())) || !((url.as_str().unwrap().to_string().starts_with(&"http://") || url.as_str().unwrap().to_string().starts_with(&"https://")))) {
             continue;
         }
         let mut kind = (__get(&entry, "type")).clone();
         if __xlate_value_compare("==", &kind, &serde_json::to_value(&("photo")).unwrap()) {
-            found.push(SnsMedia::new(
-                "photo".to_string(),
-                url.as_str().unwrap().to_string(),
-                { None },
-            ));
-        } else if __xlate_value_compare(
-            "in",
-            &kind,
-            &serde_json::to_value(&(("video".to_string(), "gif".to_string()))).unwrap(),
-        ) {
+            found.push(SnsMedia::new("photo".to_string(), url.as_str().unwrap().to_string(), { None }));
+        } else if __xlate_value_compare("in", &kind, &serde_json::to_value(&(("video".to_string(), "gif".to_string()))).unwrap()) {
             let mut thumb = (__get(&entry, "thumbnail_url")).clone();
-            found.push(SnsMedia::new(
-                "video".to_string(),
-                url.as_str().unwrap().to_string(),
-                if ((thumb.is_string())
-                    && (thumb.as_str().unwrap().to_string().starts_with(&"http://")
-                        || thumb.as_str().unwrap().to_string().starts_with(&"https://")))
-                {
-                    Some(thumb.as_str().unwrap().to_string())
-                } else {
-                    {
-                        let _ = (());
-                        None
-                    }
-                },
-            ));
+            found.push(SnsMedia::new("video".to_string(), url.as_str().unwrap().to_string(), if ((thumb.is_string()) && (thumb.as_str().unwrap().to_string().starts_with(&"http://") || thumb.as_str().unwrap().to_string().starts_with(&"https://"))) { Some(thumb.as_str().unwrap().to_string()) } else { { let _ = (()); None } }));
         }
     }
     found.iter().cloned().collect::<Vec<_>>()
 }
 
 pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
-    let mut parts = {
-        let __t = ((
-            ("👁".to_string(), item.views),
-            ("❤️".to_string(), item.likes),
-            ("🔁".to_string(), item.reposts),
-        ));
-        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-    }
-    .filter_map(|__comp_item| {
-        let (emoji, value) = __comp_item.clone();
-        if value.is_some() {
-            Some(format!(
-                "{} {}",
-                emoji,
-                __xlate_pyformat_value(&serde_json::to_value(&(value)).unwrap(), ",")
-            ))
-        } else {
-            None
-        }
-    })
-    .collect::<Vec<_>>();
-    if (!(!(parts).is_empty())
-        || !(({
-            let __v = (item.views).clone();
-            if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
-                Some(__v.unwrap())
-            } else {
-                {
-                    let __v = (item.likes).clone();
-                    if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
-                        Some(__v.unwrap())
-                    } else {
-                        item.reposts
-                    }
-                }
-            }
-        })
-        .as_ref()
-        .is_some_and(|__x| (*__x != 0))))
-    {
+    let mut parts = { let __t = ((("👁".to_string(), item.views), ("❤️".to_string(), item.likes), ("🔁".to_string(), item.reposts))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.filter_map(|__comp_item| { let (emoji, value) = __comp_item.clone(); if value.is_some() { Some(format!("{} {}", emoji, __xlate_pyformat_value(&serde_json::to_value(&(value)).unwrap(), ","))) } else { None } }).collect::<Vec<_>>();
+    if (!(!(parts).is_empty()) || !(({ let __v = (item.views).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { Some(__v.unwrap()) } else { { let __v = (item.likes).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { Some(__v.unwrap()) } else { item.reposts } } } }).as_ref().is_some_and(|__x| (*__x != 0)))) {
         return { None };
     }
     Some(format!("{}{}", "-# ", parts.join(" · ")))
 }
 
 pub fn parse_fx_statuses(payload: &Value, username: String) -> Vec<SnsItem> {
-    if (!(payload.is_object())
-        || __xlate_value_compare(
-            "!=",
-            &(__get(&payload, "code")).clone(),
-            &serde_json::to_value(&(200)).unwrap(),
-        ))
-    {
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!("{}", "Xのポスト一覧を取得できませんでした。"),
-        );
+    if (!((payload.is_object())) || __xlate_value_compare("!=", &(__get(&payload, "code")).clone(), &serde_json::to_value(&(200)).unwrap())) {
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", "Xのポスト一覧を取得できませんでした。"));
     }
     let mut owner = username.to_lowercase();
     let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
-    for row in {
-        let __v = ({
-            let __v = (__get(&payload, "results")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::Array(vec![])
-            }
-        });
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
-        if !(row.is_object()) {
+    for row in { let __v = ({ let __v = (__get(&payload, "results")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        if !((row.is_object())) {
             continue;
         }
-        let mut author = if ({
-            let __v = &(__get(&row, "author"));
-            (__v.is_object())
-        }) {
-            (__get(&row, "author")).clone()
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        };
-        let mut screen = __str_of(&{
-            let __v = (__get(&author, "screen_name")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("").to_string())
-            }
-        });
+        let mut author = if ({ let __v = &(__get(&row, "author")); (__v.is_object()) }) { (__get(&row, "author")).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
+        let mut screen = __str_of(&{ let __v = (__get(&author, "screen_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
         if screen.to_lowercase() != owner {
             continue;
         }
@@ -5810,86 +4105,23 @@ pub fn parse_fx_statuses(payload: &Value, username: String) -> Vec<SnsItem> {
         }
         let mut replying_to = (__get(&row, "replying_to")).clone();
         if (replying_to.is_object()) {
-            let mut target = __str_of(&{
-                let __v = (__get(&replying_to, "screen_name")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::Value::String(("").to_string())
-                }
-            });
-            if __truthy(
-                &({
-                    let __v = (target).clone();
-                    if !(__v).is_empty() {
-                        serde_json::to_value(&(target.to_lowercase() != owner)).unwrap()
-                    } else {
-                        serde_json::to_value(&(__v)).unwrap()
-                    }
-                }),
-            ) {
+            let mut target = __str_of(&{ let __v = (__get(&replying_to, "screen_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
+            if __truthy(&({ let __v = (target).clone(); if !(__v).is_empty() { serde_json::to_value(&(target.to_lowercase() != owner)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
                 continue;
             }
         }
-        let mut post_id = __str_of(&{
-            let __v = (__get(&row, "id")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("").to_string())
-            }
-        });
+        let mut post_id = __str_of(&{ let __v = (__get(&row, "id")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
         if !(!(post_id).is_empty()) {
             continue;
         }
         let mut published = ();
         let mut stamp = (__get(&row, "created_timestamp")).clone();
-        if (((stamp.is_boolean() || stamp.is_i64() || stamp.is_u64()) || stamp.is_f64())
-            && !(stamp.is_boolean()))
-        {
+        if (((stamp.is_boolean() || stamp.is_i64() || stamp.is_u64()) || stamp.is_f64()) && !((stamp.is_boolean()))) {
             published = datetime.fromtimestamp(stamp).isoformat();
-        } else if ({
-            let __v = &(__get(&row, "created_at"));
-            (__v.is_string())
-        }) {
-            published = (row)
-                .get("created_at")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
-                .clone();
+        } else if ({ let __v = &(__get(&row, "created_at")); (__v.is_string()) }) {
+            published = (row).get("created_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at"))).clone();
         }
-        items.push(SnsItem::new(
-            post_id,
-            __str_of(&{
-                let __v = (__get(&row, "text")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::Value::String(("").to_string())
-                }
-            }),
-            __str_of(&{
-                let __v = (__get(&row, "url")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::to_value(
-                        &(format!("https://x.com/{}/status/{}", username, post_id)),
-                    )
-                    .unwrap()
-                }
-            }),
-            screen,
-            {
-                let _ = (published);
-                None
-            },
-            { None },
-            false,
-            _fx_count(&(row), "views".to_string()),
-            _fx_count(&(row), "likes".to_string()),
-            _fx_count(&(row), "reposts".to_string()),
-            _fx_media(&(row)),
-        ));
+        items.push(SnsItem::new(post_id, __str_of(&{ let __v = (__get(&row, "text")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), __str_of(&{ let __v = (__get(&row, "url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://x.com/{}/status/{}", username, post_id))).unwrap() } }), screen, { let _ = (published); None }, { None }, false, _fx_count(&(row), "views".to_string()), _fx_count(&(row), "likes".to_string()), _fx_count(&(row), "reposts".to_string()), _fx_media(&(row))));
     }
     items
 }
@@ -5906,12 +4138,10 @@ impl SnsFetcher {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<(i64, Vec<u8>)> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<(i64, Vec<u8>)> {
-                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:495:12)
-                    None
-                },
-            ));
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Vec<u8>)> {
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:495:12)
+                None
+            }));
             match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -5923,48 +4153,24 @@ impl SnsFetcher {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<(i64, Vec<u8>)> {
-                                    let exc: String = __exc.msg.clone();
-                                    __xlate_raise(
-                                        "SnsError|Exception|Exception",
-                                        format!("{}", "通信がタイムアウトしました。"),
-                                    );
-                                    None
-                                },
-                            ));
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Vec<u8>)> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise("SnsError|Exception|Exception", format!("{}", "通信がタイムアウトしました。"));
+                                None
+                            }));
                             match __h_res_7 {
-                                Ok(__hr) => {
-                                    __try_ret_5 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_5 = __hr; }
+                                Err(__hp) => { __try_pend_6 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "aiohttp.ClientError") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<(i64, Vec<u8>)> {
-                                    let exc: String = __exc.msg.clone();
-                                    __xlate_raise(
-                                        "SnsError|Exception|Exception",
-                                        format!(
-                                            "{}",
-                                            format!(
-                                                "通信に失敗しました（{}）。",
-                                                "str".to_string()
-                                            )
-                                        ),
-                                    );
-                                    None
-                                },
-                            ));
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Vec<u8>)> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("通信に失敗しました（{}）。", "str".to_string())));
+                                None
+                            }));
                             match __h_res_8 {
-                                Ok(__hr) => {
-                                    __try_ret_5 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_5 = __hr; }
+                                Err(__hp) => { __try_pend_6 = Some(__hp); }
                             }
                         } else {
                             __try_pend_6 = Some(__payload);
@@ -5984,188 +4190,71 @@ impl SnsFetcher {
         unreachable!();
     }
     pub async fn resolve_youtube(&self, mut raw: String) -> String {
-        raw = {
-            let __v = (raw).clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                "".to_string()
-            }
-        }
-        .trim()
-        .to_string();
+        raw = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string();
         if !(!(raw).is_empty()) {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    "チャンネルのURL・@ハンドル・チャンネルIDのいずれかを入力してください。"
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "チャンネルのURL・@ハンドル・チャンネルIDのいずれかを入力してください。"));
         }
-        if (__data__YT_ID_RE().fullmatch(&raw))
-            .as_ref()
-            .is_some_and(|__x| true)
-        {
+        if (__data__YT_ID_RE().fullmatch(&raw)).as_ref().is_some_and(|__x| true) {
             return raw;
         }
-        let mut r#match =
-            __XlatePattern::new(&"youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})").search(&raw);
+        let mut r#match = __XlatePattern::new(&"youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})").search(&raw);
         if (r#match).as_ref().is_some_and(|__x| true) {
             return r#match.clone().unwrap().group(1);
         }
         let mut page_url: String = String::new();
-        if (raw.to_lowercase().starts_with(&"http://")
-            || raw.to_lowercase().starts_with(&"https://"))
-        {
+        if (raw.to_lowercase().starts_with(&"http://") || raw.to_lowercase().starts_with(&"https://")) {
             let mut host = (urlparse(raw).hostname || !("").is_empty()).lower();
-            if !(host == "youtube.com" || host.endswith(".youtube.com")) {
-                __xlate_raise(
-                    "SnsError|Exception|Exception",
-                    format!("{}", "YouTubeのURLではありません。"),
-                );
+            if !((host == "youtube.com" || host.endswith(".youtube.com"))) {
+                __xlate_raise("SnsError|Exception|Exception", format!("{}", "YouTubeのURLではありません。"));
             }
             if (raw.contains("/watch") || host.contains(&"youtu.be")) {
-                __xlate_raise(
-                    "SnsError|Exception|Exception",
-                    format!(
-                        "{}",
-                        "動画ではなく、チャンネルのURLまたは@ハンドルを入力してください。"
-                    ),
-                );
+                __xlate_raise("SnsError|Exception|Exception", format!("{}", "動画ではなく、チャンネルのURLまたは@ハンドルを入力してください。"));
             }
-            page_url = __xlate_index(
-                &(__xlate_index(
-                    &(raw
-                        .split(&"?")
-                        .map(|__s| __s.to_string())
-                        .collect::<Vec<String>>()),
-                    0 as i64,
-                )
-                .split(&"#")
-                .map(|__s| __s.to_string())
-                .collect::<Vec<String>>()),
-                0 as i64,
-            );
+            page_url = __xlate_index(&(__xlate_index(&(raw.split(&"?").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64).split(&"#").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64);
         } else {
-            let mut handle = {
-                let __chars = "@";
-                raw.trim_start_matches(|__c: char| __chars.contains(__c))
-                    .to_string()
-            };
-            if !((__XlatePattern::new(&"[\\w.\\-]{1,100}").fullmatch(&handle))
-                .as_ref()
-                .is_some_and(|__x| true))
-            {
-                __xlate_raise(
-                    "SnsError|Exception|Exception",
-                    format!("{}", "@ハンドルの形式が正しくありません。"),
-                );
+            let mut handle = { let __chars = "@"; raw.trim_start_matches(|__c: char| __chars.contains(__c)).to_string() };
+            if !((__XlatePattern::new(&"[\\w.\\-]{1,100}").fullmatch(&handle)).as_ref().is_some_and(|__x| true)) {
+                __xlate_raise("SnsError|Exception|Exception", format!("{}", "@ハンドルの形式が正しくありません。"));
             }
             page_url = format!("https://www.youtube.com/@{}", quote(handle));
         }
-        let (mut status, mut body) = (self._get(
-            page_url,
-            (),
-            &(serde_json::Value::Object(
-                vec![
-                    (
-                        ("Accept-Language").to_string(),
-                        serde_json::to_value(&("ja,en;q=0.8")).unwrap(),
-                    ),
-                    (
-                        ("Cookie").to_string(),
-                        serde_json::to_value(&("CONSENT=YES+1; SOCS=CAI")).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
-        ))
-        .await;
+        let (mut status, mut body) = (self._get(page_url, (), &(serde_json::Value::Object(vec![(("Accept-Language").to_string(), serde_json::to_value(&("ja,en;q=0.8")).unwrap()), (("Cookie").to_string(), serde_json::to_value(&("CONSENT=YES+1; SOCS=CAI")).unwrap())].into_iter().collect())))).await;
         if status == 404 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!("{}", "チャンネルが見つかりませんでした。"),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "チャンネルが見つかりませんでした。"));
         }
         if status != 200 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    format!("チャンネルページの取得に失敗しました（HTTP {}）。", status)
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("チャンネルページの取得に失敗しました（HTTP {}）。", status)));
         }
         let mut text = __xlate_bytes_decode_ignore(&body);
-        for pattern in {
-            let __t = ((("<link rel=\"canonical\" href=\"https://www\\.youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})\"").to_string(), "\"externalId\":\"(UC[0-9A-Za-z_-]{22})\"".to_string(), "\"channelId\":\"(UC[0-9A-Za-z_-]{22})\"".to_string()));
-            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-        } {
+        for pattern in { let __t = ((("<link rel=\"canonical\" href=\"https://www\\.youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})\"").to_string(), "\"externalId\":\"(UC[0-9A-Za-z_-]{22})\"".to_string(), "\"channelId\":\"(UC[0-9A-Za-z_-]{22})\"".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let mut found = __XlatePattern::new(&pattern).search(&text);
             if (found).as_ref().is_some_and(|__x| true) {
                 return found.clone().unwrap().group(1);
             }
         }
-        __xlate_raise(
-            "SnsError|Exception|Exception",
-            format!(
-                "{}",
-                "チャンネルIDを特定できませんでした。チャンネルID（UC…）を直接入力してください。"
-            ),
-        );
+        __xlate_raise("SnsError|Exception|Exception", format!("{}", "チャンネルIDを特定できませんでした。チャンネルID（UC…）を直接入力してください。"));
     }
     pub async fn youtube_feed(&self, channel_id: String) -> (String, Vec<SnsItem>) {
-        let (mut status, mut body) = (self._get(
-            "https://www.youtube.com/feeds/videos.xml".to_string(),
-            serde_json::Value::Object(
-                vec![(
-                    ("channel_id").to_string(),
-                    serde_json::to_value(&(channel_id)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            ),
-            {
-                let _ = (());
-                &serde_json::Value::Null
-            },
-        ))
-        .await;
+        let (mut status, mut body) = (self._get("https://www.youtube.com/feeds/videos.xml".to_string(), serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(channel_id)).unwrap())].into_iter().collect()), { let _ = (()); &serde_json::Value::Null })).await;
         if status == 404 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!("{}", "チャンネルのフィードが見つかりませんでした。"),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "チャンネルのフィードが見つかりませんでした。"));
         }
         if status != 200 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    format!("YouTubeフィードの取得に失敗しました（HTTP {}）。", status)
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("YouTubeフィードの取得に失敗しました（HTTP {}）。", status)));
         }
         parse_youtube_feed(body)
     }
     pub async fn _fx_get_json(&self, path: String) -> Value {
-        let (mut status, mut body) = (self._get(format!("{}{}", _sns_fx_base(), path), (), {
-            let _ = (());
-            &serde_json::Value::Null
-        }))
-        .await;
+        let (mut status, mut body) = (self._get(format!("{}{}", _sns_fx_base(), path), (), { let _ = (()); &serde_json::Value::Null })).await;
         let mut payload: Option<Value> = None;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_10: Option<Value> = None;
             let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_9 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    payload = Some(serde_json::from_slice::<serde_json::Value>(&body).unwrap());
-                    None
-                }));
+            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                payload = Some(serde_json::from_slice::<serde_json::Value>(&body).unwrap());
+                None
+            }));
             match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -6177,22 +4266,13 @@ impl SnsFetcher {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_12 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    payload = {
-                                        let _ = (());
-                                        None
-                                    };
-                                    None
-                                }),
-                            );
+                            let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                payload = { let _ = (()); None };
+                                None
+                            }));
                             match __h_res_12 {
-                                Ok(__hr) => {
-                                    __try_ret_10 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_11 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_10 = __hr; }
+                                Err(__hp) => { __try_pend_11 = Some(__hp); }
                             }
                         } else {
                             __try_pend_11 = Some(__payload);
@@ -6209,70 +4289,16 @@ impl SnsFetcher {
                 return __v;
             }
         }
-        let mut code = if (payload).as_ref().map_or(false, |__v| (__v.is_object())) {
-            Some(
-                (match &(payload) {
-                    Some(__xlate_dict) => __get(&__xlate_dict, "code"),
-                    None => __xlate_raise(
-                        "AttributeError",
-                        "'NoneType' object has no attribute 'get'".to_string(),
-                    ),
-                })
-                .clone(),
-            )
-        } else {
-            {
-                let _ = (());
-                None
-            }
-        };
-        let mut effective = if ((code).as_ref().map_or(false, |__v| {
-            (__v.is_boolean() || __v.is_i64() || __v.is_u64())
-        }) && !({
-            let _ = &{
-                let __v = &(code.as_ref().unwrap());
-                if let Some(__b) = __v.as_bool() {
-                    __b as i64
-                } else {
-                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                }
-            };
-            false
-        })) {
-            {
-                let __v = &(code.as_ref().unwrap());
-                if let Some(__b) = __v.as_bool() {
-                    __b as i64
-                } else {
-                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
-                }
-            }
-        } else {
-            status
-        };
+        let mut code = if (payload).as_ref().map_or(false, |__v| (__v.is_object())) { Some((match &(payload) { Some(__xlate_dict) => __get(&__xlate_dict, "code"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone()) } else { { let _ = (()); None } };
+        let mut effective = if ((code).as_ref().map_or(false, |__v| ((__v.is_boolean() || __v.is_i64() || __v.is_u64()))) && !(({ let _ = &{ let __v = &(code.as_ref().unwrap()); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false }))) { { let __v = &(code.as_ref().unwrap()); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } } else { status };
         if (status == 404 || effective == 404) {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!("{}", "Xのアカウントが見つかりませんでした。"),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "Xのアカウントが見つかりませんでした。"));
         }
         if (status == 429 || effective == 429) {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    "FxTwitter APIのレート制限に達しました。しばらく待つと再開します。"
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "FxTwitter APIのレート制限に達しました。しばらく待つと再開します。"));
         }
         if (status != 200 || effective != 200) {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    format!("Xの取得に失敗しました（FxTwitter API: HTTP {}）。", status)
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("Xの取得に失敗しました（FxTwitter API: HTTP {}）。", status)));
         }
         (payload).unwrap()
     }
@@ -6281,63 +4307,36 @@ impl SnsFetcher {
         parse_fx_profile(&(payload), username)
     }
     pub async fn x_fx_posts(&self, username: String) -> Vec<SnsItem> {
-        let mut payload =
-            (self._fx_get_json(format!("/2/profile/{}/statuses", quote(username)))).await;
+        let mut payload = (self._fx_get_json(format!("/2/profile/{}/statuses", quote(username)))).await;
         parse_fx_statuses(&(payload), username)
     }
     pub fn _github_headers(&self) -> Value {
-        let mut headers = serde_json::Value::Object(
-            vec![
-                (
-                    ("Accept").to_string(),
-                    serde_json::to_value(&("application/vnd.github+json")).unwrap(),
-                ),
-                (
-                    ("X-GitHub-Api-Version").to_string(),
-                    serde_json::to_value(&("2022-11-28")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
+        let mut headers = serde_json::Value::Object(vec![(("Accept").to_string(), serde_json::to_value(&("application/vnd.github+json")).unwrap()), (("X-GitHub-Api-Version").to_string(), serde_json::to_value(&("2022-11-28")).unwrap())].into_iter().collect());
         let mut token = _sns_github_token();
         if !(token).is_empty() {
-            headers["Authorization"] =
-                serde_json::to_value(&(format!("Bearer {}", token))).unwrap();
+            headers["Authorization"] = serde_json::to_value(&(format!("Bearer {}", token))).unwrap();
         }
         headers
     }
     pub async fn _github_json(&self, path: String, params: &Value) -> Value {
-        let (mut status, mut body) = (self._get(
-            format!("https://api.github.com{}", path),
-            params,
-            &(self._github_headers()),
-        ))
-        .await;
+        let (mut status, mut body) = (self._get(format!("https://api.github.com{}", path), params, &(self._github_headers()))).await;
         if status == 404 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!("{}", "リポジトリが見つかりませんでした。"),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "リポジトリが見つかりませんでした。"));
         }
         if status == 403 {
             __xlate_raise("SnsError|Exception|Exception", format!("{}", "GitHub APIのレート制限に達した可能性があります。GITHUB_TOKEN を設定すると緩和されます。"));
         }
         if status != 200 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!("{}", format!("GitHub APIがHTTP {}を返しました。", status)),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("GitHub APIがHTTP {}を返しました。", status)));
         }
         {
             __xlate_install_exc_hook();
             let mut __try_ret_14: Option<Value> = None;
             let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_13 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    return Some(serde_json::from_slice::<serde_json::Value>(&body).unwrap());
-                    None
-                }));
+            let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                return Some(serde_json::from_slice::<serde_json::Value>(&body).unwrap());
+                None
+            }));
             match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -6349,23 +4348,14 @@ impl SnsFetcher {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_16 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    let exc: String = __exc.msg.clone();
-                                    __xlate_raise(
-                                        "SnsError|Exception|Exception",
-                                        format!("{}", "GitHub APIの応答を解析できませんでした。"),
-                                    );
-                                    None
-                                }),
-                            );
+                            let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise("SnsError|Exception|Exception", format!("{}", "GitHub APIの応答を解析できませんでした。"));
+                                None
+                            }));
                             match __h_res_16 {
-                                Ok(__hr) => {
-                                    __try_ret_14 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_15 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_14 = __hr; }
+                                Err(__hp) => { __try_pend_15 = Some(__hp); }
                             }
                         } else {
                             __try_pend_15 = Some(__payload);
@@ -6386,133 +4376,32 @@ impl SnsFetcher {
     }
     pub async fn resolve_github(&self, raw: String) -> String {
         let mut full_name = parse_github_repo(raw);
-        let mut data = (self._github_json(format!("/repos/{}", full_name), {
-            let _ = (());
-            &serde_json::Value::Null
-        }))
-        .await;
-        let mut canonical = if (data.is_object()) {
-            Some((__get(&data, "full_name")).clone())
-        } else {
-            {
-                let _ = (());
-                None
-            }
-        };
-        if (canonical).as_ref().is_some_and(|__x| __truthy(__x)) {
-            __str_of(&canonical.clone().unwrap())
-        } else {
-            full_name
-        }
+        let mut data = (self._github_json(format!("/repos/{}", full_name), { let _ = (()); &serde_json::Value::Null })).await;
+        let mut canonical = if (data.is_object()) { Some((__get(&data, "full_name")).clone()) } else { { let _ = (()); None } };
+        if (canonical).as_ref().is_some_and(|__x| __truthy(__x)) { __str_of(&canonical.clone().unwrap()) } else { full_name }
     }
     pub async fn github_items(&self, full_name: String, options: &Value) -> Vec<Value> {
         let mut options = options.clone();
         options = normalize_github_options(options);
         let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
-        if __truthy(
-            &((options)
-                .get("prs")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "prs")))
-                .clone()),
-        ) {
-            let mut data = (self._github_json(
-                format!("/repos/{}/pulls", full_name),
-                &(serde_json::Value::Object(
-                    vec![
-                        (
-                            ("state").to_string(),
-                            serde_json::to_value(&("all")).unwrap(),
-                        ),
-                        (
-                            ("sort").to_string(),
-                            serde_json::to_value(&("created")).unwrap(),
-                        ),
-                        (
-                            ("direction").to_string(),
-                            serde_json::to_value(&("desc")).unwrap(),
-                        ),
-                        (
-                            ("per_page").to_string(),
-                            serde_json::to_value(&("10")).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )),
-            ))
-            .await;
+        if __truthy(&((options).get("prs").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "prs"))).clone())) {
+            let mut data = (self._github_json(format!("/repos/{}/pulls", full_name), &(serde_json::Value::Object(vec![(("state").to_string(), serde_json::to_value(&("all")).unwrap()), (("sort").to_string(), serde_json::to_value(&("created")).unwrap()), (("direction").to_string(), serde_json::to_value(&("desc")).unwrap()), (("per_page").to_string(), serde_json::to_value(&("10")).unwrap())].into_iter().collect())))).await;
             items.extend(github_items_from_pulls(&(data), full_name));
         }
-        if __truthy(
-            &((options)
-                .get("issues")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "issues")))
-                .clone()),
-        ) {
-            let mut data = (self._github_json(
-                format!("/repos/{}/issues", full_name),
-                &(serde_json::Value::Object(
-                    vec![
-                        (
-                            ("state").to_string(),
-                            serde_json::to_value(&("all")).unwrap(),
-                        ),
-                        (
-                            ("sort").to_string(),
-                            serde_json::to_value(&("created")).unwrap(),
-                        ),
-                        (
-                            ("direction").to_string(),
-                            serde_json::to_value(&("desc")).unwrap(),
-                        ),
-                        (
-                            ("per_page").to_string(),
-                            serde_json::to_value(&("10")).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )),
-            ))
-            .await;
+        if __truthy(&((options).get("issues").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "issues"))).clone())) {
+            let mut data = (self._github_json(format!("/repos/{}/issues", full_name), &(serde_json::Value::Object(vec![(("state").to_string(), serde_json::to_value(&("all")).unwrap()), (("sort").to_string(), serde_json::to_value(&("created")).unwrap()), (("direction").to_string(), serde_json::to_value(&("desc")).unwrap()), (("per_page").to_string(), serde_json::to_value(&("10")).unwrap())].into_iter().collect())))).await;
             items.extend(github_items_from_issues(&(data), full_name));
         }
-        if __truthy(
-            &((options)
-                .get("commits")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commits")))
-                .clone()),
-        ) {
-            let mut data = (self._github_json(
-                format!("/repos/{}/commits", full_name),
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("per_page").to_string(),
-                        serde_json::to_value(&("10")).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            ))
-            .await;
+        if __truthy(&((options).get("commits").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commits"))).clone())) {
+            let mut data = (self._github_json(format!("/repos/{}/commits", full_name), &(serde_json::Value::Object(vec![(("per_page").to_string(), serde_json::to_value(&("10")).unwrap())].into_iter().collect())))).await;
             items.extend(github_items_from_commits(&(data), full_name));
         }
         items
     }
     pub async fn rss_items(&self, url: String) -> (String, Vec<SnsItem>) {
-        let (mut status, mut body) = (self._get(url, (), {
-            let _ = (());
-            &serde_json::Value::Null
-        }))
-        .await;
+        let (mut status, mut body) = (self._get(url, (), { let _ = (()); &serde_json::Value::Null })).await;
         if status != 200 {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    format!("フィードの取得に失敗しました（HTTP {}）。", status)
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("フィードの取得に失敗しました（HTTP {}）。", status)));
         }
         parse_generic_feed(body)
     }
@@ -6520,179 +4409,36 @@ impl SnsFetcher {
         if platform.as_str() == "rss" {
             let mut url = normalize_rss_url(raw);
             let (mut name, mut items) = (self.rss_items(url)).await;
-            return serde_json::Value::Object(
-                vec![
-                    (("key").to_string(), serde_json::to_value(&(url)).unwrap()),
-                    (
-                        ("name").to_string(),
-                        serde_json::to_value(
-                            &(!(name).is_empty() || urlparse(url).hostname || !(url).is_empty()),
-                        )
-                        .unwrap(),
-                    ),
-                    (("uid").to_string(), serde_json::to_value(&(())).unwrap()),
-                    (
-                        ("items").to_string(),
-                        serde_json::to_value(&(items)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            );
+            return serde_json::Value::Object(vec![(("key").to_string(), serde_json::to_value(&(url)).unwrap()), (("name").to_string(), serde_json::to_value(&((!(name).is_empty() || urlparse(url).hostname || !(url).is_empty()))).unwrap()), (("uid").to_string(), serde_json::to_value(&(())).unwrap()), (("items").to_string(), serde_json::to_value(&(items)).unwrap())].into_iter().collect());
         }
         if platform.as_str() == "youtube" {
             let mut channel_id = (self.resolve_youtube(raw)).await;
             let (mut name, mut items) = (self.youtube_feed(channel_id)).await;
-            return serde_json::Value::Object(
-                vec![
-                    (
-                        ("key").to_string(),
-                        serde_json::to_value(&(channel_id)).unwrap(),
-                    ),
-                    (
-                        ("name").to_string(),
-                        serde_json::to_value(
-                            &({
-                                let __v = (name).clone();
-                                if !(__v).is_empty() {
-                                    __v
-                                } else {
-                                    channel_id
-                                }
-                            }),
-                        )
-                        .unwrap(),
-                    ),
-                    (("uid").to_string(), serde_json::to_value(&(())).unwrap()),
-                    (
-                        ("items").to_string(),
-                        serde_json::to_value(&(items)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            );
+            return serde_json::Value::Object(vec![(("key").to_string(), serde_json::to_value(&(channel_id)).unwrap()), (("name").to_string(), serde_json::to_value(&({ let __v = (name).clone(); if !(__v).is_empty() { __v } else { channel_id } })).unwrap()), (("uid").to_string(), serde_json::to_value(&(())).unwrap()), (("items").to_string(), serde_json::to_value(&(items)).unwrap())].into_iter().collect());
         }
         if platform.as_str() == "github" {
             let mut full_name = (self.resolve_github(raw)).await;
             let mut items = (self.github_items(full_name, &(default_github_options()))).await;
-            return serde_json::Value::Object(
-                vec![
-                    (
-                        ("key").to_string(),
-                        serde_json::to_value(&(full_name)).unwrap(),
-                    ),
-                    (
-                        ("name").to_string(),
-                        serde_json::to_value(&(full_name)).unwrap(),
-                    ),
-                    (("uid").to_string(), serde_json::to_value(&(())).unwrap()),
-                    (
-                        ("items").to_string(),
-                        serde_json::to_value(&(items)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            );
+            return serde_json::Value::Object(vec![(("key").to_string(), serde_json::to_value(&(full_name)).unwrap()), (("name").to_string(), serde_json::to_value(&(full_name)).unwrap()), (("uid").to_string(), serde_json::to_value(&(())).unwrap()), (("items").to_string(), serde_json::to_value(&(items)).unwrap())].into_iter().collect());
         }
         let mut username = parse_x_username(raw);
         let (mut uid, mut name) = (self.x_fx_lookup_user(username)).await;
         let mut items = (self.x_fx_posts(username)).await;
-        serde_json::Value::Object(
-            vec![
-                (
-                    ("key").to_string(),
-                    serde_json::to_value(&(username.to_lowercase())).unwrap(),
-                ),
-                (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
-                (
-                    ("uid").to_string(),
-                    serde_json::to_value(
-                        &({
-                            let __v = (uid).clone();
-                            if !(__v).is_empty() {
-                                Some(__v)
-                            } else {
-                                {
-                                    let _ = (());
-                                    None
-                                }
-                            }
-                        }),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("items").to_string(),
-                    serde_json::to_value(&(items)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
+        serde_json::Value::Object(vec![(("key").to_string(), serde_json::to_value(&(username.to_lowercase())).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("uid").to_string(), serde_json::to_value(&({ let __v = (uid).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap()), (("items").to_string(), serde_json::to_value(&(items)).unwrap())].into_iter().collect())
     }
     pub async fn poll(&self, sub: &Value) -> (Vec<SnsItem>, Option<String>) {
-        if __xlate_value_compare(
-            "==",
-            &(sub)
-                .get("platform")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
-                .clone(),
-            &serde_json::to_value(&("youtube")).unwrap(),
-        ) {
-            let (_, mut items) = (self.youtube_feed(__str_of(
-                &((sub)
-                    .get("key")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
-                    .clone()),
-            )))
-            .await;
+        if __xlate_value_compare("==", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&("youtube")).unwrap()) {
+            let (_, mut items) = (self.youtube_feed(__str_of(&((sub).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone())))).await;
             return (items, { None });
         }
-        if __xlate_value_compare(
-            "==",
-            &(sub)
-                .get("platform")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
-                .clone(),
-            &serde_json::to_value(&("github")).unwrap(),
-        ) {
-            return (
-                (self.github_items(
-                    __str_of(
-                        &((sub)
-                            .get("key")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
-                            .clone()),
-                    ),
-                    __get(&sub, "options"),
-                ))
-                .await,
-                { None },
-            );
+        if __xlate_value_compare("==", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&("github")).unwrap()) {
+            return ((self.github_items(__str_of(&((sub).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone())), __get(&sub, "options"))).await, { None });
         }
-        if __xlate_value_compare(
-            "==",
-            &(sub)
-                .get("platform")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
-                .clone(),
-            &serde_json::to_value(&("rss")).unwrap(),
-        ) {
-            let (_, mut items) = (self.rss_items(__str_of(
-                &((sub)
-                    .get("key")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
-                    .clone()),
-            )))
-            .await;
+        if __xlate_value_compare("==", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&("rss")).unwrap()) {
+            let (_, mut items) = (self.rss_items(__str_of(&((sub).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone())))).await;
             return (items, { None });
         }
-        let mut username = (sub)
-            .get("key")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
-            .clone();
+        let mut username = (sub).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone();
         ((self.x_fx_posts(__str_of(&(username)))).await, { None })
     }
 }
@@ -6704,194 +4450,60 @@ pub struct SnsNotifyMessage {
     pub __base: __XlateView,
 }
 impl SnsNotifyMessage {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateView::new(Some(180.0f64)),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateView::new(Some(180.0f64)) } }
     pub fn new(sub: &Value, item: SnsItem, role_id: Option<i64>) -> Self {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base };
-        __this.__base = {
-            let __ui_17 = None;
-            __XlateView::new_layout(__ui_17)
-        };
-        let mut meta = SNS_PLATFORMS
-            .iter()
-            .find(|(__k, _)| {
-                *__k == (sub)
-                    .get("platform")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
-                    .clone()
-            })
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| {
-                __xlate_raise(
-                    "KeyError",
-                    format!(
-                        "{:?}",
-                        (sub)
-                            .get("platform")
-                            .unwrap_or_else(|| __xlate_raise(
-                                "KeyError",
-                                format!("'{}'", "platform")
-                            ))
-                            .clone()
-                    ),
-                )
-            });
+        __this.__base = { let __ui_17 = None; __XlateView::new_layout(__ui_17) };
+        let mut meta = SNS_PLATFORMS.iter().find(|(__k, _)| *__k == (sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone()).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone())));
         let mut children: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
         if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
-            children.push(__XlateTextDisplay::new(
-                format!("<@&{}>", role_id.unwrap()),
-                None,
-            ));
+            children.push(__XlateTextDisplay::new(format!("<@&{}>", role_id.unwrap()), None));
         }
-        if (item.live
-            && __xlate_value_compare(
-                "==",
-                &(sub)
-                    .get("platform")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
-                    .clone(),
-                &serde_json::to_value(&("youtube")).unwrap(),
-            ))
-        {
-            let mut header = format!(
-                "### 🔴 {} がライブ配信を開始しました",
-                discord.utils.escape_markdown(
-                    (sub)
-                        .get("name")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                        .clone()
-                )
-            );
+        if (item.live && __xlate_value_compare("==", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&("youtube")).unwrap())) {
+            let mut header = format!("### 🔴 {} がライブ配信を開始しました", discord.utils.escape_markdown((sub).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()));
         } else {
-            let mut header = format!(
-                "### {} {} の新着{}",
-                meta.iter()
-                    .find(|(__k, _)| *__k == "emoji")
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "emoji"))),
-                discord.utils.escape_markdown(
-                    (sub)
-                        .get("name")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                        .clone()
-                ),
-                meta.iter()
-                    .find(|(__k, _)| *__k == "noun")
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "noun")))
-            );
+            let mut header = format!("### {} {} の新着{}", meta.iter().find(|(__k, _)| *__k == "emoji").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "emoji"))), discord.utils.escape_markdown((sub).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), meta.iter().find(|(__k, _)| *__k == "noun").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "noun"))));
         }
         let mut stamp = sns_epoch(item.published);
         if (stamp).as_ref().is_some_and(|__x| (*__x != 0)) {
             header += format!("\n-# <t:{}:R>", stamp.unwrap());
         }
-        children.push(todo!(
-            "UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"
-        ));
-        if __xlate_value_compare(
-            "in",
-            &(sub)
-                .get("platform")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
-                .clone(),
-            &serde_json::to_value(
-                &((
-                    "youtube".to_string(),
-                    "github".to_string(),
-                    "rss".to_string(),
-                )),
-            )
-            .unwrap(),
-        ) {
+        children.push(todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"));
+        if __xlate_value_compare("in", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&(("youtube".to_string(), "github".to_string(), "rss".to_string()))).unwrap()) {
             let mut title = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("(タイトルなし)").is_empty());
             children.push(__XlateTextDisplay::new(format!("**{}**", title), None));
             if (item.thumbnail).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 children.push(__XlateMediaGallery::new(vec![todo!("UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable")], None));
             }
         } else {
-            children.push(__XlateTextDisplay::new(
-                __xlate_slice_str(
-                    &{
-                        let __v = (item.title).clone();
-                        if !(__v).is_empty() {
-                            __v
-                        } else {
-                            "(本文なし)".to_string()
-                        }
-                    },
-                    None,
-                    Some(1500 as i64),
-                    None,
-                ),
-                None,
-            ));
+            children.push(__XlateTextDisplay::new(__xlate_slice_str(&{ let __v = (item.title).clone(); if !(__v).is_empty() { __v } else { "(本文なし)".to_string() } }, None, Some(1500 as i64), None), None));
             if !(item.media).is_empty() {
-                children.push(todo!(
-                    "UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable"
-                ));
+                children.push(todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable"));
             }
             let mut metrics = sns_metrics_text(item);
             if (metrics).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                children.push(__XlateTextDisplay::new(
-                    metrics.clone().unwrap().clone(),
-                    None,
-                ));
+                children.push(__XlateTextDisplay::new(metrics.clone().unwrap().clone(), None));
             }
         }
         children.push(__XlateSeparator::new(true, 1i64, None));
         if !(item.url).is_empty() {
-            children.push(__XlateActionRow::new(
-                vec![todo!(
-                    "UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"
-                )],
-                None,
-            ));
+            children.push(__XlateActionRow::new(vec![todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable")], None));
         }
-        __this.clone().add_item(todo!(
-            "UNIMPLEMENTED: discord.ui.Container argument types are not provable"
-        ));
+        __this.clone().add_item(todo!("UNIMPLEMENTED: discord.ui.Container argument types are not provable"));
         __this
     }
-    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
-        self.__base.add_item(__item);
-        self.clone()
-    }
-    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
-        self.__base.remove_item(__item);
-        self.clone()
-    }
-    pub fn clear_items(&self) -> Self {
-        self.__base.clear_items();
-        self.clone()
-    }
-    pub fn to_components(&self) -> serde_json::Value {
-        self.__base.to_components()
-    }
-    pub fn stop(&self) {
-        self.__base.stop()
-    }
-    pub fn is_finished(&self) -> bool {
-        self.__base.is_finished()
-    }
-    pub fn wait(&self) -> bool {
-        self.__base.wait()
-    }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.__base.get_children()
-    }
-    pub fn get_timeout(&self) -> Option<f64> {
-        self.__base.get_timeout()
-    }
-    pub fn set_timeout(&self, __v: Option<f64>) {
-        self.__base.set_timeout(__v)
-    }
-    pub fn get_id(&self) -> String {
-        self.__base.get_id()
-    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self { self.__base.remove_item(__item); self.clone() }
+    pub fn clear_items(&self) -> Self { self.__base.clear_items(); self.clone() }
+    pub fn to_components(&self) -> serde_json::Value { self.__base.to_components() }
+    pub fn stop(&self) { self.__base.stop() }
+    pub fn is_finished(&self) -> bool { self.__base.is_finished() }
+    pub fn wait(&self) -> bool { self.__base.wait() }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.__base.get_children() }
+    pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
+    pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
+    pub fn get_id(&self) -> String { self.__base.get_id() }
 }
 
 // UNIMPLEMENTED: class SnsChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/sns.py:776:0)
@@ -6915,76 +4527,32 @@ impl SnsNotifyMessage {
 // UNIMPLEMENTED: class SnsNotifyPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/sns.py:1027:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
-pub struct SnsSupportMixin {}
+pub struct SnsSupportMixin {
+}
 impl SnsSupportMixin {
-    pub fn __xlate_placeholder() -> Self {
-        Self {}
-    }
+    pub fn __xlate_placeholder() -> Self { Self {  } }
     pub fn sns_lock(&self, guild_id: i64) -> Lock {
         self._sns_locks.setdefault(guild_id, todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))
     }
     // UNIMPLEMENTED: function `show_sns_notify_settings` has unannotated parameter(s): interaction (core/support/sns.py:1196:4)
-    pub async fn sns_add_subscription(
-        &self,
-        guild_id: i64,
-        platform: String,
-        raw: String,
-    ) -> String {
+    pub async fn sns_add_subscription(&self, guild_id: i64, platform: String, raw: String) -> String {
         if self._sns.is_none() {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!(
-                    "{}",
-                    "通知機能の準備ができていません。少し待ってからやり直してください。"
-                ),
-            );
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "通知機能の準備ができていません。少し待ってからやり直してください。"));
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1223:8)
-        format!(
-            "{}「{}」を追加しました。",
-            SNS_PLATFORMS
-                .iter()
-                .find(|(__k, _)| *__k == platform)
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", platform)))
-                .iter()
-                .find(|(__k, _)| *__k == "label")
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "label"))),
-            found["name"]
-        )
+        format!("{}「{}」を追加しました。", SNS_PLATFORMS.iter().find(|(__k, _)| *__k == platform).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", platform))).iter().find(|(__k, _)| *__k == "label").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "label"))), found["name"])
     }
     pub async fn sns_remove_subscription(&self, guild_id: i64, value: String) -> String {
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1253:8)
         "登録を解除しました。".to_string()
     }
-    pub async fn sns_toggle_github_option(
-        &self,
-        guild_id: i64,
-        key: String,
-        kind: String,
-    ) -> String {
-        if !SNS_GITHUB_KINDS
-            .iter()
-            .any(|(__k, _)| *__k == kind.as_str())
-        {
-            __xlate_raise(
-                "SnsError|Exception|Exception",
-                format!("{}", "通知の種類が正しくありません。"),
-            );
+    pub async fn sns_toggle_github_option(&self, guild_id: i64, key: String, kind: String) -> String {
+        if !SNS_GITHUB_KINDS.iter().any(|(__k, _)| *__k == kind.as_str()) {
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "通知の種類が正しくありません。"));
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1267:8)
         let mut state = if options[kind] { "オン" } else { "オフ" };
-        format!(
-            "GitHub「{}」の{}通知を{}にしました。",
-            key,
-            SNS_GITHUB_KINDS
-                .iter()
-                .find(|(__k, _)| *__k == kind)
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))),
-            state
-        )
+        format!("GitHub「{}」の{}通知を{}にしました。", key, SNS_GITHUB_KINDS.iter().find(|(__k, _)| *__k == kind).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))), state)
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=SNS_POLL_SECONDS)` is unsupported by default (core/support/sns.py:1286:4)
     pub async fn sns_poll(&self) {
@@ -6996,8 +4564,7 @@ impl SnsSupportMixin {
             let __try_res_18 = __xlate_catch_future((async || -> Option<()> {
                 (store.ensure_loaded()).await;
                 None
-            })())
-            .await;
+            })()).await;
             match __try_res_18 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -7009,25 +4576,14 @@ impl SnsSupportMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_21 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    crate::core::support::common::__data_logger().exception(
-                                        &format!(
-                                            "{}",
-                                            "SNS通知の巡回に失敗しました（設定の読み込み）"
-                                        ),
-                                    );
-                                    return Some(());
-                                    None
-                                }),
-                            );
+                            let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                crate::core::support::common::__data_logger().exception(&format!("{}", "SNS通知の巡回に失敗しました（設定の読み込み）"));
+                                return Some(());
+                                None
+                            }));
                             match __h_res_21 {
-                                Ok(__hr) => {
-                                    __try_ret_19 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_20 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_19 = __hr; }
+                                Err(__hp) => { __try_pend_20 = Some(__hp); }
                             }
                         } else {
                             __try_pend_20 = Some(__payload);
@@ -7053,8 +4609,7 @@ impl SnsSupportMixin {
                 let __try_res_22 = __xlate_catch_future((async || -> Option<()> {
                     (self._sns_poll_guild(guild, store, cache)).await;
                     None
-                })())
-                .await;
+                })()).await;
                 match __try_res_22 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -7066,24 +4621,13 @@ impl SnsSupportMixin {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_25 = std::panic::catch_unwind(
-                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                        crate::core::support::common::__data_logger().exception(
-                                            &format!(
-                                                "SNS通知の巡回に失敗しました (guild={})",
-                                                guild.id
-                                            ),
-                                        );
-                                        None
-                                    }),
-                                );
+                                let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    crate::core::support::common::__data_logger().exception(&format!("SNS通知の巡回に失敗しました (guild={})", guild.id));
+                                    None
+                                }));
                                 match __h_res_25 {
-                                    Ok(__hr) => {
-                                        __try_ret_23 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_24 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_23 = __hr; }
+                                    Err(__hp) => { __try_pend_24 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_24 = Some(__payload);
@@ -7108,8 +4652,7 @@ impl SnsSupportMixin {
     }
     // UNIMPLEMENTED: decorator `@sns_poll.error` is unsupported by default (core/support/sns.py:1310:4)
     pub async fn _sns_poll_error(&self, error: BaseException) {
-        crate::core::support::common::__data_logger()
-            .error("SNS通知の巡回ループが異常終了しました");
+        crate::core::support::common::__data_logger().error("SNS通知の巡回ループが異常終了しました");
     }
     // UNIMPLEMENTED: function `_sns_poll_guild` has unannotated parameter(s): guild (core/support/sns.py:1314:4)
 }

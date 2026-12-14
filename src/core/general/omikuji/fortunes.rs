@@ -31,11 +31,7 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -165,7 +161,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -186,7 +185,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -214,7 +216,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -225,7 +230,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -233,14 +242,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -255,14 +270,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -274,7 +294,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -313,8 +334,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -324,16 +351,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -344,10 +368,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -363,7 +393,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -385,7 +419,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -436,8 +472,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -445,7 +487,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -484,7 +528,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -496,7 +542,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -533,7 +582,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -580,31 +632,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -614,7 +647,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -647,24 +683,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -788,7 +838,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -865,10 +916,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -877,29 +925,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -909,10 +945,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -922,9 +955,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -939,18 +971,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -974,18 +998,10 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1009,62 +1025,40 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
-struct __XlateMt19937 {
-    mt: [u32; 624],
-    index: usize,
-}
+struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
         let mut mt = [0u32; 624];
         mt[0] = 19650218u32;
         for i in 1..624 {
-            mt[i] = 1812433253u32
-                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
-                .wrapping_add(i as u32);
+            mt[i] = 1812433253u32.wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_add(i as u32);
         }
         let mut i: usize = 1;
         let mut j: usize = 0;
         let k = if 624 > key.len() { 624 } else { key.len() };
         for _ in 0..k {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
-                .wrapping_add(key[j])
-                .wrapping_add(j as u32);
-            i += 1;
-            j += 1;
-            if i >= 624 {
-                mt[0] = mt[623];
-                i = 1;
-            }
-            if j >= key.len() {
-                j = 0;
-            }
+                .wrapping_add(key[j]).wrapping_add(j as u32);
+            i += 1; j += 1;
+            if i >= 624 { mt[0] = mt[623]; i = 1; }
+            if j >= key.len() { j = 0; }
         }
         for _ in 0..623 {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
                 .wrapping_sub(i as u32);
             i += 1;
-            if i >= 624 {
-                mt[0] = mt[623];
-                i = 1;
-            }
+            if i >= 624 { mt[0] = mt[623]; i = 1; }
         }
         mt[0] = 0x80000000u32;
         Self { mt, index: 624 }
     }
     fn from_u128(mut v: u128) -> Self {
         let mut key = Vec::new();
-        while v > 0 {
-            key.push((v & 0xffffffff) as u32);
-            v >>= 32;
-        }
-        if key.is_empty() {
-            key.push(0);
-        }
+        while v > 0 { key.push((v & 0xffffffff) as u32); v >>= 32; }
+        if key.is_empty() { key.push(0); }
         Self::from_seed_words(&key)
     }
-    fn from_i64(seed: i64) -> Self {
-        Self::from_u128(seed.unsigned_abs() as u128)
-    }
+    fn from_i64(seed: i64) -> Self { Self::from_u128(seed.unsigned_abs() as u128) }
     fn genrand_u32(&mut self) -> u32 {
         const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
         if self.index >= 624 {
@@ -1094,9 +1088,7 @@ impl __XlateMt19937 {
         (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
     }
     fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
-        if k == 0 {
-            return 0;
-        }
+        if k == 0 { return 0; }
         let mut res: u128 = 0;
         let mut shift: u32 = 0;
         while k > 32 {
@@ -1108,73 +1100,43 @@ impl __XlateMt19937 {
         res
     }
     fn randbelow_u128(&mut self, n: u128) -> u128 {
-        if n <= 1 {
-            return 0;
-        }
+        if n <= 1 { return 0; }
         let k = 128 - n.leading_zeros();
         loop {
             let r = self.getrandbits_u128(k);
-            if r < n {
-                return r;
-            }
+            if r < n { return r; }
         }
     }
-    fn randbelow(&mut self, n: u64) -> u64 {
-        self.randbelow_u128(n as u128) as u64
-    }
+    fn randbelow(&mut self, n: u64) -> u64 { self.randbelow_u128(n as u128) as u64 }
 }
 fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
     static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
     RNG.get_or_init(|| {
-        let ns = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos() as i64)
-            .unwrap_or(0);
+        let ns = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as i64).unwrap_or(0);
         std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
     })
 }
-fn __xlate_rand_seed(seed: i64) {
-    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
-}
-fn __xlate_rand_seed_u128(seed: u128) {
-    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
-}
-fn __xlate_rand_random() -> f64 {
-    __xlate_rng().lock().unwrap().genrand_res53()
-}
-fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
-    a + (b - a) * __xlate_rand_random()
-}
+fn __xlate_rand_seed(seed: i64) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed); }
+fn __xlate_rand_seed_u128(seed: u128) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed); }
+fn __xlate_rand_random() -> f64 { __xlate_rng().lock().unwrap().genrand_res53() }
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 { a + (b - a) * __xlate_rand_random() }
 fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
-    if a > b {
-        __xlate_raise("ValueError", "empty range for randrange()".to_string());
-    }
+    if a > b { __xlate_raise("ValueError", "empty range for randrange()".to_string()); }
     let span: u128 = (b as i128 - a as i128 + 1) as u128;
     let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
     (a as i128 + r as i128) as i64
 }
 fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
-    if step == 0 {
-        __xlate_raise("ValueError", "zero step for randrange()".to_string());
-    }
+    if step == 0 { __xlate_raise("ValueError", "zero step for randrange()".to_string()); }
     let width = stop as i128 - start as i128;
-    let n = if step > 0 && width > 0 {
-        (width + step as i128 - 1) / step as i128
-    } else if step < 0 && width < 0 {
-        (width + step as i128 + 1) / step as i128
-    } else {
-        __xlate_raise("ValueError", "empty range for randrange()".to_string());
-    };
+    let n = if step > 0 && width > 0 { (width + step as i128 - 1) / step as i128 }
+            else if step < 0 && width < 0 { (width + step as i128 + 1) / step as i128 }
+            else { __xlate_raise("ValueError", "empty range for randrange()".to_string()); };
     let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
     (start as i128 + (step as i128) * (r as i128)) as i64
 }
 fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
-    if xs.is_empty() {
-        __xlate_raise(
-            "IndexError",
-            "Cannot choose from an empty sequence".to_string(),
-        );
-    }
+    if xs.is_empty() { __xlate_raise("IndexError", "Cannot choose from an empty sequence".to_string()); }
     let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
     xs[idx].clone()
 }
@@ -1200,7 +1162,9 @@ impl std::fmt::Debug for __XlateRandom {
 impl __XlateRandom {
     fn new_seeded(__seed: i64) -> Self {
         Self {
-            mt: std::rc::Rc::new(std::cell::RefCell::new(__XlateMt19937::from_i64(__seed))),
+            mt: std::rc::Rc::new(std::cell::RefCell::new(
+                __XlateMt19937::from_i64(__seed),
+            )),
             gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
         }
     }
@@ -1213,8 +1177,10 @@ impl __XlateRandom {
     }
     fn reseed_unseeded(&self) {
         let __fresh = Self::new_unseeded();
-        *self.mt.borrow_mut() =
-            std::mem::replace(&mut *__fresh.mt.borrow_mut(), __XlateMt19937::from_i64(0));
+        *self.mt.borrow_mut() = std::mem::replace(
+            &mut *__fresh.mt.borrow_mut(),
+            __XlateMt19937::from_i64(0),
+        );
         *self.gauss_next.borrow_mut() = None;
     }
     fn seed(&self, __seed: i64) {
@@ -1254,7 +1220,10 @@ impl __XlateRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            );
         }
         let __span: u128 = (__b as i128 - __a as i128 + 1) as u128;
         let __r = self.mt.borrow_mut().randbelow_u128(__span);
@@ -1270,7 +1239,10 @@ impl __XlateRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            )
         };
         let __r = self.mt.borrow_mut().randbelow_u128(__n as u128);
         (__start as i128 + (__step as i128) * (__r as i128)) as i64
@@ -1333,7 +1305,12 @@ impl __XlateRandom {
         }
         __result
     }
-    fn sample_counts<T: Clone>(&self, __pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+    fn sample_counts<T: Clone>(
+        &self,
+        __pop: &[T],
+        __k: i64,
+        __counts: &[i64],
+    ) -> Vec<T> {
         if __counts.len() != __pop.len() {
             __xlate_raise(
                 "ValueError",
@@ -1417,7 +1394,10 @@ impl __XlateRandom {
             );
         }
         if !__total.is_finite() {
-            __xlate_raise("ValueError", "Total of weights must be finite".to_string());
+            __xlate_raise(
+                "ValueError",
+                "Total of weights must be finite".to_string(),
+            );
         }
         (0..__k)
             .map(|_| {
@@ -1483,7 +1463,10 @@ impl __XlateSystemRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            );
         }
         let __span = (__b as i128 - __a as i128 + 1) as u64;
         __a + self.randbelow(__span) as i64
@@ -1498,7 +1481,10 @@ impl __XlateSystemRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            )
         };
         __start + __step * self.randbelow(__n as u64) as i64
     }
@@ -1564,7 +1550,11 @@ fn __xlate_rand_sample<T: Clone>(__pop: &[T], __k: i64) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample(__pop, __k))
 }
 #[allow(dead_code)]
-fn __xlate_rand_sample_counts<T: Clone>(__pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+fn __xlate_rand_sample_counts<T: Clone>(
+    __pop: &[T],
+    __k: i64,
+    __counts: &[i64],
+) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample_counts(__pop, __k, __counts))
 }
 #[allow(dead_code)]
@@ -1593,6 +1583,7 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     };
     __mu + __z * __sigma
 }
+
 
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -1665,11 +1656,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1689,12 +1676,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1714,12 +1700,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1774,10 +1759,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1815,10 +1797,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1843,9 +1822,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1868,22 +1845,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 pub fn __data_RANKS() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        (
-            "大吉".to_string(),
-            "中吉".to_string(),
-            "小吉".to_string(),
-            "吉".to_string(),
-            "半吉".to_string(),
-            "末吉".to_string(),
-            "末小吉".to_string(),
-            "凶".to_string(),
-            "小凶".to_string(),
-            "半凶".to_string(),
-            "末凶".to_string(),
-            "大凶".to_string(),
-        )
-    })
+    DATA.get_or_init(|| ("大吉".to_string(), "中吉".to_string(), "小吉".to_string(), "吉".to_string(), "半吉".to_string(), "末吉".to_string(), "末小吉".to_string(), "凶".to_string(), "小凶".to_string(), "半凶".to_string(), "末凶".to_string(), "大凶".to_string()))
 }
 
 pub fn __data_RANK_WEIGHTS() -> &'static Vec<i64> {
@@ -1893,14 +1855,7 @@ pub fn __data_RANK_WEIGHTS() -> &'static Vec<i64> {
 
 pub fn __data_FORMATS() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        (
-            "normal".to_string(),
-            "luxury".to_string(),
-            "spicy".to_string(),
-            "gaming".to_string(),
-        )
-    })
+    DATA.get_or_init(|| ("normal".to_string(), "luxury".to_string(), "spicy".to_string(), "gaming".to_string()))
 }
 
 pub fn __data_FORMAT_WEIGHTS() -> &'static Vec<i64> {
@@ -1910,254 +1865,17 @@ pub fn __data_FORMAT_WEIGHTS() -> &'static Vec<i64> {
 
 pub fn __data_FORMAT_RANK_WEIGHTS() -> &'static HashMap<String, Vec<i64>> {
     static DATA: std::sync::OnceLock<HashMap<String, Vec<i64>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        HashMap::from([
-            ("normal".to_string(), __data_RANK_WEIGHTS()),
-            (
-                "luxury".to_string(),
-                (22, 22, 18, 22, 5, 6, 2, 2, 1, 0, 0, 0),
-            ),
-            (
-                "spicy".to_string(),
-                (4, 8, 10, 16, 8, 12, 6, 16, 7, 5, 4, 4),
-            ),
-            (
-                "gaming".to_string(),
-                (18, 20, 16, 22, 6, 8, 3, 4, 1, 1, 0, 1),
-            ),
-        ])
-    })
+    DATA.get_or_init(|| HashMap::from([("normal".to_string(), __data_RANK_WEIGHTS().clone()), ("luxury".to_string(), (22, 22, 18, 22, 5, 6, 2, 2, 1, 0, 0, 0)), ("spicy".to_string(), (4, 8, 10, 16, 8, 12, 6, 16, 7, 5, 4, 4)), ("gaming".to_string(), (18, 20, 16, 22, 6, 8, 3, 4, 1, 1, 0, 1))]))
 }
 
 pub fn __data_ITEMS() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        (
-            "願望".to_string(),
-            "待人".to_string(),
-            "失物".to_string(),
-            "旅行".to_string(),
-            "商売".to_string(),
-            "学問".to_string(),
-            "恋愛".to_string(),
-            "病気".to_string(),
-            "転居".to_string(),
-            "縁談".to_string(),
-        )
-    })
+    DATA.get_or_init(|| ("願望".to_string(), "待人".to_string(), "失物".to_string(), "旅行".to_string(), "商売".to_string(), "学問".to_string(), "恋愛".to_string(), "病気".to_string(), "転居".to_string(), "縁談".to_string()))
 }
 
 pub fn __data_WAKA() -> &'static HashMap<String, Vec<(String, String)>> {
-    static DATA: std::sync::OnceLock<HashMap<String, Vec<(String, String)>>> =
-        std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        HashMap::from([
-            (
-                "大吉".to_string(),
-                (
-                    (
-                        ("春の野に 若菜つむ袖 露ながら").to_string(),
-                        ("仰ぐ空には 日の出づる見ゆ").to_string(),
-                    ),
-                    (
-                        ("雲晴れて 峰に光の さしにけり").to_string(),
-                        ("行く手に花の 香ぞ匂ひける").to_string(),
-                    ),
-                    (
-                        ("舟出する 沖の白波 静かにて").to_string(),
-                        ("追ひ風受けて 港を離る").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "中吉".to_string(),
-                (
-                    (
-                        ("山深く 分け入る道の 細けれど").to_string(),
-                        ("越えれば里の 灯ぞ見えける").to_string(),
-                    ),
-                    (
-                        ("雨のちの 虹のかかれる 空見れば").to_string(),
-                        ("心も晴れて 歩み軽やか").to_string(),
-                    ),
-                    (
-                        ("種まきし 田に雨降りて 実のる秋").to_string(),
-                        ("待つ身に嬉し 豊作の知らせ").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "小吉".to_string(),
-                (
-                    (
-                        ("軒端なる 梅一輪の ほころびて").to_string(),
-                        ("小さき幸の 春を知らせる").to_string(),
-                    ),
-                    (
-                        ("せせらぎに 魚の跳ねける 朝まだき").to_string(),
-                        ("ささやかなれど 喜びぞある").to_string(),
-                    ),
-                    (
-                        ("庭の隅 千草の花の 咲きそめて").to_string(),
-                        ("踏まれずにいる 強さを持てり").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "吉".to_string(),
-                (
-                    (
-                        ("東風吹きて 柳の糸の なびくころ").to_string(),
-                        ("物事すべて 順に流れる").to_string(),
-                    ),
-                    (
-                        ("月澄みて 影も清らの 夜半かな").to_string(),
-                        ("迷ひなければ 道は開ける").to_string(),
-                    ),
-                    (
-                        ("耕せる 田畑に恵み 雨降りて").to_string(),
-                        ("実りの秋は 近づきにけり").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "半吉".to_string(),
-                (
-                    (
-                        ("半ば開く 蕾は色の 定まらず").to_string(),
-                        ("焦らず待てば やがては咲かむ").to_string(),
-                    ),
-                    (
-                        ("山路にて 霧の晴れ間の 見ゆる時").to_string(),
-                        ("足元照らす 日影ぞ嬉し").to_string(),
-                    ),
-                    (
-                        ("川の瀬に 半ば渡りて 立ち止まる").to_string(),
-                        ("流れ見極め 進めば良からむ").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "末吉".to_string(),
-                (
-                    (
-                        ("冬の間 雪の下なる 芽吹き草").to_string(),
-                        ("春の来るをば 黙して待てり").to_string(),
-                    ),
-                    (
-                        ("長き夜の 果てに東の 白む見ゆ").to_string(),
-                        ("苦労の末に 光ぞ差す").to_string(),
-                    ),
-                    (
-                        ("遅咲きの 桜は花の 盛りをば").to_string(),
-                        ("人の知らぬ間 静かに誇る").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "末小吉".to_string(),
-                (
-                    (
-                        ("野辺の隅 小さき花の ひっそりと").to_string(),
-                        ("咲くを見つけて 心安らぐ").to_string(),
-                    ),
-                    (
-                        ("暮れ方の 空に一番 星瞬く").to_string(),
-                        ("大きからねど 確かな光").to_string(),
-                    ),
-                    (
-                        ("浅き瀬に 小魚群れて 遊ぶ見ゆ").to_string(),
-                        ("ささやかな幸 日々にありけり").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "凶".to_string(),
-                (
-                    (
-                        ("夕立に 濡れる旅路の 険しくて").to_string(),
-                        ("宿を求めて 歩みを止める").to_string(),
-                    ),
-                    (
-                        ("風強く 木の葉散りゆく 庭の隅").to_string(),
-                        ("落ち着く先の また見え分かず").to_string(),
-                    ),
-                    (
-                        ("霧深く 行く先見えぬ 山路かな").to_string(),
-                        ("無理に進まず 足を止めよ").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "小凶".to_string(),
-                (
-                    (
-                        ("小雨降る 傘も無き身の 帰り道").to_string(),
-                        ("濡れつつも行く 家は近けれ").to_string(),
-                    ),
-                    (
-                        ("石につまづき 転びかけてぞ 立ち直る").to_string(),
-                        ("小さき難は 戒めと知れ").to_string(),
-                    ),
-                    (
-                        ("曇り空 鳥の声さへ 遠ざかり").to_string(),
-                        ("胸騒ぎする 日和なりけり").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "半凶".to_string(),
-                (
-                    (
-                        ("嵐吹く 海は荒れて 舟出せず").to_string(),
-                        ("港に留まり 時を待つべし").to_string(),
-                    ),
-                    (
-                        ("稲妻の 光に驚く 夜半かな").to_string(),
-                        ("半ば憂ひの 影ぞ差しける").to_string(),
-                    ),
-                    (
-                        ("実らざる 木の枝折れて 落ちにけり").to_string(),
-                        ("根は確かなれど 花は遠かり").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "末凶".to_string(),
-                (
-                    (
-                        ("日暮れて なお遠くある 宿の灯").to_string(),
-                        ("足は重くて 進みかねつつ").to_string(),
-                    ),
-                    (
-                        ("枯れ枝に 烏の鳴くは 夕間暮れ").to_string(),
-                        ("末の頼みも 薄くなりゆく").to_string(),
-                    ),
-                    (
-                        ("底冷えの 夜半に夢の 覚め果てて").to_string(),
-                        ("明けぬ夜長く 暁は遠し").to_string(),
-                    ),
-                ),
-            ),
-            (
-                "大凶".to_string(),
-                (
-                    (
-                        ("闇深く 星の影さへ 見えぬ夜に").to_string(),
-                        ("ただ静まりて 時を待つべし").to_string(),
-                    ),
-                    (
-                        ("吹雪く野に 道も絶え果て 立ち尽くす").to_string(),
-                        ("春の便りの 来るを待つ身に").to_string(),
-                    ),
-                    (
-                        ("底なしの 淵を覗けば 身の震ふ").to_string(),
-                        ("退くも勇気 進むなかれ").to_string(),
-                    ),
-                ),
-            ),
-        ])
-    })
+    static DATA: std::sync::OnceLock<HashMap<String, Vec<(String, String)>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::from([("大吉".to_string(), ((("春の野に 若菜つむ袖 露ながら").to_string(), ("仰ぐ空には 日の出づる見ゆ").to_string()), (("雲晴れて 峰に光の さしにけり").to_string(), ("行く手に花の 香ぞ匂ひける").to_string()), (("舟出する 沖の白波 静かにて").to_string(), ("追ひ風受けて 港を離る").to_string()))), ("中吉".to_string(), ((("山深く 分け入る道の 細けれど").to_string(), ("越えれば里の 灯ぞ見えける").to_string()), (("雨のちの 虹のかかれる 空見れば").to_string(), ("心も晴れて 歩み軽やか").to_string()), (("種まきし 田に雨降りて 実のる秋").to_string(), ("待つ身に嬉し 豊作の知らせ").to_string()))), ("小吉".to_string(), ((("軒端なる 梅一輪の ほころびて").to_string(), ("小さき幸の 春を知らせる").to_string()), (("せせらぎに 魚の跳ねける 朝まだき").to_string(), ("ささやかなれど 喜びぞある").to_string()), (("庭の隅 千草の花の 咲きそめて").to_string(), ("踏まれずにいる 強さを持てり").to_string()))), ("吉".to_string(), ((("東風吹きて 柳の糸の なびくころ").to_string(), ("物事すべて 順に流れる").to_string()), (("月澄みて 影も清らの 夜半かな").to_string(), ("迷ひなければ 道は開ける").to_string()), (("耕せる 田畑に恵み 雨降りて").to_string(), ("実りの秋は 近づきにけり").to_string()))), ("半吉".to_string(), ((("半ば開く 蕾は色の 定まらず").to_string(), ("焦らず待てば やがては咲かむ").to_string()), (("山路にて 霧の晴れ間の 見ゆる時").to_string(), ("足元照らす 日影ぞ嬉し").to_string()), (("川の瀬に 半ば渡りて 立ち止まる").to_string(), ("流れ見極め 進めば良からむ").to_string()))), ("末吉".to_string(), ((("冬の間 雪の下なる 芽吹き草").to_string(), ("春の来るをば 黙して待てり").to_string()), (("長き夜の 果てに東の 白む見ゆ").to_string(), ("苦労の末に 光ぞ差す").to_string()), (("遅咲きの 桜は花の 盛りをば").to_string(), ("人の知らぬ間 静かに誇る").to_string()))), ("末小吉".to_string(), ((("野辺の隅 小さき花の ひっそりと").to_string(), ("咲くを見つけて 心安らぐ").to_string()), (("暮れ方の 空に一番 星瞬く").to_string(), ("大きからねど 確かな光").to_string()), (("浅き瀬に 小魚群れて 遊ぶ見ゆ").to_string(), ("ささやかな幸 日々にありけり").to_string()))), ("凶".to_string(), ((("夕立に 濡れる旅路の 険しくて").to_string(), ("宿を求めて 歩みを止める").to_string()), (("風強く 木の葉散りゆく 庭の隅").to_string(), ("落ち着く先の また見え分かず").to_string()), (("霧深く 行く先見えぬ 山路かな").to_string(), ("無理に進まず 足を止めよ").to_string()))), ("小凶".to_string(), ((("小雨降る 傘も無き身の 帰り道").to_string(), ("濡れつつも行く 家は近けれ").to_string()), (("石につまづき 転びかけてぞ 立ち直る").to_string(), ("小さき難は 戒めと知れ").to_string()), (("曇り空 鳥の声さへ 遠ざかり").to_string(), ("胸騒ぎする 日和なりけり").to_string()))), ("半凶".to_string(), ((("嵐吹く 海は荒れて 舟出せず").to_string(), ("港に留まり 時を待つべし").to_string()), (("稲妻の 光に驚く 夜半かな").to_string(), ("半ば憂ひの 影ぞ差しける").to_string()), (("実らざる 木の枝折れて 落ちにけり").to_string(), ("根は確かなれど 花は遠かり").to_string()))), ("末凶".to_string(), ((("日暮れて なお遠くある 宿の灯").to_string(), ("足は重くて 進みかねつつ").to_string()), (("枯れ枝に 烏の鳴くは 夕間暮れ").to_string(), ("末の頼みも 薄くなりゆく").to_string()), (("底冷えの 夜半に夢の 覚め果てて").to_string(), ("明けぬ夜長く 暁は遠し").to_string()))), ("大凶".to_string(), ((("闇深く 星の影さへ 見えぬ夜に").to_string(), ("ただ静まりて 時を待つべし").to_string()), (("吹雪く野に 道も絶え果て 立ち尽くす").to_string(), ("春の便りの 来るを待つ身に").to_string()), (("底なしの 淵を覗けば 身の震ふ").to_string(), ("退くも勇気 進むなかれ").to_string())))]))
 }
 
 pub fn __data_SUMMARIES() -> &'static HashMap<String, Vec<String>> {
@@ -2166,1032 +1884,8 @@ pub fn __data_SUMMARIES() -> &'static HashMap<String, Vec<String>> {
 }
 
 pub fn __data_ITEM_FORTUNES() -> &'static HashMap<String, HashMap<String, Vec<String>>> {
-    static DATA: std::sync::OnceLock<HashMap<String, HashMap<String, Vec<String>>>> =
-        std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        HashMap::from([
-            (
-                "大吉".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "思いのままに叶う".to_string(),
-                            "長年の望みも叶う時".to_string(),
-                            "願えば叶う絶好の運気".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来る。嬉しい知らせを携えて".to_string(),
-                            "来る。遅れることなし".to_string(),
-                            "来る。思いがけぬ再会あり".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出る。手近な所にあり".to_string(),
-                            "出る。探すまでもなく見つかる".to_string(),
-                            "出る。人の手を借りて戻る".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "大いに良し。何処へでも".to_string(),
-                            "良し。思わぬ幸に恵まれる".to_string(),
-                            "良し。連れとの旅が吉".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "大いに利あり。攻めるべし".to_string(),
-                            "利益大。信用が実を結ぶ".to_string(),
-                            "繁盛する。新しい取引も吉".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "努力は必ず実る。安心して励め".to_string(),
-                            "大いに進む。目標を高く持て".to_string(),
-                            "実力以上が出せる運気".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "思いは実る。勇気を出せ".to_string(),
-                            "良縁あり。進展は早い".to_string(),
-                            "心は通じ合う。迷うな".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "速やかに治る。心配なし".to_string(),
-                            "回復に向かう。養生が効く".to_string(),
-                            "軽く済む。安心して良い".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "大いに良し。急いでも良い".to_string(),
-                            "良し。良い住まいが見つかる".to_string(),
-                            "良し。新生活は順調".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "整う。良縁に恵まれる".to_string(),
-                            "まとまる。周囲も喜ぶ縁".to_string(),
-                            "進めて良し。吉日を選べ".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "中吉".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "叶う。焦らなければ確実".to_string(),
-                            "叶う兆し十分にあり".to_string(),
-                            "努力次第で大きく叶う".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来る。少し遅れるであろう".to_string(),
-                            "来る。音信が先に届く".to_string(),
-                            "来る。夕方以降が濃厚".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出る。探し方を変えれば見つかる".to_string(),
-                            "出る。身近な人の近くにあり".to_string(),
-                            "出る。諦めかけた頃に".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "良し。計画通りに進め".to_string(),
-                            "良し。道中の小難はあれど無事".to_string(),
-                            "良し。西の方角が特に吉".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "利あり。着実に伸びる".to_string(),
-                            "利益は確実。焦るな".to_string(),
-                            "良い取引に恵まれる".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "励めば実る。手を抜くな".to_string(),
-                            "進歩あり。復習が実を結ぶ".to_string(),
-                            "集中すれば成果は大きい".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "進展あり。一歩踏み出せ".to_string(),
-                            "良い兆し。素直になれば実る".to_string(),
-                            "縁は深まる。焦らずに".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "治る。少し時を要する".to_string(),
-                            "回復は順調。無理はするな".to_string(),
-                            "養生すれば確実に良くなる".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "良し。じっくり選べば吉".to_string(),
-                            "良し。急がなければ良い物件あり".to_string(),
-                            "進めて良い。東が吉".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "まとまる方向。話を進めよ".to_string(),
-                            "良縁。周囲の後押しあり".to_string(),
-                            "整いゆく。焦らずとも良い".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "小吉".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "小さな望みから叶い始める".to_string(),
-                            "叶うが欲張れば逃げる".to_string(),
-                            "時を待てば少しずつ叶う".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来る。気長に待てば来る".to_string(),
-                            "来る。予定より遅れるであろう".to_string(),
-                            "音信あり。来訪はその後".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出る。意外な場所から".to_string(),
-                            "出る。家族に尋ねてみよ".to_string(),
-                            "出る。高い所を探せ".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "良し。近場が特に吉".to_string(),
-                            "小旅行が吉。大事には至らず".to_string(),
-                            "良し。土産運あり".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "小さい利が積み重なる".to_string(),
-                            "利は薄いが確実にある".to_string(),
-                            "焦らなければ損はなし".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "少しずつ進む。継続が力".to_string(),
-                            "小さな成果が積み上がる".to_string(),
-                            "基礎を固めれば伸びる".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "小さな進展あり。焦るな".to_string(),
-                            "縁は細くとも繋がっている".to_string(),
-                            "優しさが実を結ぶ兆し".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "治る。長引かぬよう養生せよ".to_string(),
-                            "回復に向かう。小さな不調のみ".to_string(),
-                            "心配は少ない。休息が薬".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "良し。ただし急ぐな".to_string(),
-                            "小規模な移転が吉".to_string(),
-                            "良し。身近な場所に良縁".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "少しずつ整う。急ぐな".to_string(),
-                            "まとまる兆しあり。待て".to_string(),
-                            "良縁は近い。見逃すな".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "吉".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "叶う。普段の行いが実る".to_string(),
-                            "叶う方向。誠実に進め".to_string(),
-                            "望みは届く。焦らずに".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来る。約束通りに".to_string(),
-                            "来る。昼頃が目安".to_string(),
-                            "来る。手土産を持って".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出る。置いた場所を思い出せ".to_string(),
-                            "出る。引き出しの中を探せ".to_string(),
-                            "出る。諦めず探せば見つかる".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "良し。無事に往き帰る".to_string(),
-                            "良し。同行者と和せよ".to_string(),
-                            "良し。北の方角が吉".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "利あり。誠実な商いが実る".to_string(),
-                            "順調。いつも通りに進め".to_string(),
-                            "利益は標準。安定する".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "励めば伸びる。油断するな".to_string(),
-                            "成果は出る。復習を怠るな".to_string(),
-                            "着実に進む。焦る必要なし".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "穏やかに進展する".to_string(),
-                            "縁は続く。誠実さが鍵".to_string(),
-                            "良い関係が築ける時期".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "治る。医師の言う通りに".to_string(),
-                            "回復する。焦らず養生せよ".to_string(),
-                            "軽快に向かう。心配するな".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "良し。時期を選べば吉".to_string(),
-                            "進めて良い。南が吉".to_string(),
-                            "良し。家族の同意が鍵".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "整う。順調に進むであろう".to_string(),
-                            "まとまる。良い縁である".to_string(),
-                            "話は進む。誠意を見せよ".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "半吉".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "半ば叶う。残りは努力次第".to_string(),
-                            "叶いかけるが油断すれば逸れる".to_string(),
-                            "焦れば遠のく。落ち着けば叶う".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来るか来ないか半々。音信はある".to_string(),
-                            "来るが大いに遅れる".to_string(),
-                            "半ば諦めかけた頃に来る".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出るか出ないか際どい所".to_string(),
-                            "出る可能性は半ば。人に聞け".to_string(),
-                            "手間はかかるが出る兆しあり".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "行くなら慎重に。計画を練れ".to_string(),
-                            "近場なら良し。遠方は控えめに".to_string(),
-                            "連れ次第。準備が運を分ける".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "利は半ば。欲を出せば損する".to_string(),
-                            "持ち直す兆し。焦るな".to_string(),
-                            "良い話と悪い話が半々に見極めよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "怠れば落ち、励めば伸びる境目".to_string(),
-                            "半分は届いている。詰めが甘い".to_string(),
-                            "努力の方向を正せば実る".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "気持ちは半ば通じている".to_string(),
-                            "進むも退くも自分次第".to_string(),
-                            "縁はあるが育てる努力が要る".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "治るが長引く恐れ。養生せよ".to_string(),
-                            "良くなりかけて油断すると戻る".to_string(),
-                            "半ば回復。無理は禁物".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "急ぐな。半ば整ってから動け".to_string(),
-                            "良い話は半々。条件を確かめよ".to_string(),
-                            "時期尚早。下調べを重ねよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "半ば整う。あと一押しが要る".to_string(),
-                            "話は出るが決め手に欠ける".to_string(),
-                            "相手の気持ちを確かめてから".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "末吉".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "今は叶わずとも末に叶う".to_string(),
-                            "遅れて叶う。諦めるな".to_string(),
-                            "初めは難しく末に望みあり".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "遅れて来る。気長に待て".to_string(),
-                            "来るが季節が変わる頃".to_string(),
-                            "音信が遅いが来訪はある".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "すぐには出ないが末に見つかる".to_string(),
-                            "出る。忘れた頃にひょっこりと".to_string(),
-                            "出る。人の手に渡って戻る".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "初めの障りはあれど末は順調".to_string(),
-                            "出発を遅らせれば吉".to_string(),
-                            "帰り道に幸あり。計画は慎重に".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "初めは苦しく末に利が出る".to_string(),
-                            "今は種まき。収穫は後になる".to_string(),
-                            "焦れば損。末に持ち直す".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "今は伸び悩むが末に開ける".to_string(),
-                            "苦労の末に理解が深まる".to_string(),
-                            "諦めず続ければ末に実る".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "今は実らずとも末に縁が結ばれる".to_string(),
-                            "遅れて進展する。焦るな".to_string(),
-                            "すれ違いの末に心が通じる".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "長引くが末には回復する".to_string(),
-                            "今は辛いが次第に軽くなる".to_string(),
-                            "完治は先だが希望はある".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "急げば損。末の時期が吉".to_string(),
-                            "今は動くな。機を待てば好機あり".to_string(),
-                            "遅らせるほど良い物件に当たる".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "今は整わずとも末にまとまる".to_string(),
-                            "遅れて良縁が訪れる".to_string(),
-                            "焦れば壊れる。時を待てば整う".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "末小吉".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "末に小さく叶う。多くは望むな".to_string(),
-                            "大きな望みは遠いが小望みは叶う".to_string(),
-                            "今は叶わず。末に兆しあり".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来るが大いに遅れるであろう".to_string(),
-                            "音信のみ先に。来訪は末になる".to_string(),
-                            "来る可能性は薄いが零ではない".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出にくい。出れば僥倖と思え".to_string(),
-                            "末に見つかるかも知れない".to_string(),
-                            "探す手間ほどの価値は薄い".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "末に小さな楽しみ。無理は避けよ".to_string(),
-                            "近場で十分。遠出は控えめに".to_string(),
-                            "帰路に小さな幸あり".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "利は薄い。末に少し戻る".to_string(),
-                            "大きな取引は避け小さく守れ".to_string(),
-                            "損はせぬが儲けも少ない".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "末に少し伸びる。今は基礎を守れ".to_string(),
-                            "成果は望めずとも前進はする".to_string(),
-                            "怠れば落ちる。現状維持が目標".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "末に小さな進展があるやも知れぬ".to_string(),
-                            "縁は細い。今は育てる時期".to_string(),
-                            "期待し過ぎるな。自然に任せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "回復は遅いが末に軽くなる".to_string(),
-                            "長引く。焦らず養生に徹せよ".to_string(),
-                            "大事には至らずとも油断するな".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "急ぐな。末の方が条件は良い".to_string(),
-                            "今の場所でもう少し様子を見よ".to_string(),
-                            "動くなら小規模に留めよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "末に話が出るかも知れない".to_string(),
-                            "今は整わない。時を待て".to_string(),
-                            "小さな縁から始まる兆し".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "凶".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "叶い難い。今は望みを変えよ".to_string(),
-                            "叶わない。時を改めよ".to_string(),
-                            "障害が多く望みは遠い".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来ない。音信も途絶えがち".to_string(),
-                            "来ない。他を当たれ".to_string(),
-                            "待てど来ず。諦めが肝心".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出ない。人の手に渡ったか".to_string(),
-                            "出にくい。探すだけ無駄足".to_string(),
-                            "出ない。新しく買い直せ".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "控えよ。道中に障りあり".to_string(),
-                            "今は旅立つ時期ではない".to_string(),
-                            "行けば災いが寄る。延期せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "損が出る。手を広げるな".to_string(),
-                            "利なし。新しい話には乗るな".to_string(),
-                            "焦れば大損。守りに徹せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "実らない。やり方を変えよ".to_string(),
-                            "怠りが祟る。立て直しが必要".to_string(),
-                            "集中できず落ちる。環境を整えよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "実らない。すれ違いが続く".to_string(),
-                            "縁は薄い。今は引くが吉".to_string(),
-                            "思いは届かない。時を改めよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "長引く。養生に専念せよ".to_string(),
-                            "重くなる恐れ。早めに医師へ".to_string(),
-                            "油断すれば悪化する。用心せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "控えよ。今の場所に留まれ".to_string(),
-                            "動けば損。時期を改めよ".to_string(),
-                            "悪い話に乗りやすい。断れ".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "まとまらない。無理に進めるな".to_string(),
-                            "破談の恐れ。今は話を出すな".to_string(),
-                            "縁が遠い。時を待て".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "小凶".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "叶いにくい。小さな望みに絞れ".to_string(),
-                            "今は届かない。準備に徹せよ".to_string(),
-                            "邪魔が入る。一旦引け".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来る気配は薄い。音信を待て".to_string(),
-                            "来ないか大いに遅れる".to_string(),
-                            "期待外れに終わる恐れ".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出にくい。隅々まで探し直せ".to_string(),
-                            "出る可能性は低い".to_string(),
-                            "出ても傷んでいるかも知れぬ".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "小さな障りあり。用心して行け".to_string(),
-                            "予定の変更を覚悟せよ".to_string(),
-                            "無理な日程は災いの元".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "小さい損が出る。見極めよ".to_string(),
-                            "利は薄く障りあり。慎重に".to_string(),
-                            "良い話ほど疑ってかかれ".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "伸び悩む。油断すると落ちる".to_string(),
-                            "小さな躓きが響く。復習せよ".to_string(),
-                            "集中が続かない。工夫が必要".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "小さな行き違いが起きやすい".to_string(),
-                            "縁はあるが今は曇りがち".to_string(),
-                            "言葉足らずが誤解を招く".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "長引き気味。無理をすれば悪化".to_string(),
-                            "小さな不調が続く。休め".to_string(),
-                            "回復は遅い。焦るな".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "小さい障りあり。急ぐな".to_string(),
-                            "条件をよく確かめないと損する".to_string(),
-                            "時期を少し遅らせよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "小さな障りで止まりやすい".to_string(),
-                            "話は出ても進みにくい".to_string(),
-                            "焦れば壊れる。様子を見よ".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "半凶".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "半ば障りに遮られる。望みは遠い".to_string(),
-                            "叶う見込み薄し。引き際を考えよ".to_string(),
-                            "邪魔が多く今は進むな".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来ない可能性が高い".to_string(),
-                            "音信はあるが来訪は遠い".to_string(),
-                            "半ば諦めるが賢明".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出ない可能性が高い。諦めも必要".to_string(),
-                            "人の手に渡り戻り難い".to_string(),
-                            "出ても半ば傷んでいるであろう".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "障りが多い。延期が無難".to_string(),
-                            "行くなら覚悟が要る。無理するな".to_string(),
-                            "道中の難を覚悟せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "損の方が多い。手を出すな".to_string(),
-                            "半ば騙されやすい。契約は見直せ".to_string(),
-                            "利は遠い。守りを固めよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "落ちる恐れが強い。猛省せよ".to_string(),
-                            "努力が空回りする。助言を求めよ".to_string(),
-                            "このままでは実らない".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "すれ違いが深まる。距離を置け".to_string(),
-                            "縁は曇り切っている。今は退け".to_string(),
-                            "思いが空回りする時期".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "悪化の恐れ。医師を変えるも手".to_string(),
-                            "半ば重い。用心に用心を重ねよ".to_string(),
-                            "回復は遠い。養生に専念せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "動けば障りが多い。今は留まれ".to_string(),
-                            "悪い条件に当たりやすい。断れ".to_string(),
-                            "時期が悪い。先延ばしにせよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "半ば壊れかけている。無理は禁物".to_string(),
-                            "まとまる見込みは薄い".to_string(),
-                            "話が進んでも障りが出る".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "末凶".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "初め良く見えても末に叶わない".to_string(),
-                            "望みは末に遠のく。今は進むな".to_string(),
-                            "叶う兆しは末に消える。用心せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "末まで待てど来ない恐れ".to_string(),
-                            "音信はあれど来訪は末に絶える".to_string(),
-                            "来る話が流れる恐れあり".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "末まで出ない可能性が高い".to_string(),
-                            "出る話が途中で消える。諦めよ".to_string(),
-                            "見つかる見込みは末に絶たれる".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "帰路に障りあり。計画は見送れ".to_string(),
-                            "末に難が待つ旅。今は行くな".to_string(),
-                            "初め順調でも末に崩れる".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "初めの儲け話は末に損へ転ぶ".to_string(),
-                            "末に資金が詰まる。用心せよ".to_string(),
-                            "利は末に消える。契約を急ぐな".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "末に落ちる恐れ。気を抜くな".to_string(),
-                            "詰めの甘さが末に祟る".to_string(),
-                            "今のやり方では末に実らない".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "末にすれ違う。深追いはするな".to_string(),
-                            "初めの熱は末に冷める恐れ".to_string(),
-                            "縁は末に途切れやすい".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "末に重くなる恐れ。早めの対処を".to_string(),
-                            "長引き末に悪化する兆し".to_string(),
-                            "油断が末に祟る。養生せよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "末に障りが出る。今は動くな".to_string(),
-                            "良い話が末に流れる恐れ".to_string(),
-                            "移った先で難が出やすい".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "末に破談の恐れ。慎重に進めよ".to_string(),
-                            "まとまりかけても末に崩れる".to_string(),
-                            "話は末に流れる。時を改めよ".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-            (
-                "大凶".to_string(),
-                HashMap::from([
-                    (
-                        "願望".to_string(),
-                        (
-                            "叶わない。今は全てを止めよ".to_string(),
-                            "望むだけ傷が深くなる。諦めよ".to_string(),
-                            "望んでも障りばかり。時を待て".to_string(),
-                        ),
-                    ),
-                    (
-                        "待人".to_string(),
-                        (
-                            "来ない。待ち続けるな".to_string(),
-                            "音信絶え来訪なし".to_string(),
-                            "来ない。期待を持つな".to_string(),
-                        ),
-                    ),
-                    (
-                        "失物".to_string(),
-                        (
-                            "出ない。二度と戻らないと思え".to_string(),
-                            "出ない。諦めて次へ進め".to_string(),
-                            "人の手に渡り既に遠くにある".to_string(),
-                        ),
-                    ),
-                    (
-                        "旅行".to_string(),
-                        (
-                            "絶対に控えよ。災いが待つ".to_string(),
-                            "行けば難に遭う。今は旅立つな".to_string(),
-                            "全ての旅は見送るが身のため".to_string(),
-                        ),
-                    ),
-                    (
-                        "商売".to_string(),
-                        (
-                            "大損の恐れ。一切の取引を止めよ".to_string(),
-                            "手を出せば破綻しかねない".to_string(),
-                            "誘いは全て罠と思え。断れ".to_string(),
-                        ),
-                    ),
-                    (
-                        "学問".to_string(),
-                        (
-                            "全く実らない。休んで立て直せ".to_string(),
-                            "落ちる。無理をすれば心身を壊す".to_string(),
-                            "勉強どころではない。休息が先".to_string(),
-                        ),
-                    ),
-                    (
-                        "恋愛".to_string(),
-                        (
-                            "縁は無い。一人で静かに過ごせ".to_string(),
-                            "近づけば傷つく。離れるが良い".to_string(),
-                            "思いは災いを呼ぶ。忘れる努力を".to_string(),
-                        ),
-                    ),
-                    (
-                        "病気".to_string(),
-                        (
-                            "重くなる恐れ。直ちに医師の元へ".to_string(),
-                            "命に関わる恐れ。用心せよ".to_string(),
-                            "長く重い。周囲の助けを借りよ".to_string(),
-                        ),
-                    ),
-                    (
-                        "転居".to_string(),
-                        (
-                            "絶対に動くな。今の場所が安全".to_string(),
-                            "移れば災いが付いて来る".to_string(),
-                            "話は全て断れ。時期が最悪".to_string(),
-                        ),
-                    ),
-                    (
-                        "縁談".to_string(),
-                        (
-                            "破談が身のため。今は話を出すな".to_string(),
-                            "結べば不幸を招く縁。避けよ".to_string(),
-                            "まとまる見込みなし。時を待て".to_string(),
-                        ),
-                    ),
-                ]),
-            ),
-        ])
-    })
+    static DATA: std::sync::OnceLock<HashMap<String, HashMap<String, Vec<String>>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::from([("大吉".to_string(), HashMap::from([("願望".to_string(), ("思いのままに叶う".to_string(), "長年の望みも叶う時".to_string(), "願えば叶う絶好の運気".to_string())), ("待人".to_string(), ("来る。嬉しい知らせを携えて".to_string(), "来る。遅れることなし".to_string(), "来る。思いがけぬ再会あり".to_string())), ("失物".to_string(), ("出る。手近な所にあり".to_string(), "出る。探すまでもなく見つかる".to_string(), "出る。人の手を借りて戻る".to_string())), ("旅行".to_string(), ("大いに良し。何処へでも".to_string(), "良し。思わぬ幸に恵まれる".to_string(), "良し。連れとの旅が吉".to_string())), ("商売".to_string(), ("大いに利あり。攻めるべし".to_string(), "利益大。信用が実を結ぶ".to_string(), "繁盛する。新しい取引も吉".to_string())), ("学問".to_string(), ("努力は必ず実る。安心して励め".to_string(), "大いに進む。目標を高く持て".to_string(), "実力以上が出せる運気".to_string())), ("恋愛".to_string(), ("思いは実る。勇気を出せ".to_string(), "良縁あり。進展は早い".to_string(), "心は通じ合う。迷うな".to_string())), ("病気".to_string(), ("速やかに治る。心配なし".to_string(), "回復に向かう。養生が効く".to_string(), "軽く済む。安心して良い".to_string())), ("転居".to_string(), ("大いに良し。急いでも良い".to_string(), "良し。良い住まいが見つかる".to_string(), "良し。新生活は順調".to_string())), ("縁談".to_string(), ("整う。良縁に恵まれる".to_string(), "まとまる。周囲も喜ぶ縁".to_string(), "進めて良し。吉日を選べ".to_string()))])), ("中吉".to_string(), HashMap::from([("願望".to_string(), ("叶う。焦らなければ確実".to_string(), "叶う兆し十分にあり".to_string(), "努力次第で大きく叶う".to_string())), ("待人".to_string(), ("来る。少し遅れるであろう".to_string(), "来る。音信が先に届く".to_string(), "来る。夕方以降が濃厚".to_string())), ("失物".to_string(), ("出る。探し方を変えれば見つかる".to_string(), "出る。身近な人の近くにあり".to_string(), "出る。諦めかけた頃に".to_string())), ("旅行".to_string(), ("良し。計画通りに進め".to_string(), "良し。道中の小難はあれど無事".to_string(), "良し。西の方角が特に吉".to_string())), ("商売".to_string(), ("利あり。着実に伸びる".to_string(), "利益は確実。焦るな".to_string(), "良い取引に恵まれる".to_string())), ("学問".to_string(), ("励めば実る。手を抜くな".to_string(), "進歩あり。復習が実を結ぶ".to_string(), "集中すれば成果は大きい".to_string())), ("恋愛".to_string(), ("進展あり。一歩踏み出せ".to_string(), "良い兆し。素直になれば実る".to_string(), "縁は深まる。焦らずに".to_string())), ("病気".to_string(), ("治る。少し時を要する".to_string(), "回復は順調。無理はするな".to_string(), "養生すれば確実に良くなる".to_string())), ("転居".to_string(), ("良し。じっくり選べば吉".to_string(), "良し。急がなければ良い物件あり".to_string(), "進めて良い。東が吉".to_string())), ("縁談".to_string(), ("まとまる方向。話を進めよ".to_string(), "良縁。周囲の後押しあり".to_string(), "整いゆく。焦らずとも良い".to_string()))])), ("小吉".to_string(), HashMap::from([("願望".to_string(), ("小さな望みから叶い始める".to_string(), "叶うが欲張れば逃げる".to_string(), "時を待てば少しずつ叶う".to_string())), ("待人".to_string(), ("来る。気長に待てば来る".to_string(), "来る。予定より遅れるであろう".to_string(), "音信あり。来訪はその後".to_string())), ("失物".to_string(), ("出る。意外な場所から".to_string(), "出る。家族に尋ねてみよ".to_string(), "出る。高い所を探せ".to_string())), ("旅行".to_string(), ("良し。近場が特に吉".to_string(), "小旅行が吉。大事には至らず".to_string(), "良し。土産運あり".to_string())), ("商売".to_string(), ("小さい利が積み重なる".to_string(), "利は薄いが確実にある".to_string(), "焦らなければ損はなし".to_string())), ("学問".to_string(), ("少しずつ進む。継続が力".to_string(), "小さな成果が積み上がる".to_string(), "基礎を固めれば伸びる".to_string())), ("恋愛".to_string(), ("小さな進展あり。焦るな".to_string(), "縁は細くとも繋がっている".to_string(), "優しさが実を結ぶ兆し".to_string())), ("病気".to_string(), ("治る。長引かぬよう養生せよ".to_string(), "回復に向かう。小さな不調のみ".to_string(), "心配は少ない。休息が薬".to_string())), ("転居".to_string(), ("良し。ただし急ぐな".to_string(), "小規模な移転が吉".to_string(), "良し。身近な場所に良縁".to_string())), ("縁談".to_string(), ("少しずつ整う。急ぐな".to_string(), "まとまる兆しあり。待て".to_string(), "良縁は近い。見逃すな".to_string()))])), ("吉".to_string(), HashMap::from([("願望".to_string(), ("叶う。普段の行いが実る".to_string(), "叶う方向。誠実に進め".to_string(), "望みは届く。焦らずに".to_string())), ("待人".to_string(), ("来る。約束通りに".to_string(), "来る。昼頃が目安".to_string(), "来る。手土産を持って".to_string())), ("失物".to_string(), ("出る。置いた場所を思い出せ".to_string(), "出る。引き出しの中を探せ".to_string(), "出る。諦めず探せば見つかる".to_string())), ("旅行".to_string(), ("良し。無事に往き帰る".to_string(), "良し。同行者と和せよ".to_string(), "良し。北の方角が吉".to_string())), ("商売".to_string(), ("利あり。誠実な商いが実る".to_string(), "順調。いつも通りに進め".to_string(), "利益は標準。安定する".to_string())), ("学問".to_string(), ("励めば伸びる。油断するな".to_string(), "成果は出る。復習を怠るな".to_string(), "着実に進む。焦る必要なし".to_string())), ("恋愛".to_string(), ("穏やかに進展する".to_string(), "縁は続く。誠実さが鍵".to_string(), "良い関係が築ける時期".to_string())), ("病気".to_string(), ("治る。医師の言う通りに".to_string(), "回復する。焦らず養生せよ".to_string(), "軽快に向かう。心配するな".to_string())), ("転居".to_string(), ("良し。時期を選べば吉".to_string(), "進めて良い。南が吉".to_string(), "良し。家族の同意が鍵".to_string())), ("縁談".to_string(), ("整う。順調に進むであろう".to_string(), "まとまる。良い縁である".to_string(), "話は進む。誠意を見せよ".to_string()))])), ("半吉".to_string(), HashMap::from([("願望".to_string(), ("半ば叶う。残りは努力次第".to_string(), "叶いかけるが油断すれば逸れる".to_string(), "焦れば遠のく。落ち着けば叶う".to_string())), ("待人".to_string(), ("来るか来ないか半々。音信はある".to_string(), "来るが大いに遅れる".to_string(), "半ば諦めかけた頃に来る".to_string())), ("失物".to_string(), ("出るか出ないか際どい所".to_string(), "出る可能性は半ば。人に聞け".to_string(), "手間はかかるが出る兆しあり".to_string())), ("旅行".to_string(), ("行くなら慎重に。計画を練れ".to_string(), "近場なら良し。遠方は控えめに".to_string(), "連れ次第。準備が運を分ける".to_string())), ("商売".to_string(), ("利は半ば。欲を出せば損する".to_string(), "持ち直す兆し。焦るな".to_string(), "良い話と悪い話が半々に見極めよ".to_string())), ("学問".to_string(), ("怠れば落ち、励めば伸びる境目".to_string(), "半分は届いている。詰めが甘い".to_string(), "努力の方向を正せば実る".to_string())), ("恋愛".to_string(), ("気持ちは半ば通じている".to_string(), "進むも退くも自分次第".to_string(), "縁はあるが育てる努力が要る".to_string())), ("病気".to_string(), ("治るが長引く恐れ。養生せよ".to_string(), "良くなりかけて油断すると戻る".to_string(), "半ば回復。無理は禁物".to_string())), ("転居".to_string(), ("急ぐな。半ば整ってから動け".to_string(), "良い話は半々。条件を確かめよ".to_string(), "時期尚早。下調べを重ねよ".to_string())), ("縁談".to_string(), ("半ば整う。あと一押しが要る".to_string(), "話は出るが決め手に欠ける".to_string(), "相手の気持ちを確かめてから".to_string()))])), ("末吉".to_string(), HashMap::from([("願望".to_string(), ("今は叶わずとも末に叶う".to_string(), "遅れて叶う。諦めるな".to_string(), "初めは難しく末に望みあり".to_string())), ("待人".to_string(), ("遅れて来る。気長に待て".to_string(), "来るが季節が変わる頃".to_string(), "音信が遅いが来訪はある".to_string())), ("失物".to_string(), ("すぐには出ないが末に見つかる".to_string(), "出る。忘れた頃にひょっこりと".to_string(), "出る。人の手に渡って戻る".to_string())), ("旅行".to_string(), ("初めの障りはあれど末は順調".to_string(), "出発を遅らせれば吉".to_string(), "帰り道に幸あり。計画は慎重に".to_string())), ("商売".to_string(), ("初めは苦しく末に利が出る".to_string(), "今は種まき。収穫は後になる".to_string(), "焦れば損。末に持ち直す".to_string())), ("学問".to_string(), ("今は伸び悩むが末に開ける".to_string(), "苦労の末に理解が深まる".to_string(), "諦めず続ければ末に実る".to_string())), ("恋愛".to_string(), ("今は実らずとも末に縁が結ばれる".to_string(), "遅れて進展する。焦るな".to_string(), "すれ違いの末に心が通じる".to_string())), ("病気".to_string(), ("長引くが末には回復する".to_string(), "今は辛いが次第に軽くなる".to_string(), "完治は先だが希望はある".to_string())), ("転居".to_string(), ("急げば損。末の時期が吉".to_string(), "今は動くな。機を待てば好機あり".to_string(), "遅らせるほど良い物件に当たる".to_string())), ("縁談".to_string(), ("今は整わずとも末にまとまる".to_string(), "遅れて良縁が訪れる".to_string(), "焦れば壊れる。時を待てば整う".to_string()))])), ("末小吉".to_string(), HashMap::from([("願望".to_string(), ("末に小さく叶う。多くは望むな".to_string(), "大きな望みは遠いが小望みは叶う".to_string(), "今は叶わず。末に兆しあり".to_string())), ("待人".to_string(), ("来るが大いに遅れるであろう".to_string(), "音信のみ先に。来訪は末になる".to_string(), "来る可能性は薄いが零ではない".to_string())), ("失物".to_string(), ("出にくい。出れば僥倖と思え".to_string(), "末に見つかるかも知れない".to_string(), "探す手間ほどの価値は薄い".to_string())), ("旅行".to_string(), ("末に小さな楽しみ。無理は避けよ".to_string(), "近場で十分。遠出は控えめに".to_string(), "帰路に小さな幸あり".to_string())), ("商売".to_string(), ("利は薄い。末に少し戻る".to_string(), "大きな取引は避け小さく守れ".to_string(), "損はせぬが儲けも少ない".to_string())), ("学問".to_string(), ("末に少し伸びる。今は基礎を守れ".to_string(), "成果は望めずとも前進はする".to_string(), "怠れば落ちる。現状維持が目標".to_string())), ("恋愛".to_string(), ("末に小さな進展があるやも知れぬ".to_string(), "縁は細い。今は育てる時期".to_string(), "期待し過ぎるな。自然に任せよ".to_string())), ("病気".to_string(), ("回復は遅いが末に軽くなる".to_string(), "長引く。焦らず養生に徹せよ".to_string(), "大事には至らずとも油断するな".to_string())), ("転居".to_string(), ("急ぐな。末の方が条件は良い".to_string(), "今の場所でもう少し様子を見よ".to_string(), "動くなら小規模に留めよ".to_string())), ("縁談".to_string(), ("末に話が出るかも知れない".to_string(), "今は整わない。時を待て".to_string(), "小さな縁から始まる兆し".to_string()))])), ("凶".to_string(), HashMap::from([("願望".to_string(), ("叶い難い。今は望みを変えよ".to_string(), "叶わない。時を改めよ".to_string(), "障害が多く望みは遠い".to_string())), ("待人".to_string(), ("来ない。音信も途絶えがち".to_string(), "来ない。他を当たれ".to_string(), "待てど来ず。諦めが肝心".to_string())), ("失物".to_string(), ("出ない。人の手に渡ったか".to_string(), "出にくい。探すだけ無駄足".to_string(), "出ない。新しく買い直せ".to_string())), ("旅行".to_string(), ("控えよ。道中に障りあり".to_string(), "今は旅立つ時期ではない".to_string(), "行けば災いが寄る。延期せよ".to_string())), ("商売".to_string(), ("損が出る。手を広げるな".to_string(), "利なし。新しい話には乗るな".to_string(), "焦れば大損。守りに徹せよ".to_string())), ("学問".to_string(), ("実らない。やり方を変えよ".to_string(), "怠りが祟る。立て直しが必要".to_string(), "集中できず落ちる。環境を整えよ".to_string())), ("恋愛".to_string(), ("実らない。すれ違いが続く".to_string(), "縁は薄い。今は引くが吉".to_string(), "思いは届かない。時を改めよ".to_string())), ("病気".to_string(), ("長引く。養生に専念せよ".to_string(), "重くなる恐れ。早めに医師へ".to_string(), "油断すれば悪化する。用心せよ".to_string())), ("転居".to_string(), ("控えよ。今の場所に留まれ".to_string(), "動けば損。時期を改めよ".to_string(), "悪い話に乗りやすい。断れ".to_string())), ("縁談".to_string(), ("まとまらない。無理に進めるな".to_string(), "破談の恐れ。今は話を出すな".to_string(), "縁が遠い。時を待て".to_string()))])), ("小凶".to_string(), HashMap::from([("願望".to_string(), ("叶いにくい。小さな望みに絞れ".to_string(), "今は届かない。準備に徹せよ".to_string(), "邪魔が入る。一旦引け".to_string())), ("待人".to_string(), ("来る気配は薄い。音信を待て".to_string(), "来ないか大いに遅れる".to_string(), "期待外れに終わる恐れ".to_string())), ("失物".to_string(), ("出にくい。隅々まで探し直せ".to_string(), "出る可能性は低い".to_string(), "出ても傷んでいるかも知れぬ".to_string())), ("旅行".to_string(), ("小さな障りあり。用心して行け".to_string(), "予定の変更を覚悟せよ".to_string(), "無理な日程は災いの元".to_string())), ("商売".to_string(), ("小さい損が出る。見極めよ".to_string(), "利は薄く障りあり。慎重に".to_string(), "良い話ほど疑ってかかれ".to_string())), ("学問".to_string(), ("伸び悩む。油断すると落ちる".to_string(), "小さな躓きが響く。復習せよ".to_string(), "集中が続かない。工夫が必要".to_string())), ("恋愛".to_string(), ("小さな行き違いが起きやすい".to_string(), "縁はあるが今は曇りがち".to_string(), "言葉足らずが誤解を招く".to_string())), ("病気".to_string(), ("長引き気味。無理をすれば悪化".to_string(), "小さな不調が続く。休め".to_string(), "回復は遅い。焦るな".to_string())), ("転居".to_string(), ("小さい障りあり。急ぐな".to_string(), "条件をよく確かめないと損する".to_string(), "時期を少し遅らせよ".to_string())), ("縁談".to_string(), ("小さな障りで止まりやすい".to_string(), "話は出ても進みにくい".to_string(), "焦れば壊れる。様子を見よ".to_string()))])), ("半凶".to_string(), HashMap::from([("願望".to_string(), ("半ば障りに遮られる。望みは遠い".to_string(), "叶う見込み薄し。引き際を考えよ".to_string(), "邪魔が多く今は進むな".to_string())), ("待人".to_string(), ("来ない可能性が高い".to_string(), "音信はあるが来訪は遠い".to_string(), "半ば諦めるが賢明".to_string())), ("失物".to_string(), ("出ない可能性が高い。諦めも必要".to_string(), "人の手に渡り戻り難い".to_string(), "出ても半ば傷んでいるであろう".to_string())), ("旅行".to_string(), ("障りが多い。延期が無難".to_string(), "行くなら覚悟が要る。無理するな".to_string(), "道中の難を覚悟せよ".to_string())), ("商売".to_string(), ("損の方が多い。手を出すな".to_string(), "半ば騙されやすい。契約は見直せ".to_string(), "利は遠い。守りを固めよ".to_string())), ("学問".to_string(), ("落ちる恐れが強い。猛省せよ".to_string(), "努力が空回りする。助言を求めよ".to_string(), "このままでは実らない".to_string())), ("恋愛".to_string(), ("すれ違いが深まる。距離を置け".to_string(), "縁は曇り切っている。今は退け".to_string(), "思いが空回りする時期".to_string())), ("病気".to_string(), ("悪化の恐れ。医師を変えるも手".to_string(), "半ば重い。用心に用心を重ねよ".to_string(), "回復は遠い。養生に専念せよ".to_string())), ("転居".to_string(), ("動けば障りが多い。今は留まれ".to_string(), "悪い条件に当たりやすい。断れ".to_string(), "時期が悪い。先延ばしにせよ".to_string())), ("縁談".to_string(), ("半ば壊れかけている。無理は禁物".to_string(), "まとまる見込みは薄い".to_string(), "話が進んでも障りが出る".to_string()))])), ("末凶".to_string(), HashMap::from([("願望".to_string(), ("初め良く見えても末に叶わない".to_string(), "望みは末に遠のく。今は進むな".to_string(), "叶う兆しは末に消える。用心せよ".to_string())), ("待人".to_string(), ("末まで待てど来ない恐れ".to_string(), "音信はあれど来訪は末に絶える".to_string(), "来る話が流れる恐れあり".to_string())), ("失物".to_string(), ("末まで出ない可能性が高い".to_string(), "出る話が途中で消える。諦めよ".to_string(), "見つかる見込みは末に絶たれる".to_string())), ("旅行".to_string(), ("帰路に障りあり。計画は見送れ".to_string(), "末に難が待つ旅。今は行くな".to_string(), "初め順調でも末に崩れる".to_string())), ("商売".to_string(), ("初めの儲け話は末に損へ転ぶ".to_string(), "末に資金が詰まる。用心せよ".to_string(), "利は末に消える。契約を急ぐな".to_string())), ("学問".to_string(), ("末に落ちる恐れ。気を抜くな".to_string(), "詰めの甘さが末に祟る".to_string(), "今のやり方では末に実らない".to_string())), ("恋愛".to_string(), ("末にすれ違う。深追いはするな".to_string(), "初めの熱は末に冷める恐れ".to_string(), "縁は末に途切れやすい".to_string())), ("病気".to_string(), ("末に重くなる恐れ。早めの対処を".to_string(), "長引き末に悪化する兆し".to_string(), "油断が末に祟る。養生せよ".to_string())), ("転居".to_string(), ("末に障りが出る。今は動くな".to_string(), "良い話が末に流れる恐れ".to_string(), "移った先で難が出やすい".to_string())), ("縁談".to_string(), ("末に破談の恐れ。慎重に進めよ".to_string(), "まとまりかけても末に崩れる".to_string(), "話は末に流れる。時を改めよ".to_string()))])), ("大凶".to_string(), HashMap::from([("願望".to_string(), ("叶わない。今は全てを止めよ".to_string(), "望むだけ傷が深くなる。諦めよ".to_string(), "望んでも障りばかり。時を待て".to_string())), ("待人".to_string(), ("来ない。待ち続けるな".to_string(), "音信絶え来訪なし".to_string(), "来ない。期待を持つな".to_string())), ("失物".to_string(), ("出ない。二度と戻らないと思え".to_string(), "出ない。諦めて次へ進め".to_string(), "人の手に渡り既に遠くにある".to_string())), ("旅行".to_string(), ("絶対に控えよ。災いが待つ".to_string(), "行けば難に遭う。今は旅立つな".to_string(), "全ての旅は見送るが身のため".to_string())), ("商売".to_string(), ("大損の恐れ。一切の取引を止めよ".to_string(), "手を出せば破綻しかねない".to_string(), "誘いは全て罠と思え。断れ".to_string())), ("学問".to_string(), ("全く実らない。休んで立て直せ".to_string(), "落ちる。無理をすれば心身を壊す".to_string(), "勉強どころではない。休息が先".to_string())), ("恋愛".to_string(), ("縁は無い。一人で静かに過ごせ".to_string(), "近づけば傷つく。離れるが良い".to_string(), "思いは災いを呼ぶ。忘れる努力を".to_string())), ("病気".to_string(), ("重くなる恐れ。直ちに医師の元へ".to_string(), "命に関わる恐れ。用心せよ".to_string(), "長く重い。周囲の助けを借りよ".to_string())), ("転居".to_string(), ("絶対に動くな。今の場所が安全".to_string(), "移れば災いが付いて来る".to_string(), "話は全て断れ。時期が最悪".to_string())), ("縁談".to_string(), ("破談が身のため。今は話を出すな".to_string(), "結べば不幸を招く縁。避けよ".to_string(), "まとまる見込みなし。時を待て".to_string()))]))]))
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
@@ -3208,119 +1902,28 @@ impl std::fmt::Display for Fortune {
         write!(__f, "Fortune(")?;
         write!(__f, "number={}", self.number)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "rank='{}'",
-            self.rank.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "rank='{}'", self.rank.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "waka={:?}", self.waka)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "summary='{}'",
-            self.summary.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "summary='{}'", self.summary.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "items={:?}", self.items)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "format='{}'",
-            self.format.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "format='{}'", self.format.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ")")
     }
 }
 impl Fortune {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            number: 0i64,
-            rank: String::new(),
-            waka: (String::new(), String::new()),
-            summary: String::new(),
-            items: Vec::new(),
-            format: String::new(),
-        }
-    }
-    pub fn new(
-        number: i64,
-        rank: String,
-        waka: (String, String),
-        summary: String,
-        items: Vec<(String, String)>,
-        format: String,
-    ) -> Self {
-        Self {
-            number,
-            rank,
-            waka,
-            summary,
-            items,
-            format,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { number: 0i64, rank: String::new(), waka: (String::new(), String::new()), summary: String::new(), items: Vec::new(), format: String::new() } }
+    pub fn new(number: i64, rank: String, waka: (String, String), summary: String, items: Vec<(String, String)>, format: String) -> Self {
+        Self { number, rank, waka, summary, items, format }
     }
     pub fn to_dict(&self) -> Value {
-        serde_json::Value::Object(
-            vec![
-                (
-                    ("number").to_string(),
-                    serde_json::to_value(&(self.number)).unwrap(),
-                ),
-                (
-                    ("rank").to_string(),
-                    serde_json::to_value(&(self.rank)).unwrap(),
-                ),
-                (
-                    ("waka").to_string(),
-                    serde_json::to_value(
-                        &({
-                            let __t = (self.waka);
-                            vec![__t.0.clone(), __t.1.clone()].into_iter()
-                        }
-                        .collect::<Vec<_>>()),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("summary").to_string(),
-                    serde_json::to_value(&(self.summary)).unwrap(),
-                ),
-                (
-                    ("items").to_string(),
-                    serde_json::to_value(
-                        &(self
-                            .items
-                            .iter()
-                            .filter_map(|__comp_item| {
-                                let (name, text) = __comp_item.clone();
-                                Some(vec![
-                                    serde_json::to_value(&(name)).unwrap(),
-                                    serde_json::to_value(&(text)).unwrap(),
-                                ])
-                            })
-                            .collect::<Vec<_>>()),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("format").to_string(),
-                    serde_json::to_value(&(self.format)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
+        serde_json::Value::Object(vec![(("number").to_string(), serde_json::to_value(&(self.number)).unwrap()), (("rank").to_string(), serde_json::to_value(&(self.rank)).unwrap()), (("waka").to_string(), serde_json::to_value(&({ let __t = (self.waka); vec![__t.0.clone(), __t.1.clone()].into_iter() }.collect::<Vec<_>>())).unwrap()), (("summary").to_string(), serde_json::to_value(&(self.summary)).unwrap()), (("items").to_string(), serde_json::to_value(&(self.items.iter().filter_map(|__comp_item| { let (name, text) = __comp_item.clone(); Some(vec![serde_json::to_value(&(name)).unwrap(), serde_json::to_value(&(text)).unwrap()]) }).collect::<Vec<_>>())).unwrap()), (("format").to_string(), serde_json::to_value(&(self.format)).unwrap())].into_iter().collect())
     }
     pub fn from_dict(raw: &Value) -> Fortune {
-        let mut fmt = __str_of(&{
-            let __v = (__get(&raw, "format")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("normal").to_string())
-            }
-        });
+        let mut fmt = __str_of(&{ let __v = (__get(&raw, "format")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("normal").to_string()) } });
         if !__data_FORMATS().contains(&(fmt)) {
             fmt = "normal".to_string();
         }
@@ -3331,12 +1934,7 @@ impl Fortune {
 pub fn _weighted_pick(rng: __XlateRandom, options: Vec<String>, weights: Vec<i64>) -> String {
     let mut roll = rng.randint(1, weights.iter().cloned().sum::<i64>());
     let mut cumulative = 0;
-    for (option, weight) in options
-        .iter()
-        .zip(weights.iter())
-        .map(|(__a, __b)| (__a.clone(), __b.clone()))
-        .collect::<Vec<_>>()
-    {
+    for (option, weight) in options.iter().zip(weights.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
         cumulative += weight;
         if roll <= cumulative {
             return option;
@@ -3346,79 +1944,22 @@ pub fn _weighted_pick(rng: __XlateRandom, options: Vec<String>, weights: Vec<i64
 }
 
 pub fn pick_format(rng: __XlateRandom) -> String {
-    _weighted_pick(rng, __data_FORMATS(), __data_FORMAT_WEIGHTS())
+    _weighted_pick(rng, __data_FORMATS().clone(), __data_FORMAT_WEIGHTS().clone())
 }
 
 pub fn pick_rank(rng: __XlateRandom, fmt: String) -> String {
-    let mut weights = __data_FORMAT_RANK_WEIGHTS()
-        .get(&fmt)
-        .cloned()
-        .unwrap_or(__data_RANK_WEIGHTS());
-    _weighted_pick(rng, __data_RANKS(), weights)
+    let mut weights = __data_FORMAT_RANK_WEIGHTS().get(&fmt).cloned().unwrap_or(__data_RANK_WEIGHTS());
+    _weighted_pick(rng, __data_RANKS().clone(), weights)
 }
 
 pub fn draw_fortune(rng: __XlateRandom) -> Fortune {
     let mut fmt = pick_format(rng);
     let mut rank = pick_rank(rng, fmt);
     let mut number = rng.randint(1, 100);
-    let mut waka = __xlate_index(
-        &((__data_WAKA())
-            .get(&rank)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-            .clone()),
-        rng.randrange(
-            0,
-            (((__data_WAKA())
-                .get(&rank)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                .clone())
-            .len() as i64),
-            1,
-        ) as i64,
-    );
-    let mut summary = __xlate_index(
-        &((__data_SUMMARIES())
-            .get(&rank)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-            .clone()),
-        rng.randrange(
-            0,
-            (((__data_SUMMARIES())
-                .get(&rank)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                .clone())
-            .len() as i64),
-            1,
-        ) as i64,
-    );
-    let mut pools = (__data_ITEM_FORTUNES())
-        .get(&rank)
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-        .clone();
-    let mut items = __data_ITEMS()
-        .iter()
-        .cloned()
-        .map(|name| {
-            (
-                name.clone(),
-                __xlate_index(
-                    &((pools)
-                        .get(&name)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
-                        .clone()),
-                    rng.randrange(
-                        0,
-                        (((pools)
-                            .get(&name)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
-                            .clone())
-                        .len() as i64),
-                        1,
-                    ) as i64,
-                ),
-            )
-        })
-        .collect::<Vec<_>>();
+    let mut waka = __xlate_index(&((__data_WAKA()).get(&rank).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()), rng.randrange(0, (((__data_WAKA()).get(&rank).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()).len() as i64), 1) as i64);
+    let mut summary = __xlate_index(&((__data_SUMMARIES()).get(&rank).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()), rng.randrange(0, (((__data_SUMMARIES()).get(&rank).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()).len() as i64), 1) as i64);
+    let mut pools = (__data_ITEM_FORTUNES()).get(&rank).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone();
+    let mut items = __data_ITEMS().iter().cloned().map(|name| (name.clone(), __xlate_index(&((pools).get(&name).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).clone()), rng.randrange(0, (((pools).get(&name).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).clone()).len() as i64), 1) as i64))).collect::<Vec<_>>();
     Fortune::new(number, rank, waka, summary, items, fmt)
 }
 
