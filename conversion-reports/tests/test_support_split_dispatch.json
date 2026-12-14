@@ -2,9 +2,9 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 756,
- "full": 651,
- "partial": 67,
+ "total": 758,
+ "full": 646,
+ "partial": 75,
  "unsupported": [
   {
    "src": "tests/test_support_split_dispatch.py:13:0",
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:66:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support_split_dispatch.py:71:12",

@@ -617,28 +617,34 @@ impl ShogiGame {
         if (drop_type).as_ref().is_some_and(|__x| true) {
             self.board[tr as usize][tf as usize] =
                 Piece::new(drop_type.clone().unwrap(), self.turn, false);
-            self.hands
-                .get(&self.turn)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
-                .clone()
-                .get(&drop_type.clone().unwrap())
-                .unwrap_or_else(|| {
-                    __xlate_raise("KeyError", format!("{:?}", drop_type.clone().unwrap()))
-                })
-                .clone() -= 1;
+            {
+                let __v = 1;
+                let __slot = self
+                    .hands
+                    .get(&self.turn)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
+                    .clone()
+                    .get_mut(&drop_type.clone().unwrap())
+                    .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                *__slot -= __v;
+            }
         } else {
             let (mut fr, mut ff) = from_pos;
             let mut piece = __xlate_index(&__xlate_index(&self.board, fr as i64), ff as i64);
             let mut captured = __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64);
             if (captured).as_ref().is_some_and(|__x| true) {
                 let mut cap_type = captured.clone().unwrap().r#type;
-                self.hands
-                    .get(&self.turn)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
-                    .clone()
-                    .get(&cap_type)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", cap_type)))
-                    .clone() += 1;
+                {
+                    let __v = 1;
+                    let __slot = self
+                        .hands
+                        .get(&self.turn)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
+                        .clone()
+                        .get_mut(&cap_type)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
             }
             self.board[tr as usize][tf as usize] = piece;
             self.board[fr as usize][ff as usize] = ();

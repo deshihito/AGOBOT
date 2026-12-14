@@ -2,8 +2,8 @@
  "source": "tests/test_genre_descriptions.py",
  "from": "python",
  "to": "rust",
- "total": 341,
- "full": 327,
+ "total": 340,
+ "full": 326,
  "partial": 6,
  "unsupported": [
   {

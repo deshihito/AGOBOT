@@ -4228,7 +4228,7 @@ impl SaitoRelay {
                     break;
                 }
                 total += 1;
-                user_ids.push((member.id as i64));
+                user_ids.push(((member.id) as i64));
                 let mut username = format!("{}", {
                     let __v = ({
                         let _ = &member;

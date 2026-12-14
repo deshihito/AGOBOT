@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_roles_export.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 123,
+ "total": 156,
+ "full": 124,
  "partial": 14,
  "unsupported": [
   {

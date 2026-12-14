@@ -2193,7 +2193,7 @@ pub fn _reel_weights(kakuhen: bool, six_suppressed: bool, six_multiplier: f64) -
         SLOT_WEIGHT_SIX_NORMAL
     };
     if six_suppressed {
-        six = std::cmp::max(1, ((six as f64) * six_multiplier as i64));
+        six = std::cmp::max(1, (((six as f64) * six_multiplier) as i64));
     }
     (({
         let __seq = (vec![SLOT_WEIGHT_OTHER]);
@@ -2617,14 +2617,14 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
             (
                 ("bet").to_string(),
                 serde_json::to_value(
-                    &({
+                    &(({
                         let __v = &(bet);
                         if let Some(__b) = __v.as_bool() {
                             __b as i64
                         } else {
                             __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                         }
-                    } as i64),
+                    }) as i64),
                 )
                 .unwrap(),
             ),

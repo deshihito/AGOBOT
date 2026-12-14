@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 949,
- "full": 870,
- "partial": 71,
+ "full": 869,
+ "partial": 72,
  "unsupported": [
   {
    "src": "tests/test_server_assist_tempvoice.py:37:0",

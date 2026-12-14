@@ -889,9 +889,9 @@ pub const FINE_AMOUNT: i64 = 100;
 
 pub const ACTOR_COOLDOWN_SECONDS: i64 = 3600;
 
-pub fn __data_TARGET_COOLDOWN_SECONDS() -> &'static i64 {
+pub fn __data_TARGET_COOLDOWN_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 6 * 3600)
+    *DATA.get_or_init(|| 6 * 3600)
 }
 
 pub const DAILY_ACTOR_LIMIT: i64 = 3;
@@ -901,18 +901,18 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn steal_amount(target_balance: i64, rate_multiplier: f64, cap_multiplier: f64) -> i64 {
-    let mut balance = (target_balance as i64);
+    let mut balance = ((target_balance) as i64);
     if balance < TARGET_MIN_BALANCE {
         return 0;
     }
     let mut amount =
-        ((balance as f64) * STEAL_BALANCE_RATE * (0.0).max((rate_multiplier as f64)) as i64);
-    let mut cap = ((STEAL_MAX_AMOUNT as f64) * (0.0).max((cap_multiplier as f64)) as i64);
+        (((balance as f64) * STEAL_BALANCE_RATE * (0.0).max(((rate_multiplier) as f64))) as i64);
+    let mut cap = (((STEAL_MAX_AMOUNT as f64) * (0.0).max(((cap_multiplier) as f64))) as i64);
     std::cmp::max(1, std::cmp::min(amount, cap))
 }
 
 pub fn fine_amount(actor_balance: i64) -> i64 {
-    std::cmp::min(FINE_AMOUNT, std::cmp::max(0, (actor_balance as i64)))
+    std::cmp::min(FINE_AMOUNT, std::cmp::max(0, ((actor_balance) as i64)))
 }
 
 pub fn _empty_state() -> Value {
@@ -996,7 +996,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                     > 0
                                 {
                                     serde_json::to_value(
-                                        &({
+                                        &(({
                                             let __v = &(count);
                                             if let Some(__b) = __v.as_bool() {
                                                 __b as i64
@@ -1004,7 +1004,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                 __v.as_i64()
                                                     .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                             }
-                                        } as i64),
+                                        }) as i64),
                                     )
                                     .unwrap()
                                 } else {

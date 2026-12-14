@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 446,
- "full": 396,
- "partial": 36,
+ "full": 395,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_vc_feature_resume.py:61:4",

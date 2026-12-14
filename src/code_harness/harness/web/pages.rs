@@ -13,8 +13,8 @@ pub const APP_HTML: &str = "<!DOCTYPE html>\n<html lang=\"ja\"><head><meta chars
 
 pub fn app_html(base: String) -> String {
     APP_HTML
-        .replace(&"__STYLE__", &STYLE)
-        .replace(&"__BASE__", &base)
+        .replace("__STYLE__", STYLE)
+        .replace("__BASE__", &base)
 }
 
 fn main() {}

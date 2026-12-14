@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 715,
- "full": 638,
- "partial": 44,
+ "full": 628,
+ "partial": 54,
  "unsupported": [
   {
    "src": "tests/test_onboarding_welcome.py:25:0",

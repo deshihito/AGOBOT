@@ -4770,6 +4770,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8596,7 +8609,12 @@ impl NotifyLevelupRoutingTests {
         let mut guild = fake_guild({ None });
         (self._notify(FakeStore::new(serde_json::Value::Null), guild, fallback)).await;
         fallback.get_attr("send").assert_awaited_once();
-        let mut content = fallback.get_attr("send").await_args.kwargs["content"];
+        let mut content = fallback
+            .get_attr("send")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs["content"];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_off_sends_nothing(&mut self) {
@@ -9069,7 +9087,9 @@ impl LevelUpPanelTests {
         );
         denied
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         __xlate_assert_true(
             __xlate_py_subscript(

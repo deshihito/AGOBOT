@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 998,
- "full": 935,
- "partial": 56,
+ "full": 934,
+ "partial": 57,
  "unsupported": [
   {
    "src": "tests/test_worldbox_discord.py:19:4",

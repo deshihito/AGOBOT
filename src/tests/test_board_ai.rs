@@ -120,6 +120,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -2555,6 +2563,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -6172,7 +6193,16 @@ impl BoardAiTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = &(__xlate_index(&__xlate_index(&game.board, 7 as i64), 4 as i64));
+            if __v.is_none() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_shogi_legal_destinations_exclude_check_leaving_moves(&mut self) {
         let mut game = self.empty_shogi();
@@ -6484,10 +6514,10 @@ impl ShogiMoveFlowTest {
             5,
         );
         session.phase = "playing".to_string();
-        let mut source = session.game.get_selectable_pieces()[0 as usize];
+        let mut source = session.game.get_selectable_pieces()[(0) as usize];
         let mut destination = session.game._generate_moves(todo!(
             "UNIMPLEMENTED: starred unpacking expression is unsupported"
-        ))[0 as usize];
+        ))[(0) as usize];
         let mut labels = vec![("A".to_string(), source), ("B".to_string(), destination)];
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {}
@@ -6873,8 +6903,18 @@ impl ShogiMoveFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        interaction.get_attr("followup").send.assert_awaited_once();
-        let (_, mut kwargs) = interaction.get_attr("followup").send.call_args;
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
+        let (_, mut kwargs) = interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -7255,7 +7295,7 @@ impl ShogiPageTurnTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
-        let (mut label, mut dest) = page_labels[0 as usize];
+        let (mut label, mut dest) = page_labels[(0) as usize];
         (cog.handle_select(interaction, session, labels, label, 1)).await;
         __xlate_assert_true(
             __XlatePyVal::Bool((session.acted)),

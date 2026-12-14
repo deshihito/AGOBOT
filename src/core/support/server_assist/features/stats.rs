@@ -3773,7 +3773,7 @@ pub fn _counts(guild: &Value) -> HashMap<String, i64> {
     HashMap::from([
         ("member".to_string(), member_count),
         ("online".to_string(), online),
-        ("boost".to_string(), (boosts as i64)),
+        ("boost".to_string(), ((boosts) as i64)),
     ])
 }
 
@@ -4101,10 +4101,19 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
 }
 
 pub async fn _runner(cog: &Value) {
-    (cog.bot.wait_until_ready()).await;
+    (cog.get("bot")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
+        .wait_until_ready())
+    .await;
     while true {
         for guild in {
-            let __v = (getattr(cog.bot, "guilds", vec![])).clone();
+            let __v = (getattr(
+                cog.get("bot").cloned().unwrap_or(serde_json::Value::Null),
+                "guilds",
+                vec![],
+            ))
+            .clone();
             if !(__v).is_empty() {
                 __v
             } else {

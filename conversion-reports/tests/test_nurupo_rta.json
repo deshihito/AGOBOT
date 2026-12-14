@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1368,
- "full": 1193,
- "partial": 85,
+ "full": 1189,
+ "partial": 89,
  "unsupported": [
   {
    "src": "tests/test_nurupo_rta.py:29:0",

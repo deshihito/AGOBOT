@@ -2808,7 +2808,7 @@ impl EarthquakePostView {
             vec![{
                 let __ui_1 = Some("気象庁の地震情報ページ".to_string());
                 let __ui_2 = 5i64;
-                let __ui_3 = Some(crate::core::support::earthquake::feed::JMA_QUAKE_URL);
+                let __ui_3 = Some(crate::core::support::earthquake::feed::JMA_QUAKE_URL.clone());
                 __XlateButton::new(__ui_2, __ui_1, false, None, __ui_3, None, None, None, None)
             }
             .into_item()],

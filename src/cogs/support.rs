@@ -848,7 +848,7 @@ pub use crate::core::support::errorhandler::cog::ErrorHandler;
 // UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, app_has_local_handler (cogs/support.py:124:0)
 
 pub use crate::core::support::emojis::CROCK;
-// UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog (cogs/support.py:141:0)
+pub use crate::core::support::globalchat::cog::GlobalChatCog;
 
 pub use crate::core::support::localization::cog::install_discord_localization;
 pub use crate::core::support::localization::cog::LanguageSelect;

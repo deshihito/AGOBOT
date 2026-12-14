@@ -4180,6 +4180,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7697,7 +7710,7 @@ impl HintTest {
             None,
         );
         let __ut_res_18 = __xlate_catch(|| {
-            game.give_hint("red".to_string(), __str_of(&(game.words[0 as usize])), 1);
+            game.give_hint("red".to_string(), __str_of(&(game.words[(0) as usize])), 1);
         });
         let _ = __xlate_check_raises(
             __ut_res_18,
@@ -7806,7 +7819,7 @@ impl GuessTest {
         let mut game = self.make(2);
         let mut ev = game.guess(
             "red".to_string(),
-            indices_of(game, "red".to_string())[0 as usize],
+            indices_of(game, "red".to_string())[(0) as usize],
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7834,7 +7847,7 @@ impl GuessTest {
         let mut game = self.make(2);
         game.guess(
             "red".to_string(),
-            indices_of(game, "neutral".to_string())[0 as usize],
+            indices_of(game, "neutral".to_string())[(0) as usize],
         );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.turn).to_string()),
@@ -7853,7 +7866,7 @@ impl GuessTest {
         let mut game = self.make(2);
         game.guess(
             "red".to_string(),
-            indices_of(game, "blue".to_string())[0 as usize],
+            indices_of(game, "blue".to_string())[(0) as usize],
         );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.turn).to_string()),
@@ -7872,7 +7885,7 @@ impl GuessTest {
         let mut game = self.make(2);
         let mut ev = game.guess(
             "red".to_string(),
-            indices_of(game, "assassin".to_string())[0 as usize],
+            indices_of(game, "assassin".to_string())[(0) as usize],
         );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.phase).to_string()),
@@ -7917,7 +7930,7 @@ impl GuessTest {
         );
         game.guess(
             "red".to_string(),
-            indices_of(game, "red".to_string())[0 as usize],
+            indices_of(game, "red".to_string())[(0) as usize],
         );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.turn).to_string()),
@@ -7974,7 +7987,7 @@ impl GuessTest {
     }
     pub fn test_revealed_word_cannot_be_guessed_again(&mut self) {
         let mut game = self.make(2);
-        let mut idx = indices_of(game, "red".to_string())[0 as usize];
+        let mut idx = indices_of(game, "red".to_string())[(0) as usize];
         game.guess("red".to_string(), idx);
         let __ut_res_24 = __xlate_catch(|| {
             game.guess("red".to_string(), idx);

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 306,
- "full": 266,
- "partial": 19,
+ "full": 264,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_public_share.py:14:0",

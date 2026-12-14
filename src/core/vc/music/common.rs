@@ -3017,7 +3017,7 @@ pub fn __data_MUSIC_VC_REQUIRED_MESSAGE() -> &'static String {
 // UNIMPLEMENTED: function `is_same_voice_channel` has unannotated parameter(s): user, voice_client (core/vc/music/common.py:126:0)
 
 pub fn build_atempo_filters(speed: f64) -> Vec<String> {
-    let mut remaining = (MIN_PLAYBACK_SPEED).max((MAX_PLAYBACK_SPEED).min((speed as f64)));
+    let mut remaining = (MIN_PLAYBACK_SPEED).max((MAX_PLAYBACK_SPEED).min(((speed) as f64)));
     let mut filters: Vec<String> = Vec::<String>::new();
     while remaining > 2.0 {
         filters.push("atempo=2.0".to_string());
@@ -3127,7 +3127,7 @@ pub fn build_ffmpeg_headers(headers: Option<Value>) -> String {
         {
             continue;
         }
-        let mut safe_value = __str_of(&value).replace(&"\r", &"").replace(&"\n", &"");
+        let mut safe_value = __str_of(&value).replace("\r", "").replace("\n", "");
         lines.push(format!("{}: {}", name, safe_value));
     }
     format!(
@@ -3142,13 +3142,13 @@ pub fn build_ffmpeg_headers(headers: Option<Value>) -> String {
 pub fn encode_full_id(guild_id: i64, channel_id: i64, message_id: i64) -> String {
     let mut combined = guild_id << 128 | channel_id << 64 | message_id;
     if combined == 0 {
-        return BASE62[0 as usize];
+        return BASE62[(0) as usize];
     }
     let mut arr = vec![];
     let mut base = ((BASE62).len() as i64);
     while (combined != 0) {
         let (mut combined, mut rem) = __xlate_divmod_i64(combined, base);
-        arr.push(BASE62[rem as usize]);
+        arr.push(BASE62[(rem) as usize]);
     }
     arr.reverse();
     arr.join("")

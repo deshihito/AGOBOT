@@ -1,3 +1,7 @@
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -654,7 +658,200 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.globalchat")))
 }
 
-// UNIMPLEMENTED: class GlobalChatCog: inheritance from commands.Cog is not supported in v1 (core/support/globalchat/cog.py:12:0)
+pub struct GlobalChatCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub save_file: String,
+    pub active_channels: HashSet<Value>,
+    pub rate_limiter: crate::core::support::globalchat::globalchat_moderation::RateLimiter,
+}
+impl GlobalChatCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("GlobalChatCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "listeners".to_string(),
+                    serde_json::Value::Array(vec![serde_json::Value::String(
+                        "on_message".to_string(),
+                    )]),
+                );
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            save_file: String::new(),
+            active_channels: std::collections::HashSet::new(),
+            rate_limiter: RateLimiter::__xlate_placeholder(),
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.save_file = "global_channels.json".to_string();
+        __this.active_channels = __this.load_channels();
+        __this.rate_limiter = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "GlobalChatCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub fn load_channels(&self) -> HashSet<Value> {
+        self._load_failed = false;
+        if std::path::Path::new(&self.save_file).exists() {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<HashSet<Value>> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<HashSet<Value>> {
+                        let f = self.save_file.to_string();
+                        return Some(
+                            {
+                                let __v = (json.load(f));
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .cloned()
+                            .collect::<std::collections::HashSet<_>>(),
+                        );
+                        None
+                    },
+                ));
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<HashSet<Value>> {
+                                        let e: String = __exc.msg.clone();
+                                        self._load_failed = true;
+                                        __data_logger().error(&format!("グローバルチャット: 登録チャンネルの読み込みに失敗しました。登録一覧を保護するため保存を停止します: {}", e));
+                                        None
+                                    }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return __v;
+                }
+            }
+        }
+        std::collections::HashSet::new()
+    }
+    pub fn save_channels(&self) {
+        if self._load_failed {
+            __data_logger().error(&format!("{}", "グローバルチャット: 読み込みに失敗した登録一覧を空で上書きしないよう、保存をスキップしました"));
+            return;
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut tmp_file = format!("{}.tmp", self.save_file);
+                    let mut f = std::fs::File::create(&tmp_file).unwrap();
+                    json.dump(self.active_channels.iter().cloned().collect::<Vec<_>>(), f);
+                    std::fs::rename(&tmp_file, &self.save_file).unwrap();
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let e: String = __exc.msg.clone();
+                                    __data_logger()
+                                        .error(&format!("データの保存に失敗しました: {}", e));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
+    }
+    // UNIMPLEMENTED: function `notify_sender` has unannotated parameter(s): message (core/support/globalchat/cog.py:55:4)
+    // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/support/globalchat/cog.py:70:4)
+}
 
 pub async fn setup(bot: __XlateBot) {
     {

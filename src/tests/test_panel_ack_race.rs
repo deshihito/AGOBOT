@@ -4777,6 +4777,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8310,10 +8323,17 @@ impl PanelLayoutViewOnErrorTest {
                 let mut interaction = fake_interaction(done);
                 let mut error = discord.InteractionResponded(interaction);
                 (self.view.on_error(interaction, error, ())).await;
-                interaction.get_attr("followup").send.assert_not_awaited();
+                interaction
+                    .get_attr("followup")
+                    .get("send")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .assert_not_awaited();
                 interaction
                     .get_attr("response")
-                    .send_message
+                    .get("send_message")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
                     .assert_not_awaited();
             })
             .await;
@@ -8329,8 +8349,18 @@ impl PanelLayoutViewOnErrorTest {
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
         let mut interaction = fake_interaction(true);
         (self.view.on_error(interaction, RuntimeError("boom"), ())).await;
-        interaction.get_attr("followup").send.assert_awaited_once();
-        let (mut args, mut kwargs) = interaction.get_attr("followup").send.call_args;
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
+        let (mut args, mut kwargs) = interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -8339,9 +8369,16 @@ impl PanelLayoutViewOnErrorTest {
         (self.view.on_error(interaction, RuntimeError("boom"), ())).await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
-        let (mut args, mut kwargs) = interaction.get_attr("response").send_message.call_args;
+        let (mut args, mut kwargs) = interaction
+            .get_attr("response")
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -8441,10 +8478,17 @@ impl ReportCallbackErrorTest {
                 let mut interaction = fake_interaction(done);
                 let mut error = discord.InteractionResponded(interaction);
                 (report_callback_error(interaction, "テスト用", error)).await;
-                interaction.get_attr("followup").send.assert_not_awaited();
+                interaction
+                    .get_attr("followup")
+                    .get("send")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .assert_not_awaited();
                 interaction
                     .get_attr("response")
-                    .send_message
+                    .get("send_message")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
                     .assert_not_awaited();
             })
             .await;
@@ -8461,8 +8505,18 @@ impl ReportCallbackErrorTest {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): report_callback_error (tests/test_panel_ack_race.py:106:8)
         let mut interaction = fake_interaction(true);
         (report_callback_error(interaction, "テスト用", RuntimeError("boom"))).await;
-        interaction.get_attr("followup").send.assert_awaited_once();
-        let (mut args, mut _kwargs) = interaction.get_attr("followup").send.call_args;
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
+        let (mut args, mut _kwargs) = interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }
@@ -8561,7 +8615,16 @@ impl BackgroundRecordTest {
             "general:status".to_string(),
             store,
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = &(task);
+            if __v.is_none() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         (task).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -8584,13 +8647,37 @@ impl BackgroundRecordTest {
             "general:status".to_string(),
             BrokenStore(),
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = &(task);
+            if __v.is_none() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         (task).await;
     }
     pub fn test_background_record_without_loop_returns_none(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(crate::core::general::action_usage::record_safely_in_background(
+                Some(111),
+                Some(222),
+                "general:status".to_string(),
+                {
+                    let _ = (());
+                    &serde_json::Value::Null
+                },
+            ));
+            if __v.is_some() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "value is not None".to_string(),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -8785,7 +8872,9 @@ impl ExpAckOrderTest {
         );
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_not_awaited();
     }
     pub async fn test_exp_status_defers_before_loading(&mut self) {
@@ -8936,7 +9025,12 @@ impl LotteryAckOrderTest {
             self.__base.long_message,
             None,
         );
-        interaction.get_attr("followup").send.assert_awaited_once();
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
     }
 }
 
@@ -9200,9 +9294,18 @@ impl SlowCallbackRaceTest {
             self.__base.long_message,
             None,
         );
-        let (mut _args, mut kwargs) = interaction.get_attr("followup").sent[0 as usize];
+        let (mut _args, mut kwargs) = interaction
+            .get_attr("followup")
+            .get("sent")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        for (args, kwargs) in interaction.get_attr("followup").sent {
+        for (args, kwargs) in interaction
+            .get_attr("followup")
+            .get("sent")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+        {
             __xlate_assert_not_in(
                 __XlatePyVal::Str(("内部エラー").to_string()),
                 __xlate_py_binop(

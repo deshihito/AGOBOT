@@ -4269,18 +4269,18 @@ pub use crate::core::general::common::*;
 
 pub use crate::core::support::storage::KVStore;
 
-pub fn __data_BG_CUTOUT_TTL_SECONDS() -> &'static i64 {
+pub fn __data_BG_CUTOUT_TTL_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 60 * 60)
+    *DATA.get_or_init(|| 60 * 60)
 }
 
 pub const BG_CUTOUT_COOLDOWN_SECONDS: f64 = 10.0;
 
 pub const BG_CUTOUT_POLL_SECONDS: f64 = 30.0;
 
-pub fn __data_BG_CUTOUT_RESULT_TTL_SECONDS() -> &'static f64 {
+pub fn __data_BG_CUTOUT_RESULT_TTL_SECONDS() -> f64 {
     static DATA: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (__data_BG_CUTOUT_TTL_SECONDS() as f64) + 300.0)
+    *DATA.get_or_init(|| (__data_BG_CUTOUT_TTL_SECONDS() as f64) + 300.0)
 }
 
 pub const BG_CUTOUT_RESULTS_NAMESPACE: &str = "bgcut_results";
@@ -4483,29 +4483,29 @@ pub fn create_bgcut_token(
     if key.is_none() {
         return { None };
     }
-    let mut issued = (if now.is_none() {
+    let mut issued = ((if now.is_none() {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_secs_f64()
     } else {
         now.unwrap()
-    } as i64);
+    }) as i64);
     let mut expires_at = issued + __data_BG_CUTOUT_TTL_SECONDS();
     let mut payload = serde_json::to_string(&serde_json::Value::Object(
         vec![
             (
                 ("u").to_string(),
-                serde_json::to_value(&(user_id as i64)).unwrap(),
+                serde_json::to_value(&((user_id) as i64)).unwrap(),
             ),
             (("p").to_string(), serde_json::to_value(&(purpose)).unwrap()),
             (
                 ("g").to_string(),
-                serde_json::to_value(&(guild_id as i64)).unwrap(),
+                serde_json::to_value(&((guild_id) as i64)).unwrap(),
             ),
             (
                 ("c").to_string(),
-                serde_json::to_value(&(channel_id as i64)).unwrap(),
+                serde_json::to_value(&((channel_id) as i64)).unwrap(),
             ),
             (
                 ("j").to_string(),

@@ -5735,7 +5735,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                                 let mut __try_ret_17: Option<()> = None;
                                 let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
                                 let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
-                                    (message.channel.send(response)).await;
+                                    (message.get("channel").cloned().unwrap_or(serde_json::Value::Null).send(response)).await;
                                     None
                                 })()).await;
                                 match __try_res_16 {
@@ -6787,7 +6787,9 @@ impl CustomReplyReactionModal {
                 __ui_45, 1i64, None, None, __ui_46, __ui_48, None, __ui_47, None, None,
             )
         };
-        __this.clone().add_item(__this.reaction_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.reaction_input.clone().into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -6957,8 +6959,12 @@ impl CustomReplyModal {
                 __ui_54, __ui_55, None, None, __ui_56, __ui_58, None, __ui_57, None, None,
             )
         };
-        __this.clone().add_item(__this.trigger_input.into_item());
-        __this.clone().add_item(__this.response_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.trigger_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.response_input.clone().into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {

@@ -2247,7 +2247,7 @@ pub fn _roll_one(rng: __XlateRandom) -> Value {
 }
 
 pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
-    let mut results = (0..std::cmp::max(0, (count as i64)))
+    let mut results = (0..std::cmp::max(0, ((count) as i64)))
         .collect::<Vec<i64>>()
         .iter()
         .map(|_| _roll_one(rng))
@@ -2315,9 +2315,9 @@ pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
 }
 
 pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>, i64) {
-    pity = std::cmp::max(0, (pity as i64));
+    pity = std::cmp::max(0, ((pity) as i64));
     let mut results: Vec<Value> = Vec::<serde_json::Value>::new();
-    for _ in 0..std::cmp::max(0, (count as i64)) {
+    for _ in 0..std::cmp::max(0, ((count) as i64)) {
         if pity + 1 >= PITY_LIMIT {
             results.push(
                 rng.choice(
@@ -2582,7 +2582,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                     > 0
                                 {
                                     serde_json::to_value(
-                                        &({
+                                        &(({
                                             let __v = &(pulls);
                                             if let Some(__b) = __v.as_bool() {
                                                 __b as i64
@@ -2590,7 +2590,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                 __v.as_i64()
                                                     .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                             }
-                                        } as i64),
+                                        }) as i64),
                                     )
                                     .unwrap()
                                 } else {
@@ -2612,7 +2612,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 } > 0
                                 {
                                     serde_json::to_value(
-                                        &({
+                                        &(({
                                             let __v = &(pity);
                                             if let Some(__b) = __v.as_bool() {
                                                 __b as i64
@@ -2620,7 +2620,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                 __v.as_i64()
                                                     .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                             }
-                                        } as i64),
+                                        }) as i64),
                                     )
                                     .unwrap()
                                 } else {

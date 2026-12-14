@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 257,
- "full": 240,
- "partial": 16,
+ "full": 239,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/jinrou/common.py:124:0",

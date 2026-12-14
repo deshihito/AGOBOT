@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1169,
- "full": 1045,
- "partial": 42,
+ "full": 1044,
+ "partial": 43,
  "unsupported": [
   {
    "src": "tests/test_bump_rta_slowest.py:6:0",

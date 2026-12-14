@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 897,
- "full": 824,
- "partial": 30,
+ "full": 822,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_command_control.py:23:0",

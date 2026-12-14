@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 557,
- "full": 522,
- "partial": 20,
+ "full": 513,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/game/loveletter/cog.py:18:0",

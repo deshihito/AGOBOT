@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 935,
- "full": 840,
- "partial": 31,
+ "full": 838,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_chess_ai.py:9:0",

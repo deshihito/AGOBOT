@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 365,
- "full": 341,
- "partial": 12,
+ "full": 340,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_shiritori_flow.py:8:0",

@@ -2,8 +2,8 @@
  "source": "core/game/zeta/store.py",
  "from": "python",
  "to": "rust",
- "total": 256,
- "full": 214,
+ "total": 257,
+ "full": 216,
  "partial": 28,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `json.load` has no rule"
-  },
-  {
-   "src": "core/game/zeta/store.py:56:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/game/zeta/store.py:73:12",

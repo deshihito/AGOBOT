@@ -2395,7 +2395,7 @@ impl CipherGame {
                 && __xlate_value_compare(
                     "==",
                     &(__get(&self.intercepts, opp)).clone(),
-                    &self.codes[team as usize],
+                    &self.codes[(team) as usize],
                 );
             if intercepted {
                 __xlate_index(&self.intercept_tokens, opp as i64) += 1;
@@ -2403,7 +2403,7 @@ impl CipherGame {
             let mut decoded = __xlate_value_compare(
                 "==",
                 &(__get(&self.decodes, team)).clone(),
-                &self.codes[team as usize],
+                &self.codes[(team) as usize],
             );
             if !(decoded) {
                 __xlate_index(&self.miscom_tokens, team as i64) += 1;
@@ -2414,7 +2414,7 @@ impl CipherGame {
                 .clone()
                 .push(serde_json::Value::Object(
                     vec![
-                        (("code").to_string(), (self.codes[team as usize]).clone()),
+                        (("code").to_string(), (self.codes[(team) as usize]).clone()),
                         (
                             ("hints").to_string(),
                             serde_json::to_value(

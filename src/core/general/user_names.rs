@@ -1368,7 +1368,7 @@ pub async fn display_name(bot: FakeBot, user_id: i64, stored: Option<String>) ->
                 return Some(__str_of(
                     &(__get_or(
                         &names,
-                        (user_id as i64),
+                        ((user_id) as i64),
                         serde_json::to_value(&(fallback_name(user_id))).unwrap(),
                     )),
                 ));

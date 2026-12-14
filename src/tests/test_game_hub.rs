@@ -4390,6 +4390,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8219,7 +8232,7 @@ impl GameHubTest {
             },
         );
         (self.hub.game.callback(self.hub, inter)).await;
-        let mut sent = inter.followup.sent[0 as usize];
+        let mut sent = inter.followup.sent[(0) as usize];
         let mut panel = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             sent.view.panel
         } else {
@@ -8490,7 +8503,14 @@ impl GameHubTest {
             let mut fields = crate::core::game::hub::cog::detail_embed(g.to_string())
                 .fields
                 .iter()
-                .map(|f| ((*f).name, (*f).value))
+                .map(|f| {
+                    (
+                        (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                        (*f).get("value")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null),
+                    )
+                })
                 .collect::<std::collections::HashMap<_, _>>();
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -8511,7 +8531,7 @@ impl GameHubTest {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                 let mut inter = FakeInteraction::new(self.host, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
                 (press(message.view, "rules", inter)).await;
-                let mut rules = inter.response.sent[0 as usize];
+                let mut rules = inter.response.sent[(0) as usize];
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
                 embed_size_ok(self, rules.embed);
@@ -8820,7 +8840,7 @@ impl GameHubTest {
             },
         );
         (press(message.view, "recruit", inter)).await;
-        let mut sent = inter.response.sent[0 as usize];
+        let mut sent = inter.response.sent[(0) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut g = self.jinrou.games[self.channel.id];
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

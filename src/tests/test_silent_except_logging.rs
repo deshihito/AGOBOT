@@ -4180,6 +4180,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8160,7 +8173,7 @@ impl SupportBulkRoleLoggingTests {
                 serde_json::to_value(&(vec![member])).unwrap(),
             ),
         ]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (affected, skipped, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8295,7 +8308,12 @@ impl SupportEditAuthPanelLoggingTests {
             ),
         ]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_silent_except_logging.py:152:8)
-        interaction.get_attr("followup").send.assert_awaited_once();
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
         __xlate_assert_true(
             __xlate_py_builtin(
                 "any",
@@ -8673,7 +8691,7 @@ impl MutedSyncLoggingTests {
             ),
         ]);
         let mut view = crate::core::support::muted::cog::Muted.MuteSettingView(fake_cog);
-        let mut raw_callback = view.children[0 as usize].callback.callback;
+        let mut raw_callback = view.children[(0) as usize].callback.callback;
         let mut channel = __XlateNamespace::new(vec![(
             "set_permissions".to_string(),
             serde_json::to_value(
@@ -8740,9 +8758,11 @@ impl MutedSyncLoggingTests {
         );
         let mut sent_view = interaction
             .get_attr("edit_original_response")
-            .call_args
+            .get("call_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .kwargs["view"];
-        let mut text = (sent_view.children[0 as usize]
+        let mut text = (sent_view.children[(0) as usize]
             .children
             .into_iter()
             .map(|child| getattr(child, "content", "")))
@@ -9351,7 +9371,7 @@ impl GlobalChatNotifyLoggingTests {
         __errs
     }
     pub async fn test_both_notification_failures_log_debug(&mut self) {
-        let mut cog = object.__new__(globalchat_module.GlobalChatCog);
+        let mut cog = crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder();
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
@@ -9394,7 +9414,7 @@ impl GlobalChatNotifyLoggingTests {
         ]);
         __xlate_log_capture_begin(Some("cogs.globalchat".to_string()), 10i64);
         let __ut_res_58 = __xlate_catch_future(async {
-            (cog.notify_sender(message, "text")).await;
+            (cog.notify_sender(message, "text".to_string())).await;
         })
         .await;
         let __ut_records_59 = __xlate_log_capture_end();

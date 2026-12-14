@@ -1429,11 +1429,11 @@ pub fn snapshot(over: HashMap<String, Value>) -> Value {
             (
                 ("at_ms").to_string(),
                 serde_json::to_value(
-                    &(std::time::SystemTime::now()
+                    &((std::time::SystemTime::now()
                         .duration_since(std::time::UNIX_EPOCH)
                         .unwrap()
                         .as_secs_f64()
-                        * 1000.0 as i64),
+                        * 1000.0) as i64),
                 )
                 .unwrap(),
             ),
@@ -2105,11 +2105,11 @@ pub fn test_is_relay_text() {
 }
 
 pub fn test_append_board_entry_prunes_and_dedupes() {
-    let mut now = (std::time::SystemTime::now()
+    let mut now = ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        * 1000.0 as i64);
+        * 1000.0) as i64);
     let mut old = serde_json::Value::Object(
         vec![
             (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
@@ -2888,7 +2888,9 @@ pub fn test_publish_directory_survives_write_failure() {
         .get("directory")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "directory")))
         .clone()
-        .records
+        .get("records")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
         .contains(&CID2))
     {
         __xlate_raise("AssertionError", String::new());

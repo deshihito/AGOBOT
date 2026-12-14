@@ -5039,7 +5039,9 @@ impl _CharacterCreateView {
             __XlateButton::new(__ui_21, __ui_20, false, None, None, None, None, None, None)
         };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:112:8)
-        __this.clone().add_item(__this.reroll_button.into_item());
+        __this
+            .clone()
+            .add_item(__this.reroll_button.clone().into_item());
         let mut create_button = {
             let __ui_22 = Some("名前を決めて作成".to_string());
             let __ui_23 = 1i64;
@@ -5168,7 +5170,9 @@ impl _CharacterEditModal {
                 __ui_26, 1i64, None, None, __ui_28, true, None, __ui_27, None, None,
             )
         };
-        __this.clone().add_item(__this.name_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.name_input.clone().into_item());
         __this.background_input = {
             let __ui_29 = Some("背景（任意）".to_string());
             let __ui_30 = 2i64;
@@ -5179,7 +5183,9 @@ impl _CharacterEditModal {
                 __ui_29, __ui_30, None, None, __ui_33, __ui_31, None, __ui_32, None, None,
             )
         };
-        __this.clone().add_item(__this.background_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.background_input.clone().into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {

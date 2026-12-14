@@ -1331,7 +1331,7 @@ impl _Theme {
 
 pub fn _rainbow_color(phase: f64) -> (i64, i64, i64) {
     let (mut r, mut g, mut b) = colorsys.hsv_to_rgb(__pymod_f64(phase, 1.0), 0.78, 0.88);
-    ((r * 255 as i64), (g * 255 as i64), (b * 255 as i64))
+    (((r * 255) as i64), ((g * 255) as i64), ((b * 255) as i64))
 }
 
 pub const GAMING_FRAMES: i64 = 16;
@@ -1393,7 +1393,7 @@ pub fn kanji_number(number: i64) -> String {
 // UNIMPLEMENTED: function `_draw_vertical` has unannotated parameter(s): font (core/general/omikuji/render.py:124:0)
 
 pub fn _split_columns(mut text: String, max_columns: i64) -> Vec<String> {
-    text = text.replace(&" ", &"").replace(&"　", &"");
+    text = text.replace(" ", "").replace("　", "");
     if !(!(text).is_empty()) {
         return Vec::<String>::new();
     }
@@ -1427,7 +1427,7 @@ pub fn _apply_watermark(img: __XlateImage, tint_color: (i64, i64, i64)) {
         .join("nomal.png");
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (icon) escape into enclosing scope (core/general/omikuji/render.py:156:4)
     let mut icon = icon.resize((_WATERMARK_SIZE, _WATERMARK_SIZE), Image.LANCZOS);
-    let mut alpha = icon.point(|v| (v * _WATERMARK_OPACITY as i64));
+    let mut alpha = icon.point(|v| ((v * _WATERMARK_OPACITY) as i64));
     let mut tint = __XlateImage::new("RGB", (_WATERMARK_SIZE), (_WATERMARK_SIZE), {
         let __pilcol_0 = tint_color;
         __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
@@ -1661,7 +1661,7 @@ pub fn render_omikuji_gif(fortune: crate::core::general::omikuji::fortunes::Fort
         .map(|i| todo!("UNIMPLEMENTED: PIL Image.quantize is unsupported (no proven rule)"))
         .collect::<Vec<_>>();
     let mut buf = __XlateBytesIO::new(Vec::new());
-    frames[0 as usize].save(buf, "GIF");
+    frames[(0) as usize].save(buf, "GIF");
     buf.getvalue()
 }
 

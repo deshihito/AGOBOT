@@ -1940,7 +1940,9 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -1971,7 +1973,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -1980,7 +1984,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -3720,13 +3726,13 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
                 let mut bbox = (tmp).getbbox();
                 if !((bbox).as_ref().is_some_and(|__x| true)) {
-                    return Some((size as f64));
+                    return Some(((size) as f64));
                 }
                 return Some(
-                    (__truediv(
+                    ((__truediv(
                         (size * ((bbox.clone().unwrap()).2 - (bbox.clone().unwrap()).0) as f64),
                         ((bbox.clone().unwrap()).3 - (bbox.clone().unwrap()).1 as f64),
-                    ) as f64),
+                    )) as f64),
                 );
                 None
             },
@@ -3746,7 +3752,7 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                             || -> Option<f64> {
                                 crate::core::general::common::__data_logger()
                                     .debug(&format!("{}", "MIQ: 絵文字幅の計測に失敗しました"));
-                                return Some((size as f64));
+                                return Some(((size) as f64));
                                 None
                             },
                         ));
@@ -4028,7 +4034,7 @@ pub fn render_miq_frames(
     }
     let mut user_font = _miq_load_font(font_path, 22);
     let mut wm_font = _miq_load_font(font_path, 20);
-    let (mut name_lh, mut user_lh, mut gap) = (((name_size as f64) * 1.4 as i64), 32, 26);
+    let (mut name_lh, mut user_lh, mut gap) = ((((name_size as f64) * 1.4) as i64), 32, 26);
     let mut block_h = ((lines).len() as i64) * lh
         + gap
         + name_lh
@@ -4096,10 +4102,11 @@ pub fn render_miq_frames(
             let mut a = if t <= 0.32 {
                 255
             } else {
-                (255 * __pypow_f64(
-                    ((0.0).max(1 - __truediv((t - 0.32 as f64), 0.68)) as f64),
-                    1.15,
-                ) as i64)
+                ((255
+                    * __pypow_f64(
+                        ((0.0).max(1 - __truediv((t - 0.32 as f64), 0.68)) as f64),
+                        1.15,
+                    )) as i64)
             };
             let mut px = if flip { H - 1 - x } else { x };
             todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (points shape not proven)");
@@ -4108,7 +4115,10 @@ pub fn render_miq_frames(
     let mut out = vec![];
     for frame in frames {
         if {
-            let __in_lhs = frame.mode;
+            let __in_lhs = frame
+                .get("mode")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null);
             let __in_t = ("RGBA".to_string(), "LA".to_string(), "P".to_string());
             __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
         } {
@@ -4302,13 +4312,11 @@ pub fn _miq_read_file() -> Value {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 let f = MIQ_FILE.to_string();
                 let mut data = json.load(f);
-                return Some(
-                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                        data
-                    } else {
-                        serde_json::Value::Object(vec![].into_iter().collect())
-                    },
-                );
+                return Some(if (data.is_object()) {
+                    data
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                });
                 None
             }));
         match __try_res_41 {
@@ -4339,7 +4347,13 @@ pub fn _miq_read_file() -> Value {
                                             std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                                 let f = __data__MIQ_STRAY_FILE().to_string();
                                                 let mut data = json.load(f);
-                                                return Some(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { data } else { serde_json::Value::Object(vec![].into_iter().collect()) });
+                                                return Some(if (data.is_object()) {
+                                                    data
+                                                } else {
+                                                    serde_json::Value::Object(
+                                                        vec![].into_iter().collect(),
+                                                    )
+                                                });
                                                 None
                                             }),
                                         );
@@ -4425,10 +4439,10 @@ pub fn _miq_read_file() -> Value {
                                                         .unwrap_or_default(),
                                                     format!(
                                                         ".broken-{}",
-                                                        (std::time::SystemTime::now()
+                                                        ((std::time::SystemTime::now()
                                                             .duration_since(std::time::UNIX_EPOCH)
                                                             .unwrap()
-                                                            .as_secs_f64()
+                                                            .as_secs_f64())
                                                             as i64)
                                                     )
                                                 )),

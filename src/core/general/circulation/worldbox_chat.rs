@@ -1697,9 +1697,9 @@ pub const POLL_SECONDS: f64 = 15.0;
 
 pub const MAX_BATCH: i64 = 20;
 
-pub fn __data_ENTRY_MAX_AGE_SECONDS() -> &'static i64 {
+pub fn __data_ENTRY_MAX_AGE_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 24 * 60 * 60)
+    *DATA.get_or_init(|| 24 * 60 * 60)
 }
 
 pub const CLAIM_STALE_SECONDS: f64 = 90.0;
@@ -1721,11 +1721,11 @@ pub fn _now_seconds() -> f64 {
 }
 
 pub fn _now_ms() -> i64 {
-    (std::time::SystemTime::now()
+    ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        * 1000.0 as i64)
+        * 1000.0) as i64)
 }
 
 pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {

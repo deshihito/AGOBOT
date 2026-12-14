@@ -2072,7 +2072,7 @@ impl Game2048 {
             return;
         }
         let (mut r, mut c) = self.rng.choice(&empty);
-        self.board[r as usize][c] =
+        self.board[(r) as usize][c] =
             serde_json::to_value(&(if self.rng.random() < 0.1 { 4 } else { 2 })).unwrap();
     }
     pub fn max_tile(&mut self) -> i64 {
@@ -2157,7 +2157,7 @@ impl Game2048 {
                 .filter_map(|__comp_item| {
                     let (r, c) = __comp_item.clone();
                     Some(
-                        (self.board[r as usize])
+                        (self.board[(r) as usize])
                             .get((c) as usize)
                             .unwrap_or_else(|| {
                                 __xlate_raise("IndexError", "list index out of range".to_string())
@@ -2206,7 +2206,7 @@ impl Game2048 {
             for c in 0..SIZE {
                 if __xlate_value_compare(
                     "==",
-                    &(self.board[r as usize])
+                    &(self.board[(r) as usize])
                         .get((c) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
@@ -2219,13 +2219,13 @@ impl Game2048 {
                 if c + 1 < SIZE
                     && __xlate_value_compare(
                         "==",
-                        &(self.board[r as usize])
+                        &(self.board[(r) as usize])
                             .get((c) as usize)
                             .unwrap_or_else(|| {
                                 __xlate_raise("IndexError", "list index out of range".to_string())
                             })
                             .clone(),
-                        &(self.board[r as usize])
+                        &(self.board[(r) as usize])
                             .get((c + 1) as usize)
                             .unwrap_or_else(|| {
                                 __xlate_raise("IndexError", "list index out of range".to_string())
@@ -2238,13 +2238,13 @@ impl Game2048 {
                 if r + 1 < SIZE
                     && __xlate_value_compare(
                         "==",
-                        &(self.board[r as usize])
+                        &(self.board[(r) as usize])
                             .get((c) as usize)
                             .unwrap_or_else(|| {
                                 __xlate_raise("IndexError", "list index out of range".to_string())
                             })
                             .clone(),
-                        &(self.board[r + 1 as usize])
+                        &(self.board[(r + 1) as usize])
                             .get((c) as usize)
                             .unwrap_or_else(|| {
                                 __xlate_raise("IndexError", "list index out of range".to_string())

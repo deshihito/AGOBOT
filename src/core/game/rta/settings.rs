@@ -182,7 +182,7 @@ impl SettingsMixin {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && ((entry).len() as i64) == 2
         {
-            return entry[0 as usize];
+            return entry[(0) as usize];
         }
         entry
     }

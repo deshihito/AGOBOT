@@ -955,10 +955,14 @@ impl RuinsGame {
         if kind == "treasure" {
             let (mut share, mut rest) = __xlate_divmod_i64(value, ((self.in_ruin).len() as i64));
             for uid in self.in_ruin.iter().cloned() {
-                self.carrying
-                    .get(&uid)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
-                    .clone() += share;
+                {
+                    let __v = share;
+                    let __slot = self
+                        .carrying
+                        .get_mut(&uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
             }
             // UNIMPLEMENTED: augmented assignment to dynamically typed field `path_gems` is unsupported (core/game/ruins/ruins.py:91:12)
             self.last_event = Some(serde_json::Value::Object(
@@ -1125,10 +1129,14 @@ impl RuinsGame {
                 } else {
                     gained_artifacts = vec![];
                 }
-                self.banked
-                    .get(&uid)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
-                    .clone() += total;
+                {
+                    let __v = total;
+                    let __slot = self
+                        .banked
+                        .get_mut(&uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
                 gained.insert(uid, total);
                 if !(gained_artifacts).is_empty() {
                     gained.insert(format!("artifact:{}", uid), gained_artifacts);

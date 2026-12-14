@@ -7594,6 +7594,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8326,19 +8339,19 @@ pub const SQUARE_SIZE: i64 = 68;
 
 pub const MARGIN: i64 = 140;
 
-pub fn __data_BOARD_SIZE() -> &'static i64 {
+pub fn __data_BOARD_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 9 * SQUARE_SIZE)
+    *DATA.get_or_init(|| 9 * SQUARE_SIZE)
 }
 
-pub fn __data_IMG_W() -> &'static i64 {
+pub fn __data_IMG_W() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __data_BOARD_SIZE() + 2 * MARGIN)
+    *DATA.get_or_init(|| __data_BOARD_SIZE() + 2 * MARGIN)
 }
 
-pub fn __data_IMG_H() -> &'static i64 {
+pub fn __data_IMG_H() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __data_BOARD_SIZE() + 2 * MARGIN)
+    *DATA.get_or_init(|| __data_BOARD_SIZE() + 2 * MARGIN)
 }
 
 pub const PAGE_NEXT_VALUE: &str = "__next_page__";
@@ -8391,9 +8404,9 @@ pub fn _shogi_background() -> __XlateImage {
         let mut rng = __XlateRandom::new_seeded(20261106);
         // import math (mapped)
         for y in (0..__data_IMG_H()).step_by(3 as usize) {
-            let mut alpha = (5.0
+            let mut alpha = ((5.0
                 + 4.0 * (__truediv((y as f64), 29.0) as f64).sin()
-                + (rng.randint(0, 3) as f64) as i64);
+                + (rng.randint(0, 3) as f64)) as i64);
             (draw).line(
                 &vec![((0), (y)), ((__data_IMG_W()), (y))],
                 __XlatePilColor::Tuple(vec![(150), (108), (48), (alpha)]),
@@ -8478,10 +8491,10 @@ pub fn _draw_piece(text: String, red: bool) -> __XlateImage {
             (26, 18, 12, 255)
         };
         if ((text).chars().count() as i64) == 1 {
-            let mut font = _piece_font(((h as f64) * 0.52 as i64));
+            let mut font = _piece_font((((h as f64) * 0.52) as i64));
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         } else {
-            let mut font = _piece_font(((h as f64) * 0.34 as i64));
+            let mut font = _piece_font((((h as f64) * 0.34) as i64));
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         }
@@ -8644,14 +8657,14 @@ pub fn serialize_shogi_game(game: crate::core::game::shogi::shogi_engine::ShogiG
                 .map(|pt| {
                     (
                         pt.name(),
-                        (game
+                        ((game
                             .hands
                             .get(&color)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color)))
                             .clone()
                             .get(&pt)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pt)))
-                            .clone() as i64),
+                            .clone()) as i64),
                     )
                 })
                 .collect::<std::collections::HashMap<_, _>>(),
@@ -8874,7 +8887,7 @@ impl ShogiSession {
         __this.current_msg = None;
         __this.pending_notice = None;
         __this.mode = mode;
-        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, ((difficulty) as i64)));
         __this
     }
 }

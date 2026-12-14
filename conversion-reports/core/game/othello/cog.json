@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 359,
- "full": 316,
- "partial": 19,
+ "full": 311,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:13:0",

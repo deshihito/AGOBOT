@@ -2042,8 +2042,8 @@ pub fn normalize(text: String) -> String {
             }
         }),
     )
-    .replace(&" ", &"")
-    .replace(&"　", &"")
+    .replace(" ", "")
+    .replace("　", "")
     .trim()
     .to_string()
     .to_lowercase()
@@ -2240,34 +2240,28 @@ impl LieQuizSession {
                     serde_json::Value::Null
                 },
             ) {
-                gained
-                    .get(&voter)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", voter)))
-                    .clone() += POINTS_TRUTH;
+                {
+                    let __v = POINTS_TRUTH;
+                    let __slot = gained
+                        .get_mut(&voter)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
             } else {
-                gained
-                    .get(
-                        &(choice)
-                            .get("author")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author")))
-                            .clone(),
-                    )
-                    .unwrap_or_else(|| {
-                        __xlate_raise(
-                            "KeyError",
-                            format!(
-                                "{:?}",
-                                (choice)
-                                    .get("author")
-                                    .unwrap_or_else(|| __xlate_raise(
-                                        "KeyError",
-                                        format!("'{}'", "author")
-                                    ))
-                                    .clone()
-                            ),
+                {
+                    let __v = POINTS_FOOL;
+                    let __slot = gained
+                        .get_mut(
+                            &(choice)
+                                .get("author")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "author"))
+                                })
+                                .clone(),
                         )
-                    })
-                    .clone() += POINTS_FOOL;
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
                 (fooled_by)
                     .as_object_mut()
                     .unwrap()
@@ -2283,10 +2277,14 @@ impl LieQuizSession {
             }
         }
         for (uid, pts) in gained.iter() {
-            self.scores
-                .get(&uid)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
-                .clone() += pts;
+            {
+                let __v = pts;
+                let __slot = self
+                    .scores
+                    .get_mut(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                *__slot += __v;
+            }
         }
         serde_json::Value::Object(
             vec![

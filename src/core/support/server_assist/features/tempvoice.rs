@@ -4001,7 +4001,7 @@ pub async fn _put_entry(channel_id: i64, entry: &Value) {
             .unwrap();
     (_entry_store().set(
         key,
-        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        &(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)),
         true,
     ))
     .await;
@@ -4156,7 +4156,7 @@ pub fn _build_name(template: String, member: &Value) -> String {
             DEFAULT_TEMPLATE.to_string()
         }
     };
-    name = name.replace(&"{user}", &{
+    name = name.replace("{user}", {
         let __v = (member
             .get("display_name")
             .cloned()
@@ -4174,7 +4174,7 @@ pub fn _build_name(template: String, member: &Value) -> String {
                 .unwrap_or(serde_json::to_value(&("メンバー")).unwrap())
         }
     });
-    name = name.replace(&"{name}", &{
+    name = name.replace("{name}", {
         let __v = (member
             .get("display_name")
             .cloned()
@@ -4190,7 +4190,7 @@ pub fn _build_name(template: String, member: &Value) -> String {
         }
     });
     name = name.replace(
-        &"{id}",
+        "{id}",
         &format!(
             "{}",
             member
@@ -4455,7 +4455,16 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
 }
 
 pub async fn _delete_temp(guild: &Value, channel: &Value) {
-    let mut entry = __get(&(_entries_cache()).await, &format!("{}", channel.id));
+    let mut entry = __get(
+        &(_entries_cache()).await,
+        &format!(
+            "{}",
+            channel
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+        ),
+    );
     if __xlate_value_compare("is", &(entry).clone(), &{
         let _ = (());
         serde_json::Value::Null
@@ -4531,7 +4540,13 @@ pub async fn _delete_temp(guild: &Value, channel: &Value) {
             return;
         }
     }
-    (_pop_entry(channel.id)).await;
+    (_pop_entry(
+        channel
+            .get("id")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    ))
+    .await;
 }
 
 pub async fn _create_temp(
@@ -4541,7 +4556,11 @@ pub async fn _create_temp(
     join_channel: &Value,
     current: &Value,
 ) {
-    let mut existing = (_find_owned(guild.id, member.id)).await;
+    let mut existing = (_find_owned(
+        guild.get("id").cloned().unwrap_or(serde_json::Value::Null),
+        member.get("id").cloned().unwrap_or(serde_json::Value::Null),
+    ))
+    .await;
     if existing.is_some() {
         let mut channel = guild.get_channel(__get(&existing.clone().unwrap(), "channel_id"));
         if channel.is_some() {
@@ -4697,11 +4716,17 @@ pub async fn _create_temp(
                 ),
                 (
                     ("guild_id").to_string(),
-                    serde_json::to_value(&(guild.id)).unwrap(),
+                    serde_json::to_value(
+                        &(guild.get("id").cloned().unwrap_or(serde_json::Value::Null)),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("owner_id").to_string(),
-                    serde_json::to_value(&(member.id)).unwrap(),
+                    serde_json::to_value(
+                        &(member.get("id").cloned().unwrap_or(serde_json::Value::Null)),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("panel_id").to_string(),

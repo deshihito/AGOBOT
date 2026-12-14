@@ -2,9 +2,9 @@
  "source": "scripts/generate_l10n_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 123,
- "full": 99,
- "partial": 9,
+ "total": 128,
+ "full": 105,
+ "partial": 14,
  "unsupported": [
   {
    "src": "scripts/generate_l10n_catalog.py:4:0",
@@ -17,18 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `pathlib.Path` has no rule"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:6:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve` has no rule"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:11:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rglob` has no rule"
   },
   {
    "src": "scripts/generate_l10n_catalog.py:12:8",
@@ -71,30 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `relative_to` has no rule"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:30:0",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:30:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:31:0",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:31:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_text` has no rule"
   }
  ]
 }

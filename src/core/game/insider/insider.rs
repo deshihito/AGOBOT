@@ -2125,8 +2125,8 @@ pub fn normalize(text: String) -> String {
             }
         }),
     )
-    .replace(&" ", &"")
-    .replace(&"　", &"")
+    .replace(" ", "")
+    .replace("　", "")
     .trim()
     .to_string()
     .to_lowercase()

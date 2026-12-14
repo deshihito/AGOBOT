@@ -4,12 +4,6 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -129,6 +123,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2565,6 +2567,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -6002,10 +6017,21 @@ impl SharedEmbedFactoryTest {
     }
     pub fn test_no_local_we_definitions_remain(&mut self) {
         // import pathlib (mapped)
-        let mut root = pathlib
-            .Path(std::path::PathBuf::from(file!()))
-            .resolve()
-            .parents[1 as usize];
+        let mut root = __xlate_index(
+            &pathlib
+                .Path(std::path::PathBuf::from(file!()))
+                .canonicalize()
+                .unwrap_or_else(|_| {
+                    pathlib
+                        .Path(std::path::PathBuf::from(file!()))
+                        .to_path_buf()
+                })
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        );
         for rel in {
             let __t = ((
                 "core/vc/music/common.py".to_string(),
@@ -6025,8 +6051,13 @@ impl SharedEmbedFactoryTest {
             ]
             .into_iter()
         } {
-            let mut text = __truediv((root as f64), (rel as f64)).read_text();
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            let mut text = std::fs::read_to_string(&root.join(&rel)).unwrap();
+            __xlate_assert_not_in(
+                __XlatePyVal::Str(("def we(").to_string()),
+                __XlatePyVal::Str((text).to_string()),
+                self.__base.long_message,
+                Some(format!("{}", rel)),
+            );
         }
     }
 }
@@ -6212,7 +6243,27 @@ impl MessageShortcutGuardTest {
                 .iter()
                 .cloned()
         {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(
+                __xlate_py_subscript(
+                    __xlate_py_method(
+                        __XlatePyVal::Str((action_id).to_string()),
+                        "split",
+                        vec![
+                            __XlatePyVal::Str((":").to_string()),
+                            __XlatePyVal::Int((1) as i128),
+                        ],
+                    ),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                __XlatePyVal::Set(
+                    (values)
+                        .iter()
+                        .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
     }
 }

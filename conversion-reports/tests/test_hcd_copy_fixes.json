@@ -2,8 +2,8 @@
  "source": "tests/test_hcd_copy_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 233,
- "full": 196,
+ "total": 234,
+ "full": 199,
  "partial": 20,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.walk` has no rule"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:34:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `endswith` has no rule"
   },
   {
    "src": "tests/test_hcd_copy_fixes.py:37:27",
@@ -41,12 +35,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `relpath` has no rule"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_hcd_copy_fixes.py:70:8",

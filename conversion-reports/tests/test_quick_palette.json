@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 549,
- "full": 473,
- "partial": 56,
+ "full": 465,
+ "partial": 64,
  "unsupported": [
   {
    "src": "tests/test_quick_palette.py:59:28",

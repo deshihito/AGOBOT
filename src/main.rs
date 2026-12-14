@@ -659,6 +659,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // import collections (mapped)
 
+pub fn __data_db_api() -> &'static Option<APIClient> {
+    static DATA: std::sync::OnceLock<Option<APIClient>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| config.db_api)
+}
+
 pub const NOTIFY_CHANNEL_ID: i64 = 1513038883787505764;
 
 pub const GAME_RESTORE_COG_IDS: &[(&str, &str)] = &[
@@ -712,14 +717,13 @@ pub fn __global_logger() -> &'static std::sync::Mutex<__XlateLogger> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut db_api = config.db_api;
-        if db_api.is_none() {
+        if __data_db_api().is_none() {
             __xlate_raise(
                 "RuntimeError",
                 format!("{}", "BOT_API_BASE_URL と BOT_API_KEYを設定してください。"),
             );
         }
-        __data_bot().db_api = db_api;
+        __data_bot().db_api = __data_db_api().clone();
         __data_log_buffer().setFormatter(
             logging.Formatter("[%(levelname)s] %(asctime)s | %(message)s", "%H:%M:%S"),
         );

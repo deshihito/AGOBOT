@@ -2,9 +2,9 @@
  "source": "tests/test_commentgacha.py",
  "from": "python",
  "to": "rust",
- "total": 893,
- "full": 850,
- "partial": 15,
+ "total": 894,
+ "full": 852,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_commentgacha.py:17:0",
@@ -56,12 +56,6 @@
   },
   {
    "src": "tests/test_commentgacha.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha.py:120:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -128,12 +122,6 @@
   },
   {
    "src": "tests/test_commentgacha.py:298:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha.py:301:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

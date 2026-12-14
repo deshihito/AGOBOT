@@ -2274,14 +2274,14 @@ impl CodenamesGame {
             __xlate_raise("ValueError", format!("{}", "その単語は選べません"));
         }
         self.revealed[index as usize] = true;
-        let mut kind = self.key[index as usize];
+        let mut kind = self.key[(index) as usize];
         let mut event = serde_json::Value::Object(
             vec![
                 (
                     ("index").to_string(),
                     serde_json::to_value(&(index)).unwrap(),
                 ),
-                (("word").to_string(), (self.words[index as usize]).clone()),
+                (("word").to_string(), (self.words[(index) as usize]).clone()),
                 (("kind").to_string(), (kind).clone()),
                 (
                     ("turn_end").to_string(),

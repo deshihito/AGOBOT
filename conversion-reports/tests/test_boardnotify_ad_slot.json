@@ -2,9 +2,9 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 427,
- "full": 362,
- "partial": 41,
+ "total": 445,
+ "full": 378,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_boardnotify_ad_slot.py:31:0",
@@ -101,12 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:132:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `record` has unannotated parameter `cog`"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:144:8",

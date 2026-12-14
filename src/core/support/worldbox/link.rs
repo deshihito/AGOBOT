@@ -1686,7 +1686,7 @@ pub fn build_union_settings_record(
             ),
             (
                 ("updatedAt").to_string(),
-                serde_json::to_value(&(now_ms as i64)).unwrap(),
+                serde_json::to_value(&((now_ms) as i64)).unwrap(),
             ),
         ]
         .into_iter()
@@ -1765,7 +1765,7 @@ pub fn global_reuse_channel_id(
     .collect::<std::collections::HashSet<_>>();
     for channel_id in guild_channel_ids {
         if global_set.contains(&format!("{}", channel_id)) {
-            return Some((channel_id as i64));
+            return Some(((channel_id) as i64));
         }
     }
     {

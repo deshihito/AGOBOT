@@ -2538,7 +2538,7 @@ impl DeliverMixin {
             .get("text_channel")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text_channel")))
             .clone();
-        let mut elapsed = ((__xlate_value_binop(
+        let mut elapsed = (((__xlate_value_binop(
             "-",
             &serde_json::to_value(
                 &(std::time::SystemTime::now()
@@ -2553,7 +2553,7 @@ impl DeliverMixin {
                 .clone(),
         ))
         .as_f64()
-        .unwrap() as i64);
+        .unwrap()) as i64);
         let mut headline = self.STOP_REASONS.get(reason, self.STOP_REASONS["stop"]);
         {
             __xlate_install_exc_hook();
@@ -2624,10 +2624,10 @@ impl DeliverMixin {
         audio: HashMap<String, Vec<u8>>,
         limit: i64,
     ) -> (Vec<__XlateDiscordFile>, Vec<(String, i64)>) {
-        let mut stamp = (std::time::SystemTime::now()
+        let mut stamp = ((std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs_f64() as i64);
+            .as_secs_f64()) as i64);
         let mut files: Vec<__XlateDiscordFile> = Vec::<__XlateDiscordFile>::new();
         let mut skipped: Vec<(String, i64)> = Vec::<(String, i64)>::new();
         for label in {
@@ -2729,7 +2729,7 @@ impl DeliverMixin {
         stdout
     }
     pub fn format_time(seconds: i64) -> String {
-        let (mut m, mut s) = __xlate_divmod_i64((seconds as i64), 60);
+        let (mut m, mut s) = __xlate_divmod_i64(((seconds) as i64), 60);
         let (mut h, mut m) = __xlate_divmod_i64(m, 60);
         if (h != 0) {
             format!(

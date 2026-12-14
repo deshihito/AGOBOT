@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -3075,6 +3077,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -6830,19 +6845,19 @@ pub fn guild(gid: i64) -> __XlateNamespace {
 
 pub struct CogTest {
     pub __base: __XlateTestCase,
-    pub cog: Option<Value>,
+    pub cog: crate::core::support::globalchat::cog::GlobalChatCog,
 }
 impl CogTest {
     pub fn __xlate_placeholder() -> Self {
         Self {
             __base: __XlateTestCase::new(),
-            cog: None,
+            cog: crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder(),
         }
     }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            cog: None,
+            cog: crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder(),
         };
         __this
     }
@@ -7055,16 +7070,19 @@ impl CogTest {
             "get_channel".to_string(),
             serde_json::to_value(&(chans.get)).unwrap(),
         )]);
-        self.cog = Some(
-            serde_json::to_value(&(globalchat.GlobalChatCog.__new__(globalchat.GlobalChatCog)))
-                .unwrap(),
-        );
+        self.cog = crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder();
         self.cog.bot = bot.clone();
         self.cog.save_file = std::path::PathBuf::from(&tmp.name())
             .join(&"gc.json")
             .to_string_lossy()
             .into_owned();
-        self.cog.active_channels = std::collections::HashSet::from([11, 22, 33]);
+        self.cog.active_channels = {
+            let __src: HashSet<i64> = (std::collections::HashSet::from([11, 22, 33]));
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<HashSet<Value>>()
+        };
         self.cog.rate_limiter = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
     pub fn msg(&mut self, content: String, user_id: i64) -> __XlateNamespace {
@@ -7134,7 +7152,11 @@ impl CogTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        m.get_attr("author").send.assert_awaited_once();
+        m.get_attr("author")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
     }
     pub async fn test_source_guild_word_blocks_everywhere(&mut self) {
         (crate::core::support::globalchat::globalchat_moderation::save(
@@ -7164,7 +7186,11 @@ impl CogTest {
     }
     pub async fn test_dm_fail_falls_back_to_reply(&mut self) {
         let mut m = self.msg("死ね".to_string(), 7);
-        m.get_attr("author").send.side_effect = RuntimeError("closed");
+        m.get_attr("author")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .side_effect = RuntimeError("closed");
         (self.cog.on_message(m)).await;
         m.get_attr("add_reaction")
             .assert_awaited_with("<:failed:1490986584676368535>");
@@ -7219,7 +7245,13 @@ impl CogTest {
         );
         let mut notified = msgs
             .iter()
-            .map(|m| m.get_attr("author").send.await_count)
+            .map(|m| {
+                m.get_attr("author")
+                    .get("send")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .await_count
+            })
             .sum::<i64>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

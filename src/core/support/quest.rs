@@ -4707,9 +4707,9 @@ pub const QUEST_MAX_SEEN: i64 = 2000;
 
 pub const QUEST_MAX_SEND_PER_CYCLE: i64 = 5;
 
-pub fn __data_QUEST_MAX_BODY() -> &'static i64 {
+pub fn __data_QUEST_MAX_BODY() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 16 * 1024 * 1024)
+    *DATA.get_or_init(|| 16 * 1024 * 1024)
 }
 
 pub const QUEST_POLL_SECONDS: i64 = 900;
@@ -4748,7 +4748,7 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     .trim()
     .to_string()
     .to_lowercase()
-    .replace(&"_", &"-");
+    .replace("_", "-");
     if !((__data__QUEST_LANG_RE().fullmatch(&code))
         .as_ref()
         .is_some_and(|__x| true))
@@ -6192,7 +6192,7 @@ impl QuestNotifyMessage {
                 vec![{
                     let __ui_24 = Some("詳細を開く".to_string());
                     let __ui_25 = 5i64;
-                    let __ui_26 = Some(item.url);
+                    let __ui_26 = Some(item.url.clone());
                     __XlateButton::new(
                         __ui_25, __ui_24, false, None, __ui_26, None, None, None, None,
                     )

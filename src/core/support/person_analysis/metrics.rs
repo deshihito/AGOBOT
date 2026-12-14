@@ -1088,12 +1088,12 @@ fn __xlate_fmt_f64(__v: f64) -> String {
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
-struct __XlateDeque<T> {
+pub struct __XlateDeque<T> {
     items: std::collections::VecDeque<T>,
     maxlen: Option<i64>,
 }
 impl<T> __XlateDeque<T> {
-    fn new(maxlen: Option<i64>) -> Self {
+    pub fn new(maxlen: Option<i64>) -> Self {
         if let Some(__m) = maxlen {
             if __m < 0 {
                 __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
@@ -1104,14 +1104,14 @@ impl<T> __XlateDeque<T> {
             maxlen,
         }
     }
-    fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
+    pub fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
         let mut __d = Self::new(maxlen);
         for __x in __v {
             __d.append(__x);
         }
         __d
     }
-    fn append(&mut self, __x: T) {
+    pub fn append(&mut self, __x: T) {
         if self.maxlen == Some(0) {
             return;
         }
@@ -1122,7 +1122,7 @@ impl<T> __XlateDeque<T> {
             }
         }
     }
-    fn appendleft(&mut self, __x: T) {
+    pub fn appendleft(&mut self, __x: T) {
         if self.maxlen == Some(0) {
             return;
         }
@@ -1133,29 +1133,29 @@ impl<T> __XlateDeque<T> {
             }
         }
     }
-    fn extend(&mut self, __v: Vec<T>) {
+    pub fn extend(&mut self, __v: Vec<T>) {
         for __x in __v {
             self.append(__x);
         }
     }
-    fn extendleft(&mut self, __v: Vec<T>) {
+    pub fn extendleft(&mut self, __v: Vec<T>) {
         for __x in __v {
             self.appendleft(__x);
         }
     }
-    fn pop(&mut self) -> T {
+    pub fn pop(&mut self) -> T {
         match self.items.pop_back() {
             Some(__x) => __x,
             None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
         }
     }
-    fn popleft(&mut self) -> T {
+    pub fn popleft(&mut self) -> T {
         match self.items.pop_front() {
             Some(__x) => __x,
             None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
         }
     }
-    fn set(&mut self, __idx: i64, __x: T) {
+    pub fn set(&mut self, __idx: i64, __x: T) {
         let __len = self.items.len() as i64;
         let __i = if __idx < 0 { __len + __idx } else { __idx };
         if __i < 0 || __i >= __len {
@@ -1163,7 +1163,7 @@ impl<T> __XlateDeque<T> {
         }
         self.items[__i as usize] = __x;
     }
-    fn remove_at(&mut self, __idx: i64) {
+    pub fn remove_at(&mut self, __idx: i64) {
         let __len = self.items.len() as i64;
         let __i = if __idx < 0 { __len + __idx } else { __idx };
         if __i < 0 || __i >= __len {
@@ -1171,13 +1171,13 @@ impl<T> __XlateDeque<T> {
         }
         self.items.remove(__i as usize);
     }
-    fn clear(&mut self) {
+    pub fn clear(&mut self) {
         self.items.clear();
     }
-    fn reverse(&mut self) {
+    pub fn reverse(&mut self) {
         self.items.make_contiguous().reverse();
     }
-    fn rotate(&mut self, __n: i64) {
+    pub fn rotate(&mut self, __n: i64) {
         let __len = self.items.len() as i64;
         if __len <= 1 {
             return;
@@ -1185,24 +1185,24 @@ impl<T> __XlateDeque<T> {
         let __k = __n.rem_euclid(__len) as usize;
         self.items.rotate_right(__k);
     }
-    fn len(&self) -> i64 {
+    pub fn len(&self) -> i64 {
         self.items.len() as i64
     }
-    fn is_empty(&self) -> bool {
+    pub fn is_empty(&self) -> bool {
         self.items.is_empty()
     }
-    fn maxlen(&self) -> Option<i64> {
+    pub fn maxlen(&self) -> Option<i64> {
         self.maxlen
     }
 }
 impl<T: Clone> __XlateDeque<T> {
-    fn to_vec(&self) -> Vec<T> {
+    pub fn to_vec(&self) -> Vec<T> {
         self.items.iter().cloned().collect()
     }
-    fn copy(&self) -> Self {
+    pub fn copy(&self) -> Self {
         self.clone()
     }
-    fn get(&self, __idx: i64) -> T {
+    pub fn get(&self, __idx: i64) -> T {
         let __len = self.items.len() as i64;
         let __i = if __idx < 0 { __len + __idx } else { __idx };
         if __i < 0 || __i >= __len {
@@ -1212,13 +1212,13 @@ impl<T: Clone> __XlateDeque<T> {
     }
 }
 impl<T: PartialEq> __XlateDeque<T> {
-    fn contains(&self, __x: &T) -> bool {
+    pub fn contains(&self, __x: &T) -> bool {
         self.items.contains(__x)
     }
-    fn count(&self, __x: &T) -> i64 {
+    pub fn count(&self, __x: &T) -> i64 {
         self.items.iter().filter(|__y| *__y == __x).count() as i64
     }
-    fn remove(&mut self, __x: &T, __msg: String) {
+    pub fn remove(&mut self, __x: &T, __msg: String) {
         match self.items.iter().position(|__y| __y == __x) {
             Some(__i) => {
                 self.items.remove(__i);
@@ -1226,7 +1226,7 @@ impl<T: PartialEq> __XlateDeque<T> {
             None => __xlate_raise("ValueError", __msg),
         }
     }
-    fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
+    pub fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
         let __len = self.items.len() as i64;
         let mut __s = if __start < 0 {
             __len + __start
@@ -1655,7 +1655,7 @@ pub fn pagerank(
             .map(|v| ((*v), base + __truediv(damping * dangling, (n as f64))))
             .collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
-            let mut weight = out_weight[u as usize];
+            let mut weight = out_weight[(u) as usize];
             if weight == 0 {
                 continue;
             }
@@ -1673,9 +1673,13 @@ pub fn pagerank(
                 .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
                 .iter()
             {
-                new.get(&v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                    .clone() += share * w;
+                {
+                    let __v = share * w;
+                    let __slot = new
+                        .get_mut(&v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
             }
         }
         let mut delta = nodes
@@ -1794,13 +1798,16 @@ pub fn betweenness(
                         .clone()
                         + 1
                 {
-                    sigma
-                        .get(&w)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                        .clone() += sigma
-                        .get(&v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                        .clone();
+                    {
+                        let __v = sigma
+                            .get(&v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                            .clone();
+                        let __slot = sigma.get_mut(&w).unwrap_or_else(|| {
+                            __xlate_raise("KeyError", "key not found".to_string())
+                        });
+                        *__slot += __v;
+                    }
                     predecessors
                         .get(&w)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
@@ -1821,32 +1828,38 @@ pub fn betweenness(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                 .clone()
             {
-                delta
-                    .get(&v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                    .clone() += __truediv(
-                    (sigma
-                        .get(&v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                        .clone() as f64),
-                    (sigma
-                        .get(&w)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                        .clone() as f64),
-                ) * (1.0
-                    + delta
-                        .get(&w)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                        .clone());
+                {
+                    let __v = __truediv(
+                        (sigma
+                            .get(&v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
+                            .clone() as f64),
+                        (sigma
+                            .get(&w)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                            .clone() as f64),
+                    ) * (1.0
+                        + delta
+                            .get(&w)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                            .clone());
+                    let __slot = delta
+                        .get_mut(&v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
             }
             if w != s {
-                centrality
-                    .get(&w)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                    .clone() += delta
-                    .get(&w)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                    .clone();
+                {
+                    let __v = delta
+                        .get(&w)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
+                        .clone();
+                    let __slot = centrality
+                        .get_mut(&w)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
             }
         }
     }

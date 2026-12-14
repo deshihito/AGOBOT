@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 655,
- "full": 551,
- "partial": 73,
+ "full": 541,
+ "partial": 83,
  "unsupported": [
   {
    "src": "tests/test_server_assist_embed.py:44:4",

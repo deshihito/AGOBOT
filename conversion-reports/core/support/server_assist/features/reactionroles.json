@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 465,
- "full": 423,
- "partial": 23,
+ "full": 419,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/reactionroles.py:14:0",

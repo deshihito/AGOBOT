@@ -1478,14 +1478,14 @@ impl PlaybackMixin {
         limit = std::cmp::max(
             1,
             std::cmp::min(
-                ({
+                (({
                     let __v = (limit).clone();
                     if (__v != 0) {
                         __v
                     } else {
                         20
                     }
-                } as i64),
+                }) as i64),
                 100,
             ),
         );

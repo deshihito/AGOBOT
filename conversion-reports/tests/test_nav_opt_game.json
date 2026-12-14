@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 548,
- "full": 477,
- "partial": 33,
+ "full": 472,
+ "partial": 38,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_game.py:12:47",

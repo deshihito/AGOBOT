@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 362,
- "full": 323,
- "partial": 23,
+ "full": 322,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/game/seizon/cog.py:32:0",

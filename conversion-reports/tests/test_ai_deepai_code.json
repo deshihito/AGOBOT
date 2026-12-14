@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 825,
- "full": 746,
- "partial": 44,
+ "full": 744,
+ "partial": 46,
  "unsupported": [
   {
    "src": "tests/test_ai_deepai_code.py:9:0",

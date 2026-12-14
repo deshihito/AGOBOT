@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 3215,
- "full": 2986,
- "partial": 112,
+ "total": 3223,
+ "full": 2994,
+ "partial": 115,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:31:0",
@@ -341,24 +341,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:886:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:887:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_dir` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:888:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `glob` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:901:12",

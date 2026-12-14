@@ -2,8 +2,8 @@
  "source": "core/game/shogi/shogi_engine.py",
  "from": "python",
  "to": "rust",
- "total": 1416,
- "full": 1379,
+ "total": 1414,
+ "full": 1377,
  "partial": 34,
  "unsupported": [
   {

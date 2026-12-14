@@ -5081,6 +5081,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9134,7 +9147,7 @@ impl KoikoiImageIntegrationTest {
             .copied()
             .collect::<std::collections::HashSet<_>>()
             | {
-                let __v = (r#match.captured[111 as usize]);
+                let __v = (r#match.captured[(111) as usize]);
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9151,7 +9164,7 @@ impl KoikoiImageIntegrationTest {
             .cloned()
             .collect::<std::collections::HashSet<_>>()
             | {
-                let __v = (r#match.captured[222 as usize]);
+                let __v = (r#match.captured[(222) as usize]);
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9218,8 +9231,24 @@ impl KoikoiImageIntegrationTest {
         )
         .cloned()
         .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_binop(
+                "&",
+                __XlatePyVal::Set(
+                    (shown)
+                        .iter()
+                        .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
+                        .collect(),
+                ),
+                __XlatePyVal::Set(
+                    (hands)
+                        .iter()
+                        .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                        .collect(),
+                ),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -9264,28 +9293,28 @@ impl KoikoiImageIntegrationTest {
         {
             let __v =
                 match &(crate::core::game::koikoi::cog::public_board_file(r#match, _members())) {
-                    Some(__pyv_16) => {
-                        let __pyo_17 = (__pyv_16);
+                    Some(__pyv_24) => {
+                        let __pyo_25 = (__pyv_24);
                         __XlatePyVal::Object(
-                            format!("{:?}", __pyo_17),
+                            format!("{:?}", __pyo_25),
                             "File".to_string(),
                             vec![
                                 (
                                     "filename".to_string(),
-                                    __XlatePyVal::Str((__pyo_17.get_filename()).to_string()),
+                                    __XlatePyVal::Str((__pyo_25.get_filename()).to_string()),
                                 ),
                                 (
                                     "uri".to_string(),
-                                    __XlatePyVal::Str((__pyo_17.get_uri()).to_string()),
+                                    __XlatePyVal::Str((__pyo_25.get_uri()).to_string()),
                                 ),
                                 (
                                     "spoiler".to_string(),
-                                    __XlatePyVal::Bool((__pyo_17.get_spoiler())),
+                                    __XlatePyVal::Bool((__pyo_25.get_spoiler())),
                                 ),
                                 (
                                     "description".to_string(),
-                                    match &(__pyo_17.get_description()) {
-                                        Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                                    match &(__pyo_25.get_description()) {
+                                        Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
                                         None => __XlatePyVal::Null,
                                     },
                                 ),

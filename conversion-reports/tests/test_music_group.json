@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 189,
- "full": 151,
- "partial": 23,
+ "full": 145,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_music_group.py:22:0",

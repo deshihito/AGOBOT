@@ -4761,6 +4761,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8439,9 +8452,16 @@ impl AutoDeferDispatchTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(errors);
+            if !__v.is_empty() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "list is not empty".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub async fn test_fast_callback_is_not_deferred(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");

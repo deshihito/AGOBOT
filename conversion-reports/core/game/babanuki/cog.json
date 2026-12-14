@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 358,
- "full": 309,
- "partial": 21,
+ "full": 308,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:22:0",

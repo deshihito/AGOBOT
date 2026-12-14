@@ -3026,14 +3026,14 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const FAST_HTML_WAIT_TIMEOUT: f64 = 120.0;
 
-pub fn __data_FAST_HTML_TTL_SECONDS() -> &'static i64 {
+pub fn __data_FAST_HTML_TTL_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 60 * 60)
+    *DATA.get_or_init(|| 60 * 60)
 }
 
-pub fn __data_FAST_HTML_MAX_BYTES() -> &'static i64 {
+pub fn __data_FAST_HTML_MAX_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 5 * 1024 * 1024)
+    *DATA.get_or_init(|| 5 * 1024 * 1024)
 }
 
 pub const FAST_HTML_EXTS: (&str, &str) = (".html", ".htm");
@@ -3137,14 +3137,14 @@ pub fn create_fast_html_token(cdn_url: String, now: Option<f64>) -> Option<(Stri
     if key.is_none() {
         return { None };
     }
-    let mut issued = (if now.is_none() {
+    let mut issued = ((if now.is_none() {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_secs_f64()
     } else {
         now.unwrap()
-    } as i64);
+    }) as i64);
     let mut expires_at = issued + __data_FAST_HTML_TTL_SECONDS();
     let mut payload = serde_json::to_string(&serde_json::Value::Object(
         vec![

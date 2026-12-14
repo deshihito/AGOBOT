@@ -1699,11 +1699,11 @@ impl _Query {
         self
     }
     pub fn limit(&self, count: i64, _kwargs: HashMap<String, Value>) -> _Query {
-        self.payload["limit"] = serde_json::to_value(&(count as i64)).unwrap();
+        self.payload["limit"] = serde_json::to_value(&((count) as i64)).unwrap();
         self
     }
     pub fn range(&self, mut start: i64, mut end: i64, _kwargs: HashMap<String, Value>) -> _Query {
-        let (mut start, mut end) = ((start as i64), (end as i64));
+        let (mut start, mut end) = (((start) as i64), ((end) as i64));
         if start < 0 || end < start {
             __xlate_raise(
                 "ValueError",
@@ -1861,7 +1861,7 @@ pub fn create_client_from_env(mut env: Option<HashMap<String, String>>) -> Optio
     if !(base_url) || !(api_key) {
         return { None };
     }
-    let mut timeout = (env.get("BOT_API_TIMEOUT", "10") as f64);
+    let mut timeout = ((env.get("BOT_API_TIMEOUT", "10")) as f64);
     Some(APIClient::new(base_url, api_key, timeout))
 }
 

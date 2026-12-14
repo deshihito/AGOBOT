@@ -4964,7 +4964,7 @@ impl ShinkeiGame {
                     } else {
                         ""
                     },
-                    m.mention,
+                    m.get("mention").cloned().unwrap_or(serde_json::Value::Null),
                     __str_of(&__get_or(
                         &self.scores,
                         &uid,
@@ -5079,7 +5079,13 @@ impl JoinView {
             MAX_PLAYERS,
             format!(
                 "{} さんが募集中です。\n{}（ひとりでも遊べます）。",
-                if __truthy(&(host)) { host.mention } else { "" },
+                if __truthy(&(host)) {
+                    host.get("mention")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                } else {
+                    ""
+                },
                 recruit_join_prompt(RECRUIT_SECONDS)
             ),
             Some(((RECRUIT_SECONDS + 30) as f64)),
@@ -5184,7 +5190,9 @@ impl Shinkei {
                         "list index out of range".to_string()
                     ))
                     .clone()
-                    .mention,
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
                 TURN_SECONDS
             );
         } else {

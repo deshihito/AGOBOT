@@ -5811,6 +5811,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9216,7 +9229,7 @@ pub struct Base {
     pub wallet: FakeWallet,
     pub cogs: HashMap<String, FakeWallet>,
     pub bot: __XlateNamespace,
-    pub cog: Option<Value>,
+    pub cog: crate::core::game::giveaway::cog::GiveawayCog,
 }
 impl Base {
     pub fn __xlate_placeholder() -> Self {
@@ -9228,7 +9241,7 @@ impl Base {
             wallet: FakeWallet::__xlate_placeholder(),
             cogs: std::collections::HashMap::new(),
             bot: __XlateNamespace::new(Vec::new()),
-            cog: None,
+            cog: crate::core::game::giveaway::cog::GiveawayCog::__xlate_placeholder(),
         }
     }
     pub fn new() -> Self {
@@ -9240,7 +9253,7 @@ impl Base {
             wallet: FakeWallet::__xlate_placeholder(),
             cogs: std::collections::HashMap::new(),
             bot: __XlateNamespace::new(Vec::new()),
-            cog: None,
+            cog: crate::core::game::giveaway::cog::GiveawayCog::__xlate_placeholder(),
         };
         __this
     }
@@ -9367,7 +9380,7 @@ impl Base {
                 serde_json::to_value(&(self.cogs.get)).unwrap(),
             ),
         ]);
-        self.cog = Some(serde_json::to_value(&(self.new_cog())).unwrap());
+        self.cog = self.new_cog();
     }
     pub fn new_cog(&mut self) -> crate::core::game::giveaway::cog::GiveawayCog {
         let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(
@@ -9389,7 +9402,42 @@ impl Base {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)
+    pub async fn start(&mut self, mid: i64, kw: HashMap<String, Value>) -> Value {
+        let mut args = serde_json::Value::Object(
+            vec![
+                (
+                    "message_id".to_string(),
+                    serde_json::to_value(&(mid)).unwrap(),
+                ),
+                ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(50)).unwrap(),
+                ),
+                ("host_id".to_string(), serde_json::to_value(&(10)).unwrap()),
+                (
+                    "prize".to_string(),
+                    serde_json::to_value(&("ギフト券")).unwrap(),
+                ),
+                ("winners".to_string(), serde_json::to_value(&(1)).unwrap()),
+                ("minutes".to_string(), serde_json::to_value(&(10)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(kw)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (args)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+    }
 }
 
 pub struct EntryTest {
@@ -9982,7 +10030,12 @@ impl DrawTest {
         .await;
         (self.cog.toggle_entry(900, member(1, (), false))).await;
         (self.cog.finish(900)).await;
-        let mut message = winner.get_attr("send").await_args.args[0 as usize];
+        let mut message = winner
+            .get_attr("send")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

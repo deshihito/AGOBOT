@@ -2,9 +2,9 @@
  "source": "scripts/translate_l10n_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 92,
- "partial": 8,
+ "total": 108,
+ "full": 90,
+ "partial": 13,
  "unsupported": [
   {
    "src": "scripts/translate_l10n_catalog.py:3:0",
@@ -31,40 +31,10 @@
    "reason": "module function `pathlib.Path` has no rule"
   },
   {
-   "src": "scripts/translate_l10n_catalog.py:6:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve` has no rule"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:12:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:12:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
    "src": "scripts/translate_l10n_catalog.py:79:0",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:87:0",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:87:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_text` has no rule"
   }
  ]
 }

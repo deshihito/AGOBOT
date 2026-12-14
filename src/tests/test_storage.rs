@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2958,6 +2960,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -6410,7 +6425,10 @@ impl Base {
             (if (false) { 1.0 } else { 0.0 }),
         )
     }
-    // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
+    pub fn local(&mut self) -> Value {
+        let f = self.path.to_string();
+        return json.load(f);
+    }
 }
 
 pub struct RemoteTest {
@@ -6690,8 +6708,17 @@ impl RemoteTest {
             false,
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.local())),
+                __XlatePyVal::Str(("ns").to_string()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("k").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!(
@@ -6782,8 +6809,11 @@ impl RemoteTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("ns").to_string()),
+            __xlate_py_from_json(&(self.local())),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_load_does_not_revert_value_saved_during_read(&mut self) {
@@ -6822,8 +6852,17 @@ impl RemoteTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.local())),
+                __XlatePyVal::Str(("ns").to_string()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("k").to_string()),
+                __XlatePyVal::Str(("new").to_string()),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_unsent_value_survives_restart_and_beats_stale_remote(&mut self) {
@@ -6875,8 +6914,17 @@ impl RemoteTest {
             false,
             self.__base.long_message,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.local())),
+                __XlatePyVal::Str(("ns").to_string()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("k").to_string()),
+                __XlatePyVal::Bool((true)),
+            )]),
+            self.__base.long_message,
+            None,
         );
         db.error = {
             let _ = (());
@@ -6892,8 +6940,17 @@ impl RemoteTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.local())),
+                __XlatePyVal::Str(("ns").to_string()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("k").to_string()),
+                __XlatePyVal::Bool((true)),
+            )]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((restarted.has_pending())),
@@ -7058,8 +7115,17 @@ impl RemoteTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(self.local())),
+                __XlatePyVal::Str(("ns").to_string()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("k").to_string()),
+                __XlatePyVal::Str(("new").to_string()),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_set_load_delete_in_supabase_and_local_copy(&mut self) {
@@ -7132,8 +7198,29 @@ impl RemoteTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.local())),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("ns").to_string()),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("1").to_string()),
+                        __XlatePyVal::Dict(vec![(
+                            __XlatePyVal::Str(("a").to_string()),
+                            __XlatePyVal::Int((1) as i128),
+                        )]),
+                    ),
+                    (
+                        __XlatePyVal::Str(("2").to_string()),
+                        __XlatePyVal::List(vec![
+                            __XlatePyVal::Int((1) as i128),
+                            __XlatePyVal::Int((2) as i128),
+                        ]),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
         (store.delete("1".to_string(), true)).await;
         todo!(
@@ -7193,8 +7280,26 @@ impl RemoteTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.local())),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("a").to_string()),
+                    __XlatePyVal::Dict(vec![(
+                        __XlatePyVal::Str(("k").to_string()),
+                        __XlatePyVal::Int((1) as i128),
+                    )]),
+                ),
+                (
+                    __XlatePyVal::Str(("b").to_string()),
+                    __XlatePyVal::Dict(vec![(
+                        __XlatePyVal::Str(("k").to_string()),
+                        __XlatePyVal::Int((2) as i128),
+                    )]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_remote_is_source_of_truth_on_load(&mut self) {
@@ -7232,8 +7337,17 @@ impl RemoteTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.local())),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("ns").to_string()),
+                __XlatePyVal::Dict(vec![(
+                    __XlatePyVal::Str(("x").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                )]),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_pagination(&mut self) {
@@ -7309,7 +7423,10 @@ impl RemoteTest {
             (if (false) { 1.0 } else { 0.0 }),
         )
     }
-    // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
+    pub fn local(&mut self) -> Value {
+        let f = self.path.to_string();
+        return json.load(f);
+    }
 }
 
 pub struct FallbackTest {
@@ -7689,7 +7806,10 @@ impl FallbackTest {
             (if (false) { 1.0 } else { 0.0 }),
         )
     }
-    // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
+    pub fn local(&mut self) -> Value {
+        let f = self.path.to_string();
+        return json.load(f);
+    }
 }
 
 pub struct RemoteOnlyTest {
@@ -8279,7 +8399,10 @@ impl RemoteOnlyTest {
             (if (false) { 1.0 } else { 0.0 }),
         )
     }
-    // UNIMPLEMENTED: return type of `local` cannot be determined uniquely from its return statements (tests/test_storage.py:28:4)
+    pub fn local(&mut self) -> Value {
+        let f = self.path.to_string();
+        return json.load(f);
+    }
 }
 
 pub fn main() {

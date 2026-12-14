@@ -3896,7 +3896,7 @@ pub async fn _put_entry(message_id: i64, entry: &Value) {
             .unwrap();
     (_store().set(
         key,
-        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        &(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)),
         false,
     ))
     .await;
@@ -4367,9 +4367,15 @@ impl ApplicationModal {
                 __ui_27, __ui_28, None, None, None, __ui_30, None, __ui_29, None, None,
             )
         };
-        __this.clone().add_item(__this.name_input.into_item());
-        __this.clone().add_item(__this.reason_input.into_item());
-        __this.clone().add_item(__this.experience_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.name_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.reason_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.experience_input.clone().into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {

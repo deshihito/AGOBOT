@@ -4315,6 +4315,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9414,7 +9427,12 @@ impl DeepAICodeAsyncTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut embed = ctx.get_attr("reply").await_args.kwargs["embed"];
+        let mut embed = ctx
+            .get_attr("reply")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs["embed"];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9457,7 +9475,12 @@ impl DeepAICodeAsyncTest {
         ]);
         let mut error = crate::core::general::ai::ai_deepai_code::DeepAICodeModelNotAllowedError::new("モデル `claude-opus-5-5` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。");
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_ai_deepai_code.py:345:8)
-        let mut message = ctx.get_attr("reply").await_args.args[0 as usize];
+        let mut message = ctx
+            .get_attr("reply")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

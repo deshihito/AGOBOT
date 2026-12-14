@@ -2,8 +2,8 @@
  "source": "tests/test_story54.py",
  "from": "python",
  "to": "rust",
- "total": 364,
- "full": 337,
+ "total": 365,
+ "full": 338,
  "partial": 15,
  "unsupported": [
   {

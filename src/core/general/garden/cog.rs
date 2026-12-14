@@ -4778,10 +4778,10 @@ pub const GARDEN_COLOR: i64 = 3055195;
 pub const IMAGE_FILENAME: &str = "garden.png";
 
 pub fn _now() -> i64 {
-    (std::time::SystemTime::now()
+    ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
-        .as_secs_f64() as i64)
+        .as_secs_f64()) as i64)
 }
 
 pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {

@@ -2429,8 +2429,11 @@ pub async fn record_result(g: Connect4Game) -> String {
         let mut result = crate::core::game::hub::elo::record_draw_safely(
             g.guild_id,
             GAME_ID.to_string(),
-            red_p.id,
-            yellow_p.id,
+            red_p.get("id").cloned().unwrap_or(serde_json::Value::Null),
+            yellow_p
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
         );
         if (result).as_ref().is_some_and(|__x| __truthy(__x)) {
             return crate::core::game::hub::elo::format_draw_line(
@@ -2445,7 +2448,7 @@ pub async fn record_result(g: Connect4Game) -> String {
     let mut l = if win == RED { yellow_p } else { red_p };
     (crate::core::game::hub::party_ranking::shared().record_win(
         g.guild_id,
-        w.id,
+        w.get("id").cloned().unwrap_or(serde_json::Value::Null),
         GAME_ID.to_string(),
     ))
     .await;
@@ -2455,8 +2458,8 @@ pub async fn record_result(g: Connect4Game) -> String {
         crate::core::game::hub::elo::record_match_safely(
             g.guild_id,
             GAME_ID.to_string(),
-            w.id,
-            l.id,
+            w.get("id").cloned().unwrap_or(serde_json::Value::Null),
+            l.get("id").cloned().unwrap_or(serde_json::Value::Null),
         ),
     )
 }
@@ -2511,7 +2514,7 @@ impl Connect4Game {
         __this.acted_col = None;
         __this.phase = "recruit".to_string();
         __this.mode = mode;
-        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, ((difficulty) as i64)));
         __this.last_move = None;
         __this
     }

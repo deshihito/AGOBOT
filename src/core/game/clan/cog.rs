@@ -5252,7 +5252,13 @@ impl ClanCog {
                     if items_cog.is_none() {
                         __xlate_raise("RuntimeError", format!("{}", "items cog not loaded"));
                     }
-                    items_cog.clone().unwrap().store.add(uid, "treasure_box", 1);
+                    items_cog
+                        .clone()
+                        .unwrap()
+                        .get("store")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .add(uid, "treasure_box", 1);
                     None
                 }));
             match __try_res_33 {

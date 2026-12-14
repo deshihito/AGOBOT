@@ -4759,12 +4759,12 @@ pub fn _percentile(sorted_values: Vec<i64>, pct: f64) -> i64 {
                 - 1,
         ),
     );
-    (__xlate_index(&sorted_values, index as i64) as i64)
+    ((__xlate_index(&sorted_values, index as i64)) as i64)
 }
 
 pub fn compute_distribution(values: Vec<i64>) -> Value {
     let mut ordered = {
-        let mut __v = values.iter().cloned().map(|v| (v as i64)).clone();
+        let mut __v = values.iter().cloned().map(|v| ((v) as i64)).clone();
         let __rev = false;
         __v.sort_by(|__a, __b| {
             let __o = __a.cmp(__b);
@@ -4881,7 +4881,7 @@ pub fn suggest_constants(balance_dist: &Value, token_holders: i64) -> Value {
             serde_json::to_value(&(0)).unwrap()
         }
     });
-    serde_json::Value::Object(vec![(("pool_seed_ago_cap").to_string(), serde_json::to_value(&(std::cmp::min(1000000, __floordiv(total, 10)))).unwrap()), (("starter_coins_guide").to_string(), serde_json::to_value(&(1400 + 3000)).unwrap()), (("clan_create_cost_range").to_string(), serde_json::to_value(&((serde_json::to_value(&(((p90 as f64) * 0.2 as i64))).unwrap(), serde_json::to_value(&(((p90 as f64) * 0.3 as i64))).unwrap()))).unwrap()), (("token_holders").to_string(), serde_json::to_value(&((token_holders as i64))).unwrap()), (("note").to_string(), serde_json::to_value(&("ガチャ単発の確定には中央値ユーザーの日次獲得額の実測が別途必要（このツールでは残高分布のみを測る）。")).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("pool_seed_ago_cap").to_string(), serde_json::to_value(&(std::cmp::min(1000000, __floordiv(total, 10)))).unwrap()), (("starter_coins_guide").to_string(), serde_json::to_value(&(1400 + 3000)).unwrap()), (("clan_create_cost_range").to_string(), serde_json::to_value(&((serde_json::to_value(&((((p90 as f64) * 0.2) as i64))).unwrap(), serde_json::to_value(&((((p90 as f64) * 0.3) as i64))).unwrap()))).unwrap()), (("token_holders").to_string(), serde_json::to_value(&(((token_holders) as i64))).unwrap()), (("note").to_string(), serde_json::to_value(&("ガチャ単発の確定には中央値ユーザーの日次獲得額の実測が別途必要（このツールでは残高分布のみを測る）。")).unwrap())].into_iter().collect())
 }
 
 pub fn fetch_balances() -> Vec<i64> {
@@ -4897,7 +4897,7 @@ pub fn fetch_balances() -> Vec<i64> {
             .execute();
         let mut rows = response.data || !(vec![]).is_empty();
         for row in rows {
-            balances.push((row.get("balance") || (0 != 0) as i64));
+            balances.push(((row.get("balance") || (0 != 0)) as i64));
         }
         if ((rows).len() as i64) < PAGE_SIZE {
             return balances;
@@ -4979,7 +4979,7 @@ pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
             let (uid, amount) = __comp_item.clone();
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && amount > 0
             {
-                Some((format!("{}", uid), (amount as f64)))
+                Some((format!("{}", uid), ((amount) as f64)))
             } else {
                 None
             }

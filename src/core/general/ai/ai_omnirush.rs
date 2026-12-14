@@ -1549,7 +1549,9 @@ impl __XlateTempFile {
     }
 }
 
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -1580,7 +1582,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -1589,7 +1593,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -2424,7 +2430,7 @@ pub async fn chat(
             format!("{}", "選択されたOmniRushモデルは許可リストにありません。"),
         );
     }
-    prompt = prompt.replace(&"\0", &" ");
+    prompt = prompt.replace("\0", " ");
     if !(!(prompt.trim().to_string()).is_empty()) {
         __xlate_raise(
             "OmniRushError|RuntimeError|Exception",
@@ -2654,7 +2660,7 @@ pub fn main() {
                     .find(|(__k, _)| *__k == "name")
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "name")))
-                    .split(" · ", 1)[1 as usize],
+                    .split(" · ", 1)[(1) as usize],
             )
         })
         .collect::<std::collections::HashMap<_, _>>();

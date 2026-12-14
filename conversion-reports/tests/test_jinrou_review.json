@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_review.py",
  "from": "python",
  "to": "rust",
- "total": 12,
- "full": 8,
- "partial": 1,
+ "total": 23,
+ "full": 16,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_jinrou_review.py:8:0",
@@ -13,10 +13,16 @@
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot"
   },
   {
-   "src": "tests/test_jinrou_review.py:11:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `view_text` has unannotated parameter(s): view"
+   "src": "tests/test_jinrou_review.py:13:39",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method walk_children has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_review.py:14:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_jinrou_review.py:17:0",

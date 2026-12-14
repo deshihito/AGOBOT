@@ -5859,6 +5859,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9675,7 +9688,12 @@ impl DispatchDelegationTest {
             None,
         );
         general.get_attr("dispatch_general").assert_awaited_once();
-        let mut args = general.get_attr("dispatch_general").await_args.args;
+        let mut args = general
+            .get_attr("dispatch_general")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9712,7 +9730,12 @@ impl DispatchDelegationTest {
         ))
         .await;
         hub.get_attr("dispatch_voice_action").assert_awaited_once();
-        let mut kwargs = hub.get_attr("dispatch_voice_action").await_args.kwargs;
+        let mut kwargs = hub
+            .get_attr("dispatch_voice_action")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9800,13 +9823,17 @@ impl DispatchDelegationTest {
         .await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         let mut text = interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .await_args
-            .args[0 as usize];
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_missing_cog_raises_quick_error(&mut self) {
@@ -10000,7 +10027,9 @@ impl QuickCommandFlowTest {
         (self.run_quick(cog, interaction, "general:no_such_action".to_string())).await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         __xlate_assert_true(
             __xlate_py_method(
@@ -10042,11 +10071,15 @@ impl QuickCommandFlowTest {
         hub.get_attr("dispatch_voice_action").assert_not_awaited();
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         let mut kwargs = interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .await_args
             .kwargs;
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -10158,7 +10191,12 @@ impl QuickCommandFlowTest {
         let mut interaction = fake_interaction(42);
         (modal.on_submit(interaction)).await;
         hub.get_attr("dispatch_voice_action").assert_awaited_once();
-        let mut kwargs = hub.get_attr("dispatch_voice_action").await_args.kwargs;
+        let mut kwargs = hub
+            .get_attr("dispatch_voice_action")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

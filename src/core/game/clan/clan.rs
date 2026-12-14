@@ -2348,7 +2348,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn level_for(mut points: i64) -> i64 {
-    points = (points as i64);
+    points = ((points) as i64);
     let mut level = (__xlate_index(&__data_LEVEL_TABLE(), 0 as i64)).0;
     for (lv, required, _cap) in __data_LEVEL_TABLE() {
         if points >= required {
@@ -2541,7 +2541,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                             } > 0
                                         {
                                             serde_json::to_value(
-                                                &({
+                                                &(({
                                                     let __v = &(points);
                                                     if let Some(__b) = __v.as_bool() {
                                                         __b as i64
@@ -2550,7 +2550,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                             __v.as_u64().unwrap() as i64
                                                         })
                                                     }
-                                                }
+                                                })
                                                     as i64),
                                             )
                                             .unwrap()
@@ -2648,7 +2648,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                             }
                                         } > 0
                                     {
-                                        ({
+                                        (({
                                             let __v = &(total);
                                             if let Some(__b) = __v.as_bool() {
                                                 __b as i64
@@ -2656,7 +2656,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                 __v.as_i64()
                                                     .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                             }
-                                        } as i64)
+                                        }) as i64)
                                     } else {
                                         members
                                             .as_object()
@@ -2713,7 +2713,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                         } > 0
                                     {
                                         serde_json::to_value(
-                                            &({
+                                            &(({
                                                 let __v = &(announced);
                                                 if let Some(__b) = __v.as_bool() {
                                                     __b as i64
@@ -2722,7 +2722,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                         __v.as_u64().unwrap() as i64
                                                     })
                                                 }
-                                            } as i64),
+                                            })
+                                                as i64),
                                         )
                                         .unwrap()
                                     } else {
@@ -2925,7 +2926,7 @@ pub fn award_points(user_id: String, points: i64, activity: Option<String>) {
         let __try_res_1 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 if (points != 0) {
-                    shared_store().add_points(format!("{}", user_id), (points as i64), activity);
+                    shared_store().add_points(format!("{}", user_id), ((points) as i64), activity);
                 }
                 None
             }));

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 959,
- "full": 879,
- "partial": 47,
+ "full": 872,
+ "partial": 54,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/timed.py:11:0",

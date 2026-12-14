@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1414,
- "full": 1298,
- "partial": 39,
+ "total": 1419,
+ "full": 1296,
+ "partial": 49,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:28:0",
@@ -77,18 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/workshop/cog.py:174:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:189:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/workshop/cog.py:229:12",
@@ -269,12 +257,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `open_commission` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/general/workshop/cog.py:504:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/workshop/cog.py:522:26",

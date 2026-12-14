@@ -6458,6 +6458,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -10209,7 +10222,14 @@ impl HubDisplayTest {
             let mut fields = embed
                 .fields
                 .iter()
-                .map(|f| ((*f).name, (*f).value))
+                .map(|f| {
+                    (
+                        (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                        (*f).get("value")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null),
+                    )
+                })
                 .collect::<std::collections::HashMap<_, _>>();
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -10563,7 +10583,7 @@ impl CogPanelAsyncTest {
             },
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_game_preview.py:174:8)
-        let mut view = inter.response.sent[0 as usize].view;
+        let mut view = inter.response.sent[(0) as usize].view;
         __xlate_assert_in(
             match &(preview_notice_line("wirecut".to_string())) {
                 Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
@@ -10593,7 +10613,13 @@ impl CogPanelAsyncTest {
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(
-                (panel_text(__xlate_index(&channel.sent, 0 as i64).view)).to_string(),
+                (panel_text(
+                    __xlate_index(&channel.sent, 0 as i64)
+                        .get("view")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
+                ))
+                .to_string(),
             ),
             self.__base.long_message,
             None,
@@ -10617,7 +10643,13 @@ impl CogPanelAsyncTest {
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(
-                (panel_text(__xlate_index(&channel.sent, 0 as i64).view)).to_string(),
+                (panel_text(
+                    __xlate_index(&channel.sent, 0 as i64)
+                        .get("view")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
+                ))
+                .to_string(),
             ),
             self.__base.long_message,
             None,
@@ -10821,7 +10853,7 @@ impl StartNoticeTest {
             self.__base.long_message,
             None,
         );
-        let (mut content, mut kwargs) = inter.followup.calls[0 as usize];
+        let (mut content, mut kwargs) = inter.followup.calls[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

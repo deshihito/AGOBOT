@@ -2,27 +2,15 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 710,
- "full": 641,
- "partial": 47,
+ "total": 712,
+ "full": 647,
+ "partial": 49,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:33:0",
    "node": "Import",
    "rule": "py-import-typing",
    "reason": "import `typing` has runtime use (Protocol) and is not erased"
-  },
-  {
-   "src": "tools/economy_reset.py:69:4",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tools/economy_reset.py:70:4",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tools/economy_reset.py:101:0",
@@ -95,30 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `execute` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:161:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:161:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:241:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:241:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
   },
   {
    "src": "tools/economy_reset.py:299:8",

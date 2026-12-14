@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 790,
- "full": 738,
- "partial": 24,
+ "full": 729,
+ "partial": 33,
  "unsupported": [
   {
    "src": "core/game/koikoi/cog.py:19:0",

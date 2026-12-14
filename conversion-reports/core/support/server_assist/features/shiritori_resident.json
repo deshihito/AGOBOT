@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 661,
- "full": 626,
- "partial": 24,
+ "full": 625,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:15:0",

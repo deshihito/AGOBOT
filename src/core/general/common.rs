@@ -895,23 +895,23 @@ pub const VC_EXP_BASE: i64 = 50;
 
 pub const VC_EXP_RATIO: f64 = 1.25;
 
-pub fn __data_CHAT_EXP_INTERVAL() -> &'static i64 {
+pub fn __data_CHAT_EXP_INTERVAL() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 5 * 60)
+    *DATA.get_or_init(|| 5 * 60)
 }
 
-pub fn __data_VC_EXP_INTERVAL() -> &'static i64 {
+pub fn __data_VC_EXP_INTERVAL() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 5 * 60)
+    *DATA.get_or_init(|| 5 * 60)
 }
 
 pub const CHAT_EXP_PER_GRANT: i64 = 5;
 
 pub const VC_EXP_PER_GRANT: i64 = 5;
 
-pub fn __data_VC_MAX_GAP_SECONDS() -> &'static i64 {
+pub fn __data_VC_MAX_GAP_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 3 * 60)
+    *DATA.get_or_init(|| 3 * 60)
 }
 
 pub const HISTORY_FUTURE_TOLERANCE: i64 = 60;

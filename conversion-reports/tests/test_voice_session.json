@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1178,
- "full": 1007,
- "partial": 40,
+ "full": 1006,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_voice_session.py:47:0",

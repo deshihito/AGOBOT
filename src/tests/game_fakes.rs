@@ -4519,6 +4519,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -5322,7 +5335,7 @@ impl FakeMessage {
     }
     pub fn embed(&mut self) -> Option<Value> {
         if (self.embeds).as_ref().is_some_and(|__x| __truthy(__x)) {
-            Some(self.embeds[0 as usize])
+            Some(self.embeds[(0) as usize])
         } else {
             {
                 let _ = (());
@@ -5795,9 +5808,34 @@ impl FakeInteraction {
         };
         __this.user = Some(user);
         __this.channel = Some(channel);
-        __this.channel_id = Some(serde_json::to_value(&(channel.id)).unwrap());
-        __this.guild = Some(serde_json::to_value(&(channel.guild)).unwrap());
-        __this.guild_id = Some(serde_json::to_value(&(channel.guild.id)).unwrap());
+        __this.channel_id = Some(
+            serde_json::to_value(
+                &(channel
+                    .get("id")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
+            )
+            .unwrap(),
+        );
+        __this.guild = Some(
+            serde_json::to_value(
+                &(channel
+                    .get("guild")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
+            )
+            .unwrap(),
+        );
+        __this.guild_id = Some(
+            serde_json::to_value(
+                &(channel
+                    .get("guild")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .id),
+            )
+            .unwrap(),
+        );
         __this.message = Some(message);
         __this.client = Some(client);
         __this.response = FakeResponse::new(serde_json::to_value(&(__this)).unwrap());
@@ -5840,7 +5878,15 @@ impl FakeChatMessage {
         };
         __this.author = Some(author);
         __this.channel = Some(channel);
-        __this.guild = Some(serde_json::to_value(&(channel.guild)).unwrap());
+        __this.guild = Some(
+            serde_json::to_value(
+                &(channel
+                    .get("guild")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
+            )
+            .unwrap(),
+        );
         __this.content = content;
         __this.mentions = Some(
             serde_json::to_value(

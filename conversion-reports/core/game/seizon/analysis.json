@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 399,
- "full": 367,
- "partial": 15,
+ "full": 366,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/game/seizon/analysis.py:45:8",

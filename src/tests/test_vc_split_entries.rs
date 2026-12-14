@@ -2629,6 +2629,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6080,8 +6093,11 @@ impl GenreListTest {
             (),
             (),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((view.genre).to_string()),
+            __XlatePyVal::Str(("gvc_rooms").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6560,7 +6576,12 @@ impl DispatchTest {
         let mut submit_interaction = _FakeInteraction::new(1, 10);
         (modal.on_submit(submit_interaction)).await;
         music.get_attr("_search_impl").assert_awaited_once();
-        let mut args = music.get_attr("_search_impl").await_args.args;
+        let mut args = music
+            .get_attr("_search_impl")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6586,7 +6607,9 @@ impl DispatchTest {
             .assert_awaited_once();
         let mut args = global_cog
             .get_attr("_text_chat_toggle_impl")
-            .await_args
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6753,7 +6776,9 @@ impl ImplLandingTest {
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
             .clone()
-            .panel;
+            .get("panel")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __xlate_py_subscript(
@@ -6805,7 +6830,9 @@ impl ImplLandingTest {
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
             .clone()
-            .panel;
+            .get("panel")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __xlate_py_builtin(
@@ -6862,7 +6889,7 @@ impl ImplLandingTest {
             self.__base.long_message,
             None,
         );
-        let mut view = responder.sent[0 as usize]["view"];
+        let mut view = responder.sent[(0) as usize]["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6995,7 +7022,7 @@ impl MusicPanelSpatialButtonTest {
     pub fn test_layout_last_row_has_autoplay_and_spatial_buttons(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayToggleButton, SpatialPanelButton, build_music_panel_layout (tests/test_vc_split_entries.py:281:8)
         let mut layout = build_music_panel_layout(self._fake_cog(), 1, "panel text", ());
-        let mut last_row = layout.children[0 as usize].children[-1 as usize];
+        let mut last_row = layout.children[(0) as usize].children[(-1) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");

@@ -1659,7 +1659,7 @@ pub fn find_product(section: Option<Value>, role_id: i64) -> Option<Value> {
                 .get("role_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id")))
                 .clone(),
-            &serde_json::to_value(&(role_id as i64)).unwrap(),
+            &serde_json::to_value(&((role_id) as i64)).unwrap(),
         ) {
             return Some(product);
         }
@@ -1670,8 +1670,8 @@ pub fn find_product(section: Option<Value>, role_id: i64) -> Option<Value> {
 }
 
 pub fn with_product(section: Option<Value>, role_id: i64, mut price: i64, mut days: i64) -> Value {
-    price = (price as i64);
-    days = (days as i64);
+    price = ((price) as i64);
+    days = ((days) as i64);
     if price < MIN_PRICE {
         __xlate_raise(
             "RoleShopError|Exception|Exception",
@@ -1728,7 +1728,7 @@ pub fn with_product(section: Option<Value>, role_id: i64, mut price: i64, mut da
         }),
     )
     .unwrap_or(serde_json::Value::Null);
-    items[format!("{}", (role_id as i64))] = serde_json::to_value(
+    items[format!("{}", ((role_id) as i64))] = serde_json::to_value(
         &(serde_json::Value::Object(
             vec![
                 (
@@ -1775,7 +1775,7 @@ pub fn without_product(section: Option<Value>, role_id: i64) -> Value {
     (items)
         .as_object_mut()
         .unwrap()
-        .shift_remove(&format!("{}", (role_id as i64)))
+        .shift_remove(&format!("{}", ((role_id) as i64)))
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     serde_json::Value::Object(
         vec![(("items").to_string(), (items).clone())]

@@ -1721,9 +1721,9 @@ pub const MAX_CHANNELS: i64 = 100;
 
 pub const BOARD_LIMIT: i64 = 50;
 
-pub fn __data_BOARD_TTL_MS() -> &'static i64 {
+pub fn __data_BOARD_TTL_MS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 24 * 60 * 60 * 1000)
+    *DATA.get_or_init(|| 24 * 60 * 60 * 1000)
 }
 
 pub const TEXT_MAX: i64 = 120;
@@ -1764,11 +1764,11 @@ pub fn __data__CONTROL_RE() -> &'static __XlatePattern {
 }
 
 pub fn _now_ms() -> i64 {
-    (std::time::SystemTime::now()
+    ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        * 1000.0 as i64)
+        * 1000.0) as i64)
 }
 
 pub fn _as_obj(raw: &Value) -> Value {
@@ -2103,8 +2103,8 @@ pub fn sanitize_relay_text(text: String) -> String {
         cleaned = pattern.sub(&"", &cleaned);
     }
     cleaned = cleaned
-        .replace(&"@everyone", &"everyone")
-        .replace(&"@here", &"here");
+        .replace("@everyone", "everyone")
+        .replace("@here", "here");
     cleaned = __data__CONTROL_RE().sub(&" ", &cleaned);
     cleaned = __XlatePattern::new(&"\\s+")
         .sub(&" ", &cleaned)

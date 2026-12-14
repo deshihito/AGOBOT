@@ -2207,7 +2207,7 @@ impl YotsubaGame {
             return { None };
         }
         Some(
-            (self.solve_order[self.solve_index as usize])
+            (self.solve_order[(self.solve_index) as usize])
                 .as_i64()
                 .unwrap(),
         )
@@ -2267,7 +2267,7 @@ impl YotsubaGame {
                 ),
                 (
                     ("card_owner").to_string(),
-                    ((self.pool[card_index as usize])
+                    ((self.pool[(card_index) as usize])
                         .get((0) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
@@ -2294,7 +2294,7 @@ impl YotsubaGame {
             .get(&owner.unwrap())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner.unwrap())))
             .clone();
-        let (mut card_owner, mut card_words) = self.pool[card_index as usize];
+        let (mut card_owner, mut card_words) = self.pool[(card_index) as usize];
         if __xlate_value_compare(
             "!=",
             &card_owner,
@@ -2308,7 +2308,7 @@ impl YotsubaGame {
             .iter()
             .filter(|i| {
                 placed[(**i) as usize]
-                    == (self.boards[owner as usize])
+                    == (self.boards[(owner) as usize])
                         .get((**i) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())

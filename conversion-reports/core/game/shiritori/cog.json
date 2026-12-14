@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 550,
- "full": 494,
- "partial": 27,
+ "full": 493,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:26:0",

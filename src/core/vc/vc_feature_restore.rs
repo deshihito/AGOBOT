@@ -365,7 +365,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub const SECTION: &str = "vc_features";
 
 pub fn _key(guild_id: i64, feature: String) -> String {
-    format!("{}:{}", (guild_id as i64), feature)
+    format!("{}:{}", ((guild_id) as i64), feature)
 }
 
 pub fn save_feature(feature: String, guild_id: i64, entry: &Value) {
@@ -380,9 +380,15 @@ pub fn save_feature(feature: String, guild_id: i64, entry: &Value) {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut store = crate::core::vc::voice_restore::get_store();
                 let mut payload = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
-                // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:44:8)
-                // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:45:8)
-                store.set_entry(SECTION.to_string(), _key(guild_id, feature), payload);
+                payload["feature"] = serde_json::to_value(&(feature)).unwrap();
+                payload["saved_at"] = serde_json::to_value(
+                    &(std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .unwrap()
+                        .as_secs_f64()),
+                )
+                .unwrap();
+                store.set_entry(SECTION.to_string(), _key(guild_id, feature), Some(payload));
                 store.__base.maybe_flush();
                 None
             }));

@@ -2567,6 +2567,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -3461,7 +3474,12 @@ impl TTSEmbedTest {
         let mut cog = _tts_cog();
         let mut ctx = _ctx({ None });
         (cog._start_impl(Responder::new(ctx), { None })).await;
-        let mut kwargs = ctx.get_attr("send").call_args.kwargs;
+        let mut kwargs = ctx
+            .get_attr("send")
+            .get("call_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -3492,7 +3510,12 @@ impl TTSEmbedTest {
         cog.read_channels = HashMap::from([(1, 55)]);
         let mut ctx = _ctx({ None });
         (cog._stop_impl(Responder::new(ctx))).await;
-        let mut kwargs = ctx.get_attr("send").call_args.kwargs;
+        let mut kwargs = ctx
+            .get_attr("send")
+            .get("call_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -3512,7 +3535,12 @@ impl TTSEmbedTest {
         };
         let mut ctx = _ctx({ None });
         (cog._say_impl(Responder::new(ctx), "こんにちは".to_string())).await;
-        let mut kwargs = ctx.get_attr("send").call_args.kwargs;
+        let mut kwargs = ctx
+            .get_attr("send")
+            .get("call_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );

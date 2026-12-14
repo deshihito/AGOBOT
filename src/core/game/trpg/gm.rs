@@ -2236,7 +2236,7 @@ pub fn build_resolve_messages(
             let mut __dict_12 = serde_json::Map::new();
             __dict_12.insert(
                 ("user_id").to_string(),
-                serde_json::to_value(&(uid as i64)).unwrap(),
+                serde_json::to_value(&((uid) as i64)).unwrap(),
             );
             __dict_12.insert(
                 ("name").to_string(),

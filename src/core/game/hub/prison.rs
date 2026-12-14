@@ -2291,11 +2291,11 @@ pub fn shared_store() -> PrisonStore {
 }
 
 pub fn format_remaining(mut seconds: f64) -> String {
-    seconds = (0.0).max((seconds as f64));
+    seconds = (0.0).max(((seconds) as f64));
     if seconds < 60.0 {
         return "1分未満".to_string();
     }
-    let mut minutes = (__truediv(seconds, 60.0).floor() as i64)
+    let mut minutes = ((__truediv(seconds, 60.0).floor()) as i64)
         + (if (__pymod_f64(seconds, 60.0) != 0.0) {
             1
         } else {

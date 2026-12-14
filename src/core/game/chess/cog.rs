@@ -2414,8 +2414,8 @@ pub async fn record_draw(g: ChessGame) -> String {
     let mut result = crate::core::game::hub::elo::record_draw_safely(
         g.guild_id,
         GAME_ID.to_string(),
-        white.id,
-        black.id,
+        white.get("id").cloned().unwrap_or(serde_json::Value::Null),
+        black.get("id").cloned().unwrap_or(serde_json::Value::Null),
     );
     if !((result).as_ref().is_some_and(|__x| __truthy(__x))) {
         return "".to_string();
@@ -2641,7 +2641,10 @@ pub fn turn_description(g: ChessGame) -> String {
     };
     let mut desc = format!(
         "{} さんの番（{}）。駒を選んでください。",
-        g.current_user().mention,
+        g.current_user()
+            .get("mention")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
         side_name
     );
     if in_check(g.board, g.turn) {
@@ -2715,7 +2718,7 @@ impl ChessGame {
         __this.selected = None;
         __this.current_msg = None;
         __this.mode = mode;
-        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, ((difficulty) as i64)));
         __this.castling = Some(
             serde_json::to_value(
                 &(std::collections::HashSet::from([

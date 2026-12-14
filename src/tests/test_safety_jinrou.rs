@@ -7119,6 +7119,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -11470,11 +11483,19 @@ impl NightActionGuardTest {
         let mut opts = game
             .alive_players
             .iter()
-            .filter(|p| (**p).id != actor_id)
+            .filter(|p| (**p).get("id").cloned().unwrap_or(serde_json::Value::Null) != actor_id)
             .map(|p| {
                 __XlateSelectOption::new(
-                    format!("{}", (*p).display_name),
-                    format!("{}", (*p).id),
+                    format!(
+                        "{}",
+                        (*p).get("display_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    ),
+                    format!(
+                        "{}",
+                        (*p).get("id").cloned().unwrap_or(serde_json::Value::Null)
+                    ),
                     None,
                     None,
                     false,

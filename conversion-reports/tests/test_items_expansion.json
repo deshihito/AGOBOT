@@ -2,8 +2,8 @@
  "source": "tests/test_items_expansion.py",
  "from": "python",
  "to": "rust",
- "total": 1870,
- "full": 1743,
+ "total": 1872,
+ "full": 1745,
  "partial": 105,
  "unsupported": [
   {

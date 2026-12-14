@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 510,
- "full": 477,
- "partial": 23,
+ "full": 465,
+ "partial": 35,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/serverlog.py:7:0",

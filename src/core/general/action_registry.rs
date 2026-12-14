@@ -2897,11 +2897,17 @@ pub fn build_support_actions(
     let mut assist_descriptions: Option<HashMap<String, String>> = { None };
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for choice in support_actions {
-        let mut value = choice.value;
-        let mut genre = genre_by_value.get(value, "");
+        let mut value = choice
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        let mut genre = genre_by_value
+            .get(&value)
+            .cloned()
+            .unwrap_or("".to_string());
         let (mut genre_label, mut genre_desc) = __get_or(
             &support_genres,
-            genre,
+            &genre,
             serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap(),
         );
         let mut kwargs: Value = serde_json::Value::Object(

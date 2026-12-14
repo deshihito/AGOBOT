@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 417,
- "full": 369,
- "partial": 22,
+ "full": 366,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/game/jinrou/ai_fill.py:93:0",

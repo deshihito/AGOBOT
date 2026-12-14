@@ -2086,11 +2086,11 @@ pub fn roll_abilities(rng: Option<__XlateRandom>) -> HashMap<String, i64> {
 }
 
 pub fn max_hp_for(abilities: HashMap<String, i64>) -> i64 {
-    __floordiv((abilities.get("体力").cloned().unwrap_or(50) as i64), 5) + 10
+    __floordiv(((abilities.get("体力").cloned().unwrap_or(50)) as i64), 5) + 10
 }
 
 pub fn dodge_for(abilities: HashMap<String, i64>) -> i64 {
-    __floordiv((abilities.get("敏捷").cloned().unwrap_or(50) as i64), 2)
+    __floordiv(((abilities.get("敏捷").cloned().unwrap_or(50)) as i64), 2)
 }
 
 pub fn skill_table_for_pack(pack: &Value) -> HashMap<String, (String, i64)> {
@@ -2336,7 +2336,7 @@ pub fn create_character(
         .collect(),
     );
     if __truthy(&(__get(&pack, "mental"))) {
-        character["max_mental"] = serde_json::to_value(&(rolled.get("精神", 50) as i64)).unwrap();
+        character["max_mental"] = serde_json::to_value(&((rolled.get("精神", 50)) as i64)).unwrap();
         character["mental"] = serde_json::to_value(
             &((character)
                 .get("max_mental")

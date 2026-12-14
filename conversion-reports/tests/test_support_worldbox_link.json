@@ -2,9 +2,9 @@
  "source": "tests/test_support_worldbox_link.py",
  "from": "python",
  "to": "rust",
- "total": 859,
- "full": 778,
- "partial": 61,
+ "total": 860,
+ "full": 777,
+ "partial": 64,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_link.py:22:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:35:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support_worldbox_link.py:45:8",

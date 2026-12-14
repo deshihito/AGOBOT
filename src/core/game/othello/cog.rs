@@ -2458,8 +2458,14 @@ pub async fn record_result(g: OthelloGame) -> String {
         let mut result = crate::core::game::hub::elo::record_draw_safely(
             g.guild_id,
             GAME_ID.to_string(),
-            black_p.id,
-            white_p.id,
+            black_p
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
+            white_p
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
         );
         if (result).as_ref().is_some_and(|__x| __truthy(__x)) {
             return crate::core::game::hub::elo::format_draw_line(
@@ -2474,15 +2480,15 @@ pub async fn record_result(g: OthelloGame) -> String {
     let mut loser = if black > white { white_p } else { black_p };
     (crate::core::game::hub::party_ranking::shared().record_win(
         g.guild_id,
-        winner.id,
+        winner.get("id").cloned().unwrap_or(serde_json::Value::Null),
         GAME_ID.to_string(),
     ))
     .await;
     let mut result = crate::core::game::hub::elo::record_match_safely(
         g.guild_id,
         GAME_ID.to_string(),
-        winner.id,
-        loser.id,
+        winner.get("id").cloned().unwrap_or(serde_json::Value::Null),
+        loser.get("id").cloned().unwrap_or(serde_json::Value::Null),
     );
     crate::core::game::hub::elo::format_match_line(winner, loser, result)
 }
@@ -2550,7 +2556,7 @@ impl OthelloGame {
         __this.acted = false;
         __this.phase = "recruit".to_string();
         __this.mode = mode;
-        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, ((difficulty) as i64)));
         __this
     }
     pub fn current_user(&mut self) -> Value {

@@ -2051,18 +2051,18 @@ impl __XlateTempFile {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateTimedelta {
-    total_us: i128,
+pub struct __XlateTimedelta {
+    pub total_us: i128,
 }
 impl __XlateTimedelta {
-    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+    pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
         Self {
             total_us: (days as i128) * 86_400_000_000
                 + (seconds as i128) * 1_000_000
                 + (microseconds as i128),
         }
     }
-    fn from_parts(
+    pub fn from_parts(
         days: i64,
         seconds: i64,
         microseconds: i64,
@@ -2081,7 +2081,7 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
-    fn from_parts_f64(
+    pub fn from_parts_f64(
         days: f64,
         seconds: f64,
         microseconds: f64,
@@ -2107,16 +2107,16 @@ impl __XlateTimedelta {
             total_us: total_us.round_ties_even() as i128,
         }
     }
-    fn total_seconds(&self) -> f64 {
+    pub fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
-    fn days(&self) -> i64 {
+    pub fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
     }
-    fn seconds(&self) -> i64 {
+    pub fn seconds(&self) -> i64 {
         (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
     }
-    fn microseconds(&self) -> i64 {
+    pub fn microseconds(&self) -> i64 {
         (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
@@ -2168,13 +2168,13 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDate {
-    year: i64,
-    month: i64,
-    day: i64,
+pub struct __XlateDate {
+    pub year: i64,
+    pub month: i64,
+    pub day: i64,
 }
 impl __XlateDate {
-    fn new(year: i64, month: i64, day: i64) -> Self {
+    pub fn new(year: i64, month: i64, day: i64) -> Self {
         if year < 1 || year > 9999 || month < 1 || month > 12 {
             __xlate_raise("ValueError", "date out of range".to_string());
         }
@@ -2196,13 +2196,13 @@ impl __XlateDate {
         }
         Self { year, month, day }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
-    fn to_ordinal(&self) -> i64 {
+    pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
         let yoe = y - era * 400;
@@ -2210,7 +2210,7 @@ impl __XlateDate {
         let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
         era * 146097 + doe - 305
     }
-    fn from_ordinal(ord: i64) -> Self {
+    pub fn from_ordinal(ord: i64) -> Self {
         if ord < 1 || ord > 3652059 {
             __xlate_raise("OverflowError", "date value out of range".to_string());
         }
@@ -2255,14 +2255,14 @@ impl std::fmt::Display for __XlateDate {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateTimezone {
-    offset_min: i64,
+pub struct __XlateTimezone {
+    pub offset_min: i64,
 }
 impl __XlateTimezone {
-    fn utc() -> Self {
+    pub fn utc() -> Self {
         Self { offset_min: 0 }
     }
-    fn from_timedelta(td: __XlateTimedelta) -> Self {
+    pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
             __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
@@ -2271,16 +2271,16 @@ impl __XlateTimezone {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDatetime {
-    date: __XlateDate,
-    hour: i64,
-    minute: i64,
-    second: i64,
-    microsecond: i64,
-    offset_min: Option<i64>,
+pub struct __XlateDatetime {
+    pub date: __XlateDate,
+    pub hour: i64,
+    pub minute: i64,
+    pub second: i64,
+    pub microsecond: i64,
+    pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    fn new(
+    pub fn new(
         year: i64,
         month: i64,
         day: i64,
@@ -2306,7 +2306,7 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         let base = format!(
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
             self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
@@ -2325,7 +2325,7 @@ impl __XlateDatetime {
             None => base,
         }
     }
-    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+    pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
         let time = match timespec {
             "hours" => format!("{:02}", self.hour),
 
@@ -2381,16 +2381,16 @@ impl __XlateDatetime {
         }
     }
 
-    fn date(&self) -> __XlateDate {
+    pub fn date(&self) -> __XlateDate {
         self.date
     }
-    fn timestamp(&self) -> f64 {
+    pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
         let off = self.offset_min.unwrap_or(0) * 60;
         (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
     }
-    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+    pub fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
         let off = tz.map(|t| t.offset_min).unwrap_or(0);
         let total = ts + (off * 60) as f64;
         let days = total.div_euclid(86400.0) as i64;
@@ -2409,14 +2409,14 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn now(tz: Option<__XlateTimezone>) -> Self {
+    pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs_f64())
             .unwrap_or(0.0);
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
-    fn fromisoformat(s: &str) -> Self {
+    pub fn fromisoformat(s: &str) -> Self {
         let bad =
             || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
@@ -2484,16 +2484,16 @@ impl __XlateDatetime {
             offset_min,
         }
     }
-    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+    pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
         let mut out = *self;
         out.offset_min = tz.map(|t| t.offset_min);
         out
     }
-    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+    pub fn astimezone(&self, tz: __XlateTimezone) -> Self {
         let ts = self.timestamp();
         Self::from_timestamp(ts, Some(tz))
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         let mut out = String::new();
         let mut chars = fmt.chars();
         while let Some(c) = chars.next() {
@@ -4890,6 +4890,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -8690,7 +8703,15 @@ impl MoneyPanelImageTest {
         let mut fields = embed
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value.replace("**", "")))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .replace("**", ""),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         let (mut hero, mut _banner, mut sections) =
             crate::core::general::money_panel::cog::status_panel_content(
@@ -8700,7 +8721,7 @@ impl MoneyPanelImageTest {
             );
         let mut rows = {
             let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
-            for __comp_item in sections.into_iter() {
+            for __comp_item in sections.iter() {
                 let (_t, rs) = __comp_item.clone();
                 for row in rs.into_iter() {
                     __out.insert(row.label, row);
@@ -8711,10 +8732,18 @@ impl MoneyPanelImageTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((hero.value).to_string()),
+            __XlatePyVal::Str(("12,345 AGO").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("総資産 13,664 AGO").to_string()),
+            __XlatePyVal::Str((hero.sub).to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8734,7 +8763,7 @@ impl MoneyPanelImageTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut effect_sections = sections
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (t, rs) = __comp_item.clone();
                 if t == "発動中の効果" {
@@ -8745,13 +8774,38 @@ impl MoneyPanelImageTest {
             })
             .collect::<Vec<_>>();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((effect_sections).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (effect_sections)
+                        .iter()
+                        .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(
+                __xlate_py_subscript(
+                    __xlate_py_subscript(
+                        __XlatePyVal::List(
+                            (effect_sections)
+                                .iter()
+                                .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
+                                .collect(),
+                        ),
+                        __XlatePyVal::Int((0) as i128),
+                    ),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                "label",
+            ),
+            __XlatePyVal::Str(("防犯チャーム").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_image_embed_has_only_image(&mut self) {
@@ -8760,7 +8814,7 @@ impl MoneyPanelImageTest {
             __XlatePyVal::List(
                 (embed.fields)
                     .iter()
-                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                    .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8770,7 +8824,7 @@ impl MoneyPanelImageTest {
         __xlate_assert_eq(
             __xlate_py_attr(
                 match &(embed.image) {
-                    Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
+                    Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
                     None => __XlatePyVal::Null,
                 },
                 "url",
@@ -8848,8 +8902,8 @@ impl ItemsImageTest {
         __errs
     }
     pub fn test_rows_match_legacy_embed_and_shop_lines(&mut self) {
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -8862,7 +8916,14 @@ impl ItemsImageTest {
         let mut fields = embed
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         let mut inv_rows = crate::core::general::items::cog::_inventory_rows(store, 1);
         todo!(
@@ -8876,18 +8937,18 @@ impl ItemsImageTest {
                 "len",
                 vec![__xlate_py_subscript(
                     {
-                        let __pyt_31 = (shop_lines).clone();
+                        let __pyt_39 = (shop_lines).clone();
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_31.0)
+                                (&__pyt_39.0)
                                     .iter()
-                                    .map(|__pyv_32| __XlatePyVal::Str((__pyv_32).to_string()))
+                                    .map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string()))
                                     .collect(),
                             ),
                             __XlatePyVal::List(
-                                (&__pyt_31.1)
+                                (&__pyt_39.1)
                                     .iter()
-                                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
+                                    .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
                                     .collect(),
                             ),
                         ])
@@ -8904,18 +8965,18 @@ impl ItemsImageTest {
                 "len",
                 vec![__xlate_py_subscript(
                     {
-                        let __pyt_43 = (shop_lines).clone();
+                        let __pyt_51 = (shop_lines).clone();
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_43.0)
+                                (&__pyt_51.0)
                                     .iter()
-                                    .map(|__pyv_44| __XlatePyVal::Str((__pyv_44).to_string()))
+                                    .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
                                     .collect(),
                             ),
                             __XlatePyVal::List(
-                                (&__pyt_43.1)
+                                (&__pyt_51.1)
                                     .iter()
-                                    .map(|__pyv_45| __XlatePyVal::Str((__pyv_45).to_string()))
+                                    .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
                                     .collect(),
                             ),
                         ])
@@ -8966,11 +9027,11 @@ impl ItemsImageTest {
             self.__base.long_message,
             None,
         );
-        __td_19.exit();
+        __td_27.exit();
     }
     pub fn test_empty_inventory_renders(&mut self) {
-        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_46.name();
+        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_54.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -8987,7 +9048,7 @@ impl ItemsImageTest {
             self.__base.long_message,
             None,
         );
-        __td_46.exit();
+        __td_54.exit();
     }
 }
 
@@ -9063,15 +9124,22 @@ impl WorkshopImageTest {
         (cog, workshop_store)
     }
     pub fn test_rows_match_legacy_embed(&mut self) {
-        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_47.name();
+        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_55.name();
         let (mut cog, mut store) = self._cog(tmp);
         store.add_machine("1".to_string(), "small".to_string(), { None });
         let mut embed = crate::core::general::workshop::cog::_workshop_embed(cog, 1, false);
         let mut fields = embed
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         let (mut _banner, mut sections) =
             crate::core::general::workshop::cog::workshop_panel_content(cog, 1);
@@ -9082,29 +9150,48 @@ impl WorkshopImageTest {
                 Some((t, rs))
             })
             .collect::<std::collections::HashMap<_, _>>();
-        let mut machine_rows = by_title["所有加工機"];
+        let mut machine_rows = by_title
+            .get("所有加工機")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所有加工機")))
+            .clone();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((machine_rows).len() as i64) as i128),
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(machine_rows))]),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        let mut legacy_line = fields["所有加工機"].split("\n")[0 as usize];
+        let mut legacy_line = fields["所有加工機"].split("\n")[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut tier_rows = by_title["加工機（購入）"];
+        let mut tier_rows = by_title
+            .get("加工機（購入）")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "加工機（購入）")))
+            .clone();
         let mut legacy_tiers = fields["加工機（購入）"].split("\n");
         __xlate_assert_eq(
-            __XlatePyVal::Int(((tier_rows).len() as i64) as i128),
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(tier_rows))]),
             __XlatePyVal::Int(((legacy_tiers).len() as i64) as i128),
             self.__base.long_message,
             None,
         );
-        for (row, line) in tier_rows
-            .into_iter()
-            .zip(legacy_tiers.into_iter())
-            .map(|(__a, __b)| (__a.clone(), __b.clone()))
-            .collect::<Vec<_>>()
+        for (row, line) in {
+            let __v = (tier_rows);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .zip(legacy_tiers.into_iter())
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
         {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
@@ -9123,11 +9210,11 @@ impl WorkshopImageTest {
             self.__base.long_message,
             None,
         );
-        __td_47.exit();
+        __td_55.exit();
     }
     pub fn test_no_machines_renders(&mut self) {
-        let __td_48 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_48.name();
+        let __td_56 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_56.name();
         let (mut cog, mut _store) = self._cog(tmp);
         let mut png = crate::core::general::workshop::cog::workshop_panel_png(cog, 7);
         __xlate_assert_true(
@@ -9139,7 +9226,7 @@ impl WorkshopImageTest {
             self.__base.long_message,
             None,
         );
-        __td_48.exit();
+        __td_56.exit();
     }
 }
 
@@ -9211,14 +9298,22 @@ impl LotteryImageTest {
         )
     }
     pub fn test_hero_and_rows_match_legacy_embed(&mut self) {
-        let __td_49 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_49.name();
+        let __td_57 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_57.name();
         let (mut cog, mut store) = self._cog(tmp);
         let mut embed = crate::core::general::circulation::cog::_lottery_embed(cog, 1, false);
         let mut fields = embed
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value.replace("**", "")))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .replace("**", ""),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         let (mut hero, mut sections) =
             crate::core::general::circulation::cog::lottery_panel_content(cog, 1);
@@ -9226,14 +9321,27 @@ impl LotteryImageTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_method(
+                __XlatePyVal::Str((hero.label).to_string()),
+                "startswith",
+                vec![__XlatePyVal::Str(("第").to_string())],
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("締切").to_string()),
+            __XlatePyVal::Str((hero.sub).to_string()),
+            self.__base.long_message,
+            None,
+        );
         let mut rows = {
             let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
-            for __comp_item in sections.into_iter() {
+            for __comp_item in sections.iter() {
                 let (_t, rs) = __comp_item.clone();
                 for r in rs.into_iter() {
                     __out.insert(r.label, r);
@@ -9254,11 +9362,11 @@ impl LotteryImageTest {
             self.__base.long_message,
             None,
         );
-        __td_49.exit();
+        __td_57.exit();
     }
     pub fn test_winners_rows_match_legacy_embed(&mut self) {
-        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_50.name();
+        let __td_58 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_58.name();
         let (mut cog, mut store) = self._cog(tmp);
         store.last_result = || {
             serde_json::Value::Object(
@@ -9298,24 +9406,44 @@ impl LotteryImageTest {
         let mut fields = embed
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value.replace("**", "")))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .replace("**", ""),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         let (mut _hero, mut sections) =
             crate::core::general::circulation::cog::lottery_panel_content(cog, 1);
         let mut result = sections
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (t, rs) = __comp_item.clone();
                 Some((t, rs))
             })
-            .collect::<std::collections::HashMap<_, _>>()["前回（第7回）の結果"];
-        let mut legacy_line = fields["前回（第7回）の結果"].split("\n")[0 as usize];
+            .collect::<std::collections::HashMap<_, _>>()
+            .get("前回（第7回）の結果")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "前回（第7回）の結果")))
+            .clone();
+        let mut legacy_line = fields["前回（第7回）の結果"].split("\n")[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(result)),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                "value",
+            ),
+            __XlatePyVal::Str(("5,000 AGO").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_50.exit();
+        __td_58.exit();
     }
 }
 
@@ -9438,7 +9566,14 @@ impl RoleShopImageTest {
         let mut fields = embed
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         let mut rows = crate::core::general::role_shop::cog::role_shop_rows(&(snapshot));
         todo!(
@@ -9454,7 +9589,7 @@ impl RoleShopImageTest {
         let mut png = crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot));
         {
             let __v = match &(png) {
-                Some(__pyv_54) => __XlatePyVal::Bytes((__pyv_54).clone()),
+                Some(__pyv_62) => __XlatePyVal::Bytes((__pyv_62).clone()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -9468,7 +9603,7 @@ impl RoleShopImageTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(png) {
-                    Some(__pyv_57) => __XlatePyVal::Bytes((__pyv_57).clone()),
+                    Some(__pyv_65) => __XlatePyVal::Bytes((__pyv_65).clone()),
                     None => __XlatePyVal::Null,
                 },
                 "startswith",
@@ -9496,7 +9631,7 @@ impl RoleShopImageTest {
         {
             let __v =
                 match &(crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot))) {
-                    Some(__pyv_59) => __XlatePyVal::Bytes((__pyv_59).clone()),
+                    Some(__pyv_67) => __XlatePyVal::Bytes((__pyv_67).clone()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9510,7 +9645,7 @@ impl RoleShopImageTest {
         let mut embed = crate::core::general::role_shop::cog::shop_embed(&(snapshot), true);
         __xlate_assert_eq(
             match &(embed.description) {
-                Some(__pyv_61) => __XlatePyVal::Str((__pyv_61).to_string()),
+                Some(__pyv_69) => __XlatePyVal::Str((__pyv_69).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("まだ商品が登録されていません。").to_string()),

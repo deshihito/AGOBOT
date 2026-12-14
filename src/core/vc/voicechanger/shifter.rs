@@ -560,7 +560,7 @@ impl AdaptiveWSOLAPitchShifter {
             32768.0,
         );
         let mut audio_stereo = audio.reshape(-1, CHANNELS);
-        let mut n_samples = audio_stereo.shape[0 as usize];
+        let mut n_samples = audio_stereo.shape[(0) as usize];
         if semitones == 0.0 {
             let mut resampled = audio_stereo;
         } else {
@@ -577,10 +577,10 @@ impl AdaptiveWSOLAPitchShifter {
                 (1.0 - idx_frac) * audio_stereo[idx_floor] + idx_frac * audio_stereo[idx_floor + 1];
         }
         if !(self.reset_tail) {
-            let mut out_len = resampled.shape[0 as usize];
+            let mut out_len = resampled.shape[(0) as usize];
             let mut fade_len = std::cmp::min(
                 std::cmp::min(self.win_size, out_len),
-                self.prev_tail.shape[0 as usize],
+                self.prev_tail.shape[(0) as usize],
             );
             if fade_len > 0 {
                 let mut fade_in = np.linspace(0, 1, fade_len)[(
@@ -593,13 +593,13 @@ impl AdaptiveWSOLAPitchShifter {
         } else {
             self.reset_tail = false;
         }
-        if resampled.shape[0 as usize] >= self.win_size {
+        if resampled.shape[(0) as usize] >= self.win_size {
             self.prev_tail = Some({
                 let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").copy());
                 serde_json::Value::Null
             });
         }
-        let mut out_len = resampled.shape[0 as usize];
+        let mut out_len = resampled.shape[(0) as usize];
         if out_len >= n_samples {
             let mut final_audio = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
         } else {

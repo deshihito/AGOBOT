@@ -2551,11 +2551,7 @@ pub fn routes() -> Vec<Route> {
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>()
     {
-        let mut name = raw_name
-            .trim()
-            .to_string()
-            .to_lowercase()
-            .replace(&"-", &"_");
+        let mut name = raw_name.trim().to_string().to_lowercase().replace("-", "_");
         if !((__XlatePattern::new(&"[a-z][a-z0-9_]*").fullmatch(&{
             let __v = (name).clone();
             if !(__v).is_empty() {
@@ -3075,11 +3071,7 @@ pub async fn chat_with_model(
     max_tokens: i64,
     mut reasoning_effort: Option<String>,
 ) -> Answer {
-    let mut name = provider
-        .trim()
-        .to_string()
-        .to_lowercase()
-        .replace(&"-", &"_");
+    let mut name = provider.trim().to_string().to_lowercase().replace("-", "_");
     let mut prefix = format!("AI_{}", name.to_uppercase());
     let mut key = {
         let __v = (std::env::var(&format!("{}_API_KEY", prefix))

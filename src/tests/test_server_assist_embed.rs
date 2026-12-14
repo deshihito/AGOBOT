@@ -1049,7 +1049,9 @@ impl __XlateTempFile {
     }
 }
 
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -1080,7 +1082,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -1089,7 +1093,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -5314,6 +5320,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9185,7 +9204,12 @@ impl EmbedBuilderTest {
             self.__base.long_message,
             None,
         );
-        interaction.get_attr("response").defer.assert_awaited_once();
+        interaction
+            .get_attr("response")
+            .get("defer")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
     }
     pub async fn test_invalid_color_is_rejected(&mut self) {
         (crate::core::support::server_assist::update_settings(
@@ -9246,7 +9270,9 @@ impl EmbedBuilderTest {
         (modal.on_submit(interaction)).await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         (guild.channel.send).assert_not_awaited();
     }
@@ -9408,7 +9434,9 @@ impl EmbedBuilderTest {
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction
             .get_attr("response")
-            .send_modal
+            .get("send_modal")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
     }
     pub async fn test_create_button_requires_enabled_state(&mut self) {
@@ -9460,11 +9488,15 @@ impl EmbedBuilderTest {
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         interaction
             .get_attr("response")
-            .send_modal
+            .get("send_modal")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_not_awaited();
     }
     pub async fn test_modal_rejects_non_manager(&mut self) {
@@ -9533,7 +9565,9 @@ impl EmbedBuilderTest {
         (modal.on_submit(interaction)).await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         (guild.channel.send).assert_not_awaited();
     }
@@ -9605,10 +9639,17 @@ impl EmbedBuilderTest {
         ]);
         (crate::core::support::server_assist::features::embedbuilder::handle_create(first)).await;
         (crate::core::support::server_assist::features::embedbuilder::handle_create(second)).await;
-        first.get_attr("response").send_modal.assert_awaited_once();
+        first
+            .get_attr("response")
+            .get("send_modal")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
         second
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
     }
     pub async fn test_embed_total_length_limit(&mut self) {
@@ -9673,7 +9714,9 @@ impl EmbedBuilderTest {
         (too_long.on_submit(rejected)).await;
         rejected
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         __xlate_assert_in(
             __XlatePyVal::Str(("6000").to_string()),
@@ -9774,7 +9817,9 @@ impl EmbedBuilderTest {
         (guild.channel.send).assert_awaited_once();
         second
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
     }
 }

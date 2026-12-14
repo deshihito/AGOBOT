@@ -2,9 +2,9 @@
  "source": "tests/test_general_money_unification.py",
  "from": "python",
  "to": "rust",
- "total": 544,
- "full": 464,
- "partial": 61,
+ "total": 564,
+ "full": 483,
+ "partial": 65,
  "unsupported": [
   {
    "src": "tests/test_general_money_unification.py:25:0",
@@ -61,25 +61,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_general_money_unification.py:110:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_general_money_unification.py:112:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_general_money_unification.py:132:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_general_money_unification.py:142:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

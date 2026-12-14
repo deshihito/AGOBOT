@@ -5272,7 +5272,13 @@ impl JoinView {
                     "{}{}",
                     format!(
                         "{} さんが募集中です。\n{}\n",
-                        if __truthy(&(host)) { host.mention } else { "" },
+                        if __truthy(&(host)) {
+                            host.get("mention")
+                                .cloned()
+                                .unwrap_or(serde_json::Value::Null)
+                        } else {
+                            ""
+                        },
                         recruit_join_prompt(RECRUIT_SECONDS)
                     ),
                     if (game.wager != 0) {

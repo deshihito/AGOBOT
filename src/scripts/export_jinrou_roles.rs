@@ -1459,7 +1459,7 @@ pub fn load_help_roles(path: &PathBuf) -> Vec<Value> {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && ((node.targets).len() as i64) == 1
         {
-            target = node.targets[0 as usize];
+            target = node.targets[(0) as usize];
         } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             target = node.target;
         }

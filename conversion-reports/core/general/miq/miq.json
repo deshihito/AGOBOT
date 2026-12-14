@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1807,
- "full": 1627,
- "partial": 94,
+ "total": 1809,
+ "full": 1630,
+ "partial": 95,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:9:0",
@@ -403,22 +403,10 @@
    "reason": "method `load` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:1005:23",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "core/general/miq/miq.py:1013:27",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `load` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:1014:31",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/miq/miq.py:1032:8",

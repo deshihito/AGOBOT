@@ -4,13 +4,6 @@
  "to": "rust",
  "total": 150,
  "full": 127,
- "partial": 22,
- "unsupported": [
-  {
-   "src": "core/support/data_paths.py:105:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  }
- ]
+ "partial": 23,
+ "unsupported": []
 }

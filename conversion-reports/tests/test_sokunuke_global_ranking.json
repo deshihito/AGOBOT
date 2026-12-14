@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 340,
- "full": 301,
- "partial": 27,
+ "full": 299,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_global_ranking.py:75:33",

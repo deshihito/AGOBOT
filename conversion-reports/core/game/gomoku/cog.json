@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 394,
- "full": 350,
- "partial": 22,
+ "full": 345,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/game/gomoku/cog.py:21:0",

@@ -8,6 +8,16 @@ use serde_json::Value;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2490,6 +2500,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -6537,12 +6560,32 @@ impl GenreDescriptionPolicyTest {
                 })
                 .collect::<Vec<_>>();
                 let mut hits = labels
-                    .into_iter()
-                    .filter(|label| label && description.contains(&label))
-                    .map(|label| label)
+                    .iter()
+                    .filter(|label| {
+                        __truthy(
+                            &({
+                                let __v = (**label).clone();
+                                if __truthy(&(__v)) {
+                                    serde_json::to_value(&(description.contains(&(**label))))
+                                        .unwrap()
+                                } else {
+                                    __v
+                                }
+                            }),
+                        )
+                    })
+                    .map(|label| (*label).clone())
                     .collect::<Vec<_>>();
                 __xlate_assert_cmp(
-                    __XlatePyVal::Int(((hits).len() as i64) as i128),
+                    __xlate_py_builtin(
+                        "len",
+                        vec![__XlatePyVal::List(
+                            (hits)
+                                .iter()
+                                .map(|__pyv_74| __xlate_py_from_json((__pyv_74)))
+                                .collect(),
+                        )],
+                    ),
                     __XlatePyVal::Int((2) as i128),
                     "less",
                     self.__base.long_message,

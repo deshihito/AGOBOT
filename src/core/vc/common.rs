@@ -1464,7 +1464,7 @@ pub const COGS: &[(&str, &str)] = &[
 ];
 
 pub fn format_elapsed(mut seconds: f64) -> String {
-    seconds = ((std::cmp::max(0, (seconds as i64))) as f64);
+    seconds = ((std::cmp::max(0, ((seconds) as i64))) as f64);
     let (mut hours, mut rest) = __xlate_divmod_i64(seconds, 3600);
     let (mut minutes, mut secs) = __xlate_divmod_i64(rest, 60);
     if (hours != 0) {

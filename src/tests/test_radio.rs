@@ -5147,6 +5147,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9244,30 +9257,62 @@ impl IdleExemptTest {
     pub async fn test_idle_timer_starts_without_exempt(&mut self) {
         let (mut manager, mut guild, mut session) = self.make_manager();
         manager._evaluate_idle(session);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = &(session.idle_task);
+            if __v.is_none() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         session.idle_task.cancel();
     }
     pub async fn test_idle_exempt_blocks_timer(&mut self) {
         let (mut manager, mut guild, mut session) = self.make_manager();
         session.idle_exempt = true;
         manager._evaluate_idle(session);
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(session.idle_task);
+            if __v.is_some() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "value is not None".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub async fn test_set_idle_exempt_cancels_timer(&mut self) {
         let (mut manager, mut guild, mut session) = self.make_manager();
         manager._evaluate_idle(session);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = &(session.idle_task);
+            if __v.is_none() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         manager.set_idle_exempt(guild.id, true);
         __xlate_assert_true(
             __XlatePyVal::Bool((session.idle_exempt)),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(session.idle_task);
+            if __v.is_some() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "value is not None".to_string(),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -9379,7 +9424,16 @@ impl RadioFlowTest {
             None,
         );
         let mut session = cog.manager.get(guild.id);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = &(session);
+            if __v.is_none() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9409,9 +9463,16 @@ impl RadioFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(cog.manager.get(guild.id));
+            if __v.is_some() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "value is not None".to_string(),
+                    None,
+                );
+            }
+        };
         __xlate_assert_false(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(radio_settings(guild.id))),
@@ -9499,7 +9560,7 @@ impl PanelViewTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -9510,7 +9571,7 @@ impl PanelViewTest {
                 __XlatePyVal::List(
                     (kinds)
                         .iter()
-                        .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
+                        .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
                         .collect(),
                 ),
                 "count",

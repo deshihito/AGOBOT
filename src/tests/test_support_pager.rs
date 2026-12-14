@@ -2568,6 +2568,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6028,18 +6041,42 @@ impl StaleGenreShortcutTest {
         )
     }
     pub fn test_automation_shortcut_moves_to_notices(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self
+                    ._view_for("automation".to_string(), "levelup_notify".to_string())
+                    .genre)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("notices").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rta_shortcut_moves_to_boardnotify(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self
+                    ._view_for("rta".to_string(), "sokunuke_settings".to_string())
+                    .genre)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("boardnotify").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_current_genre_shortcut_unchanged(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self
+                    ._view_for("automation".to_string(), "assist_welcome".to_string())
+                    .genre)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("automation").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -6192,7 +6229,7 @@ impl ShortcutManageDeleteTest {
             self.__base.long_message,
             None,
         );
-        let mut new_wrapper = interaction.response.edits[0 as usize]["view"];
+        let mut new_wrapper = interaction.response.edits[(0) as usize]["view"];
         let mut new_selects = walk(new_wrapper)
             .iter()
             .filter(|item| {

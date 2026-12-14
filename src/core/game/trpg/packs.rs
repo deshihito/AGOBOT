@@ -158,9 +158,9 @@ pub fn get_pack(pack_id: String) -> Value {
             (__v).clone()
         } else {
             (__data_PACKS())
-                .get(PACK_ORDER[0 as usize])
+                .get(PACK_ORDER[(0) as usize])
                 .unwrap_or_else(|| {
-                    __xlate_raise("KeyError", format!("'{}'", PACK_ORDER[0 as usize]))
+                    __xlate_raise("KeyError", format!("'{}'", PACK_ORDER[(0) as usize]))
                 })
                 .clone()
         }

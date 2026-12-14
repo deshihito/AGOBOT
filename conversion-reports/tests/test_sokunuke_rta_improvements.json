@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1397,
- "full": 1193,
- "partial": 124,
+ "full": 1186,
+ "partial": 131,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:29:0",

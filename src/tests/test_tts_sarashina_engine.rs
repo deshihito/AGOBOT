@@ -5148,6 +5148,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8963,7 +8976,7 @@ impl ApplyConfigTests {
     }
     pub async fn test_apply_sarashina_engine(&mut self) {
         let mut text = (self.cog._apply_config(7, (), (), ())).await;
-        let mut cfg = self.cog.settings[7 as usize];
+        let mut cfg = self.cog.settings[(7) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9258,7 +9271,7 @@ impl ModalTests {
         );
         let mut modal = TTSSettingsModal(cog, 7);
         __xlate_assert_eq(
-            match &(modal.engine.get_default()) {
+            match &(modal.engine.clone().get_default()) {
                 Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -9267,7 +9280,7 @@ impl ModalTests {
             None,
         );
         __xlate_assert_eq(
-            match &(modal.sarashina_voice.get_default()) {
+            match &(modal.sarashina_voice.clone().get_default()) {
                 Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -9276,7 +9289,7 @@ impl ModalTests {
             None,
         );
         __xlate_assert_eq(
-            match &(modal.speaker.get_default()) {
+            match &(modal.speaker.clone().get_default()) {
                 Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                 None => __XlatePyVal::Null,
             },

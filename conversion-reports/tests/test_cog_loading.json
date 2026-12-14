@@ -2,9 +2,9 @@
  "source": "tests/test_cog_loading.py",
  "from": "python",
  "to": "rust",
- "total": 175,
- "full": 136,
- "partial": 22,
+ "total": 179,
+ "full": 139,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_cog_loading.py:47:8",

@@ -2152,10 +2152,14 @@ impl LiarDiceGame {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        self.dice_count
-            .get(&loser)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
-            .clone() -= 1;
+        {
+            let __v = 1;
+            let __slot = self
+                .dice_count
+                .get_mut(&loser)
+                .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+            *__slot -= __v;
+        }
         let mut result = serde_json::Value::Object(
             vec![
                 (

@@ -1874,7 +1874,7 @@ impl BingoCard {
             for c in 0..SIZE {
                 if __xlate_value_compare(
                     "==",
-                    &(self.grid[r as usize])
+                    &(self.grid[(r) as usize])
                         .get((c) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
@@ -1980,7 +1980,7 @@ pub fn format_card(card: BingoCard) -> String {
     for r in 0..SIZE {
         let mut cells: Vec<String> = Vec::new();
         for c in 0..SIZE {
-            let mut value = (card.grid[r as usize])
+            let mut value = (card.grid[(r) as usize])
                 .get((c) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())

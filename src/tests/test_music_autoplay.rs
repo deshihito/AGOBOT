@@ -5819,6 +5819,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -10345,9 +10358,9 @@ impl AutoplayPanelRowTest {
     pub fn test_layout_has_autoplay_toggle_row_at_end(&mut self) {
         let mut layout = build_music_panel_layout(self._fake_cog(false), 1, "panel text", ());
         let mut container = __xlate_index(&layout.clone().get_children(), 0 as i64);
-        let mut last_row = container.children[-1 as usize];
+        let mut last_row = container.children[(-1) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut button = last_row.children[0 as usize];
+        let mut button = last_row.children[(0) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -10356,8 +10369,8 @@ impl AutoplayPanelRowTest {
     pub fn test_layout_toggle_label_reflects_state(&mut self) {
         let mut layout = build_music_panel_layout(self._fake_cog(true), 1, "panel text", ());
         let mut button = __xlate_index(&layout.clone().get_children(), 0 as i64).children
-            [-1 as usize]
-            .children[0 as usize];
+            [(-1) as usize]
+            .children[(0) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

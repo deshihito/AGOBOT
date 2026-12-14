@@ -5271,6 +5271,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8635,7 +8648,7 @@ impl CardTest {
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
             for r in 0..5 {
-                let mut value = card.grid[r as usize][c as usize];
+                let mut value = card.grid[(r) as usize][(c) as usize];
                 if value.is_none() {
                     __xlate_assert_eq(
                         __XlatePyVal::Tuple(vec![
@@ -9108,7 +9121,7 @@ impl DrawCycleTest {
             self.__base.long_message,
             None,
         );
-        let mut edit = msg.edits[0 as usize];
+        let mut edit = msg.get("edits").cloned().unwrap_or(serde_json::Value::Null)[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut attachments = edit.get("attachments") || !(vec![]).is_empty();
         __xlate_assert_eq(

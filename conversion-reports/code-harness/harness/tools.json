@@ -2,8 +2,8 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 1337,
- "full": 1217,
+ "total": 1338,
+ "full": 1220,
  "partial": 69,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "module function `os.walk` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:105:16",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "code-harness/harness/tools.py:106:26",
    "node": "MethodCall",
    "rule": null,
@@ -83,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.walk` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:190:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "code-harness/harness/tools.py:209:15",

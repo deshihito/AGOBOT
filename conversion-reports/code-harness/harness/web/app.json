@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 2072,
- "full": 1928,
- "partial": 115,
+ "total": 2074,
+ "full": 1926,
+ "partial": 120,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `http.server` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:70:4",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "code-harness/harness/web/app.py:92:15",

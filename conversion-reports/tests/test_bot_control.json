@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 794,
- "full": 746,
+ "full": 748,
  "partial": 20,
  "unsupported": [
   {
@@ -109,12 +109,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_bot_control.py:208:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset` has no rule"
-  },
-  {
    "src": "tests/test_bot_control.py:222:14",
    "node": "Call",
    "rule": null,
@@ -131,12 +125,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bot_control.py:254:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset` has no rule"
   },
   {
    "src": "tests/test_bot_control.py:282:8",

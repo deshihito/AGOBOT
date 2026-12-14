@@ -5867,6 +5867,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9428,7 +9441,14 @@ impl GameHubOneStepTest {
         let mut fields = detail_embed("sudoku".to_string())
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -9820,7 +9840,11 @@ impl GameHubPagerTest {
             self.__base.long_message,
             None,
         );
-        let mut sent_view = interaction.get_attr("response").edits[0 as usize]["view"];
+        let mut sent_view = interaction
+            .get_attr("response")
+            .get("edits")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)[(0) as usize]["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         let mut select = view
@@ -9934,7 +9958,7 @@ impl GameHubPagerTest {
             .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut target = GAME_ORDER[-1 as usize];
+        let mut target = GAME_ORDER[(-1) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_nav_opt_game.py:156:8)
         let mut interaction = fake_interaction();
@@ -9951,7 +9975,11 @@ impl GameHubPagerTest {
             self.__base.long_message,
             None,
         );
-        let mut sent_view = interaction.get_attr("response").edits[0 as usize]["view"];
+        let mut sent_view = interaction
+            .get_attr("response")
+            .get("edits")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)[(0) as usize]["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!(
@@ -9963,7 +9991,7 @@ impl GameHubPagerTest {
         use crate::core::game::hub::cog::GameSelect;
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_nav_opt_game.py:167:8)
         use crate::core::game::hub::game_guides::GAME_ORDER;
-        let mut target = GAME_ORDER[-1 as usize];
+        let mut target = GAME_ORDER[(-1) as usize];
         let mut detail = GameDetailView::new((), target, false, (), ());
         let mut back_button = detail
             .children
@@ -9987,7 +10015,11 @@ impl GameHubPagerTest {
             self.__base.long_message,
             None,
         );
-        let mut hub = interaction.get_attr("response").edits[0 as usize]["view"];
+        let mut hub = interaction
+            .get_attr("response")
+            .get("edits")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)[(0) as usize]["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

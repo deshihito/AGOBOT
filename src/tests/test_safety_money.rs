@@ -6939,6 +6939,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -10726,7 +10739,7 @@ impl ClaimStarterSafetyTest {
             None,
         );
         let (mut cog2, _) = _panel_cog(tmp, wallet, { None });
-        cog2.starter_store = reloaded.clone();
+        cog2.starter_store = Some(reloaded.clone());
         message = __xlate_block_on(cog2.claim_starter(1));
         __xlate_assert_in(
             __XlatePyVal::Str(("受け取り済み").to_string()),
@@ -10853,7 +10866,7 @@ impl MoneyPanelPrisonDisplayTest {
         let mut field_names = embed
             .fields
             .iter()
-            .map(|f| ((*f).name).clone())
+            .map(|f| ((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone())
             .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -10862,7 +10875,14 @@ impl MoneyPanelPrisonDisplayTest {
         let mut fields = embed
             .fields
             .iter()
-            .map(|f| ((*f).name, (*f).value))
+            .map(|f| {
+                (
+                    (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                    (*f).get("value")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
+                )
+            })
             .collect::<std::collections::HashMap<_, _>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut all_text = format!(
@@ -10875,11 +10895,11 @@ impl MoneyPanelPrisonDisplayTest {
                     "".to_string()
                 }
             },
-            (embed
-                .fields
-                .iter()
-                .cloned()
-                .map(|f| format!("{}{}", f.name, f.value)))
+            (embed.fields.iter().cloned().map(|f| format!(
+                "{}{}",
+                f.get("name").cloned().unwrap_or(serde_json::Value::Null),
+                f.get("value").cloned().unwrap_or(serde_json::Value::Null)
+            )))
             .collect::<Vec<_>>()
             .join("")
         );

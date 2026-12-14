@@ -2,8 +2,8 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 951,
- "full": 848,
+ "total": 981,
+ "full": 884,
  "partial": 66,
  "unsupported": [
   {
@@ -97,34 +97,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_person_analysis.py:151:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guild_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:153:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_person_analysis.py:157:12",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_person_analysis.py:161:29",
@@ -143,12 +119,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:164:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_person_analysis.py:183:8",
@@ -221,12 +191,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_person_analysis.py:342:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
   }
  ]
 }

@@ -2,8 +2,8 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 1037,
- "full": 953,
+ "total": 1038,
+ "full": 955,
  "partial": 71,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:345:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ]
 }

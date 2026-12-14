@@ -2,9 +2,9 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 1054,
- "full": 954,
- "partial": 39,
+ "total": 1072,
+ "full": 971,
+ "partial": 41,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
@@ -223,16 +223,10 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/storage.py:319:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/storage.py:327:23",
+   "src": "core/support/storage.py:321:23",
    "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "rule": null,
+   "reason": "module function `json.load` has no rule"
   },
   {
    "src": "core/support/storage.py:333:12",

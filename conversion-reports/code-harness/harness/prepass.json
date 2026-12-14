@@ -2,8 +2,8 @@
  "source": "code-harness/harness/prepass.py",
  "from": "python",
  "to": "rust",
- "total": 508,
- "full": 464,
+ "total": 509,
+ "full": 466,
  "partial": 36,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.walk` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:40:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "code-harness/harness/prepass.py:42:27",

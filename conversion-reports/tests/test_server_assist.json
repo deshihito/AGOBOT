@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist.py",
  "from": "python",
  "to": "rust",
- "total": 806,
- "full": 709,
- "partial": 74,
+ "total": 814,
+ "full": 714,
+ "partial": 78,
  "unsupported": [
   {
    "src": "tests/test_server_assist.py:20:0",
@@ -29,12 +29,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_server_assist.py:174:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist.py:182:8",

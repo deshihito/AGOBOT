@@ -4792,7 +4792,7 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
             vec![]
         };
         if files {
-            session_id = files[-1 as usize].stem;
+            session_id = files[(-1) as usize].stem;
         }
     }
     if ({

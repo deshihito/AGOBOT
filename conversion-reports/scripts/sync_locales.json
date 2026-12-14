@@ -2,27 +2,15 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 491,
+ "total": 490,
  "full": 425,
- "partial": 60,
+ "partial": 61,
  "unsupported": [
   {
    "src": "scripts/sync_locales.py:29:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `replace` has unannotated parameter(s): match"
-  },
-  {
-   "src": "scripts/sync_locales.py:52:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:52:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:79:0",

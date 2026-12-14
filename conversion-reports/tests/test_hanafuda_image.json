@@ -2,8 +2,8 @@
  "source": "tests/test_hanafuda_image.py",
  "from": "python",
  "to": "rust",
- "total": 651,
- "full": 578,
+ "total": 655,
+ "full": 583,
  "partial": 42,
  "unsupported": [
   {
@@ -122,12 +122,6 @@
   },
   {
    "src": "tests/test_hanafuda_image.py:147:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:149:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

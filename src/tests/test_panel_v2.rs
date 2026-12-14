@@ -5542,6 +5542,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9074,7 +9087,12 @@ impl PanelV2StateTest {
         )]);
         let mut wrapped = as_panel_v2(VoicePanelView::new((), (), false, (), (), ()));
         (edit_message_v2(message, wrapped, ())).await;
-        let mut payload = message.get_attr("edit").call_args.kwargs;
+        let mut payload = message
+            .get_attr("edit")
+            .get("call_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs;
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -9101,8 +9119,8 @@ impl PanelV2StateTest {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
-            [1 as usize]
-            .children[0 as usize];
+            [(1) as usize]
+            .children[(0) as usize];
         select._values = vec!["connection".to_string()];
         let mut interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
@@ -9118,12 +9136,17 @@ impl PanelV2StateTest {
             .unwrap(),
         )]);
         (select.callback(interaction)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((panel.genre).to_string()),
+            __XlatePyVal::Str(("connection").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut payload = interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .call_args
             .kwargs;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -9141,8 +9164,8 @@ impl PanelV2StateTest {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
-            [1 as usize]
-            .children[0 as usize];
+            [(1) as usize]
+            .children[(0) as usize];
         select._view = panel;
         select._values = vec!["connection".to_string()];
         let mut interaction = __XlateNamespace::new(vec![(
@@ -9161,7 +9184,9 @@ impl PanelV2StateTest {
         (select.callback(interaction)).await;
         let mut next_view = interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .call_args
             .kwargs["view"];
         todo!(
@@ -9173,9 +9198,9 @@ impl PanelV2StateTest {
         let mut panel = VoicePanelView::new((), "connection", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
-            [2 as usize]
-            .children[0 as usize];
-        select._values = vec![select.options[0 as usize].value];
+            [(2) as usize]
+            .children[(0) as usize];
+        select._values = vec![select.options[(0) as usize].value];
         let mut interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
             serde_json::to_value(
@@ -9199,9 +9224,9 @@ impl PanelV2StateTest {
         let mut panel = SupportPanelView::new((), "moderation", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
-            [2 as usize]
-            .children[0 as usize];
-        select._values = vec![select.options[0 as usize].value];
+            [(2) as usize]
+            .children[(0) as usize];
+        select._values = vec![select.options[(0) as usize].value];
         let mut interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
             serde_json::to_value(
@@ -9376,7 +9401,7 @@ impl PanelV2MediaAndTruncationTest {
             self.__base.long_message,
             None,
         );
-        let mut urls = galleries[0 as usize]
+        let mut urls = galleries[(0) as usize]
             .items
             .into_iter()
             .map(|item| item.media.url)

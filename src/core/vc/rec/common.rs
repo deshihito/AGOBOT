@@ -185,31 +185,31 @@ pub const CHANNELS: i64 = 2;
 
 pub const SAMPLE_WIDTH: i64 = 2;
 
-pub fn __data_FRAME_SIZE() -> &'static i64 {
+pub fn __data_FRAME_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
+    *DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
 }
 
-pub fn __data_BYTES_PER_SECOND() -> &'static i64 {
+pub fn __data_BYTES_PER_SECOND() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| SAMPLE_RATE * __data_FRAME_SIZE())
+    *DATA.get_or_init(|| SAMPLE_RATE * __data_FRAME_SIZE())
 }
 
-pub fn __data_MIN_SAVE_BYTES() -> &'static i64 {
+pub fn __data_MIN_SAVE_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (0.2 * (__data_BYTES_PER_SECOND() as f64) as i64))
+    *DATA.get_or_init(|| ((0.2 * (__data_BYTES_PER_SECOND() as f64)) as i64))
 }
 
 pub const STATUS_UPDATE_INTERVAL: f64 = 5.0;
 
-pub fn __data_RECORD_LIMIT_SECONDS() -> &'static i64 {
+pub fn __data_RECORD_LIMIT_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 30 * 60)
+    *DATA.get_or_init(|| 30 * 60)
 }
 
-pub fn __data_RESYNC_THRESHOLD_BYTES() -> &'static i64 {
+pub fn __data_RESYNC_THRESHOLD_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 5 * __data_BYTES_PER_SECOND())
+    *DATA.get_or_init(|| 5 * __data_BYTES_PER_SECOND())
 }
 
 pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];

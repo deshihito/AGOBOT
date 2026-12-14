@@ -2,9 +2,9 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 512,
- "full": 416,
- "partial": 49,
+ "total": 519,
+ "full": 412,
+ "partial": 63,
  "unsupported": [
   {
    "src": "tests/test_panel_ack_race.py:56:29",
@@ -133,12 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_ack_race.py:126:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_panel_ack_race.py:133:8",
    "node": "Class",
    "rule": "py-class-data",
@@ -149,18 +143,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BrokenStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:139:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:143:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_ack_race.py:152:8",

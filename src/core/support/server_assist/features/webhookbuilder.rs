@@ -2880,7 +2880,12 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
         .lock()
         .unwrap()
         .clone()
-        .get(&channel.id)
+        .get(
+            &channel
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
+        )
         .cloned();
     if cached.is_some() {
         return cached.clone().unwrap();
@@ -2911,7 +2916,10 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
         .is_some_and(|__x| *__x)
         {
             {
-                let __k = channel.id;
+                let __k = channel
+                    .get("id")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null);
                 let __v = webhook;
                 __global__webhook_cache().lock().unwrap().insert(__k, __v);
             }
@@ -2920,7 +2928,10 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
     }
     let mut webhook = (channel.create_webhook()).await;
     {
-        let __k = channel.id;
+        let __k = channel
+            .get("id")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         let __v = webhook;
         __global__webhook_cache().lock().unwrap().insert(__k, __v);
     }
@@ -2957,7 +2968,10 @@ pub async fn post_via_webhook(
                     if __xlate_exc_matches(&__exc, "discord.NotFound") {
                         let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
                             {
-                                let __ga0 = channel.id;
+                                let __ga0 = channel
+                                    .get("id")
+                                    .cloned()
+                                    .unwrap_or(serde_json::Value::Null);
                                 let __ga1 = {
                                     let _ = (());
                                     serde_json::Value::Null

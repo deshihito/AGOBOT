@@ -2796,11 +2796,12 @@ impl RoleSupportMixin {
                                 let __h_res_12 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<(i64, i64, Option<i64>)> {
-                                            crate::core::support::common::__data_logger()
-                                                .debug(&format!(
+                                            crate::core::support::common::__data_logger().debug(
+                                                &format!(
                                                 "{}",
                                                 "一括ロール操作: メンバーへの適用に失敗しました"
-                                            ));
+                                            ),
+                                            );
                                             failed += 1;
                                             None
                                         },
@@ -2817,11 +2818,12 @@ impl RoleSupportMixin {
                                 let __h_res_13 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<(i64, i64, Option<i64>)> {
-                                            crate::core::support::common::__data_logger()
-                                                .debug(&format!(
+                                            crate::core::support::common::__data_logger().debug(
+                                                &format!(
                                                 "{}",
                                                 "一括ロール操作: メンバーへの適用に失敗しました"
-                                            ));
+                                            ),
+                                            );
                                             failed += 1;
                                             None
                                         },

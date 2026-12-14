@@ -2033,12 +2033,12 @@ impl NonogramBoard {
         __this
     }
     pub fn cycle(&mut self, r: i64, c: i64) -> i64 {
-        self.grid[r as usize][c] = serde_json::to_value(
+        self.grid[(r) as usize][c] = serde_json::to_value(
             &(__xlate_value_binop(
                 "%",
                 &__xlate_value_binop(
                     "+",
-                    &(self.grid[r as usize])
+                    &(self.grid[(r) as usize])
                         .get((c) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
@@ -2050,7 +2050,7 @@ impl NonogramBoard {
             )),
         )
         .unwrap();
-        ((self.grid[r as usize])
+        ((self.grid[(r) as usize])
             .get((c) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone())
@@ -2058,7 +2058,7 @@ impl NonogramBoard {
         .unwrap()
     }
     pub fn set_cell(&mut self, r: i64, c: i64, value: i64) {
-        self.grid[r as usize][c] = serde_json::to_value(&(value)).unwrap();
+        self.grid[(r) as usize][c] = serde_json::to_value(&(value)).unwrap();
     }
     pub fn wrong_filled(&mut self) -> i64 {
         todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().sum::<i64>()
@@ -2149,7 +2149,7 @@ impl NonogramBoard {
                     " {}",
                     marks
                         .get(
-                            &(self.grid[r as usize])
+                            &(self.grid[(r) as usize])
                                 .get((c) as usize)
                                 .unwrap_or_else(|| __xlate_raise(
                                     "IndexError",
@@ -2161,7 +2161,7 @@ impl NonogramBoard {
                             "KeyError",
                             format!(
                                 "{:?}",
-                                (self.grid[r as usize])
+                                (self.grid[(r) as usize])
                                     .get((c) as usize)
                                     .unwrap_or_else(|| __xlate_raise(
                                         "IndexError",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 221,
- "full": 191,
- "partial": 19,
+ "full": 187,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_round4.py:24:8",

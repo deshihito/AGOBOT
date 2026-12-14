@@ -12,12 +12,6 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -137,6 +131,111 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_glob_match(__pat: &str, __name: &str) -> bool {
+    let __p: Vec<char> = __pat.chars().collect();
+    let __n: Vec<char> = __name.chars().collect();
+    fn __m(__p: &[char], __n: &[char]) -> bool {
+        if __p.is_empty() {
+            return __n.is_empty();
+        }
+        match __p[0] {
+            '*' => {
+                for __i in 0..=__n.len() {
+                    if __m(&__p[1..], &__n[__i..]) {
+                        return true;
+                    }
+                }
+                false
+            }
+            '?' => !__n.is_empty() && __m(&__p[1..], &__n[1..]),
+            '[' => {
+                if __n.is_empty() {
+                    return false;
+                }
+                let mut __i = 1usize;
+                let __neg = __i < __p.len() && (__p[__i] == '!' || __p[__i] == '^');
+                if __neg {
+                    __i += 1;
+                }
+                let mut __matched = false;
+                let mut __first = true;
+                while __i < __p.len() && (__p[__i] != ']' || __first) {
+                    __first = false;
+                    if __i + 2 < __p.len() && __p[__i + 1] == '-' && __p[__i + 2] != ']' {
+                        if __p[__i] <= __n[0] && __n[0] <= __p[__i + 2] {
+                            __matched = true;
+                        }
+                        __i += 3;
+                    } else {
+                        if __p[__i] == __n[0] {
+                            __matched = true;
+                        }
+                        __i += 1;
+                    }
+                }
+                if __i >= __p.len() {
+                    return __n[0] == '[' && __m(&__p[1..], &__n[1..]);
+                }
+                (__matched != __neg) && __m(&__p[__i + 1..], &__n[1..])
+            }
+            __c => !__n.is_empty() && __n[0] == __c && __m(&__p[1..], &__n[1..]),
+        }
+    }
+    __m(&__p, &__n)
+}
+fn __xlate_glob(
+    __base: &std::path::Path,
+    __pat: &str,
+    __recursive: bool,
+) -> Vec<std::path::PathBuf> {
+    fn __walk(__dir: &std::path::Path, __parts: &[&str], __out: &mut Vec<std::path::PathBuf>) {
+        if __parts.is_empty() {
+            return;
+        }
+        let __head = __parts[0];
+        if __head == "**" {
+            __walk(__dir, &__parts[1..], __out);
+            if let Ok(__rd) = std::fs::read_dir(__dir) {
+                for __e in __rd.flatten() {
+                    if __e.path().is_dir() {
+                        __walk(&__e.path(), __parts, __out);
+                    }
+                }
+            }
+            return;
+        }
+        if let Ok(__rd) = std::fs::read_dir(__dir) {
+            for __e in __rd.flatten() {
+                let __name = __e.file_name().to_string_lossy().into_owned();
+                if __xlate_glob_match(__head, &__name) {
+                    if __parts.len() == 1 {
+                        __out.push(__e.path());
+                    } else if __e.path().is_dir() {
+                        __walk(&__e.path(), &__parts[1..], __out);
+                    }
+                }
+            }
+        }
+    }
+    let mut __out = Vec::new();
+    if __recursive {
+        let mut __parts: Vec<&str> = vec!["**"];
+        __parts.extend(__pat.split('/'));
+        __walk(__base, &__parts, &mut __out);
+    } else {
+        let __parts: Vec<&str> = __pat.split('/').collect();
+        __walk(__base, &__parts, &mut __out);
+    }
+    __out
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -290,6 +389,15 @@ impl __XlatePattern {
 
 // UNIMPLEMENTED: import `ast` has no Rust mapping (scripts/generate_l10n_catalog.py:4:0)
 
+pub fn __data_OUT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        ROOT.join("core")
+            .join("locales")
+            .join("ja_to_en_source.json")
+    })
+}
+
 pub fn __global_values() -> &'static std::sync::Mutex<Value> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -300,22 +408,26 @@ pub fn __global_values() -> &'static std::sync::Mutex<Value> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = pathlib
-            .Path(std::path::PathBuf::from(file!()))
-            .resolve()
-            .parents[1 as usize];
-        let mut OUT = __truediv(
-            (__truediv(
-                (__truediv((ROOT as f64), ("core" as f64)) as f64),
-                ("locales" as f64),
-            ) as f64),
-            ("ja_to_en_source.json" as f64),
+        let mut ROOT = __xlate_index(
+            &pathlib
+                .Path(std::path::PathBuf::from(file!()))
+                .canonicalize()
+                .unwrap_or_else(|_| {
+                    pathlib
+                        .Path(std::path::PathBuf::from(file!()))
+                        .to_path_buf()
+                })
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
         );
-        for folder in (
-            __truediv((ROOT as f64), ("cogs" as f64)),
-            __truediv((ROOT as f64), ("core" as f64)),
-        ) {
-            for path in folder.rglob("*.py") {
+        for folder in {
+            let __t = ((ROOT.join("cogs"), ROOT.join("core")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            for path in __xlate_glob(&folder, &"*.py", true) {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (tree) escape into enclosing scope (scripts/generate_l10n_catalog.py:12:8)
                 for node in ast.walk(tree) {
                     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
@@ -384,30 +496,55 @@ pub fn main() {
                 }
             }
         }
-        OUT.parent.mkdir();
-        OUT.write_text(format!(
-            "{}{}",
-            serde_json::to_string(
-                &__global_values()
-                    .lock()
-                    .unwrap()
-                    .clone()
-                    .as_object()
-                    .unwrap()
-                    .values()
-                    .cloned()
-                    .collect::<Vec<serde_json::Value>>()
-                    .iter()
-                    .cloned()
-                    .collect::<Vec<_>>()
-            )
-            .unwrap(),
-            "\n"
-        ));
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &__data_OUT()
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &__data_OUT()
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        {
+            let __s = &format!(
+                "{}{}",
+                serde_json::to_string(
+                    &__global_values()
+                        .lock()
+                        .unwrap()
+                        .clone()
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .cloned()
+                        .collect::<Vec<serde_json::Value>>()
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>()
+                )
+                .unwrap(),
+                "\n"
+            );
+            std::fs::write(&__data_OUT(), __s).unwrap();
+            __s.chars().count() as i64
+        };
         println!(
             "wrote {} source strings to {}",
             __len(&__global_values().lock().unwrap().clone()),
-            OUT
+            __data_OUT().display()
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

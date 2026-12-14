@@ -2486,9 +2486,9 @@ pub const GLOBAL_CALL_LIMIT: i64 = 8;
 
 pub const _PREFERRED_MODEL_HINT: &str = "claude-haiku";
 
-pub fn __data_AI_ID_BASE() -> &'static i64 {
+pub fn __data_AI_ID_BASE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| -(__pypow_i64(10 as i64, 18 as u32)))
+    *DATA.get_or_init(|| -(__pypow_i64(10 as i64, 18 as u32)))
 }
 
 pub const NIGHT_ROLES: (&str, &str, &str) = ("人狼", "占い師", "騎士");
@@ -2606,9 +2606,12 @@ pub fn assign_preset_roles(
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        game.roles[p.id] = serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
-        game.display_roles[p.id] = serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
-        game.ura_reveal_triggers[p.id] = serde_json::to_value(&(false)).unwrap();
+        game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+            serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+        game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+            serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+        game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+            serde_json::to_value(&(false)).unwrap();
     }
 }
 

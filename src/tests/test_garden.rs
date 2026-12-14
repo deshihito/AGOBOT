@@ -5741,6 +5741,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9065,9 +9078,9 @@ pub const T0: i64 = 1700000000;
 
 pub const HOUR: i64 = 3600;
 
-pub fn __data_DAY() -> &'static i64 {
+pub fn __data_DAY() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 24 * HOUR)
+    *DATA.get_or_init(|| 24 * HOUR)
 }
 
 pub struct GrowthStageTest {
@@ -9130,7 +9143,7 @@ impl GrowthStageTest {
             __XlatePyVal::Str(
                 (crate::core::general::garden::garden::stage_of(
                     &(plant),
-                    T0 + (0.12 * 12.0 * (HOUR as f64) as i64),
+                    T0 + ((0.12 * 12.0 * (HOUR as f64)) as i64),
                 ))
                 .to_string(),
             ),
@@ -9142,7 +9155,7 @@ impl GrowthStageTest {
             __XlatePyVal::Str(
                 (crate::core::general::garden::garden::stage_of(
                     &(plant),
-                    T0 + (0.45 * 12.0 * (HOUR as f64) as i64),
+                    T0 + ((0.45 * 12.0 * (HOUR as f64)) as i64),
                 ))
                 .to_string(),
             ),
@@ -10294,6 +10307,7 @@ impl PanelBranchTest {
     }
     pub fn labels(&mut self) -> Vec<()> {
         self.view
+            .clone()
             .get_children()
             .iter()
             .map(|child| (*child).get_label())
@@ -10384,10 +10398,10 @@ impl PanelBranchTest {
     }
     pub fn test_mature_grass_shows_harvest(&mut self) {
         // import time (mapped)
-        let mut past = (std::time::SystemTime::now()
+        let mut past = ((std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs_f64() as i64)
+            .as_secs_f64()) as i64)
             - 13 * HOUR;
         self.store.plant(
             &(serde_json::to_value(&(555)).unwrap()),
@@ -10431,10 +10445,10 @@ impl PanelBranchTest {
 
 pub fn _now_seconds() -> i64 {
     // import time (mapped)
-    (std::time::SystemTime::now()
+    ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
-        .as_secs_f64() as i64)
+        .as_secs_f64()) as i64)
 }
 
 pub struct RenderTest {

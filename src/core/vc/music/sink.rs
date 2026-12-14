@@ -1360,14 +1360,14 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const RECORDING_ENABLED: bool = false;
 
-pub fn __data_BYTES_PER_SECOND() -> &'static i64 {
+pub fn __data_BYTES_PER_SECOND() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 48000 * 2 * 2)
+    *DATA.get_or_init(|| 48000 * 2 * 2)
 }
 
-pub fn __data_FRAME_SIZE() -> &'static i64 {
+pub fn __data_FRAME_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 960 * 2 * 2)
+    *DATA.get_or_init(|| 960 * 2 * 2)
 }
 
 pub const MAX_GAP_SECONDS: f64 = 5.0;

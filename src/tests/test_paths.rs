@@ -258,7 +258,9 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -289,7 +291,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -298,7 +302,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -2580,6 +2586,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -6148,22 +6167,50 @@ impl MigratedModulesTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((uno_board._DISPLAY_FONT_PATH).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::font_path("DelaGothicOne-Regular.ttf".to_string()))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_asset_dirs(&mut self) {
         // project import `core.game.othello` resolved via crate::
         // project import `core.game.shogi` resolved via crate::
         // project import `core.game.wordle` resolved via crate::
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((othello_cog.ASSET_DIR).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::asset_path(vec!["reversi".to_string()]))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((shogi_cog.ASSET_DIR).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::asset_path(vec!["shogi".to_string()]))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((wordle_cog.DATA_DIR).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::asset_path(vec!["wordle".to_string()]))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_roots_agree(&mut self) {
@@ -6201,21 +6248,63 @@ impl MigratedModulesTest {
         // project import `core.general.market` resolved via crate::
         // project import `core.support.server_assist.features` resolved via crate::
         // project import `core.vc.music` resolved via crate::
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((market_cog.CHART_PATH).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::data_path("market_chart.png".to_string()))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((market_cog.CHART_FONT_PATH).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::font_path("MPLUSRounded1c-Regular.ttf".to_string()))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((luna_ai.ICON_PATH).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::asset_path(vec!["luna_ai_icon.jpg".to_string()]))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((luna_ai.ICON_B64_PATH.is_file())),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((hrtf._HRTF_PATH).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::shared_asset_path(vec![
+                    "hrtf".to_string(),
+                    "kemar_hrir_48k.npz".to_string(),
+                ]))
+                .display()
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Path((measured._ASSETS).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::paths::shared_asset_path(vec!["spatial".to_string()]))
+                    .display()
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

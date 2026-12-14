@@ -3682,9 +3682,11 @@ impl ShortcutNameModal {
         // UNIMPLEMENTED: assignment to discord UI .item attribute is unsupported (core/general/shortcuts.py:37:8)
         __this.params = params.clone();
         if (item).as_ref().is_some_and(|__x| __truthy(__x)) {
-            __this
-                .trigger
-                .set_default(Some(__get_str(&item.clone().unwrap(), "trigger", "")));
+            __this.trigger.clone().set_default(Some(__get_str(
+                &item.clone().unwrap(),
+                "trigger",
+                "",
+            )));
         }
         __this
     }

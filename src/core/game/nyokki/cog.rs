@@ -1268,9 +1268,9 @@ pub const POLL_SECONDS: f64 = 0.25;
 
 pub const ROUND_NOTICE_SECONDS: i64 = 4;
 
-pub fn __data_CPU_ID_BASE() -> &'static i64 {
+pub fn __data_CPU_ID_BASE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| -1000)
+    *DATA.get_or_init(|| -1000)
 }
 
 pub const CHANT: &str = "たけのこ、たけのこ、ニョッキッキ！";

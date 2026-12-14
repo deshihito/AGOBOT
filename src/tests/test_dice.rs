@@ -3141,6 +3141,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6990,9 +7003,14 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("1d6".to_string());
         (cog.on_message(message)).await;
-        let mut text = message.get_attr("reply").await_args.args[0 as usize];
+        let mut text = message
+            .get_attr("reply")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut value = (text.split("**")[1 as usize].split("**")[0 as usize] as i64);
+        let mut value = ((text.split("**")[(1) as usize].split("**")[(0) as usize]) as i64);
         __xlate_assert_true(
             __XlatePyVal::Bool({
                 let __pyc_72 = __XlatePyVal::Int((1) as i128);
@@ -7013,10 +7031,15 @@ impl DiceCogTest {
         message.get_attr("reply").assert_not_awaited();
         message = self.message("3d8".to_string());
         (cog.on_message(message)).await;
-        let mut text = message.get_attr("reply").await_args.args[0 as usize];
+        let mut text = message
+            .get_attr("reply")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut value = (text.split("**")[1 as usize].split("**")[0 as usize] as i64);
+        let mut value = ((text.split("**")[(1) as usize].split("**")[(0) as usize]) as i64);
         __xlate_assert_true(
             __XlatePyVal::Bool({
                 let __pyc_75 = __XlatePyVal::Int((3) as i128);
@@ -7034,7 +7057,12 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("4id7".to_string());
         (cog.on_message(message)).await;
-        let mut text = message.get_attr("reply").await_args.args[0 as usize];
+        let mut text = message
+            .get_attr("reply")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -7042,7 +7070,12 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message(("1d8 int8").to_string());
         (cog.on_message(message)).await;
-        let mut text = message.get_attr("reply").await_args.args[0 as usize];
+        let mut text = message
+            .get_attr("reply")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertRegex: argument type cannot be proven for assertion comparison"
@@ -7052,9 +7085,14 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(2));
         let mut message = self.message("3dany".to_string());
         (cog.on_message(message)).await;
-        let mut text = message.get_attr("reply").await_args.args[0 as usize];
-        let mut sides = (text.split("3d")[1 as usize].split("`")[0 as usize] as i64);
-        let mut value = (text.split("**")[1 as usize].split("**")[0 as usize] as i64);
+        let mut text = message
+            .get_attr("reply")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
+        let mut sides = ((text.split("3d")[(1) as usize].split("`")[(0) as usize]) as i64);
+        let mut value = ((text.split("**")[(1) as usize].split("**")[(0) as usize]) as i64);
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({

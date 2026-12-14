@@ -2,8 +2,8 @@
  "source": "core/game/liardice/liardice.py",
  "from": "python",
  "to": "rust",
- "total": 439,
- "full": 424,
+ "total": 438,
+ "full": 423,
  "partial": 14,
  "unsupported": [
   {

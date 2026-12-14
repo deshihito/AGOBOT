@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 369,
- "full": 324,
- "partial": 31,
+ "full": 321,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/invites.py:8:0",

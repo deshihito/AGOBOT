@@ -639,7 +639,10 @@ impl VoiceSession {
         }
     }
     pub fn guild_id(&self) -> i64 {
-        self.guild.id
+        self.guild
+            .get("id")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
     }
     pub fn label(&self) -> String {
         feature_label(self.feature)

@@ -4717,7 +4717,7 @@ impl HintModal {
         __this.game = game.clone();
         __this.user_id = user_id;
         __this.inputs = vec![];
-        let mut words = game.boards[user_id as usize];
+        let mut words = game.boards[(user_id) as usize];
         for (i, (a, b)) in {
             let __t = (PAIRS);
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
@@ -4877,7 +4877,7 @@ impl PlaceView {
         };
         let mut options = vec![];
         for idx in game.available_cards() {
-            let (mut _owner, mut words) = game.pool[idx as usize];
+            let (mut _owner, mut words) = game.pool[(idx) as usize];
             options.push(__XlateSelectOption::new(
                 __xlate_slice_str(&words.join("、"), None, Some(100 as i64), None),
                 format!("{}", idx),

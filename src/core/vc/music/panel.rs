@@ -2347,7 +2347,7 @@ impl PanelMixin {
         let mut progress_info: String = String::new();
         if state["current_track"] {
             let (_, mut filename, mut duration, _, _) = state["current_track"];
-            let (mut m, mut s) = __xlate_divmod_i64((duration as i64), 60);
+            let (mut m, mut s) = __xlate_divmod_i64(((duration) as i64), 60);
             let mut duration_str = if duration {
                 format!("{}:{}", m, __xlate_pyformat_i64(s, "02d"))
             } else {
@@ -2374,7 +2374,7 @@ impl PanelMixin {
             } else {
                 elapsed
             };
-            let (mut elapsed_m, mut elapsed_s) = __xlate_divmod_i64((elapsed as i64), 60);
+            let (mut elapsed_m, mut elapsed_s) = __xlate_divmod_i64(((elapsed) as i64), 60);
             if duration {
                 let mut ratio = (1.0).min(__truediv((elapsed as f64), (duration as f64)));
                 let mut filled = __xlate_round_f64(ratio * 16, None) as i64;
@@ -2420,7 +2420,7 @@ impl PanelMixin {
         } else {
             current_eq.capitalize()
         };
-        let mut panel_text = format!("# {} ボイスコントロールパネル\n**状態:** {}\n**オーディオ:** {} `{}%`　{} `{}x`　🎬 `{}`\n**再生中:** {}\n**進捗:** {}\n", MUSIC, status_icon, VOL, (state["volume"] * 100 as i64), THU, state["speed"], eq_label, track_info, progress_info);
+        let mut panel_text = format!("# {} ボイスコントロールパネル\n**状態:** {}\n**オーディオ:** {} `{}%`　{} `{}x`　🎬 `{}`\n**再生中:** {}\n**進捗:** {}\n", MUSIC, status_icon, VOL, ((state["volume"] * 100) as i64), THU, state["speed"], eq_label, track_info, progress_info);
         let mut loop_label = __get_str(
             &serde_json::Value::Object(
                 vec![
@@ -2633,7 +2633,7 @@ impl PanelMixin {
         embed.add_field(
             "再生中".to_string(),
             if current_track {
-                format!("**{}**", current_track[1 as usize])
+                format!("**{}**", current_track[(1) as usize])
             } else {
                 "なし".to_string()
             },

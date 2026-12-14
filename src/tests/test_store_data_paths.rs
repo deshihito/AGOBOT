@@ -2983,6 +2983,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6404,8 +6417,27 @@ impl DefaultPathRegressionTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path((zeta_common.STRAY_CUSTOM_FILE).display().to_string()),
+            __xlate_py_binop(
+                "/",
+                __xlate_py_binop(
+                    "/",
+                    __xlate_py_binop(
+                        "/",
+                        __xlate_py_binop(
+                            "/",
+                            __XlatePyVal::Path((__data_REPO_ROOT()).display().to_string()),
+                            __XlatePyVal::Str(("core").to_string()),
+                        ),
+                        __XlatePyVal::Str(("game").to_string()),
+                    ),
+                    __XlatePyVal::Str(("data").to_string()),
+                ),
+                __XlatePyVal::Str(("zetamodoki_custom.json").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -6492,7 +6524,28 @@ impl _MigrationBase {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -7394,7 +7447,28 @@ impl ItemsMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -7577,7 +7651,28 @@ impl MarketMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -7748,7 +7843,28 @@ impl EconomyPoolMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -7968,7 +8084,28 @@ impl GamblingMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -8152,7 +8289,28 @@ impl EloMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -8422,7 +8580,28 @@ impl GameRecordsMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -8635,7 +8814,28 @@ impl GameRestoreMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -9032,7 +9232,28 @@ impl LotteryMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -9244,7 +9465,28 @@ impl MiningMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -9461,7 +9703,28 @@ impl PrisonMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -9838,7 +10101,28 @@ impl UsageStatsMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -10048,7 +10332,28 @@ impl VoiceRestoreMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();
@@ -10150,7 +10455,28 @@ impl ZetaMigrationTest {
         }
     }
     pub fn write(&mut self, path: &PathBuf, payload: &Value) {
-        path.parent.mkdir();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         {
             let __s = &serde_json::to_string(&payload).unwrap();
             std::fs::write(path, __s).unwrap();

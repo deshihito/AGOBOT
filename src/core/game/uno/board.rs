@@ -2255,7 +2255,7 @@ pub const HAND_FILENAME: &str = "uno_hand.png";
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/game/uno/board.py:48:0)
 
 pub fn _s(v: f64) -> i64 {
-    (__xlate_round_f64(v * (_SS as f64), None) as i64 as i64)
+    ((__xlate_round_f64(v * (_SS as f64), None) as i64) as i64)
 }
 
 pub fn _safe_name(name: String) -> String {
@@ -2347,7 +2347,7 @@ pub fn _draw_glyph(
     }
     if value.as_str() == "Skip" {
         let mut r = unit * 0.3;
-        let mut w = std::cmp::max(2, (unit * 0.075 as i64));
+        let mut w = std::cmp::max(2, ((unit * 0.075) as i64));
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         let mut d = r * 0.72;
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
@@ -2371,12 +2371,12 @@ pub fn _draw_glyph(
         return;
     }
     let mut font = _font(
-        (unit
+        ((unit
             * (if ((value).chars().count() as i64) <= 1 {
                 0.95
             } else {
                 0.78
-            }) as i64),
+            })) as i64),
         true,
     );
     _centered(draw, cx, cy, value, font, color);
@@ -2527,9 +2527,9 @@ pub fn draw_card(
     let mut d = __XlateImageDraw {
         img: (layer).clone(),
     };
-    let mut radius = ((W as f64) * 0.11 as i64);
+    let mut radius = (((W as f64) * 0.11) as i64);
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    let mut border = std::cmp::max(2, ((W as f64) * 0.045 as i64));
+    let mut border = std::cmp::max(2, (((W as f64) * 0.045) as i64));
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     let (mut cx, mut cy) = (__truediv((W as f64), 2.0), __truediv((H as f64), 2.0));
     if back {
@@ -2553,7 +2553,7 @@ pub fn draw_card(
             cx,
             cy,
             "UNO".to_string(),
-            _font(((W as f64) * 0.26 as i64), true),
+            _font((((W as f64) * 0.26) as i64), true),
             (255, 213, 79),
         );
     } else {
@@ -2567,7 +2567,7 @@ pub fn draw_card(
                 cx,
                 cy,
                 "+4".to_string(),
-                _font(((W as f64) * 0.34 as i64), true),
+                _font((((W as f64) * 0.34) as i64), true),
                 (255, 255, 255),
             );
             let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2591,7 +2591,7 @@ pub fn draw_card(
                     (W as f64) * 0.17,
                     (H as f64) * 0.115,
                     small,
-                    _font(((W as f64) * 0.16 as i64), true),
+                    _font((((W as f64) * 0.16) as i64), true),
                     (255, 255, 255),
                 );
             } else {

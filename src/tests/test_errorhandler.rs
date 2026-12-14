@@ -3859,6 +3859,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8006,7 +8019,12 @@ impl PrefixHandlerTest {
             commands.MissingRequiredArgument(fake_param("amount".to_string())),
         ))
         .await;
-        let mut text = ctx.get_attr("send").await_args.args[0 as usize];
+        let mut text = ctx
+            .get_attr("send")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_usage_from_command_meta(&mut self) {
@@ -8049,11 +8067,16 @@ impl PrefixHandlerTest {
             false,
             self.__base.long_message,
         );
-        let mut text = ctx.get_attr("send").await_args.args[0 as usize];
+        let mut text = ctx
+            .get_attr("send")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(0) as usize];
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut error_id = text.split("`")[1 as usize];
+        let mut error_id = text.split("`")[(1) as usize];
         __xlate_assert_eq(
             __XlatePyVal::Int(((error_id).len() as i64) as i128),
             __XlatePyVal::Int((8) as i128),
@@ -8309,7 +8332,12 @@ impl AppHandlerTest {
             app_commands.MissingPermissions(vec!["manage_guild".to_string()]),
         ))
         .await;
-        let (mut args, mut kwargs) = interaction.get_attr("response").send_message.await_args;
+        let (mut args, mut kwargs) = interaction
+            .get_attr("response")
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .await_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -8334,7 +8362,12 @@ impl AppHandlerTest {
             false,
             self.__base.long_message,
         );
-        let (mut args, mut kwargs) = interaction.get_attr("followup").send.await_args;
+        let (mut args, mut kwargs) = interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .await_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -8421,9 +8454,16 @@ impl AppHandlerTest {
         );
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_not_awaited();
-        interaction.get_attr("followup").send.assert_not_awaited();
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_not_awaited();
     }
     pub async fn test_respects_command_and_cog_handlers(&mut self) {
         // UNIMPLEMENTED: decorator `@app_commands.command(name="x", description="x")` is unsupported by default (tests/test_errorhandler.py:228:8)
@@ -8437,7 +8477,9 @@ impl AppHandlerTest {
         .await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_not_awaited();
         let mut bound = __XlateNamespace::new(vec![
             ("on_error".to_string(), serde_json::to_value(&(())).unwrap()),
@@ -8454,7 +8496,9 @@ impl AppHandlerTest {
         .await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_not_awaited();
         let mut plain = __XlateNamespace::new(vec![
             ("on_error".to_string(), serde_json::to_value(&(())).unwrap()),
@@ -8471,7 +8515,9 @@ impl AppHandlerTest {
         .await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited();
     }
 }

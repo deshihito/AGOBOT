@@ -3692,6 +3692,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7391,8 +7404,21 @@ impl RegistryShapeTest {
             }
             __out
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (by_genre)
+                    .iter()
+                    .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                    .collect(),
+            ),
+            __XlatePyVal::Set(
+                (values)
+                    .iter()
+                    .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_all_values_have_permission(&mut self) {
@@ -7406,23 +7432,23 @@ impl RegistryShapeTest {
         for choice in crate::core::support::common::__data_SUPPORT_ACTIONS() {
             __xlate_assert_true(
                 {
-                    let __pyb_27 = __XlatePyVal::Bool((perms.contains(&choice.value)));
-                    if __xlate_py_truthy(&__pyb_27) {
-                        __pyb_27
+                    let __pyb_31 = __XlatePyVal::Bool((perms.contains(&choice.value)));
+                    if __xlate_py_truthy(&__pyb_31) {
+                        __pyb_31
                     } else {
                         {
-                            let __pyb_26 = __xlate_py_method(
+                            let __pyb_30 = __xlate_py_method(
                                 __xlate_py_from_json(&(choice.value)),
                                 "startswith",
                                 vec![__XlatePyVal::Str(("assist_").to_string())],
                             );
-                            if __xlate_py_truthy(&__pyb_26) {
-                                __pyb_26
+                            if __xlate_py_truthy(&__pyb_30) {
+                                __pyb_30
                             } else {
                                 __XlatePyVal::Bool({
-                                    let __pyc_24 = __xlate_py_from_json(&(choice.value));
-                                    let __pyc_25 = __XlatePyVal::Str(("voice_trigger").to_string());
-                                    __xlate_py_compare("==", &__pyc_24, &__pyc_25)
+                                    let __pyc_28 = __xlate_py_from_json(&(choice.value));
+                                    let __pyc_29 = __XlatePyVal::Str(("voice_trigger").to_string());
+                                    __xlate_py_compare("==", &__pyc_28, &__pyc_29)
                                 })
                             }
                         }
@@ -7617,7 +7643,12 @@ impl DispatchTest {
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_status".to_string())).await;
         rta.get_attr("bumprta_command").assert_awaited_once();
-        let mut choice = rta.get_attr("bumprta_command").await_args.args[1 as usize];
+        let mut choice = rta
+            .get_attr("bumprta_command")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(1) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7631,7 +7662,12 @@ impl DispatchTest {
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_off".to_string())).await;
         sokunuke.get_attr("sokunuke_command").assert_awaited_once();
-        let mut choice = sokunuke.get_attr("sokunuke_command").await_args.args[1 as usize];
+        let mut choice = sokunuke
+            .get_attr("sokunuke_command")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(1) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7645,7 +7681,12 @@ impl DispatchTest {
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_settings".to_string())).await;
         sokunuke.get_attr("sokunuke_command").assert_awaited_once();
-        let mut choice = sokunuke.get_attr("sokunuke_command").await_args.args[1 as usize];
+        let mut choice = sokunuke
+            .get_attr("sokunuke_command")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .args[(1) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7689,11 +7730,15 @@ impl DispatchTest {
         rta.get_attr("bumprta_command").assert_not_awaited();
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         let mut embed = interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .await_args
             .kwargs["embed"];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7738,7 +7783,9 @@ impl DispatchTest {
         (cog.dispatch(interaction, "bumprta_settings".to_string())).await;
         let mut kwargs = interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .await_args
             .kwargs;
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -7761,7 +7808,11 @@ impl DispatchTest {
         assistant
             .get_attr("show_feature_preset")
             .assert_awaited_once();
-        let (mut args, mut kwargs) = assistant.get_attr("show_feature_preset").await_args;
+        let (mut args, mut kwargs) = assistant
+            .get_attr("show_feature_preset")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7782,7 +7833,11 @@ impl DispatchTest {
         ]);
         let mut cog = make_cog(HashMap::from([("ServerAssistCog".to_string(), assistant)]));
         (cog.dispatch(make_interaction(), "assist_goodbye".to_string())).await;
-        let (mut args, mut kwargs) = assistant.get_attr("show_feature_preset").await_args;
+        let (mut args, mut kwargs) = assistant
+            .get_attr("show_feature_preset")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8183,7 +8238,7 @@ impl PresetUnitTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("x").to_string())]),
@@ -8193,7 +8248,7 @@ impl PresetUnitTest {
         let mut live = SnsNotifyPanel::new((), settings, (), (), true);
         __xlate_assert_eq(
             match &(live.platform) {
-                Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()),
+                Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("youtube").to_string()),
@@ -8214,7 +8269,7 @@ impl PresetUnitTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
+                .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("youtube").to_string())]),

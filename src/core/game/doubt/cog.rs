@@ -1753,7 +1753,7 @@ impl DoubtEngine {
         }
     }
     pub fn current_player_id(&mut self) -> Value {
-        self.players[self.current_turn_idx as usize]
+        self.players[(self.current_turn_idx) as usize]
     }
     pub fn next_turn(&mut self) {
         self.current_turn_idx = __pymod(self.current_turn_idx + 1, ((self.players).len() as i64));

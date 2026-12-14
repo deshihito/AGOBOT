@@ -5902,6 +5902,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9502,7 +9515,7 @@ impl ShortcutTest {
         );
         let mut view = ShortcutRootPanel::new(());
         __xlate_assert_eq(
-            __XlatePyVal::Int(((view.children[0 as usize].options).len() as i64) as i128),
+            __XlatePyVal::Int(((view.children[(0) as usize].options).len() as i64) as i128),
             __XlatePyVal::Int((5) as i128),
             self.__base.long_message,
             None,
@@ -9515,8 +9528,8 @@ impl ShortcutTest {
         let mut panel = GeneralPanel::new((), (), false, (), (), ());
         let mut wrapper = as_panel_v2(panel);
         let mut select = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
-            [1 as usize]
-            .children[0 as usize];
+            [(1) as usize]
+            .children[(0) as usize];
         select._values = vec!["custom".to_string()];
         let mut interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
@@ -9532,12 +9545,17 @@ impl ShortcutTest {
             .unwrap(),
         )]);
         (select.callback(interaction)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((panel.genre).to_string()),
+            __XlatePyVal::Str(("custom").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut payload = interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .call_args
             .kwargs;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -9555,8 +9573,8 @@ impl ShortcutTest {
         let mut manager = ShortcutManagerView::new((), 1, 2);
         let mut wrapper = as_panel_v2(manager);
         let mut register = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
-            [1 as usize]
-            .children[0 as usize];
+            [(1) as usize]
+            .children[(0) as usize];
         let mut interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
             serde_json::to_value(
@@ -9585,7 +9603,9 @@ impl ShortcutTest {
         (register.callback(interaction)).await;
         let mut next_view = interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .call_args
             .kwargs["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -9604,8 +9624,8 @@ impl ShortcutTest {
         );
         let mut wrapper = as_panel_v2(panel);
         let mut genre_select = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
-            [1 as usize]
-            .children[0 as usize];
+            [(1) as usize]
+            .children[(0) as usize];
         genre_select._values = vec!["party".to_string()];
         let mut genre_interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
@@ -9632,7 +9652,9 @@ impl ShortcutTest {
         );
         let mut payload = genre_interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .call_args
             .kwargs;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -9646,8 +9668,8 @@ impl ShortcutTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut game_select = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
-            [2 as usize]
-            .children[0 as usize];
+            [(2) as usize]
+            .children[(0) as usize];
         game_select._values = vec!["uno".to_string()];
         let mut game_interaction = __XlateNamespace::new(vec![(
             "response".to_string(),
@@ -9665,7 +9687,9 @@ impl ShortcutTest {
         (game_select.callback(game_interaction)).await;
         let mut next_view = game_interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .call_args
             .kwargs["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -9690,7 +9714,9 @@ impl ShortcutTest {
         (back.callback(interaction)).await;
         let mut next_view = interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .call_args
             .kwargs["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");

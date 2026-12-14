@@ -2470,8 +2470,8 @@ pub fn render_tiles(
             if !(label).is_empty() {
                 let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
                 let (mut tw, mut th) = (
-                    bbox[2 as usize] - bbox[0 as usize],
-                    bbox[3 as usize] - bbox[1 as usize],
+                    bbox[(2) as usize] - bbox[(0) as usize],
+                    bbox[(3) as usize] - bbox[(1) as usize],
                 );
                 todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             }
@@ -2600,7 +2600,7 @@ pub fn render_2048(board: Option<Value>, tile: i64, gap: i64, pad: i64) -> Vec<u
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     for r in 0..n {
         for c in 0..n {
-            let mut v = (board[r as usize])
+            let mut v = (board[(r) as usize])
                 .get((c) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
@@ -2721,7 +2721,7 @@ pub fn render_wirecut_board(
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut label_font = _font(19);
     let mut pos_font = _font(std::cmp::max(11, __floordiv(tile, 4)));
-    let mut main_font = _font(((tile as f64) * 0.44 as i64));
+    let mut main_font = _font((((tile as f64) * 0.44) as i64));
     let mut sub_font = _font(std::cmp::max(11, __floordiv(tile, 4)));
     let mut y = PAD + title_h;
     for player in players {
@@ -3018,7 +3018,7 @@ pub fn _draw_star(draw: __XlateImageDraw, cx: &Value, cy: &Value, r: f64, color:
 
 pub fn render_card_pile(count: i64, label: Option<String>, card_w: i64) -> Vec<u8> {
     let mut w = card_w;
-    let mut h = (__truediv((w * CARD_H as f64), (CARD_W as f64)) as i64);
+    let mut h = ((__truediv((w * CARD_H as f64), (CARD_W as f64))) as i64);
     let mut fan = 14;
     let mut width = w + fan * 2 + 190 + PAD * 2;
     let mut height = h + fan + PAD * 2;
@@ -3190,7 +3190,7 @@ pub fn __data__HANA_MOTIFS() -> &'static Value {
 pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
     (
         card_w,
-        (__truediv((card_w * HANA_H as f64), (HANA_W as f64)) as i64),
+        ((__truediv((card_w * HANA_H as f64), (HANA_W as f64))) as i64),
     )
 }
 
@@ -3433,8 +3433,8 @@ pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width
                         .into_iter()
                         .filter_map(|__comp_item| {
                             let (k, c) = __comp_item.clone();
-                            if (c as i64) > 0 {
-                                Some((format!("{}", k), (c as i64)))
+                            if ((c) as i64) > 0 {
+                                Some((format!("{}", k), ((c) as i64)))
                             } else {
                                 None
                             }

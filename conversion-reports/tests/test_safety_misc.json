@@ -2,9 +2,9 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 1249,
- "full": 1026,
- "partial": 128,
+ "total": 1288,
+ "full": 1079,
+ "partial": 132,
  "unsupported": [
   {
    "src": "tests/test_safety_misc.py:59:8",
@@ -29,24 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `__new__` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:112:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog"
-  },
-  {
-   "src": "tests/test_safety_misc.py:125:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog"
-  },
-  {
-   "src": "tests/test_safety_misc.py:133:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:181:8",
@@ -133,100 +115,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_misc.py:292:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_setup_cog` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_safety_misc.py:307:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:307:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_product` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:309:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:310:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:311:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:314:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:314:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_product` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:316:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:318:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:318:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `unregister_product` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:320:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:321:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:323:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:323:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `unregister_product` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:325:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_safety_misc.py:293:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `tests.test_role_shop` has unresolved symbol(s): _Guild"
   },
   {
    "src": "tests/test_safety_misc.py:328:8",

@@ -5328,14 +5328,26 @@ impl Uno {
                 })
                 .clone();
             let mut remains: Vec<String> = Vec::new();
-            for p_id in game.players {
+            for p_id in game
+                .get("players")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+            {
                 if p_id != winner_id {
-                    let mut cards_str = game.hands[p_id].join(", ");
+                    let mut cards_str = game
+                        .get("hands")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)[p_id]
+                        .join(", ");
                     remains.push(format!(
                         "<@{}>: {} ({}枚)",
                         p_id,
                         cards_str,
-                        ((game.hands[p_id]).len() as i64)
+                        ((game
+                            .get("hands")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)[p_id])
+                            .len() as i64)
                     ));
                 }
             }
@@ -5346,17 +5358,34 @@ impl Uno {
                     remains.join("\n")
                 ));
             }
-            if game.active_view.is_some() {
-                game.active_view.stop();
+            if game
+                .get("active_view")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .is_some()
+            {
+                game.get("active_view")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .stop();
                 game.active_view = ();
             }
-            if game.active_panel_message {
+            if game
+                .get("active_panel_message")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+            {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_12: Option<()> = None;
                     let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_11 = __xlate_catch_future((async || -> Option<()> {
-                        (game.active_panel_message.delete()).await;
+                        (game
+                            .get("active_panel_message")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                            .delete())
+                        .await;
                         None
                     })())
                     .await;

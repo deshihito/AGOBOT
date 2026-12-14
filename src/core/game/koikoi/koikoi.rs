@@ -2425,7 +2425,7 @@ impl KoikoiMatch {
     }
     pub fn start_round(&mut self) {
         self.round_no += 1;
-        let mut dealer = self.players[__pymod(self.round_no - 1, 2) as usize];
+        let mut dealer = self.players[(__pymod(self.round_no - 1, 2)) as usize];
         self.dealer = Some(dealer);
         while true {
             let mut deck = (0..48)
@@ -2438,11 +2438,11 @@ impl KoikoiMatch {
                 &(serde_json::Value::Object(
                     vec![
                         (
-                            __str_of(&(self.players[0 as usize])),
+                            __str_of(&(self.players[(0) as usize])),
                             serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                         ),
                         (
-                            __str_of(&(self.players[1 as usize])),
+                            __str_of(&(self.players[(1) as usize])),
                             serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                         ),
                     ]
@@ -2619,30 +2619,30 @@ impl KoikoiMatch {
     pub fn _next_turn_or_finish(&mut self, event: &Value) {
         if !(__truthy(
             &((self.hands)
-                .get((self.players[0 as usize]).as_str().unwrap_or(""))
+                .get((self.players[(0) as usize]).as_str().unwrap_or(""))
                 .unwrap_or_else(|| {
-                    __xlate_raise("KeyError", format!("'{}'", self.players[0 as usize]))
+                    __xlate_raise("KeyError", format!("'{}'", self.players[(0) as usize]))
                 })
                 .clone()),
         )) && !(__truthy(
             &((self.hands)
-                .get((self.players[1 as usize]).as_str().unwrap_or(""))
+                .get((self.players[(1) as usize]).as_str().unwrap_or(""))
                 .unwrap_or_else(|| {
-                    __xlate_raise("KeyError", format!("'{}'", self.players[1 as usize]))
+                    __xlate_raise("KeyError", format!("'{}'", self.players[(1) as usize]))
                 })
                 .clone()),
         )) {
-            let (mut p0, _) = evaluate(self.captured[self.players[0 as usize]]);
-            let (mut p1, _) = evaluate(self.captured[self.players[1 as usize]]);
+            let (mut p0, _) = evaluate(self.captured[self.players[(0) as usize]]);
+            let (mut p1, _) = evaluate(self.captured[self.players[(1) as usize]]);
             if p0 == 0 && p1 == 0 {
                 self._finish_round((), 0, event);
             } else if p0 == p1 {
                 self._finish_round((), 0, event);
             } else {
                 let mut winner = if p0 > p1 {
-                    self.players[0 as usize]
+                    self.players[(0) as usize]
                 } else {
-                    self.players[1 as usize]
+                    self.players[(1) as usize]
                 };
                 self._finish_round(winner, std::cmp::max(p0, p1), event);
             }

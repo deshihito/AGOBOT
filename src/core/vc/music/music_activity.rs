@@ -1655,9 +1655,9 @@ pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (host, parsed) escape into enclosing scope (core/vc/music/music_activity.py:16:4)
     let mut candidate = ();
     if host == "youtu.be" {
-        candidate = parsed.path.strip("/").split("/", 1)[0 as usize];
+        candidate = parsed.path.strip("/").split("/", 1)[(0) as usize];
     } else if host == "youtube.com" || host.endswith(".youtube.com") {
-        let mut query_id = parse_qs(parsed.query).get("v", vec![()])[0 as usize];
+        let mut query_id = parse_qs(parsed.query).get("v", vec![()])[(0) as usize];
         if query_id {
             candidate = query_id;
         } else {
@@ -1675,9 +1675,9 @@ pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
                     "live".to_string(),
                     "v".to_string(),
                 ])
-                .contains(&parts[0 as usize])
+                .contains(&parts[(0) as usize])
             {
-                candidate = parts[1 as usize];
+                candidate = parts[(1) as usize];
             }
         }
     } else if host == "youtube-nocookie.com" || host.endswith(".youtube-nocookie.com") {
@@ -1688,8 +1688,8 @@ pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
             .filter(|part| part)
             .map(|part| part)
             .collect::<Vec<_>>();
-        if ((parts).len() as i64) >= 2 && parts[0 as usize] == "embed" {
-            candidate = parts[1 as usize];
+        if ((parts).len() as i64) >= 2 && parts[(0) as usize] == "embed" {
+            candidate = parts[(1) as usize];
         }
     }
     {
@@ -1825,8 +1825,8 @@ pub fn build_music_activity_snapshot(state: &Value, is_playing: bool, now: Optio
                 serde_json::Value::String(("").to_string())
             }
         })
-        .replace(&"\r", &" ")
-        .replace(&"\n", &" ")
+        .replace("\r", " ")
+        .replace("\n", " ")
         .trim()
         .to_string(),
         None,

@@ -2,8 +2,8 @@
  "source": "core/general/exp/exp.py",
  "from": "python",
  "to": "rust",
- "total": 530,
- "full": 478,
+ "total": 532,
+ "full": 482,
  "partial": 31,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "method `load` has no rule"
   },
   {
-   "src": "core/general/exp/exp.py:133:23",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "core/general/exp/exp.py:150:8",
    "node": "MethodCall",
    "rule": null,
@@ -71,12 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `load` has no rule"
-  },
-  {
-   "src": "core/general/exp/exp.py:168:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/exp/exp.py:174:15",
