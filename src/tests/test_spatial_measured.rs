@@ -5170,6 +5170,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8569,7 +8582,7 @@ impl LoadMeasuredTest {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             let mut d = data["directivity"];
             __xlate_assert_almost_eq(
-                __XlatePyVal::Float((d[(2, 0)] as f64)),
+                __XlatePyVal::Float(((d[(2, 0)]) as f64)),
                 __XlatePyVal::Float((1.0)),
                 Some(5),
                 None,
@@ -8578,15 +8591,15 @@ impl LoadMeasuredTest {
                 None,
             );
             __xlate_assert_cmp(
-                __XlatePyVal::Float((d[(2, 36)] as f64)),
+                __XlatePyVal::Float(((d[(2, 36)]) as f64)),
                 __XlatePyVal::Float((0.35)),
                 "less",
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_cmp(
-                __XlatePyVal::Float((d[(0, 36)] as f64)),
-                __XlatePyVal::Float((d[(2, 36)] as f64)),
+                __XlatePyVal::Float(((d[(0, 36)]) as f64)),
+                __XlatePyVal::Float(((d[(2, 36)]) as f64)),
                 "greater",
                 self.__base.long_message,
                 None,
@@ -8628,7 +8641,7 @@ impl LoadMeasuredTest {
                     __try_pend_2 = Some(__payload);
                 }
             }
-            measured._ASSETS = original;
+            measured._ASSETS = original.clone();
             if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }
@@ -8688,7 +8701,7 @@ impl AirAbsorptionTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({
-                    let __cmp_3 = alpha[2 as usize];
+                    let __cmp_3 = alpha[(2) as usize];
                     (0.08 < __cmp_3) && (__cmp_3 < 0.12)
                 }),
             ),
@@ -9365,7 +9378,7 @@ impl LiveModeTest {
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
-            vocal_angles.push(angles[2 as usize]);
+            vocal_angles.push(angles[(2) as usize]);
         }
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
@@ -9439,7 +9452,7 @@ impl LiveModeTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_cmp(
-            __XlatePyVal::Float((_np.max(_np.abs(frame)) as f64)),
+            __XlatePyVal::Float(((_np.max(_np.abs(frame))) as f64)),
             __XlatePyVal::Float((0.0)),
             "greater",
             self.__base.long_message,
@@ -9560,11 +9573,11 @@ impl FdnReverbTest {
             let (mut wl, mut wr) = src._fdn_reverb(silence, silence, 25.0);
             if __pymod(f, 25) == 0 {
                 energies.push(
-                    (_np.sum(todo!(
+                    ((_np.sum(todo!(
                         "UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust"
                     )) + _np.sum(todo!(
                         "UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust"
-                    )) as f64),
+                    ))) as f64),
                 );
             }
         }

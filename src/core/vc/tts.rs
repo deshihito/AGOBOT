@@ -3627,7 +3627,7 @@ impl TTSCog {
                     };
                 }
             }
-            __xlate_raise("Exception", format!("{}", errors[0 as usize]));
+            __xlate_raise("Exception", format!("{}", errors[(0) as usize]));
         }
         results.into_iter().collect::<Vec<_>>()
     }

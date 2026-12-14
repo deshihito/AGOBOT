@@ -1160,18 +1160,18 @@ impl __XlateBytesIO {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateTimedelta {
-    total_us: i128,
+pub struct __XlateTimedelta {
+    pub total_us: i128,
 }
 impl __XlateTimedelta {
-    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+    pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
         Self {
             total_us: (days as i128) * 86_400_000_000
                 + (seconds as i128) * 1_000_000
                 + (microseconds as i128),
         }
     }
-    fn from_parts(
+    pub fn from_parts(
         days: i64,
         seconds: i64,
         microseconds: i64,
@@ -1190,7 +1190,7 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
-    fn from_parts_f64(
+    pub fn from_parts_f64(
         days: f64,
         seconds: f64,
         microseconds: f64,
@@ -1216,16 +1216,16 @@ impl __XlateTimedelta {
             total_us: total_us.round_ties_even() as i128,
         }
     }
-    fn total_seconds(&self) -> f64 {
+    pub fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
-    fn days(&self) -> i64 {
+    pub fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
     }
-    fn seconds(&self) -> i64 {
+    pub fn seconds(&self) -> i64 {
         (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
     }
-    fn microseconds(&self) -> i64 {
+    pub fn microseconds(&self) -> i64 {
         (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
@@ -1277,13 +1277,13 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDate {
-    year: i64,
-    month: i64,
-    day: i64,
+pub struct __XlateDate {
+    pub year: i64,
+    pub month: i64,
+    pub day: i64,
 }
 impl __XlateDate {
-    fn new(year: i64, month: i64, day: i64) -> Self {
+    pub fn new(year: i64, month: i64, day: i64) -> Self {
         if year < 1 || year > 9999 || month < 1 || month > 12 {
             __xlate_raise("ValueError", "date out of range".to_string());
         }
@@ -1305,13 +1305,13 @@ impl __XlateDate {
         }
         Self { year, month, day }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
-    fn to_ordinal(&self) -> i64 {
+    pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
         let yoe = y - era * 400;
@@ -1319,7 +1319,7 @@ impl __XlateDate {
         let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
         era * 146097 + doe - 305
     }
-    fn from_ordinal(ord: i64) -> Self {
+    pub fn from_ordinal(ord: i64) -> Self {
         if ord < 1 || ord > 3652059 {
             __xlate_raise("OverflowError", "date value out of range".to_string());
         }
@@ -1364,14 +1364,14 @@ impl std::fmt::Display for __XlateDate {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateTimezone {
-    offset_min: i64,
+pub struct __XlateTimezone {
+    pub offset_min: i64,
 }
 impl __XlateTimezone {
-    fn utc() -> Self {
+    pub fn utc() -> Self {
         Self { offset_min: 0 }
     }
-    fn from_timedelta(td: __XlateTimedelta) -> Self {
+    pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
             __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
@@ -1380,16 +1380,16 @@ impl __XlateTimezone {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDatetime {
-    date: __XlateDate,
-    hour: i64,
-    minute: i64,
-    second: i64,
-    microsecond: i64,
-    offset_min: Option<i64>,
+pub struct __XlateDatetime {
+    pub date: __XlateDate,
+    pub hour: i64,
+    pub minute: i64,
+    pub second: i64,
+    pub microsecond: i64,
+    pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    fn new(
+    pub fn new(
         year: i64,
         month: i64,
         day: i64,
@@ -1415,7 +1415,7 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         let base = format!(
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
             self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
@@ -1434,7 +1434,7 @@ impl __XlateDatetime {
             None => base,
         }
     }
-    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+    pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
         let time = match timespec {
             "hours" => format!("{:02}", self.hour),
 
@@ -1490,16 +1490,16 @@ impl __XlateDatetime {
         }
     }
 
-    fn date(&self) -> __XlateDate {
+    pub fn date(&self) -> __XlateDate {
         self.date
     }
-    fn timestamp(&self) -> f64 {
+    pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
         let off = self.offset_min.unwrap_or(0) * 60;
         (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
     }
-    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+    pub fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
         let off = tz.map(|t| t.offset_min).unwrap_or(0);
         let total = ts + (off * 60) as f64;
         let days = total.div_euclid(86400.0) as i64;
@@ -1518,14 +1518,14 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn now(tz: Option<__XlateTimezone>) -> Self {
+    pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs_f64())
             .unwrap_or(0.0);
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
-    fn fromisoformat(s: &str) -> Self {
+    pub fn fromisoformat(s: &str) -> Self {
         let bad =
             || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
@@ -1593,16 +1593,16 @@ impl __XlateDatetime {
             offset_min,
         }
     }
-    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+    pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
         let mut out = *self;
         out.offset_min = tz.map(|t| t.offset_min);
         out
     }
-    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+    pub fn astimezone(&self, tz: __XlateTimezone) -> Self {
         let ts = self.timestamp();
         Self::from_timestamp(ts, Some(tz))
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         let mut out = String::new();
         let mut chars = fmt.chars();
         while let Some(c) = chars.next() {
@@ -1953,9 +1953,9 @@ pub const MAX_LINKS: i64 = 3;
 
 pub const MAX_REDIRECTS: i64 = 3;
 
-pub fn __data_MAX_FETCH_BYTES() -> &'static i64 {
+pub fn __data_MAX_FETCH_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 2 * 1024 * 1024)
+    *DATA.get_or_init(|| 2 * 1024 * 1024)
 }
 
 pub const MAX_PAGE_CHARS: i64 = 8000;
@@ -1979,9 +1979,9 @@ pub const MAX_MESSAGE_CHARS: i64 = 600;
 
 pub const MAX_REPLY_CHARS: i64 = 1500;
 
-pub fn __data_JST() -> &'static __XlateTimezone {
+pub fn __data_JST() -> __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
+    *DATA.get_or_init(|| {
         __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
     })
 }
@@ -2543,7 +2543,7 @@ pub fn _html_to_text(html: String) -> (String, String) {
 }
 
 pub fn _normalize(mut text: String) -> String {
-    text = text.replace(&"\r", &"");
+    text = text.replace("\r", "");
     text = __XlatePattern::new(&"[ \\t\\u3000]+").sub(&" ", &text);
     text = __XlatePattern::new(&" ?\\n ?").sub(&"\n", &text);
     __XlatePattern::new(&"\\n{3,}")
@@ -2875,12 +2875,22 @@ pub fn _clip(mut text: String, limit: i64) -> String {
 }
 
 pub fn _sanitize(text: String) -> String {
-    text.replace(&"【", &"[").replace(&"】", &"]")
+    text.replace("【", "[").replace("】", "]")
 }
 
 pub fn _message_text(message: &Value) -> String {
-    let mut parts = vec![message.clean_content || !("").is_empty()];
-    for embed in message.embeds {
+    let mut parts = vec![
+        message
+            .get("clean_content")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            || !("").is_empty(),
+    ];
+    for embed in message
+        .get("embeds")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
+    {
         if embed.title || embed.description {
             parts.push(
                 format!(
@@ -2893,14 +2903,18 @@ pub fn _message_text(message: &Value) -> String {
             );
         }
     }
-    if message.attachments {
+    if message
+        .get("attachments")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
+    {
         parts.push(format!("{}{}", format!("{}{}", "（添付: ", (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|item| item.filename)).collect::<Vec<_>>().join(", ")), "）"));
     }
     _sanitize(
         (parts.into_iter().filter(|part| part).map(|part| part))
             .collect::<Vec<_>>()
             .join(" ")
-            .replace(&"\n", &" ")
+            .replace("\n", " ")
             .trim()
             .to_string(),
     )
@@ -2908,13 +2922,30 @@ pub fn _message_text(message: &Value) -> String {
 
 pub fn _line(message: &Value) -> String {
     let mut stamp = message
-        .created_at
+        .get("created_at")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
         .astimezone(__data_JST())
         .strftime("%m/%d %H:%M");
     let mut name = format!(
         "{}{}",
-        _sanitize(message.author.display_name),
-        if message.author.bot { "(bot)" } else { "" }
+        _sanitize(
+            message
+                .get("author")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .display_name
+        ),
+        if message
+            .get("author")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .bot
+        {
+            "(bot)"
+        } else {
+            ""
+        }
     );
     format!(
         "[{}] {}: {}",
@@ -2925,11 +2956,26 @@ pub fn _line(message: &Value) -> String {
 }
 
 pub fn _check_history_permission(ctx: &Value) {
-    if ctx.guild.is_none() {
+    if ctx
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
+        .is_none()
+    {
         return;
     }
-    let mut channel = ctx.channel;
-    if !(channel.permissions_for(ctx.author).read_message_history) {
+    let mut channel = ctx
+        .get("channel")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null);
+    if !(channel
+        .permissions_for(
+            ctx.get("author")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
+        )
+        .read_message_history)
+    {
         __xlate_raise(
             "ContextError|ValueError|Exception",
             format!(
@@ -2938,7 +2984,15 @@ pub fn _check_history_permission(ctx: &Value) {
             ),
         );
     }
-    if !(channel.permissions_for(ctx.guild.me).read_message_history) {
+    if !(channel
+        .permissions_for(
+            ctx.get("guild")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .me,
+        )
+        .read_message_history)
+    {
         __xlate_raise(
             "ContextError|ValueError|Exception",
             format!(
@@ -2959,7 +3013,13 @@ pub async fn collect_history(ctx: &Value, limit: i64) -> Vec<String> {
 }
 
 pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
-    let mut r#ref = getattr(ctx.message, "reference", ());
+    let mut r#ref = getattr(
+        ctx.get("message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+        "reference",
+        (),
+    );
     if r#ref.is_none() {
         return { None };
     }
@@ -2973,7 +3033,13 @@ pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
             let mut __try_ret_26: Option<Option<Value>> = None;
             let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_25 = __xlate_catch_future((async || -> Option<Option<Value>> {
-                return Some((ctx.channel.fetch_message(r#ref.message_id)).await);
+                return Some(
+                    (ctx.get("channel")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .fetch_message(r#ref.message_id))
+                    .await,
+                );
                 None
             })())
             .await;
@@ -3038,12 +3104,28 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
             MAX_REPLY_CHARS,
         );
         if !(ref_text).is_empty() {
-            let mut who = _sanitize(referenced.clone().unwrap().author.display_name);
+            let mut who = _sanitize(
+                referenced
+                    .clone()
+                    .unwrap()
+                    .get("author")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .display_name,
+            );
             blocks.push(format!("【返信元メッセージ: {}】\n{}", who, ref_text));
             result.reply_included = true;
         }
         if options.read_links {
-            for url in extract_urls(referenced.clone().unwrap().content || !("").is_empty()) {
+            for url in extract_urls(
+                referenced
+                    .clone()
+                    .unwrap()
+                    .get("content")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    || !("").is_empty(),
+            ) {
                 if !urls.contains(&(url)) {
                     urls.push(url.clone());
                 }

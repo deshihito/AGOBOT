@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 123,
- "full": 110,
- "partial": 6,
+ "full": 108,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/thirtyone/cog.py:15:0",

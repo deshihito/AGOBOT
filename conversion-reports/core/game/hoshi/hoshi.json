@@ -2,8 +2,8 @@
  "source": "core/game/hoshi/hoshi.py",
  "from": "python",
  "to": "rust",
- "total": 723,
- "full": 698,
+ "total": 718,
+ "full": 693,
  "partial": 25,
  "unsupported": []
 }

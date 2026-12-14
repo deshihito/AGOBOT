@@ -1746,9 +1746,9 @@ pub const MAX_REDIRECTS: i64 = 5;
 
 pub const MAX_BODY_BYTES: i64 = 2000000;
 
-pub fn __data_BODY_CHUNK_SIZE() -> &'static i64 {
+pub fn __data_BODY_CHUNK_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 64 * 1024)
+    *DATA.get_or_init(|| 64 * 1024)
 }
 
 pub fn __data_ALLOWED_PORTS() -> &'static HashSet<Option<i64>> {
@@ -1825,9 +1825,9 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
     let mut parsed = urlparse(absolute);
     let mut query = parse_qs(parsed.query);
     if query.get("uddg") {
-        return unquote(query["uddg"][0 as usize]);
+        return unquote(query["uddg"][(0) as usize]);
     }
-    let mut encoded = query.get("u", vec!["".to_string()])[0 as usize];
+    let mut encoded = query.get("u", vec!["".to_string()])[(0) as usize];
     if encoded.startswith("a1") {
         {
             __xlate_install_exc_hook();

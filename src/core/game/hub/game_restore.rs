@@ -550,13 +550,13 @@ pub fn save_session(
                         ),
                         (
                             ("channel_id").to_string(),
-                            serde_json::to_value(&(channel_id as i64)).unwrap(),
+                            serde_json::to_value(&((channel_id) as i64)).unwrap(),
                         ),
                         (
                             ("guild_id").to_string(),
                             serde_json::to_value(
                                 &(if guild_id.is_some() {
-                                    serde_json::to_value(&(guild_id.unwrap() as i64)).unwrap()
+                                    serde_json::to_value(&((guild_id.unwrap()) as i64)).unwrap()
                                 } else {
                                     {
                                         let _ = (());
@@ -582,7 +582,7 @@ pub fn save_session(
                     .collect(),
                 );
                 let mut store = get_store();
-                store.set_entry(game_id, (channel_id as i64), Some(entry));
+                store.set_entry(game_id, ((channel_id) as i64), Some(entry));
                 store.__base.maybe_flush();
                 return Some(true);
                 None
@@ -639,7 +639,7 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
         let __try_res_6 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 let mut store = get_store();
-                store.set_entry(game_id, (channel_id as i64), { None });
+                store.set_entry(game_id, ((channel_id) as i64), { None });
                 store.__base.maybe_flush();
                 return Some(true);
                 None

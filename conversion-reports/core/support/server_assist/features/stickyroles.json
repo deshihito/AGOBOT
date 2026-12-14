@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 339,
- "full": 308,
- "partial": 25,
+ "full": 296,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stickyroles.py:11:0",

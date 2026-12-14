@@ -2,9 +2,9 @@
  "source": "tests/test_bump_global_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 289,
- "full": 249,
- "partial": 27,
+ "total": 292,
+ "full": 251,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_bump_global_ranking.py:68:8",

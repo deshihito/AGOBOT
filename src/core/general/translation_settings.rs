@@ -1290,7 +1290,7 @@ pub fn normalize_source_locale(mut value: &Value) -> String {
             }
         })
         .to_lowercase()
-        .replace(&"-", &"_")
+        .replace("-", "_")
         .split(&"_")
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>(),
@@ -1383,15 +1383,25 @@ pub async fn update_translation_settings(
         serde_json::Value::Object(vec![].into_iter().collect())
     };
     if enabled.is_some() {
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/translation_settings.py:61:8)
+        values["enabled"] = serde_json::to_value(&(enabled.unwrap())).unwrap();
     }
     if source_locale.is_some() {
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/translation_settings.py:63:8)
+        values["source_locale"] = serde_json::to_value(
+            &(normalize_source_locale(
+                &(serde_json::to_value(&(source_locale.clone().unwrap())).unwrap()),
+            )),
+        )
+        .unwrap();
     }
     if target_locale.is_some() {
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/translation_settings.py:65:8)
+        values["target_locale"] = serde_json::to_value(
+            &(crate::core::support::localization::localization::normalize_locale(
+                &(serde_json::to_value(&(target_locale.clone().unwrap())).unwrap()),
+            )),
+        )
+        .unwrap();
     }
-    (__data__store().set(key, values, true)).await;
+    (__data__store().set(key, &(values), true)).await;
     values
 }
 

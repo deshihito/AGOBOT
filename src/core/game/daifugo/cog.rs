@@ -2784,7 +2784,8 @@ pub fn legal_plays(
         let mut legal = plays
             .iter()
             .filter(|p| {
-                ((**p).len() as i64) == need && strength(rank((**p)[0 as usize]), revolution) > top
+                ((**p).len() as i64) == need
+                    && strength(rank((**p)[(0) as usize]), revolution) > top
             })
             .map(|p| (*p).clone())
             .collect::<Vec<_>>();
@@ -2820,7 +2821,7 @@ pub fn legal_plays(
             let p = __xlate_elem;
             (
                 ((p).len() as i64),
-                strength(rank(p[0 as usize]), revolution),
+                strength(rank(p[(0) as usize]), revolution),
                 p,
             )
         };

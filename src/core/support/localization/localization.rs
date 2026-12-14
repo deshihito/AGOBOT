@@ -1336,7 +1336,7 @@ pub fn normalize_locale(mut value: &Value) -> String {
             }
         })
         .to_lowercase()
-        .replace(&"-", &"_")
+        .replace("-", "_")
         .split(&"_")
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>(),
@@ -1862,21 +1862,55 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
         return (kwargs).clone();
     }
     let mut result = serde_json::to_value(&(kwargs)).unwrap_or(serde_json::Value::Null);
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/localization/localization.py:207:8)
+    if ({
+        let __v = &(__get(&result, "content"));
+        (__v.is_string())
+    }) {
+        result["content"] = serde_json::to_value(
+            &(translate_text(
+                __str_of(
+                    &((result)
+                        .get("content")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "content")))
+                        .clone()),
+                ),
+                locale,
+            )),
+        )
+        .unwrap();
     }
-    let mut embeds = result.get("embeds");
-    if embeds {
-        for embed in embeds {
-            _translate_embed(embed, locale);
+    let mut embeds = __get(&result, "embeds");
+    if __truthy(&(embeds)) {
+        for embed in {
+            let __v = (embeds);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            _translate_embed(&(embed), locale);
         }
     }
-    let mut embed = result.get("embed");
-    if embed.is_some() {
+    let mut embed = __get(&result, "embed");
+    if __xlate_value_compare("is-not", &(embed).clone(), &{
+        let _ = (());
+        serde_json::Value::Null
+    }) {
         _translate_embed(embed, locale);
     }
-    let mut view = result.get("view");
-    if view.is_some() {
+    let mut view = __get(&result, "view");
+    if __xlate_value_compare("is-not", &(view).clone(), &{
+        let _ = (());
+        serde_json::Value::Null
+    }) {
         _translate_view(view, locale);
     }
     result

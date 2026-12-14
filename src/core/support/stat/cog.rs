@@ -607,7 +607,7 @@ impl SystemInfoCog {
         ) {
             return;
         }
-        let mut python_version = sys.version.split()[0 as usize];
+        let mut python_version = sys.version.split()[(0) as usize];
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (discord_version) escape into enclosing scope (core/support/stat/cog.py:20:8)
         let mut base_message = format!(
             "Python Version: {}\ndiscord.py Version: {}\n\n",

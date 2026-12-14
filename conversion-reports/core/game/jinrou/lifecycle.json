@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 463,
- "full": 421,
- "partial": 25,
+ "full": 413,
+ "partial": 33,
  "unsupported": [
   {
    "src": "core/game/jinrou/lifecycle.py:7:0",

@@ -2160,7 +2160,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 } > 0
                                 {
                                     serde_json::to_value(
-                                        &({
+                                        &(({
                                             let __v = &(left);
                                             if let Some(__b) = __v.as_bool() {
                                                 __b as i64
@@ -2168,7 +2168,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                 __v.as_i64()
                                                     .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                             }
-                                        } as i64),
+                                        }) as i64),
                                     )
                                     .unwrap()
                                 } else {

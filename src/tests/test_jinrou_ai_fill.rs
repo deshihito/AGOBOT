@@ -4349,6 +4349,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7714,8 +7727,10 @@ pub fn make_ai_game(humans: i64, seed: i64) -> crate::core::game::jinrou::game::
         .map(|(__a, __b)| (__a.clone(), __b.clone()))
         .collect::<Vec<_>>()
     {
-        game.roles[p.id] = serde_json::to_value(&(role)).unwrap();
-        game.display_roles[p.id] = serde_json::to_value(&(role)).unwrap();
+        game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+            serde_json::to_value(&(role)).unwrap();
+        game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+            serde_json::to_value(&(role)).unwrap();
     }
     game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
     game.is_running = true;
@@ -7730,7 +7745,7 @@ pub fn role_of(game: crate::core::game::jinrou::game::JinrouGame, role: String) 
             __xlate_value_compare(
                 "==",
                 &(game.roles)
-                    .get((p.id) as usize)
+                    .get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
@@ -7821,7 +7836,13 @@ impl FillAndRolesTest {
         let mut names = game
             .players
             .iter()
-            .map(|p| ((*p).display_name).clone())
+            .map(|p| {
+                ((*p)
+                    .get("display_name")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null))
+                .clone()
+            })
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -8005,17 +8026,19 @@ impl ContextIsolationTest {
             .iter()
             .cloned()
             .filter(|p| {
-                crate::core::game::jinrou::ai_fill::is_ai(game, p.id)
-                    && __xlate_value_compare(
-                        "==",
-                        &(game.roles)
-                            .get((p.id) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
-                        &serde_json::to_value(&("一般通過あごむに")).unwrap(),
-                    )
+                crate::core::game::jinrou::ai_fill::is_ai(
+                    game,
+                    p.get("id").cloned().unwrap_or(serde_json::Value::Null),
+                ) && __xlate_value_compare(
+                    "==",
+                    &(game.roles)
+                        .get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    &serde_json::to_value(&("一般通過あごむに")).unwrap(),
+                )
             })
             .map(|p| p)
             .iter()
@@ -8024,7 +8047,10 @@ impl ContextIsolationTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ctx = crate::core::game::jinrou::ai_fill::build_context(
             game,
-            villager.id,
+            villager
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
             "discussion".to_string(),
         );
         __xlate_assert_not_in(
@@ -8079,17 +8105,25 @@ impl ContextIsolationTest {
         let mut game = make_ai_game(2, 7);
         let mut seer = role_of(game, "占い師".to_string());
         let mut wolf = role_of(game, "人狼".to_string());
-        crate::core::game::jinrou::ai_fill::_set_seer_action(game, seer.id, wolf.id);
+        crate::core::game::jinrou::ai_fill::_set_seer_action(
+            game,
+            seer.get("id").cloned().unwrap_or(serde_json::Value::Null),
+            wolf.get("id").cloned().unwrap_or(serde_json::Value::Null),
+        );
         let mut villager = game
             .players
             .iter()
             .cloned()
             .filter(|p| {
-                !(seer.id, wolf.id).contains(&p.id)
+                !(
+                    seer.get("id").cloned().unwrap_or(serde_json::Value::Null),
+                    wolf.get("id").cloned().unwrap_or(serde_json::Value::Null),
+                )
+                    .contains(&p.get("id").cloned().unwrap_or(serde_json::Value::Null))
                     && __xlate_value_compare(
                         "!=",
                         &(game.roles)
-                            .get((p.id) as usize)
+                            .get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
                             .unwrap_or_else(|| {
                                 __xlate_raise("IndexError", "list index out of range".to_string())
                             })
@@ -8105,7 +8139,10 @@ impl ContextIsolationTest {
         let mut ctx_text =
             serde_json::to_string(&crate::core::game::jinrou::ai_fill::build_context(
                 game,
-                villager.id,
+                villager
+                    .get("id")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
                 "vote".to_string(),
             ))
             .unwrap();
@@ -8124,7 +8161,7 @@ impl ContextIsolationTest {
         );
         let mut seer_ctx = crate::core::game::jinrou::ai_fill::build_context(
             game,
-            seer.id,
+            seer.get("id").cloned().unwrap_or(serde_json::Value::Null),
             "discussion".to_string(),
         );
         __xlate_assert_eq(
@@ -8173,7 +8210,7 @@ impl ContextIsolationTest {
                 __xlate_value_compare(
                     "==",
                     &(game.roles)
-                        .get(((**p).id) as usize)
+                        .get(((**p).get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
@@ -8185,7 +8222,10 @@ impl ContextIsolationTest {
             .collect::<Vec<_>>();
         let mut ctx = crate::core::game::jinrou::ai_fill::build_context(
             game,
-            __xlate_index(&wolves, 0 as i64).id,
+            __xlate_index(&wolves, 0 as i64)
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
             "night".to_string(),
         );
         __xlate_assert_in(
@@ -8464,14 +8504,29 @@ impl FallbackTest {
         let mut speaker = __xlate_index(&game.alive_players, 2 as i64);
         let mut speech = crate::core::game::jinrou::ai_fill::fallback_speech(
             game,
-            speaker.id,
+            speaker
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
             Some(__XlateRandom::new_seeded(3)),
         );
         let mut others = game
             .alive_players
             .iter()
-            .filter(|p| (**p).id != speaker.id)
-            .map(|p| ((*p).display_name).clone())
+            .filter(|p| {
+                (**p).get("id").cloned().unwrap_or(serde_json::Value::Null)
+                    != speaker
+                        .get("id")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+            })
+            .map(|p| {
+                ((*p)
+                    .get("display_name")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null))
+                .clone()
+            })
             .collect::<std::collections::HashSet<_>>();
         __xlate_assert_true(
             __xlate_py_builtin(
@@ -8497,8 +8552,16 @@ impl FallbackTest {
                     (("name").to_string(), serde_json::to_value(&("x")).unwrap()),
                     (
                         ("text").to_string(),
-                        serde_json::to_value(&(format!("{}さんが怪しい", target.display_name)))
-                            .unwrap(),
+                        serde_json::to_value(
+                            &(format!(
+                                "{}さんが怪しい",
+                                target
+                                    .get("display_name")
+                                    .cloned()
+                                    .unwrap_or(serde_json::Value::Null)
+                            )),
+                        )
+                        .unwrap(),
                     ),
                 ]
                 .into_iter()
@@ -8510,7 +8573,13 @@ impl FallbackTest {
                     (
                         ("text").to_string(),
                         serde_json::to_value(
-                            &(format!("やっぱり{}さんだと思う", target.display_name)),
+                            &(format!(
+                                "やっぱり{}さんだと思う",
+                                target
+                                    .get("display_name")
+                                    .cloned()
+                                    .unwrap_or(serde_json::Value::Null)
+                            )),
                         )
                         .unwrap(),
                     ),
@@ -8531,7 +8600,13 @@ impl FallbackTest {
             vec![
                 (
                     ("name").to_string(),
-                    serde_json::to_value(&(seer.display_name)).unwrap(),
+                    serde_json::to_value(
+                        &(seer
+                            .get("display_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("claim").to_string(),
@@ -8637,7 +8712,7 @@ impl OrchestrationFallbackTest {
                 __xlate_value_compare(
                     "==",
                     &(game.roles)
-                        .get(((**p).id) as usize)
+                        .get(((**p).get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
@@ -8651,10 +8726,11 @@ impl OrchestrationFallbackTest {
             __xlate_py_builtin(
                 "any",
                 vec![__XlatePyVal::List(
-                    ((wolves
-                        .iter()
-                        .cloned()
-                        .map(|w| game.night_actions.get(&w.id).is_some()))
+                    ((wolves.iter().cloned().map(|w| {
+                        game.night_actions
+                            .get(&w.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                            .is_some()
+                    }))
                     .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_35| __XlatePyVal::Bool(*(__pyv_35)))
@@ -8687,18 +8763,19 @@ impl OrchestrationFallbackTest {
             None,
         );
         for p in game.players {
-            if crate::core::game::jinrou::ai_fill::is_ai(game, p.id)
-                && __xlate_value_compare(
-                    "in",
-                    &(game.roles)
-                        .get((p.id) as usize)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("IndexError", "list index out of range".to_string())
-                        })
-                        .clone(),
-                    &serde_json::to_value(&(("占い師".to_string(), "騎士".to_string()))).unwrap(),
-                )
-            {
+            if crate::core::game::jinrou::ai_fill::is_ai(
+                game,
+                p.get("id").cloned().unwrap_or(serde_json::Value::Null),
+            ) && __xlate_value_compare(
+                "in",
+                &(game.roles)
+                    .get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                &serde_json::to_value(&(("占い師".to_string(), "騎士".to_string()))).unwrap(),
+            ) {
                 __xlate_assert_in(
                     __xlate_py_attr(__xlate_py_from_json(&(p)), "id"),
                     __xlate_py_from_json(&(game.night_actions)),
@@ -8708,10 +8785,13 @@ impl OrchestrationFallbackTest {
             }
         }
         for p in game.players {
-            if crate::core::game::jinrou::ai_fill::is_ai(game, p.id) {
+            if crate::core::game::jinrou::ai_fill::is_ai(
+                game,
+                p.get("id").cloned().unwrap_or(serde_json::Value::Null),
+            ) {
                 let mut voted = __xlate_val_to_i64(
                     &(game.voted_count)
-                        .get((p.id) as usize)
+                        .get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
@@ -8948,7 +9028,11 @@ impl SnapshotAiTest {
         ]);
         let mut seer = role_of(game, "占い師".to_string());
         let mut wolf = role_of(game, "人狼".to_string());
-        crate::core::game::jinrou::ai_fill::_set_seer_action(game, seer.id, wolf.id);
+        crate::core::game::jinrou::ai_fill::_set_seer_action(
+            game,
+            seer.get("id").cloned().unwrap_or(serde_json::Value::Null),
+            wolf.get("id").cloned().unwrap_or(serde_json::Value::Null),
+        );
         let mut state =
             crate::core::game::jinrou::jinrou_snapshot::build_state(game, "day_start".to_string());
         {
@@ -9058,7 +9142,12 @@ impl SnapshotAiTest {
                         .players
                         .iter()
                         .cloned()
-                        .filter(|p| restored.ai_players.get(&p.id).is_some())
+                        .filter(|p| {
+                            restored
+                                .ai_players
+                                .get(&p.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                                .is_some()
+                        })
                         .map(|p| {
                             todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                         }))

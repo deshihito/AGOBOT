@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 209,
- "full": 170,
- "partial": 26,
+ "full": 168,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_rta_role_panel_fixes.py:10:0",

@@ -1358,7 +1358,7 @@ impl ThirtyOneGame {
             self.total = 0;
             if ((self.alive).len() as i64) == 1 {
                 self.finished = true;
-                self.winner = Some(self.alive[0 as usize]);
+                self.winner = Some(self.alive[(0) as usize]);
                 self.turn_index = Some(serde_json::to_value(&(0)).unwrap());
             } else {
                 self.turn_index = Some(

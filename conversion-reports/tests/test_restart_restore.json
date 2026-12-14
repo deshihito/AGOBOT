@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 598,
- "full": 535,
- "partial": 38,
+ "full": 534,
+ "partial": 39,
  "unsupported": [
   {
    "src": "tests/test_restart_restore.py:50:4",

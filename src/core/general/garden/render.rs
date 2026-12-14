@@ -2844,9 +2844,9 @@ pub const WIDTH: i64 = 1080;
 
 pub const HEIGHT: i64 = 470;
 
-pub fn __data_CELL() -> &'static i64 {
+pub fn __data_CELL() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __floordiv(WIDTH, crate::core::general::garden::garden::POT_COUNT))
+    *DATA.get_or_init(|| __floordiv(WIDTH, crate::core::general::garden::garden::POT_COUNT))
 }
 
 pub const GROUND_Y: i64 = 412;
@@ -3101,8 +3101,8 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
     for i in 0..((points).len() as i64) - 1 {
         let mut w = std::cmp::max(
             3,
-            ((width as f64) * (1.0 - __truediv((i as f64), (((points).len() as i64) as f64)))
-                + 3.0 as i64),
+            (((width as f64) * (1.0 - __truediv((i as f64), (((points).len() as i64) as f64)))
+                + 3.0) as i64),
         );
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
@@ -3125,7 +3125,7 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
                 &points,
                 std::cmp::min(
                     ((points).len() as i64) - 1,
-                    ((((points).len() as i64) as f64) * f as i64),
+                    (((((points).len() as i64) as f64) * f) as i64),
                 ) as i64,
             )
         })

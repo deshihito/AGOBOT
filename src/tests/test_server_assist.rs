@@ -1902,7 +1902,9 @@ impl __XlateTempFile {
     }
 }
 
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -1933,7 +1935,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -1942,7 +1946,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -6432,6 +6438,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -10591,8 +10610,38 @@ impl ServerAssistPanelTest {
                 self.__base.long_message,
                 None,
             );
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((value).to_string()),
+                __XlatePyVal::List(
+                    ({
+                        let __v = ((SUPPORT_ACTIONS_BY_GENRE)
+                            .get((genre).as_str().unwrap_or(""))
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", genre)))
+                            .clone());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .filter_map(|__comp_item| {
+                        let (_label, v) = __comp_item.clone();
+                        Some(v)
+                    })
+                    .collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
         for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.as_object().unwrap().iter() {
@@ -10667,7 +10716,7 @@ impl ServerAssistPanelTest {
                 vec![__XlatePyVal::List(
                     (feature_values)
                         .iter()
-                        .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
+                        .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
                         .collect(),
                 )],
             ),
@@ -10677,28 +10726,28 @@ impl ServerAssistPanelTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool({
-                let __pyc_16 = __xlate_py_set_of(__XlatePyVal::Dict(
+                let __pyc_18 = __xlate_py_set_of(__XlatePyVal::Dict(
                     ASSIST_PRESET_ACTIONS
                         .iter()
-                        .map(|__pyv_14| {
-                            (__XlatePyVal::Str((&__pyv_14.0).to_string()), {
-                                let __pyt_15 = (&__pyv_14.1);
+                        .map(|__pyv_16| {
+                            (__XlatePyVal::Str((&__pyv_16.0).to_string()), {
+                                let __pyt_17 = (&__pyv_16.1);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Str((&__pyt_15.0).to_string()),
-                                    __XlatePyVal::Str((&__pyt_15.1).to_string()),
-                                    __XlatePyVal::Str((&__pyt_15.2).to_string()),
+                                    __XlatePyVal::Str((&__pyt_17.0).to_string()),
+                                    __XlatePyVal::Str((&__pyt_17.1).to_string()),
+                                    __XlatePyVal::Str((&__pyt_17.2).to_string()),
                                 ])
                             })
                         })
                         .collect(),
                 ));
-                let __pyc_20 = __xlate_py_set_of(__XlatePyVal::List(
+                let __pyc_22 = __xlate_py_set_of(__XlatePyVal::List(
                     (assist_values)
                         .iter()
-                        .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
+                        .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
                         .collect(),
                 ));
-                __xlate_py_compare("<=", &__pyc_16, &__pyc_20)
+                __xlate_py_compare("<=", &__pyc_18, &__pyc_22)
             }),
             self.__base.long_message,
             None,
@@ -10812,13 +10861,17 @@ impl ServerAssistPanelTest {
         (cog.dispatch(interaction, "server_assist".to_string())).await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         let mut message = interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .await_args
-            .args[0 as usize];
+            .args[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_welcome_view_has_channel_selects_and_buttons(&mut self) {
@@ -10876,8 +10929,8 @@ impl ServerAssistPanelTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_23| match (__pyv_23) {
-                        Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
+                    .map(|__pyv_25| match (__pyv_25) {
+                        Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10890,8 +10943,8 @@ impl ServerAssistPanelTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_27| match (__pyv_27) {
-                        Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),
+                    .map(|__pyv_29| match (__pyv_29) {
+                        Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10904,8 +10957,8 @@ impl ServerAssistPanelTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_31| match (__pyv_31) {
-                        Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()),
+                    .map(|__pyv_33| match (__pyv_33) {
+                        Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10918,8 +10971,8 @@ impl ServerAssistPanelTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_35| match (__pyv_35) {
-                        Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
+                    .map(|__pyv_37| match (__pyv_37) {
+                        Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -11146,7 +11199,9 @@ impl ServerAssistPanelTest {
         (button.callback(interaction)).await;
         interaction
             .get_attr("response")
-            .edit_message
+            .get("edit_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
     }
 }

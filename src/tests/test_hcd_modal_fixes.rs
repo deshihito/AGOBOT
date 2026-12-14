@@ -580,7 +580,9 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -611,7 +613,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -620,7 +624,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -4845,6 +4851,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -5579,7 +5598,7 @@ impl TradeModalPlaceholderTest {
         } {
             let mut modal = TradeModal(__XlateNamespace::new(vec![]), side);
             __xlate_assert_true(
-                match &(modal.amount.get_placeholder()) {
+                match &(modal.amount.clone().get_placeholder()) {
                     Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                     None => __XlatePyVal::Null,
                 },
@@ -5588,7 +5607,7 @@ impl TradeModalPlaceholderTest {
             );
             __xlate_assert_in(
                 __XlatePyVal::Str(("例:").to_string()),
-                match &(modal.amount.get_placeholder()) {
+                match &(modal.amount.clone().get_placeholder()) {
                     Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                     None => __XlatePyVal::Null,
                 },
@@ -5648,7 +5667,7 @@ impl ItemAmountModalPlaceholderTest {
         } {
             let mut modal = ItemAmountModal::new(__XlateNamespace::new(vec![]), action);
             __xlate_assert_true(
-                match &(modal.item.get_placeholder()) {
+                match &(modal.item.clone().get_placeholder()) {
                     Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                     None => __XlatePyVal::Null,
                 },
@@ -5656,7 +5675,7 @@ impl ItemAmountModalPlaceholderTest {
                 Some(format!("{}", action)),
             );
             __xlate_assert_true(
-                match &(modal.amount.get_placeholder()) {
+                match &(modal.amount.clone().get_placeholder()) {
                     Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                     None => __XlatePyVal::Null,
                 },
@@ -5669,7 +5688,7 @@ impl ItemAmountModalPlaceholderTest {
         let mut use_modal = ItemAmountModal::new(__XlateNamespace::new(vec![]), "use".to_string());
         __xlate_assert_in(
             __XlatePyVal::Str(("1固定").to_string()),
-            match &(use_modal.amount.get_placeholder()) {
+            match &(use_modal.amount.clone().get_placeholder()) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -5683,7 +5702,7 @@ impl ItemAmountModalPlaceholderTest {
             let mut modal = ItemAmountModal::new(__XlateNamespace::new(vec![]), action);
             __xlate_assert_not_in(
                 __XlatePyVal::Str(("1固定").to_string()),
-                match &(modal.amount.get_placeholder()) {
+                match &(modal.amount.clone().get_placeholder()) {
                     Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                     None => __XlatePyVal::Null,
                 },

@@ -1749,7 +1749,9 @@ impl Drop for __XlateRLockGuard {
         self.lock.release();
     }
 }
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -1780,7 +1782,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -1789,7 +1793,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -2765,28 +2771,15 @@ impl KVStore {
         }
     }
     pub fn _read_file(&self) -> Value {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/support/storage.py:319:8)
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            data
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        }
-    }
-    pub fn _write_file(&self, data: &Value) {
-        let mut folder = std::path::Path::new(&__xlate_abspath(&self.path))
-            .parent()
-            .map(|__s| __s.to_string_lossy().into_owned())
-            .unwrap_or_default();
+        let mut data: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_18: Option<()> = None;
+            let mut __try_ret_18: Option<Value> = None;
             let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_17 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    let (mut fd, mut tmp) =
-                        __xlate_mkstemp(Some(".json"), Some(".bot_kv_"), Some(&*folder), false);
-                    // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:333:12)
-                    std::fs::rename(&tmp, &self.path).unwrap();
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    let f = self.path.to_string();
+                    data = json.load(f);
                     None
                 }));
             match __try_res_17 {
@@ -2799,17 +2792,37 @@ impl KVStore {
                 Err(__payload) => {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "OSError") {
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError") {
                             let __h_res_20 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    __data_logger().exception(&format!(
-                                        "保存ファイルに書けませんでした: {}",
-                                        self.path
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
                                     ));
                                     None
                                 }),
                             );
                             match __h_res_20 {
+                                Ok(__hr) => {
+                                    __try_ret_18 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_19 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "OSError|ValueError") {
+                            let __h_res_21 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    __data_logger().exception(&format!(
+                                        "保存ファイルを読めませんでした: {}",
+                                        self.path
+                                    ));
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_21 {
                                 Ok(__hr) => {
                                     __try_ret_18 = __hr;
                                 }
@@ -2829,18 +2842,84 @@ impl KVStore {
                 std::panic::resume_unwind(__p);
             }
             if let Some(__v) = __try_ret_18 {
+                return __v;
+            }
+        }
+        if (data.is_object()) {
+            data
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    pub fn _write_file(&self, data: &Value) {
+        let mut folder = std::path::Path::new(&__xlate_abspath(&self.path))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_23: Option<()> = None;
+            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_22 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let (mut fd, mut tmp) =
+                        __xlate_mkstemp(Some(".json"), Some(".bot_kv_"), Some(&*folder), false);
+                    // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:333:12)
+                    std::fs::rename(&tmp, &self.path).unwrap();
+                    None
+                }));
+            match __try_res_22 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_23 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "OSError") {
+                            let __h_res_25 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "保存ファイルに書けませんでした: {}",
+                                        self.path
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_25 {
+                                Ok(__hr) => {
+                                    __try_ret_23 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_24 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_24 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_24 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_24 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_23 {
                 return;
             }
         }
     }
     pub fn load_local(&self) -> Value {
-        let __lock_21 = {
+        let __lock_26 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut section = __get(&self._read_file(), &self.namespace);
-        drop(__lock_21);
+        drop(__lock_26);
         if (section.is_object()) {
             serde_json::to_value(&(section)).unwrap_or(serde_json::Value::Null)
         } else {
@@ -2849,13 +2928,13 @@ impl KVStore {
     }
     // UNIMPLEMENTED: function `_update_local` has unannotated parameter(s): change (core/support/storage.py:344:4)
     pub fn _load_pending(&self) -> Value {
-        let __lock_22 = {
+        let __lock_27 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut data = self._read_file();
-        drop(__lock_22);
+        drop(__lock_27);
         let mut group = __get(&data, PENDING_SECTION);
         let mut raw = if (group.is_object()) {
             Some((__get(&group, &self.namespace)).clone())
@@ -2901,7 +2980,7 @@ impl KVStore {
         pending
     }
     pub fn _persist_pending(&self) {
-        let __lock_23 = {
+        let __lock_28 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2926,7 +3005,7 @@ impl KVStore {
                 .unwrap_or(serde_json::to_value(&(())).unwrap());
         }
         self._write_file(&(data));
-        drop(__lock_23);
+        drop(__lock_28);
     }
     pub fn _record_pending(&self, key: String, item: &Value) -> bool {
         if __xlate_value_compare("is", &self.client, &{
@@ -3042,17 +3121,17 @@ impl KVStore {
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_25: Option<()> = None;
-                let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_24 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_30: Option<()> = None;
+                let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
                     (self._upsert_remote(key, value)).await;
                     None
                 })())
                 .await;
-                match __try_res_24 {
+                match __try_res_29 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_25 = __r;
+                            __try_ret_30 = __r;
                         } else {
                         }
                     }
@@ -3060,7 +3139,7 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_27 = std::panic::catch_unwind(
+                                let __h_res_32 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         let error: String = __exc.msg.clone();
                                         self._remote_failed("保存".to_string(), error);
@@ -3068,26 +3147,26 @@ impl KVStore {
                                         None
                                     }),
                                 );
-                                match __h_res_27 {
+                                match __h_res_32 {
                                     Ok(__hr) => {
-                                        __try_ret_25 = __hr;
+                                        __try_ret_30 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_26 = Some(__hp);
+                                        __try_pend_31 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_26 = Some(__payload);
+                                __try_pend_31 = Some(__payload);
                             }
                         } else {
-                            __try_pend_26 = Some(__payload);
+                            __try_pend_31 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_26 {
+                if let Some(__p) = __try_pend_31 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_25 {
+                if let Some(__v) = __try_ret_30 {
                     return;
                 }
             }
@@ -3129,17 +3208,17 @@ impl KVStore {
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_29: Option<()> = None;
-                let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_28 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_34: Option<()> = None;
+                let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_33 = __xlate_catch_future((async || -> Option<()> {
                     (self._delete_remote(key)).await;
                     None
                 })())
                 .await;
-                match __try_res_28 {
+                match __try_res_33 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_29 = __r;
+                            __try_ret_34 = __r;
                         } else {
                         }
                     }
@@ -3147,7 +3226,7 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_31 = std::panic::catch_unwind(
+                                let __h_res_36 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         let error: String = __exc.msg.clone();
                                         self._remote_failed("削除".to_string(), error);
@@ -3155,26 +3234,26 @@ impl KVStore {
                                         None
                                     }),
                                 );
-                                match __h_res_31 {
+                                match __h_res_36 {
                                     Ok(__hr) => {
-                                        __try_ret_29 = __hr;
+                                        __try_ret_34 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_30 = Some(__hp);
+                                        __try_pend_35 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_30 = Some(__payload);
+                                __try_pend_35 = Some(__payload);
                             }
                         } else {
-                            __try_pend_30 = Some(__payload);
+                            __try_pend_35 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_30 {
+                if let Some(__p) = __try_pend_35 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_29 {
+                if let Some(__v) = __try_ret_34 {
                     return;
                 }
             }

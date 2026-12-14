@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 660,
- "full": 594,
- "partial": 41,
+ "full": 591,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_server_assist_autoreact.py:22:0",

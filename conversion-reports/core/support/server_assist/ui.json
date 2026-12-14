@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 136,
- "full": 124,
- "partial": 1,
+ "full": 123,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/support/server_assist/ui.py:8:0",

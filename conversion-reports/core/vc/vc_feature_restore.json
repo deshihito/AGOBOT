@@ -2,22 +2,10 @@
  "source": "core/vc/vc_feature_restore.py",
  "from": "python",
  "to": "rust",
- "total": 199,
- "full": 179,
+ "total": 203,
+ "full": 185,
  "partial": 15,
  "unsupported": [
-  {
-   "src": "core/vc/vc_feature_restore.py:44:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:45:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "core/vc/vc_feature_restore.py:115:0",
    "node": "Function",

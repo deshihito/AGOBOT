@@ -4240,7 +4240,9 @@ impl AutoReactEmojiModal {
                 __ui_10, __ui_11, None, __ui_14, None, __ui_13, None, __ui_12, None, None,
             )
         };
-        __this.clone().add_item(__this.emoji_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.emoji_input.clone().into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {

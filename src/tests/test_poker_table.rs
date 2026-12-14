@@ -3631,6 +3631,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7998,7 +8011,7 @@ impl PokerMoneyTest {
         self.cog = crate::core::game::poker::cog::Poker::new(bot);
         self.tmp = std::path::PathBuf::from(format!(
             "{}{}",
-            self.__base.test_id.clone().replace(&".", &"_"),
+            self.__base.test_id.clone().replace(".", "_"),
             "_chips.json"
         ));
         self.cog.custody = crate::core::game::poker::cog::ChipCustodyStore::new(self.tmp);
@@ -8025,7 +8038,7 @@ impl PokerMoneyTest {
     }
     pub async fn test_buyin_moves_coins_to_chips(&mut self) {
         let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 500)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(self.wallet.balances)),
@@ -8067,9 +8080,7 @@ impl PokerMoneyTest {
     }
     pub async fn test_buyin_insufficient_rejected(&mut self) {
         let (mut ok, _) = (self.cog.buy_in(self.table, user(2), 500)).await;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(self.wallet.balances)),
@@ -8089,9 +8100,7 @@ impl PokerMoneyTest {
     pub async fn test_buyin_wrong_phase_rejected(&mut self) {
         self.table.phase = "betting".to_string();
         let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(self.wallet.balances)),
@@ -8106,12 +8115,10 @@ impl PokerMoneyTest {
         self.table.phase = "continue".to_string();
         self.table.stacks[1] = serde_json::to_value(&(500)).unwrap();
         let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         self.table.stacks[1] = serde_json::to_value(&(50)).unwrap();
         let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(self.table.stacks)),

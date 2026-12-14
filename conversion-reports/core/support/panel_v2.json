@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 488,
- "full": 436,
- "partial": 20,
+ "full": 434,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/panel_v2.py:5:0",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 874,
- "full": 735,
- "partial": 82,
+ "full": 733,
+ "partial": 84,
  "unsupported": [
   {
    "src": "tests/test_money_panel.py:33:0",

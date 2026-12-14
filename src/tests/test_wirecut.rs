@@ -2495,6 +2495,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6322,7 +6335,7 @@ impl WireCutGameTest {
                     self.__base.long_message,
                     None,
                 );
-                if slot[1 as usize] == "even" {
+                if slot[(1) as usize] == "even" {
                     __xlate_assert_eq(
                         __xlate_py_binop(
                             "%",
@@ -6333,7 +6346,7 @@ impl WireCutGameTest {
                         self.__base.long_message,
                         None,
                     );
-                } else if slot[1 as usize] == "odd" {
+                } else if slot[(1) as usize] == "odd" {
                     __xlate_assert_eq(
                         __xlate_py_binop(
                             "%",
@@ -6344,7 +6357,7 @@ impl WireCutGameTest {
                         self.__base.long_message,
                         None,
                     );
-                } else if slot[1 as usize] == "red" {
+                } else if slot[(1) as usize] == "red" {
                     __xlate_assert_eq(
                         __XlatePyVal::Int((actual) as i128),
                         __XlatePyVal::Int((RED) as i128),

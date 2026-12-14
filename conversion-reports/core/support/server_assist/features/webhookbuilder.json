@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 255,
- "full": 216,
- "partial": 16,
+ "full": 212,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:11:0",

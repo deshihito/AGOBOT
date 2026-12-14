@@ -4358,9 +4358,9 @@ pub const MEME_MAX_EDGE: i64 = 1200;
 
 pub const MEME_MAX_TEXT: i64 = 100;
 
-pub fn __data_MEME_MAX_IMAGE_BYTES() -> &'static i64 {
+pub fn __data_MEME_MAX_IMAGE_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 8 * 1024 * 1024)
+    *DATA.get_or_init(|| 8 * 1024 * 1024)
 }
 
 pub const MEME_WAIT_TIMEOUT: f64 = 120.0;
@@ -4395,7 +4395,7 @@ pub fn _meme_font_path() -> Option<String> {
                                 .map(|__s| __s.to_string_lossy().into_owned())
                                 .unwrap_or_default()
                                 .to_lowercase()
-                                .replace(&"_", &"")
+                                .replace("_", "")
                                 .contains(&needle)),
                         )
                         .unwrap(),
@@ -4469,8 +4469,8 @@ pub fn render_meme_png(
     if scale < 1.0 {
         let mut img = img.resize(
             (
-                std::cmp::max(1, (img.width * scale as i64)),
-                std::cmp::max(1, (img.height * scale as i64)),
+                std::cmp::max(1, ((img.width * scale) as i64)),
+                std::cmp::max(1, ((img.height * scale) as i64)),
             ),
             Image.LANCZOS,
         );
@@ -4479,10 +4479,10 @@ pub fn render_meme_png(
     }
     let (mut W, mut H) = img.size;
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
-    let mut margin_x = std::cmp::max(10, (W * 0.04 as i64));
-    let mut margin_y = std::cmp::max(8, (H * 0.03 as i64));
+    let mut margin_x = std::cmp::max(10, ((W * 0.04) as i64));
+    let mut margin_y = std::cmp::max(8, ((H * 0.03) as i64));
     let mut max_w = W - margin_x * 2;
-    let mut band_h = (H * 0.3 as i64);
+    let mut band_h = ((H * 0.3) as i64);
     let mut max_size = std::cmp::max(16, __floordiv(W, 9));
     fn draw_block(text: String, at_top: bool) {
         let (mut font, mut lines, mut lh, mut size) =
@@ -4629,7 +4629,7 @@ impl MemeMixin {
                 __data_MEME_MAX_IMAGE_BYTES()
             }
         };
-        std::cmp::min((limit as i64), __data_MEME_MAX_IMAGE_BYTES())
+        std::cmp::min(((limit) as i64), __data_MEME_MAX_IMAGE_BYTES())
     }
     pub async fn _meme_build_file(
         &self,

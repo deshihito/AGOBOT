@@ -2,9 +2,9 @@
  "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total": 217,
- "full": 187,
- "partial": 12,
+ "total": 219,
+ "full": 192,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:20:8",
@@ -49,30 +49,6 @@
    "reason": "module function `pathlib.Path` has no rule"
   },
   {
-   "src": "tests/test_embeds_and_shortcut_guard.py:35:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resolve` has no rule"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:38:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:38:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:39:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_embeds_and_shortcut_guard.py:54:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -80,12 +56,6 @@
   },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:55:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:61:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 944,
- "full": 850,
- "partial": 17,
+ "full": 849,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/game/clan/cog.py:25:0",

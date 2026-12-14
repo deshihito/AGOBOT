@@ -2232,19 +2232,19 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const POT_COUNT: i64 = 3;
 
-pub fn __data_WATER_BOOST_SECONDS() -> &'static i64 {
+pub fn __data_WATER_BOOST_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 2 * 3600)
+    *DATA.get_or_init(|| 2 * 3600)
 }
 
-pub fn __data_WATER_COOLDOWN_SECONDS() -> &'static i64 {
+pub fn __data_WATER_COOLDOWN_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 4 * 3600)
+    *DATA.get_or_init(|| 4 * 3600)
 }
 
-pub fn __data_PRUNE_COOLDOWN_SECONDS() -> &'static i64 {
+pub fn __data_PRUNE_COOLDOWN_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 24 * 3600)
+    *DATA.get_or_init(|| 24 * 3600)
 }
 
 pub const PRUNE_FORM_POINTS: f64 = 10.0;
@@ -2428,7 +2428,7 @@ pub fn new_plant(species_id: String, now: i64, mut rng: Option<__XlateRandom>) -
             ),
             (
                 ("planted_at").to_string(),
-                serde_json::to_value(&(now as i64)).unwrap(),
+                serde_json::to_value(&((now) as i64)).unwrap(),
             ),
             (
                 ("growth").to_string(),
@@ -2436,7 +2436,7 @@ pub fn new_plant(species_id: String, now: i64, mut rng: Option<__XlateRandom>) -
             ),
             (
                 ("updated_at").to_string(),
-                serde_json::to_value(&(now as i64)).unwrap(),
+                serde_json::to_value(&((now) as i64)).unwrap(),
             ),
             (
                 ("last_watered_at").to_string(),
@@ -2514,7 +2514,7 @@ pub fn mature_seconds(plant: &Value) -> f64 {
 pub fn effective_growth(plant: &Value, now: i64) -> f64 {
     let mut elapsed = std::cmp::max(
         0,
-        (now as i64)
+        ((now) as i64)
             - __xlate_val_to_i64(
                 &(plant)
                     .get("updated_at")
@@ -2573,7 +2573,7 @@ pub fn stage_label(plant: &Value, now: i64) -> String {
 
 pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
     let mut changed = false;
-    now = (now as i64);
+    now = ((now) as i64);
     let mut old_growth = __xlate_val_to_f64(
         &(plant)
             .get("growth")
@@ -2597,7 +2597,7 @@ pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
             plant["matured_at"] = serde_json::to_value(&(old_updated)).unwrap();
         } else {
             plant["matured_at"] =
-                serde_json::to_value(&(old_updated + (cap - old_growth as i64))).unwrap();
+                serde_json::to_value(&(old_updated + ((cap - old_growth) as i64))).unwrap();
         }
         changed = true;
         if __xlate_value_compare(
@@ -2644,7 +2644,7 @@ pub fn seconds_to_next_stage(plant: &Value, now: i64) -> Option<i64> {
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
     } {
         if ratio < threshold {
-            return Some(std::cmp::max(0, (threshold * cap - growth as i64)));
+            return Some(std::cmp::max(0, ((threshold * cap - growth) as i64)));
         }
     }
     {
@@ -2657,7 +2657,7 @@ pub fn can_water(plant: &Value, now: i64) -> bool {
     if __xlate_value_compare("is-not", &(last).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) && (now as i64) - __xlate_val_to_i64(last) < __data_WATER_COOLDOWN_SECONDS()
+    }) && ((now) as i64) - __xlate_val_to_i64(last) < __data_WATER_COOLDOWN_SECONDS()
     {
         return false;
     }
@@ -2686,7 +2686,7 @@ pub fn water_cooldown_left(plant: &Value, now: i64) -> i64 {
     }
     std::cmp::max(
         0,
-        __data_WATER_COOLDOWN_SECONDS() - ((now as i64) - __xlate_val_to_i64(last)),
+        __data_WATER_COOLDOWN_SECONDS() - (((now) as i64) - __xlate_val_to_i64(last)),
     )
 }
 
@@ -2705,7 +2705,7 @@ pub fn apply_water(mut plant: &Value, now: i64) -> bool {
         ) + (__data_WATER_BOOST_SECONDS() as f64)),
     )
     .unwrap();
-    plant["last_watered_at"] = serde_json::to_value(&(now as i64)).unwrap();
+    plant["last_watered_at"] = serde_json::to_value(&((now) as i64)).unwrap();
     if __xlate_value_compare(
         "==",
         &(plant)
@@ -2795,7 +2795,7 @@ pub fn can_prune(plant: &Value, now: i64) -> bool {
     __xlate_value_compare("is", &(last).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) || (now as i64) - __xlate_val_to_i64(last) >= __data_PRUNE_COOLDOWN_SECONDS()
+    }) || ((now) as i64) - __xlate_val_to_i64(last) >= __data_PRUNE_COOLDOWN_SECONDS()
 }
 
 pub fn prune_cooldown_left(plant: &Value, now: i64) -> i64 {
@@ -2808,7 +2808,7 @@ pub fn prune_cooldown_left(plant: &Value, now: i64) -> i64 {
     }
     std::cmp::max(
         0,
-        __data_PRUNE_COOLDOWN_SECONDS() - ((now as i64) - __xlate_val_to_i64(last)),
+        __data_PRUNE_COOLDOWN_SECONDS() - (((now) as i64) - __xlate_val_to_i64(last)),
     )
 }
 
@@ -2826,7 +2826,7 @@ pub fn apply_prune(mut plant: &Value, now: i64) -> bool {
         ) + PRUNE_FORM_POINTS),
     )
     .unwrap();
-    plant["last_prune_at"] = serde_json::to_value(&(now as i64)).unwrap();
+    plant["last_prune_at"] = serde_json::to_value(&((now) as i64)).unwrap();
     true
 }
 
@@ -2861,7 +2861,7 @@ pub fn _implied_matured_at(plant: &Value, now: i64) -> Option<i64> {
     if growth >= cap {
         return Some(updated);
     }
-    Some(updated + (cap - growth as i64))
+    Some(updated + ((cap - growth) as i64))
 }
 
 pub fn _fruit_ready_at(plant: &Value, now: i64) -> Option<i64> {
@@ -2891,7 +2891,7 @@ pub fn fruit_ready(plant: &Value, now: i64) -> bool {
         return false;
     }
     let mut ready_at = _fruit_ready_at(plant, now);
-    ready_at.is_some() && (now as i64) >= ready_at.unwrap()
+    ready_at.is_some() && ((now) as i64) >= ready_at.unwrap()
 }
 
 pub fn fruit_in_seconds(plant: &Value, now: i64) -> Option<i64> {
@@ -2910,7 +2910,7 @@ pub fn fruit_in_seconds(plant: &Value, now: i64) -> Option<i64> {
     if ready_at.is_none() {
         return { None };
     }
-    Some(std::cmp::max(0, ready_at.unwrap() - (now as i64)))
+    Some(std::cmp::max(0, ready_at.unwrap() - ((now) as i64)))
 }
 
 pub fn apply_pick_fruit(mut plant: &Value, now: i64) -> bool {
@@ -2927,7 +2927,7 @@ pub fn apply_pick_fruit(mut plant: &Value, now: i64) -> bool {
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fruit_cycle_seconds")))
         .clone(),
     );
-    plant["fruit_ready_at"] = serde_json::to_value(&((now as i64) + cycle)).unwrap();
+    plant["fruit_ready_at"] = serde_json::to_value(&(((now) as i64) + cycle)).unwrap();
     true
 }
 

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 391,
- "full": 346,
- "partial": 17,
+ "full": 345,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_leaderboard_image.py:19:12",

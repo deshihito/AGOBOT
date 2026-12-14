@@ -5003,6 +5003,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -5729,7 +5742,9 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
                         if emoji_names.contains(&r#match.group(1)) {
                             found.push(format!(
                                 "{}:{} f文字列セグメントに {{{}}} が残っている",
-                                path.name,
+                                path.file_name()
+                                    .map(|__s| __s.to_string_lossy().into_owned())
+                                    .unwrap_or_default(),
                                 value.lineno,
                                 r#match.group(1)
                             ));
@@ -5748,7 +5763,9 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
                 if emoji_names.contains(&r#match.group(1)) {
                     found.push(format!(
                         "{}:{} 通常文字列に {{{}}} が残っている",
-                        path.name,
+                        path.file_name()
+                            .map(|__s| __s.to_string_lossy().into_owned())
+                            .unwrap_or_default(),
                         node.lineno,
                         r#match.group(1)
                     ));
@@ -5765,7 +5782,11 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
                 {
                     found.push(format!(
                         "{}:{} {}= にアプリ絵文字が埋め込まれている",
-                        path.name, node.lineno, kw.arg
+                        path.file_name()
+                            .map(|__s| __s.to_string_lossy().into_owned())
+                            .unwrap_or_default(),
+                        node.lineno,
+                        kw.arg
                     ));
                 }
             }
@@ -5782,7 +5803,11 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
                 {
                     found.push(format!(
                         "{}:{} .{} 代入にアプリ絵文字が埋め込まれている",
-                        path.name, node.lineno, target.attr
+                        path.file_name()
+                            .map(|__s| __s.to_string_lossy().into_owned())
+                            .unwrap_or_default(),
+                        node.lineno,
+                        target.attr
                     ));
                 }
             }
@@ -6074,7 +6099,7 @@ impl SpatialControlViewEmojiTest {
     pub fn test_rot_off_uses_pause_emoji_arg(&mut self) {
         let mut view = self._view("off".to_string());
         __xlate_assert_eq(
-            match &(view.toggle_rot_mode.get_label()) {
+            match &(view.toggle_rot_mode.clone().get_label()) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -6083,7 +6108,7 @@ impl SpatialControlViewEmojiTest {
             None,
         );
         {
-            let __v = match &(view.toggle_rot_mode.get_emoji()) {
+            let __v = match &(view.toggle_rot_mode.clone().get_emoji()) {
                 Some(__pyv_13) => {
                     let __pyo_14 = (__pyv_13);
                     __XlatePyVal::Object(
@@ -6126,7 +6151,7 @@ impl SpatialControlViewEmojiTest {
     pub fn test_rot_standard_has_text_label_without_emoji(&mut self) {
         let mut view = self._view("standard".to_string());
         __xlate_assert_eq(
-            match &(view.toggle_rot_mode.get_label()) {
+            match &(view.toggle_rot_mode.clone().get_label()) {
                 Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -6135,7 +6160,7 @@ impl SpatialControlViewEmojiTest {
             None,
         );
         {
-            let __v = match &(view.toggle_rot_mode.get_emoji()) {
+            let __v = match &(view.toggle_rot_mode.clone().get_emoji()) {
                 Some(__pyv_21) => {
                     let __pyo_22 = (__pyv_21);
                     __XlatePyVal::Object(

@@ -4657,16 +4657,16 @@ pub const MANAGE_PREFIX: &str = "giveaway:manage:";
 
 pub const MAX_WINNERS: i64 = 20;
 
-pub fn __data_MAX_MINUTES() -> &'static i64 {
+pub fn __data_MAX_MINUTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 60 * 24 * 14)
+    *DATA.get_or_init(|| 60 * 24 * 14)
 }
 
 pub const MAX_COST: i64 = 100000;
 
-pub fn __data_KEEP_FINISHED_SECONDS() -> &'static i64 {
+pub fn __data_KEEP_FINISHED_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 7 * 24 * 3600)
+    *DATA.get_or_init(|| 7 * 24 * 3600)
 }
 
 pub fn draw(

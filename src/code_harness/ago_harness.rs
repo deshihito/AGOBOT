@@ -122,7 +122,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -153,7 +155,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -162,7 +166,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {

@@ -1316,11 +1316,11 @@ impl FakeKV {
 }
 
 pub fn entry(over: HashMap<String, Value>) -> Value {
-    let mut now_ms = (std::time::SystemTime::now()
+    let mut now_ms = ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        * 1000.0 as i64);
+        * 1000.0) as i64);
     let mut base = serde_json::Value::Object(
         vec![
             (("id").to_string(), serde_json::to_value(&("m1")).unwrap()),
@@ -1469,14 +1469,14 @@ pub fn test_poll_keeps_failed_for_retry() {
 
 pub fn test_poll_cleans_broken_and_expired() {
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:81:4)
-    let mut old_ms = ((std::time::SystemTime::now()
+    let mut old_ms = (((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
         - (crate::core::general::circulation::worldbox_chat::__data_ENTRY_MAX_AGE_SECONDS()
             as f64)
         - 60.0)
-        * 1000.0 as i64);
+        * 1000.0) as i64);
     let mut kv = FakeKV::new(serde_json::Value::Object(
         vec![
             (
@@ -1626,13 +1626,13 @@ pub fn test_poll_no_resend_when_delete_fails() {
 pub fn test_poll_drops_stale_claim_without_resend() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:151:4)
-    let mut old_ms = ((std::time::SystemTime::now()
+    let mut old_ms = (((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
         - crate::core::general::circulation::worldbox_chat::CLAIM_STALE_SECONDS
         - 10.0)
-        * 1000.0 as i64);
+        * 1000.0) as i64);
     let mut kv = FakeKV::new(serde_json::Value::Object(
         vec![(
             ("m1").to_string(),
@@ -1677,11 +1677,11 @@ pub fn test_poll_drops_stale_claim_without_resend() {
 pub fn test_poll_skips_fresh_claim_from_other_worker() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:167:4)
-    let mut now_ms = (std::time::SystemTime::now()
+    let mut now_ms = ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        * 1000.0 as i64);
+        * 1000.0) as i64);
     let mut kv = FakeKV::new(serde_json::Value::Object(
         vec![(
             ("m1").to_string(),
@@ -1908,11 +1908,11 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
                     (
                         "at".to_string(),
                         serde_json::to_value(
-                            &((std::time::SystemTime::now()
+                            &(((std::time::SystemTime::now()
                                 .duration_since(std::time::UNIX_EPOCH)
                                 .unwrap()
                                 .as_secs_f64()
-                                * 1000.0 as i64)
+                                * 1000.0) as i64)
                                 + 1),
                         )
                         .unwrap(),

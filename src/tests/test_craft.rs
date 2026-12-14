@@ -4673,6 +4673,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8973,7 +8986,7 @@ impl CommissionBoostTest {
             2.0,
         );
         for (row, base_w, boosted_w) in zip(recipe["outcomes"], base, boosted) {
-            if row[3 as usize] {
+            if row[(3) as usize] {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             } else {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -9009,7 +9022,7 @@ impl CommissionBoostTest {
             .map(|(__a, __b)| (__a.clone(), __b.clone()))
             .collect::<Vec<_>>()
             .iter()
-            .filter(|(row, w)| row[3 as usize])
+            .filter(|(row, w)| row[(3) as usize])
             .map(|(row, w)| w)
             .sum::<i64>();
             __truediv(rare, weights.iter().cloned().sum::<i64>())

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 608,
- "full": 568,
- "partial": 30,
+ "full": 567,
+ "partial": 31,
  "unsupported": [
   {
    "src": "tests/test_blackjack_image.py:79:11",

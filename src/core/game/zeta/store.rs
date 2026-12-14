@@ -1477,7 +1477,7 @@ impl CustomSituationStore {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     let f = self.path.to_string();
                     let mut loaded = json.load(f);
-                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    if (loaded.is_object()) {
                         data = loaded;
                     }
                     None
@@ -1528,12 +1528,12 @@ impl CustomSituationStore {
                                                             .unwrap_or_default(),
                                                         format!(
                                                             ".broken-{}",
-                                                            (std::time::SystemTime::now()
+                                                            ((std::time::SystemTime::now()
                                                                 .duration_since(
                                                                     std::time::UNIX_EPOCH
                                                                 )
                                                                 .unwrap()
-                                                                .as_secs_f64()
+                                                                .as_secs_f64())
                                                                 as i64)
                                                         )
                                                     )),

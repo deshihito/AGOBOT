@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "fb445c08c7da7f60c873b17cc16945138f510984",
+ "engine_commit": "cf8007393901b571a61d918790af4832201ed960",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 349347,
- "full": 316441,
- "partial": 18723,
- "converted_nodes": 335164,
- "unsupported": 14183,
- "node_coverage_percent": 95.94,
+ "total_nodes": 350084,
+ "full": 316783,
+ "partial": 19345,
+ "converted_nodes": 336128,
+ "unsupported": 13956,
+ "node_coverage_percent": 96.01,
  "dependencies": [
   "regex = \"1\"",
   "serde = { version = \"1.0\", features = [\"derive\"] }",
@@ -24,27 +24,27 @@
  "unsupported_by_node": [
   [
    "Call",
-   5582
+   5435
   ],
   [
    "MethodCall",
-   2732
+   2679
   ],
   [
    "Function",
-   2557
+   2549
   ],
   [
    "Import",
-   1379
+   1377
   ],
   [
    "Class",
-   564
+   563
   ],
   [
    "Assign",
-   420
+   406
   ],
   [
    "With",
@@ -52,7 +52,7 @@
   ],
   [
    "Try",
-   134
+   133
   ],
   [
    "Slice",
@@ -80,7 +80,7 @@
   ],
   [
    "Subscript",
-   24
+   23
   ],
   [
    "Yield",
@@ -154,31 +154,31 @@
  "unsupported_by_reason": [
   [
    "argument type cannot be proven for assertion comparison",
-   2406
+   2165
   ],
   [
    "keyword arguments are not supported",
-   523
-  ],
-  [
-   "isinstance target/class is not statically known",
-   214
+   527
   ],
   [
    "method `get` has no rule",
-   210
+   224
+  ],
+  [
+   "isinstance target/class is not statically known",
+   209
   ],
   [
    "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",
-   161
+   172
   ],
   [
    "unknown function `getattr` (no rule; not defined in this module)",
-   156
+   157
   ],
   [
    "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
-   123
+   129
   ],
   [
    "method `assert_awaited_once` has no rule",
@@ -186,7 +186,7 @@
   ],
   [
    "assignment target is unsupported",
-   108
+   106
   ],
   [
    "function `callback` has unannotated parameter(s): interaction",
@@ -194,27 +194,27 @@
   ],
   [
    "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   92
+   90
   ],
   [
    "import `numpy` has no Rust mapping",
    83
   ],
   [
+   "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)",
+   79
+  ],
+  [
    "assignment to discord UI .callback attribute is unsupported",
-   81
+   77
   ],
   [
    "inheritance from discord.ui.View is not supported in v1",
    77
   ],
   [
-   "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)",
-   77
-  ],
-  [
    "assignment to discord UI ._value attribute is unsupported",
-   76
+   77
   ],
   [
    "`with` context manager is unsupported",
@@ -226,7 +226,7 @@
   ],
   [
    "default argument requires non-literal expression or unsupported parameter signature",
-   64
+   65
   ],
   [
    "import `discord.ext` has no Rust mapping",
@@ -234,7 +234,11 @@
   ],
   [
    "method `assert_not_awaited` has no rule",
-   63
+   64
+  ],
+  [
+   "statement AsyncWith is not supported in v1",
+   60
   ],
   [
    "project import `core.vc.voice_session` has unresolved symbol(s): get_manager",
@@ -245,20 +249,12 @@
    59
   ],
   [
-   "statement AsyncWith is not supported in v1",
-   59
-  ],
-  [
-   "method `callback` has no rule",
-   59
-  ],
-  [
    "inheritance from discord.ui.Select is not supported in v1",
    56
   ],
   [
    "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
-   54
+   55
   ],
   [
    "import `discord.opus` has no Rust mapping",
@@ -270,7 +266,31 @@
   ],
   [
    "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported",
+   51
+  ],
+  [
+   "method `callback` has no rule",
+   50
+  ],
+  [
+   "discord UI method callback has no rule",
    49
+  ],
+  [
+   "PIL Image.new is unsupported (size shape not proven)",
+   48
+  ],
+  [
+   "method `strip` has no rule",
+   47
+  ],
+  [
+   "method `send` has no rule",
+   47
+  ],
+  [
+   "method `convert` has no rule",
+   46
   ],
   [
    "inheritance from discord.ui.Button is not supported in v1",
@@ -278,39 +298,59 @@
   ],
   [
    "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)",
+   45
+  ],
+  [
+   "method `execute` has no rule",
    44
-  ],
-  [
-   "method `strip` has no rule",
-   43
-  ],
-  [
-   "function `start_recruit` has unannotated parameter(s): interaction",
-   43
-  ],
-  [
-   "method `convert` has no rule",
-   43
-  ],
-  [
-   "PIL Image.new is unsupported (size shape not proven)",
-   43
   ],
   [
    "inheritance from GamePanelView is not supported in v1",
    42
   ],
   [
-   "method `execute` has no rule",
-   41
+   "method `group` has no rule",
+   40
   ],
   [
-   "method `values` has no rule",
-   40
+   "method `table` has no rule",
+   39
   ],
   [
    "unknown function `_font` (no rule; not defined in this module)",
    39
+  ],
+  [
+   "method `send_message` has no rule",
+   38
+  ],
+  [
+   "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)",
+   38
+  ],
+  [
+   "function `start_recruit` has unannotated parameter(s): interaction",
+   37
+  ],
+  [
+   "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported",
+   37
+  ],
+  [
+   "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2",
+   36
+  ],
+  [
+   "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)",
+   35
+  ],
+  [
+   "unittest.mock.AsyncMock side_effect= value type cannot be proven",
+   35
+  ],
+  [
+   "discord transport method .send() is unsupported",
+   34
   ]
  ],
  "worst_files": [

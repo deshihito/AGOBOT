@@ -1784,12 +1784,12 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
-struct __XlateDeque<T> {
+pub struct __XlateDeque<T> {
     items: std::collections::VecDeque<T>,
     maxlen: Option<i64>,
 }
 impl<T> __XlateDeque<T> {
-    fn new(maxlen: Option<i64>) -> Self {
+    pub fn new(maxlen: Option<i64>) -> Self {
         if let Some(__m) = maxlen {
             if __m < 0 {
                 __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
@@ -1800,14 +1800,14 @@ impl<T> __XlateDeque<T> {
             maxlen,
         }
     }
-    fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
+    pub fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
         let mut __d = Self::new(maxlen);
         for __x in __v {
             __d.append(__x);
         }
         __d
     }
-    fn append(&mut self, __x: T) {
+    pub fn append(&mut self, __x: T) {
         if self.maxlen == Some(0) {
             return;
         }
@@ -1818,7 +1818,7 @@ impl<T> __XlateDeque<T> {
             }
         }
     }
-    fn appendleft(&mut self, __x: T) {
+    pub fn appendleft(&mut self, __x: T) {
         if self.maxlen == Some(0) {
             return;
         }
@@ -1829,29 +1829,29 @@ impl<T> __XlateDeque<T> {
             }
         }
     }
-    fn extend(&mut self, __v: Vec<T>) {
+    pub fn extend(&mut self, __v: Vec<T>) {
         for __x in __v {
             self.append(__x);
         }
     }
-    fn extendleft(&mut self, __v: Vec<T>) {
+    pub fn extendleft(&mut self, __v: Vec<T>) {
         for __x in __v {
             self.appendleft(__x);
         }
     }
-    fn pop(&mut self) -> T {
+    pub fn pop(&mut self) -> T {
         match self.items.pop_back() {
             Some(__x) => __x,
             None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
         }
     }
-    fn popleft(&mut self) -> T {
+    pub fn popleft(&mut self) -> T {
         match self.items.pop_front() {
             Some(__x) => __x,
             None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
         }
     }
-    fn set(&mut self, __idx: i64, __x: T) {
+    pub fn set(&mut self, __idx: i64, __x: T) {
         let __len = self.items.len() as i64;
         let __i = if __idx < 0 { __len + __idx } else { __idx };
         if __i < 0 || __i >= __len {
@@ -1859,7 +1859,7 @@ impl<T> __XlateDeque<T> {
         }
         self.items[__i as usize] = __x;
     }
-    fn remove_at(&mut self, __idx: i64) {
+    pub fn remove_at(&mut self, __idx: i64) {
         let __len = self.items.len() as i64;
         let __i = if __idx < 0 { __len + __idx } else { __idx };
         if __i < 0 || __i >= __len {
@@ -1867,13 +1867,13 @@ impl<T> __XlateDeque<T> {
         }
         self.items.remove(__i as usize);
     }
-    fn clear(&mut self) {
+    pub fn clear(&mut self) {
         self.items.clear();
     }
-    fn reverse(&mut self) {
+    pub fn reverse(&mut self) {
         self.items.make_contiguous().reverse();
     }
-    fn rotate(&mut self, __n: i64) {
+    pub fn rotate(&mut self, __n: i64) {
         let __len = self.items.len() as i64;
         if __len <= 1 {
             return;
@@ -1881,24 +1881,24 @@ impl<T> __XlateDeque<T> {
         let __k = __n.rem_euclid(__len) as usize;
         self.items.rotate_right(__k);
     }
-    fn len(&self) -> i64 {
+    pub fn len(&self) -> i64 {
         self.items.len() as i64
     }
-    fn is_empty(&self) -> bool {
+    pub fn is_empty(&self) -> bool {
         self.items.is_empty()
     }
-    fn maxlen(&self) -> Option<i64> {
+    pub fn maxlen(&self) -> Option<i64> {
         self.maxlen
     }
 }
 impl<T: Clone> __XlateDeque<T> {
-    fn to_vec(&self) -> Vec<T> {
+    pub fn to_vec(&self) -> Vec<T> {
         self.items.iter().cloned().collect()
     }
-    fn copy(&self) -> Self {
+    pub fn copy(&self) -> Self {
         self.clone()
     }
-    fn get(&self, __idx: i64) -> T {
+    pub fn get(&self, __idx: i64) -> T {
         let __len = self.items.len() as i64;
         let __i = if __idx < 0 { __len + __idx } else { __idx };
         if __i < 0 || __i >= __len {
@@ -1908,13 +1908,13 @@ impl<T: Clone> __XlateDeque<T> {
     }
 }
 impl<T: PartialEq> __XlateDeque<T> {
-    fn contains(&self, __x: &T) -> bool {
+    pub fn contains(&self, __x: &T) -> bool {
         self.items.contains(__x)
     }
-    fn count(&self, __x: &T) -> i64 {
+    pub fn count(&self, __x: &T) -> i64 {
         self.items.iter().filter(|__y| *__y == __x).count() as i64
     }
-    fn remove(&mut self, __x: &T, __msg: String) {
+    pub fn remove(&mut self, __x: &T, __msg: String) {
         match self.items.iter().position(|__y| __y == __x) {
             Some(__i) => {
                 self.items.remove(__i);
@@ -1922,7 +1922,7 @@ impl<T: PartialEq> __XlateDeque<T> {
             None => __xlate_raise("ValueError", __msg),
         }
     }
-    fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
+    pub fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
         let __len = self.items.len() as i64;
         let mut __s = if __start < 0 {
             __len + __start
@@ -3205,18 +3205,18 @@ impl __XlateBytesIO {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateTimedelta {
-    total_us: i128,
+pub struct __XlateTimedelta {
+    pub total_us: i128,
 }
 impl __XlateTimedelta {
-    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+    pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
         Self {
             total_us: (days as i128) * 86_400_000_000
                 + (seconds as i128) * 1_000_000
                 + (microseconds as i128),
         }
     }
-    fn from_parts(
+    pub fn from_parts(
         days: i64,
         seconds: i64,
         microseconds: i64,
@@ -3235,7 +3235,7 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
-    fn from_parts_f64(
+    pub fn from_parts_f64(
         days: f64,
         seconds: f64,
         microseconds: f64,
@@ -3261,16 +3261,16 @@ impl __XlateTimedelta {
             total_us: total_us.round_ties_even() as i128,
         }
     }
-    fn total_seconds(&self) -> f64 {
+    pub fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
-    fn days(&self) -> i64 {
+    pub fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
     }
-    fn seconds(&self) -> i64 {
+    pub fn seconds(&self) -> i64 {
         (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
     }
-    fn microseconds(&self) -> i64 {
+    pub fn microseconds(&self) -> i64 {
         (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
@@ -3322,13 +3322,13 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDate {
-    year: i64,
-    month: i64,
-    day: i64,
+pub struct __XlateDate {
+    pub year: i64,
+    pub month: i64,
+    pub day: i64,
 }
 impl __XlateDate {
-    fn new(year: i64, month: i64, day: i64) -> Self {
+    pub fn new(year: i64, month: i64, day: i64) -> Self {
         if year < 1 || year > 9999 || month < 1 || month > 12 {
             __xlate_raise("ValueError", "date out of range".to_string());
         }
@@ -3350,13 +3350,13 @@ impl __XlateDate {
         }
         Self { year, month, day }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
-    fn to_ordinal(&self) -> i64 {
+    pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
         let yoe = y - era * 400;
@@ -3364,7 +3364,7 @@ impl __XlateDate {
         let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
         era * 146097 + doe - 305
     }
-    fn from_ordinal(ord: i64) -> Self {
+    pub fn from_ordinal(ord: i64) -> Self {
         if ord < 1 || ord > 3652059 {
             __xlate_raise("OverflowError", "date value out of range".to_string());
         }
@@ -3409,14 +3409,14 @@ impl std::fmt::Display for __XlateDate {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateTimezone {
-    offset_min: i64,
+pub struct __XlateTimezone {
+    pub offset_min: i64,
 }
 impl __XlateTimezone {
-    fn utc() -> Self {
+    pub fn utc() -> Self {
         Self { offset_min: 0 }
     }
-    fn from_timedelta(td: __XlateTimedelta) -> Self {
+    pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
             __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
@@ -3425,16 +3425,16 @@ impl __XlateTimezone {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDatetime {
-    date: __XlateDate,
-    hour: i64,
-    minute: i64,
-    second: i64,
-    microsecond: i64,
-    offset_min: Option<i64>,
+pub struct __XlateDatetime {
+    pub date: __XlateDate,
+    pub hour: i64,
+    pub minute: i64,
+    pub second: i64,
+    pub microsecond: i64,
+    pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    fn new(
+    pub fn new(
         year: i64,
         month: i64,
         day: i64,
@@ -3460,7 +3460,7 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         let base = format!(
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
             self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
@@ -3479,7 +3479,7 @@ impl __XlateDatetime {
             None => base,
         }
     }
-    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+    pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
         let time = match timespec {
             "hours" => format!("{:02}", self.hour),
 
@@ -3535,16 +3535,16 @@ impl __XlateDatetime {
         }
     }
 
-    fn date(&self) -> __XlateDate {
+    pub fn date(&self) -> __XlateDate {
         self.date
     }
-    fn timestamp(&self) -> f64 {
+    pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
         let off = self.offset_min.unwrap_or(0) * 60;
         (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
     }
-    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+    pub fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
         let off = tz.map(|t| t.offset_min).unwrap_or(0);
         let total = ts + (off * 60) as f64;
         let days = total.div_euclid(86400.0) as i64;
@@ -3563,14 +3563,14 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn now(tz: Option<__XlateTimezone>) -> Self {
+    pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs_f64())
             .unwrap_or(0.0);
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
-    fn fromisoformat(s: &str) -> Self {
+    pub fn fromisoformat(s: &str) -> Self {
         let bad =
             || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
@@ -3638,16 +3638,16 @@ impl __XlateDatetime {
             offset_min,
         }
     }
-    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+    pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
         let mut out = *self;
         out.offset_min = tz.map(|t| t.offset_min);
         out
     }
-    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+    pub fn astimezone(&self, tz: __XlateTimezone) -> Self {
         let ts = self.timestamp();
         Self::from_timestamp(ts, Some(tz))
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         let mut out = String::new();
         let mut chars = fmt.chars();
         while let Some(c) = chars.next() {
@@ -7649,9 +7649,15 @@ pub fn with_persona_id(cleaned: &Value, existing_custom: &Value) -> Value {
             }
         }),
     ) {
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/luna_ai.py:583:8)
-    } else if !(result.get("id")) {
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/luna_ai.py:585:8)
+        result["id"] = serde_json::to_value(
+            &((existing.clone().unwrap())
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()),
+        )
+        .unwrap();
+    } else if !(__truthy(&(__get(&result, "id")))) {
+        result["id"] = serde_json::to_value(&(new_persona_id())).unwrap();
     }
     result
 }
@@ -8718,7 +8724,7 @@ pub fn _load_memory_sync(client: &Value, guild_id: i64, key: String) -> String {
     if rows {
         return format!(
             "{}",
-            rows[0 as usize].get("memory_text") || !("").is_empty()
+            rows[(0) as usize].get("memory_text") || !("").is_empty()
         );
     }
     "".to_string()
@@ -10082,7 +10088,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if kind.as_str() != "trigger" {
         return;
     }
-    let mut channel_id = (channel.id as i64);
+    let mut channel_id = ((channel.id) as i64);
     let mut runtime = __global__runtimes()
         .lock()
         .unwrap()
@@ -10130,7 +10136,11 @@ pub async fn _record_turn(runtime: _Runtime, message: &Value) {
     (_db_call("ターン保存".to_string(), || {
         _append_turn_sync(
             &(client),
-            (runtime.channel.id as i64),
+            ((runtime
+                .channel
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)) as i64),
             runtime.guild_id,
             &(serde_json::to_value(&(turn)).unwrap()),
         )
@@ -10159,7 +10169,11 @@ pub async fn _worker(mut runtime: _Runtime) {
 }
 
 pub async fn _integrate_memory(runtime: _Runtime, client: &Value) {
-    let mut channel_id = (runtime.channel.id as i64);
+    let mut channel_id = ((runtime
+        .channel
+        .get("id")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)) as i64);
     let (mut ok, mut turns) = (_db_call("未統合ターン取得".to_string(), || {
         _load_unintegrated_sync(client, channel_id, 500)
     }))
@@ -10242,7 +10256,11 @@ pub async fn _seed_if_needed(mut runtime: _Runtime, client: &Value) {
         return;
     }
     runtime.seeded = true;
-    let mut channel_id = (runtime.channel.id as i64);
+    let mut channel_id = ((runtime
+        .channel
+        .get("id")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)) as i64);
     let (mut _ok, mut has_turns) = (_db_call("種確認".to_string(), || {
         _has_any_turns_sync(client, channel_id)
     }))
@@ -10520,24 +10538,44 @@ pub fn _link_blocks(links: Vec<Value>) -> String {
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 1, __x))
     {
-        if link.error {
+        if link
+            .get("error")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+        {
             blocks.push(format!(
                 "【参照リンク {}: {}】\n取得失敗: {}",
-                index, link.url, link.error
+                index,
+                link.get("url").cloned().unwrap_or(serde_json::Value::Null),
+                link.get("error")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
             ));
             continue;
         }
-        let mut title = if link.title {
-            format!("タイトル: {}\n", link.title)
+        let mut title = if link
+            .get("title")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+        {
+            format!(
+                "タイトル: {}\n",
+                link.get("title")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+            )
         } else {
             "".to_string()
         };
         blocks.push(format!(
             "【参照リンク {}: {}】\n{}{}",
             index,
-            link.final_url || link.url,
+            link.get("final_url")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                || link.get("url").cloned().unwrap_or(serde_json::Value::Null),
             title,
-            link.text
+            link.get("text").cloned().unwrap_or(serde_json::Value::Null)
         ));
     }
     blocks.join("\n\n")
@@ -10764,7 +10802,10 @@ pub fn __global__webhook_cache() -> &'static std::sync::Mutex<HashMap<i64, Value
 
 pub fn _webhook_parent(channel: &Value) -> Value {
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        channel.parent
+        channel
+            .get("parent")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
     } else {
         channel
     }
@@ -10777,7 +10818,7 @@ pub fn _evict_webhook(channel: &Value) {
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if parent_id.is_some() {
         {
-            let __ga0 = (parent_id as i64);
+            let __ga0 = ((parent_id) as i64);
             let __ga1 = {
                 let _ = (());
                 serde_json::Value::Null

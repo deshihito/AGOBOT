@@ -6724,6 +6724,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -10642,7 +10655,7 @@ impl CommandCatalogTest {
                 (registered
                     .iter()
                     .filter(|k| {
-                        let __in_lhs = (**k).split(" ")[0 as usize];
+                        let __in_lhs = (**k).split(" ")[(0) as usize];
                         let __in_t = (
                             "!rec".to_string(),
                             "!echo".to_string(),
@@ -12279,8 +12292,11 @@ impl CommandCatalogTest {
             CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),
             interaction,
         ));
-        let (mut name, mut content, mut kwargs) =
-            interaction.get_attr("response").calls[-1 as usize];
+        let (mut name, mut content, mut kwargs) = interaction
+            .get_attr("response")
+            .get("calls")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)[(-1) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -12298,8 +12314,11 @@ impl CommandCatalogTest {
             CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),
             interaction,
         ));
-        let (mut name, mut content, mut kwargs) =
-            interaction.get_attr("response").calls[-1 as usize];
+        let (mut name, mut content, mut kwargs) = interaction
+            .get_attr("response")
+            .get("calls")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)[(-1) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -12332,8 +12351,11 @@ impl CommandCatalogTest {
                     CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),
                     interaction,
                 ));
-                let (mut name, mut content, mut kwargs) =
-                    interaction.get_attr("response").calls[-1 as usize];
+                let (mut name, mut content, mut kwargs) = interaction
+                    .get_attr("response")
+                    .get("calls")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)[(-1) as usize];
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -12362,7 +12384,11 @@ impl CommandCatalogTest {
                 { None },
             );
             (view.show(interaction, Some("voice".to_string()), 0, false)).await;
-            let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
+            let (mut name, _, mut kwargs) = interaction
+                .get_attr("response")
+                .get("calls")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)[(-1) as usize];
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
             let mut voice_view = kwargs["view"].panel;
@@ -12373,14 +12399,22 @@ impl CommandCatalogTest {
             let mut current_view = voice_view;
             if ((voice_view.pages).len() as i64) > 1 {
                 (voice_view.next_page.callback(interaction)).await;
-                let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
+                let (mut name, _, mut kwargs) = interaction
+                    .get_attr("response")
+                    .get("calls")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)[(-1) as usize];
                 self.assertEqual(name, "edit_message");
                 self.assertIsNone(kwargs["embed"]);
                 current_view = kwargs["view"].panel;
                 self.assertEqual(current_view.page, 1);
             }
             (current_view.back_to_top.callback(interaction)).await;
-            let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
+            let (mut name, _, mut kwargs) = interaction
+                .get_attr("response")
+                .get("calls")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)[(-1) as usize];
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
             self.assertEqual(kwargs["view"].panel.embed().title, "コマンド一覧");
@@ -12406,7 +12440,11 @@ impl CommandCatalogTest {
             self.assertIsNotNone(guide_select, "パーティーゲームのカテゴリ説明が選べるはず");
             guide_select._values = vec![crate::core::help::help::cog::CATEGORY_GUIDE];
             (guide_select.callback(interaction)).await;
-            let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
+            let (mut name, _, mut kwargs) = interaction
+                .get_attr("response")
+                .get("calls")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)[(-1) as usize];
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
             self.assertIn("パーティーゲーム", kwargs["view"].panel.embed().title);

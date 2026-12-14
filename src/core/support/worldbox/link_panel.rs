@@ -171,11 +171,11 @@ pub const _PERMISSION_LABELS: &[(&str, &str)] = &[
 // UNIMPLEMENTED: function `missing_bot_permissions` has unannotated parameter(s): channel (core/support/worldbox/link_panel.py:51:0)
 
 pub fn _now_ms() -> i64 {
-    (std::time::SystemTime::now()
+    ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        * 1000.0 as i64)
+        * 1000.0) as i64)
 }
 
 // UNIMPLEMENTED: class WorldBoxLinkChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/worldbox/link_panel.py:66:0)

@@ -2330,16 +2330,18 @@ impl LifecycleMixin {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            game.roles[p.id] = serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
-            game.display_roles[p.id] =
+            game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
                 serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
-            game.ura_reveal_triggers[p.id] = serde_json::to_value(&(false)).unwrap();
+            game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+                serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+            game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+                serde_json::to_value(&(false)).unwrap();
             if __xlate_value_compare(
                 "==",
                 &__xlate_index(&pool, i as i64),
                 &serde_json::to_value(&("アホ")).unwrap(),
             ) {
-                game.aho_fake_role[p.id] =
+                game.aho_fake_role[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
                     serde_json::to_value(&(rng.choice(AHO_FAKE_CANDIDATES))).unwrap();
             }
         }
@@ -2392,19 +2394,19 @@ impl LifecycleMixin {
         let mut dorei_id = __chain_0;
         for p in game.players {
             let mut role = (game.roles)
-                .get((p.id) as usize)
+                .get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
                 .clone();
             if __xlate_value_compare("==", &role, &serde_json::to_value(&("リア充")).unwrap()) {
-                riacchu_ids.push(p.id);
+                riacchu_ids.push(p.get("id").cloned().unwrap_or(serde_json::Value::Null));
             } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("貴族")).unwrap())
             {
-                kizoku_id = p.id;
+                kizoku_id = p.get("id").cloned().unwrap_or(serde_json::Value::Null);
             } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("奴隷")).unwrap())
             {
-                dorei_id = p.id;
+                dorei_id = p.get("id").cloned().unwrap_or(serde_json::Value::Null);
             }
         }
         if ((riacchu_ids).len() as i64) >= 2 {

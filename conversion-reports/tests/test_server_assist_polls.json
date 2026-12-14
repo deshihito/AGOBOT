@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1085,
- "full": 961,
- "partial": 105,
+ "full": 952,
+ "partial": 114,
  "unsupported": [
   {
    "src": "tests/test_server_assist_polls.py:45:20",

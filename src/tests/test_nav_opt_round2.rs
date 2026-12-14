@@ -2495,6 +2495,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -5881,22 +5894,62 @@ impl GlobalVcGenreTest {
             Some(v)
         })
         .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("global_start").to_string()),
+            __XlatePyVal::List(
+                (rooms)
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("global_stop").to_string()),
+            __XlatePyVal::List(
+                (rooms)
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("match_start").to_string()),
+            __XlatePyVal::List(
+                (rooms)
+                    .iter()
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("match_stop").to_string()),
+            __XlatePyVal::List(
+                (rooms)
+                    .iter()
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     __XlatePyVal::Dict(
                         VOICE_GENRES
                             .iter()
-                            .map(|__pyv_4| {
-                                (__XlatePyVal::Str((&__pyv_4.0).to_string()), {
-                                    let __pyt_5 = (&__pyv_4.1);
+                            .map(|__pyv_12| {
+                                (__XlatePyVal::Str((&__pyv_12.0).to_string()), {
+                                    let __pyt_13 = (&__pyv_12.1);
                                     __XlatePyVal::Tuple(vec![
-                                        __XlatePyVal::Str((&__pyt_5.0).to_string()),
-                                        __XlatePyVal::Str((&__pyt_5.1).to_string()),
+                                        __XlatePyVal::Str((&__pyt_13.0).to_string()),
+                                        __XlatePyVal::Str((&__pyt_13.1).to_string()),
                                     ])
                                 })
                             })
@@ -5972,12 +6025,12 @@ impl SupportScopeLabelTest {
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
-                    .map(|__pyv_6| {
-                        (__XlatePyVal::Str((&__pyv_6.0).to_string()), {
-                            let __pyt_7 = (&__pyv_6.1);
+                    .map(|__pyv_14| {
+                        (__XlatePyVal::Str((&__pyv_14.0).to_string()), {
+                            let __pyt_15 = (&__pyv_14.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_7.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_15.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_15.1).to_string()),
                             ])
                         })
                     })
@@ -6000,12 +6053,12 @@ impl SupportScopeLabelTest {
                     __XlatePyVal::Dict(
                         SUPPORT_GENRES
                             .iter()
-                            .map(|__pyv_10| {
-                                (__XlatePyVal::Str((&__pyv_10.0).to_string()), {
-                                    let __pyt_11 = (&__pyv_10.1);
+                            .map(|__pyv_18| {
+                                (__XlatePyVal::Str((&__pyv_18.0).to_string()), {
+                                    let __pyt_19 = (&__pyv_18.1);
                                     __XlatePyVal::Tuple(vec![
-                                        __XlatePyVal::Str((&__pyt_11.0).to_string()),
-                                        __XlatePyVal::Str((&__pyt_11.1).to_string()),
+                                        __XlatePyVal::Str((&__pyt_19.0).to_string()),
+                                        __XlatePyVal::Str((&__pyt_19.1).to_string()),
                                     ])
                                 })
                             })

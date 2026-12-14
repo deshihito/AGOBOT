@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 2943,
- "full": 2744,
- "partial": 166,
+ "full": 2738,
+ "partial": 172,
  "unsupported": [
   {
    "src": "tests/test_next_impl.py:44:0",

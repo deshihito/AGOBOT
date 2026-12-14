@@ -1603,7 +1603,7 @@ pub fn render_miq_card_png(
     for gx in 0..cw {
         let mut t = __truediv((gx as f64), (std::cmp::max(1, cw - 1) as f64));
         let mut pos = t * (((gstops).len() as i64) - 1 as f64);
-        let mut i0 = std::cmp::min(((gstops).len() as i64) - 2, (pos as i64));
+        let mut i0 = std::cmp::min(((gstops).len() as i64) - 2, ((pos) as i64));
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (fill shape not proven)");
     }
     let mut cmask = __XlateImage::new("L", (cw), (ch), __XlatePilColor::Int(0));
@@ -1686,8 +1686,8 @@ pub fn render_miq_card_png(
     let mut atk = 100 + __pymod(_miq_hash_int(shown_text, "card-atk".to_string()), 9900);
     let mut dfn = 100 + __pymod(_miq_hash_int(shown_text, "card-def".to_string()), 9900);
     if stat_mult != 1.0 {
-        atk = std::cmp::min(9999, (100 + (atk - 100) * stat_mult as i64));
-        dfn = std::cmp::min(9999, (100 + (dfn - 100) * stat_mult as i64));
+        atk = std::cmp::min(9999, ((100 + (atk - 100) * stat_mult) as i64));
+        dfn = std::cmp::min(9999, ((100 + (dfn - 100) * stat_mult) as i64));
     }
     let mut stat_font = _miq_load_font(font_path, 24);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -1920,10 +1920,10 @@ pub fn render_miq_dark_png(
         if yy < 260 {
             continue;
         }
-        let mut alpha = (__truediv(
+        let mut alpha = ((__truediv(
             (238 * (yy - 260) as f64),
             (std::cmp::max(1, H - 260) as f64),
-        ) as i64);
+        )) as i64);
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (points shape not proven)");
     }
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
@@ -2642,7 +2642,7 @@ pub fn render_miq_glass_png(
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     img.paste(
         region.convert("RGB"),
-        (card[0 as usize], card[1 as usize]),
+        (card[(0) as usize], card[(1) as usize]),
         mask,
     );
     let mut frame = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
@@ -2650,7 +2650,7 @@ pub fn render_miq_glass_png(
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut av_size = 92;
-    let (mut ax, mut ay) = (card[0 as usize] + 52, card[1 as usize] + 46);
+    let (mut ax, mut ay) = (card[(0) as usize] + 52, card[(1) as usize] + 46);
     let mut av = _miq_circle_avatar(avatar_bytes, av_size);
     img.paste(av, (ax, ay), av);
     d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
@@ -2740,18 +2740,18 @@ pub fn render_miq_glass_png(
         }
     }
     let (mut body_x, mut body_w) = (
-        card[0 as usize] + 52,
-        card[2 as usize] - card[0 as usize] - 104,
+        card[(0) as usize] + 52,
+        card[(2) as usize] - card[(0) as usize] - 104,
     );
     let (mut body_top, mut body_h) = (
-        card[1 as usize] + 196,
-        card[3 as usize] - card[1 as usize] - 196 - 44,
+        card[(1) as usize] + 196,
+        card[(3) as usize] - card[(1) as usize] - 196 - 44,
     );
     let mut size = 54;
     while true {
         let mut chain = _miq_fallback_fonts(font_path, size);
         let mut lines = _miq_glass_wrap(d, shown_text, chain, size, emoji_path, body_w);
-        let mut lh = ((size as f64) * 1.42 as i64);
+        let mut lh = (((size as f64) * 1.42) as i64);
         if ((lines).len() as i64) * lh <= body_h || size <= 24 {
             break;
         }

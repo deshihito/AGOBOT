@@ -12,12 +12,6 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -137,6 +131,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -259,6 +261,16 @@ fn __xlate_slice_value(
 
 // UNIMPLEMENTED: import `openai` has no Rust mapping (scripts/translate_l10n_catalog.py:4:0)
 
+pub fn __data_SOURCE() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ROOT.join("core/locales/ja_to_en_source.json"))
+}
+
+pub fn __data_OUTPUT() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ROOT.join("core/locales/ja_to_en.json"))
+}
+
 pub const MODEL: &str = "gpt-6-luna";
 
 pub const BATCH_SIZE: i64 = 80;
@@ -366,13 +378,25 @@ pub fn __data_catalog() -> &'static HashMap<Value, Value> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = pathlib
-            .Path(std::path::PathBuf::from(file!()))
-            .resolve()
-            .parents[1 as usize];
-        let mut SOURCE = __truediv((ROOT as f64), ("core/locales/ja_to_en_source.json" as f64));
-        let mut OUTPUT = __truediv((ROOT as f64), ("core/locales/ja_to_en.json" as f64));
-        let mut items = serde_json::from_str::<serde_json::Value>(&SOURCE.read_text()).unwrap();
+        let mut ROOT = __xlate_index(
+            &pathlib
+                .Path(std::path::PathBuf::from(file!()))
+                .canonicalize()
+                .unwrap_or_else(|_| {
+                    pathlib
+                        .Path(std::path::PathBuf::from(file!()))
+                        .to_path_buf()
+                })
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        );
+        let mut items = serde_json::from_str::<serde_json::Value>(
+            &std::fs::read_to_string(&__data_SOURCE()).unwrap(),
+        )
+        .unwrap();
         for (index, item) in {
             let __v = (items);
             let mut __items: Vec<Value> = Vec::new();
@@ -420,15 +444,19 @@ pub fn main() {
         .collect::<Vec<_>>();
         let mut merged = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: `with` context manager is unsupported (scripts/translate_l10n_catalog.py:79:0)
-        OUTPUT.write_text(format!(
-            "{}{}",
-            serde_json::to_string(&__data_catalog()).unwrap(),
-            "\n"
-        ));
+        {
+            let __s = &format!(
+                "{}{}",
+                serde_json::to_string(&__data_catalog()).unwrap(),
+                "\n"
+            );
+            std::fs::write(&__data_OUTPUT(), __s).unwrap();
+            __s.chars().count() as i64
+        };
         println!(
             "wrote {} translations to {}",
             ((__data_catalog()).len() as i64),
-            OUTPUT
+            __data_OUTPUT().display()
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

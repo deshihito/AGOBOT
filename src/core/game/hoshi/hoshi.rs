@@ -2154,13 +2154,17 @@ impl HoshiGame {
         {
             return false;
         }
-        self.owned
-            .get(&user_id)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-            .clone()
-            .get(&kind)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
-            .clone() -= 1;
+        {
+            let __v = 1;
+            let __slot = self
+                .owned
+                .get(&user_id)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                .clone()
+                .get_mut(&kind)
+                .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+            *__slot -= __v;
+        }
         self.stacks
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
@@ -2507,37 +2511,49 @@ impl HoshiGame {
                 }
             };
         } else {
-            self.owned
-                .get(&user_id)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-                .clone()
-                .get(&lost)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", lost)))
-                .clone() -= 1;
+            {
+                let __v = 1;
+                let __slot = self
+                    .owned
+                    .get(&user_id)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                    .clone()
+                    .get_mut(&lost)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                *__slot -= __v;
+            }
         }
         lost
     }
     pub fn _return_stacks(&mut self) {
         for (uid, stack) in self.stacks.iter() {
             for kind in stack {
-                self.owned
-                    .get(&uid)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
-                    .clone()
-                    .get(&kind)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
-                    .clone() += 1;
+                {
+                    let __v = 1;
+                    let __slot = self
+                        .owned
+                        .get(&uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                        .clone()
+                        .get_mut(&kind)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                    *__slot += __v;
+                }
             }
             self.stacks.insert(uid, vec![]);
         }
         for (owner, kind) in self.flipped {
-            self.owned
-                .get(&owner)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner)))
-                .clone()
-                .get(&kind)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
-                .clone() += 1;
+            {
+                let __v = 1;
+                let __slot = self
+                    .owned
+                    .get(&owner)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner)))
+                    .clone()
+                    .get_mut(&kind)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+                *__slot += __v;
+            }
         }
         self.flipped = Vec::<(i64, String)>::new();
     }
@@ -2589,10 +2605,14 @@ impl HoshiGame {
         )
     }
     pub fn _succeed(&mut self, challenger: i64) -> Value {
-        self.wins
-            .get(&challenger)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", challenger)))
-            .clone() += 1;
+        {
+            let __v = 1;
+            let __slot = self
+                .wins
+                .get_mut(&challenger)
+                .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
+            *__slot += __v;
+        }
         self._return_stacks();
         if self
             .wins

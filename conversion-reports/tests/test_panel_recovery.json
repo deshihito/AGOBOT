@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 868,
- "full": 702,
- "partial": 87,
+ "full": 701,
+ "partial": 88,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",

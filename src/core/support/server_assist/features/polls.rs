@@ -4024,7 +4024,7 @@ pub async fn _put_entry(message_id: i64, entry: &Value) {
             .unwrap();
     (_store().set(
         key,
-        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        &(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)),
         false,
     ))
     .await;
@@ -4953,8 +4953,12 @@ impl PollCreateModal {
                 __ui_29, __ui_30, None, __ui_33, None, __ui_32, None, __ui_31, None, None,
             )
         };
-        __this.clone().add_item(__this.question_input.into_item());
-        __this.clone().add_item(__this.options_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.question_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.options_input.clone().into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -5029,7 +5033,11 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, values: Vec
             return;
         }
     }
-    let mut user_id = interaction.get_attr("user").id;
+    let mut user_id = interaction
+        .get_attr("user")
+        .get("id")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null);
     let mut cooldown_key = (message.id, user_id);
     let mut now = __xlate_monotonic();
     if now

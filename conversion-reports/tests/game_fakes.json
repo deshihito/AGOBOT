@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 414,
- "full": 348,
- "partial": 41,
+ "full": 344,
+ "partial": 45,
  "unsupported": [
   {
    "src": "tests/game_fakes.py:38:0",

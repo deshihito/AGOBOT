@@ -2,9 +2,9 @@
  "source": "core/support/globalchat/cog.py",
  "from": "python",
  "to": "rust",
- "total": 18,
- "full": 11,
- "partial": 5,
+ "total": 100,
+ "full": 79,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/support/globalchat/cog.py:1:0",
@@ -13,10 +13,40 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "core/support/globalchat/cog.py:12:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/globalchat/cog.py:19:28",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/globalchat/cog.py:27:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `json.load` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/cog.py:27:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `json.load` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/cog.py:50:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `json.dump` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/cog.py:55:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `notify_sender` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/support/globalchat/cog.py:70:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
   }
  ]
 }

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 169,
- "full": 126,
- "partial": 15,
+ "full": 123,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_ai_auto_selection.py:4:0",

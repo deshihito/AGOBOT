@@ -2500,26 +2500,26 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
 
 pub fn levelup_xp_info(chat_exp: i64, vc_exp: i64) -> (f64, i64, i64) {
     let (_, mut ccur, mut cneed) = level_from_exp(
-        ({
+        (({
             let __v = (chat_exp).clone();
             if (__v != 0) {
                 __v
             } else {
                 0
             }
-        } as i64),
+        }) as i64),
         CHAT_EXP_BASE,
         CHAT_EXP_RATIO,
     );
     let (_, mut vcur, mut vneed) = level_from_exp(
-        ({
+        (({
             let __v = (vc_exp).clone();
             if (__v != 0) {
                 __v
             } else {
                 0
             }
-        } as i64),
+        }) as i64),
         VC_EXP_BASE,
         VC_EXP_RATIO,
     );
@@ -2554,7 +2554,7 @@ pub fn render_levelup_card(
     let (mut W, mut H) = (LEVELUP_CARD_W * S, LEVELUP_CARD_H * S);
     let (_, mut can_cjk) = _levelup_pick_font();
     fn px(v: f64) -> i64 {
-        (__xlate_round_f64(v * (S as f64), None) as i64 as i64)
+        ((__xlate_round_f64(v * (S as f64), None) as i64) as i64)
     }
     let mut pal = crate::core::general::exp::levelup_card::palette(Some(theme));
     let mut BG = {
@@ -2811,7 +2811,7 @@ pub fn render_levelup_card(
     let (mut prev_text, mut new_text) = (format!("{}", before), format!("{}", after));
     let mut arrow_w = px(56.0);
     let mut arrow_h = px(26.0);
-    let mut shaft_h = std::cmp::max(px(4.0), ((arrow_h as f64) * 0.18 as i64));
+    let mut shaft_h = std::cmp::max(px(4.0), (((arrow_h as f64) * 0.18) as i64));
     let mut gap_before = px(20.0);
     let mut gap_after = px(16.0);
     let (mut p_size, mut n_size) = (px(42.0), px(72.0));
@@ -2857,7 +2857,7 @@ pub fn render_levelup_card(
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     if xp_progress.is_some() {
-        let mut prog = (1.0).min((0.0).max((xp_progress.unwrap() as f64)));
+        let mut prog = (1.0).min((0.0).max(((xp_progress.unwrap()) as f64)));
         let mut label: String = String::new();
         if xp_remain_chat.is_some() && xp_remain_vc.is_some() {
             label = format!(
@@ -2885,7 +2885,7 @@ pub fn render_levelup_card(
             .iter()
             .cloned()
             .map(|i| {
-                ((__xlate_value_binop(
+                (((__xlate_value_binop(
                     "*",
                     &__xlate_index(&BG, i as i64),
                     &serde_json::to_value(&(0.35)).unwrap(),
@@ -2898,7 +2898,7 @@ pub fn render_levelup_card(
                         &serde_json::to_value(&(0.65)).unwrap(),
                     ))
                     .as_f64()
-                    .unwrap() as i64)
+                    .unwrap()) as i64)
             })
             .iter()
             .cloned()
@@ -2906,7 +2906,7 @@ pub fn render_levelup_card(
             + (255,);
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         if prog > 0.0 {
-            let mut fill_w = std::cmp::max(px(16.0), ((right - TX) * prog as i64));
+            let mut fill_w = std::cmp::max(px(16.0), (((right - TX) * prog) as i64));
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         }
     }

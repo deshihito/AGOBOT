@@ -710,11 +710,11 @@ impl SessionMixin {
         let mut session = self.sessions.get(r.guild().id);
         if session {
             let mut sink: RecordingSink = session["sink"];
-            let mut elapsed = (std::time::SystemTime::now()
+            let mut elapsed = ((std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
                 .as_secs_f64()
-                - session["start"] as i64);
+                - session["start"]) as i64);
             let mut embed = __XlateEmbed::new(
                 Some("🎙️ 録音中".to_string()),
                 Some(format!(

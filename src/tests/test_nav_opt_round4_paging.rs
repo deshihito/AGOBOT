@@ -4693,6 +4693,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8614,8 +8627,34 @@ impl PagingMachineryTest {
             }
             __out
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (flat)
+                    .iter()
+                    .map(|__pyv_62| __xlate_py_from_json((__pyv_62)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(
+                ((GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == PagingMachineryTest::GENRE)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", PagingMachineryTest::GENRE))
+                    }))
+                .iter()
+                .cloned()
+                .filter_map(|__comp_item| {
+                    let (_label, value) = __comp_item.clone();
+                    Some(value)
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_first_page_select(&mut self) {
@@ -8629,7 +8668,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("1/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_62) => __XlatePyVal::Str((__pyv_62).to_string()),
+                Some(__pyv_66) => __XlatePyVal::Str((__pyv_66).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8647,7 +8686,7 @@ impl PagingMachineryTest {
                     .map(|o| ((*o).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string()))
+                .map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(
@@ -8657,7 +8696,7 @@ impl PagingMachineryTest {
                     .map(|i| format!("v{}", (*i)))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string()))
+                .map(|__pyv_70| __XlatePyVal::Str((__pyv_70).to_string()))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8666,7 +8705,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("2/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_68) => __XlatePyVal::Str((__pyv_68).to_string()),
+                Some(__pyv_72) => __XlatePyVal::Str((__pyv_72).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8714,7 +8753,7 @@ impl PagingMachineryTest {
                 .clone()
                 .get_label())
             {
-                Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()),
+                Some(__pyv_74) => __XlatePyVal::Str((__pyv_74).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("1 / 2ページ").to_string()),

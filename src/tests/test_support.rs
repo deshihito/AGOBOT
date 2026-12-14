@@ -3677,6 +3677,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7185,9 +7198,71 @@ impl SupportRoleBulkTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("language").to_string()),
+            __XlatePyVal::List(
+                ({
+                    let __v = ((SUPPORT_ACTIONS_BY_GENRE)
+                        .get("notices")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notices")))
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (_, value) = __comp_item.clone();
+                    Some(value)
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("language").to_string()),
+            __XlatePyVal::List(
+                ({
+                    let __v = ((SUPPORT_ACTIONS_BY_GENRE)
+                        .get("roles")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "roles")))
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (_, value) = __comp_item.clone();
+                    Some(value)
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_adds_only_members_without_role(&mut self) {
@@ -7279,7 +7354,7 @@ impl SupportRoleBulkTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -7293,7 +7368,7 @@ impl SupportRoleBulkTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -7340,7 +7415,7 @@ impl SupportRoleBulkTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("上位").to_string()),
             match &(view.role_error()) {
-                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -7462,11 +7537,11 @@ impl SupportThinkingReactionTest {
                 &({
                     let __mock = __XlateMock::new("AsyncMock");
                     __mock.set_return_py({
-                        let __pyo_16 = &(message);
+                        let __pyo_20 = &(message);
                         __XlatePyVal::Object(
-                            format!("{:?}", __pyo_16),
+                            format!("{:?}", __pyo_20),
                             "SimpleNamespace".to_string(),
-                            __pyo_16
+                            __pyo_20
                                 .attrs
                                 .iter()
                                 .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -7708,10 +7783,10 @@ impl SupportThinkingReactionTest {
             __XlatePyVal::Dict(
                 (view.settings)
                     .iter()
-                    .map(|(__pyk_19, __pyv_20)| {
+                    .map(|(__pyk_23, __pyv_24)| {
                         (
-                            __XlatePyVal::Str((__pyk_19).to_string()),
-                            __XlatePyVal::Bool(*(__pyv_20)),
+                            __XlatePyVal::Str((__pyk_23).to_string()),
+                            __XlatePyVal::Bool(*(__pyv_24)),
                         )
                     })
                     .collect(),
@@ -7961,13 +8036,45 @@ impl SupportAutoReactTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_22| __xlate_py_from_json((__pyv_22)))
+                .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
                 .collect(),
             ),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("auto_react").to_string()),
+            __XlatePyVal::List(
+                ({
+                    let __v = ((SUPPORT_ACTIONS_BY_GENRE)
+                        .get("notices")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notices")))
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (_, value) = __comp_item.clone();
+                    Some(value)
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_28| __xlate_py_from_json((__pyv_28)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut view = AutoReactSettingsView::new(serde_json::Value::Object(
             vec![(
                 ("channels").to_string(),
@@ -7997,7 +8104,7 @@ impl SupportAutoReactTest {
                 ],
             ),
             match &(view.embed().description) {
-                Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
+                Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8146,11 +8253,11 @@ impl SupportVCLogTest {
                     &({
                         let __mock = __XlateMock::new("AsyncMock");
                         __mock.set_return_py({
-                            let __pyo_27 = &(target);
+                            let __pyo_33 = &(target);
                             __XlatePyVal::Object(
-                                format!("{:?}", __pyo_27),
+                                format!("{:?}", __pyo_33),
                                 "SimpleNamespace".to_string(),
-                                __pyo_27
+                                __pyo_33
                                     .attrs
                                     .iter()
                                     .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -8188,11 +8295,11 @@ impl SupportVCLogTest {
             __XlatePyVal::Dict(
                 (get_vc_log_settings(store, 1))
                     .iter()
-                    .map(|(__pyk_31, __pyv_32)| {
+                    .map(|(__pyk_37, __pyv_38)| {
                         (
-                            __XlatePyVal::Str((__pyk_31).to_string()),
-                            match (__pyv_32) {
-                                Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
+                            __XlatePyVal::Str((__pyk_37).to_string()),
+                            match (__pyv_38) {
+                                Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8220,7 +8327,7 @@ impl SupportVCLogTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_35| __xlate_py_from_json((__pyv_35)))
+                .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8248,7 +8355,9 @@ impl SupportVCLogTest {
         );
         let mut sent = target
             .get_attr("send")
-            .await_args_list
+            .get("await_args_list")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .into_iter()
             .map(|call| call.kwargs["embed"])
             .collect::<Vec<_>>();
@@ -8285,7 +8394,9 @@ impl SupportVCLogTest {
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:324:8)
         let mut sent = target
             .get_attr("send")
-            .await_args_list
+            .get("await_args_list")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .into_iter()
             .map(|call| call.kwargs["embed"])
             .collect::<Vec<_>>();
@@ -8480,11 +8591,11 @@ impl SupportActivityLogTest {
                     &({
                         let __mock = __XlateMock::new("AsyncMock");
                         __mock.set_return_py({
-                            let __pyo_38 = &(target);
+                            let __pyo_44 = &(target);
                             __XlatePyVal::Object(
-                                format!("{:?}", __pyo_38),
+                                format!("{:?}", __pyo_44),
                                 "SimpleNamespace".to_string(),
-                                __pyo_38
+                                __pyo_44
                                     .attrs
                                     .iter()
                                     .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -8514,11 +8625,11 @@ impl SupportActivityLogTest {
             __XlatePyVal::Dict(
                 (get_activity_log_settings(store, 1, MESSAGE_LOG_SECTION))
                     .iter()
-                    .map(|(__pyk_42, __pyv_43)| {
+                    .map(|(__pyk_48, __pyv_49)| {
                         (
-                            __XlatePyVal::Str((__pyk_42).to_string()),
-                            match (__pyv_43) {
-                                Some(__pyv_44) => __xlate_py_from_json((__pyv_44)),
+                            __XlatePyVal::Str((__pyk_48).to_string()),
+                            match (__pyv_49) {
+                                Some(__pyv_50) => __xlate_py_from_json((__pyv_50)),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8557,8 +8668,8 @@ impl SupportActivityLogTest {
                 })
                 .collect::<std::collections::HashSet<_>>())
                 .iter()
-                .map(|__pyv_47| match (__pyv_47) {
-                    Some(__pyv_48) => __xlate_py_from_json((__pyv_48)),
+                .map(|__pyv_53| match (__pyv_53) {
+                    Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
                     None => __XlatePyVal::Null,
                 })
                 .collect(),
@@ -8575,7 +8686,7 @@ impl SupportActivityLogTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_50| __xlate_py_from_json((__pyv_50)))
+                .map(|__pyv_56| __xlate_py_from_json((__pyv_56)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8589,7 +8700,7 @@ impl SupportActivityLogTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
+                .map(|__pyv_58| __xlate_py_from_json((__pyv_58)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8705,7 +8816,12 @@ impl SupportActivityLogTest {
             ),
         ]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:389:8)
-        let mut embed = target.get_attr("send").await_args.kwargs["embed"];
+        let mut embed = target
+            .get_attr("send")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs["embed"];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8790,7 +8906,12 @@ impl SupportActivityLogTest {
             }),
         ]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:406:8)
-        let mut embed = target.get_attr("send").await_args.kwargs["embed"];
+        let mut embed = target
+            .get_attr("send")
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs["embed"];
         let mut values = embed
             .fields
             .into_iter()

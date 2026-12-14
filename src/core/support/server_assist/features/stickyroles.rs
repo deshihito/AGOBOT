@@ -3855,7 +3855,13 @@ pub fn _assignable_roles(guild: &Value, roles: Vec<Value>) -> Vec<Value> {
 }
 
 pub async fn on_member_remove(cog: &Value, member: &Value) {
-    let mut current = settings(member.guild.id);
+    let mut current = settings(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+    );
     if __truthy(
         &({
             let __v = (!(__truthy(
@@ -3893,33 +3899,51 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
     ) {
         return;
     }
-    let mut roles = _assignable_roles(member.guild, {
-        let __src: Vec<String> = ({
-            let __v = (member
-                .get("roles")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
-            .clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                vec![]
+    let mut roles = _assignable_roles(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+        {
+            let __src: Vec<String> = ({
+                let __v = (member
+                    .get("roles")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
+                .clone();
+                if !(__v).is_empty() {
+                    __v
+                } else {
+                    vec![]
+                }
             }
-        }
-        .iter()
-        .cloned()
-        .collect::<Vec<_>>());
-        __src
-            .into_iter()
-            .map(|__x| serde_json::to_value(&(__x)).unwrap())
-            .collect::<Vec<Value>>()
-    });
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        },
+    );
     let mut role_ids = roles
         .iter()
-        .map(|role| ((*role).id as i64))
+        .map(|role| {
+            (((*role)
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)) as i64)
+        })
         .collect::<Vec<_>>();
     let mut cache = (_cache_data()).await;
-    let mut key = _key(member.guild.id, member.id);
+    let mut key = _key(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+        member.get("id").cloned().unwrap_or(serde_json::Value::Null),
+    );
     if !(role_ids).is_empty() {
         cache.insert(key, role_ids);
         (_store().set(key, &(serde_json::to_value(&(role_ids)).unwrap()), true)).await;
@@ -3933,7 +3957,13 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
 }
 
 pub async fn on_member_join(cog: &Value, member: &Value) {
-    let mut current = settings(member.guild.id);
+    let mut current = settings(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+    );
     if __truthy(
         &({
             let __v = (!(__truthy(
@@ -3972,7 +4002,14 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         return;
     }
     let mut cache = (_cache_data()).await;
-    let mut key = _key(member.guild.id, member.id);
+    let mut key = _key(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+        member.get("id").cloned().unwrap_or(serde_json::Value::Null),
+    );
     let mut role_ids = cache.get(&key).cloned();
     if !((role_ids).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return;
@@ -3981,9 +4018,21 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         .clone()
         .unwrap()
         .iter()
-        .map(|role_id| member.guild.get_role(((*role_id) as i64)))
+        .map(|role_id| {
+            member
+                .get("guild")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .get_role(((*role_id) as i64))
+        })
         .collect::<Vec<_>>();
-    roles = _assignable_roles(member.guild, roles);
+    roles = _assignable_roles(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+        roles,
+    );
     {
         __xlate_install_exc_hook();
         let mut __try_ret_6: Option<()> = None;
@@ -4013,7 +4062,12 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
                             || -> Option<()> {
                                 __data_logger().warning(&format!(
                                     "ロール復元に失敗しました: guild={} member={}",
-                                    member.guild.id, member.id
+                                    member
+                                        .get("guild")
+                                        .cloned()
+                                        .unwrap_or(serde_json::Value::Null)
+                                        .id,
+                                    member.get("id").cloned().unwrap_or(serde_json::Value::Null)
                                 ));
                                 return Some(());
                                 None

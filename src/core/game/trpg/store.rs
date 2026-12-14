@@ -1713,7 +1713,7 @@ impl CharacterStore {
         }
     }
     pub fn _key(user_id: i64, pack_id: String) -> String {
-        format!("{}:{}", (user_id as i64), pack_id)
+        format!("{}:{}", ((user_id) as i64), pack_id)
     }
     pub fn get(&mut self, user_id: i64, pack_id: String) -> Option<Value> {
         let __lock_9 = {

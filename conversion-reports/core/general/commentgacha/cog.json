@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 402,
- "full": 355,
- "partial": 36,
+ "full": 353,
+ "partial": 38,
  "unsupported": [
   {
    "src": "core/general/commentgacha/cog.py:34:0",

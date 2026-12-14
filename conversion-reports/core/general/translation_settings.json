@@ -2,8 +2,8 @@
  "source": "core/general/translation_settings.py",
  "from": "python",
  "to": "rust",
- "total": 204,
- "full": 185,
+ "total": 210,
+ "full": 194,
  "partial": 3,
  "unsupported": [
   {
@@ -71,24 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/translation_settings.py:61:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/general/translation_settings.py:63:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/general/translation_settings.py:65:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/general/translation_settings.py:13:23",

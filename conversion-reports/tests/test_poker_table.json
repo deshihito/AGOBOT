@@ -2,8 +2,8 @@
  "source": "tests/test_poker_table.py",
  "from": "python",
  "to": "rust",
- "total": 980,
- "full": 908,
+ "total": 985,
+ "full": 918,
  "partial": 53,
  "unsupported": [
   {
@@ -61,37 +61,7 @@
    "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
   },
   {
-   "src": "tests/test_poker_table.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_poker_table.py:188:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:193:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:200:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:207:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:210:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

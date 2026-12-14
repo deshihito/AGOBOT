@@ -253,9 +253,9 @@ pub const SAMPLE_RATE: i64 = 16000;
 
 pub const FRAME_MS: i64 = 20;
 
-pub fn __data_FRAME_BYTES() -> &'static i64 {
+pub fn __data_FRAME_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __floordiv(SAMPLE_RATE * FRAME_MS, 1000) * 2)
+    *DATA.get_or_init(|| __floordiv(SAMPLE_RATE * FRAME_MS, 1000) * 2)
 }
 
 #[derive(Clone, serde::Serialize)]

@@ -2607,6 +2607,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6186,9 +6199,16 @@ impl EchoSinkTest {
             false,
             2.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(sink.echo_source);
+            if __v.is_some() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "value is not None".to_string(),
+                    None,
+                );
+            }
+        };
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (sink._echo_tasks)
@@ -6408,7 +6428,10 @@ impl ChangerSinkTest {
                         None,
                     );
                     __xlate_assert_eq(
-                        __XlatePyVal::Int(((sink.audio_source._buffer).len() as i64) as i128),
+                        __xlate_py_builtin(
+                            "len",
+                            vec![__XlatePyVal::Bytes((sink.audio_source._buffer).clone())],
+                        ),
                         __XlatePyVal::Int((0) as i128),
                         self.__base.long_message,
                         None,
@@ -6473,7 +6496,10 @@ impl ChangerSinkTest {
                         None,
                     );
                     __xlate_assert_eq(
-                        __XlatePyVal::Int(((sink.audio_source._buffer).len() as i64) as i128),
+                        __xlate_py_builtin(
+                            "len",
+                            vec![__XlatePyVal::Bytes((sink.audio_source._buffer).clone())],
+                        ),
                         __XlatePyVal::Int((CHUNK) as i128),
                         self.__base.long_message,
                         None,
@@ -6625,7 +6651,7 @@ impl ShifterTest {
             .iter()
             .cloned()
             .map(|i| {
-                (10000.0 * (__truediv((__pymod(i, 48) as f64), 48.0) - 0.5) as i64)
+                ((10000.0 * (__truediv((__pymod(i, 48) as f64), 48.0) - 0.5)) as i64)
                     .to_bytes(2, "little")
             })
             .join(&Vec::<u8>::new());

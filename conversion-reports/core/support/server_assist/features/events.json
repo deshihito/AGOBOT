@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 743,
- "full": 635,
- "partial": 72,
+ "full": 634,
+ "partial": 73,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:16:0",

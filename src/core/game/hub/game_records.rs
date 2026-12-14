@@ -1607,9 +1607,9 @@ pub fn default_path() -> PathBuf {
 pub fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {
     format!(
         "{}:{}:{}",
-        (count as i64),
-        (digits as i64),
-        __xlate_pyformat_f64((interval as f64), "g")
+        ((count) as i64),
+        ((digits) as i64),
+        __xlate_pyformat_f64(((interval) as f64), "g")
     )
 }
 
@@ -2560,9 +2560,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_5);
     }
@@ -2610,11 +2613,11 @@ impl GameRecordsStore {
         (entry)
             .get("total_bet")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_bet")))
-            .clone() += (bet as i64);
+            .clone() += ((bet) as i64);
         (entry)
             .get("net")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "net")))
-            .clone() += (delta as i64);
+            .clone() += ((delta) as i64);
         self._dirty += 1;
         let mut result = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
         drop(__lock_6);
@@ -2639,9 +2642,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_7);
     }
@@ -2663,9 +2669,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_8);
     }
@@ -2692,9 +2701,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_9);
     }
@@ -2720,9 +2732,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_10);
     }
@@ -2744,9 +2759,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_11);
     }
@@ -2772,9 +2790,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_12);
     }
@@ -2828,9 +2849,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_13);
     }
@@ -2870,17 +2894,17 @@ impl GameRecordsStore {
         (entry)
             .get("total_successes")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_successes")))
-            .clone() += (successes as i64);
+            .clone() += ((successes) as i64);
         let mut best_updated = __xlate_value_compare(
             ">",
-            &serde_json::to_value(&(successes as i64)).unwrap(),
+            &serde_json::to_value(&((successes) as i64)).unwrap(),
             &(entry)
                 .get("best_successes")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_successes")))
                 .clone(),
         );
         if best_updated {
-            entry["best_successes"] = serde_json::to_value(&(successes as i64)).unwrap();
+            entry["best_successes"] = serde_json::to_value(&((successes) as i64)).unwrap();
         }
         self._dirty += 1;
         let mut result = {
@@ -2914,9 +2938,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_15);
     }
@@ -2949,7 +2976,7 @@ impl GameRecordsStore {
         (entry)
             .get("clears")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clears")))
-            .clone() += (clears as i64);
+            .clone() += ((clears) as i64);
         self._dirty += 1;
         let mut result = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
         drop(__lock_16);
@@ -2993,17 +3020,17 @@ impl GameRecordsStore {
         (entry)
             .get("total_score")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_score")))
-            .clone() += (score as i64);
+            .clone() += ((score) as i64);
         let mut best_updated = __xlate_value_compare(
             ">",
-            &serde_json::to_value(&(score as i64)).unwrap(),
+            &serde_json::to_value(&((score) as i64)).unwrap(),
             &(entry)
                 .get("best_score")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_score")))
                 .clone(),
         );
         if best_updated {
-            entry["best_score"] = serde_json::to_value(&(score as i64)).unwrap();
+            entry["best_score"] = serde_json::to_value(&((score) as i64)).unwrap();
         }
         self._dirty += 1;
         let mut result = {
@@ -3037,9 +3064,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_18);
     }
@@ -3098,9 +3128,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_20);
     }
@@ -3140,17 +3173,17 @@ impl GameRecordsStore {
         (entry)
             .get("total_score")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_score")))
-            .clone() += (score as i64);
+            .clone() += ((score) as i64);
         let mut best_updated = __xlate_value_compare(
             ">",
-            &serde_json::to_value(&(score as i64)).unwrap(),
+            &serde_json::to_value(&((score) as i64)).unwrap(),
             &(entry)
                 .get("best_score")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_score")))
                 .clone(),
         );
         if best_updated {
-            entry["best_score"] = serde_json::to_value(&(score as i64)).unwrap();
+            entry["best_score"] = serde_json::to_value(&((score) as i64)).unwrap();
         }
         self._dirty += 1;
         let mut result = {
@@ -3184,9 +3217,12 @@ impl GameRecordsStore {
             let _ = (());
             serde_json::Value::Null
         }) {
-            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+            Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         drop(__lock_22);
     }

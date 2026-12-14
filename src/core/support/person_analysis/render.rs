@@ -3096,7 +3096,7 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
     let mut chart_w = BOARD_W - MARGIN * 2 - 8;
     let mut bar_area_h = HISTOGRAM_H - 34;
     let mut slot = __truediv((chart_w as f64), 24.0);
-    let mut bar_w = std::cmp::max(6, (slot * 0.58 as i64));
+    let mut bar_w = std::cmp::max(6, ((slot * 0.58) as i64));
     let mut baseline = y + bar_area_h;
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     let mut peak_hours = card
@@ -3115,11 +3115,11 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
         }
         let mut bar_h = std::cmp::max(
             4,
-            (__truediv((bar_area_h * count as f64), (peak_value as f64)) as i64),
+            ((__truediv((bar_area_h * count as f64), (peak_value as f64))) as i64),
         );
-        let mut x0 = ((chart_x0 as f64)
+        let mut x0 = (((chart_x0 as f64)
             + (hour as f64) * slot
-            + __truediv(slot - (bar_w as f64), 2.0) as i64);
+            + __truediv(slot - (bar_w as f64), 2.0)) as i64);
         let mut color = if peak_hours.contains(&hour) {
             _darken(__data_ACCENT(), 0.8)
         } else {

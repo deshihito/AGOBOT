@@ -2,9 +2,9 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3979,
- "full": 3691,
- "partial": 165,
+ "total": 3982,
+ "full": 3694,
+ "partial": 166,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:103:15",
@@ -71,12 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `webhooks` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_luna_ai.py:441:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_luna_ai.py:449:8",

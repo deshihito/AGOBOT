@@ -1432,18 +1432,18 @@ impl __XlateLogger {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateTimedelta {
-    total_us: i128,
+pub struct __XlateTimedelta {
+    pub total_us: i128,
 }
 impl __XlateTimedelta {
-    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+    pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
         Self {
             total_us: (days as i128) * 86_400_000_000
                 + (seconds as i128) * 1_000_000
                 + (microseconds as i128),
         }
     }
-    fn from_parts(
+    pub fn from_parts(
         days: i64,
         seconds: i64,
         microseconds: i64,
@@ -1462,7 +1462,7 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
-    fn from_parts_f64(
+    pub fn from_parts_f64(
         days: f64,
         seconds: f64,
         microseconds: f64,
@@ -1488,16 +1488,16 @@ impl __XlateTimedelta {
             total_us: total_us.round_ties_even() as i128,
         }
     }
-    fn total_seconds(&self) -> f64 {
+    pub fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
-    fn days(&self) -> i64 {
+    pub fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
     }
-    fn seconds(&self) -> i64 {
+    pub fn seconds(&self) -> i64 {
         (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
     }
-    fn microseconds(&self) -> i64 {
+    pub fn microseconds(&self) -> i64 {
         (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
@@ -1549,13 +1549,13 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDate {
-    year: i64,
-    month: i64,
-    day: i64,
+pub struct __XlateDate {
+    pub year: i64,
+    pub month: i64,
+    pub day: i64,
 }
 impl __XlateDate {
-    fn new(year: i64, month: i64, day: i64) -> Self {
+    pub fn new(year: i64, month: i64, day: i64) -> Self {
         if year < 1 || year > 9999 || month < 1 || month > 12 {
             __xlate_raise("ValueError", "date out of range".to_string());
         }
@@ -1577,13 +1577,13 @@ impl __XlateDate {
         }
         Self { year, month, day }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
-    fn to_ordinal(&self) -> i64 {
+    pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
         let yoe = y - era * 400;
@@ -1591,7 +1591,7 @@ impl __XlateDate {
         let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
         era * 146097 + doe - 305
     }
-    fn from_ordinal(ord: i64) -> Self {
+    pub fn from_ordinal(ord: i64) -> Self {
         if ord < 1 || ord > 3652059 {
             __xlate_raise("OverflowError", "date value out of range".to_string());
         }
@@ -1636,14 +1636,14 @@ impl std::fmt::Display for __XlateDate {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateTimezone {
-    offset_min: i64,
+pub struct __XlateTimezone {
+    pub offset_min: i64,
 }
 impl __XlateTimezone {
-    fn utc() -> Self {
+    pub fn utc() -> Self {
         Self { offset_min: 0 }
     }
-    fn from_timedelta(td: __XlateTimedelta) -> Self {
+    pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
             __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
@@ -1652,16 +1652,16 @@ impl __XlateTimezone {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDatetime {
-    date: __XlateDate,
-    hour: i64,
-    minute: i64,
-    second: i64,
-    microsecond: i64,
-    offset_min: Option<i64>,
+pub struct __XlateDatetime {
+    pub date: __XlateDate,
+    pub hour: i64,
+    pub minute: i64,
+    pub second: i64,
+    pub microsecond: i64,
+    pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    fn new(
+    pub fn new(
         year: i64,
         month: i64,
         day: i64,
@@ -1687,7 +1687,7 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         let base = format!(
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
             self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
@@ -1706,7 +1706,7 @@ impl __XlateDatetime {
             None => base,
         }
     }
-    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+    pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
         let time = match timespec {
             "hours" => format!("{:02}", self.hour),
 
@@ -1762,16 +1762,16 @@ impl __XlateDatetime {
         }
     }
 
-    fn date(&self) -> __XlateDate {
+    pub fn date(&self) -> __XlateDate {
         self.date
     }
-    fn timestamp(&self) -> f64 {
+    pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
         let off = self.offset_min.unwrap_or(0) * 60;
         (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
     }
-    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+    pub fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
         let off = tz.map(|t| t.offset_min).unwrap_or(0);
         let total = ts + (off * 60) as f64;
         let days = total.div_euclid(86400.0) as i64;
@@ -1790,14 +1790,14 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn now(tz: Option<__XlateTimezone>) -> Self {
+    pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs_f64())
             .unwrap_or(0.0);
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
-    fn fromisoformat(s: &str) -> Self {
+    pub fn fromisoformat(s: &str) -> Self {
         let bad =
             || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
@@ -1865,16 +1865,16 @@ impl __XlateDatetime {
             offset_min,
         }
     }
-    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+    pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
         let mut out = *self;
         out.offset_min = tz.map(|t| t.offset_min);
         out
     }
-    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+    pub fn astimezone(&self, tz: __XlateTimezone) -> Self {
         let ts = self.timestamp();
         Self::from_timestamp(ts, Some(tz))
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         let mut out = String::new();
         let mut chars = fmt.chars();
         while let Some(c) = chars.next() {
@@ -4536,6 +4536,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -7847,9 +7860,9 @@ pub use crate::core::game::seizon::cog::altitude_band;
 pub use crate::core::game::seizon::cog::hours_until_crash;
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): FujoSurvival, altitude_boost, compute_altitude (tests/test_seizon.py:13:0)
 
-pub fn __data_JST() -> &'static __XlateTimezone {
+pub fn __data_JST() -> __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::game::seizon::cog::__data_JST())
+    *DATA.get_or_init(|| crate::core::game::seizon::cog::__data_JST())
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -8076,8 +8089,19 @@ impl ParseTsTests {
     }
     pub fn test_z_suffix_and_naive(&mut self) {
         let mut dt = _parse_ts("2026-01-02T03:04:05Z".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(dt.tzinfo) {
+                Some(__pyv_2) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_2)), "timezone".to_string())
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Repr(
+                format!("{:?}", (__XlateTimezone::utc())),
+                "timezone".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
@@ -8092,8 +8116,19 @@ impl ParseTsTests {
             None,
         );
         let mut naive = _parse_ts("2026-01-02T03:04:05".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(naive.tzinfo) {
+                Some(__pyv_4) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_4)), "timezone".to_string())
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Repr(
+                format!("{:?}", (__XlateTimezone::utc())),
+                "timezone".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -8404,10 +8439,7 @@ impl StreakUpdateTests {
             &(serde_json::Value::Object(
                 vec![(
                     (7).to_string(),
-                    serde_json::to_value(
-                        &(serde_json::to_value(&(user_row)).unwrap_or(serde_json::Value::Null)),
-                    )
-                    .unwrap(),
+                    (serde_json::to_value(&(user_row)).unwrap_or(serde_json::Value::Null)).clone(),
                 )]
                 .into_iter()
                 .collect(),
@@ -8646,7 +8678,7 @@ impl StreakUpdateTests {
                         .map(|u| u.get("last_pester_level") == 0))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_5| __XlatePyVal::Bool(*(__pyv_5)))
+                    .map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7)))
                     .collect(),
                 )],
             ),
@@ -8751,9 +8783,16 @@ impl RecordActivityGateTests {
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(123, "MESSAGE".to_string(), "online".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(spawned);
+            if !__v.is_empty() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "list is not empty".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub async fn test_throttled_within_interval(&mut self) {
         let mut cog = _cog(
@@ -8771,9 +8810,16 @@ impl RecordActivityGateTests {
         let mut spawned = vec![];
         cog._spawn = spawned.append;
         (cog.record_activity(5, "MESSAGE".to_string(), "online".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = &(spawned);
+            if !__v.is_empty() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "list is not empty".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub async fn test_registered_user_is_spawned(&mut self) {
         let mut cog = _cog(
@@ -8952,43 +8998,43 @@ impl StatusEmbedTests {
         ]);
         {
             let __v = match &((cog.status_embed_for(target)).await) {
-                Some(__pyv_15) => {
-                    let __pyo_16 = (__pyv_15);
+                Some(__pyv_17) => {
+                    let __pyo_18 = (__pyv_17);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_16),
+                        format!("{:?}", __pyo_18),
                         "Embed".to_string(),
                         vec![
                             (
                                 "title".to_string(),
-                                match (&__pyo_16.title) {
-                                    Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
-                                    None => __XlatePyVal::Null,
-                                },
-                            ),
-                            (
-                                "description".to_string(),
-                                match (&__pyo_16.description) {
-                                    Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
-                                    None => __XlatePyVal::Null,
-                                },
-                            ),
-                            (
-                                "url".to_string(),
-                                match (&__pyo_16.url) {
+                                match (&__pyo_18.title) {
                                     Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
-                                "timestamp".to_string(),
-                                match (&__pyo_16.timestamp) {
+                                "description".to_string(),
+                                match (&__pyo_18.description) {
                                     Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
+                                "url".to_string(),
+                                match (&__pyo_18.url) {
+                                    Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "timestamp".to_string(),
+                                match (&__pyo_18.timestamp) {
+                                    Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
                                 "color".to_string(),
-                                match __pyo_16.color {
+                                match __pyo_18.color {
                                     Some(__c) => __XlatePyVal::Object(
                                         format!("#{:06x}", __c),
                                         "Colour".to_string(),
@@ -9000,7 +9046,7 @@ impl StatusEmbedTests {
                             ),
                             (
                                 "colour".to_string(),
-                                match __pyo_16.color {
+                                match __pyo_18.color {
                                     Some(__c) => __XlatePyVal::Object(
                                         format!("#{:06x}", __c),
                                         "Colour".to_string(),
@@ -9019,7 +9065,7 @@ impl StatusEmbedTests {
                                     vec![
                                         (
                                             "text".to_string(),
-                                            match &__pyo_16.footer {
+                                            match &__pyo_18.footer {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("text")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -9029,7 +9075,7 @@ impl StatusEmbedTests {
                                         ),
                                         (
                                             "icon_url".to_string(),
-                                            match &__pyo_16.footer {
+                                            match &__pyo_18.footer {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("icon_url")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -9049,7 +9095,7 @@ impl StatusEmbedTests {
                                     vec![
                                         (
                                             "name".to_string(),
-                                            match &__pyo_16.author {
+                                            match &__pyo_18.author {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("name")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -9059,7 +9105,7 @@ impl StatusEmbedTests {
                                         ),
                                         (
                                             "url".to_string(),
-                                            match &__pyo_16.author {
+                                            match &__pyo_18.author {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("url")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -9069,7 +9115,7 @@ impl StatusEmbedTests {
                                         ),
                                         (
                                             "icon_url".to_string(),
-                                            match &__pyo_16.author {
+                                            match &__pyo_18.author {
                                                 Some(__m) => __xlate_py_from_json(
                                                     __m.get("icon_url")
                                                         .unwrap_or(&serde_json::Value::Null),
@@ -9088,7 +9134,7 @@ impl StatusEmbedTests {
                                     "EmbedProxy".to_string(),
                                     vec![(
                                         "url".to_string(),
-                                        match &__pyo_16.image {
+                                        match &__pyo_18.image {
                                             Some(__m) => __xlate_py_from_json(
                                                 __m.get("url").unwrap_or(&serde_json::Value::Null),
                                             ),
@@ -9105,7 +9151,7 @@ impl StatusEmbedTests {
                                     "EmbedProxy".to_string(),
                                     vec![(
                                         "url".to_string(),
-                                        match &__pyo_16.thumbnail {
+                                        match &__pyo_18.thumbnail {
                                             Some(__m) => __xlate_py_from_json(
                                                 __m.get("url").unwrap_or(&serde_json::Value::Null),
                                             ),
@@ -9118,7 +9164,7 @@ impl StatusEmbedTests {
                             (
                                 "fields".to_string(),
                                 __XlatePyVal::List(
-                                    __pyo_16
+                                    __pyo_18
                                         .fields
                                         .iter()
                                         .map(|__f| {
@@ -9159,7 +9205,7 @@ impl StatusEmbedTests {
                             ),
                             (
                                 "__xlate_dict".to_string(),
-                                __xlate_py_from_json(&__pyo_16.to_dict()),
+                                __xlate_py_from_json(&__pyo_18.to_dict()),
                             ),
                         ],
                         vec!["Embed".to_string()],
@@ -9452,10 +9498,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_23 = (altitude_band(5000.0)).clone();
+                    let __pyt_25 = (altitude_band(5000.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_23.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_23.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_25.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_25.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9467,10 +9513,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_26 = (altitude_band(1500.0)).clone();
+                    let __pyt_28 = (altitude_band(1500.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_26.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_26.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_28.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_28.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9482,10 +9528,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_29 = (altitude_band(400.0)).clone();
+                    let __pyt_31 = (altitude_band(400.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_29.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_29.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_31.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_31.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9497,10 +9543,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_32 = (altitude_band(100.0)).clone();
+                    let __pyt_34 = (altitude_band(100.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_32.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_32.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_34.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_34.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9512,10 +9558,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_35 = (altitude_band(10.0)).clone();
+                    let __pyt_37 = (altitude_band(10.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_35.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_35.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_37.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_37.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9527,10 +9573,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_38 = (altitude_band(0.5)).clone();
+                    let __pyt_40 = (altitude_band(0.5)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_38.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_38.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_40.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_40.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9542,10 +9588,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_41 = (altitude_band(0.0)).clone();
+                    let __pyt_43 = (altitude_band(0.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_41.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_41.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_43.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_43.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9558,7 +9604,7 @@ impl AltitudeModelTests {
     pub fn test_hours_until_crash(&mut self) {
         {
             let __v = match &(hours_until_crash(0.5)) {
-                Some(__pyv_43) => __XlatePyVal::Float(*(__pyv_43)),
+                Some(__pyv_45) => __XlatePyVal::Float(*(__pyv_45)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9572,7 +9618,7 @@ impl AltitudeModelTests {
         let mut hl = crate::core::game::seizon::cog::ALTITUDE_HALF_LIFE_HOURS;
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1024.0)) {
-                Some(__pyv_45) => __XlatePyVal::Float(*(__pyv_45)),
+                Some(__pyv_47) => __XlatePyVal::Float(*(__pyv_47)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_binop(
@@ -9588,7 +9634,7 @@ impl AltitudeModelTests {
         );
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1.0)) {
-                Some(__pyv_47) => __XlatePyVal::Float(*(__pyv_47)),
+                Some(__pyv_49) => __XlatePyVal::Float(*(__pyv_49)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Float((0.0)),
@@ -9723,7 +9769,7 @@ impl HindoAltitudeDisplayTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (records)
                     .iter()
-                    .map(|__pyv_50| __xlate_py_from_json((__pyv_50)))
+                    .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
                     .collect(),
             ));
             __mock
@@ -9777,7 +9823,7 @@ impl HindoAltitudeDisplayTests {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
+                        .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
                         .collect(),
                 )],
             ),
@@ -9820,7 +9866,7 @@ impl HindoAltitudeDisplayTests {
                     __XlatePyVal::List(
                         (replies)
                             .iter()
-                            .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
+                            .map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string()))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -9957,7 +10003,7 @@ impl RankingAltitudeTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (rows)
                     .iter()
-                    .map(|__pyv_60| __xlate_py_from_json((__pyv_60)))
+                    .map(|__pyv_62| __xlate_py_from_json((__pyv_62)))
                     .collect(),
             ));
             __mock
@@ -10018,7 +10064,7 @@ impl RankingAltitudeTests {
             }
             __items.into_iter()
         }
-        .map(|row| row.value)
+        .map(|row| row.get("value").cloned().unwrap_or(serde_json::Value::Null))
         .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -10604,7 +10650,7 @@ impl AnalysisActionTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (records)
                     .iter()
-                    .map(|__pyv_63| __xlate_py_from_json((__pyv_63)))
+                    .map(|__pyv_65| __xlate_py_from_json((__pyv_65)))
                     .collect(),
             ));
             __mock

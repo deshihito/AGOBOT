@@ -2576,6 +2576,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6153,7 +6166,7 @@ impl OthelloRecordTest {
             .iter()
             .map(|_| vec![othello.BLACK] * 8)
             .collect::<Vec<_>>();
-        g.board[0 as usize][0] = serde_json::to_value(&(othello.WHITE)).unwrap();
+        g.board[(0) as usize][0] = serde_json::to_value(&(othello.WHITE)).unwrap();
         (crate::core::game::othello::cog::record_result(g)).await;
         __xlate_assert_eq(
             __xlate_py_method(

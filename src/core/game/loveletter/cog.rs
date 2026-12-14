@@ -2467,7 +2467,9 @@ pub fn public_state_text(
                         "list index out of range".to_string()
                     ))
                     .clone()
-                    .mention,
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
                 __str_of(&game.tokens[pid]),
                 discards
             ),
@@ -2552,7 +2554,9 @@ impl LoveLetter {
                     .get((pid).as_str().unwrap_or(""))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
                     .clone()
-                    .mention
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
             }))
             .collect::<Vec<_>>()
             .join("、");
@@ -2619,7 +2623,9 @@ impl LoveLetter {
                         "list index out of range".to_string()
                     ))
                     .clone()
-                    .mention
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
             )
         );
         (crate::core::game::hub::game_panels::replace(
@@ -2723,7 +2729,10 @@ impl LoveLetter {
         .chain(
             (vec![format!(
                 "{} さんが **{} {}** を出しました。",
-                actor.mention,
+                actor
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
                 __str_of(&rank),
                 card_name((rank).as_i64().unwrap())
             )])
@@ -2747,7 +2756,9 @@ impl LoveLetter {
                 .get((target).as_str().unwrap_or(""))
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", target)))
                 .clone()
-                .mention;
+                .get("mention")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null);
             if __xlate_value_compare("==", &rank, &serde_json::to_value(&(1)).unwrap()) {
                 parts.push(format!(
                     "{} の手札は **{} {}** だと予想。",
@@ -2806,7 +2817,9 @@ impl LoveLetter {
                         .get((target).as_str().unwrap_or(""))
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", target)))
                         .clone()
-                        .display_name,
+                        .get("display_name")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null),
                     __str_of(
                         &((event)
                             .get("peek")
@@ -2915,7 +2928,9 @@ impl LoveLetter {
                             .get((other).as_str().unwrap_or(""))
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", other)))
                             .clone()
-                            .display_name,
+                            .get("display_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null),
                         __str_of(&seen),
                         card_name(seen)
                     ));
@@ -2954,7 +2969,13 @@ impl LoveLetter {
             }
         }
         if __xlate_value_compare("==", &rank, &serde_json::to_value(&(4)).unwrap()) {
-            parts.push(format!("{} は侍女の守りに入りました。", actor.mention));
+            parts.push(format!(
+                "{} は侍女の守りに入りました。",
+                actor
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+            ));
         }
         for pid in {
             let __v = ((event)
@@ -2980,7 +3001,9 @@ impl LoveLetter {
                     .get((pid).as_str().unwrap_or(""))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
                     .clone()
-                    .mention
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
             ));
         }
         (channel.send(parts.join(" "))).await;

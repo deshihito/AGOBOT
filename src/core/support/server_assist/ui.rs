@@ -2632,7 +2632,11 @@ impl AssistChannelSelect {
         __this.reopen = reopen;
         let mut kwargs: Value = serde_json::Value::Object(vec![].into_iter().collect());
         if min_values == 0 {
-            let mut current = parent.settings.get(field);
+            let mut current = parent
+                .get("settings")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .get(field);
             kwargs["min_values"] = serde_json::to_value(&(0)).unwrap();
             kwargs["max_values"] = serde_json::to_value(&(1)).unwrap();
             kwargs["default_values"] = serde_json::to_value(&(if current.is_some() { vec![todo!("UNIMPLEMENTED: discord.ui.SelectDefaultValue keyword 'id' type is not provable")] } else { vec![] })).unwrap();

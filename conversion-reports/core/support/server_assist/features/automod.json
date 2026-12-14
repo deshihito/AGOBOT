@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/automod.py",
  "from": "python",
  "to": "rust",
- "total": 928,
- "full": 846,
- "partial": 54,
+ "total": 927,
+ "full": 825,
+ "partial": 74,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/automod.py:15:0",

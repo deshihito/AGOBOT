@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 326,
- "full": 295,
- "partial": 16,
+ "full": 290,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/game/connect4/cog.py:20:0",

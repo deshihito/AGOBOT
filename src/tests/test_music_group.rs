@@ -2590,6 +2590,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -3376,11 +3389,25 @@ impl FakeInteraction {
             response: FakeResponse::__xlate_placeholder(),
             followup: __XlateNamespace::new(Vec::new()),
         };
-        __this.guild = world.guild;
-        __this.guild_id = world.guild.id;
+        __this.guild = world
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        __this.guild_id = world
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id;
         __this.user = user.clone();
-        __this.channel = world.text;
-        __this.channel_id = world.text.id;
+        __this.channel = world
+            .get("text")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        __this.channel_id = world
+            .get("text")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id;
         __this.id = 4242;
         __this.sent = Vec::<serde_json::Value>::new();
         __this.modals = Vec::<serde_json::Value>::new();
@@ -3427,9 +3454,15 @@ impl FakeCtx {
             message: __XlateNamespace::new(Vec::new()),
             sent: Vec::new(),
         };
-        __this.guild = world.guild;
+        __this.guild = world
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         __this.author = user.clone();
-        __this.channel = world.text;
+        __this.channel = world
+            .get("text")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         __this.prefix = "!";
         __this.message = __XlateNamespace::new(vec![(
             "attachments".to_string(),

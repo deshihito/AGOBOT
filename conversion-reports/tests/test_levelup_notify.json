@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 666,
- "full": 582,
- "partial": 52,
+ "full": 580,
+ "partial": 54,
  "unsupported": [
   {
    "src": "tests/test_levelup_notify.py:23:0",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 200,
- "full": 157,
- "partial": 31,
+ "full": 155,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_rta_board.py:27:4",

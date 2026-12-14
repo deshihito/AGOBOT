@@ -16,7 +16,7 @@
    "src": "core/game/jinrou/entry.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): db_api, _is_wolf_side"
+   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): _is_wolf_side"
   },
   {
    "src": "core/game/jinrou/entry.py:23:0",

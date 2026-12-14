@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 591,
- "full": 531,
- "partial": 27,
+ "full": 524,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/game/uno/cog.py:2:0",

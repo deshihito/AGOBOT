@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 371,
- "full": 333,
- "partial": 23,
+ "full": 330,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stats.py:13:0",

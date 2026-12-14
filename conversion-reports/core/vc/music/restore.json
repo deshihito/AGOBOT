@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 871,
- "full": 770,
- "partial": 35,
+ "full": 768,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/vc/music/restore.py:2:0",

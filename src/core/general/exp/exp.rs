@@ -8,6 +8,16 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -234,7 +244,7 @@ pub fn exp_for_next(mut level: i64, base: i64, ratio: f64) -> i64 {
 
 pub fn level_from_exp(total_exp: i64, base: i64, ratio: f64) -> (i64, i64, i64) {
     let mut level = 1;
-    let mut remaining = std::cmp::max(0, (total_exp as i64));
+    let mut remaining = std::cmp::max(0, ((total_exp) as i64));
     while true {
         let mut need = exp_for_next(level, base, ratio);
         if remaining < need {
@@ -314,13 +324,11 @@ pub fn _read_exp_file() -> Value {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 let f = EXP_FILE.to_string();
                 let mut data = json.load(f);
-                return Some(
-                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                        data
-                    } else {
-                        serde_json::Value::Object(vec![].into_iter().collect())
-                    },
-                );
+                return Some(if (data.is_object()) {
+                    data
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                });
                 None
             }));
         match __try_res_0 {
@@ -373,10 +381,10 @@ pub fn _read_exp_file() -> Value {
                                                         .unwrap_or_default(),
                                                     format!(
                                                         ".broken-{}",
-                                                        (std::time::SystemTime::now()
+                                                        ((std::time::SystemTime::now()
                                                             .duration_since(std::time::UNIX_EPOCH)
                                                             .unwrap()
-                                                            .as_secs_f64()
+                                                            .as_secs_f64())
                                                             as i64)
                                                     )
                                                 )),
@@ -518,10 +526,17 @@ pub fn _exp_root() -> Value {
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                         let f = __data__EXP_STRAY_FILE().to_string();
                         let mut stray = json.load(f);
-                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                            && stray
-                        {
-                            _merge_exp(&(data), stray);
+                        if __truthy(
+                            &({
+                                let __v = (stray.is_object()).clone();
+                                if __v {
+                                    stray
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        ) {
+                            _merge_exp(&(data), &(stray));
                         }
                         None
                     }));
@@ -598,11 +613,12 @@ pub fn _exp_root() -> Value {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_16 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    crate::core::general::common::__data_logger()
-                                        .exception(&format!(
+                                    crate::core::general::common::__data_logger().exception(
+                                        &format!(
                                         "{}",
                                         "EXP: 旧ストアからの引き継ぎに失敗しました (無視して続行)"
-                                    ));
+                                    ),
+                                    );
                                     None
                                 }),
                             );

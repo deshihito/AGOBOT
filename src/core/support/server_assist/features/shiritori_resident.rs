@@ -5013,7 +5013,15 @@ impl ShiritoriResidentSettingsView {
                         Some(format!(
                             "{}. {} — {}回",
                             index,
-                            cached_display_name(self.__base.cog.bot, user_id, ()),
+                            cached_display_name(
+                                self.__base
+                                    .cog
+                                    .get("bot")
+                                    .cloned()
+                                    .unwrap_or(serde_json::Value::Null),
+                                user_id,
+                                ()
+                            ),
                             count
                         ))
                     }))

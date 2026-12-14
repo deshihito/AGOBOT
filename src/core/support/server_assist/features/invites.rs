@@ -1916,7 +1916,7 @@ pub fn _remember(invites: Vec<Value>) {
         }
         {
             let __k = _key(guild.id, code);
-            let __v = ({
+            let __v = (({
                 let __v = (invite
                     .get("uses")
                     .cloned()
@@ -1927,16 +1927,25 @@ pub fn _remember(invites: Vec<Value>) {
                 } else {
                     0
                 }
-            } as i64);
+            }) as i64);
             __global__invites().lock().unwrap().insert(__k, __v);
         }
     }
 }
 
 pub async fn prime(cog: &Value) {
-    (cog.bot.wait_until_ready()).await;
+    (cog.get("bot")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
+        .wait_until_ready())
+    .await;
     for guild in {
-        let __v = (getattr(cog.bot, "guilds", vec![])).clone();
+        let __v = (getattr(
+            cog.get("bot").cloned().unwrap_or(serde_json::Value::Null),
+            "guilds",
+            vec![],
+        ))
+        .clone();
         if !(__v).is_empty() {
             __v
         } else {
@@ -2161,14 +2170,14 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
                 .get(&_key(guild.id, code))
                 .cloned()
                 .unwrap_or(0);
-            let mut now = ({
+            let mut now = (({
                 let __v = (getattr(invite, "uses", 0)).clone();
                 if (__v != 0) {
                     __v
                 } else {
                     0
                 }
-            } as i64);
+            }) as i64);
             if now > old && now - old > best {
                 let (mut used, mut best) = (invite, now - old);
             }

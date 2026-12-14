@@ -1360,7 +1360,7 @@ pub fn paginate(rows: Vec<Value>, mut page: i64, per_page: i64) -> (Vec<Value>, 
         1,
         __floordiv(((rows).len() as i64) + per_page - 1, per_page),
     );
-    page = std::cmp::min(std::cmp::max((page as i64), 0), total_pages - 1);
+    page = std::cmp::min(std::cmp::max(((page) as i64), 0), total_pages - 1);
     let mut start = page * per_page;
     (
         __xlate_slice_vec(

@@ -5226,6 +5226,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8876,7 +8889,12 @@ impl MoneyGenreDisplayTest {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut panel = GeneralPanel::new((), old, false, (), (), ());
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str((panel.genre).to_string()),
+                __XlatePyVal::Str(("money").to_string()),
+                self.__base.long_message,
+                Some(format!("{}", old)),
+            );
             let mut select = _action_select(panel);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -9086,8 +9104,38 @@ impl ShortcutModeCatalogTest {
         );
     }
     pub fn test_shortcut_mode_keeps_full_actions(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (general_panel_actions("trade_craft".to_string(), true)
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (_l, v) = __comp_item.clone();
+                        Some(v)
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_53| __xlate_py_from_json((__pyv_53)))
+                .collect(),
+            ),
+            __XlatePyVal::List(
+                ((GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == "trade_craft")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "trade_craft"))))
+                .iter()
+                .cloned()
+                .filter_map(|__comp_item| {
+                    let (_l, v) = __comp_item.clone();
+                    Some(v)
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_builtin(
@@ -9095,7 +9143,7 @@ impl ShortcutModeCatalogTest {
                 vec![__XlatePyVal::List(
                     (general_panel_actions("money".to_string(), true))
                         .iter()
-                        .map(|__pyv_54| __xlate_py_from_json((__pyv_54)))
+                        .map(|__pyv_58| __xlate_py_from_json((__pyv_58)))
                         .collect(),
                 )],
             ),
@@ -9132,8 +9180,11 @@ impl ShortcutModeCatalogTest {
             (),
             (),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((panel.genre).to_string()),
+            __XlatePyVal::Str(("play").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut select = _action_select(panel);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -9274,12 +9325,12 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            let __ut_label_56 = vec![format!(
+            let __ut_label_60 = vec![format!(
                 "value={}",
                 __xlate_py_repr(&__XlatePyVal::Str((value).to_string()))
             )]
             .join(", ");
-            let __ut_res_55 = __xlate_catch_future(async {
+            let __ut_res_59 = __xlate_catch_future(async {
                 let mut calls: Vec<&str> = Vec::new();
                 // UNIMPLEMENTED: function `show_panel` has unannotated parameter(s): interaction, category (tests/test_general_money_unification.py:173:16)
                 let mut panel_cog = __XlateNamespace::new(vec![(
@@ -9293,7 +9344,7 @@ impl MoneyCategoryDispatchTest {
                     __XlatePyVal::List(
                         (calls)
                             .iter()
-                            .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
+                            .map(|__pyv_62| __XlatePyVal::Str((__pyv_62).to_string()))
                             .collect(),
                     ),
                     __XlatePyVal::List(vec![__XlatePyVal::Str((category).to_string())]),
@@ -9302,11 +9353,11 @@ impl MoneyCategoryDispatchTest {
                 );
             })
             .await;
-            if let Err((__kind, __msg)) = __ut_res_55 {
+            if let Err((__kind, __msg)) = __ut_res_59 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_56, __kind, __msg));
+                        .push((__ut_label_60, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -9504,8 +9555,8 @@ impl ShowPanelCategoryTest {
         view.get("panel").cloned().unwrap_or(view)
     }
     pub async fn test_show_panel_opens_at_given_category(&mut self) {
-        let __td_59 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_59.name();
+        let __td_63 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_63.name();
         let mut cog = self._panel_cog(tmp);
         for (category, label) in {
             let __t = ((
@@ -9515,34 +9566,34 @@ impl ShowPanelCategoryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let __ut_label_61 = vec![format!(
+            let __ut_label_65 = vec![format!(
                 "category={}",
                 __xlate_py_repr(&__XlatePyVal::Str((category).to_string()))
             )]
             .join(", ");
-            let __ut_res_60 = __xlate_catch_future(async {
+            let __ut_res_64 = __xlate_catch_future(async {
                 let mut interaction = self._interaction();
                 (cog.show_panel(interaction, category)).await;
                 let mut panel = self._sent_panel(interaction);
                 __xlate_assert_eq(__xlate_py_attr(__xlate_py_from_json(&(panel)), "category"), __XlatePyVal::Str((category).to_string()), self.__base.long_message, None);
-                let mut labels = panel.children.into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c.label).collect::<Vec<_>>();
+                let mut labels = panel.get("children").cloned().unwrap_or(serde_json::Value::Null).into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c.label).collect::<Vec<_>>();
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             }).await;
-            if let Err((__kind, __msg)) = __ut_res_60 {
+            if let Err((__kind, __msg)) = __ut_res_64 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_61, __kind, __msg));
+                        .push((__ut_label_65, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
             }
         }
-        __td_59.exit();
+        __td_63.exit();
     }
     pub async fn test_show_panel_defaults_to_home(&mut self) {
-        let __td_62 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_62.name();
+        let __td_66 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_66.name();
         let mut cog = self._panel_cog(tmp);
         let mut interaction = self._interaction();
         (cog.show_panel(interaction, "home".to_string())).await;
@@ -9566,7 +9617,7 @@ impl ShowPanelCategoryTest {
             self.__base.long_message,
             None,
         );
-        __td_62.exit();
+        __td_66.exit();
     }
 }
 

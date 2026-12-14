@@ -2723,18 +2723,18 @@ impl RestoreMixin {
         if track {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (b62_id, duration, filename, is_yt, stream_url) escape into enclosing scope (core/vc/music/restore.py:86:12)
             if stream_url.is_some() {
-                let mut elapsed = (state.get("elapsed_offset", 0) || (0 != 0) as f64);
+                let mut elapsed = ((state.get("elapsed_offset", 0) || (0 != 0)) as f64);
                 if !(state.get("is_paused")) && state.get("start_time") {
                     elapsed += (0.0).max(
                         std::time::SystemTime::now()
                             .duration_since(std::time::UNIX_EPOCH)
                             .unwrap()
                             .as_secs_f64()
-                            - (state["start_time"] as f64),
-                    ) * (state.get("speed", 1.0) || (1.0 != 0.0) as f64);
+                            - ((state["start_time"]) as f64),
+                    ) * ((state.get("speed", 1.0) || (1.0 != 0.0)) as f64);
                 }
                 if duration {
-                    elapsed = (elapsed).min((duration as f64));
+                    elapsed = (elapsed).min(((duration) as f64));
                 }
                 current = serde_json::Value::Object(
                     vec![
@@ -3578,7 +3578,9 @@ impl RestoreMixin {
                     .get("queue")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue")))
                     .clone()
-                    ._queue
+                    .get("_queue")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
                     .appendleft((page_url, filename, b62_id, true));
             }
         } else {
@@ -3638,7 +3640,9 @@ impl RestoreMixin {
                     .get("queue")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue")))
                     .clone()
-                    ._queue
+                    .get("_queue")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
                     .appendleft((url, filename, b62_id, false));
             }
         }

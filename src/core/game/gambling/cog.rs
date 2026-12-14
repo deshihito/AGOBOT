@@ -3999,7 +3999,7 @@ pub fn _slot_embed(
 pub fn _fmt_multiplier(value: f64) -> String {
     let mut text = {
         let __chars = "0";
-        format!("{}", __xlate_pyformat_f64((value as f64), ".6f"))
+        format!("{}", __xlate_pyformat_f64(((value) as f64), ".6f"))
             .trim_end_matches(|__c: char| __chars.contains(__c))
             .to_string()
     };
@@ -4036,15 +4036,15 @@ pub fn _fmt_multiplier(value: f64) -> String {
 }
 
 pub fn _double_payable(cog: GamblingCog, bet: i64, multiplier: f64) -> (i64, i64) {
-    let mut nominal = (((bet as i64) as f64) * (multiplier as f64) as i64);
-    let mut profit = nominal - (bet as i64);
+    let mut nominal = (((((bet) as i64) as f64) * ((multiplier) as f64)) as i64);
+    let mut profit = nominal - ((bet) as i64);
     if profit <= 0 {
         return (nominal, nominal);
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (available) escape into enclosing scope (core/game/gambling/cog.py:397:4)
     (
         nominal,
-        (bet as i64) + std::cmp::min(profit, std::cmp::max(0, (available as i64))),
+        ((bet) as i64) + std::cmp::min(profit, std::cmp::max(0, ((available) as i64))),
     )
 }
 
@@ -4145,7 +4145,7 @@ pub fn _blackjack_embed(
             );
             embed.add_field(
                 "ディーラー".to_string(),
-                format!("{} ?", session["dealer"][0 as usize]),
+                format!("{} ?", session["dealer"][(0) as usize]),
                 true,
             );
             embed.add_field("ベット".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);

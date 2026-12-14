@@ -2065,16 +2065,16 @@ impl TrpgSession {
         characters: HashMap<i64, Value>,
     ) -> Self {
         Self {
-            channel_id: (channel_id as i64),
+            channel_id: ((channel_id) as i64),
             thread_id: if (thread_id).as_ref().is_some_and(|__x| (*__x != 0)) {
-                Some((thread_id.unwrap() as i64))
+                Some(((thread_id.unwrap()) as i64))
             } else {
                 {
                     let _ = (());
                     None
                 }
             },
-            host_id: (host_id as i64),
+            host_id: ((host_id) as i64),
             pack_id: (pack)
                 .get("id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -2161,7 +2161,7 @@ impl TrpgSession {
             vec![
                 (
                     ("user_id").to_string(),
-                    serde_json::to_value(&(user_id as i64)).unwrap(),
+                    serde_json::to_value(&((user_id) as i64)).unwrap(),
                 ),
                 (
                     ("name").to_string(),
@@ -2375,7 +2375,7 @@ impl TrpgSession {
                     .get("user_id")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
                     .clone(),
-                &serde_json::to_value(&(user_id as i64)).unwrap(),
+                &serde_json::to_value(&((user_id) as i64)).unwrap(),
             ) {
                 continue;
             }

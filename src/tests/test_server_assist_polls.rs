@@ -1049,7 +1049,9 @@ impl __XlateTempFile {
     }
 }
 
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -1080,7 +1082,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -1089,7 +1093,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -5314,6 +5320,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -9351,7 +9370,12 @@ impl PollTest {
         ]);
         (modal.on_submit(interaction)).await;
         (guild.channel.send).assert_awaited_once();
-        interaction.get_attr("response").defer.assert_awaited_once();
+        interaction
+            .get_attr("response")
+            .get("defer")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
         let mut saved = ((crate::core::support::server_assist::features::polls::_cache_data())
             .await)
             .get("500")
@@ -9461,7 +9485,9 @@ impl PollTest {
         (modal.on_submit(interaction)).await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         (guild.channel.send).assert_not_awaited();
     }
@@ -9888,7 +9914,12 @@ impl PollTest {
             vec!["0".to_string()],
         ))
         .await;
-        interaction.get_attr("followup").send.assert_awaited_once();
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -10019,7 +10050,12 @@ impl PollTest {
             stranger,
         ))
         .await;
-        stranger.get_attr("followup").send.assert_awaited_once();
+        stranger
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -10183,7 +10219,12 @@ impl PollTest {
             self.__base.long_message,
             None,
         );
-        interaction.get_attr("followup").send.assert_awaited_once();
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
         (crate::core::support::server_assist::features::polls::handle_close(
             {
                 let _ = (());
@@ -10274,7 +10315,9 @@ impl PollTest {
         .await;
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -10452,7 +10495,9 @@ impl PollTest {
         );
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited_once();
     }
     pub async fn test_settings_view_controls_and_panel_send(&mut self) {
@@ -10655,8 +10700,18 @@ impl PollTest {
         ]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         (guild.channel.send).assert_awaited_once();
-        interaction.get_attr("response").defer.assert_awaited_once();
-        interaction.get_attr("followup").send.assert_awaited_once();
+        interaction
+            .get_attr("response")
+            .get("defer")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
     }
     pub fn test_register_views(&mut self) {
         let mut add_view = __XlateMock::new("MagicMock");

@@ -1276,7 +1276,7 @@ pub use crate::core::game::jinrou::common::ELO_STARTING_RATING;
 pub use crate::core::game::jinrou::common::ELO_WOLF_WIN_K;
 pub use crate::core::game::jinrou::common::HELP_ROLES;
 pub use crate::core::game::jinrou::common::RATINGS_TABLE;
-// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): db_api, _is_wolf_side (core/game/jinrou/entry.py:20:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): _is_wolf_side (core/game/jinrou/entry.py:20:0)
 
 pub use crate::core::game::jinrou::game::JinrouGame;
 
@@ -1311,13 +1311,13 @@ pub async fn get_player_rating(player_id: i64) -> f64 {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<f64> {
-                let mut response = db_api
+                let mut response = crate::core::game::jinrou::common::__data_db_api()
                     .table(RATINGS_TABLE)
                     .select("rating")
                     .eq("player_id", player_id)
                     .execute();
                 if response.data && ((response.data).len() as i64) > 0 {
-                    return Some((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") as f64));
+                    return Some(((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) as f64));
                 } else {
                     return Some(((ELO_STARTING_RATING) as f64));
                 }
@@ -1377,7 +1377,7 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<()> {
-                let mut response = db_api
+                let mut response = crate::core::game::jinrou::common::__data_db_api()
                     .table(RATINGS_TABLE)
                     .select("id, wins, losses, games_played")
                     .eq("player_id", player_id)
@@ -1397,45 +1397,39 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 );
                 if won.is_some() {
                     values["wins"] = serde_json::to_value(
-                        &((row
-                            || __truthy(
-                                &(serde_json::Value::Object(vec![].into_iter().collect())),
-                            )
-                            .get("wins")
-                            || (0 != 0) as i64)
+                        &(((row
+                            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                                .get("wins")
+                            || (0 != 0)) as i64)
                             + (if won.unwrap() { 1 } else { 0 })),
                     )
                     .unwrap();
                     values["losses"] = serde_json::to_value(
-                        &((row
-                            || __truthy(
-                                &(serde_json::Value::Object(vec![].into_iter().collect())),
-                            )
-                            .get("losses")
-                            || (0 != 0) as i64)
+                        &(((row
+                            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                                .get("losses")
+                            || (0 != 0)) as i64)
                             + (if won.unwrap() { 0 } else { 1 })),
                     )
                     .unwrap();
                     values["games_played"] = serde_json::to_value(
-                        &((row
-                            || __truthy(
-                                &(serde_json::Value::Object(vec![].into_iter().collect())),
-                            )
-                            .get("games_played")
-                            || (0 != 0) as i64)
+                        &(((row
+                            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                                .get("games_played")
+                            || (0 != 0)) as i64)
                             + 1),
                     )
                     .unwrap();
                 }
                 if row {
                     values["updated_at"] = serde_json::to_value(&("now()")).unwrap();
-                    db_api
+                    crate::core::game::jinrou::common::__data_db_api()
                         .table(RATINGS_TABLE)
                         .update(values)
                         .eq("player_id", player_id)
                         .execute();
                 } else {
-                    db_api
+                    crate::core::game::jinrou::common::__data_db_api()
                         .table(RATINGS_TABLE)
                         .insert({
                             let mut __dict_7 = serde_json::Map::new();

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 351,
- "full": 282,
- "partial": 27,
+ "full": 281,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/support/auth/cog.py:32:44",

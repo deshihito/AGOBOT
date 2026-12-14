@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 184,
- "full": 165,
- "partial": 15,
+ "full": 164,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_static_footers.py:24:0",

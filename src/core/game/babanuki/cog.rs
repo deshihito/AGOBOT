@@ -4976,7 +4976,13 @@ impl JoinView {
             MAX_PLAYERS,
             format!(
                 "{} さんが募集中です。\n{}\nだれも来なければ Bot が相手をします。",
-                if __truthy(&(host)) { host.mention } else { "" },
+                if __truthy(&(host)) {
+                    host.get("mention")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                } else {
+                    ""
+                },
                 recruit_join_prompt(RECRUIT_SECONDS)
             ),
             Some(((RECRUIT_SECONDS + 30) as f64)),

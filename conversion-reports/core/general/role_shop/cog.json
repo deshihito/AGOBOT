@@ -2,9 +2,9 @@
  "source": "core/general/role_shop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 379,
- "full": 325,
- "partial": 14,
+ "total": 384,
+ "full": 330,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/role_shop/cog.py:30:0",
@@ -155,12 +155,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `unregister_product` has unannotated parameter(s): guild, operator"
-  },
-  {
-   "src": "core/general/role_shop/cog.py:498:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/role_shop/cog.py:505:4",

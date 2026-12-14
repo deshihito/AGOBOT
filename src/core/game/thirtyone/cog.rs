@@ -1791,7 +1791,9 @@ pub fn state_text(
             .get((pid) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone()
-            .mention
+            .get("mention")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
     }))
     .collect::<Vec<_>>()
     .join("、");
@@ -1806,7 +1808,9 @@ pub fn state_text(
                     .get((pid).as_str().unwrap_or(""))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
                     .clone()
-                    .mention))
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)))
                 .collect::<Vec<_>>()
                 .join("、")
             ),

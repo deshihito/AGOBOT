@@ -2090,7 +2090,13 @@ pub fn _member_embed(member: &Value, title: String, color: i64) -> __XlateEmbed 
 }
 
 pub async fn on_member_join(cog: &Value, member: &Value) {
-    let mut current = settings(member.guild.id);
+    let mut current = settings(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+    );
     if !(__truthy(
         &((current)
             .get("log_joins")
@@ -2100,7 +2106,10 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         return;
     }
     (_send(
-        member.guild,
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
         &(current),
         _member_embed(member, "メンバー参加".to_string(), 16777215),
     ))
@@ -2108,7 +2117,13 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
 }
 
 pub async fn on_member_remove(cog: &Value, member: &Value) {
-    let mut current = settings(member.guild.id);
+    let mut current = settings(
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+    );
     if !(__truthy(
         &((current)
             .get("log_leaves")
@@ -2118,7 +2133,10 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
         return;
     }
     (_send(
-        member.guild,
+        member
+            .get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
         &(current),
         _member_embed(member, "メンバー退出".to_string(), 16777215),
     ))
@@ -2170,7 +2188,17 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
     );
     embed.add_field(
         "チャンネル".to_string(),
-        format!("<#{}>", getattr(message.channel, "id", 0)),
+        format!(
+            "<#{}>",
+            getattr(
+                message
+                    .get("channel")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
+                "id",
+                0
+            )
+        ),
         false,
     );
     let mut content = {
@@ -2233,7 +2261,12 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
 }
 
 pub async fn on_guild_role_create(cog: &Value, role: &Value) {
-    let mut current = settings(role.guild.id);
+    let mut current = settings(
+        role.get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+    );
     if !(__truthy(
         &((current)
             .get("log_roles")
@@ -2274,11 +2307,23 @@ pub async fn on_guild_role_create(cog: &Value, role: &Value) {
         ),
         true,
     );
-    (_send(role.guild, &(current), embed)).await;
+    (_send(
+        role.get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+        &(current),
+        embed,
+    ))
+    .await;
 }
 
 pub async fn on_guild_role_delete(cog: &Value, role: &Value) {
-    let mut current = settings(role.guild.id);
+    let mut current = settings(
+        role.get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .id,
+    );
     if !(__truthy(
         &((current)
             .get("log_roles")
@@ -2314,11 +2359,21 @@ pub async fn on_guild_role_delete(cog: &Value, role: &Value) {
         ),
         true,
     );
-    (_send(role.guild, &(current), embed)).await;
+    (_send(
+        role.get("guild")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+        &(current),
+        embed,
+    ))
+    .await;
 }
 
 pub async fn on_guild_channel_create(cog: &Value, channel: &Value) {
-    let mut guild = channel.guild;
+    let mut guild = channel
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null);
     let mut current = settings(guild.id);
     if !(__truthy(
         &((current)
@@ -2361,7 +2416,10 @@ pub async fn on_guild_channel_create(cog: &Value, channel: &Value) {
 }
 
 pub async fn on_guild_channel_delete(cog: &Value, channel: &Value) {
-    let mut guild = channel.guild;
+    let mut guild = channel
+        .get("guild")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null);
     let mut current = settings(guild.id);
     if !(__truthy(
         &((current)

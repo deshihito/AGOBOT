@@ -2069,15 +2069,25 @@ pub fn board_png(
     game: crate::core::game::codenames::codenames::CodenamesGame,
     key_view: bool,
 ) -> Vec<u8> {
+    let mut cells: Vec<(Option<Value>, bool)> = Vec::new();
     if key_view {
-        let mut cells = codenames_key_cells(game.key, game.revealed);
+        cells = {
+            let __src: Vec<(Value, bool)> = (codenames_key_cells(game.key, game.revealed));
+            __src
+                .into_iter()
+                .map(|__x| {
+                    let __t = (__x);
+                    (Some(__t.0), __t.1)
+                })
+                .collect::<Vec<(Option<Value>, bool)>>()
+        };
     } else {
-        let mut cells = codenames_public_cells(game.key, game.revealed);
+        cells = codenames_public_cells(game.key, game.revealed);
     }
     let mut key = (
         "codenames-board".to_string(),
         game.words.into_iter().collect::<Vec<_>>(),
-        cells.into_iter().collect::<Vec<_>>(),
+        cells.iter().cloned().collect::<Vec<_>>(),
         key_view,
     );
     render_cached(key, || render_codenames_board(game.words, cells, 168, 84))

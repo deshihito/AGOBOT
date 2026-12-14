@@ -2,9 +2,9 @@
  "source": "tests/test_giveaway.py",
  "from": "python",
  "to": "rust",
- "total": 833,
- "full": 734,
- "partial": 58,
+ "total": 849,
+ "full": 746,
+ "partial": 62,
  "unsupported": [
   {
    "src": "tests/test_giveaway.py:28:4",
@@ -19,10 +19,10 @@
    "reason": "addCleanup callable form is unsupported"
   },
   {
-   "src": "tests/test_giveaway.py:63:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `start` cannot be determined uniquely from its return statements"
+   "src": "tests/test_giveaway.py:66:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_giveaway.py:72:8",

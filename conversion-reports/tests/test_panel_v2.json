@@ -2,9 +2,9 @@
  "source": "tests/test_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 523,
- "full": 449,
- "partial": 29,
+ "total": 526,
+ "full": 450,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_panel_v2.py:7:0",
@@ -131,12 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_panel_v2.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_v2.py:79:8",

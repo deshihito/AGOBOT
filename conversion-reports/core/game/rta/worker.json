@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 328,
- "full": 270,
- "partial": 16,
+ "full": 269,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/rta/worker.py:12:0",

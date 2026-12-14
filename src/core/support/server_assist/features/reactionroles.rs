@@ -4592,7 +4592,11 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
 }
 
 pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
-    let mut guild = (getattr(cog.bot, "get_guild", |_id| ()))(
+    let mut guild = (getattr(
+        cog.get("bot").cloned().unwrap_or(serde_json::Value::Null),
+        "get_guild",
+        |_id| (),
+    ))(
         payload
             .get("guild_id")
             .cloned()
@@ -4658,7 +4662,14 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
     }) {
         return;
     }
-    let mut member = (_member(guild, (payload.user_id as i64))).await;
+    let mut member = (_member(
+        guild,
+        ((payload
+            .get("user_id")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)) as i64),
+    ))
+    .await;
     if member.is_none()
         || member
             .clone()
@@ -4701,7 +4712,11 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
                             || -> Option<()> {
                                 __data_logger().debug(&format!(
                                     "リアクションロールを変更できませんでした: guild={} user={}",
-                                    guild.id, payload.user_id
+                                    guild.id,
+                                    payload
+                                        .get("user_id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::Value::Null)
                                 ));
                                 None
                             },

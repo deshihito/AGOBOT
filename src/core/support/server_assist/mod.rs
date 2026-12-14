@@ -1803,7 +1803,7 @@ pub fn can_assign_roles(interaction: &Value, guild: &Value, role_ids: Vec<i64>) 
             let _ = (());
             serde_json::Value::Null
         }) {
-            guild.get_role((role_id as i64))
+            guild.get_role(((role_id) as i64))
         } else {
             ()
         };
@@ -1992,7 +1992,7 @@ pub fn format_template(template: String, member: &Value, guild: &Value) -> Strin
         .collect(),
     );
     for (placeholder, value) in values.as_object().unwrap().iter() {
-        text = text.replace(&placeholder, &__str_of(&value));
+        text = text.replace(placeholder, &__str_of(&value));
     }
     __xlate_slice_str(&text, None, Some(2000 as i64), None)
 }

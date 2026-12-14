@@ -2,8 +2,8 @@
  "source": "tests/test_coordinate_order.py",
  "from": "python",
  "to": "rust",
- "total": 326,
- "full": 294,
+ "total": 334,
+ "full": 302,
  "partial": 10,
  "unsupported": [
   {

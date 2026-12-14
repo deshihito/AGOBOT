@@ -2822,6 +2822,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6613,7 +6626,7 @@ impl GameFooterTest {
     }
     pub fn test_detail_embed_has_no_footer(&mut self) {
         let mut embed =
-            crate::core::game::hub::cog::detail_embed(GAME_ORDER[0 as usize].to_string());
+            crate::core::game::hub::cog::detail_embed(GAME_ORDER[(0) as usize].to_string());
         {
             let __v = __xlate_py_attr(
                 match &(embed.footer) {
@@ -6633,7 +6646,7 @@ impl GameFooterTest {
         let mut field_names = embed
             .fields
             .iter()
-            .map(|f| ((*f).name).clone())
+            .map(|f| ((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone())
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -6641,7 +6654,7 @@ impl GameFooterTest {
     pub fn test_ranking_embed_has_no_footer(&mut self) {
         let mut embed = __xlate_block_on(crate::core::game::hub::cog::ranking_embed(
             { None },
-            GAME_ORDER[0 as usize].to_string(),
+            GAME_ORDER[(0) as usize].to_string(),
             (),
         ));
         {

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 450,
- "full": 391,
- "partial": 23,
+ "full": 388,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/game/chess/cog.py:16:0",

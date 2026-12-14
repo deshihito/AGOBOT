@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 627,
- "full": 564,
- "partial": 40,
+ "full": 563,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_sarashina_ai.py:19:0",

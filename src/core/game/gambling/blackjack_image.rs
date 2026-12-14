@@ -2211,9 +2211,9 @@ pub const CARD_H: i64 = 164;
 
 pub const _CARD_GAP: i64 = 14;
 
-pub fn __data__HAND_MAX_W() -> &'static i64 {
+pub fn __data__HAND_MAX_W() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| BOARD_W - 80)
+    *DATA.get_or_init(|| BOARD_W - 80)
 }
 
 pub const FELT_TOP: (i64, i64, i64) = (15, 23, 52);
@@ -2298,7 +2298,7 @@ pub fn __data__OUTCOME_INK() -> &'static Value {
 }
 
 pub fn card_rank_label(mut value: i64) -> String {
-    value = (value as i64);
+    value = ((value) as i64);
     if value == 1 {
         return "A".to_string();
     }
@@ -2309,7 +2309,7 @@ pub fn card_suit(value: i64, index: i64) -> String {
     {
         let __tup = _SUITS;
         match (__pymod(
-            (value as i64) * 5 + (index as i64) * 3,
+            ((value) as i64) * 5 + ((index) as i64) * 3,
             ((_SUITS).len() as i64),
         ) as i64)
         {
@@ -2357,7 +2357,7 @@ pub fn player_badge_text(player_hand: Vec<i64>) -> String {
 }
 
 pub fn format_delta(mut delta: i64) -> String {
-    delta = (delta as i64);
+    delta = ((delta) as i64);
     if delta == 0 {
         return ("±0 AGO").to_string();
     }
@@ -2532,10 +2532,10 @@ pub fn render_blackjack_png(
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut title_font = _font(36);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut bet_text = format!("BET {} AGO", __xlate_pyformat_i64((bet as i64), ","));
+    let mut bet_text = format!("BET {} AGO", __xlate_pyformat_i64(((bet) as i64), ","));
     let mut bet_font = _font(28);
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut bw = bbox[2 as usize] - bbox[0 as usize] + 36;
+    let mut bw = bbox[(2) as usize] - bbox[(0) as usize] + 36;
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut label_font = _font(26);
@@ -2637,12 +2637,12 @@ pub fn render_blackjack_png(
         }
     });
     bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    if bbox[2 as usize] - bbox[0 as usize] > 380 {
+    if bbox[(2) as usize] - bbox[(0) as usize] > 380 {
         while __truthy(
             &({
                 let __v = (name).clone();
                 if !(__v).is_empty() {
-                    serde_json::to_value(&(bbox[2 as usize] - bbox[0 as usize] > 380)).unwrap()
+                    serde_json::to_value(&(bbox[(2) as usize] - bbox[(0) as usize] > 380)).unwrap()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }

@@ -2351,14 +2351,14 @@ pub fn _draw_trend(
                 __truediv((chart_w as f64), 2.0)
             });
         let mut yy =
-            baseline - (__truediv(((baseline - top) * value as f64), (peak as f64)) as i64);
+            baseline - ((__truediv(((baseline - top) * value as f64), (peak as f64))) as i64);
         points.push((x, yy));
     }
     if ((points).len() as i64) > 1 {
         let mut polygon = points
             + vec![
-                (__xlate_index(&points, -1 as i64)[0 as usize], baseline),
-                (__xlate_index(&points, 0 as i64)[0 as usize], baseline),
+                (__xlate_index(&points, -1 as i64)[(0) as usize], baseline),
+                (__xlate_index(&points, 0 as i64)[(0) as usize], baseline),
             ];
         todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
@@ -2656,7 +2656,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     let mut weekday_font = _font(24);
     for weekday in 0..7 {
         let mut cy = grid_top + weekday * cell_h;
-        let mut label = WEEKDAY_LABELS[weekday as usize];
+        let mut label = WEEKDAY_LABELS[(weekday) as usize];
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut row = if weekday < ((matrix).len() as i64) {
             __xlate_index(&matrix, weekday as i64)

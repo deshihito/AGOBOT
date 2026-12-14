@@ -2,8 +2,8 @@
  "source": "tests/test_support_pager.py",
  "from": "python",
  "to": "rust",
- "total": 156,
- "full": 132,
+ "total": 174,
+ "full": 153,
  "partial": 15,
  "unsupported": [
   {
@@ -23,24 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_support_pager.py:150:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_pager.py:154:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_pager.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support_pager.py:178:8",

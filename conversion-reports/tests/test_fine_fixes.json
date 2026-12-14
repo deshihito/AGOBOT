@@ -2,9 +2,9 @@
  "source": "tests/test_fine_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 1837,
- "full": 1665,
- "partial": 131,
+ "total": 1838,
+ "full": 1663,
+ "partial": 134,
  "unsupported": [
   {
    "src": "tests/test_fine_fixes.py:36:0",

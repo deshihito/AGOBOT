@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 298,
- "full": 255,
- "partial": 21,
+ "full": 254,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_translation_panel_v2.py:24:0",

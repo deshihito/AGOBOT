@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 463,
- "full": 410,
- "partial": 26,
+ "full": 407,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/game/shinkei/cog.py:17:0",

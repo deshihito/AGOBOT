@@ -2,8 +2,8 @@
  "source": "core/vc/voicechanger/restore.py",
  "from": "python",
  "to": "rust",
- "total": 236,
- "full": 205,
+ "total": 241,
+ "full": 212,
  "partial": 13,
  "unsupported": [
   {
@@ -77,18 +77,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:102:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:102:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update_settings` has no rule"
   },
   {
    "src": "core/vc/voicechanger/restore.py:103:8",

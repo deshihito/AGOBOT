@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 493,
- "full": 439,
- "partial": 44,
+ "full": 437,
+ "partial": 46,
  "unsupported": [
   {
    "src": "tests/test_server_assist_autorole.py:36:4",

@@ -4753,7 +4753,7 @@ impl HintModal {
         __this.game = game.clone();
         __this.team = team;
         __this.inputs = vec![];
-        let mut code = game.codes[team as usize];
+        let mut code = game.codes[(team) as usize];
         for (pos, digit) in {
             let __v = (code);
             let mut __items: Vec<Value> = Vec::new();

@@ -3804,6 +3804,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7143,9 +7156,20 @@ pub fn make_interaction(bot: __XlateBot) -> (__XlateNamespace, HashMap<String, _
     let (mut interaction, mut recorder, mut objects) = fake_interaction(bot);
     let mut sent: Vec<Value> = Vec::new();
     // UNIMPLEMENTED: function `capture` has unannotated parameter(s): original (tests/test_guess_clear.py:46:4)
-    interaction.get_attr("response").send_message =
-        capture(interaction.get_attr("response").send_message);
-    interaction.get_attr("followup").send = capture(interaction.get_attr("followup").send);
+    interaction.get_attr("response").send_message = capture(
+        interaction
+            .get_attr("response")
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    interaction.get_attr("followup").send = capture(
+        interaction
+            .get_attr("followup")
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
     interaction.set_attr("_sent", serde_json::to_value(&(sent)).unwrap());
     (interaction, objects)
 }
@@ -7338,7 +7362,7 @@ impl GuessTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("-15").to_string()),
-            __XlatePyVal::Str((sent_text(sent[0 as usize])).to_string()),
+            __XlatePyVal::Str((sent_text(sent[(0) as usize])).to_string()),
             self.__base.long_message,
             None,
         );
@@ -7386,7 +7410,7 @@ impl GuessTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("+28").to_string()),
-            __XlatePyVal::Str((sent_text(sent[0 as usize])).to_string()),
+            __XlatePyVal::Str((sent_text(sent[(0) as usize])).to_string()),
             self.__base.long_message,
             None,
         );
@@ -7473,7 +7497,7 @@ impl GuessTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("-5").to_string()),
-            __XlatePyVal::Str((sent_text(sent[0 as usize])).to_string()),
+            __XlatePyVal::Str((sent_text(sent[(0) as usize])).to_string()),
             self.__base.long_message,
             None,
         );
@@ -7621,7 +7645,12 @@ impl ClearTest {
             { None },
             { None },
         );
-        interaction.get_attr("channel").purge.assert_not_awaited();
+        interaction
+            .get_attr("channel")
+            .get("purge")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_not_awaited();
         __xlate_assert_in(
             __XlatePyVal::Str(("メッセージの管理").to_string()),
             __xlate_py_subscript(
@@ -7653,7 +7682,12 @@ impl ClearTest {
             { None },
             { None },
         );
-        interaction.get_attr("channel").purge.assert_awaited_once();
+        interaction
+            .get_attr("channel")
+            .get("purge")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_attr(
@@ -7713,7 +7747,12 @@ impl ClearTest {
                     { None },
                     { None },
                 );
-                interaction.get_attr("channel").purge.assert_not_awaited();
+                interaction
+                    .get_attr("channel")
+                    .get("purge")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .assert_not_awaited();
                 __xlate_assert_in(
                     __XlatePyVal::Str((format!("1〜{}", MAX_CLEAR)).to_string()),
                     __xlate_py_subscript(
@@ -7769,7 +7808,12 @@ impl ClearTest {
             Some(__XlatePermissions::new(0i64).with_flags(vec![("send_messages", true)])),
             { None },
         );
-        interaction.get_attr("channel").purge.assert_not_awaited();
+        interaction
+            .get_attr("channel")
+            .get("purge")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_not_awaited();
         __xlate_assert_in(
             __XlatePyVal::Str(("Bot に").to_string()),
             __xlate_py_subscript(

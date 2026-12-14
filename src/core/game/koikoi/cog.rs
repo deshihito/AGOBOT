@@ -3250,7 +3250,9 @@ pub fn public_board_rows(
             .get((pid) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone()
-            .display_name;
+            .get("display_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         for kind in {
             let __t = (_KIND_ORDER);
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
@@ -3349,7 +3351,7 @@ pub fn public_board_file(
         "koikoi-board".to_string(),
         r#match.field.into_iter().collect::<Vec<_>>(),
         {
-            let mut __v = r#match.captured[r#match.players[0 as usize]].clone();
+            let mut __v = r#match.captured[r#match.players[(0) as usize]].clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
                 let __o = __a.cmp(__b);
@@ -3365,7 +3367,7 @@ pub fn public_board_file(
         .cloned()
         .collect::<Vec<_>>(),
         {
-            let mut __v = r#match.captured[r#match.players[1 as usize]].clone();
+            let mut __v = r#match.captured[r#match.players[(1) as usize]].clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
                 let __o = __a.cmp(__b);
@@ -3413,7 +3415,9 @@ pub fn public_state_text(
                     "list index out of range".to_string()
                 ))
                 .clone()
-                .mention,
+                .get("mention")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
             __str_of(&r#match.scores[pid])
         )))
         .collect::<Vec<_>>()
@@ -3441,7 +3445,9 @@ pub fn public_state_text(
                     "list index out of range".to_string()
                 ))
                 .clone()
-                .mention,
+                .get("mention")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
             __len(&r#match.captured[pid]),
             _cards_text(Some(r#match.captured[pid])),
             yaku_text,
@@ -3600,7 +3606,9 @@ impl Koikoi {
                                 )
                             ))
                             .clone()
-                            .mention,
+                            .get("mention")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null),
                         __str_of(
                             &(result)
                                 .get("base_points")
@@ -3655,7 +3663,9 @@ impl Koikoi {
                         "list index out of range".to_string()
                     ))
                     .clone()
-                    .mention,
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
                 __str_of(&r#match.scores[pid])
             )
         }))
@@ -3674,7 +3684,9 @@ impl Koikoi {
                         "list index out of range".to_string()
                     ))
                     .clone()
-                    .mention,
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null),
                 scores
             );
             if __xlate_value_compare(
@@ -3764,7 +3776,7 @@ impl Koikoi {
                     .get("points")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
                     .clone();
-                turn_note = format!("{} さんに役ができました（{}点）。「こいこい（続行）」か「勝負（確定）」を選んでください。", (members).get(((current)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().mention, __str_of(&points));
+                turn_note = format!("{} さんに役ができました（{}点）。「こいこい（続行）」か「勝負（確定）」を選んでください。", (members).get(((current)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null), __str_of(&points));
             } else {
                 turn_note = format!(
                     "{}{}",
@@ -3782,7 +3794,9 @@ impl Koikoi {
                                 "list index out of range".to_string()
                             ))
                             .clone()
-                            .mention
+                            .get("mention")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
                     )
                 );
             }
@@ -3838,7 +3852,9 @@ impl Koikoi {
                                                     "list index out of range".to_string()
                                                 ))
                                                 .clone()
-                                                .mention
+                                                .get("mention")
+                                                .cloned()
+                                                .unwrap_or(serde_json::Value::Null)
                                         )))
                                         .await),
                                     )

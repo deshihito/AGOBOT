@@ -4908,6 +4908,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8872,8 +8885,18 @@ impl RoleNoticeTest {
         let mut it = interaction(1);
         let mut view = crate::core::game::jinrou::views::RoleCheckView::new(game, cog);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        it.get_attr("response").send_message.assert_awaited_once();
-        let mut kwargs = it.get_attr("response").send_message.await_args.kwargs;
+        it.get_attr("response")
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
+        let mut kwargs = it
+            .get_attr("response")
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .await_args
+            .kwargs;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut text = view_text(kwargs["view"]);
         __xlate_assert_in(
@@ -8913,7 +8936,14 @@ impl RoleNoticeTest {
         }
         let mut it = interaction(1);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        let mut text = view_text(it.get_attr("response").send_message.await_args.kwargs["view"]);
+        let mut text = view_text(
+            it.get_attr("response")
+                .get("send_message")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .await_args
+                .kwargs["view"],
+        );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("入狼").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -9042,7 +9072,13 @@ impl PhaseButtonTest {
             );
             let mut it = interaction(1);
             (button.callback(it)).await;
-            let mut kwargs = it.get_attr("response").send_message.await_args.kwargs;
+            let mut kwargs = it
+                .get_attr("response")
+                .get("send_message")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .await_args
+                .kwargs;
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             let mut text = view_text(kwargs["view"]);
             __xlate_assert_in(
@@ -9097,8 +9133,15 @@ impl PhaseButtonTest {
                 (crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL).to_string(),
             ),
             __XlatePyVal::Str(
-                (view_text(it.get_attr("response").send_message.await_args.kwargs["view"]))
-                    .to_string(),
+                (view_text(
+                    it.get_attr("response")
+                        .get("send_message")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .await_args
+                        .kwargs["view"],
+                ))
+                .to_string(),
             ),
             self.__base.long_message,
             None,
@@ -9404,7 +9447,7 @@ impl YandereTeamTest {
         let mut cog = self.cog();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         self.assert_victory_embed(game, "人狼が支配した。人狼陣営の勝利です。".to_string());
-        let mut winners = cog._record_wins.await_args.args[1 as usize];
+        let mut winners = cog._record_wins.await_args.args[(1) as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

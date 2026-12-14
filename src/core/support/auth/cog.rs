@@ -3392,10 +3392,10 @@ impl QuestionModal {
         self.__base.get_id()
     }
     pub async fn on_submit(&self, interaction: __XlateNamespace) {
-        let mut ans1 = self.q1.get_value().strip();
-        let mut ans2 = self.q2.get_value().strip();
-        let mut ans3 = self.q3.get_value().strip();
-        let mut ans4 = self.q4.get_value().strip().upper();
+        let mut ans1 = self.q1.clone().get_value().strip();
+        let mut ans2 = self.q2.clone().get_value().strip();
+        let mut ans3 = self.q3.clone().get_value().strip();
+        let mut ans4 = self.q4.clone().get_value().strip().upper();
         if ((ans1).len() as i64) > 5 || ((ans1).len() as i64) == 0 {
             (interaction
                 .get_attr("response")
@@ -3529,9 +3529,16 @@ impl QuestionModal {
                 let mut __try_ret_22: Option<()> = None;
                 let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_21 = __xlate_catch_future((async || -> Option<()> {
-                    let mut webhook =
-                        (get_intro_webhook(intro_channel, interaction.get_attr("client").user.id))
-                            .await;
+                    let mut webhook = (get_intro_webhook(
+                        intro_channel,
+                        interaction
+                            .get_attr("client")
+                            .get("user")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                            .id,
+                    ))
+                    .await;
                     (webhook.send()).await;
                     None
                 })())

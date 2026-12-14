@@ -2500,7 +2500,7 @@ impl InteractionCooldown {
             window: 0.0f64,
             _last: std::collections::HashMap::new(),
         };
-        __this.window = (window as f64);
+        __this.window = ((window) as f64);
         __this._last = HashMap::new();
         __this
     }
@@ -2508,7 +2508,7 @@ impl InteractionCooldown {
         now = Some(if now.is_none() {
             __xlate_monotonic()
         } else {
-            (now.unwrap() as f64)
+            ((now.unwrap()) as f64)
         });
         let mut last = self._last.get(&user_id).cloned();
         if last.is_some() && now.unwrap() - last.unwrap() < self.window {
@@ -2521,7 +2521,7 @@ impl InteractionCooldown {
         now = Some(if false {
             __xlate_monotonic()
         } else {
-            (now.unwrap() as f64)
+            ((now.unwrap()) as f64)
         });
         let mut last = self._last.get(&user_id).cloned();
         if last.is_none() {

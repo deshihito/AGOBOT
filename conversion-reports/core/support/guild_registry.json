@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 531,
- "full": 488,
- "partial": 34,
+ "full": 486,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/support/guild_registry.py:31:11",

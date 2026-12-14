@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 453,
- "full": 408,
- "partial": 26,
+ "full": 407,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/suggestions.py:11:0",

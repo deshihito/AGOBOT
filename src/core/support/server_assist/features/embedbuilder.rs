@@ -4908,11 +4908,21 @@ impl EmbedCreateModal {
                 __ui_20, __ui_21, None, __ui_24, None, __ui_23, None, __ui_22, None, None,
             )
         };
-        __this.clone().add_item(__this.title_input.into_item());
-        __this.clone().add_item(__this.body_input.into_item());
-        __this.clone().add_item(__this.color_input.into_item());
-        __this.clone().add_item(__this.footer_input.into_item());
-        __this.clone().add_item(__this.extra_input.into_item());
+        __this
+            .clone()
+            .add_item(__this.title_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.body_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.color_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.footer_input.clone().into_item());
+        __this
+            .clone()
+            .add_item(__this.extra_input.clone().into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {

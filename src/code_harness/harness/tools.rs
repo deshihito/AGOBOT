@@ -2686,7 +2686,10 @@ pub const MAX_OUTPUT_CHARS: i64 = 8000;
 pub const MAX_LIST_ENTRIES: i64 = 400;
 
 pub fn is_denied(path: &PathBuf) -> bool {
-    let mut name = path.name;
+    let mut name = path
+        .file_name()
+        .map(|__s| __s.to_string_lossy().into_owned())
+        .unwrap_or_default();
     __data_DENY_BASENAME_PATTERNS()
         .iter()
         .any(|p| ((*p).search(&name)).as_ref().is_some_and(|__x| true))
@@ -2909,7 +2912,28 @@ impl ToolExecutor {
             }
         } else {
             for (dirpath, dirnames, filenames) in os.walk(base) {
-                // UNIMPLEMENTED: assignment target is unsupported (code-harness/harness/tools.py:105:16)
+                {
+                    let __lo = 0usize;
+                    let __hi = dirnames.len().max(__lo);
+                    dirnames.splice(__lo..__hi, {
+                        let mut __v = dirnames
+                            .iter()
+                            .cloned()
+                            .filter(|d| !__data_SKIP_DIRS().contains(&d))
+                            .map(|d| d)
+                            .clone();
+                        let __rev = false;
+                        __v.sort_by(|__a, __b| {
+                            let __o = __a.cmp(__b);
+                            if __rev {
+                                __o.reverse()
+                            } else {
+                                __o
+                            }
+                        });
+                        __v
+                    });
+                }
                 let mut rel_dir = std::path::PathBuf::from(dirpath).relative_to(base);
                 for r#fn in {
                     let mut __v = filenames.clone();
@@ -2924,7 +2948,7 @@ impl ToolExecutor {
                     });
                     __v
                 } {
-                    let mut fp = std::path::PathBuf::from(dirpath).join(r#fn);
+                    let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
                     if is_denied(&(fp)) {
                         continue;
                     }
@@ -2958,8 +2982,8 @@ impl ToolExecutor {
         }
         let mut text = __xlate_bytes_decode_replace(&std::fs::read(&p).unwrap());
         let mut lines = __xlate_splitlines(&text);
-        let mut start = std::cmp::max((offset as i64) - 1, 0);
-        let mut end = std::cmp::min(start + (limit as i64), ((lines).len() as i64));
+        let mut start = std::cmp::max(((offset) as i64) - 1, 0);
+        let mut end = std::cmp::min(start + ((limit) as i64), ((lines).len() as i64));
         let mut out = ((start..end)
             .collect::<Vec<i64>>()
             .iter()
@@ -3082,7 +3106,7 @@ impl ToolExecutor {
     pub fn _search_fallback(&mut self, query: String, glob: Option<String>) -> String {
         let mut out: Vec<String> = Vec::new();
         let mut pattern = if (glob).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            Some(glob.clone().unwrap().replace(&"*", &".*"))
+            Some(glob.clone().unwrap().replace("*", ".*"))
         } else {
             {
                 let _ = (());
@@ -3090,9 +3114,20 @@ impl ToolExecutor {
             }
         };
         for (dirpath, dirnames, filenames) in os.walk(self.root) {
-            // UNIMPLEMENTED: assignment target is unsupported (code-harness/harness/tools.py:190:12)
+            {
+                let __lo = 0usize;
+                let __hi = dirnames.len().max(__lo);
+                dirnames.splice(
+                    __lo..__hi,
+                    dirnames
+                        .iter()
+                        .filter(|d| !__data_SKIP_DIRS().contains(&(**d)))
+                        .map(|d| (*d).clone())
+                        .collect::<Vec<_>>(),
+                );
+            }
             for r#fn in filenames {
-                let mut fp = std::path::PathBuf::from(dirpath).join(r#fn);
+                let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
                 if is_denied(&(fp))
                     || (pattern
                         && !((__XlatePattern::new(&pattern).search(&r#fn))
@@ -3253,7 +3288,7 @@ impl ToolExecutor {
         if !(self.web_enabled) {
             return ("ERROR: web search is disabled in the harness settings").to_string();
         }
-        max_results = std::cmp::max(1, std::cmp::min((max_results as i64), 10));
+        max_results = std::cmp::max(1, std::cmp::min(((max_results) as i64), 10));
         let mut attempts = vec![
             (
                 format!(
@@ -3321,7 +3356,7 @@ impl ToolExecutor {
         let mut host = parsed.hostname;
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (infos) escape into enclosing scope (code-harness/harness/tools.py:272:8)
         for info in infos {
-            let mut ip = ipaddress.ip_address(info[4 as usize][0 as usize]);
+            let mut ip = ipaddress.ip_address(info[(4) as usize][(0) as usize]);
             if ipaddress.ip_network("198.18.0.0/15").contains(&ip) {
                 continue;
             }

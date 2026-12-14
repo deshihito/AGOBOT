@@ -5954,7 +5954,7 @@ pub fn render_welcome_card(
     let mut S = _CARD_SS;
     let (mut W, mut H) = (CARD_W * S, CARD_H * S);
     fn px(v: f64) -> i64 {
-        (__xlate_round_f64(v * (S as f64), None) as i64 as i64)
+        ((__xlate_round_f64(v * (S as f64), None) as i64) as i64)
     }
     let mut bg = {
         let mut __star_14: Vec<serde_json::Value> = Vec::new();

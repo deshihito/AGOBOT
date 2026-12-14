@@ -1295,7 +1295,7 @@ pub fn _has_ink(text: String) -> bool {
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut canvas = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL Image.getextrema is unsupported (no proven rule)")[1 as usize] > 0
+    todo!("UNIMPLEMENTED: PIL Image.getextrema is unsupported (no proven rule)")[(1) as usize] > 0
 }
 
 pub fn board_safe_name(name: Option<String>, fallback: String) -> String {
@@ -1358,7 +1358,7 @@ pub const _PLACEHOLDER_COLORS: (
 
 pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __XlateImage {
     let mut seed = if user_id.is_some() {
-        (user_id.unwrap() as i64)
+        ((user_id.unwrap()) as i64)
     } else {
         {
             let __v = (name).clone();
@@ -1427,7 +1427,7 @@ pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __Xl
             "?".to_string()
         }
     };
-    let mut font = _font(((size as f64) * 0.52 as i64));
+    let mut font = _font((((size as f64) * 0.52) as i64));
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     img
@@ -1461,8 +1461,8 @@ pub fn circle_avatar(
                     );
                     let mut resized = src.resize(
                         (
-                            std::cmp::max(1, (src.width * scale as i64)),
-                            std::cmp::max(1, (src.height * scale as i64)),
+                            std::cmp::max(1, ((src.width * scale) as i64)),
+                            std::cmp::max(1, ((src.height * scale) as i64)),
                         ),
                         Image.LANCZOS,
                     );
@@ -1544,7 +1544,7 @@ pub fn _medal(draw: __XlateImageDraw, cx: i64, cy: i64, r: i64, rank: i64) {
         return;
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    let mut font = _font(((r as f64) * 1.1 as i64));
+    let mut font = _font((((r as f64) * 1.1) as i64));
     let mut text = format!("{}", rank);
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");

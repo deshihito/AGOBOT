@@ -2982,6 +2982,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6281,7 +6294,12 @@ pub fn _cog_with_inventory() -> crate::core::general::items::cog::ItemsCog {
     use crate::core::general::items::cog::ItemsCog;
     // project import `core.general.items` resolved via crate::
     let mut cog = ItemsCog::new(__XlateNamespace::new(vec![]), { None });
-    cog.store = crate::core::general::items::items::ItemStore::new((), { None }, 20, 60.0);
+    cog.store = Some(crate::core::general::items::items::ItemStore::new(
+        (),
+        { None },
+        20,
+        60.0,
+    ));
     cog
 }
 

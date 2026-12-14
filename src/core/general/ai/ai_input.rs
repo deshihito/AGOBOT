@@ -633,14 +633,14 @@ fn __xlate_uuid4() -> String {
 
 // typing import (Any) (erased)
 
-pub fn __data_MAX_ATTACHMENT_BYTES() -> &'static i64 {
+pub fn __data_MAX_ATTACHMENT_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 8 * 1024 * 1024)
+    *DATA.get_or_init(|| 8 * 1024 * 1024)
 }
 
-pub fn __data_MAX_TOTAL_BYTES() -> &'static i64 {
+pub fn __data_MAX_TOTAL_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| 12 * 1024 * 1024)
+    *DATA.get_or_init(|| 12 * 1024 * 1024)
 }
 
 pub const MAX_TEXT_CHARS: i64 = 24000;
@@ -774,7 +774,7 @@ pub fn attachment_mime(attachment: &Value) -> String {
             .get("filename")
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()),
-    )[0 as usize]
+    )[(0) as usize]
         || !("application/octet-stream").is_empty()
 }
 
@@ -829,7 +829,7 @@ pub async fn build_user_content(
             .cloned()
             .unwrap_or(serde_json::to_value(&("添付ファイル")).unwrap());
         let mut mime = attachment_mime(&(item));
-        let mut declared_size = ({
+        let mut declared_size = (({
             let __v = (item
                 .get("size")
                 .cloned()
@@ -840,7 +840,7 @@ pub async fn build_user_content(
             } else {
                 0
             }
-        } as i64);
+        }) as i64);
         if declared_size > __data_MAX_ATTACHMENT_BYTES() {
             __xlate_raise(
                 "AttachmentInputError|ValueError|Exception",

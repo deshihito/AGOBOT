@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 500,
- "full": 445,
- "partial": 47,
+ "full": 443,
+ "partial": 49,
  "unsupported": [
   {
    "src": "tests/test_server_assist_suggestions.py:44:20",

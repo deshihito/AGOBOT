@@ -2,9 +2,9 @@
  "source": "tests/test_guess_clear.py",
  "from": "python",
  "to": "rust",
- "total": 606,
- "full": 518,
- "partial": 43,
+ "total": 607,
+ "full": 513,
+ "partial": 49,
  "unsupported": [
   {
    "src": "tests/test_guess_clear.py:26:0",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 666,
- "full": 590,
- "partial": 49,
+ "full": 589,
+ "partial": 50,
  "unsupported": [
   {
    "src": "core/game/janken/cog.py:28:0",

@@ -4098,6 +4098,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7529,7 +7542,19 @@ impl KVStoreLoopBlockingTest {
         KVStore._write_file = spy;
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_db_health_regressions.py:44:12)
         __td_0.exit();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        {
+            let __v = &(threads);
+            if __v.is_empty() {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "[] is not true".to_string(),
+                    Some(format!(
+                        "{}",
+                        "ローカルファイルへの書き込みが呼ばれていません"
+                    )),
+                );
+            }
+        };
         __xlate_assert_true(
             __xlate_py_builtin(
                 "all",
@@ -8191,7 +8216,7 @@ impl ApiAllowlistTest {
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                     && container.args
                 {
-                    container = container.args[0 as usize];
+                    container = container.args[(0) as usize];
                 }
                 tables = container
                     .elts

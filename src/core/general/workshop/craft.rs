@@ -3485,7 +3485,7 @@ pub const RARE_BOOST_CAP: f64 = 3.0;
 pub fn combine_rare_boost(factors: Vec<f64>) -> f64 {
     let mut boost = 1.0;
     for factor in factors {
-        boost *= (factor as f64);
+        boost *= ((factor) as f64);
     }
     (boost).min(RARE_BOOST_CAP)
 }
@@ -3511,7 +3511,7 @@ pub fn outcome_weights(recipe: &Value, rare_boost: f64) -> Vec<f64> {
     }
     .filter_map(|__comp_item| {
         let (_item_id, _count, weight, rare) = __comp_item.clone();
-        Some((weight as f64) * (if rare { rare_boost } else { 1.0 }))
+        Some(((weight) as f64) * (if rare { rare_boost } else { 1.0 }))
     })
     .collect::<Vec<_>>()
 }

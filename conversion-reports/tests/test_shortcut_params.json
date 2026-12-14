@@ -2,9 +2,9 @@
  "source": "tests/test_shortcut_params.py",
  "from": "python",
  "to": "rust",
- "total": 898,
- "full": 810,
- "partial": 58,
+ "total": 901,
+ "full": 807,
+ "partial": 64,
  "unsupported": [
   {
    "src": "tests/test_shortcut_params.py:10:0",

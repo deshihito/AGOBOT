@@ -2,8 +2,8 @@
  "source": "core/game/ruins/ruins.py",
  "from": "python",
  "to": "rust",
- "total": 470,
- "full": 439,
+ "total": 468,
+ "full": 437,
  "partial": 27,
  "unsupported": [
   {

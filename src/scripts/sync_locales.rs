@@ -4708,8 +4708,38 @@ pub fn load_json(path: &PathBuf) -> HashMap<String, String> {
 }
 
 pub fn save_json(path: &PathBuf, data: HashMap<String, String>) {
-    path.parent.mkdir();
-    let mut temporary = path.with_extension(path.suffix + ".tmp".trim_start_matches('.'));
+    {
+        let __r = if true {
+            std::fs::create_dir_all(
+                &path
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        } else {
+            std::fs::create_dir(
+                &path
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        };
+        match __r {
+            Ok(()) => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
+    let mut temporary = path.with_extension(
+        format!(
+            "{}{}",
+            path.extension()
+                .map(|__s| format!(".{}", __s.to_string_lossy()))
+                .unwrap_or_default(),
+            ".tmp"
+        )
+        .trim_start_matches('.'),
+    );
     {
         let __s = &format!(
             "{}{}",

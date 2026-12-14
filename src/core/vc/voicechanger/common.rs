@@ -155,21 +155,21 @@ pub const CHANNELS: i64 = 2;
 
 pub const SAMPLE_WIDTH: i64 = 2;
 
-pub fn __data_FRAME_SIZE() -> &'static i64 {
+pub fn __data_FRAME_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
+    *DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
 }
 
-pub fn __data_BYTES_PER_SECOND() -> &'static i64 {
+pub fn __data_BYTES_PER_SECOND() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| SAMPLE_RATE * __data_FRAME_SIZE())
+    *DATA.get_or_init(|| SAMPLE_RATE * __data_FRAME_SIZE())
 }
 
 pub const CHUNK_DURATION: f64 = 0.02;
 
-pub fn __data_CHUNK_BYTES() -> &'static i64 {
+pub fn __data_CHUNK_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (CHUNK_DURATION * (__data_BYTES_PER_SECOND() as f64) as i64))
+    *DATA.get_or_init(|| ((CHUNK_DURATION * (__data_BYTES_PER_SECOND() as f64)) as i64))
 }
 
 pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];

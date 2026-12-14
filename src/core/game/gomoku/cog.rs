@@ -3086,9 +3086,9 @@ pub fn _wood_base() -> __XlateImage {
     let mut rng = __XlateRandom::new_seeded(20261106);
     // import math (mapped)
     for y in 0..IMG_SIZE {
-        let mut alpha = (7.0
+        let mut alpha = ((7.0
             + 5.0 * (__truediv((y as f64), 23.0) as f64).sin()
-            + (rng.randint(0, 4) as f64) as i64);
+            + (rng.randint(0, 4) as f64)) as i64);
         (odraw).line(
             &vec![((0), (y)), ((IMG_SIZE), (y))],
             __XlatePilColor::Tuple(vec![(122), (82), (30), (alpha)]),
@@ -3136,8 +3136,14 @@ pub async fn record_result(g: GomokuGame) -> String {
         let mut result = crate::core::game::hub::elo::record_draw_safely(
             g.guild_id,
             GAME_ID.to_string(),
-            black_p.id,
-            white_p.id,
+            black_p
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
+            white_p
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
         );
         if (result).as_ref().is_some_and(|__x| __truthy(__x)) {
             return crate::core::game::hub::elo::format_draw_line(
@@ -3152,7 +3158,7 @@ pub async fn record_result(g: GomokuGame) -> String {
     let mut l = if win == BLACK { white_p } else { black_p };
     (crate::core::game::hub::party_ranking::shared().record_win(
         g.guild_id,
-        w.id,
+        w.get("id").cloned().unwrap_or(serde_json::Value::Null),
         GAME_ID.to_string(),
     ))
     .await;
@@ -3162,8 +3168,8 @@ pub async fn record_result(g: GomokuGame) -> String {
         crate::core::game::hub::elo::record_match_safely(
             g.guild_id,
             GAME_ID.to_string(),
-            w.id,
-            l.id,
+            w.get("id").cloned().unwrap_or(serde_json::Value::Null),
+            l.get("id").cloned().unwrap_or(serde_json::Value::Null),
         ),
     )
 }
@@ -3218,7 +3224,7 @@ impl GomokuGame {
         __this.acted = false;
         __this.phase = "recruit".to_string();
         __this.mode = mode;
-        __this.difficulty = std::cmp::max(1, std::cmp::min(10, (difficulty as i64)));
+        __this.difficulty = std::cmp::max(1, std::cmp::min(10, ((difficulty) as i64)));
         __this.last_move = None;
         __this
     }

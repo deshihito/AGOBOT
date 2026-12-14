@@ -2,9 +2,9 @@
  "source": "tests/test_muted.py",
  "from": "python",
  "to": "rust",
- "total": 791,
- "full": 736,
- "partial": 35,
+ "total": 793,
+ "full": 738,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/test_muted.py:32:4",
@@ -86,12 +86,6 @@
   },
   {
    "src": "tests/test_muted.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:186:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

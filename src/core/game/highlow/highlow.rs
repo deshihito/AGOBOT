@@ -1941,7 +1941,7 @@ impl HighLowGame {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
                 .clone(),
-            &self.current[0 as usize],
+            &self.current[(0) as usize],
         ) {
             self.last_outcome = Some("tie".to_string());
             self.current = Some(nxt);
@@ -1960,7 +1960,7 @@ impl HighLowGame {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
                     .clone(),
-                &self.current[0 as usize],
+                &self.current[(0) as usize],
             );
         } else {
             correct = __xlate_value_compare(
@@ -1971,7 +1971,7 @@ impl HighLowGame {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
                     .clone(),
-                &self.current[0 as usize],
+                &self.current[(0) as usize],
             );
         }
         self.current = Some(nxt);

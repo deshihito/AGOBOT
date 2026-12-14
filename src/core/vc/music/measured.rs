@@ -326,7 +326,7 @@ pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
                 * h
                 * (-4.17 * (__pypow_f64(__truediv(T, T0), __truediv(-1.0, 3.0)) - 1.0) as f64)
                     .exp());
-    let mut f = (freq_hz as f64);
+    let mut f = ((freq_hz) as f64);
     let mut term = 0.0000000000184 * __truediv(1.0, pr) * __pypow_f64(__truediv(T, T0), 0.5)
         + __pypow_f64(__truediv(T, T0), -2.5)
             * (__truediv(
@@ -342,7 +342,7 @@ pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
 pub const _BAND_CENTER_HZ: (f64, f64, f64) = (200.0, 1500.0, 9000.0);
 
 pub fn air_absorption_gains(distance_m: f64) -> (f64, f64, f64) {
-    let mut d = (0.0).max((distance_m as f64));
+    let mut d = (0.0).max(((distance_m) as f64));
     _BAND_ALPHA
         .into_iter()
         .map(|alpha| __pypow_f64(10.0, (__truediv((-alpha * d as f64), 20.0) as f64)))
@@ -355,7 +355,7 @@ pub fn air_absorption_gain(distance_m: f64, freq_hz: f64) -> f64 {
     let mut alpha = _iso9613_alpha_db_per_m(freq_hz);
     __pypow_f64(
         10.0,
-        __truediv(-alpha * (0.0).max((distance_m as f64)), 20.0),
+        __truediv(-alpha * (0.0).max(((distance_m) as f64)), 20.0),
     )
 }
 

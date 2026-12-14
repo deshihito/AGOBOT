@@ -2048,13 +2048,23 @@ impl GameLoopMixin {
         let mut mentions = game
             .players
             .iter()
-            .map(|p| ((*p).mention).clone())
+            .map(|p| {
+                ((*p)
+                    .get("mention")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null))
+                .clone()
+            })
             .collect::<Vec<_>>()
             .join(" ");
         let mut is_mokumoku_active = game.alive_players.iter().any(|p| {
             __xlate_value_compare(
                 "==",
-                &(__get(&game.roles, (*p).id)).clone(),
+                &(__get(
+                    &game.roles,
+                    (*p).get("id").cloned().unwrap_or(serde_json::Value::Null),
+                ))
+                .clone(),
                 &serde_json::to_value(&("もくもく")).unwrap(),
             )
         }) && game.mokumoku_turns < 3;
@@ -2090,21 +2100,24 @@ impl GameLoopMixin {
         .await;
         for p in game.players {
             let mut role = (game.roles)
-                .get((p.id) as usize)
+                .get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
                 .clone();
             if __xlate_value_compare("==", &role, &serde_json::to_value(&("リア充")).unwrap()) {
                 for pair in game.riacchu_pairs {
-                    if pair.get(&p.id).is_some() {
+                    if pair
+                        .get(&p.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                        .is_some()
+                    {
                         let mut other_id = if (pair)
                             .get((0) as usize)
                             .unwrap_or_else(|| {
                                 __xlate_raise("IndexError", "list index out of range".to_string())
                             })
                             .clone()
-                            == p.id
+                            == p.get("id").cloned().unwrap_or(serde_json::Value::Null)
                         {
                             (pair)
                                 .get((1) as usize)
@@ -2190,7 +2203,10 @@ impl GameLoopMixin {
                 }
             } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("貴族")).unwrap())
             {
-                let mut slave_id = __get(&game.kizoku_slave, p.id);
+                let mut slave_id = __get(
+                    &game.kizoku_slave,
+                    p.get("id").cloned().unwrap_or(serde_json::Value::Null),
+                );
                 if __truthy(&(slave_id)) {
                     let mut slave_m = channel.guild.get_member(slave_id);
                     let mut name = if slave_m {
@@ -2254,7 +2270,7 @@ impl GameLoopMixin {
             } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("奴隷")).unwrap())
             {
                 for (k_id, s_id) in game.kizoku_slave.as_object().unwrap().iter() {
-                    if s_id == p.id {
+                    if s_id == p.get("id").cloned().unwrap_or(serde_json::Value::Null) {
                         let mut k_m = channel.guild.get_member(k_id);
                         let mut name = if k_m { k_m.display_name } else { "不明" };
                         {

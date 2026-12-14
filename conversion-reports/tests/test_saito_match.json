@@ -2,8 +2,8 @@
  "source": "tests/test_saito_match.py",
  "from": "python",
  "to": "rust",
- "total": 464,
- "full": 412,
+ "total": 466,
+ "full": 416,
  "partial": 39,
  "unsupported": [
   {
@@ -43,22 +43,10 @@
    "reason": "unknown function `SharedAudioSource` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_saito_match.py:101:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_saito_match.py:104:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `SharedAudioSource` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_saito_match.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_saito_match.py:118:4",

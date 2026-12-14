@@ -679,7 +679,7 @@ impl Store {
             .conn
             .execute("PRAGMA table_info(projects)")
             .into_iter()
-            .map(|r| r[1 as usize])
+            .map(|r| r[(1) as usize])
             .collect::<std::collections::HashSet<_>>();
         if !proj_cols.contains(&"github_repos") {
             __this
@@ -690,7 +690,7 @@ impl Store {
             .conn
             .execute("PRAGMA table_info(jobs)")
             .into_iter()
-            .map(|r| r[1 as usize])
+            .map(|r| r[(1) as usize])
             .collect::<std::collections::HashSet<_>>();
         if !job_cols.contains(&"pr_urls") {
             __this
@@ -759,7 +759,7 @@ impl Store {
         username: String,
         avatar: Option<String>,
     ) -> Value {
-        self._exec(("INSERT INTO users(discord_id, username, avatar, created_at) VALUES(?,?,?,?) ON CONFLICT(discord_id) DO UPDATE SET username=excluded.username, avatar=excluded.avatar").to_string(), (discord_id, username, avatar, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO users(discord_id, username, avatar, created_at) VALUES(?,?,?,?) ON CONFLICT(discord_id) DO UPDATE SET username=excluded.username, avatar=excluded.avatar").to_string(), (discord_id, username, avatar, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
         self._one(
             ("SELECT * FROM users WHERE discord_id=?").to_string(),
             (discord_id,),
@@ -776,10 +776,10 @@ impl Store {
             (
                 token,
                 user_id,
-                (std::time::SystemTime::now()
+                ((std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
-                    .as_secs_f64() as i64)
+                    .as_secs_f64()) as i64)
                     + 30 * 24 * 3600,
             ),
         );
@@ -795,10 +795,10 @@ impl Store {
         );
         if !(row)
             || row["expires_at"]
-                < (std::time::SystemTime::now()
+                < ((std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
-                    .as_secs_f64() as i64)
+                    .as_secs_f64()) as i64)
         {
             return { None };
         }
@@ -814,7 +814,7 @@ impl Store {
         );
     }
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
-        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token.clone().unwrap(), login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token.clone().unwrap(), login, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
     }
     pub fn github(&mut self, user_id: i64) -> Option<Value> {
         self._one(
@@ -862,7 +862,7 @@ impl Store {
                 }
             }
         };
-        self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, user_id, name.clone(), source, github_full_name, __import__("json").dumps(repos), workspace, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, user_id, name.clone(), source, github_full_name, __import__("json").dumps(repos), workspace, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
         self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
     pub fn projects_of(&mut self, user_id: i64) -> Vec<Value> {
@@ -886,10 +886,10 @@ impl Store {
             .iter()
             .map(|__b| format!("{:02x}", __b))
             .collect::<String>();
-        let mut now = (std::time::SystemTime::now()
+        let mut now = ((std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
-            .as_secs_f64() as i64);
+            .as_secs_f64()) as i64);
         self._exec(("INSERT INTO jobs(id, user_id, project_id, task, profile, mode, status, created_at, updated_at) VALUES(?,?,?,?,?,?, 'queued', ?, ?)").to_string(), (jid, user_id, project_id, task, profile, mode, now, now));
         self._one(("SELECT * FROM jobs WHERE id=?").to_string(), (jid,))
     }
@@ -929,7 +929,7 @@ impl Store {
             (user_id, since_ts),
         );
         if row {
-            (row["c"] as i64)
+            ((row["c"]) as i64)
         } else {
             0
         }
@@ -953,10 +953,10 @@ impl Store {
                 __star_4.extend(fields.values().cloned().collect::<Vec<_>>().iter().cloned());
                 __star_4.push(
                     serde_json::to_value(
-                        &(std::time::SystemTime::now()
+                        &((std::time::SystemTime::now()
                             .duration_since(std::time::UNIX_EPOCH)
                             .unwrap()
-                            .as_secs_f64() as i64),
+                            .as_secs_f64()) as i64),
                     )
                     .unwrap(),
                 );

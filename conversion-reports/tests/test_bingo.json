@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 492,
- "full": 449,
- "partial": 17,
+ "full": 448,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_bingo.py:7:0",

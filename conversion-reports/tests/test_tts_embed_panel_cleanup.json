@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 375,
- "full": 333,
- "partial": 27,
+ "full": 330,
+ "partial": 30,
  "unsupported": [
   {
    "src": "tests/test_tts_embed_panel_cleanup.py:42:0",

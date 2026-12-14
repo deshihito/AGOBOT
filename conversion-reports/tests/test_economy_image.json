@@ -2,9 +2,9 @@
  "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 913,
- "full": 817,
- "partial": 53,
+ "total": 951,
+ "full": 849,
+ "partial": 65,
  "unsupported": [
   {
    "src": "tests/test_economy_image.py:23:0",
@@ -56,18 +56,6 @@
   },
   {
    "src": "tests/test_economy_image.py:120:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:121:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:122:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -139,12 +127,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_economy_image.py:140:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_economy_image.py:164:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -193,19 +175,7 @@
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "tests/test_economy_image.py:242:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_economy_image.py:243:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:244:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -230,12 +200,6 @@
   },
   {
    "src": "tests/test_economy_image.py:263:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:264:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 353,
- "full": 306,
- "partial": 33,
+ "full": 304,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_server_assist_webhook.py:39:4",

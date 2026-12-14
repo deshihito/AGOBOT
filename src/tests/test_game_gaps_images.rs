@@ -2512,6 +2512,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -5929,7 +5942,8 @@ impl TestCodenamesPrivacy {
             revealed,
         );
         for (i, (kind, rev)) in cells
-            .into_iter()
+            .iter()
+            .cloned()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
@@ -5956,14 +5970,27 @@ impl TestCodenamesPrivacy {
             },
         );
         let mut kinds = cells
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (k, _) = __comp_item.clone();
                 Some(k)
             })
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Str(("red").to_string()),
+                __XlatePyVal::Str(("blue").to_string()),
+                __XlatePyVal::Str(("neutral").to_string()),
+                __XlatePyVal::Str(("assassin").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_render_deterministic(&mut self) {
@@ -5983,7 +6010,7 @@ impl TestCodenamesPrivacy {
         );
         let mut b = crate::core::game::hub::board_image::render_codenames_board(
             Some(serde_json::to_value(&(_words())).unwrap()),
-            cells.into_iter().collect::<Vec<_>>(),
+            cells.iter().cloned().collect::<Vec<_>>(),
             168,
             84,
         );

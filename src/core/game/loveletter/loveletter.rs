@@ -2081,7 +2081,7 @@ impl LoveLetterGame {
         self.protected = std::collections::HashSet::new();
         let mut starter: Value = serde_json::Value::Null;
         if first || !(!(self.last_round_winners).is_empty()) {
-            starter = self.players[0 as usize];
+            starter = self.players[(0) as usize];
         } else {
             starter = __xlate_index(&self.last_round_winners, 0 as i64);
         }
@@ -2151,7 +2151,7 @@ impl LoveLetterGame {
     }
     pub fn _after_play(&mut self, event: &Value) {
         if ((self.alive).len() as i64) == 1 {
-            self._finish_round(vec![self.alive[0 as usize]], event);
+            self._finish_round(vec![self.alive[(0) as usize]], event);
             return;
         }
         if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
@@ -2268,7 +2268,7 @@ impl LoveLetterGame {
             self.game_winner = Some(
                 serde_json::to_value(
                     &(if ((cands).len() as i64) == 1 {
-                        cands[0 as usize]
+                        cands[(0) as usize]
                     } else {
                         __xlate_index(&self.last_round_winners, 0 as i64)
                     }),

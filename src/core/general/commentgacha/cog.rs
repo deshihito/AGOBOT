@@ -4946,9 +4946,9 @@ pub const TRIGGER_PHRASE: &str = "コメントガチャ";
 
 pub const WEBHOOK_NAME: &str = "AGOBOT-CommentGacha";
 
-pub fn __data_COOLDOWN_SECONDS() -> &'static i64 {
+pub fn __data_COOLDOWN_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::general::commentgacha::settings::DEFAULT_COOLDOWN_SECONDS)
+    *DATA.get_or_init(|| crate::core::general::commentgacha::settings::DEFAULT_COOLDOWN_SECONDS)
 }
 
 pub const DRAW_WINDOW: i64 = 50;
@@ -5084,7 +5084,12 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
         if latest.is_none() {
             return { None };
         }
-        latest_id = latest.clone().unwrap().id;
+        latest_id = latest
+            .clone()
+            .unwrap()
+            .get("id")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
     }
     let mut history = channel
         .get("history")
@@ -5186,14 +5191,14 @@ pub fn _neutralize_mentions(mut content: String, source: &Value) -> String {
     .map(|r| ((*r).id, (*r).clone()))
     .collect::<std::collections::HashMap<_, _>>();
     fn user_sub(r#match: Match) -> String {
-        let mut member = users.get((r#match.group(1) as i64));
+        let mut member = users.get(((r#match.group(1)) as i64));
         if member.is_some() {
             return format!("@{}", member.display_name);
         }
         format!("<@{}{}>", _ZERO_WIDTH, r#match.group(1))
     }
     fn role_sub(r#match: Match) -> String {
-        let mut role = roles.get((r#match.group(1) as i64));
+        let mut role = roles.get(((r#match.group(1)) as i64));
         if role.is_some() {
             return format!("@{}", role.name);
         }
@@ -5202,8 +5207,8 @@ pub fn _neutralize_mentions(mut content: String, source: &Value) -> String {
     content = __data__USER_MENTION_RE().sub(&user_sub, &content);
     content = __data__ROLE_MENTION_RE().sub(&role_sub, &content);
     content
-        .replace(&"@everyone", &format!("@{}everyone", _ZERO_WIDTH))
-        .replace(&"@here", &format!("@{}here", _ZERO_WIDTH))
+        .replace("@everyone", &format!("@{}everyone", _ZERO_WIDTH))
+        .replace("@here", &format!("@{}here", _ZERO_WIDTH))
 }
 
 pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
@@ -5251,7 +5256,10 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
     }
     let mut r#match = __data__TRAILING_CHANNEL_RE().search(&tail);
     if r#match.is_none() {
-        return message.channel;
+        return message
+            .get("channel")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
     }
     let mut guild = message
         .get("guild")

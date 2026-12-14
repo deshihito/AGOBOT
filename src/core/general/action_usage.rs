@@ -1426,8 +1426,8 @@ pub async fn record_safely(
             }
             (record(
                 store,
-                (guild_id.unwrap() as i64),
-                (user_id.unwrap() as i64),
+                ((guild_id.unwrap()) as i64),
+                ((user_id.unwrap()) as i64),
                 action_id,
             ))
             .await;

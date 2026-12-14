@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 697,
- "full": 624,
- "partial": 46,
+ "full": 616,
+ "partial": 54,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/starboard.py:10:0",

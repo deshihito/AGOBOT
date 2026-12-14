@@ -1712,7 +1712,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                     &reason,
                     serde_json::to_value(&(0)).unwrap(),
                 ),
-                &serde_json::to_value(&(applied as i64)).unwrap(),
+                &serde_json::to_value(&((applied) as i64)).unwrap(),
             )),
         )
         .unwrap();
@@ -1735,7 +1735,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                     &reason,
                     serde_json::to_value(&(0)).unwrap(),
                 ),
-                &serde_json::to_value(&(applied as i64)).unwrap(),
+                &serde_json::to_value(&((applied) as i64)).unwrap(),
             )),
         )
         .unwrap();
@@ -1786,13 +1786,13 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                     "casino_payout",
                     serde_json::to_value(&(0)).unwrap(),
                 ),
-                &serde_json::to_value(&(applied as i64)).unwrap(),
+                &serde_json::to_value(&((applied) as i64)).unwrap(),
             )),
         )
         .unwrap();
     }
     if bankroll.is_some() {
-        out["bankroll"] = serde_json::to_value(&(bankroll.unwrap() as i64)).unwrap();
+        out["bankroll"] = serde_json::to_value(&((bankroll.unwrap()) as i64)).unwrap();
     }
     out
 }
@@ -1895,11 +1895,11 @@ pub fn __data_RPC_FALLBACK_CODES() -> &'static HashSet<String> {
 }
 
 pub fn _now_ms() -> i64 {
-    (std::time::SystemTime::now()
+    ((std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        * 1000.0 as i64)
+        * 1000.0) as i64)
 }
 
 pub fn _is_discord_id(value: &Value) -> bool {

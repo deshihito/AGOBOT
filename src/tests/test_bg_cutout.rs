@@ -3112,6 +3112,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7059,10 +7072,10 @@ impl FlowTest {
         let mut content = if fkwargs.contains(&"content") {
             fkwargs["content"]
         } else {
-            _fargs[0 as usize]
+            _fargs[(0) as usize]
         };
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut token = content.split("`")[1 as usize].rsplit("/", 1)[-1 as usize];
+        let mut token = content.split("`")[(1) as usize].rsplit("/", 1)[(-1) as usize];
         let __envpatch_32 = __XlateEnvPatch::new(
             vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
             false,
@@ -7147,7 +7160,7 @@ impl FlowTest {
         let mut content = if fkwargs.contains(&"content") {
             fkwargs["content"]
         } else {
-            _fargs[0 as usize]
+            _fargs[(0) as usize]
         };
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

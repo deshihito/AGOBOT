@@ -1665,7 +1665,7 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
         &s,
     );
     s = __XlatePattern::new(&"\\\\begin\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}|\\\\end\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}").sub(&"", &s);
-    s = s.replace(&"&", &" ");
+    s = s.replace("&", " ");
     let mut rows = __data__ROW_SPLIT_RE()
         .split(&s)
         .iter()
@@ -2101,11 +2101,11 @@ pub fn _script(kind: String, mut body: String) -> String {
 pub fn to_unicode(src: String) -> Option<String> {
     let mut s = src.trim().to_string();
     s = s
-        .replace(&"\\{", &"\0L")
-        .replace(&"\\}", &"\0R")
-        .replace(&"\\$", &"$")
-        .replace(&"\\%", &"%")
-        .replace(&"\\&", &"&");
+        .replace("\\{", "\0L")
+        .replace("\\}", "\0R")
+        .replace("\\$", "$")
+        .replace("\\%", "%")
+        .replace("\\&", "&");
     s = __XlatePattern::new(&"\\\\(?:left|right)\\s*\\.").sub(&"", &s);
     s = __XlatePattern::new(
         &"\\\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle)[lrm]?(?![a-zA-Z])",
@@ -2139,8 +2139,8 @@ pub fn to_unicode(src: String) -> Option<String> {
     }
     s = __data__CMD_RE().sub(&_command, &s);
     s = __data__SCRIPT_RE().sub(&|m| _script(m.group(1), m.group(2)), &s);
-    s = s.replace(&"{", &"").replace(&"}", &"");
-    s = s.replace(&"\0L", &"{").replace(&"\0R", &"}");
+    s = s.replace("{", "").replace("}", "");
+    s = s.replace("\0L", "{").replace("\0R", "}");
     if s.contains("\\") {
         return { None };
     }
@@ -2312,7 +2312,7 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
         .iter()
         .map(|img| format!("({})", (*img).number))
         .collect::<Vec<_>>();
-    let mut label_w = (max(labels.iter().cloned().map(|t| font.getlength(t))) as i64) + 16;
+    let mut label_w = ((max(labels.iter().cloned().map(|t| font.getlength(t)))) as i64) + 16;
     let mut width = label_w + max(rows.into_iter().map(|r| r.width));
     let mut height = rows.into_iter().map(|r| r.height).sum::<i64>() + ((rows).len() as i64) - 1;
     let mut canvas = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");

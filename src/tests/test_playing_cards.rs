@@ -4280,6 +4280,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7926,8 +7939,33 @@ impl ConverterTest {
             .iter()
             .map(|c| crate::core::game::poker::cog::card_spec_of((*c)))
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (specs)
+                    .iter()
+                    .map(|__pyv_6| {
+                        let __pyt_7 = (__pyv_6);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __xlate_py_set_of(__XlatePyVal::List(
+                (full_deck_specs())
+                    .iter()
+                    .map(|__pyv_12| {
+                        let __pyt_13 = (__pyv_12);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_13.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_13.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_daifugo_converter_covers_deck(&mut self) {
@@ -7935,14 +7973,78 @@ impl ConverterTest {
             .iter()
             .map(|c| crate::core::game::daifugo::cog::card_spec_of(__str_of(&(*c))))
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (specs)
+                    .iter()
+                    .map(|__pyv_16| {
+                        let __pyt_17 = (__pyv_16);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_17.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_17.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __xlate_py_binop(
+                "|",
+                __xlate_py_set_of(__XlatePyVal::List(
+                    (full_deck_specs())
+                        .iter()
+                        .map(|__pyv_25| {
+                            let __pyt_26 = (__pyv_25);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_26.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_26.1).to_string()),
+                            ])
+                        })
+                        .collect(),
+                )),
+                __XlatePyVal::Set(vec![{
+                    let __pyt_29 = (CARD_JOKER).clone();
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_29.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_29.1).to_string()),
+                    ])
+                }]),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_31 =
+                    (crate::core::game::daifugo::cog::card_spec_of("JOKER".to_string())).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_31.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_31.1).to_string()),
+                ])
+            },
+            {
+                let __pyt_33 = (CARD_JOKER).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_33.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.1).to_string()),
+                ])
+            },
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_35 =
+                    (crate::core::game::daifugo::cog::card_spec_of("H10".to_string())).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_35.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_35.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("10").to_string()),
+                __XlatePyVal::Str(("H").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_babanuki_converter_covers_deck(&mut self) {
@@ -7950,8 +8052,43 @@ impl ConverterTest {
             .iter()
             .map(|c| crate::core::game::babanuki::cog::card_spec_of(__str_of(&(*c))))
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (specs)
+                    .iter()
+                    .map(|__pyv_38| {
+                        let __pyt_39 = (__pyv_38);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_39.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_39.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __xlate_py_binop(
+                "|",
+                __xlate_py_set_of(__XlatePyVal::List(
+                    (full_deck_specs())
+                        .iter()
+                        .map(|__pyv_47| {
+                            let __pyt_48 = (__pyv_47);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_48.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_48.1).to_string()),
+                            ])
+                        })
+                        .collect(),
+                )),
+                __XlatePyVal::Set(vec![{
+                    let __pyt_51 = (CARD_JOKER).clone();
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_51.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_51.1).to_string()),
+                    ])
+                }]),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_doubt_converter_covers_deck(&mut self) {
@@ -7982,17 +8119,94 @@ impl ConverterTest {
             .iter()
             .map(|c| crate::core::game::doubt::cog::card_spec_of((*c)))
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (specs)
+                    .iter()
+                    .map(|__pyv_54| {
+                        let __pyt_55 = (__pyv_54);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_55.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_55.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __xlate_py_binop(
+                "|",
+                __xlate_py_set_of(__XlatePyVal::List(
+                    (full_deck_specs())
+                        .iter()
+                        .map(|__pyv_63| {
+                            let __pyt_64 = (__pyv_63);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_64.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_64.1).to_string()),
+                            ])
+                        })
+                        .collect(),
+                )),
+                __XlatePyVal::Set(vec![{
+                    let __pyt_67 = (CARD_JOKER).clone();
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_67.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_67.1).to_string()),
+                    ])
+                }]),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_69 =
+                    (crate::core::game::doubt::cog::card_spec_of("[S-1]".to_string())).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_69.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_69.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("A").to_string()),
+                __XlatePyVal::Str(("S").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_71 =
+                    (crate::core::game::doubt::cog::card_spec_of("[D-13]".to_string())).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_71.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_71.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("K").to_string()),
+                __XlatePyVal::Str(("D").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_73 =
+                    (crate::core::game::doubt::cog::card_spec_of("[JK-2]".to_string())).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_73.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_73.1).to_string()),
+                ])
+            },
+            {
+                let __pyt_75 = (CARD_JOKER).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_75.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_75.1).to_string()),
+                ])
+            },
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_highlow_converter_covers_deck(&mut self) {
@@ -8001,14 +8215,65 @@ impl ConverterTest {
             .iter()
             .map(|c| crate::core::game::highlow::cog::card_spec_of((*c)))
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (specs)
+                    .iter()
+                    .map(|__pyv_78| {
+                        let __pyt_79 = (__pyv_78);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_79.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_79.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __xlate_py_set_of(__XlatePyVal::List(
+                (full_deck_specs())
+                    .iter()
+                    .map(|__pyv_84| {
+                        let __pyt_85 = (__pyv_84);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_85.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_85.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_87 =
+                    (crate::core::game::highlow::cog::card_spec_of((14, "♠".to_string()))).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_87.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_87.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("A").to_string()),
+                __XlatePyVal::Str(("S").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_89 =
+                    (crate::core::game::highlow::cog::card_spec_of((10, "♥".to_string()))).clone();
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_89.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_89.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("10").to_string()),
+                __XlatePyVal::Str(("H").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }

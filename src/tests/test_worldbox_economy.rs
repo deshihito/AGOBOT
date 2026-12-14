@@ -3736,6 +3736,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7179,7 +7192,7 @@ impl FakeEconomyStore {
     }
     // UNIMPLEMENTED: function `refund_house` has unannotated parameter(s): breakdown (tests/test_worldbox_economy.py:110:4)
     pub fn add_loss(&self, amount: i64) -> Value {
-        let mut pool_part = ((amount as f64) * 0.7 as i64);
+        let mut pool_part = (((amount as f64) * 0.7) as i64);
         self.pool += pool_part;
         self.treasury += amount - pool_part;
         serde_json::Value::Object(
@@ -12187,11 +12200,11 @@ impl TestQueueBehavior {
         );
     }
     pub async fn test_fresh_claim_blocks_and_stale_claim_reclaims(&mut self) {
-        let mut now_ms = (std::time::SystemTime::now()
+        let mut now_ms = ((std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_secs_f64()
-            * 1000.0 as i64);
+            * 1000.0) as i64);
         let mut fresh = self.add_op(HashMap::new());
         fresh["claim"] = serde_json::to_value(
             &(serde_json::Value::Object(
@@ -12230,7 +12243,7 @@ impl TestQueueBehavior {
             self.__base.long_message,
             None,
         );
-        fresh["claim"] = serde_json::to_value(&(serde_json::Value::Object(vec![(("token").to_string(), serde_json::to_value(&("someone-else")).unwrap()), (("at").to_string(), serde_json::to_value(&(now_ms - (crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS * 1000.0 as i64) - 1000)).unwrap())].into_iter().collect()))).unwrap();
+        fresh["claim"] = serde_json::to_value(&(serde_json::Value::Object(vec![(("token").to_string(), serde_json::to_value(&("someone-else")).unwrap()), (("at").to_string(), serde_json::to_value(&(now_ms - ((crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS * 1000.0) as i64) - 1000)).unwrap())].into_iter().collect()))).unwrap();
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.worker.poll_once()).await) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -12652,8 +12665,8 @@ impl TestAppliedLedger {
             .clone())
         .get("at")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at")))
-        .clone() -= (crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS
-            * 1000.0 as i64)
+        .clone() -= ((crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS
+            * 1000.0) as i64)
             + 1000;
     }
     pub async fn test_result_write_failure_does_not_double_apply(&mut self) {

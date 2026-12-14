@@ -2954,7 +2954,7 @@ impl WorldBoxStateCog {
             let mut __try_ret_2: Option<Option<i64>> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_1 = __xlate_catch_future((async || -> Option<Option<i64>> {
-                return Some(Some(((reader(user_id)).await as i64)));
+                return Some(Some((((reader(user_id)).await) as i64)));
                 None
             })())
             .await;

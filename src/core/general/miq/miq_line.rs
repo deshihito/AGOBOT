@@ -3996,13 +3996,13 @@ pub fn _miq_line_atom_width(
 ) -> f64 {
     let (mut kind, mut payload) = atom;
     if kind.as_str() == "cemoji" {
-        return (size as f64);
+        return ((size) as f64);
     }
     if kind.as_str() == "uemoji" {
         return if (emoji_path).as_ref().is_some_and(|__x| !__x.is_empty()) {
             _miq_emoji_width(payload, size, emoji_path.clone().unwrap())
         } else {
-            (size as f64)
+            ((size) as f64)
         };
     }
     if kind.as_str() == "newline" {
@@ -4058,12 +4058,12 @@ pub fn _miq_line_fit_media(image: String, max_w: i64, max_h: i64, scale: f64) ->
         (std::cmp::max(1, image.width) as f64),
     );
     if h > max_h {
-        w = (__truediv((w * max_h as f64), (h as f64)) as i64);
+        w = ((__truediv((w * max_h as f64), (h as f64))) as i64);
         h = max_h;
     }
     (
-        std::cmp::max(1, (w * scale as i64)),
-        std::cmp::max(1, (h * scale as i64)),
+        std::cmp::max(1, ((w * scale) as i64)),
+        std::cmp::max(1, ((h * scale) as i64)),
     )
 }
 
@@ -4336,7 +4336,7 @@ pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Va
                 .collect(),
             ));
         }
-        let mut eid = (m.group(3) as i64);
+        let mut eid = ((m.group(3)) as i64);
         let mut img = __get(
             &{
                 let __v = (emoji_images).clone();
@@ -4733,7 +4733,7 @@ impl MiqLineMixin {
         raw = __XlatePattern::new(&"<@&?\\d+>").sub(&"", &raw);
         raw = __XlatePattern::new(&"<#\\d+>").sub(&"", &raw);
         for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(raw) {
-            let mut eid = (m.group(3) as i64);
+            let mut eid = ((m.group(3)) as i64);
             if __xlate_value_compare(
                 "not-in",
                 &serde_json::to_value(&(eid)).unwrap(),
@@ -4841,14 +4841,14 @@ impl MiqLineMixin {
         size_limit: Option<i64>,
     ) -> Option<__XlateDiscordFile> {
         let mut limit = std::cmp::min(
-            ({
+            (({
                 let __v = (size_limit).clone();
                 if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
                     __v.unwrap()
                 } else {
                     crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
                 }
-            } as i64),
+            }) as i64),
             crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
         );
         let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
@@ -5023,14 +5023,14 @@ impl MiqLineMixin {
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut limit = std::cmp::min(
-            ({
+            (({
                 let __v = (size_limit).clone();
                 if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
                     __v.unwrap()
                 } else {
                     crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
                 }
-            } as i64),
+            }) as i64),
             crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
         );
         for msg in chain_messages {
@@ -5183,14 +5183,14 @@ impl MiqLineMixin {
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut limit = std::cmp::min(
-            ({
+            (({
                 let __v = (size_limit).clone();
                 if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
                     __v.unwrap()
                 } else {
                     crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
                 }
-            } as i64),
+            }) as i64),
             crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
         );
         for msg in chain_messages {

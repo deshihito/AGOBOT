@@ -2,9 +2,9 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1104,
- "full": 1021,
- "partial": 27,
+ "total": 1109,
+ "full": 1026,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/general/items/cog.py:26:0",
@@ -197,12 +197,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `open_boxes` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/general/items/cog.py:421:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/items/cog.py:443:26",

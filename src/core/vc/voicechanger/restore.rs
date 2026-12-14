@@ -1684,7 +1684,8 @@ impl RestoreMixin {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope (core/vc/voicechanger/restore.py:91:8)
         let mut sink = VoiceChangerSink::new(self.bot, vc, pitch);
         if buffer.is_some() {
-            sink.audio_source.update_settings();
+            sink.audio_source
+                .update_settings(buffer[(0) as usize], buffer[(1) as usize]);
         }
         vc.listen(sink);
         // UNIMPLEMENTED: assignment target is unsupported (core/vc/voicechanger/restore.py:105:8)

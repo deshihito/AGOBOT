@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 816,
- "full": 750,
- "partial": 42,
+ "full": 747,
+ "partial": 45,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:24:0",

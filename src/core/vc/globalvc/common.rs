@@ -289,17 +289,17 @@ pub const CHANNELS: i64 = 2;
 
 pub const SAMPLE_WIDTH: i64 = 2;
 
-pub fn __data_FRAME_SIZE() -> &'static i64 {
+pub fn __data_FRAME_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
+    *DATA.get_or_init(|| CHANNELS * SAMPLE_WIDTH)
 }
 
 pub const FRAME_DURATION: f64 = 0.02;
 
-pub fn __data_FRAME_BYTE_SIZE() -> &'static i64 {
+pub fn __data_FRAME_BYTE_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        ((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * (__data_FRAME_SIZE() as f64) as i64)
+    *DATA.get_or_init(|| {
+        (((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * (__data_FRAME_SIZE() as f64)) as i64)
     })
 }
 

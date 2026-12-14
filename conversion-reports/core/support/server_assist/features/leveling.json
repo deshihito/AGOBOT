@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 296,
- "full": 269,
- "partial": 18,
+ "full": 268,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/leveling.py:13:0",

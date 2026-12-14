@@ -3341,18 +3341,18 @@ impl __XlateBytesIO {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateTimedelta {
-    total_us: i128,
+pub struct __XlateTimedelta {
+    pub total_us: i128,
 }
 impl __XlateTimedelta {
-    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+    pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
         Self {
             total_us: (days as i128) * 86_400_000_000
                 + (seconds as i128) * 1_000_000
                 + (microseconds as i128),
         }
     }
-    fn from_parts(
+    pub fn from_parts(
         days: i64,
         seconds: i64,
         microseconds: i64,
@@ -3371,7 +3371,7 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
-    fn from_parts_f64(
+    pub fn from_parts_f64(
         days: f64,
         seconds: f64,
         microseconds: f64,
@@ -3397,16 +3397,16 @@ impl __XlateTimedelta {
             total_us: total_us.round_ties_even() as i128,
         }
     }
-    fn total_seconds(&self) -> f64 {
+    pub fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
-    fn days(&self) -> i64 {
+    pub fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
     }
-    fn seconds(&self) -> i64 {
+    pub fn seconds(&self) -> i64 {
         (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
     }
-    fn microseconds(&self) -> i64 {
+    pub fn microseconds(&self) -> i64 {
         (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
@@ -3458,13 +3458,13 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDate {
-    year: i64,
-    month: i64,
-    day: i64,
+pub struct __XlateDate {
+    pub year: i64,
+    pub month: i64,
+    pub day: i64,
 }
 impl __XlateDate {
-    fn new(year: i64, month: i64, day: i64) -> Self {
+    pub fn new(year: i64, month: i64, day: i64) -> Self {
         if year < 1 || year > 9999 || month < 1 || month > 12 {
             __xlate_raise("ValueError", "date out of range".to_string());
         }
@@ -3486,13 +3486,13 @@ impl __XlateDate {
         }
         Self { year, month, day }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
-    fn to_ordinal(&self) -> i64 {
+    pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
         let yoe = y - era * 400;
@@ -3500,7 +3500,7 @@ impl __XlateDate {
         let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
         era * 146097 + doe - 305
     }
-    fn from_ordinal(ord: i64) -> Self {
+    pub fn from_ordinal(ord: i64) -> Self {
         if ord < 1 || ord > 3652059 {
             __xlate_raise("OverflowError", "date value out of range".to_string());
         }
@@ -3545,14 +3545,14 @@ impl std::fmt::Display for __XlateDate {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateTimezone {
-    offset_min: i64,
+pub struct __XlateTimezone {
+    pub offset_min: i64,
 }
 impl __XlateTimezone {
-    fn utc() -> Self {
+    pub fn utc() -> Self {
         Self { offset_min: 0 }
     }
-    fn from_timedelta(td: __XlateTimedelta) -> Self {
+    pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
             __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
@@ -3561,16 +3561,16 @@ impl __XlateTimezone {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct __XlateDatetime {
-    date: __XlateDate,
-    hour: i64,
-    minute: i64,
-    second: i64,
-    microsecond: i64,
-    offset_min: Option<i64>,
+pub struct __XlateDatetime {
+    pub date: __XlateDate,
+    pub hour: i64,
+    pub minute: i64,
+    pub second: i64,
+    pub microsecond: i64,
+    pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    fn new(
+    pub fn new(
         year: i64,
         month: i64,
         day: i64,
@@ -3596,7 +3596,7 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn isoformat(&self) -> String {
+    pub fn isoformat(&self) -> String {
         let base = format!(
             "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
             self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
@@ -3615,7 +3615,7 @@ impl __XlateDatetime {
             None => base,
         }
     }
-    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+    pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
         let time = match timespec {
             "hours" => format!("{:02}", self.hour),
 
@@ -3671,16 +3671,16 @@ impl __XlateDatetime {
         }
     }
 
-    fn date(&self) -> __XlateDate {
+    pub fn date(&self) -> __XlateDate {
         self.date
     }
-    fn timestamp(&self) -> f64 {
+    pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
         let off = self.offset_min.unwrap_or(0) * 60;
         (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
     }
-    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+    pub fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
         let off = tz.map(|t| t.offset_min).unwrap_or(0);
         let total = ts + (off * 60) as f64;
         let days = total.div_euclid(86400.0) as i64;
@@ -3699,14 +3699,14 @@ impl __XlateDatetime {
             offset_min: tz.map(|t| t.offset_min),
         }
     }
-    fn now(tz: Option<__XlateTimezone>) -> Self {
+    pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs_f64())
             .unwrap_or(0.0);
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
-    fn fromisoformat(s: &str) -> Self {
+    pub fn fromisoformat(s: &str) -> Self {
         let bad =
             || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
@@ -3774,16 +3774,16 @@ impl __XlateDatetime {
             offset_min,
         }
     }
-    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+    pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
         let mut out = *self;
         out.offset_min = tz.map(|t| t.offset_min);
         out
     }
-    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+    pub fn astimezone(&self, tz: __XlateTimezone) -> Self {
         let ts = self.timestamp();
         Self::from_timestamp(ts, Some(tz))
     }
-    fn strftime(&self, fmt: &str) -> String {
+    pub fn strftime(&self, fmt: &str) -> String {
         let mut out = String::new();
         let mut chars = fmt.chars();
         while let Some(c) = chars.next() {
@@ -3879,7 +3879,9 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
-fn __xlate_normpath(__p: &str) -> String {
+fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.is_empty() {
         return ".".to_string();
     }
@@ -3910,7 +3912,9 @@ fn __xlate_normpath(__p: &str) -> String {
     }
     __out
 }
-fn __xlate_abspath(__p: &str) -> String {
+fn __xlate_abspath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p.starts_with('/') {
         return __xlate_normpath(__p);
     }
@@ -3919,7 +3923,9 @@ fn __xlate_abspath(__p: &str) -> String {
         .unwrap_or_default();
     __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
 }
-fn __xlate_expanduser(__p: &str) -> String {
+fn __xlate_expanduser<P: AsRef<std::path::Path>>(__p_in: P) -> String {
+    let __p_cow = __p_in.as_ref().to_string_lossy();
+    let __p: &str = __p_cow.as_ref();
     if __p == "~" || __p.starts_with("~/") {
         if let Ok(__home) = std::env::var("HOME") {
             if !__home.is_empty() {
@@ -3972,6 +3978,96 @@ fn __xlate_expandvars(__p: &str) -> String {
         __i += 1;
     }
     __out
+}
+fn __xlate_repr_str(__s: &str) -> String {
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut __out = String::new();
+    __out.push(__quote);
+    for __c in __s.chars() {
+        match __c {
+            '\\' => __out.push_str("\\\\"),
+            '\n' => __out.push_str("\\n"),
+            '\r' => __out.push_str("\\r"),
+            '\t' => __out.push_str("\\t"),
+            __c if __c == __quote => {
+                __out.push('\\');
+                __out.push(__c);
+            }
+            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
+                __out.push_str(&format!("\\x{:02x}", __c as u32));
+            }
+            __c => __out.push(__c),
+        }
+    }
+    __out.push(__quote);
+    __out
+}
+fn __xlate_repr_vec_str(__xs: &[String]) -> String {
+    let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
+    format!("[{}]", __parts.join(", "))
+}
+fn __xlate_py_repr_debug(__s: &str) -> String {
+    // Rust Debug of a container -> Python repr shape: single
+    // quotes, True/False/None. Partial for strings containing
+    // escaped quotes.
+    let mut __out = String::new();
+    let mut __chars = __s.chars().peekable();
+    let mut __in_str = false;
+    while let Some(__c) = __chars.next() {
+        if __in_str {
+            if __c == '\\' {
+                if let Some(__n) = __chars.next() {
+                    if __n == '"' {
+                        __out.push('"');
+                    } else {
+                        __out.push('\\');
+                        __out.push(__n);
+                    }
+                }
+            } else if __c == '"' {
+                __out.push('\'');
+                __in_str = false;
+            } else if __c == '\'' {
+                __out.push_str("\\'");
+            } else {
+                __out.push(__c);
+            }
+        } else if __c == '"' {
+            __out.push('\'');
+            __in_str = true;
+        } else if __c.is_alphabetic() {
+            let mut __word = String::new();
+            __word.push(__c);
+            while let Some(&__n) = __chars.peek() {
+                if __n.is_alphanumeric() || __n == '_' {
+                    __word.push(__chars.next().unwrap());
+                } else {
+                    break;
+                }
+            }
+            match __word.as_str() {
+                "true" => __out.push_str("True"),
+                "false" => __out.push_str("False"),
+                "None" => __out.push_str("None"),
+                "Some" => {}
+                _ => __out.push_str(&__word),
+            }
+        } else {
+            __out.push(__c);
+        }
+    }
+    __out
+}
+fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
+    let __parts: Vec<&str> = __xs
+        .iter()
+        .map(|__b| if *__b { "True" } else { "False" })
+        .collect();
+    format!("[{}]", __parts.join(", "))
 }
 fn __xlate_glob_match(__pat: &str, __name: &str) -> bool {
     let __p: Vec<char> = __pat.chars().collect();
@@ -8430,6 +8526,19 @@ impl std::fmt::Display for __XlateMock {
         match __payload {
             Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
             None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
         }
     }
 }
@@ -15510,17 +15619,38 @@ impl MiqFontPathRegressionTest {
         );
     }
     pub fn test_ago_dir_resolves_under_repo_assets(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Path(
+                (crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR())
+                    .display()
+                    .to_string(),
+            ),
+            __xlate_py_binop(
+                "/",
+                __xlate_py_binop(
+                    "/",
+                    __XlatePyVal::Path((std::path::PathBuf::from(ROOT)).display().to_string()),
+                    __XlatePyVal::Str(("assets").to_string()),
+                ),
+                __XlatePyVal::Str(("miq_ago").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
         if crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR().is_dir() {
             __xlate_assert_eq(
-                __XlatePyVal::Int(
-                    ((crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR()
-                        .glob("ago_*.png")
-                        .into_iter()
-                        .collect::<Vec<_>>())
-                    .len() as i64) as i128,
+                __xlate_py_builtin(
+                    "len",
+                    vec![__xlate_py_list_of(__XlatePyVal::List(
+                        (__xlate_glob(
+                            &crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR(),
+                            &"ago_*.png",
+                            false,
+                        ))
+                        .iter()
+                        .map(|__pyv_201| __XlatePyVal::Path((__pyv_201).display().to_string()))
+                        .collect(),
+                    ))],
                 ),
                 __XlatePyVal::Int((5) as i128),
                 self.__base.long_message,
@@ -15551,8 +15681,8 @@ impl MiqFontPathRegressionTest {
         );
     }
     pub fn test_read_file_falls_back_to_stray(&mut self) {
-        let __td_198 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_198.name();
+        let __td_202 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_202.name();
         let mut main = std::path::PathBuf::from(tmp).join("miq.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
         {
@@ -15585,7 +15715,7 @@ impl MiqFontPathRegressionTest {
             __s.chars().count() as i64
         };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_miq_formats.py:901:12)
-        __td_198.exit();
+        __td_202.exit();
     }
 }
 
@@ -15701,13 +15831,13 @@ impl MiqBundledOnlyRenderTest {
             __XlatePyVal::List(
                 (fonts)
                     .iter()
-                    .map(|__pyv_202| {
-                        let __pyt_203 = (__pyv_202);
+                    .map(|__pyv_206| {
+                        let __pyt_207 = (__pyv_206);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_203.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_203.1).to_string()),
-                            match (&__pyt_203.2) {
-                                Some(__pyv_204) => __XlatePyVal::Str((__pyv_204).to_string()),
+                            __XlatePyVal::Str((&__pyt_207.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_207.1).to_string()),
+                            match (&__pyt_207.2) {
+                                Some(__pyv_208) => __XlatePyVal::Str((__pyv_208).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         ])
@@ -15812,7 +15942,7 @@ impl MiqBundledOnlyRenderTest {
 
 // import types (SimpleNamespace mapped)
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeCogForRegen {
     pub __base: crate::core::general::miq::miq::MiqMixin,
     pub calls: Vec<String>,
@@ -16076,7 +16206,7 @@ impl MiqRegenerateDispatchTest {
                         __XlatePyVal::List(
                             (self.cog.calls)
                                 .iter()
-                                .map(|__pyv_209| __XlatePyVal::Str((__pyv_209).to_string()))
+                                .map(|__pyv_213| __XlatePyVal::Str((__pyv_213).to_string()))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -16096,7 +16226,7 @@ impl MiqRegenerateDispatchTest {
                         __XlatePyVal::List(
                             (self.cog.calls)
                                 .iter()
-                                .map(|__pyv_214| __XlatePyVal::Str((__pyv_214).to_string()))
+                                .map(|__pyv_218| __XlatePyVal::Str((__pyv_218).to_string()))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -16127,7 +16257,7 @@ impl MiqRegenerateDispatchTest {
             __XlatePyVal::List(
                 (self.cog.calls)
                     .iter()
-                    .map(|__pyv_216| __XlatePyVal::Str((__pyv_216).to_string()))
+                    .map(|__pyv_220| __XlatePyVal::Str((__pyv_220).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -16177,7 +16307,7 @@ impl MiqRegenerateDispatchTest {
             __XlatePyVal::List(
                 (self.cog.calls)
                     .iter()
-                    .map(|__pyv_218| __XlatePyVal::Str((__pyv_218).to_string()))
+                    .map(|__pyv_222| __XlatePyVal::Str((__pyv_222).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -16593,7 +16723,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (inter.response.messages)
                         .iter()
-                        .map(|__pyv_221| __xlate_py_from_json((__pyv_221)))
+                        .map(|__pyv_225| __xlate_py_from_json((__pyv_225)))
                         .collect(),
                 )],
             ),
@@ -16608,7 +16738,7 @@ impl MiqOutputViewTest {
                         __XlatePyVal::List(
                             (inter.response.messages)
                                 .iter()
-                                .map(|__pyv_226| __xlate_py_from_json((__pyv_226)))
+                                .map(|__pyv_230| __xlate_py_from_json((__pyv_230)))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -16656,7 +16786,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (cog.regen_calls)
                         .iter()
-                        .map(|__pyv_229| __xlate_py_from_json((__pyv_229)))
+                        .map(|__pyv_233| __xlate_py_from_json((__pyv_233)))
                         .collect(),
                 )],
             ),
@@ -16670,7 +16800,7 @@ impl MiqOutputViewTest {
                     __XlatePyVal::List(
                         (cog.regen_calls)
                             .iter()
-                            .map(|__pyv_233| __xlate_py_from_json((__pyv_233)))
+                            .map(|__pyv_237| __xlate_py_from_json((__pyv_237)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -16687,7 +16817,7 @@ impl MiqOutputViewTest {
                     __XlatePyVal::List(
                         (cog.regen_calls)
                             .iter()
-                            .map(|__pyv_237| __xlate_py_from_json((__pyv_237)))
+                            .map(|__pyv_241| __xlate_py_from_json((__pyv_241)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -16704,14 +16834,14 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (msg.edits)
                         .iter()
-                        .map(|__pyv_244| {
+                        .map(|__pyv_248| {
                             __XlatePyVal::Dict(
-                                (__pyv_244)
+                                (__pyv_248)
                                     .iter()
-                                    .map(|(__pyk_245, __pyv_246)| {
+                                    .map(|(__pyk_249, __pyv_250)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_245).to_string()),
-                                            __xlate_py_from_json((__pyv_246)),
+                                            __XlatePyVal::Str((__pyk_249).to_string()),
+                                            __xlate_py_from_json((__pyv_250)),
                                         )
                                     })
                                     .collect(),
@@ -16788,14 +16918,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_251| {
+                    .map(|__pyv_255| {
                         __XlatePyVal::Dict(
-                            (__pyv_251)
+                            (__pyv_255)
                                 .iter()
-                                .map(|(__pyk_252, __pyv_253)| {
+                                .map(|(__pyk_256, __pyv_257)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_252).to_string()),
-                                        __xlate_py_from_json((__pyv_253)),
+                                        __XlatePyVal::Str((__pyk_256).to_string()),
+                                        __xlate_py_from_json((__pyv_257)),
                                     )
                                 })
                                 .collect(),
@@ -16819,7 +16949,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (inter.followup.messages)
                         .iter()
-                        .map(|__pyv_256| __xlate_py_from_json((__pyv_256)))
+                        .map(|__pyv_260| __xlate_py_from_json((__pyv_260)))
                         .collect(),
                 )],
             ),
@@ -16834,7 +16964,7 @@ impl MiqOutputViewTest {
                         __XlatePyVal::List(
                             (inter.followup.messages)
                                 .iter()
-                                .map(|__pyv_261| __xlate_py_from_json((__pyv_261)))
+                                .map(|__pyv_265| __xlate_py_from_json((__pyv_265)))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -16877,7 +17007,7 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_263| __xlate_py_from_json((__pyv_263)))
+                    .map(|__pyv_267| __xlate_py_from_json((__pyv_267)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -16888,14 +17018,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_267| {
+                    .map(|__pyv_271| {
                         __XlatePyVal::Dict(
-                            (__pyv_267)
+                            (__pyv_271)
                                 .iter()
-                                .map(|(__pyk_268, __pyv_269)| {
+                                .map(|(__pyk_272, __pyv_273)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_268).to_string()),
-                                        __xlate_py_from_json((__pyv_269)),
+                                        __XlatePyVal::Str((__pyk_272).to_string()),
+                                        __xlate_py_from_json((__pyv_273)),
                                     )
                                 })
                                 .collect(),
@@ -16913,7 +17043,7 @@ impl MiqOutputViewTest {
                 vec![__XlatePyVal::List(
                     (inter.followup.messages)
                         .iter()
-                        .map(|__pyv_272| __xlate_py_from_json((__pyv_272)))
+                        .map(|__pyv_276| __xlate_py_from_json((__pyv_276)))
                         .collect(),
                 )],
             ),
@@ -16948,7 +17078,7 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_274| __xlate_py_from_json((__pyv_274)))
+                    .map(|__pyv_278| __xlate_py_from_json((__pyv_278)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -16959,14 +17089,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_278| {
+                    .map(|__pyv_282| {
                         __XlatePyVal::Dict(
-                            (__pyv_278)
+                            (__pyv_282)
                                 .iter()
-                                .map(|(__pyk_279, __pyv_280)| {
+                                .map(|(__pyk_283, __pyv_284)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_279).to_string()),
-                                        __xlate_py_from_json((__pyv_280)),
+                                        __XlatePyVal::Str((__pyk_283).to_string()),
+                                        __xlate_py_from_json((__pyv_284)),
                                     )
                                 })
                                 .collect(),
@@ -16985,7 +17115,7 @@ impl MiqOutputViewTest {
                         __XlatePyVal::List(
                             (inter.response.messages)
                                 .iter()
-                                .map(|__pyv_285| __xlate_py_from_json((__pyv_285)))
+                                .map(|__pyv_289| __xlate_py_from_json((__pyv_289)))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),

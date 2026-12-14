@@ -1587,7 +1587,30 @@ pub fn _git_files(root: &PathBuf) -> Option<Vec<String>> {
 pub fn _walk_files(root: &PathBuf) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for (dirpath, dirnames, filenames) in os.walk(root) {
-        // UNIMPLEMENTED: assignment target is unsupported (code-harness/harness/prepass.py:40:8)
+        {
+            let __lo = 0usize;
+            let __hi = dirnames.len().max(__lo);
+            dirnames.splice(__lo..__hi, {
+                let mut __v = dirnames
+                    .iter()
+                    .cloned()
+                    .filter(|d| {
+                        !crate::code_harness::harness::tools::__data_SKIP_DIRS().contains(&d)
+                    })
+                    .map(|d| d)
+                    .clone();
+                let __rev = false;
+                __v.sort_by(|__a, __b| {
+                    let __o = __a.cmp(__b);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
+                });
+                __v
+            });
+        }
         for name in {
             let mut __v = filenames.clone();
             let __rev = false;
@@ -1604,7 +1627,7 @@ pub fn _walk_files(root: &PathBuf) -> Vec<String> {
             out.push(format!(
                 "{}",
                 std::path::PathBuf::from(dirpath)
-                    .join(name)
+                    .join(&name)
                     .relative_to(root)
             ));
         }

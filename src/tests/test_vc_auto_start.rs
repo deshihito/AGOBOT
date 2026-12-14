@@ -2577,6 +2577,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -6444,8 +6457,8 @@ impl FakeMember {
             id: user_id,
             bot,
             voice: (),
-            display_name: String::new(),
             name: String::new(),
+            display_name: String::new(),
         }
     }
 }
@@ -6594,10 +6607,22 @@ impl FakeSession {
             channel_id: None,
         };
         __this.guild = Some(guild);
-        __this.guild_id = Some(serde_json::to_value(&(guild.id)).unwrap());
+        __this.guild_id = Some(
+            serde_json::to_value(&(guild.get("id").cloned().unwrap_or(serde_json::Value::Null)))
+                .unwrap(),
+        );
         __this.feature = feature;
         __this.shared_leases = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.channel_id = Some(serde_json::to_value(&(guild.vc_channel.id)).unwrap());
+        __this.channel_id = Some(
+            serde_json::to_value(
+                &(guild
+                    .get("vc_channel")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .id),
+            )
+            .unwrap(),
+        );
         __this
     }
 }

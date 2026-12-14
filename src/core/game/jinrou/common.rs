@@ -860,6 +860,11 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // project import `config` resolved via crate::
 
+pub fn __data_db_api() -> &'static Option<APIClient> {
+    static DATA: std::sync::OnceLock<Option<APIClient>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| config.db_api)
+}
+
 pub const RATINGS_TABLE: &str = "jinrou_ratings";
 
 pub const MAX_PLAYERS: i64 = 24;
@@ -996,7 +1001,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register("jinrou".to_string());
-        let mut db_api = config.db_api;
         crate::core::game::jinrou::jinrou_guide::register_roles(
             (HELP_ROLES)
                 .iter()

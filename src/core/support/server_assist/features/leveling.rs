@@ -3085,7 +3085,7 @@ pub async fn handle_level_rewards(
     if new_level <= old_level {
         return;
     }
-    let mut current = settings(guild.id);
+    let mut current = settings(guild.get("id").cloned().unwrap_or(serde_json::Value::Null));
     if !(__truthy(
         &((current)
             .get("enabled")

@@ -2192,7 +2192,7 @@ impl NyokkiSession {
         self.round_out = std::collections::HashSet::new();
         self.target = 1;
         self.pending = None;
-        self.window_start = (now as f64);
+        self.window_start = ((now) as f64);
         self.extended = false;
         self.round_over = false;
         self._plan_cpu(now);
@@ -2238,7 +2238,7 @@ impl NyokkiSession {
         events
     }
     pub fn _confirm_escape(&mut self, now: f64) -> Vec<Value> {
-        let mut user_id = self.pending[0 as usize];
+        let mut user_id = self.pending[(0) as usize];
         let mut number = self.target;
         self.pending = None;
         {
@@ -2260,7 +2260,7 @@ impl NyokkiSession {
             .collect(),
         )];
         self.target += 1;
-        self.window_start = (now as f64);
+        self.window_start = ((now) as f64);
         self.extended = false;
         if ((self.remaining()).len() as i64) == 1 {
             events.extend(self._last_one_check());
@@ -2280,7 +2280,7 @@ impl NyokkiSession {
             if __xlate_value_compare(
                 ">=",
                 &serde_json::to_value(&(now)).unwrap(),
-                &self.pending[1 as usize],
+                &self.pending[(1) as usize],
             ) {
                 events.extend(self._confirm_escape(now));
             }
@@ -2289,7 +2289,7 @@ impl NyokkiSession {
         if now - self.window_start >= WINDOW_SECONDS {
             if !(self.extended) {
                 self.extended = true;
-                self.window_start = (now as f64);
+                self.window_start = ((now) as f64);
                 events.push(serde_json::Value::Object(
                     vec![
                         (
@@ -2473,7 +2473,7 @@ impl NyokkiSession {
             }
             if self.rng.random() < CPU_DECLARE_CHANCE {
                 self._cpu_plans[uid] = serde_json::to_value(
-                    &((now as f64) + self.rng.uniform(0.4, WINDOW_SECONDS - 1.0)),
+                    &(((now) as f64) + self.rng.uniform(0.4, WINDOW_SECONDS - 1.0)),
                 )
                 .unwrap();
             }

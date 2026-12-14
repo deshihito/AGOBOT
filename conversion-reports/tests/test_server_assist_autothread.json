@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 645,
- "full": 596,
- "partial": 39,
+ "full": 595,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_server_assist_autothread.py:40:4",

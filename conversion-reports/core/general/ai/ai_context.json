@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1061,
- "full": 973,
- "partial": 39,
+ "full": 957,
+ "partial": 55,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",

@@ -5231,6 +5231,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8678,7 +8691,17 @@ impl RegistryTest {
             Some(value)
         })
         .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("globalchat").to_string()),
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("globalchat").to_string()),
             __XlatePyVal::List(
@@ -8687,7 +8710,7 @@ impl RegistryTest {
                     .map(|c| ((*c).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8699,53 +8722,53 @@ impl RegistryTest {
             .by_id("support:globalchat".to_string());
         {
             let __v = {
-                let __pyo_4 = &(spec);
+                let __pyo_6 = &(spec);
                 __XlatePyVal::Object(
-                    format!("{:?}", __pyo_4),
+                    format!("{:?}", __pyo_6),
                     "ActionSpec".to_string(),
                     vec![
                         (
                             "id".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.id).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.id).to_string()),
                         ),
                         (
                             "root".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.root).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.root).to_string()),
                         ),
                         (
                             "value".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.value).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.value).to_string()),
                         ),
                         (
                             "label".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.label).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.label).to_string()),
                         ),
                         (
                             "genre".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.genre).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.genre).to_string()),
                         ),
                         (
                             "genre_label".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.genre_label).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.genre_label).to_string()),
                         ),
                         (
                             "description".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.description).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.description).to_string()),
                         ),
                         (
                             "permission".to_string(),
-                            match (&__pyo_4.permission) {
-                                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                            match (&__pyo_6.permission) {
+                                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         ),
                         (
                             "risk".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.risk).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.risk).to_string()),
                         ),
                         (
                             "executor".to_string(),
-                            __XlatePyVal::Str((&__pyo_4.executor).to_string()),
+                            __XlatePyVal::Str((&__pyo_6.executor).to_string()),
                         ),
                     ],
                     vec!["ActionSpec".to_string()],
@@ -8859,7 +8882,7 @@ impl ConnectionTest {
                     guild, gc,
                 ))
                 .iter()
-                .map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128))
+                .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((55) as i128)]),
@@ -9088,7 +9111,13 @@ impl ViewTest {
         let mut values = embed
             .fields
             .iter()
-            .map(|f| ((*f).value).clone())
+            .map(|f| {
+                ((*f)
+                    .get("value")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null))
+                .clone()
+            })
             .collect::<Vec<_>>();
         __xlate_assert_true(
             __xlate_py_builtin(
@@ -9097,7 +9126,7 @@ impl ViewTest {
                     ((values.into_iter().map(|v| v.contains(&"つないでいません")))
                         .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_10| __XlatePyVal::Bool(*(__pyv_10)))
+                    .map(|__pyv_12| __XlatePyVal::Bool(*(__pyv_12)))
                     .collect(),
                 )],
             ),
@@ -9110,7 +9139,7 @@ impl ViewTest {
                 vec![__XlatePyVal::List(
                     ((values.into_iter().map(|v| v.contains(&"NG ワード"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_13| __XlatePyVal::Bool(*(__pyv_13)))
+                        .map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15)))
                         .collect(),
                 )],
             ),
@@ -9174,15 +9203,15 @@ impl ViewTest {
             __xlate_py_builtin(
                 "any",
                 vec![__XlatePyVal::List(
-                    ((view
-                        .embed()
-                        .fields
-                        .iter()
-                        .cloned()
-                        .map(|f| f.value.contains(&"つないでいます")))
+                    ((view.embed().fields.iter().cloned().map(|f| {
+                        f.get("value")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                            .contains(&"つないでいます")
+                    }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_16| __XlatePyVal::Bool(*(__pyv_16)))
+                    .map(|__pyv_18| __XlatePyVal::Bool(*(__pyv_18)))
                     .collect(),
                 )],
             ),
@@ -9239,7 +9268,9 @@ impl ViewTest {
         );
         interaction
             .get_attr("response")
-            .send_message
+            .get("send_message")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .assert_awaited();
     }
     pub fn setUp(&mut self) {
@@ -9431,7 +9462,7 @@ impl ModalSaveTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ng_words")))
                     .clone())
                 .iter()
-                .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -9448,7 +9479,7 @@ impl ModalSaveTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_users")))
                     .clone())
                 .iter()
-                .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
+                .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((123) as i128)]),
@@ -9462,7 +9493,7 @@ impl ModalSaveTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_guilds")))
                     .clone())
                 .iter()
-                .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
+                .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((456) as i128)]),

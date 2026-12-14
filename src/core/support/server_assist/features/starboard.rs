@@ -3869,7 +3869,7 @@ pub async fn _put_entry(guild_id: i64, message_id: i64, entry: &Value) {
             .unwrap();
     (_entry_store().set(
         key,
-        serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        &(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)),
         true,
     ))
     .await;
@@ -4031,7 +4031,7 @@ pub async fn _reaction_count(message: &Value, emoji: String, allow_self: bool) -
                 let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_4 =
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                        total = (reaction.count as i64);
+                        total = ((reaction.count) as i64);
                         None
                     }));
                 match __try_res_4 {
@@ -4405,7 +4405,11 @@ pub async fn _delete_board(guild: &Value, entry: &Value) {
 }
 
 pub async fn _handle(cog: &Value, payload: &Value) {
-    let mut guild = (getattr(cog.bot, "get_guild", |_id| ()))(
+    let mut guild = (getattr(
+        cog.get("bot").cloned().unwrap_or(serde_json::Value::Null),
+        "get_guild",
+        |_id| (),
+    ))(
         payload
             .get("guild_id")
             .cloned()
@@ -4475,7 +4479,11 @@ pub async fn _handle(cog: &Value, payload: &Value) {
             .unwrap_or(serde_json::to_value(&(())).unwrap()),
     );
     if source_channel.is_none() {
-        source_channel = (getattr(cog.bot, "get_channel", |_id| ()))(
+        source_channel = (getattr(
+            cog.get("bot").cloned().unwrap_or(serde_json::Value::Null),
+            "get_channel",
+            |_id| (),
+        ))(
             payload
                 .get("channel_id")
                 .cloned()
@@ -4540,8 +4548,11 @@ pub async fn _handle_locked(
         .unwrap(),
     ))
     .await;
-    let mut key_guild = guild.id;
-    let mut key_message = (payload.message_id as i64);
+    let mut key_guild = guild.get("id").cloned().unwrap_or(serde_json::Value::Null);
+    let mut key_message = ((payload
+        .get("message_id")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)) as i64);
     let mut entry = __get(
         &(_entries_cache()).await,
         &_entry_key(key_guild, key_message),
@@ -4596,7 +4607,7 @@ pub async fn _handle_locked(
             vec![
                 (
                     ("board_id").to_string(),
-                    serde_json::to_value(&(getattr(board, "id", 0) as i64)).unwrap(),
+                    serde_json::to_value(&((getattr(board, "id", 0)) as i64)).unwrap(),
                 ),
                 (
                     ("channel_id").to_string(),
@@ -4640,7 +4651,7 @@ pub async fn on_raw_message_delete(cog: &Value, payload: &Value) {
     }
     let mut entry = __get(
         &(_entries_cache()).await,
-        &_entry_key(guild_id, (message_id as i64)),
+        &_entry_key(guild_id, ((message_id) as i64)),
     );
     if __xlate_value_compare("is", &(entry).clone(), &{
         let _ = (());
@@ -4648,11 +4659,15 @@ pub async fn on_raw_message_delete(cog: &Value, payload: &Value) {
     }) {
         return;
     }
-    let mut guild = (getattr(cog.bot, "get_guild", |_id| ()))(guild_id);
+    let mut guild = (getattr(
+        cog.get("bot").cloned().unwrap_or(serde_json::Value::Null),
+        "get_guild",
+        |_id| (),
+    ))(guild_id);
     if guild.is_some() {
         (_delete_board(guild, entry)).await;
     }
-    (_pop_entry(guild_id, (message_id as i64))).await;
+    (_pop_entry(guild_id, ((message_id) as i64))).await;
 }
 
 pub fn build_view(cog: &Value, guild_id: i64) -> StarboardSettingsView {

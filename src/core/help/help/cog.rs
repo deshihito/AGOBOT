@@ -5118,7 +5118,7 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
         }
         ranked.push((rank, key, entry));
     }
-    ranked.sort_by_cached_key(|item| ((*item)[0 as usize], (*item)[1 as usize]));
+    ranked.sort_by_cached_key(|item| ((*item)[(0) as usize], (*item)[(1) as usize]));
     __xlate_slice_vec(&ranked, None, Some(CHOICES as i64), None).iter().filter_map(|__comp_item| { let (_, key, entry) = __comp_item.clone(); Some(__XlateChoice::new(clip(Some(format!("{} — {}", key, entry["summary"])), CHOICE_TEXT), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })) }).collect::<Vec<_>>()
 }
 
@@ -5749,7 +5749,9 @@ impl CommandView {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
                 .clone()),
         )) {
-            __this.clone().remove_item(&__this.read_guide.into_item());
+            __this
+                .clone()
+                .remove_item(&__this.read_guide.clone().into_item());
         }
         __this
     }
@@ -5915,13 +5917,13 @@ impl HelpCog {
         .iter()
         .cloned()
         .collect::<Vec<_>>();
-        if self._cache.is_none() || self._cache[0 as usize] != signature {
+        if self._cache.is_none() || self._cache[(0) as usize] != signature {
             self._cache = (
                 signature,
                 build_catalog(self.bot, { None }, { None }, { None }),
             );
         }
-        self._cache[1 as usize]
+        self._cache[(1) as usize]
     }
     pub async fn help(&self, interaction: __XlateInteraction, command: Option<String>) {
         // project import `core.support` resolved via crate::

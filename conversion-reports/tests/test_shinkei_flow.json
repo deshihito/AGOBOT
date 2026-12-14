@@ -2,8 +2,8 @@
  "source": "tests/test_shinkei_flow.py",
  "from": "python",
  "to": "rust",
- "total": 433,
- "full": 391,
+ "total": 434,
+ "full": 393,
  "partial": 15,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_shinkei_flow.py:137:8",

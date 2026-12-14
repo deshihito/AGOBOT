@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 303,
- "full": 259,
- "partial": 25,
+ "full": 252,
+ "partial": 32,
  "unsupported": [
   {
    "src": "core/game/jinrou/gameloop.py:22:0",

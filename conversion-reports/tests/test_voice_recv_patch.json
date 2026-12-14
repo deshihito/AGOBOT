@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 294,
- "full": 245,
+ "full": 246,
  "partial": 19,
  "unsupported": [
   {
@@ -134,12 +134,6 @@
   },
   {
    "src": "tests/test_voice_recv_patch.py:133:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_recv_patch.py:135:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

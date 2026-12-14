@@ -3160,6 +3160,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -8489,11 +8502,10 @@ impl CogMatchFlowTest {
             __xlate_py_builtin(
                 "any",
                 vec![__XlatePyVal::List(
-                    ((channel
-                        .sent
-                        .iter()
-                        .cloned()
-                        .map(|m| m.content || !("").is_empty().contains(&"ニョッキ！")))
+                    ((channel.sent.iter().cloned().map(|m| {
+                        m.get("content").cloned().unwrap_or(serde_json::Value::Null)
+                            || !("").is_empty().contains(&"ニョッキ！")
+                    }))
                     .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_167| __XlatePyVal::Bool(*(__pyv_167)))
@@ -8536,14 +8548,14 @@ impl CogMatchFlowTest {
             },
         );
         (cog.start_recruit(inter)).await;
-        let mut panel = inter.response.sent[0 as usize].view;
+        let mut panel = inter.response.sent[(0) as usize].view;
         let mut buttons = panel
             .walk_children()
             .into_iter()
             .filter(|b| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|b| (b.label, b))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut lobby_msg = inter.response.sent[0 as usize];
+        let mut lobby_msg = inter.response.sent[(0) as usize];
         // UNIMPLEMENTED: function `press` has unannotated parameter(s): label, user (tests/test_nyokki.py:406:8)
         (press("参加する", guest)).await;
         (press("CPUを追加（ホスト）", host)).await;

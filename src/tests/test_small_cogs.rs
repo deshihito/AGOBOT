@@ -3347,6 +3347,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -7090,7 +7103,7 @@ impl AllStatsEmbedTests {
             ),
         ]);
         (cog.all_stats.callback(cog, ctx)).await;
-        __xlate_index(&sent, 0 as i64)[1 as usize]["embed"]
+        __xlate_index(&sent, 0 as i64)[(1) as usize]["embed"]
     }
     pub async fn test_many_cogs_fields_within_limit_and_remainder_shown(&mut self) {
         let mut embed = (self._run_all_stats(
@@ -7214,7 +7227,7 @@ impl GgrksTests {
             serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
         )]);
         (cog.ggrks.callback(cog, ctx)).await;
-        let mut embed = __xlate_index(&sent, 0 as i64)[1 as usize]["embed"];
+        let mut embed = __xlate_index(&sent, 0 as i64)[(1) as usize]["embed"];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }

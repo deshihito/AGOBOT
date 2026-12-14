@@ -398,7 +398,17 @@ pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
         if (canonical_value.is_object()) && (stray_value.is_object()) {
             let mut inner =
                 serde_json::to_value(&(canonical_value)).unwrap_or(serde_json::Value::Null);
-            inner.update(stray_value);
+            {
+                let __src = (stray_value).clone();
+                if let Some(__o) = __src.as_object() {
+                    for (__k, __v) in __o {
+                        (inner)
+                            .as_object_mut()
+                            .unwrap()
+                            .insert(__k.clone(), __v.clone());
+                    }
+                }
+            };
             merged[key] = serde_json::to_value(&(inner)).unwrap();
         } else {
             merged[key] = serde_json::to_value(&(stray_value)).unwrap();

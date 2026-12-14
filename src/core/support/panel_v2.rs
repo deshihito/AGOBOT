@@ -2662,7 +2662,17 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
         parts.push((embed.clone().unwrap().description).unwrap());
     }
     for field in embed.clone().unwrap().fields {
-        parts.push(format!("**{}**\n{}", field.name, field.value));
+        parts.push(format!(
+            "**{}**\n{}",
+            field
+                .get("name")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
+            field
+                .get("value")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+        ));
     }
     if (embed.clone().unwrap().footer)
         .as_ref()
@@ -2888,7 +2898,7 @@ impl PanelLayoutView {
             _delete_message_on_timeout: false,
         };
         __this.__base = {
-            let __ui_0 = panel.clone().get_timeout();
+            let __ui_0 = panel.clone().get_timeout().clone();
             __XlateView::new_layout(__ui_0)
         };
         __this.panel = panel.clone();
@@ -3017,6 +3027,7 @@ impl PanelLayoutView {
         self.clone().clear_items();
         let mut rows = build_rows(
             self.panel
+                .clone()
                 .get_children()
                 .iter()
                 .cloned()

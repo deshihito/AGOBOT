@@ -2,9 +2,9 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 651,
- "full": 604,
- "partial": 26,
+ "total": 652,
+ "full": 601,
+ "partial": 30,
  "unsupported": [
   {
    "src": "tests/test_game_preview.py:15:0",

@@ -3047,6 +3047,19 @@ impl std::fmt::Display for __XlateMock {
         }
     }
 }
+impl serde::Serialize for __XlateMock {
+    fn serialize<S: serde::Serializer>(&self, __s: S) -> Result<S::Ok, S::Error> {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__XlatePyVal::Null) => __s.serialize_none(),
+            Some(__XlatePyVal::Bool(__b)) => __s.serialize_bool(__b),
+            Some(__XlatePyVal::Int(__i)) => __s.serialize_i64(__i as i64),
+            Some(__XlatePyVal::Float(__f)) => __s.serialize_f64(__f),
+            Some(__XlatePyVal::Str(__st)) => __s.serialize_str(&__st),
+            _ => __s.serialize_str(&self.py_repr()),
+        }
+    }
+}
 impl __XlateMock {
     fn new_named(kind: &str, name: &str) -> Self {
         Self {
@@ -4639,7 +4652,17 @@ impl MembersWiringTest {
             Some(v)
         })
         .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("gvc_members").to_string()),
+            __XlatePyVal::List(
+                (genre_values)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(
             __XlatePyVal::Str(("gvc_members").to_string()),
@@ -4649,7 +4672,7 @@ impl MembersWiringTest {
                     .map(|s| ((*s).value).clone())
                     .collect::<std::collections::HashSet<_>>())
                 .iter()
-                .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
                 .collect(),
             ),
             self.__base.long_message,

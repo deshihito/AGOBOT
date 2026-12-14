@@ -2,34 +2,10 @@
  "source": "tests/test_nav_opt_round2.py",
  "from": "python",
  "to": "rust",
- "total": 83,
- "full": 74,
+ "total": 87,
+ "full": 82,
  "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_round2.py:19:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round2.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round2.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round2.py:22:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_round2.py:38:8",
    "node": "Import",

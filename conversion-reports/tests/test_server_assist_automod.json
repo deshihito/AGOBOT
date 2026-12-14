@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 478,
- "full": 447,
- "partial": 28,
+ "full": 446,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_server_assist_automod.py:42:4",
