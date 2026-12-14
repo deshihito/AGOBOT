@@ -1,13 +1,17 @@
 {
- "source": "core/vc/__init__.py",
- "from": "python",
- "to": "rust",
- "total": 1,
- "full": 1,
- "partial": 0,
- "unsupported": [],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": []
+ "rel_path": "core/vc/__init__.py",
+ "dotted": "core.vc",
+ "coverage": {
+  "source": "core/vc/__init__.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1,
+  "full": 1,
+  "partial": 0,
+  "unsupported": [],
+  "partial_notes": [],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": []
+ }
 }

@@ -1,143 +1,147 @@
 {
- "source": "core/general/server_ranking/scoring.py",
- "from": "python",
- "to": "rust",
- "total": 439,
- "full": 416,
- "partial": 19,
- "unsupported": [
-  {
-   "src": "core/general/server_ranking/scoring.py:21:0",
-   "node": "Import",
-   "rule": "py-import-typing",
-   "reason": "import `typing` has runtime use (Mapping) and is not erased"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:88:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `active_union` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:91:12",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (day_date) escape into enclosing scope"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:103:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/general/server_ranking/scoring.py:20:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:55:17",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:57:8",
-   "node": "Call",
-   "rule": "py-set-method",
-   "reason": "set update lowered to HashSet extend"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:59:8",
-   "node": "Call",
-   "rule": "py-set-method",
-   "reason": "set update lowered to HashSet extend"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:90:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:121:15",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:122:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:128:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:139:29",
-   "node": "UnaryOp",
-   "rule": "py-unary-value",
-   "reason": "dynamic Value unary operation (JSON value model)"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:139:43",
-   "node": "UnaryOp",
-   "rule": "py-unary-value",
-   "reason": "dynamic Value unary operation (JSON value model)"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:140:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:145:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `paginate` inferred as `(Vec<Value>, i64, i64)`"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:153:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `find_row` inferred from same-module call sites/defaults: guild_id: i64"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:159:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:165:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `rival_info` inferred from same-module call sites/defaults: guild_id: i64"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:177:17",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:179:19",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/general/server_ranking/scoring.py",
+ "dotted": "core.general.server_ranking.scoring",
+ "coverage": {
+  "source": "core/general/server_ranking/scoring.py",
+  "from": "python",
+  "to": "rust",
+  "total": 439,
+  "full": 416,
+  "partial": 19,
+  "unsupported": [
+   {
+    "src": "core/general/server_ranking/scoring.py:21:0",
+    "node": "Import",
+    "rule": "py-import-typing",
+    "reason": "import `typing` has runtime use (Mapping) and is not erased"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:88:4",
+    "node": "AnnAssign",
+    "rule": "py-type-unsupported",
+    "reason": "annotated assignment `active_union` has an unsupported type annotation"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:91:12",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (day_date) escape into enclosing scope"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:103:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `update` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/server_ranking/scoring.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:55:17",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:57:8",
+    "node": "Call",
+    "rule": "py-set-method",
+    "reason": "set update lowered to HashSet extend"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:59:8",
+    "node": "Call",
+    "rule": "py-set-method",
+    "reason": "set update lowered to HashSet extend"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:90:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:121:15",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:122:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:128:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:139:29",
+    "node": "UnaryOp",
+    "rule": "py-unary-value",
+    "reason": "dynamic Value unary operation (JSON value model)"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:139:43",
+    "node": "UnaryOp",
+    "rule": "py-unary-value",
+    "reason": "dynamic Value unary operation (JSON value model)"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:140:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:145:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `paginate` inferred as `(Vec<Value>, i64, i64)`"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:153:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `find_row` inferred from same-module call sites/defaults: guild_id: i64"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:159:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:165:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `rival_info` inferred from same-module call sites/defaults: guild_id: i64"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:177:17",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/general/server_ranking/scoring.py:179:19",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

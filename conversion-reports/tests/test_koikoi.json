@@ -1,295 +1,299 @@
 {
- "source": "tests/test_koikoi.py",
- "from": "python",
- "to": "rust",
- "total": 724,
- "full": 678,
- "partial": 27,
- "unsupported": [
-  {
-   "src": "tests/test_koikoi.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, evaluate"
-  },
-  {
-   "src": "tests/test_koikoi.py:29:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:32:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:37:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:42:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:44:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:46:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:50:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:54:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:59:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:64:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:71:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:72:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:73:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:74:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:75:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:78:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:81:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:89:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_koikoi.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_koikoi.py:10:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `by_tag` inferred from same-module call sites/defaults: tag: String"
-  },
-  {
-   "src": "tests/test_koikoi.py:10:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `by_tag` inferred as `i64`"
-  },
-  {
-   "src": "tests/test_koikoi.py:11:11",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_koikoi.py:11:30",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:14:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `by_kind` inferred from same-module call sites/defaults: kind: String, skip: i64"
-  },
-  {
-   "src": "tests/test_koikoi.py:14:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `by_kind` inferred as `Vec<i64>`"
-  },
-  {
-   "src": "tests/test_koikoi.py:15:10",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:15:25",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:23:44",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:24:40",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:41:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:43:20",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:45:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:49:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:57:14",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:57:29",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:62:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:62:30",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:88:17",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_koikoi.py:88:32",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:118:22",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_koikoi.py:130:21",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_koikoi.py:130:40",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:135:20",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_koikoi.py:135:39",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_koikoi.py:139:25",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_koikoi.py",
+ "dotted": "tests.test_koikoi",
+ "coverage": {
+  "source": "tests/test_koikoi.py",
+  "from": "python",
+  "to": "rust",
+  "total": 724,
+  "full": 678,
+  "partial": 27,
+  "unsupported": [
+   {
+    "src": "tests/test_koikoi.py:6:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, evaluate"
+   },
+   {
+    "src": "tests/test_koikoi.py:29:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:32:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:37:20",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:42:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:44:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:46:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:50:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:54:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:59:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:64:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:71:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:72:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:73:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:74:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:75:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:78:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:81:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_koikoi.py:89:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_koikoi.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_koikoi.py:10:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `by_tag` inferred from same-module call sites/defaults: tag: String"
+   },
+   {
+    "src": "tests/test_koikoi.py:10:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `by_tag` inferred as `i64`"
+   },
+   {
+    "src": "tests/test_koikoi.py:11:11",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_koikoi.py:11:30",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:14:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `by_kind` inferred from same-module call sites/defaults: kind: String, skip: i64"
+   },
+   {
+    "src": "tests/test_koikoi.py:14:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `by_kind` inferred as `Vec<i64>`"
+   },
+   {
+    "src": "tests/test_koikoi.py:15:10",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:15:25",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:23:44",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:24:40",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:41:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:43:20",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:45:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:49:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:57:14",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:57:29",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:62:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:62:30",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:88:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_koikoi.py:88:32",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:118:22",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_koikoi.py:130:21",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_koikoi.py:130:40",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:135:20",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_koikoi.py:135:39",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_koikoi.py:139:25",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

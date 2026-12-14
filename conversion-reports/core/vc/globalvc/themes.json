@@ -1,95 +1,99 @@
 {
- "source": "core/vc/globalvc/themes.py",
- "from": "python",
- "to": "rust",
- "total": 423,
- "full": 410,
- "partial": 6,
- "unsupported": [
-  {
-   "src": "core/vc/globalvc/themes.py:371:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `now` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:373:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:373:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:374:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astimezone` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:374:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `date` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:380:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `from_bytes` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:394:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `toordinal` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/globalvc/themes.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:19:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `THEME_POOL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:63:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `THEME_POOLS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:63:42",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/vc/globalvc/themes.py:361:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/vc/globalvc/themes.py",
+ "dotted": "core.vc.globalvc.themes",
+ "coverage": {
+  "source": "core/vc/globalvc/themes.py",
+  "from": "python",
+  "to": "rust",
+  "total": 423,
+  "full": 410,
+  "partial": 6,
+  "unsupported": [
+   {
+    "src": "core/vc/globalvc/themes.py:371:17",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `now` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:373:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:373:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `replace` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:374:11",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `astimezone` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:374:11",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `date` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:380:11",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `from_bytes` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:394:13",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `toordinal` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/vc/globalvc/themes.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:19:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `THEME_POOL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:63:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `THEME_POOLS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:63:42",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/vc/globalvc/themes.py:361:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

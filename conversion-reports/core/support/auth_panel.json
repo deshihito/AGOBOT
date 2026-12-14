@@ -1,144 +1,148 @@
 {
- "source": "core/support/auth_panel.py",
- "from": "python",
- "to": "rust",
- "total": 40,
- "full": 19,
- "partial": 1,
- "unsupported": [
-  {
-   "src": "core/support/auth_panel.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:91:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:131:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:157:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:198:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:220:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:281:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auth_panel.py:310:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:366:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:410:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:440:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:468:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:497:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:525:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:591:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:623:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/auth_panel.py:714:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `show_auth_settings` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auth_panel.py:738:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `show_auth_question_settings` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auth_panel.py:763:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_auth_start` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auth_panel.py:836:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `finish_auth_form` has unannotated parameter(s): interaction"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/auth_panel.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/support/auth_panel.py",
+ "dotted": "core.support.auth_panel",
+ "coverage": {
+  "source": "core/support/auth_panel.py",
+  "from": "python",
+  "to": "rust",
+  "total": 40,
+  "full": 19,
+  "partial": 1,
+  "unsupported": [
+   {
+    "src": "core/support/auth_panel.py:8:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:91:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Select is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:131:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:157:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:198:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:220:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:281:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auth_panel.py:310:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:366:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Select is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:410:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:440:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:468:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:497:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:525:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:591:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:623:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/support/auth_panel.py:714:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `show_auth_settings` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auth_panel.py:738:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `show_auth_question_settings` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auth_panel.py:763:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `handle_auth_start` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auth_panel.py:836:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `finish_auth_form` has unannotated parameter(s): interaction"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/auth_panel.py:5:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

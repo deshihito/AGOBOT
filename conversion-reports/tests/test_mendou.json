@@ -1,181 +1,185 @@
 {
- "source": "tests/test_mendou.py",
- "from": "python",
- "to": "rust",
- "total": 719,
- "full": 692,
- "partial": 25,
- "unsupported": [
-  {
-   "src": "tests/test_mendou.py:18:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:110:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_Counter` (no rule; not defined in this module)"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_mendou.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_mendou.py:8:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `DECK_SIZE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_mendou.py:16:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "collections.Counter lowered to Vec<(String, i64)>"
-  },
-  {
-   "src": "tests/test_mendou.py:17:20",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_mendou.py:17:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_mendou.py:23:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_mendou.py:29:24",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_mendou.py:29:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_mendou.py:37:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:38:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:46:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:47:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:58:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:59:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:70:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:71:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:83:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:84:16",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:85:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:97:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:98:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:107:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_mendou.py:123:24",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "collections.Counter lowered to Vec<(String, i64)>"
-  },
-  {
-   "src": "tests/test_mendou.py:146:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_mendou.py:147:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_mendou.py",
+ "dotted": "tests.test_mendou",
+ "coverage": {
+  "source": "tests/test_mendou.py",
+  "from": "python",
+  "to": "rust",
+  "total": 719,
+  "full": 692,
+  "partial": 25,
+  "unsupported": [
+   {
+    "src": "tests/test_mendou.py:18:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `update` has no rule"
+   },
+   {
+    "src": "tests/test_mendou.py:110:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_Counter` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_mendou.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_mendou.py:8:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `DECK_SIZE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_mendou.py:16:16",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "collections.Counter lowered to Vec<(String, i64)>"
+   },
+   {
+    "src": "tests/test_mendou.py:17:20",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_mendou.py:17:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_mendou.py:23:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_mendou.py:29:24",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_mendou.py:29:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_mendou.py:37:15",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:38:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:46:15",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:47:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:58:15",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:59:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:70:15",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:71:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:83:15",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:84:16",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:85:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:97:15",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:98:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:107:8",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_mendou.py:123:24",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "collections.Counter lowered to Vec<(String, i64)>"
+   },
+   {
+    "src": "tests/test_mendou.py:146:15",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_mendou.py:147:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

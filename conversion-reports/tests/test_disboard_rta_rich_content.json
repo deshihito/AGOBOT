@@ -1,277 +1,281 @@
 {
- "source": "tests/test_disboard_rta_rich_content.py",
- "from": "python",
- "to": "rust",
- "total": 193,
- "full": 147,
- "partial": 30,
- "unsupported": [
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.detect` has unresolved symbol(s): detect_event"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:76:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `detect_event` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:86:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `detect_event` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:88:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:94:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `detect_event` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:95:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:96:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:102:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `detect_event` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:13:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:21:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:31:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MESSAGE_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:34:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `make_message` inferred from same-module call sites/defaults: author_id: i64, embeds: Vec<__XlateNamespace>, components: Vec<__XlateNamespace>, content: String"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:34:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_message` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:35:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:37:14",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:38:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:39:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:42:29",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:44:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:54:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `make_embed` inferred from same-module call sites/defaults: description: Option<String>, fields: ((String, String), (String, String))"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:54:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_embed` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:55:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:59:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:59:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:63:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `text_display` inferred from same-module call sites/defaults: text: String"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:63:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `text_display` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:64:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:67:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `container` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:68:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:16:15",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:17:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:18:0",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "tests/test_disboard_rta_rich_content.py:19:0",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_disboard_rta_rich_content.py",
+ "dotted": "tests.test_disboard_rta_rich_content",
+ "coverage": {
+  "source": "tests/test_disboard_rta_rich_content.py",
+  "from": "python",
+  "to": "rust",
+  "total": 193,
+  "full": 147,
+  "partial": 30,
+  "unsupported": [
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:29:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.rta.detect` has unresolved symbol(s): detect_event"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:76:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `detect_event` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:77:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:78:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:79:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:86:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `detect_event` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:87:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:88:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:94:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `detect_event` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:95:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:96:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:102:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `detect_event` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:103:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:104:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:110:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:116:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:13:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:21:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:31:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `MESSAGE_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:34:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `make_message` inferred from same-module call sites/defaults: author_id: i64, embeds: Vec<__XlateNamespace>, components: Vec<__XlateNamespace>, content: String"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:34:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `make_message` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:35:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:37:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:38:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:39:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:42:29",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:44:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:54:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `make_embed` inferred from same-module call sites/defaults: description: Option<String>, fields: ((String, String), (String, String))"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:54:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `make_embed` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:55:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:59:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:59:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:63:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `text_display` inferred from same-module call sites/defaults: text: String"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:63:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `text_display` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:64:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:67:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `container` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:68:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:16:15",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:17:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:18:0",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "tests/test_disboard_rta_rich_content.py:19:0",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

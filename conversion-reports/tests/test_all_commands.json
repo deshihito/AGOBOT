@@ -1,1231 +1,1235 @@
 {
- "source": "tests/test_all_commands.py",
- "from": "python",
- "to": "rust",
- "total": 1238,
- "full": 1022,
- "partial": 107,
- "unsupported": [
-  {
-   "src": "tests/test_all_commands.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `socket` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_all_commands.py:40:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_all_commands.py:106:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `insert` has unannotated parameter `payload`"
-  },
-  {
-   "src": "tests/test_all_commands.py:110:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `upsert` has unannotated parameter `payload`"
-  },
-  {
-   "src": "tests/test_all_commands.py:114:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `update` has unannotated parameter `payload`"
-  },
-  {
-   "src": "tests/test_all_commands.py:123:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_add` has unannotated parameter `column`"
-  },
-  {
-   "src": "tests/test_all_commands.py:128:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `eq` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:129:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `neq` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:130:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `gt` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:131:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `gte` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:132:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `lt` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:133:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `lte` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:134:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `in_` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:135:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `is_` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:136:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `like` has unannotated parameter `c`"
-  },
-  {
-   "src": "tests/test_all_commands.py:137:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `ilike` has no determinable type"
-  },
-  {
-   "src": "tests/test_all_commands.py:144:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `order` has unannotated parameter `column`"
-  },
-  {
-   "src": "tests/test_all_commands.py:148:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `limit` has unannotated parameter `n`"
-  },
-  {
-   "src": "tests/test_all_commands.py:152:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `range` has unannotated parameter `start`"
-  },
-  {
-   "src": "tests/test_all_commands.py:159:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `maybe_single` has no determinable type"
-  },
-  {
-   "src": "tests/test_all_commands.py:161:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_match` has unannotated parameter `row`"
-  },
-  {
-   "src": "tests/test_all_commands.py:165:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:167:39",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_all_commands.py:169:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:174:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:174:87",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:176:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:177:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_all_commands.py:179:26",
-   "node": "DictLit",
-   "rule": "py-dict-unpack",
-   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_all_commands.py:186:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:187:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_all_commands.py:190:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remove` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:191:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_all_commands.py:194:22",
-   "node": "Call",
-   "rule": "py-builtin-sorted",
-   "reason": "sorted() key function cannot be proven callable over the element type"
-  },
-  {
-   "src": "tests/test_all_commands.py:196:22",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:197:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_all_commands.py:210:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `from_` has no determinable type"
-  },
-  {
-   "src": "tests/test_all_commands.py:212:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `rpc` has unannotated parameter(s): name, params"
-  },
-  {
-   "src": "tests/test_all_commands.py:221:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `method` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_all_commands.py:236:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_message` has unannotated parameter(s): recorder"
-  },
-  {
-   "src": "tests/test_all_commands.py:250:8",
-   "node": "Yield",
-   "rule": null,
-   "reason": "expression Yield is not supported in v1"
-  },
-  {
-   "src": "tests/test_all_commands.py:254:13",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
-  },
-  {
-   "src": "tests/test_all_commands.py:265:4",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to mock attribute .send with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:277:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
-  },
-  {
-   "src": "tests/test_all_commands.py:292:4",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to mock attribute .get_member with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:295:14",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
-  },
-  {
-   "src": "tests/test_all_commands.py:300:4",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to mock attribute .send with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:301:4",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to mock attribute .history with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:302:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `contextlib.nullcontext` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:302:21",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock return_value= value type cannot be proven"
-  },
-  {
-   "src": "tests/test_all_commands.py:306:4",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to mock attribute .permissions_for with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:307:4",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to mock attribute .get_channel with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:309:15",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
-  },
-  {
-   "src": "tests/test_all_commands.py:314:11",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
-  },
-  {
-   "src": "tests/test_all_commands.py:333:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `mark` has unannotated parameter(s): name"
-  },
-  {
-   "src": "tests/test_all_commands.py:345:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `mark` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_all_commands.py:345:78",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `mark` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_all_commands.py:346:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `mark` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_all_commands.py:359:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_context` has unannotated parameter(s): command"
-  },
-  {
-   "src": "tests/test_all_commands.py:385:4",
-   "node": "Stmt",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "tests/test_all_commands.py:396:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `terminate` has no determinable type"
-  },
-  {
-   "src": "tests/test_all_commands.py:414:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_all_commands.py:414:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `symlink_to` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:418:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `os.chdir` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:423:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:424:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:425:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:426:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:427:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:429:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:430:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:430:25",
-   "node": "Name",
-   "rule": "py-module-value",
-   "reason": "stdlib module used as a value is unsupported outside method dispatch"
-  },
-  {
-   "src": "tests/test_all_commands.py:431:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:431:25",
-   "node": "Name",
-   "rule": "py-module-value",
-   "reason": "stdlib module used as a value is unsupported outside method dispatch"
-  },
-  {
-   "src": "tests/test_all_commands.py:433:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_all_commands.py:437:19",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:438:8",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to undeclared class attribute `cls.slash_results` is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:438:8",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to undeclared class attribute `cls.prefix_results` is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:440:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `run_until_complete` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:447:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_closed` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:448:24",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:449:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:451:44",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:451:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `run_until_complete` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:452:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `close` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:455:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stop` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:457:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `os.chdir` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:465:23",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:472:22",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .load_extension() is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:475:32",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_all_commands.py:479:50",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .walk_commands() is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:479:50",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .walk_commands() is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:480:28",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_all_commands.py:481:51",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .walk_commands() is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:481:51",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .walk_commands() is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:484:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:486:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:489:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_resolve` has unannotated parameter `objects`"
-  },
-  {
-   "src": "tests/test_all_commands.py:493:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_run` has unannotated parameter `coro`"
-  },
-  {
-   "src": "tests/test_all_commands.py:506:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_invoke_slash` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_all_commands.py:518:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_invoke_prefix` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_all_commands.py:528:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:529:12",
-   "node": "Yield",
-   "rule": null,
-   "reason": "expression Yield is not supported in v1"
-  },
-  {
-   "src": "tests/test_all_commands.py:530:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:531:12",
-   "node": "Yield",
-   "rule": null,
-   "reason": "expression Yield is not supported in v1"
-  },
-  {
-   "src": "tests/test_all_commands.py:545:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "subTest parameter type cannot be proven"
-  },
-  {
-   "src": "tests/test_all_commands.py:552:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "subTest parameter type cannot be proven"
-  },
-  {
-   "src": "tests/test_all_commands.py:560:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_all_commands.py:566:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_all_commands.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:20:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:22:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:23:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_all_commands.py:25:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:26:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_all_commands.py:29:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_all_commands.py:41:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_all_commands.py:42:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_all_commands.py:73:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `KNOWN_ISSUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_all_commands.py:73:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:86:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `BUILTIN_PREFIX` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_all_commands.py:86:17",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_all_commands.py:90:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_all_commands.py:95:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_all_commands.py:102:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `select` inferred as `FakeQuery`"
-  },
-  {
-   "src": "tests/test_all_commands.py:118:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `delete` inferred as `FakeQuery`"
-  },
-  {
-   "src": "tests/test_all_commands.py:140:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `not_` inferred as `FakeQuery`"
-  },
-  {
-   "src": "tests/test_all_commands.py:155:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `single` inferred as `FakeQuery`"
-  },
-  {
-   "src": "tests/test_all_commands.py:164:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `execute` inferred as `FakeResponse`"
-  },
-  {
-   "src": "tests/test_all_commands.py:170:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:173:41",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_all_commands.py:174:31",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_all_commands.py:183:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_all_commands.py:185:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:187:32",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_all_commands.py:189:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:191:32",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_all_commands.py:197:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_all_commands.py:205:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:207:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `table` inferred from same-module call sites/defaults: name: String"
-  },
-  {
-   "src": "tests/test_all_commands.py:207:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `table` inferred as `FakeQuery`"
-  },
-  {
-   "src": "tests/test_all_commands.py:217:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_all_commands.py:253:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `fake_member` inferred from same-module call sites/defaults: user_id: i64, guild: __XlateMock, recorder: Recorder, name: String"
-  },
-  {
-   "src": "tests/test_all_commands.py:253:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `fake_member` inferred as `__XlateMock`"
-  },
-  {
-   "src": "tests/test_all_commands.py:256:4",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment targets receive clones, not aliases"
-  },
-  {
-   "src": "tests/test_all_commands.py:275:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `fake_env` inferred from same-module call sites/defaults: bot: __XlateBot"
-  },
-  {
-   "src": "tests/test_all_commands.py:275:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `fake_env` inferred as `(Recorder, __XlateMock, __XlateMock, __XlateMock, __XlateMock, __XlateMock, __XlateMock)`"
-  },
-  {
-   "src": "tests/test_all_commands.py:292:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:322:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `__aenter__` inferred as `AsyncCM`"
-  },
-  {
-   "src": "tests/test_all_commands.py:325:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `__aexit__` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_all_commands.py:329:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `fake_interaction` inferred from same-module call sites/defaults: bot: __XlateBot"
-  },
-  {
-   "src": "tests/test_all_commands.py:329:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `fake_interaction` inferred as `(__XlateNamespace, Recorder, HashMap<String, __XlateMock>)`"
-  },
-  {
-   "src": "tests/test_all_commands.py:344:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_all_commands.py:347:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_all_commands.py:349:48",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_all_commands.py:352:19",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "tests/test_all_commands.py:353:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_all_commands.py:355:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_all_commands.py:387:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `communicate` inferred as `(Vec<u8>, Vec<u8>)`"
-  },
-  {
-   "src": "tests/test_all_commands.py:390:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `wait` inferred as `i64`"
-  },
-  {
-   "src": "tests/test_all_commands.py:399:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_failed_process` inferred as `_FailedProcess`"
-  },
-  {
-   "src": "tests/test_all_commands.py:409:26",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_all_commands.py:409:43",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "directory iteration order is OS-dependent in both languages"
-  },
-  {
-   "src": "tests/test_all_commands.py:410:18",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_all_commands.py:412:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:415:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:417:16",
-   "node": "Call",
-   "rule": "py-stdlib-shutil",
-   "reason": "copy returns destination path; permission bits copied by fs::copy"
-  },
-  {
-   "src": "tests/test_all_commands.py:435:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:440:40",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "tests/test_all_commands.py:442:12",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "tests/test_all_commands.py:447:19",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "tests/test_all_commands.py:448:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:453:37",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "tests/test_all_commands.py:453:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:462:18",
-   "node": "Call",
-   "rule": "py-discord-cog",
-   "reason": "discord.Intents not modelled (transport); registration container only"
-  },
-  {
-   "src": "tests/test_all_commands.py:467:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:479:20",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_all_commands.py:481:21",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_all_commands.py:483:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:484:44",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "tests/test_all_commands.py:485:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:486:45",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "tests/test_all_commands.py:528:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:530:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:534:22",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_all_commands.py:537:29",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_all_commands.py:537:47",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_all_commands.py:538:32",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_all_commands.py:542:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:549:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:556:18",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_all_commands.py:557:36",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_all_commands.py:557:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:564:41",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "directory iteration order is OS-dependent in both languages"
-  },
-  {
-   "src": "tests/test_all_commands.py:30:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_all_commands.py:31:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_all_commands.py:33:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_all_commands.py:38:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_all_commands.py",
+ "dotted": "tests.test_all_commands",
+ "coverage": {
+  "source": "tests/test_all_commands.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1238,
+  "full": 1022,
+  "partial": 107,
+  "unsupported": [
+   {
+    "src": "tests/test_all_commands.py:19:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `socket` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_all_commands.py:40:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_all_commands.py:106:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `insert` has unannotated parameter `payload`"
+   },
+   {
+    "src": "tests/test_all_commands.py:110:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `upsert` has unannotated parameter `payload`"
+   },
+   {
+    "src": "tests/test_all_commands.py:114:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `update` has unannotated parameter `payload`"
+   },
+   {
+    "src": "tests/test_all_commands.py:123:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `_add` has unannotated parameter `column`"
+   },
+   {
+    "src": "tests/test_all_commands.py:128:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `eq` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:129:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `neq` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:130:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `gt` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:131:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `gte` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:132:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `lt` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:133:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `lte` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:134:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `in_` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:135:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `is_` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:136:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `like` has unannotated parameter `c`"
+   },
+   {
+    "src": "tests/test_all_commands.py:137:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable `ilike` has no determinable type"
+   },
+   {
+    "src": "tests/test_all_commands.py:144:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `order` has unannotated parameter `column`"
+   },
+   {
+    "src": "tests/test_all_commands.py:148:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `limit` has unannotated parameter `n`"
+   },
+   {
+    "src": "tests/test_all_commands.py:152:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `range` has unannotated parameter `start`"
+   },
+   {
+    "src": "tests/test_all_commands.py:159:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable `maybe_single` has no determinable type"
+   },
+   {
+    "src": "tests/test_all_commands.py:161:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `_match` has unannotated parameter `row`"
+   },
+   {
+    "src": "tests/test_all_commands.py:165:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `setdefault` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:167:39",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_all_commands.py:169:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:174:75",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:174:87",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:176:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `update` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:177:31",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `dict` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_all_commands.py:179:26",
+    "node": "DictLit",
+    "rule": "py-dict-unpack",
+    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+   },
+   {
+    "src": "tests/test_all_commands.py:186:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `update` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:187:33",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `dict` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_all_commands.py:190:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `remove` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:191:33",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `dict` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_all_commands.py:194:22",
+    "node": "Call",
+    "rule": "py-builtin-sorted",
+    "reason": "sorted() key function cannot be proven callable over the element type"
+   },
+   {
+    "src": "tests/test_all_commands.py:196:22",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:197:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `dict` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_all_commands.py:210:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable `from_` has no determinable type"
+   },
+   {
+    "src": "tests/test_all_commands.py:212:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `rpc` has unannotated parameter(s): name, params"
+   },
+   {
+    "src": "tests/test_all_commands.py:221:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `method` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_all_commands.py:236:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fake_message` has unannotated parameter(s): recorder"
+   },
+   {
+    "src": "tests/test_all_commands.py:250:8",
+    "node": "Yield",
+    "rule": null,
+    "reason": "expression Yield is not supported in v1"
+   },
+   {
+    "src": "tests/test_all_commands.py:254:13",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
+   },
+   {
+    "src": "tests/test_all_commands.py:265:4",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to mock attribute .send with a value whose type cannot be proven is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:277:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
+   },
+   {
+    "src": "tests/test_all_commands.py:292:4",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to mock attribute .get_member with a value whose type cannot be proven is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:295:14",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
+   },
+   {
+    "src": "tests/test_all_commands.py:300:4",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to mock attribute .send with a value whose type cannot be proven is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:301:4",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to mock attribute .history with a value whose type cannot be proven is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:302:44",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `contextlib.nullcontext` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:302:21",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.MagicMock return_value= value type cannot be proven"
+   },
+   {
+    "src": "tests/test_all_commands.py:306:4",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to mock attribute .permissions_for with a value whose type cannot be proven is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:307:4",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to mock attribute .get_channel with a value whose type cannot be proven is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:309:15",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
+   },
+   {
+    "src": "tests/test_all_commands.py:314:11",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
+   },
+   {
+    "src": "tests/test_all_commands.py:333:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `mark` has unannotated parameter(s): name"
+   },
+   {
+    "src": "tests/test_all_commands.py:345:34",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `mark` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_all_commands.py:345:78",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `mark` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_all_commands.py:346:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `mark` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_all_commands.py:359:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fake_context` has unannotated parameter(s): command"
+   },
+   {
+    "src": "tests/test_all_commands.py:385:4",
+    "node": "Stmt",
+    "rule": null,
+    "reason": "class-level statements other than methods are not supported in v1"
+   },
+   {
+    "src": "tests/test_all_commands.py:396:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable `terminate` has no determinable type"
+   },
+   {
+    "src": "tests/test_all_commands.py:414:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_all_commands.py:414:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `symlink_to` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:418:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `os.chdir` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:423:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:424:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:425:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:426:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:427:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:429:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:430:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:430:25",
+    "node": "Name",
+    "rule": "py-module-value",
+    "reason": "stdlib module used as a value is unsupported outside method dispatch"
+   },
+   {
+    "src": "tests/test_all_commands.py:431:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:431:25",
+    "node": "Name",
+    "rule": "py-module-value",
+    "reason": "stdlib module used as a value is unsupported outside method dispatch"
+   },
+   {
+    "src": "tests/test_all_commands.py:433:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_all_commands.py:437:19",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:438:8",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to undeclared class attribute `cls.slash_results` is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:438:8",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to undeclared class attribute `cls.prefix_results` is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:440:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `run_until_complete` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:447:46",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `is_closed` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:448:24",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:449:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `cancel` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:451:44",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:451:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `run_until_complete` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:452:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `close` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:455:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `stop` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:457:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `os.chdir` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:465:23",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:472:22",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .load_extension() is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:475:32",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_all_commands.py:479:50",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .walk_commands() is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:479:50",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .walk_commands() is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:480:28",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_all_commands.py:481:51",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .walk_commands() is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:481:51",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .walk_commands() is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:484:12",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:486:12",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_all_commands.py:489:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `_resolve` has unannotated parameter `objects`"
+   },
+   {
+    "src": "tests/test_all_commands.py:493:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `_run` has unannotated parameter `coro`"
+   },
+   {
+    "src": "tests/test_all_commands.py:506:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `_invoke_slash` has unannotated parameter `name`"
+   },
+   {
+    "src": "tests/test_all_commands.py:518:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `_invoke_prefix` has unannotated parameter `name`"
+   },
+   {
+    "src": "tests/test_all_commands.py:528:35",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `items` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:529:12",
+    "node": "Yield",
+    "rule": null,
+    "reason": "expression Yield is not supported in v1"
+   },
+   {
+    "src": "tests/test_all_commands.py:530:35",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `items` has no rule"
+   },
+   {
+    "src": "tests/test_all_commands.py:531:12",
+    "node": "Yield",
+    "rule": null,
+    "reason": "expression Yield is not supported in v1"
+   },
+   {
+    "src": "tests/test_all_commands.py:545:12",
+    "node": "With",
+    "rule": "py-stdlib-unittest",
+    "reason": "subTest parameter type cannot be proven"
+   },
+   {
+    "src": "tests/test_all_commands.py:552:12",
+    "node": "With",
+    "rule": "py-stdlib-unittest",
+    "reason": "subTest parameter type cannot be proven"
+   },
+   {
+    "src": "tests/test_all_commands.py:560:16",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_all_commands.py:566:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_all_commands.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:21:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:22:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:23:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_all_commands.py:25:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:26:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_all_commands.py:29:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_all_commands.py:41:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_all_commands.py:42:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_all_commands.py:73:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `KNOWN_ISSUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_all_commands.py:73:31",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_all_commands.py:86:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `BUILTIN_PREFIX` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_all_commands.py:86:17",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_all_commands.py:90:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_all_commands.py:95:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_all_commands.py:102:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `select` inferred as `FakeQuery`"
+   },
+   {
+    "src": "tests/test_all_commands.py:118:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `delete` inferred as `FakeQuery`"
+   },
+   {
+    "src": "tests/test_all_commands.py:140:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `not_` inferred as `FakeQuery`"
+   },
+   {
+    "src": "tests/test_all_commands.py:155:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `single` inferred as `FakeQuery`"
+   },
+   {
+    "src": "tests/test_all_commands.py:164:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `execute` inferred as `FakeResponse`"
+   },
+   {
+    "src": "tests/test_all_commands.py:170:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:173:41",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_all_commands.py:174:31",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_all_commands.py:183:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_all_commands.py:185:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:187:32",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_all_commands.py:189:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:191:32",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_all_commands.py:197:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_all_commands.py:205:39",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_all_commands.py:207:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `table` inferred from same-module call sites/defaults: name: String"
+   },
+   {
+    "src": "tests/test_all_commands.py:207:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `table` inferred as `FakeQuery`"
+   },
+   {
+    "src": "tests/test_all_commands.py:217:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_all_commands.py:253:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `fake_member` inferred from same-module call sites/defaults: user_id: i64, guild: __XlateMock, recorder: Recorder, name: String"
+   },
+   {
+    "src": "tests/test_all_commands.py:253:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `fake_member` inferred as `__XlateMock`"
+   },
+   {
+    "src": "tests/test_all_commands.py:256:4",
+    "node": "Assign",
+    "rule": "py-assign-chained",
+    "reason": "chained assignment targets receive clones, not aliases"
+   },
+   {
+    "src": "tests/test_all_commands.py:275:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `fake_env` inferred from same-module call sites/defaults: bot: __XlateBot"
+   },
+   {
+    "src": "tests/test_all_commands.py:275:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `fake_env` inferred as `(Recorder, __XlateMock, __XlateMock, __XlateMock, __XlateMock, __XlateMock, __XlateMock)`"
+   },
+   {
+    "src": "tests/test_all_commands.py:292:33",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_all_commands.py:322:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `__aenter__` inferred as `AsyncCM`"
+   },
+   {
+    "src": "tests/test_all_commands.py:325:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `__aexit__` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_all_commands.py:329:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `fake_interaction` inferred from same-module call sites/defaults: bot: __XlateBot"
+   },
+   {
+    "src": "tests/test_all_commands.py:329:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `fake_interaction` inferred as `(__XlateNamespace, Recorder, HashMap<String, __XlateMock>)`"
+   },
+   {
+    "src": "tests/test_all_commands.py:344:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_all_commands.py:347:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_all_commands.py:349:48",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_all_commands.py:352:19",
+    "node": "MethodCall",
+    "rule": "py-stdlib-datetime",
+    "reason": "naive now() modelled in UTC"
+   },
+   {
+    "src": "tests/test_all_commands.py:353:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_all_commands.py:355:14",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_all_commands.py:387:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `communicate` inferred as `(Vec<u8>, Vec<u8>)`"
+   },
+   {
+    "src": "tests/test_all_commands.py:390:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `wait` inferred as `i64`"
+   },
+   {
+    "src": "tests/test_all_commands.py:399:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_failed_process` inferred as `_FailedProcess`"
+   },
+   {
+    "src": "tests/test_all_commands.py:409:26",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_all_commands.py:409:43",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "directory iteration order is OS-dependent in both languages"
+   },
+   {
+    "src": "tests/test_all_commands.py:410:18",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_all_commands.py:412:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:415:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:417:16",
+    "node": "Call",
+    "rule": "py-stdlib-shutil",
+    "reason": "copy returns destination path; permission bits copied by fs::copy"
+   },
+   {
+    "src": "tests/test_all_commands.py:435:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:440:40",
+    "node": "Name",
+    "rule": "py-stdlib-unittest",
+    "reason": "cls lowered to the class name"
+   },
+   {
+    "src": "tests/test_all_commands.py:442:12",
+    "node": "Name",
+    "rule": "py-stdlib-unittest",
+    "reason": "cls lowered to the class name"
+   },
+   {
+    "src": "tests/test_all_commands.py:447:19",
+    "node": "Name",
+    "rule": "py-stdlib-unittest",
+    "reason": "cls lowered to the class name"
+   },
+   {
+    "src": "tests/test_all_commands.py:448:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:453:37",
+    "node": "Name",
+    "rule": "py-stdlib-unittest",
+    "reason": "cls lowered to the class name"
+   },
+   {
+    "src": "tests/test_all_commands.py:453:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:462:18",
+    "node": "Call",
+    "rule": "py-discord-cog",
+    "reason": "discord.Intents not modelled (transport); registration container only"
+   },
+   {
+    "src": "tests/test_all_commands.py:467:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:479:20",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_all_commands.py:481:21",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_all_commands.py:483:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:484:44",
+    "node": "Name",
+    "rule": "py-stdlib-unittest",
+    "reason": "cls lowered to the class name"
+   },
+   {
+    "src": "tests/test_all_commands.py:485:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:486:45",
+    "node": "Name",
+    "rule": "py-stdlib-unittest",
+    "reason": "cls lowered to the class name"
+   },
+   {
+    "src": "tests/test_all_commands.py:528:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:530:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:534:22",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_all_commands.py:537:29",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_all_commands.py:537:47",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_all_commands.py:538:32",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_all_commands.py:542:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:549:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:556:18",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_all_commands.py:557:36",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_all_commands.py:557:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:564:41",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "directory iteration order is OS-dependent in both languages"
+   },
+   {
+    "src": "tests/test_all_commands.py:30:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_all_commands.py:31:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_all_commands.py:33:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_all_commands.py:38:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

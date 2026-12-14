@@ -1,175 +1,179 @@
 {
- "source": "tests/test_dice.py",
- "from": "python",
- "to": "rust",
- "total": 421,
- "full": 381,
- "partial": 21,
- "unsupported": [
-  {
-   "src": "tests/test_dice.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_SIDES, roll_dice"
-  },
-  {
-   "src": "tests/test_dice.py:33:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `roll_dice` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:50:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:51:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:51:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:58:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:65:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:65:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:81:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:82:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:89:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:89:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:90:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:90:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:99:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_dice.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_dice.py:2:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_dice.py:21:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_dice.py:38:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `message` inferred from same-module call sites/defaults: content: String"
-  },
-  {
-   "src": "tests/test_dice.py:38:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `message` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_dice.py:39:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_dice.py:41:19",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_dice.py",
+ "dotted": "tests.test_dice",
+ "coverage": {
+  "source": "tests/test_dice.py",
+  "from": "python",
+  "to": "rust",
+  "total": 421,
+  "full": 381,
+  "partial": 21,
+  "unsupported": [
+   {
+    "src": "tests/test_dice.py:6:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_SIDES, roll_dice"
+   },
+   {
+    "src": "tests/test_dice.py:33:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `roll_dice` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_dice.py:50:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_dice.py:51:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:51:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:58:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_not_awaited` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:63:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_dice.py:64:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_dice.py:65:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:65:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:73:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_dice.py:74:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_dice.py:81:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_dice.py:82:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_dice.py:89:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:89:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:90:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:90:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "tests/test_dice.py:99:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_not_awaited` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_dice.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_dice.py:2:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_dice.py:21:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_dice.py:38:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `message` inferred from same-module call sites/defaults: content: String"
+   },
+   {
+    "src": "tests/test_dice.py:38:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `message` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_dice.py:39:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_dice.py:41:19",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

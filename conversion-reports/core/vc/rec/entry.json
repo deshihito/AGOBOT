@@ -1,216 +1,220 @@
 {
- "source": "core/vc/rec/entry.py",
- "from": "python",
- "to": "rust",
- "total": 84,
- "full": 51,
- "partial": 13,
- "unsupported": [
-  {
-   "src": "core/vc/rec/entry.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `ctypes.util` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/entry.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `numpy` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/entry.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `scipy.signal` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/entry.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/entry.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.opus` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/entry.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/entry.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
-  },
-  {
-   "src": "core/vc/rec/entry.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
-  },
-  {
-   "src": "core/vc/rec/entry.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.deliver` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
-  },
-  {
-   "src": "core/vc/rec/entry.py:27:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.echo` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
-  },
-  {
-   "src": "core/vc/rec/entry.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.pitch` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
-  },
-  {
-   "src": "core/vc/rec/entry.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.restore` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
-  },
-  {
-   "src": "core/vc/rec/entry.py:30:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.session` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
-  },
-  {
-   "src": "core/vc/rec/entry.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, RecordingSink, _EchoAudioSource"
-  },
-  {
-   "src": "core/vc/rec/entry.py:37:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_loaded` has no rule"
-  },
-  {
-   "src": "core/vc/rec/entry.py:41:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find_library` has no rule"
-  },
-  {
-   "src": "core/vc/rec/entry.py:44:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_opus` has no rule"
-  },
-  {
-   "src": "core/vc/rec/entry.py:60:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_opus` has no rule"
-  },
-  {
-   "src": "core/vc/rec/entry.py:68:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from SessionMixin, PitchMixin, EchoMixin, RestoreMixin, DeliverMixin, commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/vc/rec/entry.py:106:10",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .add_cog() is unsupported"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/rec/entry.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/rec/entry.py:17:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/rec/entry.py:33:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/rec/entry.py:36:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `ensure_opus` inferred as `bool`"
-  },
-  {
-   "src": "core/vc/rec/entry.py:58:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/vc/rec/entry.py",
+ "dotted": "core.vc.rec.entry",
+ "coverage": {
+  "source": "core/vc/rec/entry.py",
+  "from": "python",
+  "to": "rust",
+  "total": 84,
+  "full": 51,
+  "partial": 13,
+  "unsupported": [
+   {
+    "src": "core/vc/rec/entry.py:10:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `ctypes.util` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/rec/entry.py:12:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `numpy` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/rec/entry.py:13:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `scipy.signal` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/rec/entry.py:15:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/rec/entry.py:16:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.opus` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/rec/entry.py:18:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ext` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/rec/entry.py:21:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+   },
+   {
+    "src": "core/vc/rec/entry.py:25:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.common` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
+   },
+   {
+    "src": "core/vc/rec/entry.py:26:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.deliver` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
+   },
+   {
+    "src": "core/vc/rec/entry.py:27:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.echo` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
+   },
+   {
+    "src": "core/vc/rec/entry.py:28:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.pitch` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
+   },
+   {
+    "src": "core/vc/rec/entry.py:29:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.restore` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
+   },
+   {
+    "src": "core/vc/rec/entry.py:30:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.session` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager"
+   },
+   {
+    "src": "core/vc/rec/entry.py:31:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, get_manager, RecordingSink, _EchoAudioSource"
+   },
+   {
+    "src": "core/vc/rec/entry.py:37:7",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `is_loaded` has no rule"
+   },
+   {
+    "src": "core/vc/rec/entry.py:41:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `find_library` has no rule"
+   },
+   {
+    "src": "core/vc/rec/entry.py:44:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `load_opus` has no rule"
+   },
+   {
+    "src": "core/vc/rec/entry.py:60:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `load_opus` has no rule"
+   },
+   {
+    "src": "core/vc/rec/entry.py:68:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from SessionMixin, PitchMixin, EchoMixin, RestoreMixin, DeliverMixin, commands.Cog is not supported in v1"
+   },
+   {
+    "src": "core/vc/rec/entry.py:106:10",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .add_cog() is unsupported"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/vc/rec/entry.py:2:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `math` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/rec/entry.py:17:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/rec/entry.py:33:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/rec/entry.py:36:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `ensure_opus` inferred as `bool`"
+   },
+   {
+    "src": "core/vc/rec/entry.py:58:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

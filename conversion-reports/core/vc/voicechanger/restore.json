@@ -1,192 +1,196 @@
 {
- "source": "core/vc/voicechanger/restore.py",
- "from": "python",
- "to": "rust",
- "total": 241,
- "full": 212,
- "partial": 13,
- "unsupported": [
-  {
-   "src": "core/vc/voicechanger/restore.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `numpy` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.opus` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): we"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:26:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:59:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_guild` has no rule"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:63:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_channel` has no rule"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:83:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_resolve_buffer` has no rule"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:89:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_channel` has no rule"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:91:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:103:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `listen` has no rule"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:105:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:110:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:110:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/voicechanger/restore.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:6:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:8:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:22:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:47:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:51:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:65:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:68:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:112:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/vc/voicechanger/restore.py:113:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/vc/voicechanger/restore.py",
+ "dotted": "core.vc.voicechanger.restore",
+ "coverage": {
+  "source": "core/vc/voicechanger/restore.py",
+  "from": "python",
+  "to": "rust",
+  "total": 241,
+  "full": 212,
+  "partial": 13,
+  "unsupported": [
+   {
+    "src": "core/vc/voicechanger/restore.py:5:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `numpy` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:7:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.opus` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:9:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ext` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:13:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:18:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): we"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:19:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:26:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:59:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_guild` has no rule"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:63:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_channel` has no rule"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:83:42",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_resolve_buffer` has no rule"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:89:27",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_channel` has no rule"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:91:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:103:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `listen` has no rule"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:105:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:110:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:110:22",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/vc/voicechanger/restore.py:2:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:6:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:8:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:17:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:22:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:47:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:51:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:65:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:68:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:112:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/vc/voicechanger/restore.py:113:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

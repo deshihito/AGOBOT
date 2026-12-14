@@ -1,331 +1,335 @@
 {
- "source": "tests/test_restart_restore.py",
- "from": "python",
- "to": "rust",
- "total": 598,
- "full": 534,
- "partial": 39,
- "unsupported": [
-  {
-   "src": "tests/test_restart_restore.py:50:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:53:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `fetch_message` has unannotated parameter `message_id`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:69:11",
-   "node": "Compare",
-   "rule": "py-identity-cmp",
-   "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
-  },
-  {
-   "src": "tests/test_restart_restore.py:72:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `move_to` has unannotated parameter `channel`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:96:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:99:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get_member` has unannotated parameter `user_id`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
-  },
-  {
-   "src": "tests/test_restart_restore.py:173:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_restart_restore.py:220:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `make_cog` has unannotated parameter `guilds`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:226:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `put_nowait` has no rule"
-  },
-  {
-   "src": "tests/test_restart_restore.py:227:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_restart_restore.py:228:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_restart_restore.py:229:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_restart_restore.py:230:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_restart_restore.py:232:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_restart_restore.py:234:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_restart_restore.py:235:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_restart_restore.py:237:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_restart_restore.py:243:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_restart_restore.py:244:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_restart_restore.py:246:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_restart_restore.py:247:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_restart_restore.py:251:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_restart_restore.py:257:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_restart_restore.py:384:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_restart_restore.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_restart_restore.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_restart_restore.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_restart_restore.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_restart_restore.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_restart_restore.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_restart_restore.py:16:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_restart_restore.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_restart_restore.py:21:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_restart_restore.py:28:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_restart_restore.py:45:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_restart_restore.py:59:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_restart_restore.py:64:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_connected` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:76:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_restart_restore.py:82:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `connect` inferred as `FakeVC`"
-  },
-  {
-   "src": "tests/test_restart_restore.py:89:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_restart_restore.py:115:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_restart_restore.py:133:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_restart_restore.py:134:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_restart_restore.py:139:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_restart_restore.py:141:25",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-  },
-  {
-   "src": "tests/test_restart_restore.py:160:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-  },
-  {
-   "src": "tests/test_restart_restore.py:164:29",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
-  },
-  {
-   "src": "tests/test_restart_restore.py:22:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_restart_restore.py:23:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_restart_restore.py:25:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_restart_restore.py:26:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_restart_restore.py",
+ "dotted": "tests.test_restart_restore",
+ "coverage": {
+  "source": "tests/test_restart_restore.py",
+  "from": "python",
+  "to": "rust",
+  "total": 598,
+  "full": 534,
+  "partial": 39,
+  "unsupported": [
+   {
+    "src": "tests/test_restart_restore.py:50:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `send` has unannotated parameter `content`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:53:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `fetch_message` has unannotated parameter `message_id`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:69:11",
+    "node": "Compare",
+    "rule": "py-identity-cmp",
+    "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
+   },
+   {
+    "src": "tests/test_restart_restore.py:72:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `move_to` has unannotated parameter `channel`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:96:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `get_channel` has unannotated parameter `channel_id`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:99:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `get_member` has unannotated parameter `user_id`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:103:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
+   },
+   {
+    "src": "tests/test_restart_restore.py:173:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+   },
+   {
+    "src": "tests/test_restart_restore.py:220:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `make_cog` has unannotated parameter `guilds`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:226:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `put_nowait` has no rule"
+   },
+   {
+    "src": "tests/test_restart_restore.py:227:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_restart_restore.py:228:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_restart_restore.py:229:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_restart_restore.py:230:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_restart_restore.py:232:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_restart_restore.py:234:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_restart_restore.py:235:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_restart_restore.py:237:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_restart_restore.py:243:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_restart_restore.py:244:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_restart_restore.py:246:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_restart_restore.py:247:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_restart_restore.py:251:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_restart_restore.py:257:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+   },
+   {
+    "src": "tests/test_restart_restore.py:384:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_restart_restore.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_restart_restore.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_restart_restore.py:12:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_restart_restore.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_restart_restore.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_restart_restore.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_restart_restore.py:16:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_restart_restore.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_restart_restore.py:21:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_restart_restore.py:28:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_restart_restore.py:45:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_restart_restore.py:59:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_restart_restore.py:64:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_connected` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:76:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_restart_restore.py:82:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `connect` inferred as `FakeVC`"
+   },
+   {
+    "src": "tests/test_restart_restore.py:89:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_restart_restore.py:115:19",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_restart_restore.py:133:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_restart_restore.py:134:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_restart_restore.py:139:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_restart_restore.py:141:25",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_restart_restore.py:160:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+   },
+   {
+    "src": "tests/test_restart_restore.py:164:29",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+   },
+   {
+    "src": "tests/test_restart_restore.py:22:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_restart_restore.py:23:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_restart_restore.py:25:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_restart_restore.py:26:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

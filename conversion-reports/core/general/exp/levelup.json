@@ -1,480 +1,484 @@
 {
- "source": "core/general/exp/levelup.py",
- "from": "python",
- "to": "rust",
- "total": 936,
- "full": 851,
- "partial": 31,
- "unsupported": [
-  {
-   "src": "core/general/exp/levelup.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `exp` has unresolved symbol(s): _REPO_ROOT"
-  },
-  {
-   "src": "core/general/exp/levelup.py:11:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_levelup_settings` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/exp/levelup.py:111:16",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:139:12",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:151:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_levelup_font` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/general/exp/levelup.py:166:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_levelup_display_font` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/general/exp/levelup.py:178:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): xy, font"
-  },
-  {
-   "src": "core/general/exp/levelup.py:265:10",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL Image.new is unsupported (size shape not proven)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:268:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:281:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:286:21",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:286:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
-  },
-  {
-   "src": "core/general/exp/levelup.py:286:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resize` has no rule"
-  },
-  {
-   "src": "core/general/exp/levelup.py:292:13",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:293:8",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:294:8",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:296:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:297:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL Image.paste is unsupported (source type not proven)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:308:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (bot_avatar) escape into enclosing scope"
-  },
-  {
-   "src": "core/general/exp/levelup.py:321:12",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:323:12",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:324:12",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL Image.paste is unsupported (source type not proven)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:340:31",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:347:15",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:367:14",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:368:14",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:383:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `centered_baseline` has unannotated parameter(s): text, font"
-  },
-  {
-   "src": "core/general/exp/levelup.py:395:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:402:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:403:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:405:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:412:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:423:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:432:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:451:16",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:451:59",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:456:8",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:457:8",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:460:8",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:463:12",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:469:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:476:32",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:480:8",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:482:10",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:484:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:484:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
-  },
-  {
-   "src": "core/general/exp/levelup.py:496:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_levelup_user` has unannotated parameter(s): guild"
-  },
-  {
-   "src": "core/general/exp/levelup.py:512:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_levelup_can_post` has unannotated parameter(s): channel, me"
-  },
-  {
-   "src": "core/general/exp/levelup.py:527:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:527:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/general/exp/levelup.py:527:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read` has no rule"
-  },
-  {
-   "src": "core/general/exp/levelup.py:533:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_levelup_image` has unannotated parameter(s): user"
-  },
-  {
-   "src": "core/general/exp/levelup.py:573:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_notify_levelup` has unannotated parameter(s): guild, user, fallback_channel"
-  },
-  {
-   "src": "core/general/exp/levelup.py:631:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_notify_level_rewards` has unannotated parameter(s): guild, member"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/general/exp/levelup.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/general/exp/levelup.py:94:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/general/exp/levelup.py:95:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/general/exp/levelup.py:103:4",
-   "node": "Import",
-   "rule": "py-pil",
-   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:106:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/exp/levelup.py:107:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/exp/levelup.py:113:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/general/exp/levelup.py:132:4",
-   "node": "Import",
-   "rule": "py-pil",
-   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:135:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/exp/levelup.py:141:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/general/exp/levelup.py:203:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/exp/levelup.py:248:4",
-   "node": "Import",
-   "rule": "py-pil",
-   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:258:9",
-   "node": "TupleLit",
-   "rule": "py-tuple",
-   "reason": "starred tuple display lowered to Vec"
-  },
-  {
-   "src": "core/general/exp/levelup.py:259:10",
-   "node": "TupleLit",
-   "rule": "py-tuple",
-   "reason": "starred tuple display lowered to Vec"
-  },
-  {
-   "src": "core/general/exp/levelup.py:260:11",
-   "node": "TupleLit",
-   "rule": "py-tuple",
-   "reason": "starred tuple display lowered to Vec"
-  },
-  {
-   "src": "core/general/exp/levelup.py:261:11",
-   "node": "TupleLit",
-   "rule": "py-tuple",
-   "reason": "starred tuple display lowered to Vec"
-  },
-  {
-   "src": "core/general/exp/levelup.py:262:13",
-   "node": "TupleLit",
-   "rule": "py-tuple",
-   "reason": "starred tuple display lowered to Vec"
-  },
-  {
-   "src": "core/general/exp/levelup.py:263:11",
-   "node": "TupleLit",
-   "rule": "py-tuple",
-   "reason": "starred tuple display lowered to Vec"
-  },
-  {
-   "src": "core/general/exp/levelup.py:288:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/general/exp/levelup.py:459:16",
-   "node": "Call",
-   "rule": "py-builtin-tuple",
-   "reason": "tuple() lowered to Vec"
-  },
-  {
-   "src": "core/general/exp/levelup.py:459:26",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:459:41",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:529:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/general/exp/levelup.py",
+ "dotted": "core.general.exp.levelup",
+ "coverage": {
+  "source": "core/general/exp/levelup.py",
+  "from": "python",
+  "to": "rust",
+  "total": 936,
+  "full": 851,
+  "partial": 31,
+  "unsupported": [
+   {
+    "src": "core/general/exp/levelup.py:6:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `exp` has unresolved symbol(s): _REPO_ROOT"
+   },
+   {
+    "src": "core/general/exp/levelup.py:11:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `get_levelup_settings` has unannotated parameter(s): store"
+   },
+   {
+    "src": "core/general/exp/levelup.py:111:16",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:139:12",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:151:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_levelup_font` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/general/exp/levelup.py:166:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_levelup_display_font` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/general/exp/levelup.py:178:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): xy, font"
+   },
+   {
+    "src": "core/general/exp/levelup.py:265:10",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.new is unsupported (size shape not proven)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:268:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:281:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:286:21",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:286:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `convert` has no rule"
+   },
+   {
+    "src": "core/general/exp/levelup.py:286:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `resize` has no rule"
+   },
+   {
+    "src": "core/general/exp/levelup.py:292:13",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:293:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:294:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:296:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:297:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.paste is unsupported (source type not proven)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:308:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (bot_avatar) escape into enclosing scope"
+   },
+   {
+    "src": "core/general/exp/levelup.py:321:12",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:323:12",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:324:12",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.paste is unsupported (source type not proven)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:340:31",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:347:15",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:367:14",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:368:14",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:383:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `centered_baseline` has unannotated parameter(s): text, font"
+   },
+   {
+    "src": "core/general/exp/levelup.py:395:13",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:402:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:403:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `centered_baseline` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:405:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:412:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:423:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:432:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:451:16",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:451:59",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:456:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:457:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:460:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:463:12",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:469:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:476:32",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:480:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:482:10",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:484:4",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/exp/levelup.py:484:4",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `save` has no rule"
+   },
+   {
+    "src": "core/general/exp/levelup.py:496:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_levelup_user` has unannotated parameter(s): guild"
+   },
+   {
+    "src": "core/general/exp/levelup.py:512:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_levelup_can_post` has unannotated parameter(s): channel, me"
+   },
+   {
+    "src": "core/general/exp/levelup.py:527:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/exp/levelup.py:527:25",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `replace` has no rule"
+   },
+   {
+    "src": "core/general/exp/levelup.py:527:25",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `read` has no rule"
+   },
+   {
+    "src": "core/general/exp/levelup.py:533:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `render_levelup_image` has unannotated parameter(s): user"
+   },
+   {
+    "src": "core/general/exp/levelup.py:573:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_notify_levelup` has unannotated parameter(s): guild, user, fallback_channel"
+   },
+   {
+    "src": "core/general/exp/levelup.py:631:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_notify_level_rewards` has unannotated parameter(s): guild, member"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/exp/levelup.py:5:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   },
+   {
+    "src": "core/general/exp/levelup.py:94:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/general/exp/levelup.py:95:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/general/exp/levelup.py:103:4",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:106:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/exp/levelup.py:107:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/exp/levelup.py:113:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/general/exp/levelup.py:132:4",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:135:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/exp/levelup.py:141:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/general/exp/levelup.py:203:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/exp/levelup.py:248:4",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:258:9",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/general/exp/levelup.py:259:10",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/general/exp/levelup.py:260:11",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/general/exp/levelup.py:261:11",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/general/exp/levelup.py:262:13",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/general/exp/levelup.py:263:11",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/general/exp/levelup.py:288:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/general/exp/levelup.py:459:16",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/general/exp/levelup.py:459:26",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:459:41",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/general/exp/levelup.py:529:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

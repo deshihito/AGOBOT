@@ -1,90 +1,94 @@
 {
- "source": "core/general/shortcut_settings.py",
- "from": "python",
- "to": "rust",
- "total": 104,
- "full": 91,
- "partial": 7,
- "unsupported": [
-  {
-   "src": "core/general/shortcut_settings.py:15:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_all` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:21:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `for_user` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `add` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:86:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `update` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:113:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `remove` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:122:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `matching` has unannotated parameter(s): store"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/general/shortcut_settings.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `copy` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:12:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_TRIGGER_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:12:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:36:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "core/general/shortcut_settings.py:39:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/general/shortcut_settings.py",
+ "dotted": "core.general.shortcut_settings",
+ "coverage": {
+  "source": "core/general/shortcut_settings.py",
+  "from": "python",
+  "to": "rust",
+  "total": 104,
+  "full": 91,
+  "partial": 7,
+  "unsupported": [
+   {
+    "src": "core/general/shortcut_settings.py:15:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_all` has unannotated parameter(s): store"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:21:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `for_user` has unannotated parameter(s): store"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:67:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `add` has unannotated parameter(s): store"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:86:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `update` has unannotated parameter(s): store"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:113:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `remove` has unannotated parameter(s): store"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:122:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `matching` has unannotated parameter(s): store"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/shortcut_settings.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `copy` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:12:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_TRIGGER_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:12:14",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:36:8",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict mutation on a Value receiver is not aliased"
+   },
+   {
+    "src": "core/general/shortcut_settings.py:39:8",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict mutation on a Value receiver is not aliased"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }
