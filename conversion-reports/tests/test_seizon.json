@@ -2,9 +2,9 @@
  "source": "tests/test_seizon.py",
  "from": "python",
  "to": "rust",
- "total": 1499,
+ "total": 1500,
  "full": 1360,
- "partial": 57,
+ "partial": 59,
  "unsupported": [
   {
    "src": "tests/test_seizon.py:13:0",
@@ -104,12 +104,6 @@
   },
   {
    "src": "tests/test_seizon.py:217:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_seizon.py:231:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -498,5 +492,344 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_seizon.py:7:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_seizon.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_seizon.py:15:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_seizon.py:49:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_seizon.py:70:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: users: Value"
+  },
+  {
+   "src": "tests/test_seizon.py:70:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `FujoSurvival`"
+  },
+  {
+   "src": "tests/test_seizon.py:71:10",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
+   "src": "tests/test_seizon.py:72:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:76:20",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_seizon.py:80:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_record` inferred from same-module call sites/defaults: signal: String"
+  },
+  {
+   "src": "tests/test_seizon.py:80:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_record` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_seizon.py:95:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:99:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:99:68",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:103:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:103:70",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:107:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:112:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_run` inferred from same-module call sites/defaults: user_row: Value"
+  },
+  {
+   "src": "tests/test_seizon.py:112:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_run` inferred as `(Value, Vec<String>)`"
+  },
+  {
+   "src": "tests/test_seizon.py:122:14",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_seizon.py:177:30",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_seizon.py:214:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_seizon.py:216:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_seizon.py:221:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:222:54",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:228:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:229:54",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:292:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_run_hindo` inferred from same-module call sites/defaults: records: Vec<Value>"
+  },
+  {
+   "src": "tests/test_seizon.py:292:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_run_hindo` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_seizon.py:302:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:304:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:306:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:311:14",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_seizon.py:317:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_seizon.py:334:14",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_seizon.py:357:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:359:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:368:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:385:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_rec` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_seizon.py:411:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:412:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:424:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_seizon.py:434:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:435:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:440:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:441:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:448:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_seizon.py:467:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:468:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:470:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:481:14",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_seizon.py:483:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_seizon.py:494:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:495:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_seizon.py:497:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

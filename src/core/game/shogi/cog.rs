@@ -8637,9 +8637,38 @@ pub fn serialize_shogi_game(game: crate::core::game::shogi::shogi_engine::ShogiG
                 .iter()
                 .map(|piece| {
                     if (*piece).as_ref().is_some_and(|__x| true) {
-                        vec![(*piece).r#type.name, (*piece).color.name, (*piece).promoted]
+                        Some(vec![
+                            serde_json::to_value(
+                                &((*piece)
+                                    .as_ref()
+                                    .expect("NoneType has no attribute")
+                                    .r#type
+                                    .clone()
+                                    .name()),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((*piece)
+                                    .as_ref()
+                                    .expect("NoneType has no attribute")
+                                    .color
+                                    .clone()
+                                    .name()),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((*piece)
+                                    .as_ref()
+                                    .expect("NoneType has no attribute")
+                                    .promoted),
+                            )
+                            .unwrap(),
+                        ])
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            None
+                        }
                     }
                 })
                 .collect::<Vec<_>>()
@@ -8755,7 +8784,14 @@ pub fn deserialize_shogi_game(data: &Value) -> crate::core::game::shogi::shogi_e
                 new_row.push(());
                 continue;
             }
-            let (mut type_name, mut color_name, mut promoted) = cell;
+            let (mut type_name, mut color_name, mut promoted) = {
+                let __seq = &(cell);
+                (
+                    __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                    __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+                    __seq.get(2).cloned().unwrap_or(serde_json::Value::Null),
+                )
+            };
             new_row.push(Piece::new(
                 PieceType[type_name],
                 Color[color_name],

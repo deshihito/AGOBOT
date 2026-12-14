@@ -228,5 +228,164 @@
    "rule": null,
    "reason": "unknown function `_rank_line` (no rule; not defined in this module)"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:19:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `T0` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:28:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:33:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:43:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:71:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:79:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:229:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_cog` inferred from same-module call sites/defaults: db: FakeDb"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:229:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `BumpRta`"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:230:10",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:232:29",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:240:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `seed_pending` inferred from same-module call sites/defaults: db: FakeDb, bump_at: __XlateDatetime, message_id: String, user_id: String"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:247:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:248:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:249:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:249:55",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:257:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `record` inferred from same-module call sites/defaults: cog: BumpRta, db: FakeDb, start: __XlateDatetime, seconds: i64, message_id: String"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:310:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:339:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:376:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:412:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:467:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:493:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:499:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

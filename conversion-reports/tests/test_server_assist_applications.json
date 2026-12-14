@@ -222,5 +222,500 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_server_assist_applications.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:7:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:25:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:32:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:42:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:54:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:57:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:62:24",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:73:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:90:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:104:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:104:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:109:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:113:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:114:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:129:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:129:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:130:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:133:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:135:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:136:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:151:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:152:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:154:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:165:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:167:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:168:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:180:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:180:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:213:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:213:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:214:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:216:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:218:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:219:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:240:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:240:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:241:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:243:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:245:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:246:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:262:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:262:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:268:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:269:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:271:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:272:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:288:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:288:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:293:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:295:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:296:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:298:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:300:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:301:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:317:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:317:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:322:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:324:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:325:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:336:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:336:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:338:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:341:23",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:342:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:345:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:346:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:355:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:355:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:13:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:14:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

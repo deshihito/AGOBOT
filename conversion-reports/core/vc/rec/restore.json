@@ -138,5 +138,140 @@
    "rule": null,
    "reason": "method `send` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/vc/rec/restore.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:17:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/rec/restore.py:26:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/vc/rec/restore.py:31:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/rec/restore.py:53:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/rec/restore.py:57:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:71:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:74:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:81:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:84:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:103:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:131:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/rec/restore.py:132:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

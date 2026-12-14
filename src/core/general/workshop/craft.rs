@@ -3548,13 +3548,21 @@ pub fn roll_outcome(recipe: &Value, rng: __XlateRandom, rare_boost: f64) -> (Str
             return (item_id, count);
         }
     }
-    let (mut item_id, mut count, mut _w, mut _r) = ((recipe)
-        .get("outcomes")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
-        .clone())
-    .get((-1) as usize)
-    .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-    .clone();
+    let (mut item_id, mut count, mut _w, mut _r) = {
+        let __seq = &(((recipe)
+            .get("outcomes")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+            .clone())
+        .get((-1) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone());
+        (
+            __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+            __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            __seq.get(2).cloned().unwrap_or(serde_json::Value::Null),
+            __seq.get(3).cloned().unwrap_or(serde_json::Value::Null),
+        )
+    };
     (__str_of(&(item_id)), (count).as_i64().unwrap())
 }
 

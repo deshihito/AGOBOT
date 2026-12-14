@@ -114,5 +114,74 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_jinrou_roles_export.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:7:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:25:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:36:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:37:39",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:38:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_roles_export.py:8:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

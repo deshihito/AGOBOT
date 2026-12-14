@@ -246,5 +246,314 @@
    "rule": null,
    "reason": "method `run` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "activity_media_worker.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SECRET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CACHE_TTL_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `VIDEO_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:36:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ASSET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:37:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:39:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_state_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "activity_media_worker.py:40:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "activity_media_worker.py:40:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "activity_media_worker.py:41:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "activity_media_worker.py:41:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "activity_media_worker.py:42:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "activity_media_worker.py:42:26",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "activity_media_worker.py:43:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "activity_media_worker.py:43:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "activity_media_worker.py:44:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "activity_media_worker.py:44:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "activity_media_worker.py:45:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "activity_media_worker.py:45:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "activity_media_worker.py:59:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "activity_media_worker.py:83:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:83:56",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "activity_media_worker.py:93:11",
+   "node": "Call",
+   "rule": "py-stdlib-hmac",
+   "reason": "compare_digest modelled as equality (timing differs)"
+  },
+  {
+   "src": "activity_media_worker.py:97:33",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "activity_media_worker.py:97:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "activity_media_worker.py:149:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "activity_media_worker.py:153:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "activity_media_worker.py:171:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "activity_media_worker.py:181:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "activity_media_worker.py:216:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "activity_media_worker.py:217:27",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
+  },
+  {
+   "src": "activity_media_worker.py:217:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "activity_media_worker.py:266:42",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "activity_media_worker.py:266:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "activity_media_worker.py:276:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
+  },
+  {
+   "src": "activity_media_worker.py:276:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -5527,7 +5527,16 @@ impl WordleGame {
         let mut mode = if self.mode.as_str() == "shared" {
             "みんなで".to_string()
         } else {
-            format!("ひとりで（{}）", self.host.display_name)
+            format!(
+                "ひとりで（{}）",
+                __str_of(
+                    &(self.host)
+                        .as_ref()
+                        .and_then(|__v| __v.get("display_name"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                )
+            )
         };
         if self.daily {
             mode.push_str(&format!("・デイリー（{}）", self.date_key));
@@ -5902,7 +5911,13 @@ impl Wordle {
                 __str_of(&((g.date_key).unwrap())),
                 attempts,
                 g.winner.is_some(),
-                g.winner.is_some() && user.id == g.winner.id,
+                g.winner.is_some()
+                    && user.id
+                        == (g.winner)
+                            .as_ref()
+                            .and_then(|__v| __v.get("id"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null),
             );
         }
         let mut rows = crate::core::game::hub::game_records::shared()

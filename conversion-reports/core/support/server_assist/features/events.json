@@ -222,5 +222,230 @@
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/support/server_assist/features/events.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:12:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:36:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:37:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:38:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:38:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:39:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:39:45",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:40:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:40:43",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:41:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:41:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:87:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:88:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SCHEDULED_DEFAULT_DURATION` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:89:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_FULL_DATE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:89:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:90:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SHORT_DATE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:90:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:91:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_JP_DATE_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:91:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:101:17",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:126:28",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:150:48",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:162:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:169:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:337:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_handle_rsvp` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:374:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_rsvp` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:378:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_close` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:414:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_refresh` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

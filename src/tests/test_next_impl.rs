@@ -8831,7 +8831,13 @@ impl _StubRng {
     pub fn randint<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
-    // UNIMPLEMENTED: return type of `random` cannot be determined uniquely from its return statements (tests/test_next_impl.py:65:4)
+    pub fn random(&mut self) -> Value {
+        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) {
+            self._floats.pop(0)
+        } else {
+            serde_json::to_value(&(0.99)).unwrap()
+        }
+    }
     pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")
     }
@@ -9126,10 +9132,18 @@ impl CoinDistributionTest {
             self.__base.long_message,
             None,
         );
-        let (mut low, mut high) = (suggestions)
-            .get("clan_create_cost_range")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clan_create_cost_range")))
-            .clone();
+        let (mut low, mut high) = {
+            let __seq = &((suggestions)
+                .get("clan_create_cost_range")
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("'{}'", "clan_create_cost_range"))
+                })
+                .clone());
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         __xlate_assert_eq(
             __xlate_py_from_json(&(low)),
             __xlate_py_builtin(
@@ -9517,19 +9531,42 @@ impl TreasuryOutletTest {
             false,
         );
         let mut cog = _circulation_cog(tmp, wallet, (), HashMap::new());
-        cog.economy_store.add_loss(2000000);
-        cog.economy_store.maybe_weekly_release(__data_T0());
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(2000000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .maybe_weekly_release(Some(__data_T0()));
         __xlate_block_on(cog.settle_lottery(Some(
             ((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
         )));
-        let mut current = cog
-            .lottery_store
-            .current_round(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut current = (cog.lottery_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .current_round(Some(
+                ((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
+            ));
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(current)),
+                __XlatePyVal::Str(("boost").to_string()),
+            ),
+            __XlatePyVal::Int((50000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.economy_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .treasury_balance()) as i128,
+            ),
+            __XlatePyVal::Int((550000) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_14.exit();
     }
@@ -10383,7 +10420,10 @@ impl PartyBonusTest {
             serde_json::to_value(&(vec![serde_json::to_value(&(0.1)).unwrap()])).unwrap(),
             serde_json::Value::Null,
         );
-        cog.economy_store.add_loss(100000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("編成ボーナスで追加でもう1回掘れた").to_string()),
@@ -10407,8 +10447,20 @@ impl PartyBonusTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.economy_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .pool_balance()) as i128,
+            ),
+            __xlate_py_binop(
+                "-",
+                __XlatePyVal::Int((70000) as i128),
+                __XlatePyVal::Int((500) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
         __td_56.exit();
     }
@@ -10444,7 +10496,10 @@ impl PartyBonusTest {
                 ),
             )]),
         );
-        cog.economy_store.add_loss(100000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_not_in(
             __XlatePyVal::Str(("編成ボーナス").to_string()),
@@ -11991,7 +12046,10 @@ impl NewItemsTest {
                 ("prison_store".to_string(), prison_store),
             ]),
         );
-        cog.economy_store.add_loss(100000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕").to_string()),

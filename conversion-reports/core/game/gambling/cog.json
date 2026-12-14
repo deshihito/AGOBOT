@@ -2,9 +2,9 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 866,
- "full": 811,
- "partial": 16,
+ "total": 881,
+ "full": 840,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/gambling/cog.py:43:0",
@@ -91,18 +91,6 @@
    "reason": "method `edit` has no rule"
   },
   {
-   "src": "core/game/gambling/cog.py:237:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `user_state` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:238:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `session` has no rule"
-  },
-  {
    "src": "core/game/gambling/cog.py:274:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -115,30 +103,6 @@
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:397:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (available) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/gambling/cog.py:406:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `session` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:411:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/gambling/cog.py:424:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `user_state` has no rule"
-  },
-  {
    "src": "core/game/gambling/cog.py:435:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -149,18 +113,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/cog.py:530:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `session` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:544:40",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:553:0",
@@ -181,48 +133,6 @@
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/gambling/cog.py:796:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `duel_of` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:799:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open_duels` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:804:20",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/gambling/cog.py:811:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/gambling/cog.py:817:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:818:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/gambling/cog.py:821:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `map` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/gambling/cog.py:831:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -240,5 +150,114 @@
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/gambling/cog.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/cog.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/cog.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/cog.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/cog.py:36:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/gambling/cog.py:37:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/gambling/cog.py:58:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/gambling/cog.py:85:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `GAMBLING_RULES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/gambling/cog.py:148:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:149:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:153:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:154:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:197:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/gambling/cog.py:218:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/cog.py:255:31",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/gambling/cog.py:802:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/cog.py:814:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

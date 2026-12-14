@@ -150,5 +150,128 @@
    "rule": "py-discord-cog",
    "reason": "discord transport method .close() is unsupported"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_judge_cog_collision.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:33:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:34:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:37:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_install_needle_stub` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:62:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_load_both` inferred from same-module call sites/defaults: order: Vec<String>"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:62:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_load_both` inferred as `__XlateBot`"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:70:14",
+   "node": "Call",
+   "rule": "py-discord-cog",
+   "reason": "discord.Intents not modelled (transport); registration container only"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:72:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:95:24",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:96:26",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:100:33",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:115:38",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:117:20",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:21:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:22:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:25:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:31:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

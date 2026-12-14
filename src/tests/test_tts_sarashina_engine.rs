@@ -8976,12 +8976,25 @@ impl ApplyConfigTests {
     }
     pub async fn test_apply_sarashina_engine(&mut self) {
         let mut text = (self.cog._apply_config(7, (), (), ())).await;
-        let mut cfg = self.cog.settings[(7) as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut cfg = ((self.cog)
+            .as_ref()
+            .and_then(|__v| __v.get("settings"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((7) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+        __xlate_assert_eq(
+            __xlate_py_attr(__xlate_py_from_json(&(cfg)), "engine"),
+            __XlatePyVal::Str(("sarashina").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(__xlate_py_from_json(&(cfg)), "sarashina_voice"),
+            __XlatePyVal::Str(("haruka").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -9202,12 +9215,12 @@ impl SynthesizeDispatchTests {
         let mut paths = (self.cog._synthesize_all(text, cfg)).await;
         __xlate_assert_eq(
             __xlate_py_attr(
-                __xlate_py_attr(
-                    match &(self.cog) {
-                        Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "_synthesize",
+                __xlate_py_from_json(
+                    &((self.cog)
+                        .as_ref()
+                        .and_then(|__v| __v.get("_synthesize"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "await_count",
             ),
@@ -9218,7 +9231,15 @@ impl SynthesizeDispatchTests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        for call in self.cog._synthesize.await_args_list {
+        for call in (self.cog)
+            .as_ref()
+            .and_then(|__v| __v.get("_synthesize"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .get("await_args_list")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+        {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
@@ -9272,7 +9293,7 @@ impl ModalTests {
         let mut modal = TTSSettingsModal(cog, 7);
         __xlate_assert_eq(
             match &(modal.engine.clone().get_default()) {
-                Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
+                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("sarashina").to_string()),
@@ -9281,7 +9302,7 @@ impl ModalTests {
         );
         __xlate_assert_eq(
             match &(modal.sarashina_voice.clone().get_default()) {
-                Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("haruka").to_string()),
@@ -9290,7 +9311,7 @@ impl ModalTests {
         );
         __xlate_assert_eq(
             match &(modal.speaker.clone().get_default()) {
-                Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("3").to_string()),

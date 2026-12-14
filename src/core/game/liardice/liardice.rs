@@ -2119,7 +2119,7 @@ impl LiarDiceGame {
         {
             return { None };
         }
-        let (mut count, mut face) = self.bid;
+        let (mut count, mut face) = (self.bid).expect("cannot unpack NoneType");
         let mut actual = count_matching(self.all_dice(), face);
         let mut bid_true = actual >= count;
         let mut loser = if bid_true { Some(user_id) } else { self.bidder };

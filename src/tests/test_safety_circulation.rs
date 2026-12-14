@@ -12,6 +12,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -7510,7 +7520,13 @@ impl _StubRng {
     pub fn randint<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
-    // UNIMPLEMENTED: return type of `random` cannot be determined uniquely from its return statements (tests/test_safety_circulation.py:52:4)
+    pub fn random(&mut self) -> Value {
+        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) {
+            self._floats.pop(0)
+        } else {
+            serde_json::to_value(&(0.99)).unwrap()
+        }
+    }
     pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")
     }
@@ -7806,8 +7822,19 @@ impl StealConcurrentCogTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_7.exit();
     }
@@ -7837,11 +7864,30 @@ impl StealConcurrentCogTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float(
+                ((cog.steal_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .target_cooldown_remaining("2".to_string(), Some(__data_T0()))),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_8.exit();
     }
@@ -8173,9 +8219,18 @@ impl PrisonMinerTimingTest {
                 ),
             )]),
         );
-        cog.mining_store.start_session("1");
-        cog.mining_store.dig("1", 10000);
-        cog.economy_store.add_loss(100000);
+        (cog.mining_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .start_session("1".to_string(), Some(__data_T0()), false);
+        (cog.mining_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .dig("1".to_string(), 10000, Some(__data_T0()), false);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("クールタイム中").to_string()),
@@ -8231,7 +8286,10 @@ impl PrisonMinerTimingTest {
                 ),
             )]),
         );
-        cog.economy_store.add_loss(100000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("採掘しました").to_string()),
@@ -8674,7 +8732,10 @@ impl FlushBeforeWalletTest {
             (),
             (),
         );
-        cog.economy_store.add_loss(10000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(10000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("採掘しました").to_string()),
@@ -8985,8 +9046,19 @@ impl BatonConsumptionOrderTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_29.exit();
     }

@@ -4877,7 +4877,13 @@ impl PlaceView {
         };
         let mut options = vec![];
         for idx in game.available_cards() {
-            let (mut _owner, mut words) = game.pool[(idx) as usize];
+            let (mut _owner, mut words) = {
+                let __seq = &(game.pool[(idx) as usize]);
+                (
+                    __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                    __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+                )
+            };
             options.push(__XlateSelectOption::new(
                 __xlate_slice_str(&words.join("、"), None, Some(100 as i64), None),
                 format!("{}", idx),

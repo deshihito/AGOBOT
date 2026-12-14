@@ -6170,12 +6170,12 @@ impl OthelloRecordTest {
         (crate::core::game::othello::cog::record_result(g)).await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![__XlatePyVal::Tuple(vec![
@@ -6201,12 +6201,12 @@ impl OthelloRecordTest {
         (crate::core::game::othello::cog::record_result(g)).await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![
@@ -6246,12 +6246,12 @@ impl OthelloRecordTest {
         (crate::core::game::othello::cog::record_result(g)).await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![
@@ -6382,12 +6382,12 @@ impl ShogiRecordTest {
         (crate::core::game::shogi::cog::record_win(s, user(7))).await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![__XlatePyVal::Tuple(vec![
@@ -6411,12 +6411,12 @@ impl ShogiRecordTest {
         (crate::core::game::shogi::cog::record_win(s, user(7))).await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![
@@ -6447,12 +6447,12 @@ impl ShogiRecordTest {
         .await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![
@@ -6598,12 +6598,12 @@ impl ChessRecordTest {
         (crate::core::game::chess::cog::record_win(g, "black".to_string())).await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![__XlatePyVal::Tuple(vec![
@@ -6628,12 +6628,12 @@ impl ChessRecordTest {
         (crate::core::game::chess::cog::record_win(g, "white".to_string())).await;
         __xlate_assert_eq(
             __xlate_py_method(
-                __xlate_py_attr(
-                    match &(self.ranking) {
-                        Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "memory",
+                __xlate_py_from_json(
+                    &((self.ranking)
+                        .as_ref()
+                        .and_then(|__v| __v.get("memory"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 "get",
                 vec![

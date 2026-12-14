@@ -78,5 +78,74 @@
    "rule": "py-stdlib-unittest",
    "reason": "method `_fake_record` has unannotated parameter `guild_id`"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_doubt_buttons.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:4:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:17:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:20:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `ctx` inferred from same-module call sites/defaults: author: FakeMember"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:20:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `ctx` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:21:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:24:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `new_game` inferred from same-module call sites/defaults: hands: Vec<Vec<String>>"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:24:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `new_game` inferred as `DoubtEngine`"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:25:33",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:26:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

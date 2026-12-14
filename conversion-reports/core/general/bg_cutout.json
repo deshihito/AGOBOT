@@ -126,5 +126,151 @@
    "rule": null,
    "reason": "method `delete` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/general/bg_cutout.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:25:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/bg_cutout.py:27:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/bg_cutout.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BG_CUTOUT_TTL_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/bg_cutout.py:34:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BG_CUTOUT_RESULT_TTL_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/bg_cutout.py:46:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/bg_cutout.py:79:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:94:11",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "core/general/bg_cutout.py:153:42",
+   "node": "Call",
+   "rule": "py-stdlib-hmac",
+   "reason": "compare_digest modelled as equality (timing differs)"
+  },
+  {
+   "src": "core/general/bg_cutout.py:180:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_result_record_ok` inferred from same-module call sites/defaults: record: Value"
+  },
+  {
+   "src": "core/general/bg_cutout.py:196:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:203:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `bgcut_result_post_plan` inferred as `(Vec<(String, Value)>, Vec<String>)`"
+  },
+  {
+   "src": "core/general/bg_cutout.py:211:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:341:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/bg_cutout.py:366:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:370:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/bg_cutout.py:372:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:374:23",
+   "node": "Call",
+   "rule": "py-stdlib-base64",
+   "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "core/general/bg_cutout.py:376:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/bg_cutout.py:392:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

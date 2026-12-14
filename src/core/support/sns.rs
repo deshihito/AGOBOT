@@ -4699,7 +4699,10 @@ pub fn parse_github_repo(raw: String) -> String {
                 ),
             );
         }
-        let (mut owner, mut repo) = parts;
+        let (mut owner, mut repo) = {
+            let __seq = &(parts);
+            (__seq[0].clone(), __seq[1].clone())
+        };
     }
     let mut repo = repo.removesuffix(".git");
     if !((__data__GH_OWNER_RE().fullmatch(&owner))

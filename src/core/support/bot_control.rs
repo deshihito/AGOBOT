@@ -1774,19 +1774,27 @@ pub fn plan(
                 __data__counter()
             }
         });
-        let mut retry = counter.check_and_record(
-            guild_id,
-            bot_id,
-            "bot_control",
-            (rule)
-                .get("count")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
-                .clone(),
-            (rule)
-                .get("window_seconds")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
-                .clone(),
-        );
+        let mut retry = (counter)
+            .as_mut()
+            .expect("NoneType has no attribute")
+            .check_and_record(
+                guild_id,
+                bot_id,
+                "bot_control".to_string(),
+                ((rule)
+                    .get("count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
+                    .clone())
+                .as_i64()
+                .unwrap(),
+                ((rule)
+                    .get("window_seconds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
+                    .clone())
+                .as_i64()
+                .unwrap(),
+                now,
+            );
         if retry.is_some() {
             return Some("rate".to_string());
         }

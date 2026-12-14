@@ -2912,7 +2912,7 @@ pub fn status_text(game: crate::core::game::liardice::liardice::LiarDiceGame) ->
         lines.push(format!("<@{}>: {}", uid, mark));
     }
     if game.bid.is_some() {
-        let (mut count, mut face) = game.bid;
+        let (mut count, mut face) = (game.bid).expect("cannot unpack NoneType");
         lines.push(format!(
             "\n現在の宣言: <@{}> が「{}の目が{}個」",
             game.bidder, face, count

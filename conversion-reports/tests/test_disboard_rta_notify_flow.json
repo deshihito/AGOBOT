@@ -2,9 +2,9 @@
  "source": "tests/test_disboard_rta_notify_flow.py",
  "from": "python",
  "to": "rust",
- "total": 933,
- "full": 816,
- "partial": 60,
+ "total": 1032,
+ "full": 909,
+ "partial": 73,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_notify_flow.py:21:0",
@@ -73,24 +73,6 @@
    "reason": "method `limit` has unannotated parameter `n`"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:167:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_rows` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:170:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_match` has unannotated parameter `row`"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:188:41",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_disboard_rta_notify_flow.py:190:24",
    "node": "Call",
    "rule": null,
@@ -121,34 +103,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:195:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:197:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_disboard_rta_notify_flow.py:199:24",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:204:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:207:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:217:4",
@@ -348,5 +306,398 @@
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:18:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:20:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:40:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_snowflake` inferred from same-module call sites/defaults: dt: __XlateDatetime"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:40:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_snowflake` inferred as `i64`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:41:17",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive timestamp modelled in UTC"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:44:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_embed` inferred from same-module call sites/defaults: title: Option<String>, description: Option<String>, url: Option<String>, footer: Option<String>, fields: ((String, String))"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:44:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_embed` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:45:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:49:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:50:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:51:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:51:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:108:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:120:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakeTable`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:141:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `FakeTable`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:161:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `order` inferred as `FakeTable`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:167:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_rows` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:168:15",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:170:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_match` inferred from same-module call sites/defaults: row: Value"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:170:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_match` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:171:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:172:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "tuple/list distinction is lost in the Value model"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:173:44",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:175:17",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "tuple/list distinction is lost in the Value model"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:185:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:188:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:188:40",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:191:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:193:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:194:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:197:24",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:198:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:200:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:202:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:204:20",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:205:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:207:42",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:208:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:209:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:212:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:231:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:240:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `send` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:243:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:244:41",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:265:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_run_cycle` inferred from same-module call sites/defaults: kind: String"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:281:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:283:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:294:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:301:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:329:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_run_restore` inferred from same-module call sites/defaults: kind: String"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:332:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:332:37",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:356:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:358:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:385:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:385:37",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:415:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:416:19",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:429:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:441:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:441:37",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:453:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

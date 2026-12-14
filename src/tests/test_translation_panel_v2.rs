@@ -4401,7 +4401,7 @@ impl TranslationPanelV2Test {
         let mut send_flags =
             payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
         let mut interaction = make_interaction(42, 999);
-        self.target_select._values = vec!["en".to_string()];
+        self.target_select._values = serde_json::to_value(&(vec!["en".to_string()])).unwrap();
         (self.target_select.callback(interaction)).await;
         self.update_mock.assert_awaited_once_with(42);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
@@ -4443,7 +4443,7 @@ impl TranslationPanelV2Test {
         let mut send_flags =
             payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
         let mut interaction = make_interaction(42, 999);
-        self.source_select._values = vec!["ja".to_string()];
+        self.source_select._values = serde_json::to_value(&(vec!["ja".to_string()])).unwrap();
         (self.source_select.callback(interaction)).await;
         self.update_mock.assert_awaited_once_with(42);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);

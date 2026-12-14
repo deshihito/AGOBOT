@@ -6144,8 +6144,11 @@ impl SpatialControlViewEmojiTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((view.toggle_rot_mode.clone().get_emoji().name).to_string()),
+            __XlatePyVal::Str(("Pause").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rot_standard_has_text_label_without_emoji(&mut self) {

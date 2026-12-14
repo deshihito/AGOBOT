@@ -7905,14 +7905,25 @@ impl CogTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((cog.store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .list_clans())
+                .iter()
+                .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __td_35.exit();
     }
     pub fn test_create_duplicate_name_no_charge(&mut self) {
-        let __td_36 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_36.name();
+        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_38.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![
                 (("1").to_string(), serde_json::to_value(&(20000)).unwrap()),
@@ -7933,7 +7944,7 @@ impl CogTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
-                    Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
+                    Some(__pyv_41) => __xlate_py_from_json((__pyv_41)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("2").to_string()),
@@ -7942,7 +7953,7 @@ impl CogTest {
             self.__base.long_message,
             None,
         );
-        __td_36.exit();
+        __td_38.exit();
     }
 }
 
@@ -7986,8 +7997,8 @@ impl ContributionHookTest {
         __errs
     }
     pub fn test_award_points_via_shared_store(&mut self) {
-        let __td_40 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_40.name();
+        let __td_42 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_42.name();
         let mut store = crate::core::game::clan::clan::ClanStore::new(
             std::path::PathBuf::from(tmp).join("clans.json"),
             20,
@@ -8006,9 +8017,9 @@ impl ContributionHookTest {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_42: Option<()> = None;
-            let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_41 =
+            let mut __try_ret_44: Option<()> = None;
+            let mut __try_pend_45: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_43 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     crate::core::game::clan::clan::award_points(
                         "1".to_string(),
@@ -8022,15 +8033,15 @@ impl ContributionHookTest {
                     );
                     None
                 }));
-            match __try_res_41 {
+            match __try_res_43 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_42 = __r;
+                        __try_ret_44 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_43 = Some(__payload);
+                    __try_pend_45 = Some(__payload);
                 }
             }
             {
@@ -8039,10 +8050,10 @@ impl ContributionHookTest {
                     .lock()
                     .unwrap() = __v;
             }
-            if let Some(__p) = __try_pend_43 {
+            if let Some(__p) = __try_pend_45 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_42 {
+            if let Some(__v) = __try_ret_44 {
                 return;
             }
         }
@@ -8057,7 +8068,7 @@ impl ContributionHookTest {
                                 .clone()),
                         )))
                         .iter()
-                        .map(|__pyv_47| __xlate_py_from_json((__pyv_47)))
+                        .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
                         .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -8068,7 +8079,7 @@ impl ContributionHookTest {
             self.__base.long_message,
             None,
         );
-        __td_40.exit();
+        __td_42.exit();
     }
 }
 

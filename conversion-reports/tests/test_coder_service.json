@@ -36,5 +36,20 @@
    "rule": "py-fn-def",
    "reason": "function `test_extract_result_reads_walkthrough_result_section` has unannotated parameter(s): tmp_path"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_coder_service.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

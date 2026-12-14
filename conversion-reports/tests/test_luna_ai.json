@@ -2,9 +2,9 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3982,
- "full": 3694,
- "partial": 166,
+ "total": 3983,
+ "full": 3697,
+ "partial": 168,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:103:15",
@@ -193,34 +193,10 @@
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "tests/test_luna_ai.py:619:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:623:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:624:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_luna_ai.py:626:24",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_luna_ai.py:630:43",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_luna_ai.py:629:12",
@@ -738,5 +714,926 @@
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_luna_ai.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_luna_ai.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_luna_ai.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_luna_ai.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_luna_ai.py:8:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_luna_ai.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_luna_ai.py:24:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_message` inferred from same-module call sites/defaults: content: String, name: String, bot: bool, webhook_id: Option<i64>, channel_id: i64, guild_id: i64"
+  },
+  {
+   "src": "tests/test_luna_ai.py:24:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_message` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:25:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:28:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:34:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:35:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:100:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `classify` inferred as `String`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:102:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_luna_ai.py:117:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_luna_ai.py:97:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_luna_ai.py:97:11",
+   "node": "Call",
+   "rule": "py-builtin-dict",
+   "reason": "dict(**kwargs) modelled as serde_json::Value object"
+  },
+  {
+   "src": "tests/test_luna_ai.py:196:18",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_luna_ai.py:200:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_luna_ai.py:205:16",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_luna_ai.py:224:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_luna_ai.py:228:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_luna_ai.py:246:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:247:28",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:247:59",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:254:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:255:28",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:256:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:262:28",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:279:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:309:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_luna_ai.py:319:19",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_luna_ai.py:347:16",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_luna_ai.py:349:28",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:355:16",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_luna_ai.py:361:31",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:362:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_luna_ai.py:411:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:418:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `send` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:420:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:423:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:431:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `create_webhook` inferred as `FakeWebhook`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:434:25",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:465:37",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:487:37",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:495:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:496:52",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:496:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_luna_ai.py:534:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:591:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:600:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakePostgrestQuery`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:609:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `FakePostgrestQuery`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:617:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:619:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:621:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:622:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_luna_ai.py:624:20",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:625:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:627:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:629:37",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:631:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:632:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:721:12",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:722:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:866:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:883:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:888:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:936:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_runtime` inferred from same-module call sites/defaults: channel: FakeLoadingChannel"
+  },
+  {
+   "src": "tests/test_luna_ai.py:936:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_runtime` inferred as `_Runtime`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:942:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:958:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:976:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_luna_ai.py:991:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1003:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1010:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1040:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1041:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1074:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1086:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1094:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aenter__` inferred as `FakeSarashinaResponse`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1097:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1101:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1104:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1105:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1110:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aenter__` inferred as `FakeSarashinaSession`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1113:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1137:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_env` inferred as `__XlateMockPatcher`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1143:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1144:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1173:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1179:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1180:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1181:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1182:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1189:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1190:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1191:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1203:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1204:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1205:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1206:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1207:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1215:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1219:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1284:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1332:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1340:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1373:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_env` inferred as `__XlateMockPatcher`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1379:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1380:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1383:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1455:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_fetch` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1509:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_fetch` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1529:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:14:15",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
+   "src": "tests/test_luna_ai.py:15:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1123:6",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -252,5 +252,367 @@
    "rule": "py-fn-def",
    "reason": "function `_showdown` has unannotated parameter(s): channel"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/poker/cog.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:35:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/poker/cog.py:36:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/poker/cog.py:45:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/poker/cog.py:49:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SHUFFLE_RNG` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/poker/cog.py:49:15",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "SystemRandom draws from /dev/urandom per call"
+  },
+  {
+   "src": "core/game/poker/cog.py:72:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `deck` inferred as `Vec<String>`"
+  },
+  {
+   "src": "core/game/poker/cog.py:73:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/poker/cog.py:76:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `card_value` inferred from same-module call sites/defaults: card: Value"
+  },
+  {
+   "src": "core/game/poker/cog.py:76:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `card_value` inferred as `i64`"
+  },
+  {
+   "src": "core/game/poker/cog.py:80:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `evaluate` inferred from same-module call sites/defaults: hand: Value"
+  },
+  {
+   "src": "core/game/poker/cog.py:80:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `evaluate` inferred as `(Value, String)`"
+  },
+  {
+   "src": "core/game/poker/cog.py:85:16",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:86:20",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:92:7",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/poker/cog.py:100:7",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/poker/cog.py:102:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/poker/cog.py:150:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/poker/cog.py:162:29",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/poker/cog.py:163:22",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:166:22",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:180:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_complete` inferred as `bool`"
+  },
+  {
+   "src": "core/game/poker/cog.py:186:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current_player` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/poker/cog.py:190:29",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/poker/cog.py:190:30",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/poker/cog.py:279:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_DEFAULT_CHIPS_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/poker/cog.py:283:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/poker/cog.py:286:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/poker/cog.py:300:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "core/game/poker/cog.py:303:29",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/poker/cog.py:302:28",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/poker/cog.py:309:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/poker/cog.py:313:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/game/poker/cog.py:315:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "core/game/poker/cog.py:318:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/poker/cog.py:339:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/poker/cog.py:346:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:347:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:348:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:585:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `buy_in` inferred from same-module call sites/defaults: t: PokerTable, user: __XlateNamespace, amount: i64"
+  },
+  {
+   "src": "core/game/poker/cog.py:585:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `buy_in` inferred as `(bool, Option<String>)`"
+  },
+  {
+   "src": "core/game/poker/cog.py:611:28",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/poker/cog.py:615:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `cash_out` inferred from same-module call sites/defaults: t: PokerTable, uid: Value"
+  },
+  {
+   "src": "core/game/poker/cog.py:615:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `cash_out` inferred as `bool`"
+  },
+  {
+   "src": "core/game/poker/cog.py:625:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/poker/cog.py:633:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/poker/cog.py:648:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:650:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/poker/cog.py:653:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/poker/cog.py:657:24",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/poker/cog.py:661:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/poker/cog.py:663:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -60,5 +60,60 @@
    "rule": null,
    "reason": "method `serve_forever` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "code-harness/harness/ui.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/ui.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/ui.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/ui.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/ui.py:19:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "code-harness/harness/ui.py:20:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_RUNS_LOCK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "code-harness/harness/ui.py:25:13",
+   "node": "Call",
+   "rule": "py-stdlib-uuid",
+   "reason": "UUID modelled as its canonical string form"
+  },
+  {
+   "src": "code-harness/harness/ui.py:38:30",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

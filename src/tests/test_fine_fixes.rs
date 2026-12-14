@@ -10340,10 +10340,36 @@ impl StealItemsTest {
             self.__base.long_message,
             None,
         );
-        let mut remaining = cog.prison_store.remaining_seconds("1", __data_T0());
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut remaining = (cog.prison_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .remaining_seconds("1".to_string(), Some(__data_T0()));
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((remaining)),
+            __xlate_py_binop(
+                "*",
+                __XlatePyVal::Int((60) as i128),
+                __XlatePyVal::Int((60) as i128),
+            ),
+            None,
+            Some((1) as f64),
+            false,
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_20.exit();
     }
@@ -10382,7 +10408,24 @@ impl StealItemsTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float(
+                ((cog.prison_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .remaining_seconds("1".to_string(), Some(__data_T0()))),
+            ),
+            __xlate_py_binop(
+                "*",
+                __XlatePyVal::Int((30) as i128),
+                __XlatePyVal::Int((60) as i128),
+            ),
+            None,
+            Some((1) as f64),
+            false,
+            self.__base.long_message,
+            None,
+        );
         __td_25.exit();
     }
     pub fn test_baton_not_consumed_when_repel_roll_misses(&mut self) {
@@ -10420,8 +10463,15 @@ impl StealItemsTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((cog.prison_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .is_imprisoned("1".to_string(), Some(__data_T0()))),
+            ),
+            self.__base.long_message,
+            None,
         );
         __td_26.exit();
     }
@@ -10461,8 +10511,15 @@ impl StealItemsTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((cog.prison_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .is_imprisoned("1".to_string(), Some(__data_T0()))),
+            ),
+            self.__base.long_message,
+            None,
         );
         __td_27.exit();
     }
@@ -10526,8 +10583,15 @@ impl StealItemsTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((cog.prison_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .is_imprisoned("1".to_string(), Some(__data_T0()))),
+            ),
+            self.__base.long_message,
+            None,
         );
         __td_28.exit();
     }
@@ -10572,7 +10636,24 @@ impl StealItemsTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float(
+                ((cog.prison_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .remaining_seconds("1".to_string(), Some(__data_T0()))),
+            ),
+            __xlate_py_binop(
+                "*",
+                __XlatePyVal::Int((30) as i128),
+                __XlatePyVal::Int((60) as i128),
+            ),
+            None,
+            Some((1) as f64),
+            false,
+            self.__base.long_message,
+            None,
+        );
         __td_33.exit();
     }
     pub fn test_dai_mud_hat_failure_imprisons_sixty_minutes(&mut self) {
@@ -10592,7 +10673,24 @@ impl StealItemsTest {
             { None },
         );
         __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float(
+                ((cog.prison_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .remaining_seconds("1".to_string(), Some(__data_T0()))),
+            ),
+            __xlate_py_binop(
+                "*",
+                __XlatePyVal::Int((60) as i128),
+                __XlatePyVal::Int((60) as i128),
+            ),
+            None,
+            Some((1) as f64),
+            false,
+            self.__base.long_message,
+            None,
+        );
         __td_34.exit();
     }
     pub fn test_master_thief_effect_boosts_rate_and_amount(&mut self) {
@@ -10658,7 +10756,10 @@ impl StealItemsTest {
         ]));
         let (mut cog, mut _store) =
             _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
-        cog.prison_store.imprison("1");
+        (cog.prison_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .imprison("1".to_string(), 5, 0.0, "", __data_T0());
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕中").to_string()),
@@ -10691,8 +10792,19 @@ impl StealItemsTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_40.exit();
     }
@@ -11100,14 +11212,28 @@ impl PrisonBlockTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &((cog.store)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .session("1".to_string()))
+            {
+                Some(__pyv_65) => __xlate_py_from_json((__pyv_65)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         __td_63.exit();
     }
     pub fn test_workshop_blocked(&mut self) {
-        let __td_64 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_64.name();
+        let __td_66 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_66.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11155,14 +11281,17 @@ impl PrisonBlockTest {
             self.__base.long_message,
             None,
         );
-        __td_64.exit();
+        __td_66.exit();
     }
     pub fn test_mining_and_lottery_blocked(&mut self) {
-        let __td_65 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_65.name();
+        let __td_67 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_67.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut _store) = _circulation(tmp, wallet, { None });
-        cog.prison_store.imprison("1");
+        (cog.prison_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .imprison("1".to_string(), 0.0, 1.0, "", __data_T0());
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕中").to_string()),
             __XlatePyVal::Str(
@@ -11191,7 +11320,7 @@ impl PrisonBlockTest {
             self.__base.long_message,
             None,
         );
-        __td_65.exit();
+        __td_67.exit();
     }
     pub fn test_money_panel_status_shows_prison(&mut self) {
         let mut embed = status_embed(
@@ -11236,12 +11365,12 @@ impl PrisonBlockTest {
         __xlate_assert_not_in(
             __XlatePyVal::Str(("逮捕中").to_string()),
             {
-                let __pyb_69 = match &(embed.description) {
-                    Some(__pyv_68) => __XlatePyVal::Str((__pyv_68).to_string()),
+                let __pyb_71 = match &(embed.description) {
+                    Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()),
                     None => __XlatePyVal::Null,
                 };
-                if __xlate_py_truthy(&__pyb_69) {
-                    __pyb_69
+                if __xlate_py_truthy(&__pyb_71) {
+                    __pyb_71
                 } else {
                     __XlatePyVal::Str(("").to_string())
                 }
@@ -11381,8 +11510,8 @@ impl SellUnificationTest {
         }
     }
     pub fn test_sell_material_conservation(&mut self) {
-        let __td_70 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_70.name();
+        let __td_72 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_72.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11439,11 +11568,11 @@ impl SellUnificationTest {
             self.__base.long_message,
             None,
         );
-        __td_70.exit();
+        __td_72.exit();
     }
     pub fn test_sell_more_than_held_changes_nothing(&mut self) {
-        let __td_71 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_71.name();
+        let __td_73 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_73.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11490,7 +11619,7 @@ impl SellUnificationTest {
             self.__base.long_message,
             None,
         );
-        __td_71.exit();
+        __td_73.exit();
     }
     pub fn test_box_value_stays_below_price(&mut self) {
         __xlate_assert_cmp(
@@ -11592,7 +11721,7 @@ impl MarketChartTest {
         let mut data = _render_chart(self._history(), { None });
         {
             let __v = match &(data) {
-                Some(__pyv_73) => __XlatePyVal::Bytes((__pyv_73).clone()),
+                Some(__pyv_75) => __XlatePyVal::Bytes((__pyv_75).clone()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -11606,7 +11735,7 @@ impl MarketChartTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(data) {
-                    Some(__pyv_76) => __XlatePyVal::Bytes((__pyv_76).clone()),
+                    Some(__pyv_78) => __XlatePyVal::Bytes((__pyv_78).clone()),
                     None => __XlatePyVal::Null,
                 },
                 "startswith",
@@ -11620,7 +11749,7 @@ impl MarketChartTest {
         let mut data = _render_chart(self._history(), { None });
         {
             let __v = match &(data) {
-                Some(__pyv_78) => __XlatePyVal::Bytes((__pyv_78).clone()),
+                Some(__pyv_80) => __XlatePyVal::Bytes((__pyv_80).clone()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -11638,8 +11767,8 @@ impl MarketChartTest {
         );
     }
     pub fn test_market_embed_hides_pool_and_embeds_chart(&mut self) {
-        let __td_79 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_79.name();
+        let __td_81 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_81.name();
         let mut store = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11664,7 +11793,7 @@ impl MarketChartTest {
                 vec![__XlatePyVal::List(
                     ((names.into_iter().map(|name| name.contains(&"プール"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_82| __XlatePyVal::Bool(*(__pyv_82)))
+                        .map(|__pyv_84| __XlatePyVal::Bool(*(__pyv_84)))
                         .collect(),
                 )],
             ),
@@ -11672,12 +11801,12 @@ impl MarketChartTest {
             None,
         );
         {
-            let __v = __xlate_py_attr(
-                match &(plain.image) {
-                    Some(__pyv_85) => __xlate_py_from_json((__pyv_85)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            let __v = __xlate_py_from_json(
+                &((plain.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -11689,22 +11818,22 @@ impl MarketChartTest {
         };
         let mut with_chart = _market_embed(store, 1, true);
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(with_chart.image) {
-                    Some(__pyv_88) => __xlate_py_from_json((__pyv_88)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((with_chart.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("attachment://market_chart.png").to_string()),
             self.__base.long_message,
             None,
         );
-        __td_79.exit();
+        __td_81.exit();
     }
     pub fn test_market_view_has_no_chart_button(&mut self) {
-        let __td_89 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_89.name();
+        let __td_85 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_85.name();
         let mut store = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11727,7 +11856,7 @@ impl MarketChartTest {
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_89.exit();
+        __td_85.exit();
     }
 }
 
@@ -11786,17 +11915,17 @@ impl PanelV2Test {
         todo!("UNIMPLEMENTED: method `_assert_wrappable` has unannotated parameter `view`")
     }
     pub fn test_circulation_views_wrap(&mut self) {
-        let __td_90 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_90.name();
+        let __td_86 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_86.name();
         let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), { None });
         self._assert_wrappable(StealView(cog, 1));
         self._assert_wrappable(BuyLotteryView(cog, 1));
         self._assert_wrappable(MiningView(cog, 1));
-        __td_90.exit();
+        __td_86.exit();
     }
     pub fn test_workshop_views_wrap(&mut self) {
-        let __td_91 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_91.name();
+        let __td_87 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_87.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11815,11 +11944,11 @@ impl PanelV2Test {
             1,
             serde_json::to_value(&(false)).unwrap(),
         ));
-        __td_91.exit();
+        __td_87.exit();
     }
     pub fn test_market_view_wraps(&mut self) {
-        let __td_92 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_92.name();
+        let __td_88 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_88.name();
         let mut store = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -11832,11 +11961,11 @@ impl PanelV2Test {
             (),
         );
         self._assert_wrappable(MarketView(cog, 1));
-        __td_92.exit();
+        __td_88.exit();
     }
     pub fn test_gambling_view_wraps(&mut self) {
-        let __td_93 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_93.name();
+        let __td_89 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_89.name();
         let mut cog = GamblingCog::new(
             _FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))),
             crate::core::game::gambling::gambling::GamblingStore::new(
@@ -11852,7 +11981,7 @@ impl PanelV2Test {
         let mut view = SlotView(cog, 1);
         view._last_balance = 0;
         self._assert_wrappable(view);
-        __td_93.exit();
+        __td_89.exit();
     }
 }
 

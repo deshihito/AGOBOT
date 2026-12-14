@@ -7166,11 +7166,14 @@ impl MusicActivityApiTest {
             .unwrap()
             .clone()
             .call_soon_threadsafe(
-                MusicActivityApiTest::__classvar_loop()
+                (MusicActivityApiTest::__classvar_loop()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .stop,
+                    .clone())
+                .as_ref()
+                .and_then(|__v| __v.get("stop"))
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
             );
         MusicActivityApiTest::__classvar_loop_thread()
             .lock()

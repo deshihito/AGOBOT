@@ -18,5 +18,61 @@
    "rule": "py-class-data",
    "reason": "method `submit` has unannotated parameter `user_id`"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/quiz/quiz_game.py:23:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:40:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:45:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `next_question` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:72:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:93:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:94:43",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:94:50",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:101:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

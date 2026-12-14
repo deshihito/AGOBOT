@@ -1531,8 +1531,15 @@ pub fn normalize(entry: &Value, use_slug: bool) -> Value {
             __get(&entry, "id"),
         );
     } else {
-        let (mut name, mut faction, mut desc, mut img) =
-            __xlate_slice_value(&entry, None, Some(4 as i64), None);
+        let (mut name, mut faction, mut desc, mut img) = {
+            let __seq = &(__xlate_slice_value(&entry, None, Some(4 as i64), None));
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(2).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(3).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         let mut rid = if __len(&entry) > 4 {
             Some(
                 (entry)
@@ -1610,7 +1617,14 @@ pub fn build_roles(path: &PathBuf) -> Vec<Value> {
             }
         };
         r["image"] = serde_json::to_value(
-            &(if (src).as_ref().is_some_and(|__x| true) && src.clone().unwrap().exists() {
+            &(if {
+                let __v = (src).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    src.clone().unwrap().exists()
+                } else {
+                    __v
+                }
+            } {
                 Some(format!(
                     "/img/jinrou/{}.png",
                     src.clone()

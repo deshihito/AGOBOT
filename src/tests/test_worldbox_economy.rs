@@ -14927,18 +14927,21 @@ impl TestPendingFastPath {
             self.__base.long_message,
             None,
         );
-        let (mut record) = self
-            .metrics
-            .__base
-            .store
-            .as_object()
-            .unwrap()
-            .values()
-            .cloned()
-            .collect::<Vec<serde_json::Value>>()
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>();
+        let (mut record) = {
+            let __seq = &(self
+                .metrics
+                .__base
+                .store
+                .as_object()
+                .unwrap()
+                .values()
+                .cloned()
+                .collect::<Vec<serde_json::Value>>()
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>());
+            (__seq[0].clone())
+        };
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(

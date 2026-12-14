@@ -30,5 +30,32 @@
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_jinrou_review.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_jinrou_review.py:11:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `view_text` inferred from same-module call sites/defaults: view: GamePanelView"
+  },
+  {
+   "src": "tests/test_jinrou_review.py:11:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `view_text` inferred as `String`"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -6129,9 +6129,16 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
             ));
         }
     } else {
-        let mut inventory = cog.store.inventory(format!("{}", user_id));
+        let mut inventory = (cog.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .inventory(format!("{}", user_id), { None });
         for (item_id, count) in {
-            let mut __v = inventory.items().clone();
+            let mut __v = inventory
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<_>>()
+                .clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
                 let __o = __a.cmp(__b);
@@ -6146,7 +6153,7 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
             let mut definition = {
                 let __v = (__get(
                     &crate::core::general::items::items::__data_ITEM_DEFS(),
-                    item_id,
+                    &item_id,
                 ))
                 .clone();
                 if __truthy(&(__v)) {
@@ -6174,7 +6181,7 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
             };
             options.push(__XlateSelectOption::new(
                 format!("{} ×{}{}", _item_name(item_id), count, suffix),
-                format!("{}", item_id),
+                item_id,
                 None,
                 None,
                 false,
@@ -6507,7 +6514,10 @@ impl ItemsCog {
         if self.flush_loop.is_running() {
             self.flush_loop.cancel();
         }
-        self.store.flush();
+        (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .flush();
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=items_core.FLUSH_INTERVAL_SECONDS)` is unsupported by default (core/general/items/cog.py:385:4)
     pub async fn flush_loop(&self) {
@@ -6625,7 +6635,55 @@ impl ItemsCog {
                 if debit.is_none() {
                     return Some(item_action_failed(&(serde_json::to_value(&(COIN_UPDATE_FAILED_RETRY)).unwrap())));
                 }
-                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (held) escape into enclosing scope (core/general/items/cog.py:448:12)
+                let mut held: i64 = 0i64;
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_36: Option<String> = None;
+                    let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_35 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                        held = (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, (), { None });
+                        None
+                    }));
+                    match __try_res_35 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_36 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "items_core.ItemError") {
+                                    let __h_res_38 = __xlate_catch_future((async || -> Option<String> {
+                                        let exc: String = __exc.msg.clone();
+                                        let mut refund = (wallet._change_balance(uid, total)).await;
+                                        if refund.is_none() || refund == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                                            __data_logger().critical(&format!("items: 購入失敗時の返金に失敗しました。手動で戻してください: user={} item={} count={} amount={}", uid, item_id, count, total));
+                                            return Some(item_action_failed(&(serde_json::Value::String(("購入に失敗し、コインの返金もできませんでした。お手数ですが運営へ連絡してください（記録は残してあります）。").to_string()))));
+                                        }
+                                        return Some(item_action_failed(&(serde_json::to_value(&(exc)).unwrap())));
+                                        None
+                                    })()).await;
+                                    match __h_res_38 {
+                                        Ok(__hr) => { __try_ret_36 = __hr; }
+                                        Err(__hp) => { __try_pend_37 = Some(__hp); }
+                                    }
+                                } else {
+                                    __try_pend_37 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_37 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_37 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_36 {
+                        return Some(__v);
+                    }
+                }
                 (self._record_history(uid, SHOP_ID.to_string(), total, "item_buy".to_string())).await;
                 return Some(format!("{} **{}を買いました**\n{} AGO で {} 個（所持: {} 個）\nコイン残高: {} AGO", SUCCESS, __str_of(&(definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __xlate_pyformat_i64(total, ","), count, held, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
                 None
@@ -6641,7 +6699,7 @@ impl ItemsCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "items_core.ItemError") {
-                            let __h_res_35 = std::panic::catch_unwind(
+                            let __h_res_39 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     let exc: String = __exc.msg.clone();
                                     return Some(item_action_failed(
@@ -6650,7 +6708,7 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_35 {
+                            match __h_res_39 {
                                 Ok(__hr) => {
                                     __try_ret_33 = __hr;
                                 }
@@ -6659,7 +6717,7 @@ impl ItemsCog {
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_36 = std::panic::catch_unwind(
+                            let __h_res_40 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     __data_logger().exception(&format!(
                                         "items: 購入処理に失敗 user={} item={} count={}",
@@ -6671,7 +6729,7 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_36 {
+                            match __h_res_40 {
                                 Ok(__hr) => {
                                     __try_ret_33 = __hr;
                                 }
@@ -6700,9 +6758,9 @@ impl ItemsCog {
         let mut uid = format!("{}", user_id);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_38: Option<String> = None;
-            let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_37 = __xlate_catch_future((async || -> Option<String> {
+            let mut __try_ret_42: Option<String> = None;
+            let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_41 = __xlate_catch_future((async || -> Option<String> {
                 let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
                 if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     return Some(item_action_failed(&(serde_json::to_value(&(blocked.clone().unwrap())).unwrap())));
@@ -6716,22 +6774,22 @@ impl ItemsCog {
                 }
                 let mut total = __xlate_val_to_i64(&(definition).get("sell_price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price"))).clone()) * count;
                 let mut wallet = self._wallet();
-                self.store.remove(uid, item_id, count);
-                self.store.flush();
+                (self.store).as_ref().expect("NoneType has no attribute").remove(uid, item_id, count, { None });
+                (self.store).as_ref().expect("NoneType has no attribute").flush();
                 let mut credit = (wallet._change_balance(uid, total)).await;
                 if credit.is_none() || credit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
-                    self.store.add(uid, item_id, count);
+                    (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, (), { None });
                     return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、売却を取り消しました。").to_string()))));
                 }
                 (self._record_history(SHOP_ID.to_string(), uid, total, "item_sell".to_string())).await;
-                let mut held = self.store.count(uid, item_id);
+                let mut held = (self.store).as_ref().expect("NoneType has no attribute").count(uid, item_id, { None });
                 return Some(format!("{} **{}を売りました**\n{} 個 → **{} AGO**（所持: {} 個）\nコイン残高: {} AGO", SUCCESS, __str_of(&(definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), count, __xlate_pyformat_i64(total, ","), held, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
                 None
             })()).await;
-            match __try_res_37 {
+            match __try_res_41 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_38 = __r;
+                        __try_ret_42 = __r;
                     } else {
                     }
                 }
@@ -6739,7 +6797,7 @@ impl ItemsCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "items_core.ItemError") {
-                            let __h_res_40 = std::panic::catch_unwind(
+                            let __h_res_44 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     let exc: String = __exc.msg.clone();
                                     return Some(item_action_failed(
@@ -6748,16 +6806,16 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_40 {
+                            match __h_res_44 {
                                 Ok(__hr) => {
-                                    __try_ret_38 = __hr;
+                                    __try_ret_42 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_39 = Some(__hp);
+                                    __try_pend_43 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_41 = std::panic::catch_unwind(
+                            let __h_res_45 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     __data_logger().exception(&format!(
                                         "items: 売却処理に失敗 user={} item={} count={}",
@@ -6767,26 +6825,26 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_41 {
+                            match __h_res_45 {
                                 Ok(__hr) => {
-                                    __try_ret_38 = __hr;
+                                    __try_ret_42 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_39 = Some(__hp);
+                                    __try_pend_43 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_39 = Some(__payload);
+                            __try_pend_43 = Some(__payload);
                         }
                     } else {
-                        __try_pend_39 = Some(__payload);
+                        __try_pend_43 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_39 {
+            if let Some(__p) = __try_pend_43 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_38 {
+            if let Some(__v) = __try_ret_42 {
                 return __v;
             }
         }
@@ -6795,9 +6853,9 @@ impl ItemsCog {
     pub fn execute_use(&self, user_id: i64, item_id: String) -> String {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_43: Option<String> = None;
-            let mut __try_pend_44: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_42 =
+            let mut __try_ret_47: Option<String> = None;
+            let mut __try_pend_48: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_46 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                     let mut blocked = crate::core::game::hub::prison::block_message(
                         format!("{}", user_id),
@@ -6812,14 +6870,17 @@ impl ItemsCog {
                     return Some(format!(
                         "{}{}",
                         format!("{}{}", SUCCESS, " "),
-                        self.store.use_item(format!("{}", user_id), item_id)
+                        (self.store)
+                            .as_ref()
+                            .expect("NoneType has no attribute")
+                            .use_item(format!("{}", user_id), item_id, { None })
                     ));
                     None
                 }));
-            match __try_res_42 {
+            match __try_res_46 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_43 = __r;
+                        __try_ret_47 = __r;
                     } else {
                     }
                 }
@@ -6827,7 +6888,7 @@ impl ItemsCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "items_core.ItemError") {
-                            let __h_res_45 = std::panic::catch_unwind(
+                            let __h_res_49 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     let exc: String = __exc.msg.clone();
                                     return Some(item_action_failed(
@@ -6836,16 +6897,16 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_45 {
+                            match __h_res_49 {
                                 Ok(__hr) => {
-                                    __try_ret_43 = __hr;
+                                    __try_ret_47 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_44 = Some(__hp);
+                                    __try_pend_48 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_46 = std::panic::catch_unwind(
+                            let __h_res_50 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     __data_logger().exception(&format!(
                                         "items: 使用処理に失敗 user={} item={}",
@@ -6855,26 +6916,26 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_46 {
+                            match __h_res_50 {
                                 Ok(__hr) => {
-                                    __try_ret_43 = __hr;
+                                    __try_ret_47 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_44 = Some(__hp);
+                                    __try_pend_48 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_44 = Some(__payload);
+                            __try_pend_48 = Some(__payload);
                         }
                     } else {
-                        __try_pend_44 = Some(__payload);
+                        __try_pend_48 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_44 {
+            if let Some(__p) = __try_pend_48 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_43 {
+            if let Some(__v) = __try_ret_47 {
                 return __v;
             }
         }
@@ -6884,45 +6945,45 @@ impl ItemsCog {
         let mut uid = format!("{}", user_id);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_48: Option<String> = None;
-            let mut __try_pend_49: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_47 = __xlate_catch_future((async || -> Option<String> {
+            let mut __try_ret_52: Option<String> = None;
+            let mut __try_pend_53: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_51 = __xlate_catch_future((async || -> Option<String> {
                 let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
                 if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     return Some(item_action_failed(&(serde_json::to_value(&(blocked.clone().unwrap())).unwrap())));
                 }
-                let mut result = self.store.open_boxes(uid);
-                let mut coins = ((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) as i64);
+                let mut result = (self.store).as_ref().expect("NoneType has no attribute").open_boxes(uid, { None }, { None });
+                let mut coins = __xlate_val_to_i64(&(result).get("coins").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "coins"))).clone());
                 let mut balance = ();
                 if coins > 0 {
                     let mut wallet = self._wallet();
                     balance = (wallet._change_balance(uid, coins)).await;
                     if balance.is_none() || balance == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
-                        self.store.rollback_open(uid, result);
+                        (self.store).as_ref().expect("NoneType has no attribute").rollback_open(uid, &(result), { None });
                         return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、開封を取り消しました。").to_string()))));
                     }
                     (self._record_history(BOX_ID.to_string(), uid, coins, "box_open".to_string())).await;
                 }
-                let mut lines = vec![format!("🎁 **宝箱を {} 個開けました**", todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"))];
+                let mut lines = vec![format!("🎁 **宝箱を {} 個開けました**", __str_of(&(result).get("opened").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "opened"))).clone()))];
                 if coins > 0 {
                     lines.push(format!("コイン: **{} AGO**", __xlate_pyformat_i64(coins, ",")));
                 }
-                for (item_id, count) in { let mut __v = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").items().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
-                    lines.push(format!("・{} ×{}", _item_name(item_id), count));
+                for (item_id, count) in { let mut __v = (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v } {
+                    lines.push(format!("・{} ×{}", _item_name(item_id), __str_of(&count)));
                 }
                 if balance.is_some() {
                     lines.push(format!("コイン残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
                 }
-                if coins <= 0 && !(todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) {
+                if coins <= 0 && !(__truthy(&((result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()))) {
                     lines.push("中身は空でした。".to_string());
                 }
                 return Some(lines.join("\n"));
                 None
             })()).await;
-            match __try_res_47 {
+            match __try_res_51 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_48 = __r;
+                        __try_ret_52 = __r;
                     } else {
                     }
                 }
@@ -6930,7 +6991,7 @@ impl ItemsCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "items_core.ItemError") {
-                            let __h_res_50 = std::panic::catch_unwind(
+                            let __h_res_54 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     let exc: String = __exc.msg.clone();
                                     return Some(item_action_failed(
@@ -6939,16 +7000,16 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_50 {
+                            match __h_res_54 {
                                 Ok(__hr) => {
-                                    __try_ret_48 = __hr;
+                                    __try_ret_52 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_49 = Some(__hp);
+                                    __try_pend_53 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_51 = std::panic::catch_unwind(
+                            let __h_res_55 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     __data_logger().exception(&format!(
                                         "items: 宝箱の開封に失敗 user={}",
@@ -6958,26 +7019,26 @@ impl ItemsCog {
                                     None
                                 }),
                             );
-                            match __h_res_51 {
+                            match __h_res_55 {
                                 Ok(__hr) => {
-                                    __try_ret_48 = __hr;
+                                    __try_ret_52 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_49 = Some(__hp);
+                                    __try_pend_53 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_49 = Some(__payload);
+                            __try_pend_53 = Some(__payload);
                         }
                     } else {
-                        __try_pend_49 = Some(__payload);
+                        __try_pend_53 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_49 {
+            if let Some(__p) = __try_pend_53 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_48 {
+            if let Some(__v) = __try_ret_52 {
                 return __v;
             }
         }

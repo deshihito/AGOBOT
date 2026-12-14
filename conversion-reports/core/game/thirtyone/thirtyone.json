@@ -18,5 +18,43 @@
    "rule": null,
    "reason": "method `pop` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/thirtyone/thirtyone.py:14:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:29:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:32:26",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:64:30",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:64:31",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

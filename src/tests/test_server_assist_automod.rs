@@ -6864,7 +6864,12 @@ impl AutoModSettingsTest {
             message,
         ))
         .await;
-        message.author.timeout.assert_awaited_once();
+        (message.author)
+            .as_ref()
+            .and_then(|__v| __v.get("timeout"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
     }
     pub fn test_settings_view_controls(&mut self) {
         let mut guild = FakeGuild::new();

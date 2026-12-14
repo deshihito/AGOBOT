@@ -8671,8 +8671,18 @@ impl RegistryTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .genre
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("exp").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

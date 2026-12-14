@@ -8136,36 +8136,82 @@ impl AllViewsAreV2Test {
             "game".to_string(),
         );
         self.game = Some(serde_json::to_value(&(make_game(self.guild, self.channel, 5))).unwrap());
-        let mut opts = self
-            .game
-            .alive_players
-            .into_iter()
-            .map(|p| {
-                __XlateSelectOption::new(
-                    format!("{}", p.display_name),
-                    format!("{}", p.id),
-                    None,
-                    None,
-                    false,
-                )
-            })
-            .collect::<Vec<_>>();
+        let mut opts = {
+            let __v = ((self.game)
+                .as_ref()
+                .and_then(|__v| __v.get("alive_players"))
+                .cloned()
+                .unwrap_or(serde_json::Value::Null));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|p| {
+            __XlateSelectOption::new(
+                format!(
+                    "{}",
+                    p.get("display_name")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                ),
+                format!(
+                    "{}",
+                    p.get("id").cloned().unwrap_or(serde_json::Value::Null)
+                ),
+                None,
+                None,
+                false,
+            )
+        })
+        .collect::<Vec<_>>();
     }
     pub fn test_all_jinrou_views_are_layout_views(&mut self) {
-        let mut opts = self
-            .game
-            .alive_players
-            .into_iter()
-            .map(|p| {
-                __XlateSelectOption::new(
-                    format!("{}", p.display_name),
-                    format!("{}", p.id),
-                    None,
-                    None,
-                    false,
-                )
-            })
-            .collect::<Vec<_>>();
+        let mut opts = {
+            let __v = ((self.game)
+                .as_ref()
+                .and_then(|__v| __v.get("alive_players"))
+                .cloned()
+                .unwrap_or(serde_json::Value::Null));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|p| {
+            __XlateSelectOption::new(
+                format!(
+                    "{}",
+                    p.get("display_name")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                ),
+                format!(
+                    "{}",
+                    p.get("id").cloned().unwrap_or(serde_json::Value::Null)
+                ),
+                None,
+                None,
+                false,
+            )
+        })
+        .collect::<Vec<_>>();
         let mut views = vec![
             SetupView::new(self.game, (), self.channel),
             AdvancedSetupView::new(self.game, (), self.channel),

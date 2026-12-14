@@ -42,5 +42,31 @@
    "rule": "py-fn-def",
    "reason": "function `_handle_honeypot_message` has unannotated parameter(s): message"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/support/honeypot.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/honeypot.py:9:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get_honeypot_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+  },
+  {
+   "src": "core/support/honeypot.py:25:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

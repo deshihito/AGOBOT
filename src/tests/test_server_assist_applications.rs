@@ -10011,7 +10011,7 @@ impl ApplicationSettingsTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_applications.py:264:8)
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_applications.py:265:8)
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_applications.py:266:8)
-        fn interaction() -> __XlateNamespace {
+        let mut interaction = || -> __XlateNamespace {
             __XlateNamespace::new(vec![
                 ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
                 ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -10046,7 +10046,7 @@ impl ApplicationSettingsTest {
                     .unwrap(),
                 ),
             ])
-        }
+        };
         let mut first = interaction();
         let mut second = interaction();
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;

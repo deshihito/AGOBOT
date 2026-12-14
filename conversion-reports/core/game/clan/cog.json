@@ -2,9 +2,9 @@
  "source": "core/game/clan/cog.py",
  "from": "python",
  "to": "rust",
- "total": 944,
- "full": 849,
- "partial": 18,
+ "total": 1053,
+ "full": 984,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/clan/cog.py:25:0",
@@ -19,106 +19,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, wrap_panel_view"
   },
   {
-   "src": "core/game/clan/cog.py:42:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clan_of` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:45:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `list_clans` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:52:21",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:52:21",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:50:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:56:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `members` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:66:41",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:70:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:73:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pending_level_up` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:80:19",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:80:19",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:80:19",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:87:18",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:90:34",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:95:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/game/clan/cog.py:112:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `interaction_check` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/game/clan/cog.py:122:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clan_of` has no rule"
   },
   {
    "src": "core/game/clan/cog.py:139:21",
@@ -283,12 +187,6 @@
    "reason": "method `cancel` has no rule"
   },
   {
-   "src": "core/game/clan/cog.py:378:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
    "src": "core/game/clan/cog.py:381:4",
    "node": "Decorator",
    "rule": "py-decorator",
@@ -316,18 +214,6 @@
    "src": "core/game/clan/cog.py:398:44",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `table` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:398:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:398:44",
-   "node": "MethodCall",
-   "rule": null,
    "reason": "method `execute` has no rule"
   },
   {
@@ -337,18 +223,6 @@
    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/game/clan/cog.py:416:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clan_of` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:421:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `name_taken` has no rule"
-  },
-  {
    "src": "core/game/clan/cog.py:426:22",
    "node": "Call",
    "rule": null,
@@ -361,46 +235,16 @@
    "reason": "method `_change_balance` has no rule"
   },
   {
-   "src": "core/game/clan/cog.py:432:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/clan/cog.py:451:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/clan/cog.py:458:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/clan/cog.py:466:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/clan/cog.py:477:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clan_of` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:485:11",
+   "src": "core/game/clan/cog.py:435:27",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/game/clan/cog.py:485:11",
+   "src": "core/game/clan/cog.py:435:27",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `name_taken` has no rule"
+   "reason": "method `_change_balance` has no rule"
   },
   {
    "src": "core/game/clan/cog.py:490:22",
@@ -415,46 +259,22 @@
    "reason": "method `_change_balance` has no rule"
   },
   {
-   "src": "core/game/clan/cog.py:496:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (renamed) escape into enclosing scope"
+   "src": "core/game/clan/cog.py:499:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/game/clan/cog.py:515:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/clan/cog.py:527:11",
+   "src": "core/game/clan/cog.py:499:27",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `clan_of` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:529:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `try_claim_bonus` has no rule"
+   "reason": "method `_change_balance` has no rule"
   },
   {
    "src": "core/game/clan/cog.py:535:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:538:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `unclaim_bonus` has no rule"
-  },
-  {
-   "src": "core/game/clan/cog.py:543:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope"
   },
   {
    "src": "core/game/clan/cog.py:550:4",
@@ -468,5 +288,138 @@
    "rule": "py-fn-def",
    "reason": "function `show_clan` has unannotated parameter(s): interaction"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/clan/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/clan/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/clan/cog.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/clan/cog.py:49:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/clan/cog.py:57:10",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/clan/cog.py:71:15",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/clan/cog.py:90:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/cog.py:138:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/cog.py:265:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/clan/cog.py:345:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/clan/cog.py:385:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/clan/cog.py:392:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_wallet` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/clan/cog.py:393:15",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/clan/cog.py:406:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/clan/cog.py:440:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/clan/cog.py:503:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/clan/cog.py:531:20",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "core/game/clan/cog.py:537:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

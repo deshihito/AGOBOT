@@ -6599,17 +6599,59 @@ impl GenreDescriptionPolicyTest {
     }
     pub fn test_registry_descriptions_follow_genres(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((registry.get("general:pay".to_string(), { None }))
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .description
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((registry.get("general:exp_status".to_string(), { None }))
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .description
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("チャット・VC・generalのEXPとレベル").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((registry.get("general:fujo_register".to_string(), { None }))
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .description
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("メンバーの安否・不在の検知").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((registry.get("support:assist_welcome".to_string(), { None }))
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .description
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(
+                ("メンバーの参加・退出を、選んだチャンネルへお知らせします。").to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

@@ -7172,12 +7172,12 @@ impl UnoFlowTest {
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(wild_view) {
-                    Some(__pyv_8) => __xlate_py_from_json((__pyv_8)),
-                    None => __XlatePyVal::Null,
-                },
-                "timeout",
+            __xlate_py_from_json(
+                &((wild_view)
+                    .as_ref()
+                    .and_then(|__v| __v.get("timeout"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Float((crate::core::game::uno::cog::COLOR_TIMEOUT)),
             self.__base.long_message,
@@ -7186,7 +7186,7 @@ impl UnoFlowTest {
         (wild_view.on_timeout()).await;
         __xlate_assert_eq(
             match &(game.current_color) {
-                Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("緑").to_string()),
@@ -7201,7 +7201,7 @@ impl UnoFlowTest {
         );
         __xlate_assert_is_instance(
             match &(game.active_view) {
-                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             },
             &["GameControlView"],
@@ -7225,7 +7225,7 @@ impl UnoFlowTest {
         (press(wild_view, "red", inter)).await;
         __xlate_assert_eq(
             match &(game.current_color) {
-                Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("緑").to_string()),
@@ -7251,12 +7251,12 @@ impl UnoFlowTest {
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
         let mut first = game.active_view;
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(first) {
-                    Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
-                    None => __XlatePyVal::Null,
-                },
-                "timeout",
+            __xlate_py_from_json(
+                &((first)
+                    .as_ref()
+                    .and_then(|__v| __v.get("timeout"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Float((crate::core::game::uno::cog::TURN_TIMEOUT)),
             self.__base.long_message,
@@ -7291,7 +7291,7 @@ impl UnoFlowTest {
         (game.active_view.on_timeout()).await;
         __xlate_assert_in(
             match &(self.channel.id) {
-                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_from_json(&(self.cog.games)),
@@ -7301,7 +7301,7 @@ impl UnoFlowTest {
         (game.active_view.on_timeout()).await;
         __xlate_assert_not_in(
             match &(self.channel.id) {
-                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_from_json(&(self.cog.games)),
@@ -7374,7 +7374,7 @@ impl UnoFlowTest {
         );
         __xlate_assert_in(
             match &(self.channel.id) {
-                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_from_json(&(self.cog.games)),
@@ -7412,7 +7412,7 @@ impl UnoFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(
             match &(self.channel.id) {
-                Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_from_json(&(self.cog.games)),
@@ -7434,7 +7434,7 @@ impl UnoFlowTest {
         (self.cog.force_end(inter)).await;
         __xlate_assert_not_in(
             match &(self.channel.id) {
-                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
+                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_from_json(&(self.cog.games)),
@@ -7443,7 +7443,7 @@ impl UnoFlowTest {
         );
         {
             let __v = match &(game.active_view) {
-                Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
+                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -7500,7 +7500,7 @@ impl UnoFlowTest {
         .await;
         __xlate_assert_not_in(
             match &(self.channel.id) {
-                Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_from_json(&(self.cog.games)),
@@ -7592,12 +7592,12 @@ impl UnoFlowTest {
                 "all",
                 vec![__XlatePyVal::List(
                     ((selects.into_iter().map(|s| {
-                        let __cmp_34 = ((s.options).len() as i64);
-                        (1 <= __cmp_34) && (__cmp_34 <= 25)
+                        let __cmp_28 = ((s.options).len() as i64);
+                        (1 <= __cmp_28) && (__cmp_28 <= 25)
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_35| __XlatePyVal::Bool(*(__pyv_35)))
+                    .map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29)))
                     .collect(),
                 )],
             ),

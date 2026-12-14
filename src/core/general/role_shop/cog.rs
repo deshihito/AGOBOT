@@ -2878,7 +2878,10 @@ impl RoleShopCog {
         if self.sweep_loop.is_running() {
             self.sweep_loop.cancel();
         }
-        self.store.flush();
+        (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .flush();
     }
     pub async fn _startup_sweep(&self) {
         {
@@ -3076,11 +3079,18 @@ impl RoleShopCog {
             }
         });
         let mut processed = 0;
-        for (guild_id, user_id, role_id) in self.store.expired(now.clone().unwrap()) {
+        for (guild_id, user_id, role_id) in (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .expired(Some(now.clone().unwrap()))
+        {
             let mut guild =
                 todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
             if guild.is_none() {
-                self.store.remove(guild_id, user_id, role_id);
+                (self.store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .remove(guild_id, user_id, role_id);
                 processed += 1;
                 continue;
             }
@@ -3198,7 +3208,10 @@ impl RoleShopCog {
                     }
                 }
             }
-            self.store.remove(guild_id, user_id, role_id);
+            (self.store)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .remove(guild_id, user_id, role_id);
             processed += 1;
         }
         processed

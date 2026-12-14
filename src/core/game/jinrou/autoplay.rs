@@ -1,5 +1,10 @@
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
@@ -802,6 +807,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2014,17 +2022,17 @@ impl AutoplayMixin {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                let mut alive_ids = game.alive_players.into_iter().map(|p| p.id).collect::<Vec<_>>();
-                let mut wolves = alive_ids.into_iter().filter(|pid| { let __in_lhs = game.roles.get(pid); let __in_t = ("人狼".to_string(), "デカ狼".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } && !(crate::core::game::jinrou::ai_fill::is_ai(game, pid))).map(|pid| pid).collect::<Vec<_>>();
-                if wolves && !(wolves.into_iter().any(|w| game.night_actions.contains(&(*w)))) {
+                let mut alive_ids = { let __v = ((game).as_ref().and_then(|__v| __v.get("alive_players")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
+                let mut wolves = alive_ids.into_iter().filter(|pid| __xlate_value_compare("in", &(__get(&(game).as_ref().and_then(|__v| __v.get("roles")).cloned().unwrap_or(serde_json::Value::Null), pid)).clone(), &serde_json::to_value(&(("人狼".to_string(), "デカ狼".to_string()))).unwrap()) && !(crate::core::game::jinrou::ai_fill::is_ai(game, pid))).map(|pid| pid).collect::<Vec<_>>();
+                if wolves && !(wolves.into_iter().any(|w| (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null).get(&(*w)).is_some())) {
                     let mut targets = alive_ids.into_iter().filter(|pid| !(_is_wolf_side(game, pid))).map(|pid| pid).collect::<Vec<_>>();
                     if targets {
                         let (mut result, mut t_id) = (self._autoplay_pick_target(game, todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"), "night".to_string(), targets, ("人狼として今夜襲撃する相手を 1 人選んでください。").to_string(), |a| "夜のアクションを", ())).await;
                         if result.is_none() {
                             return Some(());
                         }
-                        if t_id.is_some() && !game.night_actions.contains(&todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) {
-                            // UNIMPLEMENTED: assignment target is unsupported (core/game/jinrou/autoplay.py:79:24)
+                        if t_id.is_some() && !(game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null).get(&todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")).is_some() {
+                            (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")] = serde_json::to_value(&(t_id.clone().unwrap())).unwrap();
                         }
                     }
                 }
@@ -2032,23 +2040,23 @@ impl AutoplayMixin {
                     if crate::core::game::jinrou::ai_fill::is_ai(game, pid) {
                         continue;
                     }
-                    let mut role = game.roles.get(pid);
-                    let mut is_wan = role == "ワンころ" && game.day_count == 1;
-                    if game.night_actions.contains(&pid) || !({ let __in_lhs = role; let __in_t = AutoplayMixin::__classvar_AUTOPLAY_NIGHT_ROLES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs } || is_wan) {
+                    let mut role = __get(&(game).as_ref().and_then(|__v| __v.get("roles")).cloned().unwrap_or(serde_json::Value::Null), pid);
+                    let mut is_wan = __xlate_value_compare("==", &(role).clone(), &serde_json::to_value(&("ワンころ")).unwrap()) && __xlate_value_compare("==", &(game).as_ref().and_then(|__v| __v.get("day_count")).cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(1)).unwrap());
+                    if (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null).get(&pid).is_some() || !(__xlate_value_compare("in", &(role).clone(), &serde_json::to_value(&(AutoplayMixin::__classvar_AUTOPLAY_NIGHT_ROLES())).unwrap()) || is_wan) {
                         continue;
                     }
                     let mut targets = alive_ids.into_iter().filter(|t| t != pid).map(|t| t).collect::<Vec<_>>();
                     if !(targets) {
                         continue;
                     }
-                    let (mut result, mut t_id) = (self._autoplay_pick_target(game, pid, "night".to_string(), targets, format!("{}として今夜の対象を 1 人選んでください。", role), |a| "夜のアクションを", ())).await;
+                    let (mut result, mut t_id) = (self._autoplay_pick_target(game, pid, "night".to_string(), targets, format!("{}として今夜の対象を 1 人選んでください。", __str_of(&role)), |a| "夜のアクションを", ())).await;
                     if result.is_none() {
                         return Some(());
                     }
-                    if t_id.is_none() || game.night_actions.contains(&pid) {
+                    if t_id.is_none() || (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null).get(&pid).is_some() {
                         continue;
                     }
-                    // UNIMPLEMENTED: assignment target is unsupported (core/game/jinrou/autoplay.py:97:16)
+                    (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[pid] = serde_json::to_value(&(t_id.clone().unwrap())).unwrap();
                     (self._notify_autoplay_night(game, pid, role, t_id.clone().unwrap())).await;
                 }
                 None
@@ -2097,26 +2105,75 @@ impl AutoplayMixin {
             }
         }
     }
-    // UNIMPLEMENTED: function `_notify_autoplay_night` has unannotated parameter(s): pid, role, t_id (core/game/jinrou/autoplay.py:103:4)
+    // UNIMPLEMENTED: function `_notify_autoplay_night` has unannotated parameter(s): pid, t_id (core/game/jinrou/autoplay.py:103:4)
     pub async fn _autoplay_votes(&self, mut game: Option<Value>) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<()> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
-                for p in game.alive_players.into_iter().collect::<Vec<_>>() {
-                    if crate::core::game::jinrou::ai_fill::is_ai(game, p.id) {
+                for p in {
+                    let __v = ((game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("alive_players"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null));
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>()
+                {
+                    if crate::core::game::jinrou::ai_fill::is_ai(
+                        game,
+                        p.get("id").cloned().unwrap_or(serde_json::Value::Null),
+                    ) {
                         continue;
                     }
-                    if game.voted_count.contains(&p.id) {
+                    if (game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("voted_count"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .get(&p.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                        .is_some()
+                    {
                         continue;
                     }
-                    let mut legal = game
-                        .alive_players
-                        .into_iter()
-                        .filter(|t| t.id != p.id)
-                        .map(|t| t.id)
-                        .collect::<Vec<_>>();
+                    let mut legal = {
+                        let __v = ((game)
+                            .as_ref()
+                            .and_then(|__v| __v.get("alive_players"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null));
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .filter(|t| {
+                        t.get("id").cloned().unwrap_or(serde_json::Value::Null)
+                            != p.get("id").cloned().unwrap_or(serde_json::Value::Null)
+                    })
+                    .map(|t| t.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                    .collect::<Vec<_>>();
                     let mut names = serde_json::Value::Object(vec![].into_iter().collect());
                     for t in legal {
                         let mut n = self._member_name(game, t);
@@ -2137,18 +2194,63 @@ impl AutoplayMixin {
                         .unwrap();
                     }
                     names["skip"] = serde_json::to_value(&("スキップ")).unwrap();
-                    let mut result = (autoplay.take_idle_turn(game.game_channel)).await;
+                    let mut result = (autoplay.take_idle_turn(
+                        (game)
+                            .as_ref()
+                            .and_then(|__v| __v.get("game_channel"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null),
+                    ))
+                    .await;
                     if result.is_none() {
                         return Some(());
                     }
                     if __xlate_value_compare("is", &result.clone().unwrap().action, &{
                         let _ = (());
                         serde_json::Value::Null
-                    }) || game.voted_count.contains(&p.id)
+                    }) || (game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("voted_count"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .get(&p.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                        .is_some()
                     {
                         continue;
                     }
-                    // UNIMPLEMENTED: assignment target is unsupported (core/game/jinrou/autoplay.py:153:16)
+                    (game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("voted_count"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        [p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+                        serde_json::to_value(
+                            &(names
+                                .as_object()
+                                .unwrap()
+                                .iter()
+                                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                                .collect::<Vec<(String, serde_json::Value)>>()
+                                .iter()
+                                .cloned()
+                                .filter_map(|__comp_item| {
+                                    let (k, n) = __comp_item.clone();
+                                    if __xlate_value_compare(
+                                        "==",
+                                        &n,
+                                        &result.clone().unwrap().action,
+                                    ) {
+                                        Some(k)
+                                    } else {
+                                        None
+                                    }
+                                })
+                                .iter()
+                                .cloned()
+                                .next()
+                                .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))),
+                        )
+                        .unwrap();
                 }
                 None
             })())

@@ -8745,7 +8745,13 @@ impl _MiningRng {
     pub fn randint<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
-    // UNIMPLEMENTED: return type of `random` cannot be determined uniquely from its return statements (tests/test_items_expansion.py:98:4)
+    pub fn random(&mut self) -> Value {
+        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) {
+            self._floats.pop(0)
+        } else {
+            serde_json::to_value(&(0.99)).unwrap()
+        }
+    }
     pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")
     }
@@ -9822,8 +9828,19 @@ impl MiningDrinkTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.mining_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("session_left").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_42.exit();
     }
@@ -10305,8 +10322,19 @@ impl StealGuardTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_58.exit();
     }
@@ -11137,11 +11165,27 @@ impl LotteryBurnRecycleTest {
         );
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_items_expansion.py:638:12)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.economy_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .pool_balance()) as i128,
+            ),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.economy_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .treasury_balance()) as i128,
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_82.exit();
     }

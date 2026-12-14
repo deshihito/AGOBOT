@@ -778,107 +778,104 @@ pub fn _start_run(
         }
     }
     drop(__lock_0);
-    fn _log(line: String) {
+    let mut _log = |line: String| {
         (state)
             .get("log")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log")))
             .clone()
             .push(format!("{}", line));
-    }
-    fn _work() {
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_2: Option<()> = None;
-            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    let mut profile = {
-                        let __v = (cfg.profile(profile_name)).clone();
-                        if (__v).as_ref().is_some_and(|__x| true) {
-                            __v.unwrap()
-                        } else {
-                            cfg.main
-                        }
-                    };
-                    let mut runner = AgentRunner::new(cfg, project, (), _log, (), (), ());
-                    let mut result =
-                        runner.run(task, profile, mode, { None }, false, true, true, 0);
-                    state["result"] = serde_json::to_value(
-                        &(serde_json::Value::Object(
-                            result
-                                .as_object()
-                                .unwrap()
-                                .iter()
-                                .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                                .collect::<Vec<(String, serde_json::Value)>>()
-                                .iter()
-                                .filter_map(|__comp_item| {
-                                    let (k, v) = __comp_item.clone();
-                                    Some((k, (v).clone()))
-                                })
-                                .collect::<serde_json::Map<_, _>>(),
-                        )),
-                    )
-                    .unwrap();
-                    state["status"] = serde_json::to_value(&("done")).unwrap();
-                    None
-                }));
-            match __try_res_1 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_2 = __r;
+    };
+    let mut _work = || {
+        __xlate_install_exc_hook();
+        let mut __try_ret_2: Option<()> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut profile = {
+                    let __v = (cfg.profile(profile_name)).clone();
+                    if (__v).as_ref().is_some_and(|__x| true) {
+                        __v.unwrap()
                     } else {
+                        cfg.main
                     }
+                };
+                let mut runner = AgentRunner::new(cfg, project, (), _log, (), (), ());
+                let mut result = runner.run(task, profile, mode, { None }, false, true, true, 0);
+                state["result"] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        result
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
+                            .filter_map(|__comp_item| {
+                                let (k, v) = __comp_item.clone();
+                                Some((k, (v).clone()))
+                            })
+                            .collect::<serde_json::Map<_, _>>(),
+                    )),
+                )
+                .unwrap();
+                state["status"] = serde_json::to_value(&("done")).unwrap();
+                None
+            }));
+        match __try_res_1 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_2 = __r;
+                } else {
                 }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
-                                    let exc: String = __exc.msg.clone();
-                                    state["status"] = serde_json::to_value(&("failed")).unwrap();
-                                    state["result"] = serde_json::to_value(
-                                        &(serde_json::Value::Object(
-                                            vec![(
-                                                ("error").to_string(),
-                                                serde_json::to_value(
-                                                    &(format!("{}: {}", "str".to_string(), exc)),
-                                                )
-                                                .unwrap(),
-                                            )]
-                                            .into_iter()
-                                            .collect(),
-                                        )),
-                                    )
-                                    .unwrap();
-                                    None
-                                },
-                            ));
-                            match __h_res_4 {
-                                Ok(__hr) => {
-                                    __try_ret_2 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_3 = Some(__hp);
-                                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                let exc: String = __exc.msg.clone();
+                                state["status"] = serde_json::to_value(&("failed")).unwrap();
+                                state["result"] = serde_json::to_value(
+                                    &(serde_json::Value::Object(
+                                        vec![(
+                                            ("error").to_string(),
+                                            serde_json::to_value(
+                                                &(format!("{}: {}", "str".to_string(), exc)),
+                                            )
+                                            .unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    )),
+                                )
+                                .unwrap();
+                                None
+                            },
+                        ));
+                        match __h_res_4 {
+                            Ok(__hr) => {
+                                __try_ret_2 = __hr;
                             }
-                        } else {
-                            __try_pend_3 = Some(__payload);
+                            Err(__hp) => {
+                                __try_pend_3 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_3 = Some(__payload);
                     }
+                } else {
+                    __try_pend_3 = Some(__payload);
                 }
             }
-            if let Some(__p) = __try_pend_3 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_2 {
-                return;
-            }
         }
-    }
+        if let Some(__p) = __try_pend_3 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_2 {
+            return;
+        }
+    };
     threading.Thread().start();
     run_id
 }

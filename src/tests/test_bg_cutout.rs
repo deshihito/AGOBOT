@@ -6553,13 +6553,37 @@ impl TokenTest {
                 );
             }
         };
-        let (mut token, mut expires_at) = created;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        let (mut token, mut expires_at) = (created).expect("cannot unpack NoneType");
         __xlate_assert_eq(
-            __XlatePyVal::Int(((token.split(".")).len() as i64) as i128),
+            __XlatePyVal::Int((expires_at) as i128),
+            __xlate_py_binop(
+                "+",
+                __XlatePyVal::Int((1700000000) as i128),
+                __XlatePyVal::Int(
+                    (crate::core::general::bg_cutout::__data_BG_CUTOUT_TTL_SECONDS()) as i128,
+                ),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __xlate_py_method(
+                __XlatePyVal::Str((token).to_string()),
+                "startswith",
+                vec![__XlatePyVal::Str(("v1.").to_string())],
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_builtin(
+                "len",
+                vec![__xlate_py_method(
+                    __XlatePyVal::Str((token).to_string()),
+                    "split",
+                    vec![__XlatePyVal::Str((".").to_string())],
+                )],
+            ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
             None,
@@ -6570,29 +6594,32 @@ impl TokenTest {
                 Some(__pyv_6) => __xlate_py_from_json((__pyv_6)),
                 None => __XlatePyVal::Null,
             },
-            __xlate_py_from_json(
-                &(serde_json::Value::Object(
-                    vec![
-                        (("u").to_string(), serde_json::to_value(&(42)).unwrap()),
-                        (
-                            ("p").to_string(),
-                            serde_json::to_value(&("sticker")).unwrap(),
-                        ),
-                        (("g").to_string(), serde_json::to_value(&(100)).unwrap()),
-                        (("c").to_string(), serde_json::to_value(&(7)).unwrap()),
-                        (
-                            ("j").to_string(),
-                            serde_json::to_value(&("job123")).unwrap(),
-                        ),
-                        (
-                            ("exp").to_string(),
-                            serde_json::to_value(&(expires_at)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )),
-            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("u").to_string()),
+                    __XlatePyVal::Int((42) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("p").to_string()),
+                    __XlatePyVal::Str(("sticker").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("g").to_string()),
+                    __XlatePyVal::Int((100) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("c").to_string()),
+                    __XlatePyVal::Int((7) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("j").to_string()),
+                    __XlatePyVal::Str(("job123").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("exp").to_string()),
+                    __XlatePyVal::Int((expires_at) as i128),
+                ),
+            ]),
             self.__base.long_message,
             None,
         );
@@ -6604,14 +6631,21 @@ impl TokenTest {
             false,
         );
         let (mut t1, _) =
-            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+            (create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
                 None
-            });
+            }))
+            .expect("cannot unpack NoneType");
         let (mut t2, _) =
-            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+            (create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
                 None
-            });
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+            }))
+            .expect("cannot unpack NoneType");
+        __xlate_assert_ne(
+            __XlatePyVal::Str((t1).to_string()),
+            __XlatePyVal::Str((t2).to_string()),
+            self.__base.long_message,
+            None,
+        );
         drop(__envpatch_7);
     }
     pub fn test_expired_token_rejected(&mut self) {
@@ -6620,11 +6654,12 @@ impl TokenTest {
             false,
         );
         let (mut token, mut expires_at) =
-            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+            (create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
                 None
-            });
+            }))
+            .expect("cannot unpack NoneType");
         {
-            let __v = match &(verify_bgcut_token(token, expires_at)) {
+            let __v = match &(verify_bgcut_token(token, Some(((expires_at) as f64)))) {
                 Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
                 None => __XlatePyVal::Null,
             };
@@ -6637,7 +6672,7 @@ impl TokenTest {
             }
         };
         {
-            let __v = match &(verify_bgcut_token(token, expires_at + 1)) {
+            let __v = match &(verify_bgcut_token(token, Some(((expires_at + 1) as f64)))) {
                 Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
                 None => __XlatePyVal::Null,
             };
@@ -6657,10 +6692,17 @@ impl TokenTest {
             false,
         );
         let (mut token, _) =
-            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+            (create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
                 None
-            });
-        let (mut head, mut payload, mut sig) = token.split(".");
+            }))
+            .expect("cannot unpack NoneType");
+        let (mut head, mut payload, mut sig) = {
+            let __seq = &(token
+                .split(&".")
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>());
+            (__seq[0].clone(), __seq[1].clone(), __seq[2].clone())
+        };
         let mut forged_payload = crate::core::general::bg_cutout::_b64url_encode(vec![
             123u8, 34u8, 117u8, 34u8, 58u8, 57u8, 57u8, 57u8, 44u8, 34u8, 101u8, 120u8, 112u8,
             34u8, 58u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 125u8,
@@ -6780,16 +6822,23 @@ impl TokenTest {
             vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
             false,
         );
-        let (mut token, _) = create_bgcut_token(
+        let (mut token, _) = (create_bgcut_token(
             5,
             "emoji".to_string(),
             6,
             7,
             Some(((1700000000) as f64)),
             Some("j".to_string()),
-        );
+        ))
+        .expect("cannot unpack NoneType");
         drop(__envpatch_30);
-        let (mut version, mut payload_b64, mut sig_b64) = token.split(".");
+        let (mut version, mut payload_b64, mut sig_b64) = {
+            let __seq = &(token
+                .split(&".")
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>());
+            (__seq[0].clone(), __seq[1].clone(), __seq[2].clone())
+        };
         let mut expected = __XlateHash {
             algo: "sha256".to_string(),
             data: Vec::new(),
@@ -6800,8 +6849,19 @@ impl TokenTest {
             )),
         }
         .digest();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((sig_b64).to_string()),
+            __xlate_py_method(
+                __xlate_py_method(
+                    __XlatePyVal::Bytes((__xlate_b64encode(&expected, true)).clone()),
+                    "rstrip",
+                    vec![__XlatePyVal::Bytes((vec![61u8]).clone())],
+                ),
+                "decode",
+                vec![],
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -7036,14 +7096,35 @@ impl FlowTest {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
         (harness.__base._bgcut_start(interaction)).await;
-        let (mut args, mut kwargs) = ((interaction.response).attr("send_message")).call_args();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        let (mut args, mut kwargs) = {
+            let __c = ((interaction.response).attr("send_message")).call_args();
+            (__c.args_pyval(), __c.kwargs_pyval())
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ブラウザ").to_string()),
+            __xlate_py_subscript((args).clone(), __XlatePyVal::Int((0) as i128)),
+            self.__base.long_message,
+            None,
         );
-        let mut view = kwargs["view"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_method(
+                (kwargs).clone(),
+                "get",
+                vec![
+                    __XlatePyVal::Str(("ephemeral").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ],
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut view =
+            __xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("view").to_string()));
+        __xlate_assert_eq(
+            (__xlate_py_attr((view).clone(), "user_id")).clone(),
+            __XlatePyVal::Int((42) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_choose_issues_link_ephemerally_and_edits_panel(&mut self) {
@@ -7059,23 +7140,84 @@ impl FlowTest {
             ._bgcut_choose(interaction, "sticker".to_string(), view))
         .await;
         drop(__envpatch_31);
-        let (mut _args, mut ekwargs) = ((interaction.response).attr("edit_message")).call_args();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        let (mut _fargs, mut fkwargs) = ((interaction.followup).attr("send")).call_args();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut content = if fkwargs.contains(&"content") {
-            fkwargs["content"]
-        } else {
-            _fargs[(0) as usize]
+        let (mut _args, mut ekwargs) = {
+            let __c = ((interaction.response).attr("edit_message")).call_args();
+            (__c.args_pyval(), __c.kwargs_pyval())
         };
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut token = content.split("`")[(1) as usize].rsplit("/", 1)[(-1) as usize];
+        __xlate_assert_in(
+            __XlatePyVal::Str(("発行しました").to_string()),
+            __xlate_py_subscript(
+                (ekwargs).clone(),
+                __XlatePyVal::Str(("content").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("agobot.app/bgcut/").to_string()),
+            __xlate_py_subscript(
+                (ekwargs).clone(),
+                __XlatePyVal::Str(("content").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v =
+                __xlate_py_subscript((ekwargs).clone(), __XlatePyVal::Str(("view").to_string()));
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        let (mut _fargs, mut fkwargs) = {
+            let __c = ((interaction.followup).attr("send")).call_args();
+            (__c.args_pyval(), __c.kwargs_pyval())
+        };
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                (fkwargs).clone(),
+                __XlatePyVal::Str(("ephemeral").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut content = if fkwargs.contains(&"content") {
+            __xlate_py_subscript(
+                (fkwargs).clone(),
+                __XlatePyVal::Str(("content").to_string()),
+            )
+        } else {
+            __xlate_py_subscript((_fargs).clone(), __XlatePyVal::Int((0) as i128))
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("https://agobot.app/bgcut/v1.").to_string()),
+            (content).clone(),
+            self.__base.long_message,
+            None,
+        );
+        let mut token = __xlate_py_subscript(
+            (__xlate_py_method(
+                __xlate_py_subscript(
+                    __xlate_py_method(
+                        (content).clone(),
+                        "split",
+                        vec![__XlatePyVal::Str(("`").to_string())],
+                    ),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                "rsplit",
+                vec![
+                    __XlatePyVal::Str(("/").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ],
+            ))
+            .clone(),
+            __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
+        );
         let __envpatch_32 = __XlateEnvPatch::new(
             vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
             false,
@@ -7130,9 +7272,21 @@ impl FlowTest {
             self.__base.long_message,
             None,
         );
-        let mut link_view = fkwargs["view"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut link_view =
+            __xlate_py_subscript((fkwargs).clone(), __XlatePyVal::Str(("view").to_string()));
+        __xlate_assert_eq(
+            (__xlate_py_attr(
+                (__xlate_py_subscript(
+                    (__xlate_py_attr((link_view).clone(), "children")).clone(),
+                    __XlatePyVal::Int((0) as i128),
+                ))
+                .clone(),
+                "url",
+            ))
+            .clone(),
+            __XlatePyVal::Str((format!("https://agobot.app/bgcut/{}", token)).to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Int((42) as i128),
@@ -7155,23 +7309,56 @@ impl FlowTest {
             ._bgcut_choose(interaction, "emoji".to_string(), view))
         .await;
         drop(__patchguard_46);
-        let (mut _fargs, mut fkwargs) = ((interaction.followup).attr("send")).call_args();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut content = if fkwargs.contains(&"content") {
-            fkwargs["content"]
-        } else {
-            _fargs[(0) as usize]
+        let (mut _fargs, mut fkwargs) = {
+            let __c = ((interaction.followup).attr("send")).call_args();
+            (__c.args_pyval(), __c.kwargs_pyval())
         };
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                (fkwargs).clone(),
+                __XlatePyVal::Str(("ephemeral").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut content = if fkwargs.contains(&"content") {
+            __xlate_py_subscript(
+                (fkwargs).clone(),
+                __XlatePyVal::Str(("content").to_string()),
+            )
+        } else {
+            __xlate_py_subscript((_fargs).clone(), __XlatePyVal::Int((0) as i128))
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("未設定").to_string()),
+            (content).clone(),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_start_cooldown_blocks_reissue(&mut self) {
         let mut harness = _Harness::new(());
         harness._bgcut_last_issue[42] = serde_json::to_value(&(__xlate_monotonic())).unwrap();
         let mut interaction = _FakeInteraction::new(42, 7, 100);
         (harness.__base._bgcut_start(interaction)).await;
-        let (mut _args, mut kwargs) = ((interaction.response).attr("send_message")).call_args();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let (mut _args, mut kwargs) = {
+            let __c = ((interaction.response).attr("send_message")).call_args();
+            (__c.args_pyval(), __c.kwargs_pyval())
+        };
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                (kwargs).clone(),
+                __XlatePyVal::Str(("ephemeral").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("待ってから").to_string()),
+            __xlate_py_subscript((_args).clone(), __XlatePyVal::Int((0) as i128)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -7959,8 +8146,18 @@ impl RegistryTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .risk
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("blocked").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"

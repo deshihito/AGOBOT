@@ -10314,12 +10314,12 @@ impl DispatchTest {
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(modal) {
-                    Some(__pyv_24) => __xlate_py_from_json((__pyv_24)),
-                    None => __XlatePyVal::Null,
-                },
-                "action",
+            __xlate_py_from_json(
+                &((modal)
+                    .as_ref()
+                    .and_then(|__v| __v.get("action"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("sell").to_string()),
             self.__base.long_message,
@@ -10372,8 +10372,8 @@ impl DirectExecutionTest {
         __errs
     }
     pub fn test_mining_button_executes_and_refreshes_panel(&mut self) {
-        let __td_25 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_25.name();
+        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_22.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut env = _build(tmp, wallet);
         env.get_attr("economy_store").add_loss(100000);
@@ -10394,7 +10394,7 @@ impl DirectExecutionTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_28| __xlate_py_from_json((__pyv_28)))
+                        .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
                         .collect(),
                 )],
             ),
@@ -10435,11 +10435,11 @@ impl DirectExecutionTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_25.exit();
+        __td_22.exit();
     }
     pub fn test_claim_button_reports_and_refreshes(&mut self) {
-        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_29.name();
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
@@ -10453,7 +10453,7 @@ impl DirectExecutionTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                        .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
                         .collect(),
                 )],
             ),
@@ -10476,7 +10476,7 @@ impl DirectExecutionTest {
             self.__base.long_message,
             None,
         );
-        __td_29.exit();
+        __td_26.exit();
     }
 }
 

@@ -132,5 +132,152 @@
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/nurupo_rta/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:23:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:24:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:47:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_normalize` inferred from same-module call sites/defaults: content: Option<String>"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:49:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:52:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `is_nurupo` inferred from same-module call sites/defaults: content: String"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:58:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `is_ga` inferred from same-module call sites/defaults: content: Option<String>"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:73:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:83:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:112:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:137:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_pair_records` inferred from same-module call sites/defaults: records: Vec<Value>"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:142:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:143:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:156:18",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:163:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:181:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_rank_of` inferred from same-module call sites/defaults: rows: Vec<Value>"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:206:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_save` inferred as `Value`"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

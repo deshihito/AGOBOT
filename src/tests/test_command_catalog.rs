@@ -12218,11 +12218,11 @@ impl CommandCatalogTest {
         }
     }
     pub fn test_autocomplete(&mut self) {
-        let mut complete = CommandCatalogTest::__classvar_cog()
-            .lock()
-            .unwrap()
-            .clone()
-            .help_command_autocomplete;
+        let mut complete = (CommandCatalogTest::__classvar_cog().lock().unwrap().clone())
+            .as_ref()
+            .and_then(|__v| __v.get("help_command_autocomplete"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         let mut interaction = fake_interaction(self.bot);
         let mut choices = self.run_async(complete(interaction, "vc"));
         todo!(
@@ -12281,12 +12281,14 @@ impl CommandCatalogTest {
         );
     }
     pub fn test_help_command_overview_detail_and_unknown(&mut self) {
-        let mut callback = CommandCatalogTest::__classvar_cog()
-            .lock()
-            .unwrap()
-            .clone()
-            .help
-            .callback;
+        let mut callback = (CommandCatalogTest::__classvar_cog().lock().unwrap().clone())
+            .as_ref()
+            .and_then(|__v| __v.get("help"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .get("callback")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         let mut interaction = fake_interaction(self.bot);
         self.run_async(callback(
             CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),

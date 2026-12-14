@@ -2320,8 +2320,11 @@ pub fn block_message(
     } else {
         shared_store()
     };
-    let mut remaining = store.remaining_seconds(format!("{}", user_id), now);
-    if remaining <= 0 {
+    let mut remaining = (store)
+        .as_mut()
+        .expect("NoneType has no attribute")
+        .remaining_seconds(format!("{}", user_id), now);
+    if remaining <= 0.0 {
         return { None };
     }
     Some(format!(

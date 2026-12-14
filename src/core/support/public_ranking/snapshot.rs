@@ -1793,7 +1793,7 @@ pub fn pool_rta_boards(
             ));
         }
     }
-    fn sort_key(item: &Value) -> (i64, String, i64) {
+    let mut sort_key = |item: &Value| -> (i64, String, i64) {
         let mut elapsed = _as_int(__get(&item, "elapsed_ms"));
         (
             if slowest { -elapsed } else { elapsed },
@@ -1807,7 +1807,7 @@ pub fn pool_rta_boards(
             }),
             _as_int(__get(&item, "user_id")),
         )
-    }
+    };
     __xlate_slice_vec(
         &{
             let __v = pooled.clone();
@@ -2311,9 +2311,10 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
     let mut exp_rows = build_rows(exp_data, "general", ());
     // project import `config` resolved via crate::
     fn _fetch_coins() -> Vec<Value> {
-        let mut response = config
-            .db_api
-            .table("users")
+        let mut response = (config.db_api)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .table("users".to_string())
             .select("user_id, balance")
             .order("balance")
             .limit(TOP_N)
@@ -2326,9 +2327,10 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         let mut events: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut picked: Vec<Value> = Vec::<serde_json::Value>::new();
         for page in 0..3 {
-            let mut response = config
-                .db_api
-                .table("bump_rta_events")
+            let mut response = (config.db_api)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .table("bump_rta_events".to_string())
                 .select("user_id, elapsed_ms, completed_at")
                 .eq("event_type", event_type)
                 .order("elapsed_ms")

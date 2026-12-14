@@ -9669,7 +9669,7 @@ impl EmbedBuilderTest {
         ))
         .await;
         let mut guild = FakeGuild::new();
-        fn interaction() -> __XlateNamespace {
+        let mut interaction = || -> __XlateNamespace {
             __XlateNamespace::new(vec![
                 ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
                 ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -9704,7 +9704,7 @@ impl EmbedBuilderTest {
                     .unwrap(),
                 ),
             ])
-        }
+        };
         let mut too_long =
             crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(1);
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:213:8)
@@ -9774,7 +9774,7 @@ impl EmbedBuilderTest {
             // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:238:12)
             item
         }
-        fn interaction() -> __XlateNamespace {
+        let mut interaction = || -> __XlateNamespace {
             __XlateNamespace::new(vec![
                 ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
                 ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -9809,7 +9809,7 @@ impl EmbedBuilderTest {
                     .unwrap(),
                 ),
             ])
-        }
+        };
         let mut first = interaction();
         let mut second = interaction();
         (modal().on_submit(first)).await;

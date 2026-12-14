@@ -1365,10 +1365,16 @@ impl QuizSession {
                 gained[uid] = serde_json::to_value(&(0)).unwrap();
                 continue;
             }
-            let (mut choice, mut ratio) = (self.answers)
-                .get(uid)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid)))
-                .clone();
+            let (mut choice, mut ratio) = {
+                let __seq = &((self.answers)
+                    .get(uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid)))
+                    .clone());
+                (
+                    __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                    __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+                )
+            };
             let mut is_correct = __xlate_value_compare(
                 "==",
                 &choice,

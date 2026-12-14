@@ -1945,7 +1945,7 @@ pub struct LoveLetterGame {
     pub turn_index: Option<Value>,
     pub round_over: bool,
     pub round_winners: Vec<Value>,
-    pub drawn: Option<Value>,
+    pub drawn: Value,
 }
 impl LoveLetterGame {
     pub fn __xlate_placeholder() -> Self {
@@ -1966,7 +1966,7 @@ impl LoveLetterGame {
             turn_index: None,
             round_over: false,
             round_winners: Vec::new(),
-            drawn: None,
+            drawn: serde_json::Value::Null,
         }
     }
     pub fn new(player_ids: Value, rng: __XlateRandom) -> Self {
@@ -1987,7 +1987,7 @@ impl LoveLetterGame {
             turn_index: None,
             round_over: false,
             round_winners: Vec::new(),
-            drawn: None,
+            drawn: serde_json::Value::Null,
         };
         let mut ids = {
             let __v = (player_ids);
@@ -2088,7 +2088,7 @@ impl LoveLetterGame {
         self.turn_index = Some(serde_json::to_value(&(self.players.index(starter))).unwrap());
         self.round_over = false;
         self.round_winners = Vec::<serde_json::Value>::new();
-        self.drawn = None;
+        self.drawn = serde_json::Value::Null;
     }
     pub fn current(&mut self) -> Option<Value> {
         if self.round_over {
@@ -2111,9 +2111,9 @@ impl LoveLetterGame {
             self.protected.remove(&player);
         };
         if (self.deck).as_ref().is_some_and(|__x| __truthy(__x)) {
-            self.drawn = Some(serde_json::to_value(&(self.deck.pop())).unwrap());
+            self.drawn = self.deck.pop();
         } else {
-            self.drawn = None;
+            self.drawn = serde_json::Value::Null;
         }
         player
     }
@@ -2258,11 +2258,25 @@ impl LoveLetterGame {
         if reached {
             self.game_winner = Some(serde_json::to_value(&(max(reached))).unwrap());
         } else if self.round_no >= MAX_ROUNDS {
-            let mut best = max(self.tokens.values());
+            let mut best = self
+                .tokens
+                .values()
+                .iter()
+                .cloned()
+                .reduce(|__a: Value, __b: Value| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
+                });
             let mut cands = self
                 .players
                 .into_iter()
-                .filter(|pid| self.tokens[pid] == best)
+                .filter(|pid| __xlate_value_compare("==", &self.tokens[pid], &best))
                 .map(|pid| pid)
                 .collect::<Vec<_>>();
             self.game_winner = Some(

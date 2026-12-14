@@ -9889,8 +9889,21 @@ impl OnMessageTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        self.channel.send.assert_awaited_once();
-        let mut kwargs = self.channel.send.await_args.kwargs;
+        (self.channel)
+            .as_ref()
+            .and_then(|__v| __v.get("send"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
+        let mut kwargs = (self.channel)
+            .as_ref()
+            .and_then(|__v| __v.get("send"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .get("await_args")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .kwargs;
         let mut embed = kwargs["embed"];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -9909,7 +9922,12 @@ impl OnMessageTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        self.channel.send.assert_not_awaited();
+        (self.channel)
+            .as_ref()
+            .and_then(|__v| __v.get("send"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_not_awaited();
         (self.say(3, "ガッ", 2, HashMap::new())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.records()).len() as i64) as i128),
@@ -10074,10 +10092,14 @@ impl OnMessageTest {
         (self.say(3, "ガッ", 11, HashMap::new())).await;
         (self.say(2, "ぬるぽ", 20, HashMap::new())).await;
         (self.say(3, "ガッ", 22, HashMap::new())).await;
-        let mut descriptions = self
-            .channel
-            .send
-            .await_args_list
+        let mut descriptions = (self.channel)
+            .as_ref()
+            .and_then(|__v| __v.get("send"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .get("await_args_list")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
             .into_iter()
             .map(|call| call.kwargs["embed"].description)
             .collect::<Vec<_>>();
@@ -11113,11 +11135,31 @@ impl RegistrationTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .genre
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("boardnotify_rta").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .label
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("ぬるぽRTA").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rankings_hub_has_nurupo_next_to_sokunuke(&mut self) {

@@ -2312,18 +2312,21 @@ pub fn parse_card(card: String) -> (Option<String>, String) {
     }
     if format!("{}", card).contains("の") {
         let (mut color, mut value) = {
-            let __m = 1;
-            if __m < 0 {
-                format!("{}", card)
-                    .split(&"の")
-                    .map(|__s| __s.to_string())
-                    .collect::<Vec<String>>()
-            } else {
-                format!("{}", card)
-                    .splitn((__m + 1) as usize, &"の")
-                    .map(|__s| __s.to_string())
-                    .collect::<Vec<String>>()
-            }
+            let __seq = &({
+                let __m = 1;
+                if __m < 0 {
+                    format!("{}", card)
+                        .split(&"の")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                } else {
+                    format!("{}", card)
+                        .splitn((__m + 1) as usize, &"の")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                }
+            });
+            (__seq[0].clone(), __seq[1].clone())
         };
         return (Some(color), value);
     }

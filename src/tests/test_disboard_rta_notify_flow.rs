@@ -10046,9 +10046,112 @@ impl FakeTable {
     pub fn limit<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `limit` has unannotated parameter `n`")
     }
-    // UNIMPLEMENTED: return type of `_rows` cannot be determined uniquely from its return statements (tests/test_disboard_rta_notify_flow.py:167:4)
-    pub fn _match<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_match` has unannotated parameter `row`")
+    pub fn _rows(&mut self) -> Value {
+        ((self._db)
+            .as_ref()
+            .and_then(|__v| __v.get("tables"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .as_object_mut()
+        .unwrap()
+        .entry(self._name)
+        .or_insert(serde_json::Value::Array(vec![]))
+        .clone()
+    }
+    pub fn _match(&mut self, row: &Value) -> bool {
+        for (col, val) in self._filters.as_object().unwrap().iter() {
+            if __truthy(
+                &({
+                    let __v = (val.is_array()).clone();
+                    if __v {
+                        {
+                            let __v = (val.as_array().unwrap().clone()).clone();
+                            if __truthy(&(__v)) {
+                                serde_json::to_value(
+                                    &(__xlate_value_compare(
+                                        "==",
+                                        &__xlate_index(&val.as_array().unwrap().clone(), 0 as i64),
+                                        &serde_json::to_value(&("__in__")).unwrap(),
+                                    )),
+                                )
+                                .unwrap()
+                            } else {
+                                (__v).clone()
+                            }
+                        }
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
+                if !{
+                    let __v = (__xlate_index(&val.as_array().unwrap().clone(), 1 as i64));
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|v| __str_of(&v))
+                .collect::<Vec<_>>()
+                .contains(&(__str_of(&__get(&row, col))))
+                {
+                    return false;
+                }
+            } else if __truthy(
+                &({
+                    let __v = (val.is_array()).clone();
+                    if __v {
+                        {
+                            let __v = (val.as_array().unwrap().clone()).clone();
+                            if __truthy(&(__v)) {
+                                serde_json::to_value(
+                                    &(__xlate_value_compare(
+                                        "==",
+                                        &__xlate_index(&val.as_array().unwrap().clone(), 0 as i64),
+                                        &serde_json::to_value(&("__lt__")).unwrap(),
+                                    )),
+                                )
+                                .unwrap()
+                            } else {
+                                (__v).clone()
+                            }
+                        }
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
+                if !(__xlate_value_compare("is-not", &(__get(&row, col)).clone(), &{
+                    let _ = (());
+                    serde_json::Value::Null
+                }) && __str_of(&__get(&row, col))
+                    < __str_of(&__xlate_index(&val.as_array().unwrap().clone(), 1 as i64)))
+                {
+                    return false;
+                }
+            } else if __xlate_value_compare("is", &(val).clone(), &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
+                if __xlate_value_compare("is-not", &(__get(&row, col)).clone(), &{
+                    let _ = (());
+                    serde_json::Value::Null
+                }) {
+                    return false;
+                }
+            } else if __str_of(&__get(&row, col)) != __str_of(&val) {
+                return false;
+            }
+        }
+        true
     }
     pub fn execute(&mut self) -> __XlateNamespace {
         let mut rows = self._rows();
@@ -10056,11 +10159,24 @@ impl FakeTable {
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
                 serde_json::to_value(
-                    &(rows
-                        .into_iter()
-                        .filter(|r| self._match(r))
-                        .map(|r| dict(r))
-                        .collect::<Vec<_>>()),
+                    &({
+                        let __v = (rows);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .filter(|r| self._match(&(r)))
+                    .map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null))
+                    .collect::<Vec<_>>()),
                 )
                 .unwrap(),
             )]);
@@ -10086,10 +10202,24 @@ impl FakeTable {
             .filter(|k| k.strip())
             .map(|k| k.strip())
             .collect::<Vec<_>>();
-            for row in rows {
+            for row in {
+                let __v = (rows);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
                 if keys
                     && keys.into_iter().all(|k| {
-                        format!("{}", row.get((*k)))
+                        __str_of(&__get(&row, (*k)))
                             == __str_of(&match &(self._values) {
                                 Some(__xlate_dict) => __get(&__xlate_dict, (*k)),
                                 None => __xlate_raise(
@@ -10100,7 +10230,17 @@ impl FakeTable {
                     })
                 {
                     if !(self._ignore) {
-                        row.update(self._values);
+                        {
+                            let __src = serde_json::to_value(&(self._values)).unwrap();
+                            if let Some(__o) = __src.as_object() {
+                                for (__k, __v) in __o {
+                                    (row)
+                                        .as_object_mut()
+                                        .unwrap()
+                                        .insert(__k.clone(), __v.clone());
+                                }
+                            }
+                        };
                     }
                     return __XlateNamespace::new(vec![(
                         "data".to_string(),
@@ -10115,9 +10255,33 @@ impl FakeTable {
             )]);
         }
         if self._action.as_str() == "update" {
-            for row in rows {
-                if self._match(row) {
-                    row.update(self._values);
+            for row in {
+                let __v = (rows);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
+                if self._match(&(row)) {
+                    {
+                        let __src = serde_json::to_value(&(self._values)).unwrap();
+                        if let Some(__o) = __src.as_object() {
+                            for (__k, __v) in __o {
+                                (row)
+                                    .as_object_mut()
+                                    .unwrap()
+                                    .insert(__k.clone(), __v.clone());
+                            }
+                        }
+                    };
                 }
             }
             return __XlateNamespace::new(vec![(
@@ -10126,7 +10290,31 @@ impl FakeTable {
             )]);
         }
         if self._action.as_str() == "delete" {
-            // UNIMPLEMENTED: assignment target is unsupported (tests/test_disboard_rta_notify_flow.py:207:12)
+            (self._db)
+                .as_ref()
+                .and_then(|__v| __v.get("tables"))
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)[self._name] = serde_json::to_value(
+                &({
+                    let __v = (rows);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter(|r| !(self._match(&(r))))
+                .map(|r| r)
+                .collect::<Vec<_>>()),
+            )
+            .unwrap();
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
                 serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),

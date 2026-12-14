@@ -2,8 +2,8 @@
  "source": "tests/test_api_client.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 50,
+ "total": 67,
+ "full": 58,
  "partial": 3,
  "unsupported": [
   {
@@ -37,22 +37,37 @@
    "reason": "decorator `@patch(\"core.support.api_client.requests.post\")` on method `test_server_error_becomes_api_error_without_leaking_key` is unsupported (mock patching is not modelled)"
   },
   {
-   "src": "tests/test_api_client.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_api_client.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_api_client.py:83:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `range` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_api_client.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_api_client.py:72:49",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_api_client.py:73:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

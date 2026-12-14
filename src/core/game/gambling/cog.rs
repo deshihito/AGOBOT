@@ -827,6 +827,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -3925,10 +3928,28 @@ pub fn _slot_embed(
     session_pnl: Option<i64>,
 ) -> __XlateEmbed {
     let mut store = cog.store;
-    let mut state = store.user_state(format!("{}", user_id));
-    let mut session = store.session(format!("{}", user_id));
-    if session.is_some() && session["kind"] != "slot" {
-        session = ();
+    let mut state = (store)
+        .as_mut()
+        .expect("NoneType has no attribute")
+        .user_state(format!("{}", user_id));
+    let mut session = (store)
+        .as_mut()
+        .expect("NoneType has no attribute")
+        .session(format!("{}", user_id));
+    if session.is_some()
+        && __xlate_value_compare(
+            "!=",
+            &(session.clone().unwrap())
+                .get("kind")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                .clone(),
+            &serde_json::to_value(&("slot")).unwrap(),
+        )
+    {
+        session = {
+            let _ = (());
+            None
+        };
     }
     let mut color = GAMBLING_COLOR;
     if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -3952,9 +3973,29 @@ pub fn _slot_embed(
             "セッション".to_string(),
             format!(
                 "消化 **{}** 回／残り **{} / {}** 回",
-                session["total"] - session["remaining"],
-                session["remaining"],
-                session["total"]
+                __str_of(&__xlate_value_binop(
+                    "-",
+                    &(session.clone().unwrap())
+                        .get("total")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total")))
+                        .clone(),
+                    &(session.clone().unwrap())
+                        .get("remaining")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "remaining")))
+                        .clone()
+                )),
+                __str_of(
+                    &(session.clone().unwrap())
+                        .get("remaining")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "remaining")))
+                        .clone()
+                ),
+                __str_of(
+                    &(session.clone().unwrap())
+                        .get("total")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total")))
+                        .clone()
+                )
             ),
             true,
         );
@@ -3970,17 +4011,66 @@ pub fn _slot_embed(
         );
     }
     let mut state_lines: Vec<String> = Vec::new();
-    if state["kakuhen"] > 0 {
-        state_lines.push(format!("⚡ 確変残り **{}** 回", state["kakuhen"]));
+    if __xlate_value_compare(
+        ">",
+        &(state)
+            .get("kakuhen")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kakuhen")))
+            .clone(),
+        &serde_json::to_value(&(0)).unwrap(),
+    ) {
+        state_lines.push(format!(
+            "⚡ 確変残り **{}** 回",
+            __str_of(
+                &(state)
+                    .get("kakuhen")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kakuhen")))
+                    .clone()
+            )
+        ));
     }
-    if state["internal_mode"] != "NORMAL" {
-        state_lines.push(format!("モード: **{}**", state["internal_mode"]));
+    if __xlate_value_compare(
+        "!=",
+        &(state)
+            .get("internal_mode")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "internal_mode")))
+            .clone(),
+        &serde_json::to_value(&("NORMAL")).unwrap(),
+    ) {
+        state_lines.push(format!(
+            "モード: **{}**",
+            __str_of(
+                &(state)
+                    .get("internal_mode")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "internal_mode")))
+                    .clone()
+            )
+        ));
     }
     state_lines.push(format!(
         "連勝 {}／連敗 {}",
-        state["win_streak"], state["lose_streak"]
+        __str_of(
+            &(state)
+                .get("win_streak")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "win_streak")))
+                .clone()
+        ),
+        __str_of(
+            &(state)
+                .get("lose_streak")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lose_streak")))
+                .clone()
+        )
     ));
-    state_lines.push(format!("6カウンタ: {}", state["six_counter"]));
+    state_lines.push(format!(
+        "6カウンタ: {}",
+        __str_of(
+            &(state)
+                .get("six_counter")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "six_counter")))
+                .clone()
+        )
+    ));
     embed.add_field("内部状態".to_string(), state_lines.join("\n"), false);
     if balance.is_some() {
         embed.add_field(
@@ -4041,7 +4131,63 @@ pub fn _double_payable(cog: GamblingCog, bet: i64, multiplier: f64) -> (i64, i64
     if profit <= 0 {
         return (nominal, nominal);
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (available) escape into enclosing scope (core/game/gambling/cog.py:397:4)
+    let mut available: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_13: Option<(i64, i64)> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, i64)> {
+                available = (cog.economy_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .pool_balance()
+                    + (cog.economy_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .treasury_balance();
+                None
+            }));
+        match __try_res_12 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_13 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<(i64, i64)> {
+                                return Some((nominal, nominal));
+                                None
+                            },
+                        ));
+                        match __h_res_15 {
+                            Ok(__hr) => {
+                                __try_ret_13 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_14 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_14 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_14 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_13 {
+            return __v;
+        }
+    }
     (
         nominal,
         ((bet) as i64) + std::cmp::min(profit, std::cmp::max(0, ((available) as i64))),
@@ -4049,12 +4195,62 @@ pub fn _double_payable(cog: GamblingCog, bet: i64, multiplier: f64) -> (i64, i64
 }
 
 pub fn _double_status_text(cog: GamblingCog, user_id: i64) -> String {
-    let mut session = cog.store.session(format!("{}", user_id));
-    if session.is_none() || session["kind"] != "double" {
+    let mut session = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .session(format!("{}", user_id));
+    if session.is_none()
+        || __xlate_value_compare(
+            "!=",
+            &(session.clone().unwrap())
+                .get("kind")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                .clone(),
+            &serde_json::to_value(&("double")).unwrap(),
+        )
+    {
         return "セッションはありません。ベットして始められます。".to_string();
     }
-    let (mut nominal, mut payable) = _double_payable(cog, session["bet"], session["multiplier"]);
-    let mut text = format!("BET: **{} AGO**／倍率: **{}**／現在価値: **{} AGO**／GO成功: **{} 回**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), _fmt_multiplier(session["multiplier"]), __xlate_pyformat_i64(payable, ","), session["streak"]);
+    let (mut nominal, mut payable) = _double_payable(
+        cog,
+        ((session.clone().unwrap())
+            .get("bet")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet")))
+            .clone())
+        .as_i64()
+        .unwrap(),
+        ((session.clone().unwrap())
+            .get("multiplier")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "multiplier")))
+            .clone())
+        .as_f64()
+        .unwrap(),
+    );
+    let mut text = format!(
+        "BET: **{} AGO**／倍率: **{}**／現在価値: **{} AGO**／GO成功: **{} 回**",
+        __xlate_pyformat_value(
+            &(session.clone().unwrap())
+                .get("bet")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet")))
+                .clone(),
+            ","
+        ),
+        _fmt_multiplier(
+            ((session.clone().unwrap())
+                .get("multiplier")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "multiplier")))
+                .clone())
+            .as_f64()
+            .unwrap()
+        ),
+        __xlate_pyformat_i64(payable, ","),
+        __str_of(
+            &(session.clone().unwrap())
+                .get("streak")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "streak")))
+                .clone()
+        )
+    );
     if payable < nominal {
         text.push_str(&format!(
             "\n（倍率どおりは {} AGO／バンクロール不足で減額中）",
@@ -4085,12 +4281,32 @@ pub fn _double_embed(
         );
     }
     embed.add_field("状態".to_string(), _double_status_text(cog, user_id), false);
-    let mut state = cog.store.user_state(format!("{}", user_id));
+    let mut state = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .user_state(format!("{}", user_id));
     embed.add_field(
         "内部状態".to_string(),
         format!(
             "モード: **{}**\n連勝 {}／連敗 {}",
-            state["internal_mode"], state["win_streak"], state["lose_streak"]
+            __str_of(
+                &(state)
+                    .get("internal_mode")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "internal_mode")))
+                    .clone()
+            ),
+            __str_of(
+                &(state)
+                    .get("win_streak")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "win_streak")))
+                    .clone()
+            ),
+            __str_of(
+                &(state)
+                    .get("lose_streak")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lose_streak")))
+                    .clone()
+            )
         ),
         false,
     );
@@ -4129,26 +4345,79 @@ pub fn _blackjack_embed(
             false,
         );
     }
-    let mut session = cog.store.session(format!("{}", user_id));
-    if session.is_some() && session["kind"] == "blackjack" {
+    let mut session = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .session(format!("{}", user_id));
+    if session.is_some()
+        && __xlate_value_compare(
+            "==",
+            &(session.clone().unwrap())
+                .get("kind")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                .clone(),
+            &serde_json::to_value(&("blackjack")).unwrap(),
+        )
+    {
         if board {
             embed.set_image(format!(
                 "attachment://{}",
                 crate::core::game::gambling::blackjack_image::FILENAME
             ));
         } else {
-            let mut total = crate::core::game::gambling::gambling::calc_total(session["player"]);
+            let mut total = crate::core::game::gambling::gambling::calc_total(
+                (session.clone().unwrap())
+                    .get("player")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "player")))
+                    .clone(),
+            );
             embed.add_field(
                 "あなたの手札".to_string(),
-                format!("{}（{}）", session["player"], total),
+                format!(
+                    "{}（{}）",
+                    __str_of(
+                        &(session.clone().unwrap())
+                            .get("player")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "player")))
+                            .clone()
+                    ),
+                    total
+                ),
                 true,
             );
             embed.add_field(
                 "ディーラー".to_string(),
-                format!("{} ?", session["dealer"][(0) as usize]),
+                format!(
+                    "{} ?",
+                    __str_of(
+                        &((session.clone().unwrap())
+                            .get("dealer")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dealer")))
+                            .clone())
+                        .get((0) as usize)
+                        .unwrap_or_else(|| __xlate_raise(
+                            "IndexError",
+                            "list index out of range".to_string()
+                        ))
+                        .clone()
+                    )
+                ),
                 true,
             );
-            embed.add_field("ベット".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+            embed.add_field(
+                "ベット".to_string(),
+                format!(
+                    "**{} AGO**",
+                    __xlate_pyformat_value(
+                        &(session.clone().unwrap())
+                            .get("bet")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet")))
+                            .clone(),
+                        ","
+                    )
+                ),
+                true,
+            );
         }
     } else if board {
         embed.set_image(format!(
@@ -4216,39 +4485,135 @@ pub fn _duel_embed(
         Some(GAMBLING_COLOR),
         None,
     );
-    let mut own = store.duel_of(format!("{}", user_id));
+    let mut own = (store)
+        .as_mut()
+        .expect("NoneType has no attribute")
+        .duel_of(format!("{}", user_id));
     let mut lines: Vec<String> = Vec::<String>::new();
     if own.is_none() {
-        let mut opens = store.open_duels();
-        if opens {
+        let mut opens = (store)
+            .as_mut()
+            .expect("NoneType has no attribute")
+            .open_duels();
+        if !(opens).is_empty() {
             lines.push("**募集中の対決**".to_string());
             for duel in opens {
-                lines.push(format!("・<@{}> — ベット **{} AGO**", duel["creator"], todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+                lines.push(format!(
+                    "・<@{}> — ベット **{} AGO**",
+                    __str_of(
+                        &(duel)
+                            .get("creator")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "creator")
+                            ))
+                            .clone()
+                    ),
+                    __xlate_pyformat_value(
+                        &(duel)
+                            .get("bet")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet")))
+                            .clone(),
+                        ","
+                    )
+                ));
             }
             lines.push("参加ボタンから同じ額をベットして対決できます。".to_string());
         } else {
             lines.push("募集中の対決はありません。".to_string());
         }
         lines.push("「対決を作る」から自分で募集もできます。".to_string());
-    } else if own["state"] == "waiting" {
-        lines.push(format!("対決を募集中です（ベット **{} AGO**）。相手が参加すると始まります。", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+    } else if __xlate_value_compare(
+        "==",
+        &(own.clone().unwrap())
+            .get("state")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "state")))
+            .clone(),
+        &serde_json::to_value(&("waiting")).unwrap(),
+    ) {
+        lines.push(format!(
+            "対決を募集中です（ベット **{} AGO**）。相手が参加すると始まります。",
+            __xlate_pyformat_value(
+                &(own.clone().unwrap())
+                    .get("bet")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet")))
+                    .clone(),
+                ","
+            )
+        ));
     } else {
-        for uid in (own["creator"], own["challenger"]) {
-            if uid.is_none() {
+        for uid in {
+            let __t = ((
+                (own.clone().unwrap())
+                    .get("creator")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "creator")))
+                    .clone(),
+                (own.clone().unwrap())
+                    .get("challenger")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "challenger")))
+                    .clone(),
+            ));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            if __xlate_value_compare("is", &uid, &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
                 continue;
             }
-            let mut hand = own["hands"].get(uid, vec![]);
-            let mut total = own["totals"].get(uid, 0);
-            let mut stood = if own["stood"].contains(&uid) {
+            let mut hand = __get_or(
+                &(own.clone().unwrap())
+                    .get("hands")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hands")))
+                    .clone(),
+                uid,
+                serde_json::Value::Array(vec![]),
+            );
+            let mut total = __get_or(
+                &(own.clone().unwrap())
+                    .get("totals")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "totals")))
+                    .clone(),
+                uid,
+                serde_json::to_value(&(0)).unwrap(),
+            );
+            let mut stood = if __xlate_value_compare(
+                "in",
+                &uid,
+                &(own.clone().unwrap())
+                    .get("stood")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "stood")))
+                    .clone(),
+            ) {
                 "（スタンド）"
             } else {
                 ""
             };
             lines.push(format!(
                 "<@{}>: {} = **{}**{}",
-                uid,
-                map(str, hand).join(" "),
-                total,
+                __str_of(&uid),
+                {
+                    let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem);
+                    {
+                        let __v = (hand);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .map(|__x| __kf(__x))
+                    .collect::<Vec<_>>()
+                }
+                .join(" "),
+                __str_of(&total),
                 stood
             ));
         }

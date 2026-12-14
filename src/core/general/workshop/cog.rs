@@ -822,6 +822,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -5594,12 +5597,37 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
     let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
     let mut store = cog.workshop_store;
     let mut machine_rows: Vec<PanelRow> = Vec::<PanelRow>::new();
-    for machine in store.machines(uid) {
+    for machine in (store)
+        .as_mut()
+        .expect("NoneType has no attribute")
+        .machines(uid)
+    {
         let mut tier = (crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
-            .get((machine["tier"]) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .get(
+                ((machine)
+                    .get("tier")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tier")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (machine)
+                            .get("tier")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tier")))
+                            .clone()
+                    ),
+                )
+            })
             .clone();
-        let mut pending = store.pending_cycles(machine, now);
+        let mut pending = (store)
+            .as_mut()
+            .expect("NoneType has no attribute")
+            .pending_cycles(&(machine), now, 1.0);
         let mut max_cycles = __xlate_value_binop(
             "//",
             &(tier)
@@ -5612,10 +5640,20 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
                 .clone(),
         );
         let mut state = format!("生産完了 {} サイクル分", pending);
-        if pending >= max_cycles {
+        if __xlate_value_compare(
+            ">=",
+            &serde_json::to_value(&(pending)).unwrap(),
+            &max_cycles,
+        ) {
             state.push_str("（貯蔵上限で停止中）");
         }
-        if pending >= ((machine.get("cycles_left", 0)) as i64) {
+        if pending
+            >= __xlate_val_to_i64(&__get_or(
+                &machine,
+                "cycles_left",
+                serde_json::to_value(&(0)).unwrap(),
+            ))
+        {
             state.push_str("（受け取ると寿命が尽きます）");
         }
         let mut lifespan = {
@@ -5641,10 +5679,21 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
                     .clone()),
             ),
-            format!("残り寿命 {} サイクル", machine.get("cycles_left", 0)),
+            format!(
+                "残り寿命 {} サイクル",
+                __str_of(&__get_or(
+                    &machine,
+                    "cycles_left",
+                    serde_json::to_value(&(0)).unwrap()
+                ))
+            ),
             state,
             Some((0.0).max((1.0).min(__truediv(
-                (((machine.get("cycles_left", 0)) as i64) as f64),
+                (__xlate_val_to_i64(&__get_or(
+                    &machine,
+                    "cycles_left",
+                    serde_json::to_value(&(0)).unwrap(),
+                )) as f64),
                 (lifespan as f64),
             )))),
         ));
@@ -5653,20 +5702,55 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
         serde_json::Value::String(("所有加工機").to_string()),
         machine_rows,
     )];
-    let mut streak = store.streak_status(uid, now);
+    let mut streak = (store)
+        .as_mut()
+        .expect("NoneType has no attribute")
+        .streak_status(uid, Some(now));
     let mut banner = "";
-    if streak["days"] {
+    if __truthy(
+        &((streak)
+            .get("days")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+            .clone()),
+    ) {
         banner = format!(
             "連続稼働ストリーク {} 日（受け取り続けると生産ボーナスが付きます）",
-            streak["days"]
+            __str_of(
+                &(streak)
+                    .get("days")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                    .clone()
+            )
         );
     }
-    let mut jobs = store.commissions(uid);
-    if jobs {
+    let mut jobs = (store)
+        .as_mut()
+        .expect("NoneType has no attribute")
+        .commissions(uid);
+    if !(jobs).is_empty() {
         let mut job_rows: Vec<PanelRow> = Vec::new();
         for job in jobs {
-            let mut ready_at = __XlateDatetime::fromisoformat(&job["ready_at"]);
-            let mut names = format!("{} ＋ {}", _item_name(job["a"]), _item_name(job["b"]));
+            let mut ready_at = __XlateDatetime::fromisoformat(
+                &(job)
+                    .get("ready_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ready_at")))
+                    .clone(),
+            );
+            let mut names = format!(
+                "{} ＋ {}",
+                _item_name(
+                    (job)
+                        .get("a")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "a")))
+                        .clone()
+                ),
+                _item_name(
+                    (job)
+                        .get("b")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "b")))
+                        .clone()
+                )
+            );
             if ready_at <= now {
                 job_rows.push(PanelRow::new(
                     names,
@@ -6713,7 +6797,10 @@ impl WorkshopCog {
         if self.flush_loop.is_running() {
             self.flush_loop.cancel();
         }
-        self.workshop_store.flush();
+        (self.workshop_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .flush();
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=workshop_core.FLUSH_INTERVAL_SECONDS)` is unsupported by default (core/general/workshop/cog.py:449:4)
     pub async fn flush_loop(&self) {
@@ -6830,7 +6917,7 @@ impl WorkshopCog {
                     let mut __try_ret_47: Option<String> = None;
                     let mut __try_pend_48: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_46 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                        self.workshop_store.add_machine(uid, tier_id);
+                        (self.workshop_store).as_ref().expect("NoneType has no attribute").add_machine(uid, tier_id, { None });
                         None
                     }));
                     match __try_res_46 {
@@ -7015,20 +7102,62 @@ impl WorkshopCog {
                             return Some(__v);
                         }
                     }
-                    let mut result = self.workshop_store.claim_production(uid);
-                    if todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") <= 0 {
-                    return Some(workshop_action_failed(&(serde_json::Value::String(("まだ受け取れる生産物がありません。").to_string()))));
-                }
+                    let mut result = (self.workshop_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .claim_production(uid, { None }, time_scale);
+                    if __xlate_value_compare(
+                        "<=",
+                        &(result)
+                            .get("cycles")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles")))
+                            .clone(),
+                        &serde_json::to_value(&(0)).unwrap(),
+                    ) {
+                        return Some(workshop_action_failed(
+                            &(serde_json::Value::String(
+                                ("まだ受け取れる生産物がありません。").to_string(),
+                            )),
+                        ));
+                    }
                     let mut store = self._item_store();
-                    for (item_id, count) in todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").iter() {
-                    store.add(uid, item_id, count, (), { None });
-                }
-                    let mut lines = vec![format!("{} **生産物を {} サイクル分受け取りました**", SUCCESS, todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"))];
+                    for (item_id, count) in (result)
+                        .get("items")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items")))
+                        .clone()
+                        .as_object()
+                        .unwrap()
+                        .iter()
+                    {
+                        store.add(uid, item_id.to_string(), count, (), { None });
+                    }
+                    let mut lines = vec![format!(
+                        "{} **生産物を {} サイクル分受け取りました**",
+                        SUCCESS,
+                        __str_of(
+                            &(result)
+                                .get("cycles")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "cycles")
+                                ))
+                                .clone()
+                        )
+                    )];
                     for (item_id, count) in {
-                        let mut __v = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").items().clone();
+                        let mut __v = (result)
+                            .get("items")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items")))
+                            .clone()
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .clone();
                         let __rev = false;
                         __v.sort_by(|__a, __b| {
-                            let __o = __a.cmp(__b);
+                            let __o = __a.0.cmp(&__b.0);
                             if __rev {
                                 __o.reverse()
                             } else {
@@ -7037,18 +7166,33 @@ impl WorkshopCog {
                         });
                         __v
                     } {
-                        lines.push(format!("・{} ×{}", _item_name(item_id), count));
+                        lines.push(format!("・{} ×{}", _item_name(item_id), __str_of(&count)));
                     }
-                    for tier_id in result.get("exhausted", vec![]) {
+                    for tier_id in {
+                        let __v =
+                            (__get_or(&result, "exhausted", serde_json::Value::Array(vec![])));
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    } {
                         lines.push(format!(
                             "・{} は寿命が尽きて使えなくなりました（使い捨て）",
                             __str_of(
                                 &((crate::core::general::workshop::workshop::__data_MACHINE_TIERS(
                                 ))
-                                .get((tier_id) as usize)
+                                .get((tier_id).as_str().unwrap_or(""))
                                 .unwrap_or_else(|| __xlate_raise(
-                                    "IndexError",
-                                    "list index out of range".to_string()
+                                    "KeyError",
+                                    format!("'{}'", tier_id)
                                 ))
                                 .clone())
                                 .get("name")
@@ -7060,9 +7204,29 @@ impl WorkshopCog {
                             )
                         ));
                     }
-                    if todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") > 0 {
-                    lines.push(format!("連続稼働ストリーク {} 日（生産ボーナスが付きました）", todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")));
-                }
+                    if __xlate_value_compare(
+                        ">",
+                        &(result)
+                            .get("bonus_rate")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "bonus_rate"))
+                            })
+                            .clone(),
+                        &serde_json::to_value(&(0)).unwrap(),
+                    ) {
+                        lines.push(format!(
+                            "連続稼働ストリーク {} 日（生産ボーナスが付きました）",
+                            __str_of(
+                                &(result)
+                                    .get("streak_days")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "streak_days")
+                                    ))
+                                    .clone()
+                            )
+                        ));
+                    }
                     return Some(lines.join("\n"));
                     None
                 },
@@ -7333,8 +7497,10 @@ impl WorkshopCog {
                             &(serde_json::to_value(&(blocked.clone().unwrap())).unwrap()),
                         ));
                     }
-                    self.workshop_store
-                        .start_commission(self._item_store(), uid, item_a, item_b);
+                    (self.workshop_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .start_commission(self._item_store(), uid, item_a, item_b, { None });
                     let mut names = format!("{} ＋ {}", _item_name(item_a), _item_name(item_b));
                     return Some(format!("{} **委託加工を開始しました** {}\n約{}時間後に工房から受け取れます。通常の合成よりレアな結果が出やすくなります。", SUCCESS, names, __xlate_pyformat_f64(crate::core::general::workshop::workshop::COMMISSION_HOURS, ".0f")));
                     None
@@ -7419,8 +7585,11 @@ impl WorkshopCog {
                             &(serde_json::to_value(&(blocked.clone().unwrap())).unwrap()),
                         ));
                     }
-                    let mut jobs = self.workshop_store.commissions(uid);
-                    if !(jobs) {
+                    let mut jobs = (self.workshop_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .commissions(uid);
+                    if !(!(jobs).is_empty()) {
                         return Some(workshop_action_failed(
                             &(serde_json::Value::String(
                                 ("委託加工中の品目がありません。").to_string(),
@@ -7484,10 +7653,11 @@ impl WorkshopCog {
                             return Some(__v);
                         }
                     }
-                    let mut results = self
-                        .workshop_store
-                        .claim_commissions(self._item_store(), uid);
-                    if !(results) {
+                    let mut results = (self.workshop_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .claim_commissions(self._item_store(), uid, { None }, extra_boost);
+                    if !(!(results).is_empty()) {
                         return Some(workshop_action_failed(
                             &(serde_json::Value::String(
                                 ("まだ完了した委託加工がありません。").to_string(),
@@ -7500,10 +7670,52 @@ impl WorkshopCog {
                         ((results).len() as i64)
                     )];
                     for result in results {
-                        let (mut a, mut b) = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
+                        let (mut a, mut b) = {
+                            let __seq = &((result)
+                                .get("inputs")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "inputs"))
+                                })
+                                .clone());
+                            (
+                                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+                            )
+                        };
                         let mut names = format!("{} ＋ {}", _item_name(a), _item_name(b));
-                        let mut outcome = format!("{} ×{}", _item_name(todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")), todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"));
-                        let mut mark = if todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") { "✨ " } else { "" };
+                        let mut outcome = format!(
+                            "{} ×{}",
+                            _item_name(
+                                (result)
+                                    .get("item")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "item")
+                                    ))
+                                    .clone()
+                            ),
+                            __str_of(
+                                &(result)
+                                    .get("count")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "count")
+                                    ))
+                                    .clone()
+                            )
+                        );
+                        let mut mark = if __truthy(
+                            &((result)
+                                .get("rare")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "rare"))
+                                })
+                                .clone()),
+                        ) {
+                            "✨ "
+                        } else {
+                            ""
+                        };
                         lines.push(format!("・{}{} → **{}**", mark, names, outcome));
                     }
                     return Some(lines.join("\n"));

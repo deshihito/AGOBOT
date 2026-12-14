@@ -10889,12 +10889,12 @@ impl RankingViewWiringTest {
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(embed.image) {
-                    Some(__pyv_93) => __xlate_py_from_json((__pyv_93)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((embed.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("attachment://exp_board.png").to_string()),
             self.__base.long_message,
@@ -10902,9 +10902,9 @@ impl RankingViewWiringTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool({
-                let __pyc_94 = __XlatePyVal::Str((view.board_file().get_filename()).to_string());
-                let __pyc_95 = __XlatePyVal::Str(("exp_board.png").to_string());
-                __xlate_py_compare("==", &__pyc_94, &__pyc_95)
+                let __pyc_91 = __XlatePyVal::Str((view.board_file().get_filename()).to_string());
+                let __pyc_92 = __XlatePyVal::Str(("exp_board.png").to_string());
+                __xlate_py_compare("==", &__pyc_91, &__pyc_92)
             }),
             self.__base.long_message,
             None,

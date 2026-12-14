@@ -7422,12 +7422,12 @@ impl BlackjackViewBoardTest {
         );
         let mut embed = view._build_embed({ None });
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(embed.image) {
-                    Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((embed.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(
                 (format!(
@@ -7449,7 +7449,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
+                    Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("dealer").to_string()),
@@ -7461,7 +7461,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
+                    Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("dealer_hidden").to_string()),
@@ -7512,7 +7512,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
+                    Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("dealer").to_string()),
@@ -7528,7 +7528,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_false(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                    Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("dealer_hidden").to_string()),
@@ -7538,32 +7538,32 @@ impl BlackjackViewBoardTest {
         );
         {
             let __v = match &(view.panel_files()) {
-                Some(__pyv_36) => __XlatePyVal::List(
-                    (__pyv_36)
+                Some(__pyv_33) => __XlatePyVal::List(
+                    (__pyv_33)
                         .iter()
-                        .map(|__pyv_37| {
-                            let __pyo_38 = (__pyv_37);
+                        .map(|__pyv_34| {
+                            let __pyo_35 = (__pyv_34);
                             __XlatePyVal::Object(
-                                format!("{:?}", __pyo_38),
+                                format!("{:?}", __pyo_35),
                                 "File".to_string(),
                                 vec![
                                     (
                                         "filename".to_string(),
-                                        __XlatePyVal::Str((__pyo_38.get_filename()).to_string()),
+                                        __XlatePyVal::Str((__pyo_35.get_filename()).to_string()),
                                     ),
                                     (
                                         "uri".to_string(),
-                                        __XlatePyVal::Str((__pyo_38.get_uri()).to_string()),
+                                        __XlatePyVal::Str((__pyo_35.get_uri()).to_string()),
                                     ),
                                     (
                                         "spoiler".to_string(),
-                                        __XlatePyVal::Bool((__pyo_38.get_spoiler())),
+                                        __XlatePyVal::Bool((__pyo_35.get_spoiler())),
                                     ),
                                     (
                                         "description".to_string(),
-                                        match &(__pyo_38.get_description()) {
-                                            Some(__pyv_39) => {
-                                                __XlatePyVal::Str((__pyv_39).to_string())
+                                        match &(__pyo_35.get_description()) {
+                                            Some(__pyv_36) => {
+                                                __XlatePyVal::Str((__pyv_36).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
@@ -7622,7 +7622,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_42) => __xlate_py_from_json((__pyv_42)),
+                    Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("dealer").to_string()),
@@ -7634,7 +7634,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_45) => __xlate_py_from_json((__pyv_45)),
+                    Some(__pyv_42) => __xlate_py_from_json((__pyv_42)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("dealer_hidden").to_string()),
@@ -7645,7 +7645,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_48) => __xlate_py_from_json((__pyv_48)),
+                    Some(__pyv_45) => __xlate_py_from_json((__pyv_45)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("outcome").to_string()),
@@ -7662,32 +7662,32 @@ impl BlackjackViewBoardTest {
         ));
         {
             let __v = match &(view.panel_files()) {
-                Some(__pyv_53) => __XlatePyVal::List(
-                    (__pyv_53)
+                Some(__pyv_50) => __XlatePyVal::List(
+                    (__pyv_50)
                         .iter()
-                        .map(|__pyv_54| {
-                            let __pyo_55 = (__pyv_54);
+                        .map(|__pyv_51| {
+                            let __pyo_52 = (__pyv_51);
                             __XlatePyVal::Object(
-                                format!("{:?}", __pyo_55),
+                                format!("{:?}", __pyo_52),
                                 "File".to_string(),
                                 vec![
                                     (
                                         "filename".to_string(),
-                                        __XlatePyVal::Str((__pyo_55.get_filename()).to_string()),
+                                        __XlatePyVal::Str((__pyo_52.get_filename()).to_string()),
                                     ),
                                     (
                                         "uri".to_string(),
-                                        __XlatePyVal::Str((__pyo_55.get_uri()).to_string()),
+                                        __XlatePyVal::Str((__pyo_52.get_uri()).to_string()),
                                     ),
                                     (
                                         "spoiler".to_string(),
-                                        __XlatePyVal::Bool((__pyo_55.get_spoiler())),
+                                        __XlatePyVal::Bool((__pyo_52.get_spoiler())),
                                     ),
                                     (
                                         "description".to_string(),
-                                        match &(__pyo_55.get_description()) {
-                                            Some(__pyv_56) => {
-                                                __XlatePyVal::Str((__pyv_56).to_string())
+                                        match &(__pyo_52.get_description()) {
+                                            Some(__pyv_53) => {
+                                                __XlatePyVal::Str((__pyv_53).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
@@ -7710,12 +7710,12 @@ impl BlackjackViewBoardTest {
         };
         let mut embed = view._build_embed({ None });
         {
-            let __v = __xlate_py_attr(
-                match &(embed.image) {
-                    Some(__pyv_59) => __xlate_py_from_json((__pyv_59)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            let __v = __xlate_py_from_json(
+                &((embed.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -7739,42 +7739,42 @@ impl BlackjackViewBoardTest {
         gambling_cog.blackjack_image.render_blackjack_png = _boom;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_61: Option<()> = None;
-            let mut __try_pend_62: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_60 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_55: Option<()> = None;
+            let mut __try_pend_56: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_54 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<()> {
                     {
                         let __v = match &(view.panel_files()) {
-                            Some(__pyv_67) => __XlatePyVal::List(
-                                (__pyv_67)
+                            Some(__pyv_61) => __XlatePyVal::List(
+                                (__pyv_61)
                                     .iter()
-                                    .map(|__pyv_68| {
-                                        let __pyo_69 = (__pyv_68);
+                                    .map(|__pyv_62| {
+                                        let __pyo_63 = (__pyv_62);
                                         __XlatePyVal::Object(
-                                            format!("{:?}", __pyo_69),
+                                            format!("{:?}", __pyo_63),
                                             "File".to_string(),
                                             vec![
                                                 (
                                                     "filename".to_string(),
                                                     __XlatePyVal::Str(
-                                                        (__pyo_69.get_filename()).to_string(),
+                                                        (__pyo_63.get_filename()).to_string(),
                                                     ),
                                                 ),
                                                 (
                                                     "uri".to_string(),
                                                     __XlatePyVal::Str(
-                                                        (__pyo_69.get_uri()).to_string(),
+                                                        (__pyo_63.get_uri()).to_string(),
                                                     ),
                                                 ),
                                                 (
                                                     "spoiler".to_string(),
-                                                    __XlatePyVal::Bool((__pyo_69.get_spoiler())),
+                                                    __XlatePyVal::Bool((__pyo_63.get_spoiler())),
                                                 ),
                                                 (
                                                     "description".to_string(),
-                                                    match &(__pyo_69.get_description()) {
-                                                        Some(__pyv_70) => __XlatePyVal::Str(
-                                                            (__pyv_70).to_string(),
+                                                    match &(__pyo_63.get_description()) {
+                                                        Some(__pyv_64) => __XlatePyVal::Str(
+                                                            (__pyv_64).to_string(),
                                                         ),
                                                         None => __XlatePyVal::Null,
                                                     },
@@ -7797,12 +7797,12 @@ impl BlackjackViewBoardTest {
                     };
                     let mut embed = view._build_embed({ None });
                     {
-                        let __v = __xlate_py_attr(
-                            match &(embed.image) {
-                                Some(__pyv_73) => __xlate_py_from_json((__pyv_73)),
-                                None => __XlatePyVal::Null,
-                            },
-                            "url",
+                        let __v = __xlate_py_from_json(
+                            &((embed.image)
+                                .as_ref()
+                                .and_then(|__v| __v.get("url"))
+                                .cloned()
+                                .unwrap_or(serde_json::Value::Null)),
                         );
                         if !matches!(__v, __XlatePyVal::Null) {
                             __xlate_assert_fail(
@@ -7824,22 +7824,22 @@ impl BlackjackViewBoardTest {
                     None
                 },
             ));
-            match __try_res_60 {
+            match __try_res_54 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_61 = __r;
+                        __try_ret_55 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_62 = Some(__payload);
+                    __try_pend_56 = Some(__payload);
                 }
             }
             gambling_cog.blackjack_image.render_blackjack_png = original;
-            if let Some(__p) = __try_pend_62 {
+            if let Some(__p) = __try_pend_56 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_61 {
+            if let Some(__v) = __try_ret_55 {
                 return;
             }
         }

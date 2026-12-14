@@ -9330,7 +9330,15 @@ impl YandereTeamTest {
         game: crate::core::game::jinrou::game::JinrouGame,
         text: String,
     ) {
-        for call in game.game_channel.send.await_args_list {
+        for call in (game.game_channel)
+            .as_ref()
+            .and_then(|__v| __v.get("send"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .get("await_args_list")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+        {
             let mut view = call.kwargs.get("view");
             if view.is_some() {
                 let mut panel = view_text(view);

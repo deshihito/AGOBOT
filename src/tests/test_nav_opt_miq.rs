@@ -6072,8 +6072,18 @@ impl MiqPurificationTest {
             }
         };
         let mut spec = registry.get("general:miq_settings".to_string(), { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .genre
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("make_image").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_genre_alias_for_saved_shortcuts(&mut self) {

@@ -437,7 +437,7 @@ impl ShogiGame {
         let mut moves = vec![];
         let mut color = piece.clone().unwrap().color;
         let mut fwd = if color == Color::SENTE { -1 } else { 1 };
-        fn add_if_valid(nr: i64, nf: i64) -> bool {
+        let mut add_if_valid = |nr: i64, nf: i64| -> bool {
             if !({
                 let __cmp_0 = nr;
                 (0 <= __cmp_0) && (__cmp_0 < 9)
@@ -453,7 +453,7 @@ impl ShogiGame {
                 return target.is_none();
             }
             false
-        }
+        };
         let mut pt = piece.clone().unwrap().r#type;
         let mut prom = piece.clone().unwrap().promoted;
         if pt == PieceType::PAWN && !(prom) {
@@ -629,7 +629,7 @@ impl ShogiGame {
                 *__slot -= __v;
             }
         } else {
-            let (mut fr, mut ff) = from_pos;
+            let (mut fr, mut ff) = (from_pos).expect("cannot unpack NoneType");
             let mut piece = __xlate_index(&__xlate_index(&self.board, fr as i64), ff as i64);
             let mut captured = __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64);
             if (captured).as_ref().is_some_and(|__x| true) {
@@ -649,23 +649,91 @@ impl ShogiGame {
             self.board[tr as usize][tf as usize] = piece;
             self.board[fr as usize][ff as usize] = ();
             let mut force = false;
-            if piece.r#type == PieceType::PAWN && !(piece.promoted) {
-                if (piece.color == Color::SENTE && tr == 0)
-                    || (piece.color == Color::GOTE && tr == 8)
+            if (piece)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .r#type
+                .clone()
+                == PieceType::PAWN
+                && !((piece)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .promoted)
+            {
+                if ((piece)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .color
+                    .clone()
+                    == Color::SENTE
+                    && tr == 0)
+                    || ((piece)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .color
+                        .clone()
+                        == Color::GOTE
+                        && tr == 8)
                 {
                     force = true;
                 }
-            } else if piece.r#type == PieceType::LANCE && !(piece.promoted) {
-                if (piece.color == Color::SENTE && tr == 0)
-                    || (piece.color == Color::GOTE && tr == 8)
+            } else if (piece)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .r#type
+                .clone()
+                == PieceType::LANCE
+                && !((piece)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .promoted)
+            {
+                if ((piece)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .color
+                    .clone()
+                    == Color::SENTE
+                    && tr == 0)
+                    || ((piece)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .color
+                        .clone()
+                        == Color::GOTE
+                        && tr == 8)
                 {
                     force = true;
                 }
-            } else if piece.r#type == PieceType::KNIGHT && !(piece.promoted) {
-                if piece.color == Color::SENTE && tr <= 1 {
+            } else if (piece)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .r#type
+                .clone()
+                == PieceType::KNIGHT
+                && !((piece)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .promoted)
+            {
+                if (piece)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .color
+                    .clone()
+                    == Color::SENTE
+                    && tr <= 1
+                {
                     force = true;
                 }
-                if piece.color == Color::GOTE && tr >= 7 {
+                if (piece)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .color
+                    .clone()
+                    == Color::GOTE
+                    && tr >= 7
+                {
                     force = true;
                 }
             }

@@ -9265,24 +9265,24 @@ impl PollTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("受付中").to_string()),
-            __xlate_py_attr(
-                match &(embed.footer) {
-                    Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
-                    None => __XlatePyVal::Null,
-                },
-                "text",
+            __xlate_py_from_json(
+                &((embed.footer)
+                    .as_ref()
+                    .and_then(|__v| __v.get("text"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("1つ選択").to_string()),
-            __xlate_py_attr(
-                match &(embed.footer) {
-                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
-                    None => __XlatePyVal::Null,
-                },
-                "text",
+            __xlate_py_from_json(
+                &((embed.footer)
+                    .as_ref()
+                    .and_then(|__v| __v.get("text"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             self.__base.long_message,
             None,
@@ -9295,12 +9295,12 @@ impl PollTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("締め切り").to_string()),
-            __xlate_py_attr(
-                match &(closed.footer) {
-                    Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
-                    None => __XlatePyVal::Null,
-                },
-                "text",
+            __xlate_py_from_json(
+                &((closed.footer)
+                    .as_ref()
+                    .and_then(|__v| __v.get("text"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             self.__base.long_message,
             None,
@@ -10582,8 +10582,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_26| match (__pyv_26) {
-                        Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
+                    .map(|__pyv_17| match (__pyv_17) {
+                        Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10596,8 +10596,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_30| match (__pyv_30) {
-                        Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()),
+                    .map(|__pyv_21| match (__pyv_21) {
+                        Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10610,8 +10610,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_34| match (__pyv_34) {
-                        Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()),
+                    .map(|__pyv_25| match (__pyv_25) {
+                        Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10624,8 +10624,8 @@ impl PollTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_38| match (__pyv_38) {
-                        Some(__pyv_39) => __XlatePyVal::Str((__pyv_39).to_string()),
+                    .map(|__pyv_29| match (__pyv_29) {
+                        Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),

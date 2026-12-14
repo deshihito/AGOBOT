@@ -10702,8 +10702,15 @@ impl ClaimStarterSafetyTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((cog.starter_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .has_claimed("1".to_string())),
+            ),
+            self.__base.long_message,
+            None,
         );
         prison_store.release("1".to_string());
         message = __xlate_block_on(cog.claim_starter(1));
@@ -10766,7 +10773,16 @@ impl ClaimStarterSafetyTest {
         let tmp = __td_8.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()));
         let (mut cog, mut _items) = _panel_cog(tmp, wallet, { None });
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                ((cog.starter_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .try_claim("9".to_string(), { None })),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut before = crate::core::general::money_panel::starter::StarterStore::new(
             std::path::PathBuf::from(tmp).join("starter.json"),
             20,
@@ -11541,8 +11557,14 @@ impl PayConfirmFlowTest {
             self.__base.long_message,
             None,
         );
-        let (mut _inter, mut got_receiver, mut got_amount) =
-            __xlate_index(&wallet.pay_calls, 0 as i64);
+        let (mut _inter, mut got_receiver, mut got_amount) = {
+            let __seq = &(__xlate_index(&wallet.pay_calls, 0 as i64));
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(2).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(&(got_amount)),
@@ -11852,10 +11874,10 @@ impl FlushBeforeWalletTest {
         );
         store.add("1".to_string(), "scrap".to_string(), 3, (), { None });
         let mut orig_flush = store.flush;
-        fn tracked_flush() {
+        let mut tracked_flush = || {
             events.push("flush".to_string());
             orig_flush();
-        }
+        };
         store.flush = tracked_flush;
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(0)).unwrap())]
@@ -11930,10 +11952,10 @@ impl FlushBeforeWalletTest {
         store.apply_buy("1".to_string(), 1000, { None });
         store.flush();
         let mut orig_flush = store.flush;
-        fn tracked_flush() {
+        let mut tracked_flush = || {
             events.push("flush".to_string());
             orig_flush();
-        }
+        };
         store.flush = tracked_flush;
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(0)).unwrap())]

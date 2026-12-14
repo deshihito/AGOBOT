@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -1311,7 +1313,9 @@ pub async fn get_player_rating(player_id: i64) -> f64 {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<f64> {
-                let mut response = crate::core::game::jinrou::common::__data_db_api()
+                let mut response = (crate::core::game::jinrou::common::__data_db_api())
+                    .as_mut()
+                    .expect("NoneType has no attribute")
                     .table(RATINGS_TABLE)
                     .select("rating")
                     .eq("player_id", player_id)
@@ -1377,7 +1381,9 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<()> {
-                let mut response = crate::core::game::jinrou::common::__data_db_api()
+                let mut response = (crate::core::game::jinrou::common::__data_db_api())
+                    .as_mut()
+                    .expect("NoneType has no attribute")
                     .table(RATINGS_TABLE)
                     .select("id, wins, losses, games_played")
                     .eq("player_id", player_id)
@@ -1423,50 +1429,57 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 }
                 if row {
                     values["updated_at"] = serde_json::to_value(&("now()")).unwrap();
-                    crate::core::game::jinrou::common::__data_db_api()
+                    (crate::core::game::jinrou::common::__data_db_api())
+                        .as_mut()
+                        .expect("NoneType has no attribute")
                         .table(RATINGS_TABLE)
-                        .update(values)
+                        .update(&(values), HashMap::new())
                         .eq("player_id", player_id)
                         .execute();
                 } else {
-                    crate::core::game::jinrou::common::__data_db_api()
+                    (crate::core::game::jinrou::common::__data_db_api())
+                        .as_mut()
+                        .expect("NoneType has no attribute")
                         .table(RATINGS_TABLE)
-                        .insert({
-                            let mut __dict_7 = serde_json::Map::new();
-                            __dict_7.insert(
-                                ("player_id").to_string(),
-                                serde_json::to_value(&(player_id)).unwrap(),
-                            );
-                            match &(values) {
-                                serde_json::Value::Object(__dm) => {
-                                    for (__dk, __dv) in __dm {
-                                        __dict_7.insert(__dk.clone(), __dv.clone());
+                        .insert(
+                            &({
+                                let mut __dict_7 = serde_json::Map::new();
+                                __dict_7.insert(
+                                    ("player_id").to_string(),
+                                    serde_json::to_value(&(player_id)).unwrap(),
+                                );
+                                match &(values) {
+                                    serde_json::Value::Object(__dm) => {
+                                        for (__dk, __dv) in __dm {
+                                            __dict_7.insert(__dk.clone(), __dv.clone());
+                                        }
+                                    }
+                                    __other => {
+                                        __xlate_raise(
+                                            "TypeError",
+                                            format!(
+                                                "'{}' object is not a mapping",
+                                                match __other {
+                                                    serde_json::Value::Null => "NoneType",
+                                                    serde_json::Value::Bool(_) => "bool",
+                                                    serde_json::Value::Number(__n) =>
+                                                        if __n.is_i64() || __n.is_u64() {
+                                                            "int"
+                                                        } else {
+                                                            "float"
+                                                        },
+                                                    serde_json::Value::String(_) => "str",
+                                                    serde_json::Value::Array(_) => "list",
+                                                    serde_json::Value::Object(_) => "dict",
+                                                }
+                                            ),
+                                        );
                                     }
                                 }
-                                __other => {
-                                    __xlate_raise(
-                                        "TypeError",
-                                        format!(
-                                            "'{}' object is not a mapping",
-                                            match __other {
-                                                serde_json::Value::Null => "NoneType",
-                                                serde_json::Value::Bool(_) => "bool",
-                                                serde_json::Value::Number(__n) =>
-                                                    if __n.is_i64() || __n.is_u64() {
-                                                        "int"
-                                                    } else {
-                                                        "float"
-                                                    },
-                                                serde_json::Value::String(_) => "str",
-                                                serde_json::Value::Array(_) => "list",
-                                                serde_json::Value::Object(_) => "dict",
-                                            }
-                                        ),
-                                    );
-                                }
-                            }
-                            serde_json::Value::Object(__dict_7)
-                        })
+                                serde_json::Value::Object(__dict_7)
+                            }),
+                            HashMap::new(),
+                        )
                         .execute();
                 }
                 None

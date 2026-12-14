@@ -9110,7 +9110,13 @@ impl DrawCycleTest {
             self.__base.long_message,
             None,
         );
-        let (mut msg, mut send_kwargs) = __xlate_index(&channel.sent, 0 as i64);
+        let (mut msg, mut send_kwargs) = {
+            let __seq = &(__xlate_index(&channel.sent, 0 as i64));
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_builtin(
@@ -9169,17 +9175,39 @@ impl DrawCycleTest {
             __mock.set_attr_mock("send_message", (__XlateMock::new("AsyncMock")).clone());
         }
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        let (mut _args, mut kwargs) =
-            (((interaction).attr("response")).attr("send_message")).call_args();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut _args, mut kwargs) = {
+            let __c = (((interaction).attr("response")).attr("send_message")).call_args();
+            (__c.args_pyval(), __c.kwargs_pyval())
+        };
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                (kwargs).clone(),
+                __XlatePyVal::Str(("ephemeral").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            (__xlate_py_attr(
+                (__xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("file").to_string())))
+                    .clone(),
+                "filename",
+            ))
+            .clone(),
+            __XlatePyVal::Str(("bingo_card.png").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("embed").to_string()),
+            (kwargs).clone(),
+            self.__base.long_message,
+            None,
         );
         let mut gallery_urls: Vec<()> = Vec::new();
-        for child in kwargs["view"].walk_children() {
+        for child in __xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("view").to_string()))
+            .walk_children()
+        {
             for item in {
                 let __v = (getattr(child, "items", ())).clone();
                 if {
@@ -9214,7 +9242,17 @@ impl DrawCycleTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("あと").to_string()),
+            (__xlate_py_attr(
+                (__xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("view").to_string())))
+                    .clone(),
+                "_body",
+            ))
+            .clone(),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

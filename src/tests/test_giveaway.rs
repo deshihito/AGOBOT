@@ -9615,12 +9615,12 @@ impl EntryTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_attr(
-                        match &(self.cog) {
-                            Some(__pyv_4) => __xlate_py_from_json((__pyv_4)),
-                            None => __XlatePyVal::Null,
-                        },
-                        "data",
+                    __xlate_py_from_json(
+                        &((self.cog)
+                            .as_ref()
+                            .and_then(|__v| __v.get("data"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
                     ),
                     __XlatePyVal::Str(("900").to_string()),
                 ),
@@ -9634,12 +9634,12 @@ impl EntryTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_attr(
-                        match &(self.cog) {
-                            Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
-                            None => __XlatePyVal::Null,
-                        },
-                        "data",
+                    __xlate_py_from_json(
+                        &((self.cog)
+                            .as_ref()
+                            .and_then(|__v| __v.get("data"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
                     ),
                     __XlatePyVal::Str(("900").to_string()),
                 ),
@@ -9669,7 +9669,7 @@ impl EntryTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(self.wallet.balances) {
-                    Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                    Some(__pyv_6) => __xlate_py_from_json((__pyv_6)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((1) as i128),
@@ -9682,7 +9682,7 @@ impl EntryTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(self.wallet.balances) {
-                    Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                    Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((2) as i128),
@@ -9695,7 +9695,7 @@ impl EntryTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(self.wallet.balances) {
-                    Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
+                    Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((1) as i128),
@@ -9716,12 +9716,12 @@ impl EntryTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_attr(
-                        match &(self.cog) {
-                            Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
-                            None => __XlatePyVal::Null,
-                        },
-                        "data",
+                    __xlate_py_from_json(
+                        &((self.cog)
+                            .as_ref()
+                            .and_then(|__v| __v.get("data"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
                     ),
                     __XlatePyVal::Str(("900").to_string()),
                 ),
@@ -9745,14 +9745,14 @@ impl EntryTest {
             __XlatePyVal::Tuple(vec![
                 __xlate_py_subscript(
                     match &(self.wallet.balances) {
-                        Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
+                        Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Int((1) as i128),
                 ),
                 __xlate_py_subscript(
                     match &(self.wallet.balances) {
-                        Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                        Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Int((3) as i128),
@@ -10053,9 +10053,19 @@ impl DrawTest {
         }
         __xlate_rand_seed_u128(1u128);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut first = self.cog.data["900"]["winner_ids"];
+        let mut first = (((self.cog)
+            .as_ref()
+            .and_then(|__v| __v.get("data"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get("900")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "900")))
+        .clone())
+        .get("winner_ids")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner_ids")))
+        .clone();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((first).len() as i64) as i128),
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(first))]),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,
@@ -10081,12 +10091,12 @@ impl DrawTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_attr(
-                        match &(self.cog) {
-                            Some(__pyv_41) => __xlate_py_from_json((__pyv_41)),
-                            None => __XlatePyVal::Null,
-                        },
-                        "data",
+                    __xlate_py_from_json(
+                        &((self.cog)
+                            .as_ref()
+                            .and_then(|__v| __v.get("data"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
                     ),
                     __XlatePyVal::Str(("900").to_string()),
                 ),
@@ -10117,7 +10127,7 @@ impl DrawTest {
             __xlate_py_sorted_of(__XlatePyVal::List(
                 (crate::core::game::giveaway::cog::draw(vec![1, 2, 2, 3], 5, (), { None }))
                     .iter()
-                    .map(|__pyv_44| __XlatePyVal::Int((*(__pyv_44)) as i128))
+                    .map(|__pyv_29| __XlatePyVal::Int((*(__pyv_29)) as i128))
                     .collect(),
             )),
             __XlatePyVal::List(vec![
@@ -10132,7 +10142,7 @@ impl DrawTest {
             __XlatePyVal::List(
                 (crate::core::game::giveaway::cog::draw(vec![1, 2], 1, (1,), { None }))
                     .iter()
-                    .map(|__pyv_46| __XlatePyVal::Int((*(__pyv_46)) as i128))
+                    .map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
@@ -10668,7 +10678,7 @@ impl UiTest {
         __xlate_assert_eq(
             __xlate_py_attr(
                 match &(embed.color) {
-                    Some(__pyv_57) => __XlatePyVal::Int((*(__pyv_57)) as i128),
+                    Some(__pyv_39) => __XlatePyVal::Int((*(__pyv_39)) as i128),
                     None => __XlatePyVal::Null,
                 },
                 "value",
@@ -10680,7 +10690,7 @@ impl UiTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("P").to_string()),
             match &(embed.title) {
-                Some(__pyv_59) => __XlatePyVal::Str((__pyv_59).to_string()),
+                Some(__pyv_41) => __XlatePyVal::Str((__pyv_41).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -10695,8 +10705,8 @@ impl UiTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_62| match (__pyv_62) {
-                        Some(__pyv_63) => __XlatePyVal::Str((__pyv_63).to_string()),
+                    .map(|__pyv_44| match (__pyv_44) {
+                        Some(__pyv_45) => __XlatePyVal::Str((__pyv_45).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -10717,8 +10727,8 @@ impl UiTest {
                     .map(|i| ((*i).clone().get_custom_id()).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_66| match (__pyv_66) {
-                    Some(__pyv_67) => __XlatePyVal::Str((__pyv_67).to_string()),
+                .map(|__pyv_48| match (__pyv_48) {
+                    Some(__pyv_49) => __XlatePyVal::Str((__pyv_49).to_string()),
                     None => __XlatePyVal::Null,
                 })
                 .collect(),

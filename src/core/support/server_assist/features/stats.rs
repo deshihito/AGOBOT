@@ -3688,9 +3688,7 @@ pub fn __data_FEATURE() -> &'static Feature {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    fn channel_id(name: String) -> Option<i64> {
-        as_int(__get(&raw, &name))
-    }
+    let mut channel_id = |name: String| -> Option<i64> { as_int(__get(&raw, &name)) };
     serde_json::Value::Object(
         vec![
             (

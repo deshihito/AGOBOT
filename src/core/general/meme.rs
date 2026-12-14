@@ -4484,7 +4484,7 @@ pub fn render_meme_png(
     let mut max_w = W - margin_x * 2;
     let mut band_h = ((H * 0.3) as i64);
     let mut max_size = std::cmp::max(16, __floordiv(W, 9));
-    fn draw_block(text: String, at_top: bool) {
+    let mut draw_block = |text: String, at_top: bool| {
         let (mut font, mut lines, mut lh, mut size) =
             _meme_fit(d, text, font_path, max_w, band_h, max_size, 12);
         let mut block_h = ((lines).len() as i64) * lh;
@@ -4500,7 +4500,7 @@ pub fn render_meme_png(
             }
             y += lh;
         }
-    }
+    };
     if !(top).is_empty() {
         draw_block(top);
     }

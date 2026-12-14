@@ -5953,7 +5953,25 @@ impl FakeKV {
     pub fn load_local(&mut self) -> Value {
         serde_json::Value::Object(vec![].into_iter().collect())
     }
-    // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_guild_settings_reload.py:26:4)
+    pub async fn load_all(&mut self) -> Value {
+        self.load_calls += 1;
+        if self.fail_loads {
+            __xlate_raise("RuntimeError", format!("{}", "API unreachable"));
+        }
+        serde_json::Value::Object(
+            self.remote
+                .items()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (key, value) = __comp_item.clone();
+                    Some((
+                        key,
+                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
+                    ))
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        )
+    }
     pub async fn set<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
     }

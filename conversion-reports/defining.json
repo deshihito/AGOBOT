@@ -12,5 +12,9 @@
    "rule": null,
    "reason": "method `strftime` has no rule"
   }
- ]
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
 }

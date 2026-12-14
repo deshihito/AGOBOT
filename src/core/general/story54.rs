@@ -4760,7 +4760,7 @@ pub fn render_story54_png(text: String) -> Vec<u8> {
     );
     let mut cell_w = __floordiv(_GRID_W, STORY54_COLS);
     let mut cell_h = __floordiv(_GRID_H, STORY54_ROWS);
-    fn dashed_v(x: i64) {
+    let mut dashed_v = |x: i64| {
         for y in (_GRID_Y.._GRID_Y + _GRID_H).step_by(12 as usize) {
             (draw).line(
                 &vec![((x), (y)), ((x), (std::cmp::min(y + 6, _GRID_Y + _GRID_H)))],
@@ -4770,8 +4770,8 @@ pub fn render_story54_png(text: String) -> Vec<u8> {
                 },
             );
         }
-    }
-    fn dashed_h(y: i64) {
+    };
+    let mut dashed_h = |y: i64| {
         for x in (_GRID_X.._GRID_X + _GRID_W).step_by(12 as usize) {
             (draw).line(
                 &vec![((x), (y)), ((std::cmp::min(x + 6, _GRID_X + _GRID_W)), (y))],
@@ -4781,7 +4781,7 @@ pub fn render_story54_png(text: String) -> Vec<u8> {
                 },
             );
         }
-    }
+    };
     for col in 0..STORY54_COLS + 1 {
         dashed_v(_GRID_X + col * cell_w);
     }

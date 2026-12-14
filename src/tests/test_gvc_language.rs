@@ -6272,8 +6272,18 @@ impl LanguagePersistenceTest {
                 .into_iter()
                 .collect(),
             ));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((room)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .language
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn setUp(&mut self) {
