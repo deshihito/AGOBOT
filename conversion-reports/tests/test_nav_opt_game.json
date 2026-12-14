@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_game.py",
  "from": "python",
  "to": "rust",
- "total": 548,
- "full": 472,
+ "total": 553,
+ "full": 479,
  "partial": 38,
  "unsupported": [
   {
@@ -80,18 +80,6 @@
   },
   {
    "src": "tests/test_nav_opt_game.py:61:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_game.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_game.py:64:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

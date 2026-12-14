@@ -10231,11 +10231,44 @@ impl HubDisplayTest {
                     )
                 })
                 .collect::<std::collections::HashMap<_, _>>();
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_method(
+                    __XlatePyVal::Dict(
+                        (fields)
+                            .iter()
+                            .map(|(__pyk_23, __pyv_24)| {
+                                (
+                                    __xlate_py_from_json((__pyk_23)),
+                                    __xlate_py_from_json((__pyv_24)),
+                                )
+                            })
+                            .collect(),
+                    ),
+                    "get",
+                    vec![__XlatePyVal::Str(
+                        (format!("⚠ {}", PREVIEW_LABEL)).to_string(),
+                    )],
+                ),
+                __XlatePyVal::Str((PREVIEW_NOTICE).to_string()),
+                self.__base.long_message,
+                Some(format!("{}", game_id)),
+            );
         }
         let mut embed = detail_embed("quiz".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str((format!("⚠ {}", PREVIEW_LABEL)).to_string()),
+            __XlatePyVal::List(
+                (embed
+                    .fields
+                    .iter()
+                    .map(|f| ((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_hub_display_toggles_with_flag_set(&mut self) {
@@ -10332,7 +10365,7 @@ impl PanelNoticeTest {
         let mut text = panel_text(view);
         __xlate_assert_in(
             match &(line) {
-                Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
+                Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((text).to_string()),
@@ -10355,7 +10388,7 @@ impl PanelNoticeTest {
         let mut view = LobbyView::new("募集", host, 2, 4, "", 600, (), line);
         __xlate_assert_in(
             match &(line) {
-                Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
+                Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(view)).to_string()),
@@ -10424,7 +10457,7 @@ impl CogPanelTest {
         let mut panel = cog._panel(WireCutGame::new(vec![1, 2], (), (), 4));
         __xlate_assert_in(
             match &(preview_notice_line("wirecut".to_string())) {
-                Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
+                Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(panel)).to_string()),
@@ -10442,7 +10475,7 @@ impl CogPanelTest {
         }));
         __xlate_assert_in(
             match &(preview_notice_line("liardice".to_string())) {
-                Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
+                Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(panel)).to_string()),
@@ -10457,7 +10490,7 @@ impl CogPanelTest {
         let mut panel = cog._panel(123, HanabiGame::new(vec![1, 2], { None }));
         __xlate_assert_in(
             match &(preview_notice_line("hanabi".to_string())) {
-                Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),
+                Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(panel)).to_string()),
@@ -10586,7 +10619,7 @@ impl CogPanelAsyncTest {
         let mut view = inter.response.sent[(0) as usize].view;
         __xlate_assert_in(
             match &(preview_notice_line("wirecut".to_string())) {
-                Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
+                Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(view)).to_string()),
@@ -10609,7 +10642,7 @@ impl CogPanelAsyncTest {
         (cog._round_panel(channel, session)).await;
         __xlate_assert_in(
             match &(preview_notice_line("ito".to_string())) {
-                Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()),
+                Some(__pyv_40) => __XlatePyVal::Str((__pyv_40).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(
@@ -10639,7 +10672,7 @@ impl CogPanelAsyncTest {
         (cog._phase_panel(channel, game)).await;
         __xlate_assert_in(
             match &(preview_notice_line("hoshi".to_string())) {
-                Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()),
+                Some(__pyv_42) => __XlatePyVal::Str((__pyv_42).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(

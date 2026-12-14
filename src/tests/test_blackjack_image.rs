@@ -507,14 +507,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -7741,8 +7741,8 @@ impl BlackjackViewBoardTest {
             __xlate_install_exc_hook();
             let mut __try_ret_55: Option<()> = None;
             let mut __try_pend_56: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_54 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<()> {
+            let __try_res_54 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
                         let __v = match &(view.panel_files()) {
                             Some(__pyv_61) => __XlatePyVal::List(
@@ -7819,11 +7819,30 @@ impl BlackjackViewBoardTest {
                             ((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone()
                         })
                         .collect::<Vec<_>>();
-                    todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-                    todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_in(
+                        __XlatePyVal::Str(("あなたの手札").to_string()),
+                        __XlatePyVal::List(
+                            (field_names)
+                                .iter()
+                                .map(|__pyv_66| __xlate_py_from_json((__pyv_66)))
+                                .collect(),
+                        ),
+                        self.__base.long_message,
+                        None,
+                    );
+                    __xlate_assert_in(
+                        __XlatePyVal::Str(("ディーラー").to_string()),
+                        __XlatePyVal::List(
+                            (field_names)
+                                .iter()
+                                .map(|__pyv_68| __xlate_py_from_json((__pyv_68)))
+                                .collect(),
+                        ),
+                        self.__base.long_message,
+                        None,
+                    );
                     None
-                },
-            ));
+                }));
             match __try_res_54 {
                 Ok(__r) => {
                     if __r.is_some() {

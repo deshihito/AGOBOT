@@ -603,14 +603,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -7035,7 +7035,6 @@ impl UnoFlowTest {
                     && s.options.into_iter().any(|o| (*o).value == value)
             })
             .map(|s| s)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut inter = FakeInteraction::new(
@@ -7714,7 +7713,6 @@ impl UnoFlowTest {
             .into_iter()
             .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|c| c)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut inter = FakeInteraction::new(

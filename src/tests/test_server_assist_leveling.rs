@@ -8680,7 +8680,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_leveling.py:32:4)
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMember {
     pub id: i64,
     pub mention: String,
@@ -9449,8 +9449,6 @@ impl LevelingRewardsTest {
             .cloned()
             .filter(|item| (item).get_label() == "レベル報酬")
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![
@@ -9554,8 +9552,6 @@ impl LevelingRewardsTest {
             .cloned()
             .filter(|item| (item).get_label() == "レベル報酬")
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![

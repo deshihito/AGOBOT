@@ -6536,8 +6536,6 @@ impl InsiderGameTest {
             .cloned()
             .filter(|p| !(g.master, g.insider).contains(&p))
             .map(|p| p)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(
@@ -6573,8 +6571,6 @@ impl InsiderGameTest {
             .cloned()
             .filter(|p| !(g.master, g.insider).contains(&p))
             .map(|p| p)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut other = g
@@ -6583,8 +6579,6 @@ impl InsiderGameTest {
             .cloned()
             .filter(|p| !(g.master, g.insider, citizen).contains(&p))
             .map(|p| p)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         g.guess_topic(citizen, "ねこ".to_string());
@@ -6606,8 +6600,6 @@ impl InsiderGameTest {
             .cloned()
             .filter(|p| !(g.master, g.insider).contains(&p))
             .map(|p| p)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         g.guess_topic(citizen, "ねこ".to_string());
@@ -6657,8 +6649,6 @@ impl InsiderGameTest {
             .cloned()
             .filter(|p| !(g.master, g.insider).contains(&p))
             .map(|p| p)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_false(

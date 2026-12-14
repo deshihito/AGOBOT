@@ -4546,8 +4546,6 @@ impl MiqSettingsView {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or(font_key);
         let mut theme_label = (MIQ_THEMES

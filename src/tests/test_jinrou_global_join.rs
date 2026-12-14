@@ -6018,8 +6018,21 @@ impl GlobalJoinTest {
     }
     pub fn test_join_during_recruit(&mut self) {
         let mut replies = self.press(10, self.other);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self
+                    .game
+                    .players
+                    .iter()
+                    .map(|p| ((*p).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((10) as i128)]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("参加しました").to_string()),
@@ -6027,7 +6040,7 @@ impl GlobalJoinTest {
                 __XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                        .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -6045,7 +6058,7 @@ impl GlobalJoinTest {
                 __XlatePyVal::List(
                     (self.press(10, self.other))
                         .iter()
-                        .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                        .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -6059,7 +6072,7 @@ impl GlobalJoinTest {
                 vec![__XlatePyVal::List(
                     (self.game.players)
                         .iter()
-                        .map(|__pyv_8| __xlate_py_from_json((__pyv_8)))
+                        .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
                         .collect(),
                 )],
             ),
@@ -6076,7 +6089,7 @@ impl GlobalJoinTest {
                 __XlatePyVal::List(
                     (self.press(10, self.other))
                         .iter()
-                        .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                        .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -6088,7 +6101,7 @@ impl GlobalJoinTest {
             __XlatePyVal::List(
                 (self.game.players)
                     .iter()
-                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6104,7 +6117,7 @@ impl GlobalJoinTest {
                 __XlatePyVal::List(
                     (self.press(10, self.other))
                         .iter()
-                        .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
+                        .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -6202,7 +6215,7 @@ impl GlobalRelayLookupTest {
             __XlatePyVal::List(
                 (deleted)
                     .iter()
-                    .map(|__pyv_18| __XlatePyVal::Int((*(__pyv_18)) as i128))
+                    .map(|__pyv_20| __XlatePyVal::Int((*(__pyv_20)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
@@ -6322,7 +6335,7 @@ impl GlobalNightSilenceTest {
             __XlatePyVal::List(
                 (self.run_msg(false))
                     .iter()
-                    .map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string()))
+                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
@@ -6335,7 +6348,7 @@ impl GlobalNightSilenceTest {
             __XlatePyVal::List(
                 (self.run_msg(true))
                     .iter()
-                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
+                    .map(|__pyv_24| __XlatePyVal::Str((__pyv_24).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),

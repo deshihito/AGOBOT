@@ -2,9 +2,9 @@
  "source": "tests/test_seizon.py",
  "from": "python",
  "to": "rust",
- "total": 1500,
- "full": 1360,
- "partial": 59,
+ "total": 1516,
+ "full": 1377,
+ "partial": 61,
  "unsupported": [
   {
    "src": "tests/test_seizon.py:13:0",
@@ -101,12 +101,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_embed_for_age_hours` has unannotated parameter `hours`"
-  },
-  {
-   "src": "tests/test_seizon.py:217:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_seizon.py:242:31",
@@ -272,18 +266,6 @@
   },
   {
    "src": "tests/test_seizon.py:366:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_seizon.py:369:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_seizon.py:371:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -718,6 +700,12 @@
   },
   {
    "src": "tests/test_seizon.py:368:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_seizon.py:371:25",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

@@ -8982,8 +8982,6 @@ impl RenderTest {
                             ),
                         )
                     })
-                    .iter()
-                    .cloned()
                     .collect::<Vec<_>>(),
                 "normal".to_string(),
             );
@@ -9067,8 +9065,6 @@ impl RenderTest {
                             })
                     })
                 })
-                .iter()
-                .cloned()
                 .collect::<Vec<_>>(),
             "normal".to_string(),
         );
@@ -10403,8 +10399,6 @@ impl FormatStorageTest {
                         ),
                     )
                 })
-                .iter()
-                .cloned()
                 .collect::<Vec<_>>(),
             fmt,
         )
@@ -10905,8 +10899,6 @@ impl RenderFormatTest {
                         ),
                     )
                 })
-                .iter()
-                .cloned()
                 .collect::<Vec<_>>(),
             fmt,
         )
@@ -11150,8 +11142,6 @@ impl RenderGamingTest {
                         ),
                     )
                 })
-                .iter()
-                .cloned()
                 .collect::<Vec<_>>(),
             fmt,
         )

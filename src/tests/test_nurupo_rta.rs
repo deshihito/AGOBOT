@@ -10104,20 +10104,89 @@ impl OnMessageTest {
             .map(|call| call.kwargs["embed"].description)
             .collect::<Vec<_>>();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((descriptions).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (descriptions)
+                        .iter()
+                        .map(|__pyv_14| __xlate_py_from_json((__pyv_14)))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("新記録").to_string()),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (descriptions)
+                        .iter()
+                        .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((0) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("コンビ新記録！").to_string()),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (descriptions)
+                        .iter()
+                        .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((1) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1.00秒").to_string()),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (descriptions)
+                        .iter()
+                        .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((1) as i128),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("新記録").to_string()),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (descriptions)
+                        .iter()
+                        .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((2) as i128),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("このサーバー **1位**").to_string()),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (descriptions)
+                        .iter()
+                        .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((2) as i128),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -10633,50 +10702,50 @@ impl BoardViewTest {
                     let __mock = __XlateMock::new("AsyncMock");
                     __mock.set_return_py(__XlatePyVal::Tuple(vec![
                         {
-                            let __pyo_27 = &(embed);
+                            let __pyo_45 = &(embed);
                             __XlatePyVal::Object(
-                                format!("{:?}", __pyo_27),
+                                format!("{:?}", __pyo_45),
                                 "Embed".to_string(),
                                 vec![
                                     (
                                         "title".to_string(),
-                                        match (&__pyo_27.title) {
-                                            Some(__pyv_28) => {
-                                                __XlatePyVal::Str((__pyv_28).to_string())
+                                        match (&__pyo_45.title) {
+                                            Some(__pyv_46) => {
+                                                __XlatePyVal::Str((__pyv_46).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "description".to_string(),
-                                        match (&__pyo_27.description) {
-                                            Some(__pyv_29) => {
-                                                __XlatePyVal::Str((__pyv_29).to_string())
+                                        match (&__pyo_45.description) {
+                                            Some(__pyv_47) => {
+                                                __XlatePyVal::Str((__pyv_47).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "url".to_string(),
-                                        match (&__pyo_27.url) {
-                                            Some(__pyv_30) => {
-                                                __XlatePyVal::Str((__pyv_30).to_string())
+                                        match (&__pyo_45.url) {
+                                            Some(__pyv_48) => {
+                                                __XlatePyVal::Str((__pyv_48).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "timestamp".to_string(),
-                                        match (&__pyo_27.timestamp) {
-                                            Some(__pyv_31) => {
-                                                __XlatePyVal::Str((__pyv_31).to_string())
+                                        match (&__pyo_45.timestamp) {
+                                            Some(__pyv_49) => {
+                                                __XlatePyVal::Str((__pyv_49).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "color".to_string(),
-                                        match __pyo_27.color {
+                                        match __pyo_45.color {
                                             Some(__c) => __XlatePyVal::Object(
                                                 format!("#{:06x}", __c),
                                                 "Colour".to_string(),
@@ -10691,7 +10760,7 @@ impl BoardViewTest {
                                     ),
                                     (
                                         "colour".to_string(),
-                                        match __pyo_27.color {
+                                        match __pyo_45.color {
                                             Some(__c) => __XlatePyVal::Object(
                                                 format!("#{:06x}", __c),
                                                 "Colour".to_string(),
@@ -10713,7 +10782,7 @@ impl BoardViewTest {
                                             vec![
                                                 (
                                                     "text".to_string(),
-                                                    match &__pyo_27.footer {
+                                                    match &__pyo_45.footer {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("text").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -10724,7 +10793,7 @@ impl BoardViewTest {
                                                 ),
                                                 (
                                                     "icon_url".to_string(),
-                                                    match &__pyo_27.footer {
+                                                    match &__pyo_45.footer {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("icon_url").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -10745,7 +10814,7 @@ impl BoardViewTest {
                                             vec![
                                                 (
                                                     "name".to_string(),
-                                                    match &__pyo_27.author {
+                                                    match &__pyo_45.author {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("name").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -10756,7 +10825,7 @@ impl BoardViewTest {
                                                 ),
                                                 (
                                                     "url".to_string(),
-                                                    match &__pyo_27.author {
+                                                    match &__pyo_45.author {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("url").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -10767,7 +10836,7 @@ impl BoardViewTest {
                                                 ),
                                                 (
                                                     "icon_url".to_string(),
-                                                    match &__pyo_27.author {
+                                                    match &__pyo_45.author {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("icon_url").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -10787,7 +10856,7 @@ impl BoardViewTest {
                                             "EmbedProxy".to_string(),
                                             vec![(
                                                 "url".to_string(),
-                                                match &__pyo_27.image {
+                                                match &__pyo_45.image {
                                                     Some(__m) => __xlate_py_from_json(
                                                         __m.get("url")
                                                             .unwrap_or(&serde_json::Value::Null),
@@ -10805,7 +10874,7 @@ impl BoardViewTest {
                                             "EmbedProxy".to_string(),
                                             vec![(
                                                 "url".to_string(),
-                                                match &__pyo_27.thumbnail {
+                                                match &__pyo_45.thumbnail {
                                                     Some(__m) => __xlate_py_from_json(
                                                         __m.get("url")
                                                             .unwrap_or(&serde_json::Value::Null),
@@ -10819,7 +10888,7 @@ impl BoardViewTest {
                                     (
                                         "fields".to_string(),
                                         __XlatePyVal::List(
-                                            __pyo_27
+                                            __pyo_45
                                                 .fields
                                                 .iter()
                                                 .map(|__f| {
@@ -10862,7 +10931,7 @@ impl BoardViewTest {
                                     ),
                                     (
                                         "__xlate_dict".to_string(),
-                                        __xlate_py_from_json(&__pyo_27.to_dict()),
+                                        __xlate_py_from_json(&__pyo_45.to_dict()),
                                     ),
                                 ],
                                 vec!["Embed".to_string()],
@@ -10890,8 +10959,8 @@ impl BoardViewTest {
             __XlatePyVal::List(
                 (labels)
                     .iter()
-                    .map(|__pyv_34| match (__pyv_34) {
-                        Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()),
+                    .map(|__pyv_52| match (__pyv_52) {
+                        Some(__pyv_53) => __XlatePyVal::Str((__pyv_53).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -11072,54 +11141,54 @@ impl RegistrationTest {
             .get("general:nurupo_board".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_39) => {
-                    let __pyo_40 = (__pyv_39);
+                Some(__pyv_57) => {
+                    let __pyo_58 = (__pyv_57);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_40),
+                        format!("{:?}", __pyo_58),
                         "ActionSpec".to_string(),
                         vec![
                             (
                                 "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.id).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.id).to_string()),
                             ),
                             (
                                 "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.root).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.root).to_string()),
                             ),
                             (
                                 "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.value).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.value).to_string()),
                             ),
                             (
                                 "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.label).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.label).to_string()),
                             ),
                             (
                                 "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.genre).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.genre).to_string()),
                             ),
                             (
                                 "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.genre_label).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.genre_label).to_string()),
                             ),
                             (
                                 "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.description).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.description).to_string()),
                             ),
                             (
                                 "permission".to_string(),
-                                match (&__pyo_40.permission) {
-                                    Some(__pyv_41) => __XlatePyVal::Str((__pyv_41).to_string()),
+                                match (&__pyo_58.permission) {
+                                    Some(__pyv_59) => __XlatePyVal::Str((__pyv_59).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
                                 "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.risk).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.risk).to_string()),
                             ),
                             (
                                 "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_40.executor).to_string()),
+                                __XlatePyVal::Str((&__pyo_58.executor).to_string()),
                             ),
                         ],
                         vec!["ActionSpec".to_string()],
@@ -11263,50 +11332,50 @@ impl NurupoBoardDispatchTest {
                     let __mock = __XlateMock::new("AsyncMock");
                     __mock.set_return_py(__XlatePyVal::Tuple(vec![
                         {
-                            let __pyo_57 = &(embed);
+                            let __pyo_75 = &(embed);
                             __XlatePyVal::Object(
-                                format!("{:?}", __pyo_57),
+                                format!("{:?}", __pyo_75),
                                 "Embed".to_string(),
                                 vec![
                                     (
                                         "title".to_string(),
-                                        match (&__pyo_57.title) {
-                                            Some(__pyv_58) => {
-                                                __XlatePyVal::Str((__pyv_58).to_string())
+                                        match (&__pyo_75.title) {
+                                            Some(__pyv_76) => {
+                                                __XlatePyVal::Str((__pyv_76).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "description".to_string(),
-                                        match (&__pyo_57.description) {
-                                            Some(__pyv_59) => {
-                                                __XlatePyVal::Str((__pyv_59).to_string())
+                                        match (&__pyo_75.description) {
+                                            Some(__pyv_77) => {
+                                                __XlatePyVal::Str((__pyv_77).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "url".to_string(),
-                                        match (&__pyo_57.url) {
-                                            Some(__pyv_60) => {
-                                                __XlatePyVal::Str((__pyv_60).to_string())
+                                        match (&__pyo_75.url) {
+                                            Some(__pyv_78) => {
+                                                __XlatePyVal::Str((__pyv_78).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "timestamp".to_string(),
-                                        match (&__pyo_57.timestamp) {
-                                            Some(__pyv_61) => {
-                                                __XlatePyVal::Str((__pyv_61).to_string())
+                                        match (&__pyo_75.timestamp) {
+                                            Some(__pyv_79) => {
+                                                __XlatePyVal::Str((__pyv_79).to_string())
                                             }
                                             None => __XlatePyVal::Null,
                                         },
                                     ),
                                     (
                                         "color".to_string(),
-                                        match __pyo_57.color {
+                                        match __pyo_75.color {
                                             Some(__c) => __XlatePyVal::Object(
                                                 format!("#{:06x}", __c),
                                                 "Colour".to_string(),
@@ -11321,7 +11390,7 @@ impl NurupoBoardDispatchTest {
                                     ),
                                     (
                                         "colour".to_string(),
-                                        match __pyo_57.color {
+                                        match __pyo_75.color {
                                             Some(__c) => __XlatePyVal::Object(
                                                 format!("#{:06x}", __c),
                                                 "Colour".to_string(),
@@ -11343,7 +11412,7 @@ impl NurupoBoardDispatchTest {
                                             vec![
                                                 (
                                                     "text".to_string(),
-                                                    match &__pyo_57.footer {
+                                                    match &__pyo_75.footer {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("text").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -11354,7 +11423,7 @@ impl NurupoBoardDispatchTest {
                                                 ),
                                                 (
                                                     "icon_url".to_string(),
-                                                    match &__pyo_57.footer {
+                                                    match &__pyo_75.footer {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("icon_url").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -11375,7 +11444,7 @@ impl NurupoBoardDispatchTest {
                                             vec![
                                                 (
                                                     "name".to_string(),
-                                                    match &__pyo_57.author {
+                                                    match &__pyo_75.author {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("name").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -11386,7 +11455,7 @@ impl NurupoBoardDispatchTest {
                                                 ),
                                                 (
                                                     "url".to_string(),
-                                                    match &__pyo_57.author {
+                                                    match &__pyo_75.author {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("url").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -11397,7 +11466,7 @@ impl NurupoBoardDispatchTest {
                                                 ),
                                                 (
                                                     "icon_url".to_string(),
-                                                    match &__pyo_57.author {
+                                                    match &__pyo_75.author {
                                                         Some(__m) => __xlate_py_from_json(
                                                             __m.get("icon_url").unwrap_or(
                                                                 &serde_json::Value::Null,
@@ -11417,7 +11486,7 @@ impl NurupoBoardDispatchTest {
                                             "EmbedProxy".to_string(),
                                             vec![(
                                                 "url".to_string(),
-                                                match &__pyo_57.image {
+                                                match &__pyo_75.image {
                                                     Some(__m) => __xlate_py_from_json(
                                                         __m.get("url")
                                                             .unwrap_or(&serde_json::Value::Null),
@@ -11435,7 +11504,7 @@ impl NurupoBoardDispatchTest {
                                             "EmbedProxy".to_string(),
                                             vec![(
                                                 "url".to_string(),
-                                                match &__pyo_57.thumbnail {
+                                                match &__pyo_75.thumbnail {
                                                     Some(__m) => __xlate_py_from_json(
                                                         __m.get("url")
                                                             .unwrap_or(&serde_json::Value::Null),
@@ -11449,7 +11518,7 @@ impl NurupoBoardDispatchTest {
                                     (
                                         "fields".to_string(),
                                         __XlatePyVal::List(
-                                            __pyo_57
+                                            __pyo_75
                                                 .fields
                                                 .iter()
                                                 .map(|__f| {
@@ -11492,7 +11561,7 @@ impl NurupoBoardDispatchTest {
                                     ),
                                     (
                                         "__xlate_dict".to_string(),
-                                        __xlate_py_from_json(&__pyo_57.to_dict()),
+                                        __xlate_py_from_json(&__pyo_75.to_dict()),
                                     ),
                                 ],
                                 vec!["Embed".to_string()],

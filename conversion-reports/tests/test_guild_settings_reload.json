@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 244,
  "full": 225,
- "partial": 15,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_guild_settings_reload.py:30:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
   {
    "src": "tests/test_guild_settings_reload.py:32:4",
    "node": "Function",

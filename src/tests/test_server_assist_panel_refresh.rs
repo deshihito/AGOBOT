@@ -6067,7 +6067,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_panel_refresh.py:50:4)
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -6100,7 +6100,7 @@ impl FakeChannel {
     // UNIMPLEMENTED: function `fetch_message` has unannotated parameter(s): message_id (tests/test_server_assist_panel_refresh.py:76:4)
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub name: String,

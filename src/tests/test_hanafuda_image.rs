@@ -2039,14 +2039,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -8432,8 +8432,6 @@ pub fn by_tag(tag: String) -> i64 {
                 None
             }
         })
-        .iter()
-        .cloned()
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
 }
@@ -8649,8 +8647,6 @@ impl HanafudaRenderTest {
                             None
                         }
                     })
-                    .iter()
-                    .cloned()
                     .next()
                     .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
             })
@@ -8724,8 +8720,6 @@ impl HanafudaRenderTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let (mut r, mut g, mut b) = card_pixel(render_hanafuda(Some(plain), 88), 0.125, 0.3, 88);
@@ -8777,8 +8771,6 @@ impl HanafudaRenderTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ume_kasu = CARDS
@@ -8807,8 +8799,6 @@ impl HanafudaRenderTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
@@ -9424,8 +9414,6 @@ impl KoikoiImageIntegrationTest {
                     .cloned()
                     .filter(|i| !hand.contains(&(serde_json::to_value(&(i)).unwrap())))
                     .map(|i| i)
-                    .iter()
-                    .cloned()
                     .next()
                     .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))])
                 .iter()

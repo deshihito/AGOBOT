@@ -6099,8 +6099,26 @@ impl SnapshotTest {
             |r#ref| member(r#ref["id"], r#ref["name"]),
         );
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (restored
+                    .players
+                    .iter()
+                    .map(|p| ((*p).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Int((5) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -6121,7 +6139,7 @@ impl SnapshotTest {
             __XlatePyVal::Set(
                 (restored.silenced_players)
                     .iter()
-                    .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                    .map(|__pyv_22| __xlate_py_from_json((__pyv_22)))
                     .collect(),
             ),
             __XlatePyVal::Set(vec![

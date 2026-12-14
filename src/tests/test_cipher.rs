@@ -6929,8 +6929,6 @@ pub fn wrong_code(actual: &Value) -> Vec<i64> {
             )
         })
         .map(|c| c)
-        .iter()
-        .cloned()
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
 }

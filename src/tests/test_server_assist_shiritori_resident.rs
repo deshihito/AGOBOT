@@ -6879,7 +6879,7 @@ impl FakeAuthor {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub send: __XlateMock,
@@ -6915,7 +6915,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMessage {
     pub content: Option<Value>,
     pub guild: FakeGuild,

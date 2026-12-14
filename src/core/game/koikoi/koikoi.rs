@@ -2758,8 +2758,6 @@ pub fn cpu_choose_play(state: KoikoiMatch, player: Option<Value>) -> i64 {
                 .iter()
                 .cloned()
                 .map(|m| _capture_gain(state, player, (card).as_i64().unwrap(), &(m)))
-                .iter()
-                .cloned()
                 .reduce(|__a: f64, __b: f64| {
                     if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
                         __b

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 486,
  "full": 450,
- "partial": 23,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/game/loveletter/loveletter.py:72:27",
@@ -77,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `max` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/loveletter/loveletter.py:241:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   }
  ],
  "partial_notes": [

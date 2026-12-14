@@ -3418,8 +3418,6 @@ pub fn draw_fortune(rng: __XlateRandom) -> Fortune {
                 ),
             )
         })
-        .iter()
-        .cloned()
         .collect::<Vec<_>>();
     Fortune::new(number, rank, waka, summary, items, fmt)
 }

@@ -8574,8 +8574,6 @@ pub fn _genre_select(panel: crate::core::general::panel::GeneralPanel) -> __Xlat
         .cloned()
         .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
         .map(|c| c)
-        .iter()
-        .cloned()
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
 }
@@ -8588,8 +8586,6 @@ pub fn _action_select(panel: crate::core::general::panel::GeneralPanel) -> __Xla
         .cloned()
         .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
         .map(|c| c)
-        .iter()
-        .cloned()
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
 }
@@ -9583,10 +9579,35 @@ impl ShowPanelCategoryTest {
                 let mut interaction = self._interaction();
                 (cog.show_panel(interaction, category)).await;
                 let mut panel = self._sent_panel(interaction);
-                __xlate_assert_eq(__xlate_py_attr(__xlate_py_from_json(&(panel)), "category"), __XlatePyVal::Str((category).to_string()), self.__base.long_message, None);
-                let mut labels = panel.get("children").cloned().unwrap_or(serde_json::Value::Null).into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c.label).collect::<Vec<_>>();
-                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-            }).await;
+                __xlate_assert_eq(
+                    __xlate_py_attr(__xlate_py_from_json(&(panel)), "category"),
+                    __XlatePyVal::Str((category).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
+                let mut labels = panel
+                    .get("children")
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)
+                    .into_iter()
+                    .filter(|c| {
+                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    })
+                    .map(|c| c.label)
+                    .collect::<Vec<_>>();
+                __xlate_assert_in(
+                    __XlatePyVal::Str((label).to_string()),
+                    __XlatePyVal::List(
+                        (labels)
+                            .iter()
+                            .map(|__pyv_67| __xlate_py_from_json((__pyv_67)))
+                            .collect(),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+            })
+            .await;
             if let Err((__kind, __msg)) = __ut_res_64 {
                 if __kind == "AssertionError" {
                     self.__base
@@ -9600,8 +9621,8 @@ impl ShowPanelCategoryTest {
         __td_63.exit();
     }
     pub async fn test_show_panel_defaults_to_home(&mut self) {
-        let __td_66 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_66.name();
+        let __td_68 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_68.name();
         let mut cog = self._panel_cog(tmp);
         let mut interaction = self._interaction();
         (cog.show_panel(interaction, "home".to_string())).await;
@@ -9625,7 +9646,7 @@ impl ShowPanelCategoryTest {
             self.__base.long_message,
             None,
         );
-        __td_66.exit();
+        __td_68.exit();
     }
 }
 

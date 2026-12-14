@@ -6037,8 +6037,6 @@ impl MendouGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6047,8 +6045,6 @@ impl MendouGameTest {
             .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
@@ -6088,8 +6084,6 @@ impl MendouGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6098,8 +6092,6 @@ impl MendouGameTest {
             .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(
@@ -6187,8 +6179,6 @@ impl MendouGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6197,8 +6187,6 @@ impl MendouGameTest {
             .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, "宿題".to_string());
@@ -6256,8 +6244,6 @@ impl MendouGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6266,8 +6252,6 @@ impl MendouGameTest {
             .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
@@ -6351,8 +6335,6 @@ impl MendouGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut other = (KINDS)
@@ -6360,8 +6342,6 @@ impl MendouGameTest {
             .cloned()
             .filter(|k| k != kind.as_str())
             .map(|k| k)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6370,8 +6350,6 @@ impl MendouGameTest {
             .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, other);
@@ -6455,8 +6433,6 @@ impl MendouGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6465,8 +6441,6 @@ impl MendouGameTest {
             .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
@@ -6752,8 +6726,6 @@ impl MendouPanelTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6762,8 +6734,6 @@ impl MendouPanelTest {
             .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);

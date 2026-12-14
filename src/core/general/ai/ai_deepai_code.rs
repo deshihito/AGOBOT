@@ -1395,14 +1395,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -3781,10 +3781,7 @@ pub async fn _ensure_free_model(bare: String) {
             )
         })
         .map(|model| model)
-        .iter()
-        .cloned()
-        .next()
-        .unwrap_or(());
+        .next();
     if r#match.is_none() || !(__truthy(&(__get(&r#match.clone().unwrap(), "free")))) {
         __xlate_raise("DeepAICodeModelNotAllowedError|DeepAICodeError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }

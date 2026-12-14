@@ -2,9 +2,9 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 590,
- "full": 518,
- "partial": 59,
+ "total": 613,
+ "full": 540,
+ "partial": 62,
  "unsupported": [
   {
    "src": "tests/test_ads_partner_serving.py:56:4",
@@ -47,18 +47,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `select` has unannotated parameter `registry`"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:150:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:155:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ads_partner_serving.py:161:4",
@@ -315,7 +303,25 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_ads_partner_serving.py:150:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_ads_partner_serving.py:154:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:155:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:155:67",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

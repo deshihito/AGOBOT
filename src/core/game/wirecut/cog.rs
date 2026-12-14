@@ -815,14 +815,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -3762,8 +3762,6 @@ pub fn board_png(game: crate::core::game::wirecut::wirecut::WireCutGame) -> Vec<
                     .collect::<Vec<_>>(),
                 )
             })
-            .iter()
-            .cloned()
             .collect::<Vec<_>>(),
         game.remaining_numbers(),
         fuse_left,

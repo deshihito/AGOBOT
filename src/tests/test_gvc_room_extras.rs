@@ -4290,8 +4290,26 @@ impl RoomMembersTest {
     pub fn test_counts_humans_across_guilds_deduped(&mut self) {
         // UNIMPLEMENTED: subscript assignment to a shared data global is unsupported (tests/test_gvc_room_extras.py:114:8)
         let mut members = crate::core::vc::globalvc::rooms::_room_members("r".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (members
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (m, _g) = __comp_item.clone();
+                        Some(m.id)
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -4664,7 +4682,7 @@ impl MembersWiringTest {
             __XlatePyVal::List(
                 (genre_values)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -4679,7 +4697,7 @@ impl MembersWiringTest {
                     .map(|s| ((*s).value).clone())
                     .collect::<std::collections::HashSet<_>>())
                 .iter()
-                .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
                 .collect(),
             ),
             self.__base.long_message,

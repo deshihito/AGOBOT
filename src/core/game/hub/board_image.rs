@@ -2427,8 +2427,6 @@ pub fn render_tiles(
         .iter()
         .cloned()
         .map(|r| ((r).len() as i64))
-        .iter()
-        .cloned()
         .reduce(|__a: i64, __b: i64| {
             if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
                 __b
@@ -2679,8 +2677,6 @@ pub fn render_wirecut_board(
                     .clone(),
             )
         })
-        .iter()
-        .cloned()
         .reduce(|__a: i64, __b: i64| {
             if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
                 __b
@@ -3621,8 +3617,6 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
             __xlate_val_to_i64(&__get_or(&r, "stack", serde_json::to_value(&(0)).unwrap()))
                 + __len(&__get_or(&r, "flipped", serde_json::Value::Array(vec![])))
         })
-        .iter()
-        .cloned()
         .reduce(|__a: i64, __b: i64| {
             if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
                 __b

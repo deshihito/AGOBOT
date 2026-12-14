@@ -9610,8 +9610,6 @@ impl PanelViewTest {
             .cloned()
             .filter(|i| r#type(i).__name__.as_str() == "Select")
             .map(|i| i)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(

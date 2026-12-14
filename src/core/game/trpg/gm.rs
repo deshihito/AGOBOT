@@ -2078,16 +2078,19 @@ pub fn _scenario_context(pack: &Value, include_secrets: bool) -> Value {
                     .map(|npc| {
                         __xlate_value_binop(
                             "|",
-                            &{
-                                let __t = ((
-                                    "name".to_string(),
-                                    "personality".to_string(),
-                                    "knows".to_string(),
-                                ));
-                                vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-                            }
-                            .map(|k| (k, __get_str(&npc, &k, "")))
-                            .collect::<std::collections::HashMap<_, _>>(),
+                            &serde_json::to_value(
+                                &({
+                                    let __t = ((
+                                        "name".to_string(),
+                                        "personality".to_string(),
+                                        "knows".to_string(),
+                                    ));
+                                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+                                }
+                                .map(|k| (k, __get_str(&npc, &k, "")))
+                                .collect::<std::collections::HashMap<_, _>>()),
+                            )
+                            .unwrap(),
                             &if include_secrets {
                                 serde_json::Value::Object(
                                     vec![(

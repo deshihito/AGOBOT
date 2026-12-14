@@ -346,8 +346,6 @@ pub fn air_absorption_gains(distance_m: f64) -> (f64, f64, f64) {
     _BAND_ALPHA
         .into_iter()
         .map(|alpha| __pypow_f64(10.0, (__truediv((-alpha * d as f64), 20.0) as f64)))
-        .iter()
-        .cloned()
         .collect::<Vec<_>>()
 }
 
@@ -368,8 +366,6 @@ pub fn main() {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         }
         .map(|f| _iso9613_alpha_db_per_m(f))
-        .iter()
-        .cloned()
         .collect::<Vec<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

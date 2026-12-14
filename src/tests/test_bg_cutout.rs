@@ -6916,7 +6916,7 @@ impl _FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _FakeInteraction {
     pub user: _FakeUser,
     pub channel: _FakeChannel,

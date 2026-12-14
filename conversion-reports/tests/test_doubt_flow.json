@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 437,
  "full": 400,
- "partial": 13,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_doubt_flow.py:7:0",
@@ -137,18 +137,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_flow.py:143:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_flow.py:145:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   }
  ],
  "partial_notes": [

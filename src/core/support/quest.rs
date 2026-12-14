@@ -1973,14 +1973,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -5638,10 +5638,7 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
                 .cloned()
                 .filter(|r| (r.is_object()))
                 .map(|r| r)
-                .iter()
-                .cloned()
-                .next()
-                .unwrap_or(());
+                .next();
             let mut keys = if (sample).as_ref().is_some_and(|__x| __truthy(__x)) {
                 __xlate_slice_vec(
                     &{

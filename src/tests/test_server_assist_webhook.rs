@@ -8668,7 +8668,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeWebhook {
     pub name: Option<Value>,
     pub user: __XlateNamespace,

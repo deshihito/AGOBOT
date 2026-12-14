@@ -1326,14 +1326,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -2743,8 +2743,6 @@ pub fn board_file(game: crate::core::game::hoshi::hoshi::HoshiGame) -> __XlateDi
                         .clone(),
                 )
             })
-            .iter()
-            .cloned()
             .collect::<Vec<_>>(),
     );
     let mut data = render_cached(key, || render_hoshi_board(rows, { None }));

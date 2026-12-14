@@ -1763,10 +1763,7 @@ impl CustomSituationStore {
                 )
             })
             .map(|e| e)
-            .iter()
-            .cloned()
             .next()
-            .unwrap_or(())
     }
     pub fn to_persona(&self, entry: &Value) -> crate::core::game::zeta::common::BotPersona {
         BotPersona::new(

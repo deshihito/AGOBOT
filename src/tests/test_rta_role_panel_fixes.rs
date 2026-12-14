@@ -5916,7 +5916,7 @@ impl FakeSettingsStore {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeVoiceChannel {
     pub connect: __XlateMock,
     pub voice_states: Value,
@@ -5939,7 +5939,7 @@ impl FakeVoiceChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub voice_client: Option<Value>,

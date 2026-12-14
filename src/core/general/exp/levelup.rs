@@ -2898,8 +2898,6 @@ pub fn render_levelup_card(
                     .as_f64()
                     .unwrap()) as i64)
             })
-            .iter()
-            .cloned()
             .collect::<Vec<_>>()
             + (255,);
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");

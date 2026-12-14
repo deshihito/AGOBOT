@@ -2,8 +2,8 @@
  "source": "tests/test_nurupo_rta.py",
  "from": "python",
  "to": "rust",
- "total": 1374,
- "full": 1189,
+ "total": 1389,
+ "full": 1209,
  "partial": 97,
  "unsupported": [
   {
@@ -290,36 +290,6 @@
   },
   {
    "src": "tests/test_nurupo_rta.py:323:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:336:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:337:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:338:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:339:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:341:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

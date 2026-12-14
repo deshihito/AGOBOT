@@ -2,8 +2,8 @@
  "source": "tests/test_static_footers.py",
  "from": "python",
  "to": "rust",
- "total": 184,
- "full": 161,
+ "total": 186,
+ "full": 165,
  "partial": 19,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, real_sleep"
-  },
-  {
-   "src": "tests/test_static_footers.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_static_footers.py:69:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_static_footers.py:84:8",

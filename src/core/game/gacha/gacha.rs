@@ -2706,8 +2706,6 @@ pub fn main() {
                     .collect(),
                 ))
             })
-            .iter()
-            .cloned()
             .collect::<Vec<_>>();
         let mut _BY_RARITY: HashMap<String, Vec<Value>> = {
             let __t = (RARITY_ORDER);

@@ -7602,7 +7602,15 @@ impl DoubtFlowTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut engine = crate::core::game::doubt::cog::DoubtEngine::new(vec![1, 2, 3]);
-        for hand in engine.hands.values() {
+        for hand in (engine.hands)
+            .as_ref()
+            .expect("NoneType has no attribute 'values'")
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+        {
             __xlate_assert_eq(
                 __xlate_py_from_json(&(hand)),
                 __XlatePyVal::List(
@@ -7641,8 +7649,18 @@ impl DoubtFlowTest {
             __xlate_py_builtin(
                 "sum",
                 vec![__XlatePyVal::List(
-                    ((engine.hands.values().iter().cloned().map(|h| __len(&h)))
-                        .collect::<Vec<_>>())
+                    (((engine.hands)
+                        .as_ref()
+                        .expect("NoneType has no attribute 'values'")
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .cloned()
+                        .collect::<Vec<serde_json::Value>>()
+                        .iter()
+                        .cloned()
+                        .map(|h| __len(&h)))
+                    .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_38| __XlatePyVal::Int((*(__pyv_38)) as i128))
                     .collect(),

@@ -7402,7 +7402,6 @@ impl SupportRoleBulkTest {
             .into_iter()
             .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|item| item)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -8361,13 +8360,97 @@ impl SupportVCLogTest {
             .into_iter()
             .map(|call| call.kwargs["embed"])
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (sent
+                    .iter()
+                    .map(|embed| {
+                        ((*embed)
+                            .get("title")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null))
+                        .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("VC入室").to_string()),
+                __XlatePyVal::Str(("VC退室").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("<@5>").to_string()),
+            __xlate_py_attr(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (sent)
+                            .iter()
+                            .map(|__pyv_47| __xlate_py_from_json((__pyv_47)))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                "description",
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ゲームVC").to_string()),
+            __xlate_py_attr(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (sent)
+                            .iter()
+                            .map(|__pyv_51| __xlate_py_from_json((__pyv_51)))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                "description",
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ゲームVC** に入室しました").to_string()),
+            __xlate_py_attr(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (sent)
+                            .iter()
+                            .map(|__pyv_55| __xlate_py_from_json((__pyv_55)))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                "description",
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ゲームVC** から退室しました").to_string()),
+            __xlate_py_attr(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (sent)
+                            .iter()
+                            .map(|__pyv_59| __xlate_py_from_json((__pyv_59)))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                "description",
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_switching_voice_channels_sends_exit_then_join(&mut self) {
         let (mut cog, mut store, mut member, mut target) = self.make_event(true, 90);
@@ -8400,8 +8483,28 @@ impl SupportVCLogTest {
             .into_iter()
             .map(|call| call.kwargs["embed"])
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (sent
+                    .iter()
+                    .map(|embed| {
+                        ((*embed)
+                            .get("title")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null))
+                        .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_61| __xlate_py_from_json((__pyv_61)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("VC退室").to_string()),
+                __XlatePyVal::Str(("VC入室").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_disabled_vc_log_sends_nothing(&mut self) {
@@ -8591,11 +8694,11 @@ impl SupportActivityLogTest {
                     &({
                         let __mock = __XlateMock::new("AsyncMock");
                         __mock.set_return_py({
-                            let __pyo_44 = &(target);
+                            let __pyo_64 = &(target);
                             __XlatePyVal::Object(
-                                format!("{:?}", __pyo_44),
+                                format!("{:?}", __pyo_64),
                                 "SimpleNamespace".to_string(),
-                                __pyo_44
+                                __pyo_64
                                     .attrs
                                     .iter()
                                     .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -8625,11 +8728,11 @@ impl SupportActivityLogTest {
             __XlatePyVal::Dict(
                 (get_activity_log_settings(store, 1, MESSAGE_LOG_SECTION))
                     .iter()
-                    .map(|(__pyk_48, __pyv_49)| {
+                    .map(|(__pyk_68, __pyv_69)| {
                         (
-                            __XlatePyVal::Str((__pyk_48).to_string()),
-                            match (__pyv_49) {
-                                Some(__pyv_50) => __xlate_py_from_json((__pyv_50)),
+                            __XlatePyVal::Str((__pyk_68).to_string()),
+                            match (__pyv_69) {
+                                Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8668,8 +8771,8 @@ impl SupportActivityLogTest {
                 })
                 .collect::<std::collections::HashSet<_>>())
                 .iter()
-                .map(|__pyv_53| match (__pyv_53) {
-                    Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
+                .map(|__pyv_73| match (__pyv_73) {
+                    Some(__pyv_74) => __xlate_py_from_json((__pyv_74)),
                     None => __XlatePyVal::Null,
                 })
                 .collect(),
@@ -8686,7 +8789,7 @@ impl SupportActivityLogTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_56| __xlate_py_from_json((__pyv_56)))
+                .map(|__pyv_76| __xlate_py_from_json((__pyv_76)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8700,7 +8803,7 @@ impl SupportActivityLogTest {
                     .map(|choice| ((*choice).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_58| __xlate_py_from_json((__pyv_58)))
+                .map(|__pyv_78| __xlate_py_from_json((__pyv_78)))
                 .collect(),
             ),
             self.__base.long_message,

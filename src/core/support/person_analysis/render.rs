@@ -2869,8 +2869,6 @@ pub fn _version_of(card: PersonCard, avatars: &Value) -> String {
                     .iter()
                     .cloned()
                     .map(|p| (p.name, p.user_id, p.sent, p.received))
-                    .iter()
-                    .cloned()
                     .collect::<Vec<_>>()
             )
         )

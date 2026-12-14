@@ -7615,8 +7615,6 @@ pub fn by_tag(tag: String) -> i64 {
                 None
             }
         })
-        .iter()
-        .cloned()
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
 }
@@ -8608,8 +8606,6 @@ impl MatchFlowTest {
                 )
             })
             .map(|i| i)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let __ut_res_109 = __xlate_catch(|| {
@@ -8724,8 +8720,6 @@ impl MatchFlowTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         r#match.field = Some(serde_json::to_value(&(vec![field_card])).unwrap());
@@ -8771,8 +8765,6 @@ impl MatchFlowTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         r#match.deck = Some(serde_json::to_value(&(vec![deck_card])).unwrap());

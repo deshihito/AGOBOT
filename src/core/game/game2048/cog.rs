@@ -484,14 +484,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -1349,7 +1349,6 @@ pub fn board_png(game: crate::core::game::game2048::game2048::Game2048) -> Vec<u
         game.board
             .into_iter()
             .map(|row| row.into_iter().collect::<Vec<_>>())
-            .into_iter()
             .collect::<Vec<_>>(),
     );
     render_cached(key, || render_2048(game.board, 96, 10, 10))

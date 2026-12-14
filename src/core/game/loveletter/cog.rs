@@ -2652,8 +2652,6 @@ impl LoveLetter {
                 !crate::core::game::loveletter::loveletter::__data_NEEDS_TARGET().contains(&r)
             })
             .map(|r| r)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or(__xlate_index(&legal, 0 as i64));
         let mut targets = game.valid_targets((rank).as_i64().unwrap());

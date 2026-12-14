@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 894,
- "full": 852,
+ "full": 853,
  "partial": 16,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `hist_message` has unannotated parameter(s): webhook_id, attachments"
-  },
-  {
-   "src": "tests/test_commentgacha.py:92:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_commentgacha.py:96:0",

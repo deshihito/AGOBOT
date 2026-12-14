@@ -8686,7 +8686,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_autorole.py:36:4)
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMember {
     pub guild: FakeGuild,
     pub id: i64,
@@ -9102,8 +9102,25 @@ impl AutoRoleSettingsTest {
             guild,
             Some(25),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (roles
+                    .iter()
+                    .map(|role| {
+                        ((*role)
+                            .get("id")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null))
+                        .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((10) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_join_assigns_configured_roles(&mut self) {
@@ -9141,7 +9158,7 @@ impl AutoRoleSettingsTest {
                     .map(|role| __xlate_py_attr((role).clone(), "id"))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_7| (__pyv_7).clone())
+                .map(|__pyv_9| (__pyv_9).clone())
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((10) as i128)]),
@@ -9244,7 +9261,7 @@ impl AutoRoleSettingsTest {
                 "Forbidden",
                 __xlate_py_repr(&__XlatePyVal::Tuple(vec![
                     {
-                        let __pyo_9 = &(__XlateNamespace::new(vec![
+                        let __pyo_11 = &(__XlateNamespace::new(vec![
                             ("status".to_string(), serde_json::to_value(&(403)).unwrap()),
                             (
                                 "reason".to_string(),
@@ -9252,9 +9269,9 @@ impl AutoRoleSettingsTest {
                             ),
                         ]));
                         __XlatePyVal::Object(
-                            format!("{:?}", __pyo_9),
+                            format!("{:?}", __pyo_11),
                             "SimpleNamespace".to_string(),
-                            __pyo_9
+                            __pyo_11
                                 .attrs
                                 .iter()
                                 .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -9270,7 +9287,7 @@ impl AutoRoleSettingsTest {
             Some("core.support.server_assist.features.autorole".to_string()),
             30i64,
         );
-        let __ut_res_10 = __xlate_catch_future(async {
+        let __ut_res_12 = __xlate_catch_future(async {
             (crate::core::support::server_assist::features::autorole::on_member_join(
                 {
                     let _ = (());
@@ -9281,10 +9298,10 @@ impl AutoRoleSettingsTest {
             .await;
         })
         .await;
-        let __ut_records_11 = __xlate_log_capture_end();
+        let __ut_records_13 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_10,
-            __ut_records_11,
+            __ut_res_12,
+            __ut_records_13,
             "core.support.server_assist.features.autorole".to_string(),
             30i64,
             false,
@@ -9314,8 +9331,6 @@ impl AutoRoleSettingsTest {
                 })
             })
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!(
@@ -9338,8 +9353,8 @@ impl AutoRoleSettingsTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_14| match (__pyv_14) {
-                        Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                    .map(|__pyv_16| match (__pyv_16) {
+                        Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -9352,8 +9367,8 @@ impl AutoRoleSettingsTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_18| match (__pyv_18) {
-                        Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                    .map(|__pyv_20| match (__pyv_20) {
+                        Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -9366,8 +9381,8 @@ impl AutoRoleSettingsTest {
             __XlatePyVal::Set(
                 (labels)
                     .iter()
-                    .map(|__pyv_22| match (__pyv_22) {
-                        Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
+                    .map(|__pyv_24| match (__pyv_24) {
+                        Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -9399,8 +9414,6 @@ impl AutoRoleSettingsTest {
                 })
             })
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:150:8)
@@ -9482,8 +9495,6 @@ impl AutoRoleSettingsTest {
                 })
             })
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:166:8)

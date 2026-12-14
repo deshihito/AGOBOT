@@ -1681,14 +1681,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -8143,7 +8143,7 @@ pub use crate::core::support::server_assist::usable_text_channels;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub name: Option<Value>,
@@ -8660,8 +8660,19 @@ impl UsableTextChannelsTest {
             ),
         ]);
         let mut usable = usable_text_channels(guild);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (usable
+                    .iter()
+                    .map(|c| ((*c).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -8853,8 +8864,6 @@ impl ServerLogDisplayTest {
             .into_iter()
             .filter(|f| __xlate_py_attr((f).clone(), "name") == "名前")
             .map(|f| f)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_ne(
@@ -9052,11 +9061,11 @@ impl MutedHideToggleTest {
             let __mock = __XlateMock::new("AsyncMock");
             __mock.set_return_py(__XlatePyVal::Tuple(vec![
                 {
-                    let __pyo_7 = &(role);
+                    let __pyo_9 = &(role);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_7),
+                        format!("{:?}", __pyo_9),
                         "SimpleNamespace".to_string(),
-                        __pyo_7
+                        __pyo_9
                             .attrs
                             .iter()
                             .map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v)))
@@ -9122,7 +9131,6 @@ impl MutedHideToggleTest {
             .into_iter()
             .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|item| item)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         select._values = vec!["hide_toggle".to_string()];

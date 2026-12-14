@@ -1643,13 +1643,7 @@ pub fn pagerank(
     for _ in 0..max_iter {
         let mut dangling = nodes
             .iter()
-            .filter(|u| {
-                out_weight
-                    .get(&(**u))
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (**u))))
-                    .clone()
-                    == 0
-            })
+            .filter(|u| out_weight[(**u) as usize] == 0)
             .map(|u| {
                 rank.get(&(*u))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u))))
@@ -1661,10 +1655,7 @@ pub fn pagerank(
             .map(|v| ((*v), base + __truediv(damping * dangling, (n as f64))))
             .collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
-            let mut weight = out_weight
-                .get(&u)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
-                .clone();
+            let mut weight = out_weight[(u) as usize];
             if weight == 0 {
                 continue;
             }

@@ -4173,10 +4173,7 @@ pub fn clan_embed(cog: ClanCog, user_id: i64) -> __XlateEmbed {
             )
         })
         .map(|m| m)
-        .iter()
-        .cloned()
-        .next()
-        .unwrap_or(());
+        .next();
     let mut badge = if __xlate_value_compare(
         ">=",
         &(clan.clone().unwrap())

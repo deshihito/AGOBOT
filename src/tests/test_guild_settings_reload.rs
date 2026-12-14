@@ -5959,8 +5959,14 @@ impl FakeKV {
             __xlate_raise("RuntimeError", format!("{}", "API unreachable"));
         }
         serde_json::Value::Object(
-            self.remote
-                .items()
+            (self.remote)
+                .as_ref()
+                .expect("NoneType has no attribute 'items'")
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
                 .iter()
                 .filter_map(|__comp_item| {
                     let (key, value) = __comp_item.clone();

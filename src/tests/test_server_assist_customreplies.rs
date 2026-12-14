@@ -8650,7 +8650,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub send: __XlateMock,
 }
@@ -8669,7 +8669,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMessage {
     pub content: String,
     pub guild: __XlateNamespace,
@@ -9806,8 +9806,6 @@ impl CustomReplySettingsTest {
             .cloned()
             .filter(|item| (item).get_label() == "削除")
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![

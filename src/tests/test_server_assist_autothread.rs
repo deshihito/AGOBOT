@@ -9869,7 +9869,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub guild: Option<Value>,
@@ -10853,8 +10853,6 @@ impl AutoThreadTest {
                 )
             })
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autothread.py:213:8)

@@ -1490,14 +1490,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -9601,9 +9601,7 @@ impl FakeQuery {
                                     .all(|k| r.get((*k)) == payload.get((*k)))
                         })
                         .map(|r| r)
-                        .into_iter()
-                        .next()
-                        .unwrap_or(());
+                        .next();
                 }
                 if existing.is_some() {
                     existing.update(payload);
@@ -11325,11 +11323,14 @@ impl AllCommandsTest {
             serde_json::Value::Null
         });
         for (name, command) in {
-            let mut __v = AllCommandsTest::__classvar_slash()
-                .lock()
+            let mut __v = (AllCommandsTest::__classvar_slash().lock().unwrap().clone())
+                .as_ref()
+                .expect("NoneType has no attribute 'items'")
+                .as_object()
                 .unwrap()
-                .clone()
-                .items()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
                 .clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
@@ -11345,11 +11346,14 @@ impl AllCommandsTest {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:484:12)
         }
         for (name, command) in {
-            let mut __v = AllCommandsTest::__classvar_prefix()
-                .lock()
+            let mut __v = (AllCommandsTest::__classvar_prefix().lock().unwrap().clone())
+                .as_ref()
+                .expect("NoneType has no attribute 'items'")
+                .as_object()
                 .unwrap()
-                .clone()
-                .items()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
                 .clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {

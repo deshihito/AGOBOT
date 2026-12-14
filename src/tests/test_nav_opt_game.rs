@@ -9284,8 +9284,6 @@ impl GameHubOneStepTest {
                 .cloned()
                 .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
                 .map(|c| c)
-                .iter()
-                .cloned()
                 .next()
                 .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             __xlate_assert_cmp(
@@ -9450,10 +9448,33 @@ impl GameHubOneStepTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(fields
+                    .get("人数の目安")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "人数の目安")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("1人").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("所要時間").to_string()),
+            __XlatePyVal::Dict(
+                (fields)
+                    .iter()
+                    .map(|(__pyk_10, __pyv_11)| {
+                        (
+                            __xlate_py_from_json((__pyk_10)),
+                            __xlate_py_from_json((__pyv_11)),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_custom_ids_unchanged(&mut self) {
         use crate::core::game::hub::cog::GameHubView;
@@ -9483,8 +9504,8 @@ impl GameHubOneStepTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_10| match (__pyv_10) {
-                        Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                    .map(|__pyv_14| match (__pyv_14) {
+                        Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -9497,8 +9518,8 @@ impl GameHubOneStepTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_14| match (__pyv_14) {
-                        Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                    .map(|__pyv_18| match (__pyv_18) {
+                        Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -9730,7 +9751,7 @@ impl GameHubPagerTest {
                 .clone()
                 .get_label())
             {
-                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("1 / 2ページ").to_string()),
@@ -9775,7 +9796,7 @@ impl GameHubPagerTest {
                 .clone()
                 .get_label())
             {
-                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("2 / 2ページ").to_string()),
@@ -9806,7 +9827,7 @@ impl GameHubPagerTest {
                 vec![__XlatePyVal::List(
                     (pages)
                         .iter()
-                        .map(|__pyv_22| __xlate_py_from_json((__pyv_22)))
+                        .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
                         .collect(),
                 )],
             ),
@@ -9854,8 +9875,6 @@ impl GameHubPagerTest {
             .cloned()
             .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|c| c)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!(
@@ -9863,7 +9882,7 @@ impl GameHubPagerTest {
         );
         __xlate_assert_eq(
             match &(select.clone().get_custom_id()) {
-                Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
+                Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("panel:game:select").to_string()),
@@ -9880,7 +9899,7 @@ impl GameHubPagerTest {
                 .clone()
                 .get_label())
             {
-                Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
+                Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("2 / 2ページ").to_string()),
@@ -9922,8 +9941,6 @@ impl GameHubPagerTest {
             .cloned()
             .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|c| c)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!(
@@ -9954,8 +9971,6 @@ impl GameHubPagerTest {
             .cloned()
             .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|c| c)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = GAME_ORDER[(-1) as usize];
@@ -9998,7 +10013,6 @@ impl GameHubPagerTest {
             .into_iter()
             .filter(|c| getattr(c, "custom_id", ()) == "panel:game:back")
             .map(|c| c)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = fake_interaction();
@@ -10029,7 +10043,6 @@ impl GameHubPagerTest {
             .into_iter()
             .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|c| c)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

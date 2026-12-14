@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 1174,
  "full": 1058,
- "partial": 79,
+ "partial": 82,
  "unsupported": [
   {
    "src": "tests/test_server_setup.py:33:4",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `create_webhook` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_server_setup.py:82:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_server_setup.py:84:4",
@@ -77,18 +71,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_setup.py:159:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_server_setup.py:163:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_server_setup.py:164:12",

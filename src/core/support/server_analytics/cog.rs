@@ -1653,14 +1653,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -5557,49 +5557,37 @@ impl ServerAnalyticsView {
             );
             self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         } else {
-            let mut name_ids = {
-                let mut __star_5: std::collections::HashSet<i64> = std::collections::HashSet::new();
-                __star_5.extend(
-                    overview
-                        .top_users
-                        .iter()
-                        .cloned()
-                        .filter_map(|__comp_item| {
+            let mut name_ids =
+                {
+                    let mut __star_5: std::collections::HashSet<i64> =
+                        std::collections::HashSet::new();
+                    __star_5.extend(
+                        overview
+                            .top_users
+                            .iter()
+                            .cloned()
+                            .filter_map(|__comp_item| {
+                                let (uid, _c) = __comp_item.clone();
+                                Some(uid)
+                            }),
+                    );
+                    __star_5.extend(overview.top_reacted.iter().cloned().filter_map(
+                        |__comp_item| {
                             let (uid, _c) = __comp_item.clone();
                             Some(uid)
-                        })
-                        .iter()
-                        .cloned(),
-                );
-                __star_5.extend(
-                    overview
-                        .top_reacted
-                        .iter()
-                        .cloned()
-                        .filter_map(|__comp_item| {
+                        },
+                    ));
+                    __star_5.extend(overview.top_mentioned.iter().cloned().filter_map(
+                        |__comp_item| {
                             let (uid, _c) = __comp_item.clone();
                             Some(uid)
-                        })
-                        .iter()
-                        .cloned(),
-                );
-                __star_5.extend(
-                    overview
-                        .top_mentioned
-                        .iter()
-                        .cloned()
-                        .filter_map(|__comp_item| {
-                            let (uid, _c) = __comp_item.clone();
-                            Some(uid)
-                        })
-                        .iter()
-                        .cloned(),
-                );
-                __star_5
-            }
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>();
+                        },
+                    ));
+                    __star_5
+                }
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>();
             let mut names = (resolve_display_names(self.cog.bot, name_ids, ())).await;
             let mut data = crate::core::support::server_analytics::render::OverviewImage::new(
                 server_name.to_string(),

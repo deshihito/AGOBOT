@@ -7683,17 +7683,23 @@ impl ShortcutRootsGenerationTest {
                 .collect(),
             ),
             __XlatePyVal::Dict(
-                (ShortcutRootsGenerationTest::__classvar_roots()
+                ((ShortcutRootsGenerationTest::__classvar_roots()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .items()
-                    .iter()
-                    .filter_map(|__comp_item| {
-                        let (root, (label, items)) = __comp_item.clone();
-                        Some((root, (label, items.into_iter().collect::<Vec<_>>())))
-                    })
-                    .collect::<std::collections::HashMap<_, _>>())
+                    .clone())
+                .as_ref()
+                .expect("NoneType has no attribute 'items'")
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (root, (label, items)) = __comp_item.clone();
+                    Some((root, (label, items.into_iter().collect::<Vec<_>>())))
+                })
+                .collect::<std::collections::HashMap<_, _>>())
                 .iter()
                 .map(|(__pyk_91, __pyv_92)| {
                     (__XlatePyVal::Str((__pyk_91).to_string()), {

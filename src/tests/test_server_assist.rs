@@ -9772,7 +9772,7 @@ pub use crate::core::support::common::SUPPORT_GENRES;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -9806,7 +9806,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub name: String,
@@ -10064,8 +10064,6 @@ impl ServerAssistSettingsTest {
             .cloned()
             .filter(|feature| feature.key.as_str() == "welcome")
             .map(|feature| feature)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(
@@ -11018,8 +11016,6 @@ impl ServerAssistPanelTest {
                 )
             })
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![]);

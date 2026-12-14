@@ -12435,10 +12435,7 @@ impl CommandCatalogTest {
                 .cloned()
                 .filter(|i| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
                 .map(|i| i)
-                .iter()
-                .cloned()
-                .next()
-                .unwrap_or(());
+                .next();
             self.assertIsNotNone(guide_select, "パーティーゲームのカテゴリ説明が選べるはず");
             guide_select._values = vec![crate::core::help::help::cog::CATEGORY_GUIDE];
             (guide_select.callback(interaction)).await;

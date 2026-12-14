@@ -6231,8 +6231,6 @@ impl VoiceTriggerLabelTest {
             .cloned()
             .filter(|s| s.value.as_str() == "voice_trigger")
             .map(|s| s)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(

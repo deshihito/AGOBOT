@@ -5994,7 +5994,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: function `make_author` has unannotated parameter(s): bot (tests/test_commentgacha.py:20:0)
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeWebhook {
     pub send: __XlateMock,
 }

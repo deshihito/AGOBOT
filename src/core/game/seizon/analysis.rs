@@ -1937,8 +1937,6 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
                 (days as f64),
             )
         })
-        .iter()
-        .cloned()
         .collect::<Vec<_>>();
     let mut peak_hour = {
         let __kf = |__xlate_elem: i64| {

@@ -10654,8 +10654,8 @@ impl NotifyFlowTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (titles
-                    .into_iter()
-                    .any(|t| (*t) && (*t).endswith("できます"))),
+                    .iter()
+                    .any(|t| __truthy(&(*t)) && (*t).endswith("できます"))),
             ),
             self.__base.long_message,
             Some(format!(
@@ -11020,8 +11020,8 @@ impl ReconcileRestoreTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (titles
-                    .into_iter()
-                    .any(|t| (*t) && (*t).endswith("できます"))),
+                    .iter()
+                    .any(|t| __truthy(&(*t)) && (*t).endswith("できます"))),
             ),
             self.__base.long_message,
             Some(format!(
