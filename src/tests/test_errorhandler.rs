@@ -8344,7 +8344,7 @@ impl AppHandlerTest {
     pub async fn test_followup_when_already_responded(&mut self) {
         let mut interaction = self.interaction((), true);
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 40i64);
-        let __ut_res_94 = __xlate_catch_future(async {
+        let __ut_res_88 = __xlate_catch_future(async {
             (self.handler.on_app_command_error(
                 interaction,
                 app_commands
@@ -8353,10 +8353,10 @@ impl AppHandlerTest {
             .await;
         })
         .await;
-        let __ut_records_95 = __xlate_log_capture_end();
+        let __ut_records_89 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_94,
-            __ut_records_95,
+            __ut_res_88,
+            __ut_records_89,
             "cogs.errorhandler".to_string(),
             40i64,
             false,
@@ -8403,14 +8403,14 @@ impl AppHandlerTest {
         let mut error = app_commands.CommandInvokeError(__XlateMock::new("MagicMock"), original);
         let mut interaction = self.interaction((), false);
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 30i64);
-        let __ut_res_96 = __xlate_catch_future(async {
+        let __ut_res_90 = __xlate_catch_future(async {
             (self.handler.on_app_command_error(interaction, error)).await;
         })
         .await;
-        let __ut_records_97 = __xlate_log_capture_end();
+        let __ut_records_91 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(
-            __ut_res_96,
-            __ut_records_97,
+            __ut_res_90,
+            __ut_records_91,
             "cogs.errorhandler".to_string(),
             30i64,
             false,
@@ -8427,7 +8427,7 @@ impl AppHandlerTest {
                         .map(|line| line.contains("応答期限切れ")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_100| __XlatePyVal::Bool(*(__pyv_100)))
+                    .map(|__pyv_94| __XlatePyVal::Bool(*(__pyv_94)))
                     .collect(),
                 )],
             ),
@@ -8445,7 +8445,7 @@ impl AppHandlerTest {
                         .map(|line| line.contains("Traceback")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_103| __XlatePyVal::Bool(*(__pyv_103)))
+                    .map(|__pyv_97| __XlatePyVal::Bool(*(__pyv_97)))
                     .collect(),
                 )],
             ),

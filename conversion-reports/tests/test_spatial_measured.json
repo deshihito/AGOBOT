@@ -498,5 +498,140 @@
    "rule": "py-pow-untyped",
    "reason": "`**` with untyped operands is unsupported in Rust"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_spatial_measured.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:21:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:49:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:109:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:115:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_make_src` inferred from same-module call sites/defaults: state: Value"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:115:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_make_src` inferred as `PythonSpatialAudioSource`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:117:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:133:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:140:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:142:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:159:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:161:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:229:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:234:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:286:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:307:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:309:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:327:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_make_src` inferred from same-module call sites/defaults: state: Value"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:327:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_make_src` inferred as `PythonSpatialAudioSource`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:329:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

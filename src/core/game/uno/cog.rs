@@ -4790,12 +4790,13 @@ impl UnoGame {
         __xlate_rand_shuffle(&mut self.deck);
     }
     pub fn draw_card(&mut self, player_id: &Value, count: i64) -> Vec<String> {
-        let mut drawn = vec![];
+        let mut drawn: Vec<Value> = Vec::new();
         for _ in 0..count {
             if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+                let mut top_card: Value = serde_json::Value::Null;
                 if ((self.discard_pile).len() as i64) > 1 {
-                    let mut top_card = self.discard_pile.pop();
-                    self.deck = Some(serde_json::to_value(&(self.discard_pile.copy())).unwrap());
+                    top_card = self.discard_pile.pop();
+                    self.deck = Some(self.discard_pile.copy());
                     self.discard_pile = Some(serde_json::to_value(&(vec![top_card])).unwrap());
                     __xlate_rand_shuffle(&mut self.deck);
                 } else {
@@ -4811,7 +4812,13 @@ impl UnoGame {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", player_id)))
             .clone()
             .extend(drawn);
-        drawn
+        {
+            let __src: Vec<Value> = (drawn);
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<Vec<String>>()
+        }
     }
     pub fn get_playable_cards<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `get_playable_cards` has unannotated parameter `player_id`")

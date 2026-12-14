@@ -3405,32 +3405,28 @@ pub fn _fee_discount_handler(
 }
 
 pub fn _timed_effect_handler(verb: String) -> EffectHandler {
-    fn handler(
-        store: ItemStore,
-        user_id: String,
-        definition: &Value,
-        now: __XlateDatetime,
-    ) -> String {
-        let mut hours = {
-            let __v = (__get(&definition, "duration_hours")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::to_value(&(0)).unwrap()
-            }
+    let mut handler =
+        |store: ItemStore, user_id: String, definition: &Value, now: __XlateDatetime| -> String {
+            let mut hours = {
+                let __v = (__get(&definition, "duration_hours")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(0)).unwrap()
+                }
+            };
+            format!(
+                "{}を使いました。{}時間、{}。",
+                __str_of(
+                    &(definition)
+                        .get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone()
+                ),
+                __str_of(&hours),
+                verb
+            )
         };
-        format!(
-            "{}を使いました。{}時間、{}。",
-            __str_of(
-                &(definition)
-                    .get("name")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                    .clone()
-            ),
-            __str_of(&hours),
-            verb
-        )
-    }
     handler
 }
 

@@ -11320,8 +11320,18 @@ impl RegistrationTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .label
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("人物分析").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -11775,12 +11785,12 @@ impl ViewTest {
         );
         let mut embed = view.embed();
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(embed.image) {
-                    Some(__pyv_118) => __xlate_py_from_json((__pyv_118)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((embed.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("attachment://person_analysis.png").to_string()),
             self.__base.long_message,

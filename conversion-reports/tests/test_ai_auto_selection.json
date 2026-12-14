@@ -174,5 +174,68 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_ai_auto_selection.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:6:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:11:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:26:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aenter__` inferred as `Typing`"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:29:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:33:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_ctx` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:34:11",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:34:34",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:34:67",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -11123,11 +11123,11 @@ impl WelcomeCardFontTest {
         );
         let mut font = crate::core::support::server_assist::features::welcome::_card_font(40);
         // PIL import (subset mapped)
-        fn glyph(ch: String) -> Vec<u8> {
+        let mut glyph = |ch: String| -> Vec<u8> {
             let mut img = __XlateImage::new("L", (64), (64), __XlatePilColor::Int(0));
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             (img).tobytes()
-        }
+        };
         __xlate_assert_ne(
             __XlatePyVal::Bytes((glyph("で".to_string())).clone()),
             __XlatePyVal::Bytes((glyph("し".to_string())).clone()),

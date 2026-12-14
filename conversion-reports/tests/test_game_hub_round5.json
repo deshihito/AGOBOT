@@ -5,5 +5,86 @@
  "total": 137,
  "full": 123,
  "partial": 14,
- "unsupported": []
+ "unsupported": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_game_hub_round5.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:18:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:24:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:25:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:32:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:34:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:35:15",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:36:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:40:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:45:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:46:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

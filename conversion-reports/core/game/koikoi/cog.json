@@ -174,5 +174,151 @@
    "rule": null,
    "reason": "method `send` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/koikoi/cog.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:14:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:39:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_cards_text` inferred from same-module call sites/defaults: cards: Option<Value>"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:53:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:55:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:65:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `public_board_file` inferred as `Option<__XlateDiscordFile>`"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:70:27",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:71:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:72:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:99:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:286:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_members_for_text` inferred from same-module call sites/defaults: session: Value"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:290:16",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:296:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_run_match` inferred from same-module call sites/defaults: session: Value"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:329:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_run_turn` inferred from same-module call sites/defaults: session: Value"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:355:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:382:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_auto_action` inferred from same-module call sites/defaults: session: Value"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:396:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_announce_turn` inferred from same-module call sites/defaults: session: Value"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:408:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

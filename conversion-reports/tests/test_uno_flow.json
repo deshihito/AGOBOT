@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 897,
- "full": 841,
- "partial": 20,
+ "full": 839,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_uno_flow.py:8:0",
@@ -222,5 +222,134 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_uno_flow.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_uno_flow.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:16:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:19:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `new_game` inferred from same-module call sites/defaults: hands: Vec<Vec<String>>"
+  },
+  {
+   "src": "tests/test_uno_flow.py:19:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `new_game` inferred as `UnoGame`"
+  },
+  {
+   "src": "tests/test_uno_flow.py:22:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:23:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:31:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `select` inferred from same-module call sites/defaults: game: UnoGame, member: FakeMember, value: String"
+  },
+  {
+   "src": "tests/test_uno_flow.py:31:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakeInteraction`"
+  },
+  {
+   "src": "tests/test_uno_flow.py:33:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_uno_flow.py:39:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `current` inferred from same-module call sites/defaults: game: UnoGame"
+  },
+  {
+   "src": "tests/test_uno_flow.py:39:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_uno_flow.py:161:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:161:58",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:165:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:168:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:170:42",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:172:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:178:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:186:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

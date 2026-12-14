@@ -1559,7 +1559,7 @@ pub fn _accent_layer(
         }),
         (theme.frame_inner_w),
     );
-    fn divider(y: i64) {
+    let mut divider = |y: i64| {
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
         (draw).line(
             &vec![
@@ -1571,7 +1571,7 @@ pub fn _accent_layer(
                 __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2, __pilcol_4.3])
             },
         );
-    }
+    };
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     divider(196);
     divider(412);

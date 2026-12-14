@@ -2206,10 +2206,10 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
             if day_date < start || day_date > today {
                 continue;
             }
-            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            if !(day.is_object()) {
                 continue;
             }
-            let (mut messages, mut vc_seconds, mut active_ids) = _day_activity(day);
+            let (mut messages, mut vc_seconds, mut active_ids) = _day_activity(&(day));
             points += _day_points(messages, vc_seconds, ((active_ids).len() as i64));
             messages_total += messages;
             vc_total += vc_seconds;

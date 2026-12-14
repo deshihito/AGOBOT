@@ -4283,7 +4283,7 @@ impl WebApp {
                                     .collect::<HashSet<String>>()
                             };
                             let mut par_cache: HashMap<String, bool> = HashMap::new();
-                            fn parallel_ok(pid: String) -> bool {
+                            let mut parallel_ok = |pid: String| -> bool {
                                 if !par_cache.contains_key(&pid) {
                                     par_cache.insert(pid, self._project_parallel_ok(pid));
                                 }
@@ -4293,7 +4293,7 @@ impl WebApp {
                                         __xlate_raise("KeyError", format!("{:?}", pid))
                                     })
                                     .clone()
-                            }
+                            };
                             for j in active {
                                 user_counts.insert(
                                     ((j).get("user_id")
@@ -5526,7 +5526,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
                 ),
             );
         }
-        fn _clone(full: String, dest: &PathBuf) {
+        let mut _clone = |full: String, dest: &PathBuf| {
             let mut authed = format!(
                 "https://x-access-token:{}@github.com/{}.git",
                 __str_of(&conn["access_token"]),
@@ -5563,7 +5563,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
                 ],
                 300,
             );
-        }
+        };
         if ((repos).len() as i64) == 1 {
             _clone(__xlate_index(&repos, 0 as i64), &(tmp_ws));
         } else {

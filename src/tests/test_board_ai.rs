@@ -6152,7 +6152,16 @@ impl BoardAiTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                ((__xlate_index(&__xlate_index(&game.board, 2 as i64), 3 as i64))
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .promoted),
+            ),
+            self.__base.long_message,
+            None,
+        );
         game.turn = Color::SENTE;
         game.hands
             .get(&Color::SENTE)
@@ -6218,11 +6227,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.get_selectable_pieces())
                     .iter()
-                    .map(|__pyv_18| {
-                        let __pyt_19 = (__pyv_18);
+                    .map(|__pyv_19| {
+                        let __pyt_20 = (__pyv_19);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_19.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_19.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_20.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_20.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6234,11 +6243,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.legal_destinations(7, 4))
                     .iter()
-                    .map(|__pyv_22| {
-                        let __pyt_23 = (__pyv_22);
+                    .map(|__pyv_23| {
+                        let __pyt_24 = (__pyv_23);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_23.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_23.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_24.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_24.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6255,11 +6264,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.get_legal_selectable_pieces())
                     .iter()
-                    .map(|__pyv_26| {
-                        let __pyt_27 = (__pyv_26);
+                    .map(|__pyv_27| {
+                        let __pyt_28 = (__pyv_27);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_27.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_27.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_28.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_28.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6277,11 +6286,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (destinations)
                     .iter()
-                    .map(|__pyv_30| {
-                        let __pyt_31 = (__pyv_30);
+                    .map(|__pyv_31| {
+                        let __pyt_32 = (__pyv_31);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_31.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_31.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_32.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_32.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6297,11 +6306,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (destinations)
                     .iter()
-                    .map(|__pyv_34| {
-                        let __pyt_35 = (__pyv_34);
+                    .map(|__pyv_35| {
+                        let __pyt_36 = (__pyv_35);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_35.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_35.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_36.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_36.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6332,7 +6341,7 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (candidates)
                     .iter()
-                    .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
+                    .map(|__pyv_38| __XlatePyVal::Str((__pyv_38).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6354,7 +6363,7 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (candidates)
                     .iter()
-                    .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
+                    .map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6610,20 +6619,47 @@ impl ShogiMoveFlowTest {
         );
         session.phase = "playing".to_string();
         let mut game = session.game;
-        game.board = (0..9)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                (0..9)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .map(|_| ())
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:156:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:157:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:158:8)
+        game.board = serde_json::to_value(
+            &((0..9)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    (0..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| ())
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>()),
+        )
+        .unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((8) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[4] =
+            serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[0] =
+            serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((3) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[3] =
+            serde_json::to_value(&(Piece::new(PieceType::PAWN, Color::SENTE, false))).unwrap();
         game.turn = Color::SENTE;
         cog._update_board_msg = __XlateMock::new("AsyncMock");
         session
@@ -6701,12 +6737,12 @@ impl ShogiMoveFlowTest {
         {
             let __v = __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_attr(
-                        match &(session.game) {
-                            Some(__pyv_51) => __xlate_py_from_json((__pyv_51)),
-                            None => __XlatePyVal::Null,
-                        },
-                        "board",
+                    __xlate_py_from_json(
+                        &((session.game)
+                            .as_ref()
+                            .and_then(|__v| __v.get("board"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
                     ),
                     __XlatePyVal::Int((3) as i128),
                 ),
@@ -6730,12 +6766,12 @@ impl ShogiMoveFlowTest {
             __xlate_py_attr(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_attr(
-                            match &(session.game) {
-                                Some(__pyv_57) => __xlate_py_from_json((__pyv_57)),
-                                None => __XlatePyVal::Null,
-                            },
-                            "board",
+                        __xlate_py_from_json(
+                            &((session.game)
+                                .as_ref()
+                                .and_then(|__v| __v.get("board"))
+                                .cloned()
+                                .unwrap_or(serde_json::Value::Null)),
                         ),
                         __XlatePyVal::Int((2) as i128),
                     ),
@@ -6787,12 +6823,12 @@ impl ShogiMoveFlowTest {
             __xlate_py_attr(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_attr(
-                            match &(session.game) {
-                                Some(__pyv_66) => __xlate_py_from_json((__pyv_66)),
-                                None => __XlatePyVal::Null,
-                            },
-                            "board",
+                        __xlate_py_from_json(
+                            &((session.game)
+                                .as_ref()
+                                .and_then(|__v| __v.get("board"))
+                                .cloned()
+                                .unwrap_or(serde_json::Value::Null)),
                         ),
                         __XlatePyVal::Int((2) as i128),
                     ),
@@ -6822,21 +6858,56 @@ impl ShogiMoveFlowTest {
         );
         session.phase = "playing".to_string();
         let mut game = session.game;
-        game.board = (0..9)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                (0..9)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .map(|_| ())
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:208:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:209:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:210:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:211:8)
+        game.board = serde_json::to_value(
+            &((0..9)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    (0..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| ())
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>()),
+        )
+        .unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((8) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[4] =
+            serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((7) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[4] =
+            serde_json::to_value(&(Piece::new(PieceType::ROOK, Color::SENTE, false))).unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[4] =
+            serde_json::to_value(&(Piece::new(PieceType::ROOK, Color::GOTE, false))).unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[0] =
+            serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
         game.turn = Color::SENTE;
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
@@ -7013,11 +7084,11 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (drops)
                         .iter()
-                        .map(|__pyv_77| {
-                            let __pyt_78 = (__pyv_77);
+                        .map(|__pyv_54| {
+                            let __pyt_55 = (__pyv_54);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Int((*(&__pyt_78.0)) as i128),
-                                __XlatePyVal::Int((*(&__pyt_78.1)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_55.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_55.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -7035,7 +7106,7 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (labels)
                         .iter()
-                        .map(|__pyv_81| __XlatePyVal::Str((__pyv_81).to_string()))
+                        .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
                         .collect(),
                 )],
             ),
@@ -7044,11 +7115,11 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (drops)
                         .iter()
-                        .map(|__pyv_86| {
-                            let __pyt_87 = (__pyv_86);
+                        .map(|__pyv_63| {
+                            let __pyt_64 = (__pyv_63);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Int((*(&__pyt_87.0)) as i128),
-                                __XlatePyVal::Int((*(&__pyt_87.1)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_64.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_64.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -7220,20 +7291,46 @@ impl ShogiPageTurnTest {
         );
         session.phase = "playing".to_string();
         let mut game = session.game;
-        game.board = (0..9)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                (0..9)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .map(|_| ())
-                    .collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:280:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:281:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:282:8)
+        game.board = serde_json::to_value(
+            &((0..9)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    (0..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| ())
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>()),
+        )
+        .unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((8) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[4] =
+            serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("board"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[4] =
+            serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
+        ((game)
+            .as_ref()
+            .and_then(|__v| __v.get("hands"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((Color::SENTE) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[PieceType::ROOK] = serde_json::to_value(&(1)).unwrap();
         game.turn = Color::SENTE;
         session.state = "select_drop_dest".to_string();
         session.selected_drop = PieceType::ROOK;
@@ -7305,8 +7402,27 @@ impl ShogiPageTurnTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((((session.game)
+                    .as_ref()
+                    .and_then(|__v| __v.get("hands"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null))
+                .get((Color::SENTE) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get((PieceType::ROOK) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

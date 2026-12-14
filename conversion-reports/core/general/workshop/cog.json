@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1419,
- "full": 1296,
- "partial": 49,
+ "total": 1428,
+ "full": 1331,
+ "partial": 50,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:28:0",
@@ -17,48 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_view, wrap_panel_view"
-  },
-  {
-   "src": "core/general/workshop/cog.py:96:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `machines` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:98:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pending_cycles` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:103:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:108:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:111:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:113:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `streak_status` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:118:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `commissions` has no rule"
   },
   {
    "src": "core/general/workshop/cog.py:123:23",
@@ -199,12 +157,6 @@
    "reason": "method `cancel` has no rule"
   },
   {
-   "src": "core/general/workshop/cog.py:446:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
    "src": "core/general/workshop/cog.py:449:4",
    "node": "Decorator",
    "rule": "py-decorator",
@@ -271,12 +223,6 @@
    "reason": "method `_change_balance` has no rule"
   },
   {
-   "src": "core/general/workshop/cog.py:528:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_machine` has no rule"
-  },
-  {
    "src": "core/general/workshop/cog.py:530:31",
    "node": "MethodCall",
    "rule": null,
@@ -289,70 +235,10 @@
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/general/workshop/cog.py:569:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/workshop/cog.py:569:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_production` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:570:15",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/workshop/cog.py:573:34",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/workshop/cog.py:575:49",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/workshop/cog.py:576:41",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/workshop/cog.py:576:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "core/general/workshop/cog.py:577:35",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/workshop/cog.py:578:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:582:15",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/workshop/cog.py:584:51",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
    "src": "core/general/workshop/cog.py:609:23",
@@ -373,12 +259,6 @@
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/workshop/cog.py:628:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_commission` has no rule"
-  },
-  {
    "src": "core/general/workshop/cog.py:630:23",
    "node": "Call",
    "rule": null,
@@ -389,30 +269,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/workshop/cog.py:648:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `commissions` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:659:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/workshop/cog.py:659:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_commissions` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:665:23",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
    "src": "core/general/workshop/cog.py:666:27",
@@ -431,24 +287,253 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/workshop/cog.py:667:40",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/workshop/cog.py:667:60",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/workshop/cog.py:668:33",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/general/workshop/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:23:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:24:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:44:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/workshop/cog.py:67:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:83:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:86:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `workshop_panel_content` inferred as `(String, Vec<Value>)`"
+  },
+  {
+   "src": "core/general/workshop/cog.py:93:10",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/workshop/cog.py:96:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:99:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:121:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:148:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:150:37",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:173:18",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:176:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:191:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:206:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:224:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:268:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/workshop/cog.py:284:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/workshop/cog.py:332:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:335:41",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:359:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/workshop/cog.py:375:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/workshop/cog.py:434:20",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "core/general/workshop/cog.py:453:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/workshop/cog.py:504:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_wallet` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/general/workshop/cog.py:534:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/workshop/cog.py:551:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/workshop/cog.py:573:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:576:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:578:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:590:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/workshop/cog.py:619:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/workshop/cog.py:639:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/workshop/cog.py:664:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:674:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

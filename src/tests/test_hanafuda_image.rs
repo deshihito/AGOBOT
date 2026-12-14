@@ -9342,8 +9342,11 @@ impl KoikoiImageIntegrationTest {
             __XlateRandom::new_seeded(3),
         );
         let mut f = crate::core::game::koikoi::cog::public_board_file(r#match, _members());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((f.filename).to_string()),
+            __XlatePyVal::Str((crate::core::game::koikoi::cog::BOARD_IMAGE_NAME).to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

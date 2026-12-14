@@ -9307,13 +9307,48 @@ impl WebhookBuilderTest {
             ),
         ]);
         (modal.on_submit(interaction)).await;
-        let mut webhook = guild.channel.created[(0) as usize];
-        webhook.send.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut webhook = ((guild.channel)
+            .as_ref()
+            .and_then(|__v| __v.get("created"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+        webhook
+            .get("send")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            .assert_awaited_once();
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_attr(
+                    __xlate_py_attr(
+                        __xlate_py_attr(__xlate_py_from_json(&(webhook)), "send"),
+                        "await_args",
+                    ),
+                    "kwargs",
+                ),
+                __XlatePyVal::Str(("username").to_string()),
+            ),
+            __XlatePyVal::Str(("運営").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_attr(
+                    __xlate_py_attr(
+                        __xlate_py_attr(__xlate_py_from_json(&(webhook)), "send"),
+                        "await_args",
+                    ),
+                    "kwargs",
+                ),
+                __XlatePyVal::Str(("content").to_string()),
+            ),
+            __XlatePyVal::Str(("メンテナンスのお知らせ").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_view_controls(&mut self) {

@@ -54,5 +54,30 @@
    "rule": "py-fn-def",
    "reason": "function `save` has unannotated parameter(s): interaction"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/support/autoreact.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/autoreact.py:56:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "core/support/autoreact.py:58:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

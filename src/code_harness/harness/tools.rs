@@ -3128,11 +3128,31 @@ impl ToolExecutor {
             }
             for r#fn in filenames {
                 let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
-                if is_denied(&(fp))
-                    || (pattern
-                        && !((__XlatePattern::new(&pattern).search(&r#fn))
-                            .as_ref()
-                            .is_some_and(|__x| true)))
+                if ({
+                    let __v = (is_denied(&(fp))).clone();
+                    if __v {
+                        Some(serde_json::to_value(&(__v)).unwrap())
+                    } else {
+                        {
+                            let __v = (pattern).clone();
+                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                                Some(
+                                    serde_json::to_value(
+                                        &(!((__XlatePattern::new(&pattern.clone().unwrap())
+                                            .search(&r#fn))
+                                        .as_ref()
+                                        .is_some_and(|__x| true))),
+                                    )
+                                    .unwrap(),
+                                )
+                            } else {
+                                (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            }
+                        }
+                    }
+                })
+                .as_ref()
+                .is_some_and(|__x| __truthy(__x))
                 {
                     continue;
                 }

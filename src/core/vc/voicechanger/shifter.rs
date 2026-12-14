@@ -580,7 +580,16 @@ impl AdaptiveWSOLAPitchShifter {
             let mut out_len = resampled.shape[(0) as usize];
             let mut fade_len = std::cmp::min(
                 std::cmp::min(self.win_size, out_len),
-                self.prev_tail.shape[(0) as usize],
+                ((self.prev_tail)
+                    .as_ref()
+                    .and_then(|__v| __v.get("shape"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
             );
             if fade_len > 0 {
                 let mut fade_in = np.linspace(0, 1, fade_len)[(

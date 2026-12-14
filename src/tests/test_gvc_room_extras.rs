@@ -4126,8 +4126,15 @@ impl TextChatPersistenceTest {
                 .into_iter()
                 .collect(),
             ));
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((room)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .text_chat),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn setUp(&mut self) {

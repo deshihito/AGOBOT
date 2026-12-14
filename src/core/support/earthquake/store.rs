@@ -9,8 +9,6 @@
 //! またいでも同じ地震を二重投稿しない。投稿は稀なイベントなので、
 //! 更新のたびに即時保存する（バッチフラッシュにはしない）。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -434,15 +432,19 @@ impl PostedEvents {
         if self._state.is_none() {
             self._state = Some(self._read());
         }
-        return self
-            ._state
-            .items()
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (key, value) = __comp_item.clone();
-                Some((key, dict(value)))
-            })
-            .collect::<std::collections::HashMap<_, _>>();
+        return serde_json::Value::Object(
+            self._state
+                .items()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (key, value) = __comp_item.clone();
+                    Some((
+                        key,
+                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
+                    ))
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        );
         drop(__lock_0);
     }
     pub fn _read(&mut self) -> Value {

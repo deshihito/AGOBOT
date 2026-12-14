@@ -3475,7 +3475,10 @@ impl QuickDeadEndTest {
     }
     pub fn test_help_overview_not_in_palette(&mut self) {
         use crate::core::general::action_registry::build_help_actions;
-        let (mut spec) = build_help_actions();
+        let (mut spec) = {
+            let __seq = &(build_help_actions());
+            (__seq[0].clone())
+        };
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );

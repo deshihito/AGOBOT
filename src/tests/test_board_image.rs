@@ -6623,13 +6623,13 @@ impl RenderCacheTest {
                 .into_iter()
                 .collect(),
         );
-        fn producer() -> Vec<u8> {
+        let mut producer = || -> Vec<u8> {
             (calls)
                 .get("n")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "n")))
                 .clone() += 1;
             vec![112u8, 110u8, 103u8]
-        }
+        };
         let mut key = ("test-cache".to_string(), __XlateObject::new());
         key = ("test-cache".to_string(), 1);
         __xlate_assert_eq(

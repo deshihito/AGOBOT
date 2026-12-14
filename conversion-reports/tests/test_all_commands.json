@@ -672,5 +672,572 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_all_commands.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:23:0",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_all_commands.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:29:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_all_commands.py:41:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_all_commands.py:42:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_all_commands.py:73:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `KNOWN_ISSUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_all_commands.py:73:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:86:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BUILTIN_PREFIX` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_all_commands.py:86:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:90:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_all_commands.py:95:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_all_commands.py:102:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_all_commands.py:118:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_all_commands.py:140:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `not_` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_all_commands.py:155:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `single` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_all_commands.py:164:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `FakeResponse`"
+  },
+  {
+   "src": "tests/test_all_commands.py:170:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:173:41",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:174:31",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_all_commands.py:183:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:185:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:187:32",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:189:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:191:32",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:197:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:205:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:207:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `table` inferred from same-module call sites/defaults: name: String"
+  },
+  {
+   "src": "tests/test_all_commands.py:207:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `table` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_all_commands.py:217:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_all_commands.py:253:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_member` inferred from same-module call sites/defaults: user_id: i64, guild: __XlateMock, recorder: Recorder, name: String"
+  },
+  {
+   "src": "tests/test_all_commands.py:253:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_member` inferred as `__XlateMock`"
+  },
+  {
+   "src": "tests/test_all_commands.py:256:4",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment targets receive clones, not aliases"
+  },
+  {
+   "src": "tests/test_all_commands.py:275:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_env` inferred from same-module call sites/defaults: bot: __XlateBot"
+  },
+  {
+   "src": "tests/test_all_commands.py:275:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_env` inferred as `(Recorder, __XlateMock, __XlateMock, __XlateMock, __XlateMock, __XlateMock, __XlateMock)`"
+  },
+  {
+   "src": "tests/test_all_commands.py:292:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:322:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aenter__` inferred as `AsyncCM`"
+  },
+  {
+   "src": "tests/test_all_commands.py:325:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aexit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_all_commands.py:329:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `fake_interaction` inferred from same-module call sites/defaults: bot: __XlateBot"
+  },
+  {
+   "src": "tests/test_all_commands.py:329:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_interaction` inferred as `(__XlateNamespace, Recorder, HashMap<String, __XlateMock>)`"
+  },
+  {
+   "src": "tests/test_all_commands.py:344:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_all_commands.py:347:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_all_commands.py:349:48",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_all_commands.py:352:19",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_all_commands.py:353:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_all_commands.py:355:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:387:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `communicate` inferred as `(Vec<u8>, Vec<u8>)`"
+  },
+  {
+   "src": "tests/test_all_commands.py:390:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `wait` inferred as `i64`"
+  },
+  {
+   "src": "tests/test_all_commands.py:399:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_failed_process` inferred as `_FailedProcess`"
+  },
+  {
+   "src": "tests/test_all_commands.py:409:26",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:409:43",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
+  },
+  {
+   "src": "tests/test_all_commands.py:410:18",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_all_commands.py:412:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:415:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:417:16",
+   "node": "Call",
+   "rule": "py-stdlib-shutil",
+   "reason": "copy returns destination path; permission bits copied by fs::copy"
+  },
+  {
+   "src": "tests/test_all_commands.py:435:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:440:40",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_all_commands.py:442:12",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_all_commands.py:447:19",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_all_commands.py:448:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:453:37",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_all_commands.py:453:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:462:18",
+   "node": "Call",
+   "rule": "py-discord-cog",
+   "reason": "discord.Intents not modelled (transport); registration container only"
+  },
+  {
+   "src": "tests/test_all_commands.py:467:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:479:20",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_all_commands.py:481:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_all_commands.py:483:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:484:44",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_all_commands.py:485:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:486:45",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_all_commands.py:528:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:530:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:534:22",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:537:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:537:47",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:538:32",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_all_commands.py:542:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:549:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:556:18",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_all_commands.py:557:36",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_all_commands.py:557:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:564:41",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
+  },
+  {
+   "src": "tests/test_all_commands.py:30:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
+   "src": "tests/test_all_commands.py:31:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tests/test_all_commands.py:33:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:38:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

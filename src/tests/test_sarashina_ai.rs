@@ -7010,7 +7010,15 @@ impl FakeHttp {
         __this.requests = Vec::<serde_json::Value>::new();
         __this
     }
-    // UNIMPLEMENTED: return type of `next_response` cannot be determined uniquely from its return statements (tests/test_sarashina_ai.py:70:4)
+    pub fn next_response(&mut self) -> Value {
+        if !((self.responses).as_ref().is_some_and(|__x| __truthy(__x))) {
+            __xlate_raise(
+                "AssertionError",
+                format!("{}", "想定より多いリクエストが発生しました"),
+            );
+        }
+        self.responses.pop(0)
+    }
     pub fn client_session(
         &mut self,
         args: Vec<Value>,
@@ -7406,7 +7414,10 @@ impl ApiKeysParsingTests {
     }
     pub fn tearDown(&mut self) {
         for (name, value) in self._saved_env.iter() {
-            if value.is_none() {
+            if __xlate_value_compare("is", &value, &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
                 {
                     let __k = name.to_string();
                     match std::env::var(&__k) {
@@ -7988,7 +7999,10 @@ impl TranscribeTests {
     }
     pub fn tearDown(&mut self) {
         for (name, value) in self._saved_env.iter() {
-            if value.is_none() {
+            if __xlate_value_compare("is", &value, &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
                 {
                     let __k = name.to_string();
                     match std::env::var(&__k) {
@@ -8385,7 +8399,10 @@ impl SynthesizeTests {
     }
     pub fn tearDown(&mut self) {
         for (name, value) in self._saved_env.iter() {
-            if value.is_none() {
+            if __xlate_value_compare("is", &value, &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
                 {
                     let __k = name.to_string();
                     match std::env::var(&__k) {

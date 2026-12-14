@@ -9075,7 +9075,10 @@ impl FakeVoiceClient {
     }
     pub async fn disconnect(&mut self, force: bool) {
         self._connected = false;
-        self.guild.voice_client = ();
+        self.guild.voice_client = {
+            let _ = (());
+            serde_json::Value::Null
+        };
     }
     pub async fn move_to<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `move_to` has unannotated parameter `channel`")
@@ -9434,8 +9437,18 @@ impl RadioFlowTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((session)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .feature
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("radio").to_string()),
+            self.__base.long_message,
+            None,
         );
         // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): has_audio_source (tests/test_radio.py:196:8)
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -9504,7 +9517,16 @@ impl RadioFlowTest {
         ))
         .await;
         let mut session = cog.manager.get(guild.id);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                ((session)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .idle_exempt),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

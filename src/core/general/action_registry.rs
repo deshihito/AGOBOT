@@ -2549,10 +2549,16 @@ impl ActionRegistry {
 pub fn build_general_actions(general_actions: &Value, general_genres: &Value) -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for (genre, items) in general_actions.as_object().unwrap().iter() {
-        let (mut genre_label, mut genre_desc) = (general_genres)
-            .get(genre)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", genre)))
-            .clone();
+        let (mut genre_label, mut genre_desc) = {
+            let __seq = &((general_genres)
+                .get(genre)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", genre)))
+                .clone());
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         for (label, value) in {
             let __v = (items);
             let mut __items: Vec<Value> = Vec::new();
@@ -2905,11 +2911,17 @@ pub fn build_support_actions(
             .get(&value)
             .cloned()
             .unwrap_or("".to_string());
-        let (mut genre_label, mut genre_desc) = __get_or(
-            &support_genres,
-            &genre,
-            serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap(),
-        );
+        let (mut genre_label, mut genre_desc) = {
+            let __seq = &(__get_or(
+                &support_genres,
+                &genre,
+                serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap(),
+            ));
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         let mut kwargs: Value = serde_json::Value::Object(
             vec![(("description").to_string(), (genre_desc).clone())]
                 .into_iter()

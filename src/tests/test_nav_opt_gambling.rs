@@ -5954,12 +5954,12 @@ impl GamblingPanelTextTest {
         let mut embed = _slot_embed(_cog(), 1, { None }, { None }, { None });
         __xlate_assert_in(
             __XlatePyVal::Str(("全額没収").to_string()),
-            __xlate_py_attr(
-                match &(embed.footer) {
-                    Some(__pyv_4) => __xlate_py_from_json((__pyv_4)),
-                    None => __XlatePyVal::Null,
-                },
-                "text",
+            __xlate_py_from_json(
+                &((embed.footer)
+                    .as_ref()
+                    .and_then(|__v| __v.get("text"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             self.__base.long_message,
             None,

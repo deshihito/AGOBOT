@@ -3807,9 +3807,9 @@ pub fn parse_forecast(
             let _ = (());
             serde_json::Value::Null
         }) {
-            __get(&slot, "min")
+            Some((__get(&slot, "min")).clone())
         } else {
-            if {
+            (if {
                 let __v = (fill).clone();
                 if (__v).as_ref().is_some_and(|__x| true) {
                     __xlate_value_compare(
@@ -3827,25 +3827,33 @@ pub fn parse_forecast(
                     let _ = (());
                     None
                 }
-            }
+            })
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
         };
         let mut _tmax = if __xlate_value_compare("is-not", &(__get(&slot, "max")).clone(), &{
             let _ = (());
             serde_json::Value::Null
         }) {
-            __get(&slot, "max")
+            Some((__get(&slot, "max")).clone())
         } else {
-            if (fill).as_ref().is_some_and(|__x| true) {
+            (if (fill).as_ref().is_some_and(|__x| true) {
                 fill.clone().unwrap().temp_max
             } else {
                 {
                     let _ = (());
                     None
                 }
-            }
+            })
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
         };
-        if _tmin.is_some() && _tmax.is_some() && _tmin > _tmax {
-            _tmin = ();
+        if _tmin.is_some()
+            && _tmax.is_some()
+            && __xlate_value_compare(">", &_tmin.clone().unwrap(), &_tmax.clone().unwrap())
+        {
+            _tmin = {
+                let _ = (());
+                None
+            };
         }
         days.push(DayForecast::new(
             date,
@@ -3885,8 +3893,8 @@ pub fn parse_forecast(
                     }
                 }
             },
-            _tmin,
-            _tmax,
+            (_tmin).map(|__x| (__x).as_i64().unwrap()),
+            (_tmax).map(|__x| (__x).as_i64().unwrap()),
         ));
     }
     AreaForecast::new(

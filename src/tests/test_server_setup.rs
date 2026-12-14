@@ -11224,7 +11224,9 @@ impl FakeGuild {
         __this.system_channel = None;
         __this
     }
-    // UNIMPLEMENTED: return type of `text_channels` cannot be determined uniquely from its return statements (tests/test_server_setup.py:81:4)
+    pub fn text_channels(&mut self) -> Vec<Value> {
+        self.channels.values().iter().cloned().collect::<Vec<_>>()
+    }
     pub fn get_role<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
@@ -11976,7 +11978,11 @@ impl WelcomeTest {
         };
         (self.cog.on_guild_join(self.guild)).await;
         for channel in self.guild.channels.values() {
-            channel.send.assert_not_awaited();
+            channel
+                .get("send")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .assert_not_awaited();
         }
     }
     pub async fn test_v2_picker_allows_channel_without_embed_links(&mut self) {

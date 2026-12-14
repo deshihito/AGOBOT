@@ -10006,10 +10006,19 @@ pub fn reset_runtime(channel_id: i64) -> bool {
     if runtime.is_none() {
         return false;
     }
-    _cancel(runtime.task);
-    _cancel(runtime.idle_task);
-    for task in runtime.append_tasks {
-        _cancel(task);
+    _cancel((runtime).as_ref().expect("NoneType has no attribute").task);
+    _cancel(
+        (runtime)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .idle_task,
+    );
+    for task in (runtime)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .append_tasks
+    {
+        _cancel(Some(task));
     }
     true
 }
@@ -10103,20 +10112,40 @@ pub async fn on_message(cog: &Value, message: &Value) {
             __global__runtimes().lock().unwrap().insert(__k, __v);
         }
     }
-    runtime.channel = channel.clone();
-    runtime.pending.push(message.clone());
+    runtime.channel = {
+        let _ = (channel.clone());
+        serde_json::Value::Null
+    };
+    (runtime)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .pending
+        .clone()
+        .push((message.clone()).clone());
     let mut now = __xlate_monotonic();
-    runtime.last_message_at = now;
-    runtime.last_turn_at = now;
-    runtime.append_tasks = runtime
+    runtime.last_message_at = Some(now);
+    runtime.last_turn_at = Some(now);
+    runtime.append_tasks = (runtime)
+        .as_ref()
+        .expect("NoneType has no attribute")
         .append_tasks
-        .into_iter()
-        .filter(|task| !(task.done()))
-        .map(|task| task)
+        .iter()
+        .filter(|task| !((**task).done()))
+        .map(|task| (*task).clone())
         .collect::<Vec<_>>();
-    runtime.append_tasks.push(todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"));
+    (runtime).as_ref().expect("NoneType has no attribute").append_tasks.push(todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"));
     _touch_idle_timer((runtime).unwrap());
-    if runtime.task.is_none() || runtime.task.done() {
+    if (runtime)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .task
+        .is_none()
+        || (runtime)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .task
+            .done()
+    {
         runtime.task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }

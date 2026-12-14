@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "cf8007393901b571a61d918790af4832201ed960",
+ "engine_commit": "92d2c4de86590ec8d24738aa6c6ad3ecace07921",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 350084,
- "full": 316783,
- "partial": 19345,
- "converted_nodes": 336128,
- "unsupported": 13956,
- "node_coverage_percent": 96.01,
+ "total_nodes": 351253,
+ "full": 317953,
+ "partial": 19719,
+ "converted_nodes": 337672,
+ "unsupported": 13581,
+ "node_coverage_percent": 96.13,
  "dependencies": [
   "regex = \"1\"",
   "serde = { version = \"1.0\", features = [\"derive\"] }",
@@ -24,15 +24,15 @@
  "unsupported_by_node": [
   [
    "Call",
-   5435
-  ],
-  [
-   "MethodCall",
-   2679
+   5276
   ],
   [
    "Function",
-   2549
+   2538
+  ],
+  [
+   "MethodCall",
+   2530
   ],
   [
    "Import",
@@ -44,19 +44,19 @@
   ],
   [
    "Assign",
-   406
+   392
   ],
   [
    "With",
-   363
+   361
   ],
   [
    "Try",
-   133
+   124
   ],
   [
    "Slice",
-   92
+   88
   ],
   [
    "Decorator",
@@ -75,20 +75,20 @@
    28
   ],
   [
-   "JoinedStr",
-   27
-  ],
-  [
-   "Subscript",
-   23
-  ],
-  [
    "Yield",
    21
   ],
   [
+   "JoinedStr",
+   13
+  ],
+  [
    "BinOp",
    12
+  ],
+  [
+   "Subscript",
+   10
   ],
   [
    "GeneratorExp",
@@ -151,22 +151,22 @@
    1
   ]
  ],
- "unsupported_by_reason": [
+ "unsupported_top_reasons": [
   [
    "argument type cannot be proven for assertion comparison",
-   2165
+   2022
   ],
   [
    "keyword arguments are not supported",
-   527
-  ],
-  [
-   "method `get` has no rule",
-   224
+   520
   ],
   [
    "isinstance target/class is not statically known",
-   209
+   206
+  ],
+  [
+   "method `get` has no rule",
+   192
   ],
   [
    "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",
@@ -174,7 +174,7 @@
   ],
   [
    "unknown function `getattr` (no rule; not defined in this module)",
-   157
+   156
   ],
   [
    "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
@@ -185,16 +185,16 @@
    114
   ],
   [
-   "assignment target is unsupported",
-   106
-  ],
-  [
    "function `callback` has unannotated parameter(s): interaction",
    99
   ],
   [
+   "assignment target is unsupported",
+   92
+  ],
+  [
    "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   90
+   86
   ],
   [
    "import `numpy` has no Rust mapping",
@@ -227,420 +227,6 @@
   [
    "default argument requires non-literal expression or unsupported parameter signature",
    65
-  ],
-  [
-   "import `discord.ext` has no Rust mapping",
-   64
-  ],
-  [
-   "method `assert_not_awaited` has no rule",
-   64
-  ],
-  [
-   "statement AsyncWith is not supported in v1",
-   60
-  ],
-  [
-   "project import `core.vc.voice_session` has unresolved symbol(s): get_manager",
-   60
-  ],
-  [
-   "inheritance from discord.ui.Modal is not supported in v1",
-   59
-  ],
-  [
-   "inheritance from discord.ui.Select is not supported in v1",
-   56
-  ],
-  [
-   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
-   55
-  ],
-  [
-   "import `discord.opus` has no Rust mapping",
-   53
-  ],
-  [
-   "import `discord` has no Rust mapping",
-   51
-  ],
-  [
-   "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported",
-   51
-  ],
-  [
-   "method `callback` has no rule",
-   50
-  ],
-  [
-   "discord UI method callback has no rule",
-   49
-  ],
-  [
-   "PIL Image.new is unsupported (size shape not proven)",
-   48
-  ],
-  [
-   "method `strip` has no rule",
-   47
-  ],
-  [
-   "method `send` has no rule",
-   47
-  ],
-  [
-   "method `convert` has no rule",
-   46
-  ],
-  [
-   "inheritance from discord.ui.Button is not supported in v1",
-   45
-  ],
-  [
-   "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)",
-   45
-  ],
-  [
-   "method `execute` has no rule",
-   44
-  ],
-  [
-   "inheritance from GamePanelView is not supported in v1",
-   42
-  ],
-  [
-   "method `group` has no rule",
-   40
-  ],
-  [
-   "method `table` has no rule",
-   39
-  ],
-  [
-   "unknown function `_font` (no rule; not defined in this module)",
-   39
-  ],
-  [
-   "method `send_message` has no rule",
-   38
-  ],
-  [
-   "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)",
-   38
-  ],
-  [
-   "function `start_recruit` has unannotated parameter(s): interaction",
-   37
-  ],
-  [
-   "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported",
-   37
-  ],
-  [
-   "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2",
-   36
-  ],
-  [
-   "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)",
-   35
-  ],
-  [
-   "unittest.mock.AsyncMock side_effect= value type cannot be proven",
-   35
-  ],
-  [
-   "discord transport method .send() is unsupported",
-   34
-  ]
- ],
- "worst_files": [
-  {
-   "file": "core/general/miq/miq_styles.py",
-   "total": 2770,
-   "full": 2524,
-   "partial": 45,
-   "unsupported": 201
-  },
-  {
-   "file": "core/general/miq/miq_cards.py",
-   "total": 2484,
-   "full": 2309,
-   "partial": 20,
-   "unsupported": 155
-  },
-  {
-   "file": "tests/test_voice_session.py",
-   "total": 1178,
-   "full": 1007,
-   "partial": 40,
-   "unsupported": 131
-  },
-  {
-   "file": "core/support/server_assist/features/luna_ai.py",
-   "total": 3750,
-   "full": 3496,
-   "partial": 126,
-   "unsupported": 128
-  },
-  {
-   "file": "tests/test_luna_ai.py",
-   "total": 3975,
-   "full": 3689,
-   "partial": 163,
-   "unsupported": 123
-  },
-  {
-   "file": "core/support/sns.py",
-   "total": 1648,
-   "full": 1486,
-   "partial": 40,
-   "unsupported": 122
-  },
-  {
-   "file": "tests/test_miq_formats.py",
-   "total": 3145,
-   "full": 2926,
-   "partial": 100,
-   "unsupported": 119
-  },
-  {
-   "file": "tests/test_seizon.py",
-   "total": 1410,
-   "full": 1255,
-   "partial": 47,
-   "unsupported": 108
-  },
-  {
-   "file": "tests/test_support.py",
-   "total": 1150,
-   "full": 943,
-   "partial": 106,
-   "unsupported": 101
-  },
-  {
-   "file": "tests/test_all_commands.py",
-   "total": 989,
-   "full": 797,
-   "partial": 94,
-   "unsupported": 98
-  },
-  {
-   "file": "tests/test_safety_misc.py",
-   "total": 1234,
-   "full": 1014,
-   "partial": 122,
-   "unsupported": 98
-  },
-  {
-   "file": "tests/test_command_catalog.py",
-   "total": 1497,
-   "full": 1317,
-   "partial": 86,
-   "unsupported": 94
-  },
-  {
-   "file": "tests/test_nurupo_rta.py",
-   "total": 1368,
-   "full": 1193,
-   "partial": 85,
-   "unsupported": 90
-  },
-  {
-   "file": "core/general/miq/miq.py",
-   "total": 1776,
-   "full": 1597,
-   "partial": 93,
-   "unsupported": 86
-  },
-  {
-   "file": "tests/test_bump_rta_slowest.py",
-   "total": 1132,
-   "full": 1008,
-   "partial": 40,
-   "unsupported": 84
-  },
-  {
-   "file": "core/support/quest.py",
-   "total": 1412,
-   "full": 1293,
-   "partial": 36,
-   "unsupported": 83
-  },
-  {
-   "file": "tests/test_errorhandler.py",
-   "total": 729,
-   "full": 614,
-   "partial": 33,
-   "unsupported": 82
-  },
-  {
-   "file": "tests/test_sokunuke_rta_improvements.py",
-   "total": 1326,
-   "full": 1137,
-   "partial": 107,
-   "unsupported": 82
-  },
-  {
-   "file": "api/app.py",
-   "total": 773,
-   "full": 626,
-   "partial": 68,
-   "unsupported": 79
-  },
-  {
-   "file": "core/game/hub/board_image.py",
-   "total": 1931,
-   "full": 1794,
-   "partial": 58,
-   "unsupported": 79
-  },
-  {
-   "file": "tests/test_panel_recovery.py",
-   "total": 868,
-   "full": 702,
-   "partial": 87,
-   "unsupported": 79
-  },
-  {
-   "file": "tests/test_spatial_measured.py",
-   "total": 657,
-   "full": 557,
-   "partial": 22,
-   "unsupported": 78
-  },
-  {
-   "file": "core/game/clan/cog.py",
-   "total": 944,
-   "full": 850,
-   "partial": 17,
-   "unsupported": 77
-  },
-  {
-   "file": "core/vc/music/restore.py",
-   "total": 871,
-   "full": 766,
-   "partial": 35,
-   "unsupported": 70
-  },
-  {
-   "file": "tests/test_chess_ai.py",
-   "total": 932,
-   "full": 831,
-   "partial": 31,
-   "unsupported": 70
-  },
-  {
-   "file": "core/support/server_analytics/render.py",
-   "total": 1124,
-   "full": 1015,
-   "partial": 41,
-   "unsupported": 68
-  },
-  {
-   "file": "core/general/web_search.py",
-   "total": 478,
-   "full": 396,
-   "partial": 15,
-   "unsupported": 67
-  },
-  {
-   "file": "tests/test_board_ai.py",
-   "total": 1033,
-   "full": 936,
-   "partial": 33,
-   "unsupported": 64
-  },
-  {
-   "file": "tests/test_nav_opt_game.py",
-   "total": 508,
-   "full": 416,
-   "partial": 30,
-   "unsupported": 62
-  },
-  {
-   "file": "core/game/shogi/cog.py",
-   "total": 830,
-   "full": 728,
-   "partial": 42,
-   "unsupported": 60
-  }
- ],
- "unsupported_top_reasons": [
-  [
-   "argument type cannot be proven for assertion comparison",
-   2295
-  ],
-  [
-   "keyword arguments are not supported",
-   543
-  ],
-  [
-   "method `get` has no rule",
-   233
-  ],
-  [
-   "isinstance target/class is not statically known",
-   216
-  ],
-  [
-   "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",
-   172
-  ],
-  [
-   "unknown function `getattr` (no rule; not defined in this module)",
-   157
-  ],
-  [
-   "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
-   129
-  ],
-  [
-   "assignment target is unsupported",
-   120
-  ],
-  [
-   "method `assert_awaited_once` has no rule",
-   114
-  ],
-  [
-   "function `callback` has unannotated parameter(s): interaction",
-   99
-  ],
-  [
-   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   90
-  ],
-  [
-   "import `numpy` has no Rust mapping",
-   83
-  ],
-  [
-   "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)",
-   79
-  ],
-  [
-   "assignment to discord UI .callback attribute is unsupported",
-   77
-  ],
-  [
-   "inheritance from discord.ui.View is not supported in v1",
-   77
-  ],
-  [
-   "assignment to discord UI ._value attribute is unsupported",
-   77
-  ],
-  [
-   "`with` context manager is unsupported",
-   74
-  ],
-  [
-   "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)",
-   70
-  ],
-  [
-   "default argument requires non-literal expression or unsupported parameter signature",
-   64
   ],
   [
    "import `discord.ext` has no Rust mapping",

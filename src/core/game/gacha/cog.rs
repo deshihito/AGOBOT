@@ -2692,9 +2692,18 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub const GACHA_COLOR: i64 = 15105570;
 
 pub fn summary_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
-    let mut owned = cog.store.owned(format!("{}", user_id));
+    let mut owned = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .owned(format!("{}", user_id));
     let mut kinds = ((owned).len() as i64);
-    let mut total = owned.values().into_iter().sum::<i64>();
+    let mut total = owned
+        .values()
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .sum::<i64>();
     let mut embed = __XlateEmbed::new(
         Some("ガチャ".to_string()),
         None,
@@ -2714,21 +2723,30 @@ pub fn summary_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
     );
     embed.add_field(
         "累計".to_string(),
-        format!("**{} 回**", cog.store.total_pulls(format!("{}", user_id))),
+        format!(
+            "**{} 回**",
+            (cog.store)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .total_pulls(format!("{}", user_id))
+        ),
         true,
     );
-    let mut party = cog.store.party(format!("{}", user_id));
-    if party {
+    let mut party = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .party(format!("{}", user_id));
+    if !(party).is_empty() {
         let mut lines = party
-            .into_iter()
+            .iter()
             .filter(|char_id| {
-                crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID().contains_key(&char_id)
+                crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID().contains_key(&(**char_id))
             })
             .map(|char_id| {
                 crate::core::game::gacha::gacha::character_line(
                     &(crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()
-                        .get(&char_id)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
+                        .get(&(*char_id))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*char_id))))
                         .clone()),
                 )
             })
@@ -2739,7 +2757,10 @@ pub fn summary_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
 }
 
 pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
-    let mut owned = cog.store.owned(format!("{}", user_id));
+    let mut owned = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .owned(format!("{}", user_id));
     let mut embed = __XlateEmbed::new(
         Some("コレクション".to_string()),
         None,
@@ -2747,10 +2768,13 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
         Some(GACHA_COLOR),
         None,
     );
-    let mut remaining =
-        crate::core::game::gacha::gacha::PITY_LIMIT - cog.store.pity(format!("{}", user_id));
+    let mut remaining = crate::core::game::gacha::gacha::PITY_LIMIT
+        - (cog.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .pity(format!("{}", user_id));
     let mut pity_line = format!("天井まで あと{}回", remaining);
-    if !(owned) {
+    if !(!(owned).is_empty()) {
         embed.description = Some(format!("まだキャラを持っていません。\n{}", pity_line));
         return embed;
     }
@@ -2760,7 +2784,10 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
         __v.reverse();
         __v
     } {
-        let mut chars = owned
+        let mut chars = (owned)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
             .into_iter()
             .filter(|char_id| {
                 __xlate_value_compare(
@@ -2796,10 +2823,26 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
                 format!(
                     "{} ×{}",
                     crate::core::game::gacha::gacha::character_line(&(*c)),
-                    owned[(*c)
-                        .get("id")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                        .clone()]
+                    owned
+                        .get(
+                            &(*c)
+                                .get("id")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                                .clone()
+                        )
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "{:?}",
+                                (*c).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            )
+                        ))
+                        .clone()
                 )
             })
             .collect::<Vec<_>>();

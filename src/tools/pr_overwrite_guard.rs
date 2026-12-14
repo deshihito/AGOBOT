@@ -5188,10 +5188,13 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
             )
             .unwrap();
         } else if line.starts_with(&"\t") {
-            let (mut author, mut author_time) = info_by_sha.get(sha).cloned().unwrap_or(vec![
-                serde_json::Value::String(("").to_string()),
-                serde_json::to_value(&(0)).unwrap(),
-            ]);
+            let (mut author, mut author_time) = {
+                let __seq = &(info_by_sha.get(sha).cloned().unwrap_or(vec![
+                    serde_json::Value::String(("").to_string()),
+                    serde_json::to_value(&(0)).unwrap(),
+                ]));
+                (__seq[0].clone(), __seq[1].clone())
+            };
             result.insert(lineno, (sha.to_string(), author.lower(), author_time));
         }
     }

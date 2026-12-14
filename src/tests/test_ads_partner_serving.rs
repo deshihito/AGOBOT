@@ -5774,7 +5774,15 @@ impl DistributionTest {
         );
         let mut partner = picks
             .iter()
-            .filter(|p| (**p).text == "only")
+            .filter(|p| {
+                (**p)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .text
+                    .clone()
+                    .as_str()
+                    == "only"
+            })
             .map(|p| (*p).clone())
             .collect::<Vec<_>>();
         __xlate_assert_eq(

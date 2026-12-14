@@ -2,8 +2,8 @@
  "source": "core/general/circulation/cog.py",
  "from": "python",
  "to": "rust",
- "total": 447,
- "full": 409,
+ "total": 452,
+ "full": 423,
  "partial": 17,
  "unsupported": [
   {
@@ -31,58 +31,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view"
   },
   {
-   "src": "core/general/circulation/cog.py:98:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `status` has no rule"
-  },
-  {
-   "src": "core/general/circulation/cog.py:99:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pool_balance` has no rule"
-  },
-  {
-   "src": "core/general/circulation/cog.py:111:38",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/general/circulation/cog.py:117:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/general/circulation/cog.py:154:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `current_round` has no rule"
-  },
-  {
-   "src": "core/general/circulation/cog.py:162:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `tickets_of` has no rule"
-  },
-  {
-   "src": "core/general/circulation/cog.py:164:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `last_result` has no rule"
-  },
-  {
-   "src": "core/general/circulation/cog.py:171:20",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/circulation/cog.py:175:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/circulation/cog.py:212:26",
@@ -109,12 +61,6 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/general/circulation/cog.py:345:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `actor_status` has no rule"
-  },
-  {
    "src": "core/general/circulation/cog.py:358:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -132,5 +78,114 @@
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/general/circulation/cog.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/cog.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/cog.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/cog.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/cog.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/cog.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/cog.py:33:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/circulation/cog.py:34:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/circulation/cog.py:65:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/circulation/cog.py:71:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_LOTTERY_FOOTER` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/circulation/cog.py:147:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `lottery_panel_content` inferred as `(PanelHero, Vec<Value>)`"
+  },
+  {
+   "src": "core/general/circulation/cog.py:159:22",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "core/general/circulation/cog.py:168:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/cog.py:202:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/cog.py:204:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/cog.py:208:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/cog.py:331:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `STEAL_RULES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

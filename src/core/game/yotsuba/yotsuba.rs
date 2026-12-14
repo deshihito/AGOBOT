@@ -2294,7 +2294,13 @@ impl YotsubaGame {
             .get(&owner.unwrap())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner.unwrap())))
             .clone();
-        let (mut card_owner, mut card_words) = self.pool[(card_index) as usize];
+        let (mut card_owner, mut card_words) = {
+            let __seq = &(self.pool[(card_index) as usize]);
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         if __xlate_value_compare(
             "!=",
             &card_owner,

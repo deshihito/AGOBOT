@@ -4178,7 +4178,14 @@ impl SaitoRelay {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut session = self.voice_sessions.get(gid);
-            if session.is_none() || session.channel_id.is_none() {
+            if session.is_none()
+                || (session)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .channel_id
+                    .clone()
+                    .is_none()
+            {
                 return { None };
             }
             let mut get_channel = getattr(self.bot, "get_channel", ());
@@ -4186,7 +4193,13 @@ impl SaitoRelay {
                 let _ = (get_channel);
                 false
             } {
-                get_channel(session.channel_id)
+                get_channel(
+                    (session)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .channel_id
+                        .clone(),
+                )
             } else {
                 ()
             };

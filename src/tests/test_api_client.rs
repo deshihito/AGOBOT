@@ -3343,11 +3343,29 @@ impl APIClientTest {
             ("BOT_API_KEY".to_string(), "secret".to_string()),
             ("BOT_API_TIMEOUT".to_string(), "4.5".to_string()),
         ])));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((client)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .base_url
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("http://127.0.0.1:8787").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float(
+                ((client)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .timeout),
+            ),
+            __XlatePyVal::Float((4.5)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_range_validation(&mut self) {

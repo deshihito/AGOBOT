@@ -6733,8 +6733,18 @@ impl RegistryTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .genre
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("make_image").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_moved_actions_keep_ids_and_genre(&mut self) {
@@ -6814,7 +6824,19 @@ impl RegistryTest {
                     );
                 }
             };
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    ((spec)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .genre
+                        .clone())
+                    .to_string(),
+                ),
+                __XlatePyVal::Str(("make_image").to_string()),
+                self.__base.long_message,
+                Some(format!("{}", value)),
+            );
         }
     }
     pub fn test_story54_blocked_for_ai(&mut self) {

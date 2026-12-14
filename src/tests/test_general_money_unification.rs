@@ -9544,10 +9544,18 @@ impl ShowPanelCategoryTest {
         interaction
     }
     pub fn _sent_panel(&mut self, interaction: __XlateNamespace) -> Value {
-        let (mut _args, mut kwargs) = (interaction.get_attr("response_sent"))
-            .get((0) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone();
+        let (mut _args, mut kwargs) = {
+            let __seq = &((interaction.get_attr("response_sent"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone());
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         let mut view = (kwargs)
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))

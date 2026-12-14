@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 305,
- "full": 263,
- "partial": 27,
+ "total": 317,
+ "full": 253,
+ "partial": 53,
  "unsupported": [
   {
    "src": "core/game/jinrou/autoplay.py:20:0",
@@ -31,12 +31,6 @@
    "reason": "function `_autoplay_pick_target` has unannotated parameter(s): p_id, legal_ids, describe_verb, fallback"
   },
   {
-   "src": "core/game/jinrou/autoplay.py:69:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/game/jinrou/autoplay.py:71:59",
    "node": "Call",
    "rule": null,
@@ -55,28 +49,16 @@
    "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
-   "src": "core/game/jinrou/autoplay.py:79:24",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/game/jinrou/autoplay.py:83:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/autoplay.py:97:16",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "src": "core/game/jinrou/autoplay.py:79:43",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
    "src": "core/game/jinrou/autoplay.py:103:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_notify_autoplay_night` has unannotated parameter(s): pid, role, t_id"
+   "reason": "function `_notify_autoplay_night` has unannotated parameter(s): pid, t_id"
   },
   {
    "src": "core/game/jinrou/autoplay.py:142:31",
@@ -89,12 +71,164 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `take_idle_turn` has no rule"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/game/jinrou/autoplay.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "core/game/jinrou/autoplay.py:153:16",
+   "src": "core/game/jinrou/autoplay.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:7:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:11:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:12:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:19:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:27:4",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:62:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_autoplay_night` inferred from same-module call sites/defaults: game: Option<Value>"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:67:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:68:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:71:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:80:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:87:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:100:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:128:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_autoplay_votes` inferred from same-module call sites/defaults: game: Option<Value>"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:131:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:136:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:138:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:153:41",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/jinrou/autoplay.py:155:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

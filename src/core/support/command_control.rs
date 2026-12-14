@@ -2190,21 +2190,29 @@ pub fn check(
                 __data__DEFAULT_COUNTER()
             }
         });
-        let mut retry = counter.check_and_record(
-            guild_id,
-            user_id,
-            action_id,
-            (rule)
-                .get("count")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
-                .clone(),
-            (rule)
-                .get("window_seconds")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
-                .clone(),
-        );
+        let mut retry = (counter)
+            .as_mut()
+            .expect("NoneType has no attribute")
+            .check_and_record(
+                guild_id,
+                user_id,
+                action_id,
+                ((rule)
+                    .get("count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
+                    .clone())
+                .as_i64()
+                .unwrap(),
+                ((rule)
+                    .get("window_seconds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
+                    .clone())
+                .as_i64()
+                .unwrap(),
+                now,
+            );
         if retry.is_some() {
-            return Verdict::new(false, Some("rate".to_string()), retry);
+            return Verdict::new(false, Some("rate".to_string()), Some(retry.unwrap()));
         }
     }
     Verdict::new(true, { None }, { None })

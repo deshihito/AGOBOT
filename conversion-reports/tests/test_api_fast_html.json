@@ -144,5 +144,80 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_api_fast_html.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:21:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:26:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__enter__` inferred as `_FakeCursor`"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:29:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__exit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:35:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fetchall` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:47:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `cursor` inferred as `_FakeCursor`"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:55:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `open` inferred from same-module call sites/defaults: wait: bool"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:67:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `AUTH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:88:16",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:106:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

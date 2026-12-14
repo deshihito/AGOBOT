@@ -4889,9 +4889,10 @@ pub fn fetch_balances() -> Vec<i64> {
     let mut balances: Vec<i64> = Vec::<i64>::new();
     let mut offset = 0;
     while true {
-        let mut response = config
-            .db_api
-            .table("users")
+        let mut response = (config.db_api)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .table("users".to_string())
             .select("balance")
             .range(offset, offset + PAGE_SIZE - 1)
             .execute();
@@ -4974,12 +4975,13 @@ pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
     }
     balances
         .items()
-        .into_iter()
+        .iter()
         .filter_map(|__comp_item| {
             let (uid, amount) = __comp_item.clone();
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && amount > 0
+            if ((amount.is_boolean() || amount.is_i64() || amount.is_u64()) || amount.is_f64())
+                && __xlate_value_compare(">", &amount, &serde_json::to_value(&(0)).unwrap())
             {
-                Some((format!("{}", uid), ((amount) as f64)))
+                Some((format!("{}", uid), __xlate_val_to_f64(&amount)))
             } else {
                 None
             }
@@ -5167,10 +5169,16 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
             ","
         )
     );
-    let (mut low, mut high) = (suggestions)
-        .get("clan_create_cost_range")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clan_create_cost_range")))
-        .clone();
+    let (mut low, mut high) = {
+        let __seq = &((suggestions)
+            .get("clan_create_cost_range")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clan_create_cost_range")))
+            .clone());
+        (
+            __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+            __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+        )
+    };
     println!(
         "クラン作成費の範囲: {}〜{} AGO（現行 10,000）",
         __xlate_pyformat_value(&low, ","),

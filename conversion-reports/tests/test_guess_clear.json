@@ -276,5 +276,128 @@
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_guess_clear.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guess_clear.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guess_clear.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guess_clear.py:12:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_guess_clear.py:18:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_guess_clear.py:19:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_guess_clear.py:42:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `make_interaction` inferred from same-module call sites/defaults: bot: __XlateBot"
+  },
+  {
+   "src": "tests/test_guess_clear.py:42:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_interaction` inferred as `(__XlateNamespace, HashMap<String, __XlateMock>)`"
+  },
+  {
+   "src": "tests/test_guess_clear.py:66:19",
+   "node": "Call",
+   "rule": "py-discord-cog",
+   "reason": "discord.Intents not modelled (transport); registration container only"
+  },
+  {
+   "src": "tests/test_guess_clear.py:69:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `set_balance` inferred from same-module call sites/defaults: balance: i64"
+  },
+  {
+   "src": "tests/test_guess_clear.py:75:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `history` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "tests/test_guess_clear.py:134:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_guess_clear.py:165:19",
+   "node": "Call",
+   "rule": "py-discord-cog",
+   "reason": "discord.Intents not modelled (transport); registration container only"
+  },
+  {
+   "src": "tests/test_guess_clear.py:168:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `invoke` inferred from same-module call sites/defaults: amount: i64, user_permissions: __XlatePermissions, bot_permissions: Option<__XlatePermissions>, purge: Option<__XlateMock>"
+  },
+  {
+   "src": "tests/test_guess_clear.py:168:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `invoke` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_guess_clear.py:173:89",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_guess_clear.py:200:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_guess_clear.py:13:20",
+   "node": "Attribute",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path modelled as empty under static import resolution"
+  },
+  {
+   "src": "tests/test_guess_clear.py:14:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

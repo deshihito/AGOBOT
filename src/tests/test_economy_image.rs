@@ -8822,12 +8822,12 @@ impl MoneyPanelImageTest {
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(embed.image) {
-                    Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((embed.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("attachment://money_status.png").to_string()),
             self.__base.long_message,
@@ -8902,8 +8902,8 @@ impl ItemsImageTest {
         __errs
     }
     pub fn test_rows_match_legacy_embed_and_shop_lines(&mut self) {
-        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_27.name();
+        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_24.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -8937,18 +8937,18 @@ impl ItemsImageTest {
                 "len",
                 vec![__xlate_py_subscript(
                     {
-                        let __pyt_39 = (shop_lines).clone();
+                        let __pyt_36 = (shop_lines).clone();
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_39.0)
+                                (&__pyt_36.0)
                                     .iter()
-                                    .map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string()))
+                                    .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
                                     .collect(),
                             ),
                             __XlatePyVal::List(
-                                (&__pyt_39.1)
+                                (&__pyt_36.1)
                                     .iter()
-                                    .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
+                                    .map(|__pyv_38| __XlatePyVal::Str((__pyv_38).to_string()))
                                     .collect(),
                             ),
                         ])
@@ -8965,18 +8965,18 @@ impl ItemsImageTest {
                 "len",
                 vec![__xlate_py_subscript(
                     {
-                        let __pyt_51 = (shop_lines).clone();
+                        let __pyt_48 = (shop_lines).clone();
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_51.0)
+                                (&__pyt_48.0)
                                     .iter()
-                                    .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
+                                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
                                     .collect(),
                             ),
                             __XlatePyVal::List(
-                                (&__pyt_51.1)
+                                (&__pyt_48.1)
                                     .iter()
-                                    .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
+                                    .map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string()))
                                     .collect(),
                             ),
                         ])
@@ -9027,11 +9027,11 @@ impl ItemsImageTest {
             self.__base.long_message,
             None,
         );
-        __td_27.exit();
+        __td_24.exit();
     }
     pub fn test_empty_inventory_renders(&mut self) {
-        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_54.name();
+        let __td_51 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_51.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -9048,7 +9048,7 @@ impl ItemsImageTest {
             self.__base.long_message,
             None,
         );
-        __td_54.exit();
+        __td_51.exit();
     }
 }
 
@@ -9124,8 +9124,8 @@ impl WorkshopImageTest {
         (cog, workshop_store)
     }
     pub fn test_rows_match_legacy_embed(&mut self) {
-        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_55.name();
+        let __td_52 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_52.name();
         let (mut cog, mut store) = self._cog(tmp);
         store.add_machine("1".to_string(), "small".to_string(), { None });
         let mut embed = crate::core::general::workshop::cog::_workshop_embed(cog, 1, false);
@@ -9210,11 +9210,11 @@ impl WorkshopImageTest {
             self.__base.long_message,
             None,
         );
-        __td_55.exit();
+        __td_52.exit();
     }
     pub fn test_no_machines_renders(&mut self) {
-        let __td_56 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_56.name();
+        let __td_53 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_53.name();
         let (mut cog, mut _store) = self._cog(tmp);
         let mut png = crate::core::general::workshop::cog::workshop_panel_png(cog, 7);
         __xlate_assert_true(
@@ -9226,7 +9226,7 @@ impl WorkshopImageTest {
             self.__base.long_message,
             None,
         );
-        __td_56.exit();
+        __td_53.exit();
     }
 }
 
@@ -9298,8 +9298,8 @@ impl LotteryImageTest {
         )
     }
     pub fn test_hero_and_rows_match_legacy_embed(&mut self) {
-        let __td_57 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_57.name();
+        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_54.name();
         let (mut cog, mut store) = self._cog(tmp);
         let mut embed = crate::core::general::circulation::cog::_lottery_embed(cog, 1, false);
         let mut fields = embed
@@ -9362,11 +9362,11 @@ impl LotteryImageTest {
             self.__base.long_message,
             None,
         );
-        __td_57.exit();
+        __td_54.exit();
     }
     pub fn test_winners_rows_match_legacy_embed(&mut self) {
-        let __td_58 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_58.name();
+        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_55.name();
         let (mut cog, mut store) = self._cog(tmp);
         store.last_result = || {
             serde_json::Value::Object(
@@ -9443,7 +9443,7 @@ impl LotteryImageTest {
             None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_58.exit();
+        __td_55.exit();
     }
 }
 
@@ -9589,7 +9589,7 @@ impl RoleShopImageTest {
         let mut png = crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot));
         {
             let __v = match &(png) {
-                Some(__pyv_62) => __XlatePyVal::Bytes((__pyv_62).clone()),
+                Some(__pyv_59) => __XlatePyVal::Bytes((__pyv_59).clone()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -9603,7 +9603,7 @@ impl RoleShopImageTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(png) {
-                    Some(__pyv_65) => __XlatePyVal::Bytes((__pyv_65).clone()),
+                    Some(__pyv_62) => __XlatePyVal::Bytes((__pyv_62).clone()),
                     None => __XlatePyVal::Null,
                 },
                 "startswith",
@@ -9631,7 +9631,7 @@ impl RoleShopImageTest {
         {
             let __v =
                 match &(crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot))) {
-                    Some(__pyv_67) => __XlatePyVal::Bytes((__pyv_67).clone()),
+                    Some(__pyv_64) => __XlatePyVal::Bytes((__pyv_64).clone()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9645,7 +9645,7 @@ impl RoleShopImageTest {
         let mut embed = crate::core::general::role_shop::cog::shop_embed(&(snapshot), true);
         __xlate_assert_eq(
             match &(embed.description) {
-                Some(__pyv_69) => __XlatePyVal::Str((__pyv_69).to_string()),
+                Some(__pyv_66) => __XlatePyVal::Str((__pyv_66).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("まだ商品が登録されていません。").to_string()),

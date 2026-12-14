@@ -330,5 +330,151 @@
    "rule": "py-fn-def",
    "reason": "function `_notify_level_rewards` has unannotated parameter(s): guild, member"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "core/general/exp/levelup.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/exp/levelup.py:94:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/exp/levelup.py:95:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/exp/levelup.py:103:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:106:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/levelup.py:107:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/levelup.py:113:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/exp/levelup.py:132:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:135:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/levelup.py:141:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/exp/levelup.py:203:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/levelup.py:248:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:258:9",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:259:10",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:260:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:261:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:262:13",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:263:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:288:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/exp/levelup.py:459:16",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:459:26",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:459:41",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:529:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

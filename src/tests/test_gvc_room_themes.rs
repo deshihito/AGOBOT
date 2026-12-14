@@ -7377,14 +7377,38 @@ impl RoomPersistenceTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((room)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .permanent),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((room)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .theme
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((room)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .theme_auto),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

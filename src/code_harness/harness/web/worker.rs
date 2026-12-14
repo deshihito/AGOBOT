@@ -207,7 +207,7 @@ pub fn __py_main(spec_path: String) -> i64 {
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         }
     };
-    fn _log(line: String) {
+    let mut _log = |line: String| {
         let mut fh = std::fs::OpenOptions::new()
             .create(true)
             .append(true)
@@ -217,7 +217,7 @@ pub fn __py_main(spec_path: String) -> i64 {
             use std::io::Write;
             write!(fh, "{}", format!("{}{}", format!("{}", line), "\n")).unwrap();
         };
-    }
+    };
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<i64> = None;

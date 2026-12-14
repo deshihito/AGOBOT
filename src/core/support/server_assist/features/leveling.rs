@@ -3130,18 +3130,21 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
             );
         }
         let (mut level_text, mut role_text) = {
-            let __m = 1;
-            if __m < 0 {
-                token
-                    .split(&separator)
-                    .map(|__s| __s.to_string())
-                    .collect::<Vec<String>>()
-            } else {
-                token
-                    .splitn((__m + 1) as usize, &separator)
-                    .map(|__s| __s.to_string())
-                    .collect::<Vec<String>>()
-            }
+            let __seq = &({
+                let __m = 1;
+                if __m < 0 {
+                    token
+                        .split(&separator)
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                } else {
+                    token
+                        .splitn((__m + 1) as usize, &separator)
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                }
+            });
+            (__seq[0].clone(), __seq[1].clone())
         };
         let mut level: i64 = 0i64;
         let mut role_id: i64 = 0i64;

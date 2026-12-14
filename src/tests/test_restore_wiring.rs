@@ -7372,24 +7372,79 @@ impl RestoreWiringTest {
             if {
                 let __in_lhs = label;
                 let __in_t = crate::core::game::hub::game_restore::GAME_IDS;
-                __in_t.0 == __in_lhs
-                    || __in_t.1 == __in_lhs
-                    || __in_t.2 == __in_lhs
-                    || __in_t.3 == __in_lhs
-                    || __in_t.4 == __in_lhs
-                    || __in_t.5 == __in_lhs
-                    || __in_t.6 == __in_lhs
-                    || __in_t.7 == __in_lhs
-                    || __in_t.8 == __in_lhs
-                    || __in_t.9 == __in_lhs
-                    || __in_t.10 == __in_lhs
-                    || __in_t.11 == __in_lhs
-                    || __in_t.12 == __in_lhs
+                __in_t.0 == __in_lhs.as_str()
+                    || __in_t.1 == __in_lhs.as_str()
+                    || __in_t.2 == __in_lhs.as_str()
+                    || __in_t.3 == __in_lhs.as_str()
+                    || __in_t.4 == __in_lhs.as_str()
+                    || __in_t.5 == __in_lhs.as_str()
+                    || __in_t.6 == __in_lhs.as_str()
+                    || __in_t.7 == __in_lhs.as_str()
+                    || __in_t.8 == __in_lhs.as_str()
+                    || __in_t.9 == __in_lhs.as_str()
+                    || __in_t.10 == __in_lhs.as_str()
+                    || __in_t.11 == __in_lhs.as_str()
+                    || __in_t.12 == __in_lhs.as_str()
             } {
                 continue;
             }
-            for cog_name in names {
-                // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_restore_wiring.py:129:16)
+            for cog_name in {
+                let __v = (names);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
+                let __ut_label_17 = vec![
+                    format!(
+                        "label={}",
+                        __xlate_py_repr(&__XlatePyVal::Str((label).to_string()))
+                    ),
+                    format!(
+                        "cog={}",
+                        __xlate_py_repr(&__xlate_py_from_json(&(cog_name)))
+                    ),
+                ]
+                .join(", ");
+                let __ut_res_16 = __xlate_catch(|| {
+                    __xlate_assert_not_in(
+                        __xlate_py_from_json(&(cog_name)),
+                        match &(RestoreWiringTest::__classvar_dispatch()
+                            .lock()
+                            .unwrap()
+                            .clone())
+                        {
+                            Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                            None => __XlatePyVal::Null,
+                        },
+                        self.__base.long_message,
+                        Some(format!(
+                            "{}",
+                            format!(
+                                "{}（{}）は GAME_IDS 外なのにディスパッチにあります",
+                                __str_of(&cog_name),
+                                label
+                            )
+                        )),
+                    );
+                });
+                if let Err((__kind, __msg)) = __ut_res_16 {
+                    if __kind == "AssertionError" {
+                        self.__base
+                            .sub_failures
+                            .push((__ut_label_17, __kind, __msg));
+                    } else {
+                        __xlate_raise(&__kind, __msg);
+                    }
+                }
             }
         }
     }
@@ -7401,28 +7456,28 @@ impl RestoreWiringTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
+                    Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                     None => __XlatePyVal::Null,
                 },
                 "values",
                 vec![],
             )),
             __xlate_py_set_of({
-                let __pyt_23 = (crate::core::game::hub::game_restore::GAME_IDS).clone();
+                let __pyt_26 = (crate::core::game::hub::game_restore::GAME_IDS).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_23.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.1).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.2).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.3).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.4).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.5).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.6).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.7).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.8).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.9).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.10).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.11).to_string()),
-                    __XlatePyVal::Str((&__pyt_23.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_26.12).to_string()),
                 ])
             }),
             self.__base.long_message,
@@ -7434,7 +7489,46 @@ impl RestoreWiringTest {
             .clone()
             .iter()
         {
-            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_restore_wiring.py:138:12)
+            let __ut_label_28 = vec![format!(
+                "cog={}",
+                __xlate_py_repr(&__XlatePyVal::Str((cog_name).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_27 = __xlate_catch(|| {
+                __xlate_assert_in(
+                    __XlatePyVal::Str((cog_name).to_string()),
+                    __xlate_py_method(
+                        match &(RestoreWiringTest::__classvar_game_cogs()
+                            .lock()
+                            .unwrap()
+                            .clone())
+                        {
+                            Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                            None => __XlatePyVal::Null,
+                        },
+                        "get",
+                        vec![__xlate_py_from_json(&(game_id)), __XlatePyVal::List(vec![])],
+                    ),
+                    self.__base.long_message,
+                    Some(format!(
+                        "{}",
+                        format!(
+                            "{} は {} の復旧 cog ではありません",
+                            cog_name,
+                            __str_of(&game_id)
+                        )
+                    )),
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_27 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_28, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
 }

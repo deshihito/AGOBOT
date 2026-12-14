@@ -8601,10 +8601,13 @@ pub fn _b64url_decode(text: String) -> Vec<u8> {
 }
 
 pub fn _verify_token(token: String, key: Vec<u8>) -> Value {
-    let (mut version, mut payload_b64, mut sig_b64) = token
-        .split(&".")
-        .map(|__s| __s.to_string())
-        .collect::<Vec<String>>();
+    let (mut version, mut payload_b64, mut sig_b64) = {
+        let __seq = &(token
+            .split(&".")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>());
+        (__seq[0].clone(), __seq[1].clone(), __seq[2].clone())
+    };
     if version.as_str() != "v1" {
         __xlate_raise("ValueError", format!("{}", "bad version"));
     }
@@ -8970,9 +8973,18 @@ impl TokenTest {
                 );
             }
         };
-        let (mut token, mut expires_at) = created;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut token, mut expires_at) = (created).expect("cannot unpack NoneType");
+        __xlate_assert_eq(
+            __XlatePyVal::Int((expires_at) as i128),
+            __xlate_py_binop(
+                "+",
+                __XlatePyVal::Int((1800000000) as i128),
+                __XlatePyVal::Int(
+                    (crate::core::general::fast_html::__data_FAST_HTML_TTL_SECONDS()) as i128,
+                ),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut payload = _verify_token(
             token,
@@ -8980,29 +8992,31 @@ impl TokenTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(payload)),
-            __xlate_py_from_json(
-                &(serde_json::Value::Object(
-                    vec![
-                        (
-                            ("u").to_string(),
-                            serde_json::to_value(&(__data_CDN_URL())).unwrap(),
-                        ),
-                        (
-                            ("exp").to_string(),
-                            serde_json::to_value(&(expires_at)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )),
-            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("u").to_string()),
+                    __XlatePyVal::Str((__data_CDN_URL()).to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("exp").to_string()),
+                    __XlatePyVal::Int((expires_at) as i128),
+                ),
+            ]),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_tampered_payload_detected(&mut self) {
-        let (mut token, _) = create_fast_html_token(__data_CDN_URL(), Some(((1800000000) as f64)));
-        let (mut version, mut _payload_b64, mut sig_b64) = token.split(".");
+        let (mut token, _) =
+            (create_fast_html_token(__data_CDN_URL(), Some(((1800000000) as f64))))
+                .expect("cannot unpack NoneType");
+        let (mut version, mut _payload_b64, mut sig_b64) = {
+            let __seq = &(token
+                .split(&".")
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>());
+            (__seq[0].clone(), __seq[1].clone(), __seq[2].clone())
+        };
         let mut forged_payload = __xlate_bytes_decode(&{
             let __b: &[u8] = &__xlate_b64encode(
                 &serde_json::to_string(&serde_json::Value::Object(
@@ -9049,7 +9063,9 @@ impl TokenTest {
         );
     }
     pub fn test_wrong_key_detected(&mut self) {
-        let (mut token, _) = create_fast_html_token(__data_CDN_URL(), Some(((1800000000) as f64)));
+        let (mut token, _) =
+            (create_fast_html_token(__data_CDN_URL(), Some(((1800000000) as f64))))
+                .expect("cannot unpack NoneType");
         let __ut_res_13 = __xlate_catch(|| {
             _verify_token(
                 token,
@@ -9074,8 +9090,20 @@ impl TokenTest {
             .as_secs_f64()
             - (crate::core::general::fast_html::__data_FAST_HTML_TTL_SECONDS() as f64)
             - 60.0;
-        let (mut token, mut expires_at) = create_fast_html_token(__data_CDN_URL(), Some(past));
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
+        let (mut token, mut expires_at) =
+            (create_fast_html_token(__data_CDN_URL(), Some(past))).expect("cannot unpack NoneType");
+        __xlate_assert_cmp(
+            __XlatePyVal::Int((expires_at) as i128),
+            __XlatePyVal::Float(
+                (std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64()),
+            ),
+            "less",
+            self.__base.long_message,
+            None,
+        );
         let mut payload = _verify_token(
             token,
             vec![116u8, 101u8, 115u8, 116u8, 45u8, 107u8, 101u8, 121u8],
@@ -9126,7 +9154,8 @@ impl TokenTest {
     }
     pub fn test_url_length_within_discord_button_limit(&mut self) {
         let mut longest = format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", "https://cdn.discordapp.com/attachments/1234567890123456789/1234567890123456789/", ("a").repeat(((96)).max(0) as usize)), ".html"), "?ex=6735abcd1234ef56aa&is=67345abc1234ef56aa&hm="), ("f").repeat(((64)).max(0) as usize));
-        let (mut token, _) = create_fast_html_token(longest, Some(((1800000000) as f64)));
+        let (mut token, _) = (create_fast_html_token(longest, Some(((1800000000) as f64))))
+            .expect("cannot unpack NoneType");
         __xlate_assert_cmp(
             __xlate_py_builtin(
                 "len",
@@ -9997,7 +10026,9 @@ impl ResultViewDeleteTest {
         &mut self,
         source_message: _FakeMessage,
     ) -> crate::core::general::fast_html::FastHtmlResultView {
-        let (mut token, _) = create_fast_html_token(__data_CDN_URL(), Some(((1800000000) as f64)));
+        let (mut token, _) =
+            (create_fast_html_token(__data_CDN_URL(), Some(((1800000000) as f64))))
+                .expect("cannot unpack NoneType");
         FastHtmlResultView::new(__XlateMock::new("MagicMock"), token, 42, source_message)
     }
     pub async fn test_owner_invalidate_edits_result_and_deletes_source(&mut self) {
@@ -10254,8 +10285,18 @@ impl RegistryTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((spec)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .risk
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("blocked").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("general:fast_html").to_string()),

@@ -8967,8 +8967,15 @@ impl StatusEmbedTests {
             let mut embed = (self._embed_for_age_hours(hours)).await;
             let mut fields = embed
                 .fields
-                .into_iter()
-                .map(|f| (f.name, f.value))
+                .iter()
+                .map(|f| {
+                    (
+                        (*f).get("name").cloned().unwrap_or(serde_json::Value::Null),
+                        (*f).get("value")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null),
+                    )
+                })
                 .collect::<std::collections::HashMap<_, _>>();
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -9260,8 +9267,14 @@ impl StatusEmbedTests {
             ),
         ]);
         let mut embed = (cog.status_embed_for(target)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(embed.title) {
+                Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("データなし").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -9498,10 +9511,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_25 = (altitude_band(5000.0)).clone();
+                    let __pyt_27 = (altitude_band(5000.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_25.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_25.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_27.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_27.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9513,10 +9526,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_28 = (altitude_band(1500.0)).clone();
+                    let __pyt_30 = (altitude_band(1500.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_28.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_28.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_30.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_30.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9528,10 +9541,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_31 = (altitude_band(400.0)).clone();
+                    let __pyt_33 = (altitude_band(400.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_31.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_31.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_33.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_33.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9543,10 +9556,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_34 = (altitude_band(100.0)).clone();
+                    let __pyt_36 = (altitude_band(100.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_34.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_34.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_36.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_36.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9558,10 +9571,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_37 = (altitude_band(10.0)).clone();
+                    let __pyt_39 = (altitude_band(10.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_37.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_37.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_39.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_39.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9573,10 +9586,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_40 = (altitude_band(0.5)).clone();
+                    let __pyt_42 = (altitude_band(0.5)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_40.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_40.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_42.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_42.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9588,10 +9601,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_43 = (altitude_band(0.0)).clone();
+                    let __pyt_45 = (altitude_band(0.0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_43.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_43.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_45.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_45.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -9604,7 +9617,7 @@ impl AltitudeModelTests {
     pub fn test_hours_until_crash(&mut self) {
         {
             let __v = match &(hours_until_crash(0.5)) {
-                Some(__pyv_45) => __XlatePyVal::Float(*(__pyv_45)),
+                Some(__pyv_47) => __XlatePyVal::Float(*(__pyv_47)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9618,7 +9631,7 @@ impl AltitudeModelTests {
         let mut hl = crate::core::game::seizon::cog::ALTITUDE_HALF_LIFE_HOURS;
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1024.0)) {
-                Some(__pyv_47) => __XlatePyVal::Float(*(__pyv_47)),
+                Some(__pyv_49) => __XlatePyVal::Float(*(__pyv_49)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_binop(
@@ -9634,7 +9647,7 @@ impl AltitudeModelTests {
         );
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1.0)) {
-                Some(__pyv_49) => __XlatePyVal::Float(*(__pyv_49)),
+                Some(__pyv_51) => __XlatePyVal::Float(*(__pyv_51)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Float((0.0)),
@@ -9769,7 +9782,7 @@ impl HindoAltitudeDisplayTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (records)
                     .iter()
-                    .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
+                    .map(|__pyv_54| __xlate_py_from_json((__pyv_54)))
                     .collect(),
             ));
             __mock
@@ -9823,7 +9836,7 @@ impl HindoAltitudeDisplayTests {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
+                        .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
                         .collect(),
                 )],
             ),
@@ -9866,7 +9879,7 @@ impl HindoAltitudeDisplayTests {
                     __XlatePyVal::List(
                         (replies)
                             .iter()
-                            .map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string()))
+                            .map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string()))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -10003,7 +10016,7 @@ impl RankingAltitudeTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (rows)
                     .iter()
-                    .map(|__pyv_62| __xlate_py_from_json((__pyv_62)))
+                    .map(|__pyv_64| __xlate_py_from_json((__pyv_64)))
                     .collect(),
             ));
             __mock
@@ -10650,7 +10663,7 @@ impl AnalysisActionTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (records)
                     .iter()
-                    .map(|__pyv_65| __xlate_py_from_json((__pyv_65)))
+                    .map(|__pyv_67| __xlate_py_from_json((__pyv_67)))
                     .collect(),
             ));
             __mock

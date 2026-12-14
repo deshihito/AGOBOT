@@ -6589,24 +6589,24 @@ impl BuildEmbedTest {
                 &(spec),
             );
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(embed.image) {
-                    Some(__pyv_2) => __xlate_py_from_json((__pyv_2)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((embed.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("https://example.com/a.png").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(embed.thumbnail) {
-                    Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((embed.thumbnail)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("https://example.com/b.png").to_string()),
             self.__base.long_message,
@@ -6618,7 +6618,7 @@ impl BuildEmbedTest {
                 vec![__XlatePyVal::List(
                     (embed.fields)
                         .iter()
-                        .map(|__pyv_8| __xlate_py_from_json((__pyv_8)))
+                        .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
                         .collect(),
                 )],
             ),
@@ -6632,7 +6632,7 @@ impl BuildEmbedTest {
                     __XlatePyVal::List(
                         (embed.fields)
                             .iter()
-                            .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                            .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -6660,13 +6660,13 @@ impl BuildEmbedTest {
             .into_iter()
             .collect(),
         );
-        let __ut_res_13 = __xlate_catch(|| {
+        let __ut_res_7 = __xlate_catch(|| {
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
                 &(spec),
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_13,
+            __ut_res_7,
             "ValueError",
             "ValueError",
             None,
@@ -6693,13 +6693,13 @@ impl BuildEmbedTest {
             .into_iter()
             .collect(),
         );
-        let __ut_res_14 = __xlate_catch(|| {
+        let __ut_res_8 = __xlate_catch(|| {
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
                 &(spec),
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_14,
+            __ut_res_8,
             "ValueError",
             "ValueError",
             None,

@@ -11333,7 +11333,7 @@ impl AllCommandsTest {
                 .clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
-                let __o = __a.cmp(__b);
+                let __o = __a.0.cmp(&__b.0);
                 if __rev {
                     __o.reverse()
                 } else {
@@ -11353,7 +11353,7 @@ impl AllCommandsTest {
                 .clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
-                let __o = __a.cmp(__b);
+                let __o = __a.0.cmp(&__b.0);
                 if __rev {
                     __o.reverse()
                 } else {

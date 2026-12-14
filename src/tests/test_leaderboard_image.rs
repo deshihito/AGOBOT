@@ -9235,7 +9235,7 @@ impl GameBoardTest {
         }
     }
     pub async fn asyncTearDown(&mut self) {
-        self.party_ranking._shared = self.saved;
+        self.party_ranking._shared = (self.saved).unwrap();
     }
     pub async fn test_monthly_board_empty(&mut self) {
         // project import `core.game.hub.cog` resolved via crate::
@@ -9282,12 +9282,12 @@ impl GameBoardTest {
             }
         };
         __xlate_assert_eq(
-            __xlate_py_attr(
-                match &(embed.image) {
-                    Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
-                    None => __XlatePyVal::Null,
-                },
-                "url",
+            __xlate_py_from_json(
+                &((embed.image)
+                    .as_ref()
+                    .and_then(|__v| __v.get("url"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             __XlatePyVal::Str(("attachment://game_king.png").to_string()),
             self.__base.long_message,

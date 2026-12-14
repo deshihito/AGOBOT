@@ -4744,13 +4744,22 @@ pub fn parse_start_time(
     });
     let mut r#match = __data__FULL_DATE_RE().search(&text);
     if (r#match).as_ref().is_some_and(|__x| true) {
-        let (mut year, mut month, mut day, mut hour, mut minute) = r#match
-            .clone()
-            .unwrap()
-            .groups()
-            .iter()
-            .cloned()
-            .map(|group| __xlate_parse_int(&group));
+        let (mut year, mut month, mut day, mut hour, mut minute) = {
+            let __seq = &(r#match
+                .clone()
+                .unwrap()
+                .groups()
+                .iter()
+                .cloned()
+                .map(|group| __xlate_parse_int(&group)));
+            (
+                __seq[0].clone(),
+                __seq[1].clone(),
+                __seq[2].clone(),
+                __seq[3].clone(),
+                __seq[4].clone(),
+            )
+        };
     } else {
         r#match = {
             let __v = (__data__SHORT_DATE_RE().search(&text)).clone();
@@ -4763,13 +4772,21 @@ pub fn parse_start_time(
         if !((r#match).as_ref().is_some_and(|__x| true)) {
             return { None };
         }
-        let (mut month, mut day, mut hour, mut minute) = r#match
-            .clone()
-            .unwrap()
-            .groups()
-            .iter()
-            .cloned()
-            .map(|group| __xlate_parse_int(&group));
+        let (mut month, mut day, mut hour, mut minute) = {
+            let __seq = &(r#match
+                .clone()
+                .unwrap()
+                .groups()
+                .iter()
+                .cloned()
+                .map(|group| __xlate_parse_int(&group)));
+            (
+                __seq[0].clone(),
+                __seq[1].clone(),
+                __seq[2].clone(),
+                __seq[3].clone(),
+            )
+        };
         let mut year = now.clone().unwrap().date.year;
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (candidate) escape into enclosing scope (core/support/server_assist/features/events.py:111:8)
         if candidate

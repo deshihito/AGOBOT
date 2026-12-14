@@ -9678,7 +9678,7 @@ impl SelectCandidateTest {
         __errs
     }
     pub fn test_history_beats_related_and_global(&mut self) {
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+        let (mut picked, mut kind) = (crate::core::vc::music::history::select_autoplay_candidate(
             Some(HashMap::from([(
                 10,
                 vec![_track("h1".to_string(), 3, (), (), true, ())],
@@ -9688,15 +9688,31 @@ impl SelectCandidateTest {
             &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
             Some(__XlateRandom::new_seeded(0)),
             { None },
+        ))
+        .expect("cannot unpack NoneType");
+        __xlate_assert_eq(
+            __XlatePyVal::Str((kind).to_string()),
+            __XlatePyVal::Str(("history").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(picked)),
+                __XlatePyVal::Str(("key").to_string()),
+            ),
+            __XlatePyVal::Str(("h1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(picked)),
+                __XlatePyVal::Str(("user_id").to_string()),
+            ),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rotation_moves_to_next_user(&mut self) {
@@ -9704,31 +9720,63 @@ impl SelectCandidateTest {
             (10, vec![_track("a".to_string(), 1, (), (), true, ())]),
             (20, vec![_track("b".to_string(), 1, (), (), true, ())]),
         ]);
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+        let (mut picked, mut kind) = (crate::core::vc::music::history::select_autoplay_candidate(
             Some(histories),
             { None },
             { None },
             &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
             Some(__XlateRandom::new_seeded(0)),
             Some(10),
+        ))
+        .expect("cannot unpack NoneType");
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(picked)),
+                    __XlatePyVal::Str(("key").to_string()),
+                ),
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(picked)),
+                    __XlatePyVal::Str(("user_id").to_string()),
+                ),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("b").to_string()),
+                __XlatePyVal::Int((20) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+        let (mut picked, mut kind) = (crate::core::vc::music::history::select_autoplay_candidate(
             Some(histories),
             { None },
             { None },
             &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
             Some(__XlateRandom::new_seeded(0)),
             Some(20),
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        ))
+        .expect("cannot unpack NoneType");
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(picked)),
+                    __XlatePyVal::Str(("key").to_string()),
+                ),
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(picked)),
+                    __XlatePyVal::Str(("user_id").to_string()),
+                ),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("a").to_string()),
+                __XlatePyVal::Int((10) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_excluded_history_falls_through_to_related(&mut self) {
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+        let (mut picked, mut kind) = (crate::core::vc::music::history::select_autoplay_candidate(
             Some(HashMap::from([(
                 10,
                 vec![_track("h1".to_string(), 1, (), (), true, ())],
@@ -9744,22 +9792,48 @@ impl SelectCandidateTest {
             .unwrap()),
             Some(__XlateRandom::new_seeded(0)),
             { None },
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        ))
+        .expect("cannot unpack NoneType");
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(picked)),
+                    __XlatePyVal::Str(("key").to_string()),
+                ),
+                __XlatePyVal::Str((kind).to_string()),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("r2").to_string()),
+                __XlatePyVal::Str(("related").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_global_fallback(&mut self) {
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+        let (mut picked, mut kind) = (crate::core::vc::music::history::select_autoplay_candidate(
             Some(HashMap::new()),
             Some(Vec::<serde_json::Value>::new()),
             Some(vec![_track("g1".to_string(), 5, (), (), true, ())]),
             &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
             Some(__XlateRandom::new_seeded(0)),
             { None },
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        ))
+        .expect("cannot unpack NoneType");
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(picked)),
+                    __XlatePyVal::Str(("key").to_string()),
+                ),
+                __XlatePyVal::Str((kind).to_string()),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("g1").to_string()),
+                __XlatePyVal::Str(("global").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_all_excluded_returns_none(&mut self) {

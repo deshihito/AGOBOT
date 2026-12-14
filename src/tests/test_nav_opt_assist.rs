@@ -3353,10 +3353,46 @@ impl AssistRegistryTest {
                     );
                 }
             };
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    ((spec)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .label
+                        .clone())
+                    .to_string(),
+                ),
+                __XlatePyVal::Str((feature.label).to_string()),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    ((spec)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .description
+                        .clone())
+                    .to_string(),
+                ),
+                __XlatePyVal::Str((feature.description).to_string()),
+                self.__base.long_message,
+                None,
+            );
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_ne(
+                __XlatePyVal::Str(
+                    ((spec)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .genre
+                        .clone())
+                    .to_string(),
+                ),
+                __XlatePyVal::Str(("assist").to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_genre_spot_checks(&mut self) {
@@ -3415,7 +3451,23 @@ impl AssistRegistryTest {
             .collect(),
         );
         for (action_id, genre) in expected.as_object().unwrap().iter() {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    ((AssistRegistryTest::__classvar_registry()
+                        .lock()
+                        .unwrap()
+                        .clone()
+                        .get(action_id.to_string(), { None }))
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .genre
+                    .clone())
+                    .to_string(),
+                ),
+                __xlate_py_from_json((genre)),
+                self.__base.long_message,
+                Some(format!("{}", action_id)),
+            );
         }
     }
     pub fn test_assist_not_for_ai(&mut self) {

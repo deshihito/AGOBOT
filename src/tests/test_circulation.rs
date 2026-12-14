@@ -19,6 +19,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __pypow_i64(__a: i64, __b: u32) -> i64 {
     match __a.checked_pow(__b) {
         Some(__v) => __v,
@@ -7533,7 +7543,13 @@ impl _StubRng {
     pub fn randint<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
-    // UNIMPLEMENTED: return type of `random` cannot be determined uniquely from its return statements (tests/test_circulation.py:72:4)
+    pub fn random(&mut self) -> Value {
+        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) {
+            self._floats.pop(0)
+        } else {
+            serde_json::to_value(&(0.99)).unwrap()
+        }
+    }
     pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")
     }
@@ -9947,7 +9963,10 @@ impl CogFlowTest {
             { None },
             { None },
         );
-        cog.economy_store.add_loss(10000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(10000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("300 AGO を採掘しました").to_string()),
@@ -9971,11 +9990,34 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.economy_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .pool_balance()) as i128,
+            ),
+            __xlate_py_binop(
+                "-",
+                __XlatePyVal::Int((7000) as i128),
+                __XlatePyVal::Int((300) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.mining_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("session_left").to_string()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_130.exit();
     }
@@ -10017,8 +10059,19 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.mining_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("session_left").to_string()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_131.exit();
     }
@@ -10049,7 +10102,10 @@ impl CogFlowTest {
             { None },
             { None },
         );
-        cog.economy_store.add_loss(10000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(10000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
             __XlatePyVal::Str(("失敗").to_string()),
@@ -10057,11 +10113,30 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.economy_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .pool_balance()) as i128,
+            ),
+            __XlatePyVal::Int((7000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.mining_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("session_left").to_string()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_136.exit();
     }
@@ -10092,7 +10167,10 @@ impl CogFlowTest {
             { None },
             { None },
         );
-        cog.economy_store.add_loss(10000);
+        (cog.economy_store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .add_loss(10000);
         __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(
@@ -10135,11 +10213,34 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.lottery_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .tickets_of("1".to_string(), Some(__data_T0()))) as i128,
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.lottery_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .current_round(Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("pool").to_string()),
+            ),
+            __xlate_py_binop(
+                "*",
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Int((crate::core::game::lottery::TICKET_PRICE) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
         __td_138.exit();
     }
@@ -10167,11 +10268,30 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.lottery_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .tickets_of("1".to_string(), Some(__data_T0()))) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.lottery_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .current_round(Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("pool").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_139.exit();
     }
@@ -10209,8 +10329,16 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((cog.lottery_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .tickets_of("1".to_string(), Some(__data_T0()))) as i128,
+            ),
+            __XlatePyVal::Int((crate::core::game::lottery::MAX_TICKETS_PER_USER) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_140.exit();
     }
@@ -10416,8 +10544,19 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_164.exit();
     }
@@ -10526,11 +10665,30 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float(
+                ((cog.steal_store)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .target_cooldown_remaining("2".to_string(), Some(__data_T0()))),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_174.exit();
     }
@@ -10598,8 +10756,19 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &((cog.steal_store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .actor_status("1".to_string(), Some(__data_T0()))),
+                ),
+                __XlatePyVal::Str(("today_count").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         __xlate_assert_in(

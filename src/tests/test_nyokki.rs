@@ -9,6 +9,808 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
+    match __v {
+        serde_json::Value::Null => "NoneType",
+        serde_json::Value::Bool(_) => "bool",
+        serde_json::Value::Number(__n) => {
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
+        }
+        serde_json::Value::String(_) => "str",
+        serde_json::Value::Array(_) => "list",
+        serde_json::Value::Object(_) => "dict",
+    }
+}
+fn __xlate_value_as_int(__v: &serde_json::Value) -> Option<i128> {
+    match __v {
+        serde_json::Value::Bool(__b) => Some(if *__b { 1 } else { 0 }),
+        serde_json::Value::Number(__n) => __n
+            .as_i64()
+            .map(|__i| __i as i128)
+            .or_else(|| __n.as_u64().map(|__u| __u as i128)),
+        _ => None,
+    }
+}
+fn __xlate_value_as_float(__v: &serde_json::Value) -> Option<f64> {
+    match __v {
+        serde_json::Value::Bool(__b) => Some(if *__b { 1.0 } else { 0.0 }),
+        serde_json::Value::Number(__n) => __n.as_f64(),
+        _ => None,
+    }
+}
+fn __xlate_value_from_int(__i: i128) -> serde_json::Value {
+    if let Ok(__v) = i64::try_from(__i) {
+        serde_json::Value::Number(__v.into())
+    } else {
+        __xlate_value_from_float(__i as f64)
+    }
+}
+fn __xlate_value_from_float(__f: f64) -> serde_json::Value {
+    serde_json::Number::from_f64(__f)
+        .map(serde_json::Value::Number)
+        .unwrap_or(serde_json::Value::Null)
+}
+fn __xlate_value_unsupported(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> ! {
+    __xlate_raise(
+        "TypeError",
+        format!(
+            "unsupported operand type(s) for {}: '{}' and '{}'",
+            __op,
+            __xlate_value_type_name(__a),
+            __xlate_value_type_name(__b)
+        ),
+    )
+}
+fn __xlate_value_binop(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> serde_json::Value {
+    use serde_json::Value as V;
+    // Sequence concatenation / repeat and dict union.
+    match (__op, __a, __b) {
+        ("+", V::String(__x), V::String(__y)) => {
+            return V::String(format!("{}{}", __x, __y));
+        }
+        ("+", V::String(_), _) => __xlate_raise(
+            "TypeError",
+            format!(
+                "can only concatenate str (not \"{}\") to str",
+                __xlate_value_type_name(__b)
+            ),
+        ),
+        ("+", V::Array(__x), V::Array(__y)) => {
+            let mut __out = __x.clone();
+            __out.extend(__y.iter().cloned());
+            return V::Array(__out);
+        }
+        ("+", V::Array(_), _) => __xlate_raise(
+            "TypeError",
+            format!(
+                "can only concatenate list (not \"{}\") to list",
+                __xlate_value_type_name(__b)
+            ),
+        ),
+        ("|", V::Object(__x), V::Object(__y)) => {
+            let mut __out = __x.clone();
+            for (__k, __v) in __y {
+                __out.insert(__k.clone(), __v.clone());
+            }
+            return V::Object(__out);
+        }
+        ("%", V::String(__fmt), _) => {
+            return V::String(__xlate_value_percent_format(__fmt, __b));
+        }
+        _ => {}
+    }
+    if __op == "*" {
+        // Sequence repeat: str/list times int, either order.
+        let __seq: Option<(&V, &V)> = match (__a, __b) {
+            (V::String(_), _) | (V::Array(_), _) => Some((__a, __b)),
+            (_, V::String(_)) | (_, V::Array(_)) => Some((__b, __a)),
+            _ => None,
+        };
+        if let Some((__s, __n)) = __seq {
+            let Some(__count) = __xlate_value_as_int(__n) else {
+                __xlate_raise(
+                    "TypeError",
+                    format!(
+                        "can't multiply sequence by non-int of type '{}'",
+                        __xlate_value_type_name(__n)
+                    ),
+                );
+            };
+            let __count = __count.max(0) as usize;
+            return match __s {
+                V::String(__x) => V::String(__x.repeat(__count)),
+                V::Array(__x) => {
+                    let mut __out = Vec::new();
+                    for _ in 0..__count {
+                        __out.extend(__x.iter().cloned());
+                    }
+                    V::Array(__out)
+                }
+                _ => unreachable!(),
+            };
+        }
+    }
+    // Numeric operations.  bool is an int subclass.
+    let __ai = __xlate_value_as_int(__a);
+    let __bi = __xlate_value_as_int(__b);
+    if let (Some(__x), Some(__y)) = (__ai, __bi) {
+        match __op {
+            "+" => return __xlate_value_from_int(__x + __y),
+            "-" => return __xlate_value_from_int(__x - __y),
+            "*" => return __xlate_value_from_int(__x * __y),
+            "/" => {
+                if __y == 0 {
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                }
+                return __xlate_value_from_float(__x as f64 / __y as f64);
+            }
+            "//" => {
+                if __y == 0 {
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer division or modulo by zero".to_string(),
+                    );
+                }
+                let __q = __x / __y;
+                let __r = __x % __y;
+                return __xlate_value_from_int(if __r != 0 && ((__x < 0) != (__y < 0)) {
+                    __q - 1
+                } else {
+                    __q
+                });
+            }
+            "%" => {
+                if __y == 0 {
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                }
+                let __r = __x % __y;
+                return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
+            }
+            "**" => {
+                if __y >= 0 {
+                    if __y <= 127 {
+                        if let Some(__v) = __x.checked_pow(__y as u32) {
+                            return __xlate_value_from_int(__v);
+                        }
+                    }
+                    return __xlate_value_from_float((__x as f64).powf(__y as f64));
+                }
+                if __x == 0 {
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "0.0 cannot be raised to a negative power".to_string(),
+                    );
+                }
+                return __xlate_value_from_float((__x as f64).powf(__y as f64));
+            }
+            "<<" | ">>" => {
+                if __y < 0 {
+                    __xlate_raise("ValueError", "negative shift count".to_string());
+                }
+                if __y >= 127 {
+                    return __xlate_value_from_float(if __op == "<<" {
+                        (__x as f64) * (2f64).powf(__y as f64)
+                    } else if __x < 0 {
+                        -1.0
+                    } else {
+                        0.0
+                    });
+                }
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+            }
+            "&" => return __xlate_value_from_int(__x & __y),
+            "|" => return __xlate_value_from_int(__x | __y),
+            "^" => return __xlate_value_from_int(__x ^ __y),
+            _ => {}
+        }
+    }
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        match __op {
+            "+" => return __xlate_value_from_float(__x + __y),
+            "-" => return __xlate_value_from_float(__x - __y),
+            "*" => return __xlate_value_from_float(__x * __y),
+            "/" => {
+                if __y == 0.0 {
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                }
+                return __xlate_value_from_float(__x / __y);
+            }
+            "//" => {
+                if __y == 0.0 {
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float floor division by zero".to_string(),
+                    );
+                }
+                return __xlate_value_from_float((__x / __y).floor());
+            }
+            "%" => {
+                if __y == 0.0 {
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                }
+                let __r = __x % __y;
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
+            }
+            "**" => {
+                if __x == 0.0 && __y < 0.0 {
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "0.0 cannot be raised to a negative power".to_string(),
+                    );
+                }
+                if __x < 0.0 && __y.fract() != 0.0 {
+                    __xlate_raise(
+                        "ValueError",
+                        "negative number cannot be raised to a fractional power".to_string(),
+                    );
+                }
+                return __xlate_value_from_float(__x.powf(__y));
+            }
+            _ => {}
+        }
+    }
+    __xlate_value_unsupported(__op, __a, __b)
+}
+fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value {
+    match __op {
+        "-" | "+" => {
+            if let Some(__i) = __xlate_value_as_int(__a) {
+                return __xlate_value_from_int(if __op == "-" { -__i } else { __i });
+            }
+            if let Some(__f) = __xlate_value_as_float(__a) {
+                return __xlate_value_from_float(if __op == "-" { -__f } else { __f });
+            }
+        }
+        "~" => {
+            if let Some(__i) = __xlate_value_as_int(__a) {
+                return __xlate_value_from_int(!__i);
+            }
+        }
+        _ => {}
+    }
+    __xlate_raise(
+        "TypeError",
+        format!(
+            "bad operand type for unary {}: '{}'",
+            __op,
+            __xlate_value_type_name(__a)
+        ),
+    )
+}
+fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+    use serde_json::Value as V;
+    // Numbers compare across int/float/bool.
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+            return __i == __j;
+        }
+        return __x == __y;
+    }
+    match (__a, __b) {
+        (V::Null, V::Null) => true,
+        (V::String(__x), V::String(__y)) => __x == __y,
+        (V::Array(__x), V::Array(__y)) => {
+            __x.len() == __y.len()
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+        }
+        (V::Object(__x), V::Object(__y)) => {
+            __x.len() == __y.len()
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+        }
+        _ => false,
+    }
+}
+fn __xlate_value_order(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> Option<std::cmp::Ordering> {
+    use serde_json::Value as V;
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+        return Some(__x.cmp(&__y));
+    }
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        return __x.partial_cmp(&__y);
+    }
+    match (__a, __b) {
+        (V::String(__x), V::String(__y)) => Some(__x.cmp(__y)),
+        (V::Array(__x), V::Array(__y)) => {
+            for (__u, __v) in __x.iter().zip(__y.iter()) {
+                if !__xlate_value_eq(__u, __v) {
+                    return __xlate_value_order(__op, __u, __v);
+                }
+            }
+            Some(__x.len().cmp(&__y.len()))
+        }
+        _ => None,
+    }
+}
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+    use serde_json::Value as V;
+    match __op {
+        "==" => return __xlate_value_eq(__a, __b),
+        "!=" => return !__xlate_value_eq(__a, __b),
+        "is" | "is-not" | "is not" => {
+            // Only the singletons are identity-provable in
+            // the Value model; callers restrict to those.
+            let __same = matches!(
+                (__a, __b),
+                (V::Null, V::Null)
+                    | (V::Bool(true), V::Bool(true))
+                    | (V::Bool(false), V::Bool(false))
+            );
+            return if __op == "is" { __same } else { !__same };
+        }
+        "in" | "not-in" | "not in" => {
+            let __found = match __b {
+                V::Object(__o) => match __a {
+                    V::String(__k) => __o.contains_key(__k),
+                    _ => false,
+                },
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::String(__s) => match __a {
+                    V::String(__needle) => __s.contains(__needle.as_str()),
+                    _ => __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "'in <string>' requires string as left operand, not {}",
+                            __xlate_value_type_name(__a)
+                        ),
+                    ),
+                },
+                _ => __xlate_raise(
+                    "TypeError",
+                    format!(
+                        "argument of type '{}' is not iterable",
+                        __xlate_value_type_name(__b)
+                    ),
+                ),
+            };
+            return if __op == "in" { __found } else { !__found };
+        }
+        _ => {}
+    }
+    match __xlate_value_order(__op, __a, __b) {
+        Some(__ord) => match __op {
+            "<" => __ord == std::cmp::Ordering::Less,
+            "<=" => __ord != std::cmp::Ordering::Greater,
+            ">" => __ord == std::cmp::Ordering::Greater,
+            ">=" => __ord != std::cmp::Ordering::Less,
+            _ => unreachable!(),
+        },
+        None => __xlate_raise(
+            "TypeError",
+            format!(
+                "'{}' not supported between instances of '{}' and '{}'",
+                __op,
+                __xlate_value_type_name(__a),
+                __xlate_value_type_name(__b)
+            ),
+        ),
+    }
+}
+fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) {
+    use serde_json::Value as V;
+    match __v {
+        V::Object(__o) => match __key {
+            V::String(__k) => {
+                if __o.shift_remove(__k).is_none() {
+                    __xlate_raise("KeyError", format!("'{}'", __k));
+                }
+            }
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            _ => {
+                // JSON object keys are strings; a non-string
+                // key cannot be present.
+                __xlate_raise(
+                    "KeyError",
+                    match __key {
+                        V::Null => "None".to_string(),
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Number(__n) => __n.to_string(),
+                        _ => unreachable!(),
+                    },
+                );
+            }
+        },
+        V::Array(__xs) => {
+            let Some(__i) = __xlate_value_as_int(__key) else {
+                __xlate_raise(
+                    "TypeError",
+                    format!(
+                        "list indices must be integers or slices, not {}",
+                        __xlate_value_type_name(__key)
+                    ),
+                );
+            };
+            let __n = __xs.len() as i128;
+            let __j = if __i < 0 { __i + __n } else { __i };
+            if __j < 0 || __j >= __n {
+                __xlate_raise(
+                    "IndexError",
+                    "list assignment index out of range".to_string(),
+                );
+            }
+            __xs.remove(__j as usize);
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "'{}' object doesn't support item deletion",
+                __xlate_value_type_name(__v)
+            ),
+        ),
+    }
+}
+fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
+    use serde_json::Value as V;
+    match __v {
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __xlate_pyformat_i64(__i, __spec)
+            } else if let Some(__u) = __n.as_u64() {
+                __xlate_pyformat_i64(__u as i64, __spec)
+            } else {
+                __xlate_pyformat_f64(__n.as_f64().unwrap_or(0.0), __spec)
+            }
+        }
+        V::String(__s) => {
+            if __spec.contains(',') {
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+            }
+            __xlate_pyformat_str(__s, __spec)
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "unsupported format string passed to {}.__format__",
+                __xlate_value_type_name(__v)
+            ),
+        ),
+    }
+}
+fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> String {
+    use serde_json::Value as V;
+    // CPython printf-style formatting over the Value model:
+    // %s/%r/%d/%i/%f/%g/%e/%x/%X/%o/%c/%% with flags, width
+    // and precision, positional tuple (Array) or mapping
+    // (Object) arguments.
+    let __args: Vec<V> = match __arg {
+        V::Array(__xs) => __xs.clone(),
+        _ => vec![__arg.clone()],
+    };
+    let __chars: Vec<char> = __fmt.chars().collect();
+    let mut __out = String::new();
+    let mut __i = 0usize;
+    let mut __next = 0usize;
+    let mut __used_mapping = false;
+    while __i < __chars.len() {
+        if __chars[__i] != '%' {
+            __out.push(__chars[__i]);
+            __i += 1;
+            continue;
+        }
+        let __start = __i;
+        __i += 1;
+        if __i >= __chars.len() {
+            __xlate_raise("ValueError", "incomplete format".to_string());
+        }
+        if __chars[__i] == '%' {
+            __out.push('%');
+            __i += 1;
+            continue;
+        }
+        let mut __key: Option<String> = None;
+        if __chars[__i] == '(' {
+            let mut __k = String::new();
+            __i += 1;
+            while __i < __chars.len() && __chars[__i] != ')' {
+                __k.push(__chars[__i]);
+                __i += 1;
+            }
+            if __i >= __chars.len() {
+                __xlate_raise("ValueError", "incomplete format key".to_string());
+            }
+            __i += 1;
+            __used_mapping = true;
+            __key = Some(__k);
+        }
+        let mut __flags = String::new();
+        while __i < __chars.len() && matches!(__chars[__i], '#' | '0' | '-' | ' ' | '+') {
+            __flags.push(__chars[__i]);
+            __i += 1;
+        }
+        let mut __width = String::new();
+        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+            __width.push(__chars[__i]);
+            __i += 1;
+        }
+        let mut __prec: Option<String> = None;
+        if __i < __chars.len() && __chars[__i] == '.' {
+            __i += 1;
+            let mut __p = String::new();
+            while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+                __p.push(__chars[__i]);
+                __i += 1;
+            }
+            __prec = Some(__p);
+        }
+        if __i >= __chars.len() {
+            __xlate_raise("ValueError", "incomplete format".to_string());
+        }
+        let __ty = __chars[__i];
+        __i += 1;
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
+            __xlate_raise(
+                "ValueError",
+                format!(
+                    "unsupported format character '{}' (0x{:x}) at index {}",
+                    __ty,
+                    __ty as u32,
+                    __start + 1
+                ),
+            );
+        }
+        let __val: V = if let Some(__k) = &__key {
+            match __arg {
+                V::Object(__o) => match __o.get(__k) {
+                    Some(__v) => __v.clone(),
+                    None => __xlate_raise("KeyError", format!("'{}'", __k)),
+                },
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+            }
+        } else {
+            if __next >= __args.len() {
+                __xlate_raise(
+                    "TypeError",
+                    "not enough arguments for format string".to_string(),
+                );
+            }
+            let __v = __args[__next].clone();
+            __next += 1;
+            __v
+        };
+        // Translate to a format-spec for the pyformat helpers.
+        let __align_left = __flags.contains('-');
+        let __zero = __flags.contains('0') && !__align_left;
+        let __sign = if __flags.contains('+') {
+            "+"
+        } else if __flags.contains(' ') {
+            " "
+        } else {
+            ""
+        };
+        let __body = match __ty {
+            's' | 'r' | 'a' => {
+                let __text = __xlate_value_str(&__val);
+                let __text = match __prec {
+                    Some(__p) => {
+                        let __n: usize = __p.parse().unwrap_or(0);
+                        __text.chars().take(__n).collect::<String>()
+                    }
+                    None => __text,
+                };
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                __xlate_pyformat_str(&__text, &__spec)
+            }
+            'c' => {
+                let __ch = match &__val {
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    _ => match __xlate_value_as_int(&__val) {
+                        Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                    },
+                };
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                __xlate_pyformat_str(&__ch.to_string(), &__spec)
+            }
+            'd' | 'i' | 'u' => {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "%{} format: a real number is required, not {}",
+                            __ty,
+                            __xlate_value_type_name(&__val)
+                        ),
+                    );
+                };
+                let __spec = format!(
+                    "{}{}{}{}{}d",
+                    if __align_left { "<" } else { "" },
+                    __sign,
+                    if __zero { "0" } else { "" },
+                    __width,
+                    __prec.map(|__p| format!(".{}", __p)).unwrap_or_default()
+                );
+                __xlate_pyformat_i64(__n as i64, &__spec)
+            }
+            'x' | 'X' | 'o' => {
+                let Some(__n) = __xlate_value_as_int(&__val) else {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "%{} format: an integer is required, not {}",
+                            __ty,
+                            __xlate_value_type_name(&__val)
+                        ),
+                    );
+                };
+                let __digits = if __ty == 'o' {
+                    format!("{:o}", __n)
+                } else if __ty == 'x' {
+                    format!("{:x}", __n)
+                } else {
+                    format!("{:X}", __n)
+                };
+                let __prefix = if __flags.contains('#') {
+                    match __ty {
+                        'o' => "0o",
+                        'x' => "0x",
+                        _ => "0X",
+                    }
+                } else {
+                    ""
+                };
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    if __zero { "0" } else { "" },
+                    __width
+                );
+                // Zero padding goes after the prefix in CPython;
+                // the pad helper handles sign only, so pad the
+                // digit part and re-attach the prefix.
+                if __zero && !__width.is_empty() {
+                    let __w: usize = __width.parse().unwrap_or(0);
+                    let __inner = __w.saturating_sub(__prefix.len());
+                    let __spec2 = format!("0{}d", __inner);
+                    let __padded =
+                        __xlate_pyformat_i64(__digits.parse::<i64>().unwrap_or(0), &__spec2);
+                    // __digits may contain a-f; re-pad manually.
+                    let __padded = if __digits.chars().all(|__c| __c.is_ascii_digit()) {
+                        __padded
+                    } else if __digits.len() < __inner {
+                        format!("{}{}", "0".repeat(__inner - __digits.len()), __digits)
+                    } else {
+                        __digits.clone()
+                    };
+                    format!("{}{}", __prefix, __padded)
+                } else {
+                    __xlate_pyformat_str(&format!("{}{}", __prefix, __digits), &__spec)
+                }
+            }
+            _ => {
+                let Some(__f) = __xlate_value_as_float(&__val) else {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "must be real number, not {}",
+                            __xlate_value_type_name(&__val)
+                        ),
+                    );
+                };
+                let __spec = format!(
+                    "{}{}{}{}{}{}",
+                    if __align_left { "<" } else { "" },
+                    __sign,
+                    if __zero { "0" } else { "" },
+                    __width,
+                    __prec
+                        .map(|__p| format!(".{}", __p))
+                        .unwrap_or_else(|| ".6".to_string()),
+                    __ty
+                );
+                __xlate_pyformat_f64(__f, &__spec)
+            }
+        };
+        __out.push_str(&__body);
+    }
+    if !__used_mapping && __next < __args.len() && matches!(__arg, V::Array(_)) {
+        __xlate_raise(
+            "TypeError",
+            "not all arguments converted during string formatting".to_string(),
+        );
+    }
+    __out
+}
+fn __xlate_value_str(__v: &serde_json::Value) -> String {
+    use serde_json::Value as V;
+    match __v {
+        V::Null => "None".to_string(),
+        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+        V::Number(__n) => {
+            if let Some(__f) = __n.as_f64().filter(|_| __n.is_f64()) {
+                __xlate_fmt_f64(__f)
+            } else {
+                __n.to_string()
+            }
+        }
+        V::String(__s) => __s.clone(),
+        V::Array(__xs) => format!(
+            "[{}]",
+            __xs.iter()
+                .map(__xlate_value_repr)
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+        V::Object(__o) => format!(
+            "{{{}}}",
+            __o.iter()
+                .map(|(__k, __x)| format!(
+                    "{}: {}",
+                    __xlate_value_repr(&V::String(__k.clone())),
+                    __xlate_value_repr(__x)
+                ))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+    }
+}
+fn __xlate_value_repr(__v: &serde_json::Value) -> String {
+    use serde_json::Value as V;
+    match __v {
+        V::String(__s) => {
+            let mut __out = String::from("'");
+            for __c in __s.chars() {
+                match __c {
+                    '\\' => __out.push_str("\\\\"),
+                    '\'' => __out.push_str("\\'"),
+                    '\n' => __out.push_str("\\n"),
+                    '\r' => __out.push_str("\\r"),
+                    '\t' => __out.push_str("\\t"),
+                    _ => __out.push(__c),
+                }
+            }
+            __out.push('\'');
+            __out
+        }
+        _ => __xlate_value_str(__v),
+    }
+}
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -136,6 +938,46 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -855,6 +1697,271 @@ impl __XlateLogger {
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
     }
+}
+fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
+    let __neg = __int_part.starts_with('-');
+    let __digits = if __neg { &__int_part[1..] } else { __int_part };
+    let mut __out = String::new();
+    if __neg {
+        __out.push('-');
+    }
+    for (__i, __c) in __digits.chars().enumerate() {
+        if __i > 0 && (__digits.len() - __i) % 3 == 0 {
+            __out.push(__sep);
+        }
+        __out.push(__c);
+    }
+    __out
+}
+struct __XlateSpec {
+    fill: char,
+    align: Option<char>,
+    sign: Option<char>,
+    zero: bool,
+    width: usize,
+    grouping: Option<char>,
+    precision: Option<usize>,
+    ty: Option<char>,
+}
+fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
+    let __chars: Vec<char> = __spec.chars().collect();
+    let mut __i = 0usize;
+    let mut __fill = ' ';
+    let mut __align = None;
+    if __chars.len() >= 2 && matches!(__chars[1], '<' | '>' | '=' | '^') {
+        __fill = __chars[0];
+        __align = Some(__chars[1]);
+        __i = 2;
+    } else if !__chars.is_empty() && matches!(__chars[0], '<' | '>' | '=' | '^') {
+        __align = Some(__chars[0]);
+        __i = 1;
+    }
+    let mut __sign = None;
+    if __i < __chars.len() && matches!(__chars[__i], '+' | '-' | ' ') {
+        __sign = Some(__chars[__i]);
+        __i += 1;
+    }
+    if __i < __chars.len() && __chars[__i] == '#' {
+        __i += 1;
+    }
+    let mut __zero = false;
+    if __i < __chars.len() && __chars[__i] == '0' {
+        __zero = true;
+        __i += 1;
+    }
+    let mut __width = 0usize;
+    while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+        __width = __width * 10 + (__chars[__i] as usize - '0' as usize);
+        __i += 1;
+    }
+    let mut __grouping = None;
+    if __i < __chars.len() && matches!(__chars[__i], ',' | '_') {
+        __grouping = Some(__chars[__i]);
+        __i += 1;
+    }
+    let mut __precision = None;
+    if __i < __chars.len() && __chars[__i] == '.' {
+        __i += 1;
+        let mut __p = 0usize;
+        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+            __p = __p * 10 + (__chars[__i] as usize - '0' as usize);
+            __i += 1;
+        }
+        __precision = Some(__p);
+    }
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
+    __XlateSpec {
+        fill: __fill,
+        align: __align,
+        sign: __sign,
+        zero: __zero,
+        width: __width,
+        grouping: __grouping,
+        precision: __precision,
+        ty: __ty,
+    }
+}
+fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> String {
+    let __len = __body.chars().count();
+    if __sp.width <= __len {
+        return __body;
+    }
+    let __pad = __sp.width - __len;
+    let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
+    if __sp.zero && __sp.align.is_none() && __numeric {
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
+        return format!(
+            "{}{}{}",
+            &__body[..__sign_len],
+            "0".repeat(__pad),
+            &__body[__sign_len..]
+        );
+    }
+    match __align {
+        '<' => format!("{}{}", __body, __sp.fill.to_string().repeat(__pad)),
+        '^' => {
+            let __left = __pad / 2;
+            format!(
+                "{}{}{}",
+                __sp.fill.to_string().repeat(__left),
+                __body,
+                __sp.fill.to_string().repeat(__pad - __left)
+            )
+        }
+        '=' if __numeric => {
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
+            format!(
+                "{}{}{}",
+                &__body[..__sign_len],
+                __sp.fill.to_string().repeat(__pad),
+                &__body[__sign_len..]
+            )
+        }
+        _ => format!("{}{}", __sp.fill.to_string().repeat(__pad), __body),
+    }
+}
+fn __xlate_apply_sign(__body: String, __neg: bool, __sp: &__XlateSpec) -> String {
+    if __neg {
+        format!("-{}", __body)
+    } else {
+        match __sp.sign {
+            Some('+') => format!("+{}", __body),
+            Some(' ') => format!(" {}", __body),
+            _ => __body,
+        }
+    }
+}
+fn __xlate_group_body(__body: &str, __sp: &__XlateSpec) -> String {
+    if let Some(__sep) = __sp.grouping {
+        let (__int, __rest) = match __body.find('.') {
+            Some(__p) => (&__body[..__p], &__body[__p..]),
+            None => (__body, ""),
+        };
+        format!("{}{}", __xlate_group_digits(__int, __sep), __rest)
+    } else {
+        __body.to_string()
+    }
+}
+fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('g');
+    if __v.is_nan() {
+        let __body = if __ty.is_uppercase() { "NAN" } else { "nan" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    if __v.is_infinite() {
+        let __body = if __ty.is_uppercase() { "INF" } else { "inf" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    let __neg = __v.is_sign_negative();
+    let __a = __v.abs();
+    let __body = match __ty {
+        'f' | 'F' => {
+            let __p = __sp.precision.unwrap_or(6);
+            __xlate_group_body(&format!("{:.*}", __p, __a), &__sp)
+        }
+        '%' => {
+            let __p = __sp.precision.unwrap_or(6);
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
+        }
+        'e' | 'E' => {
+            let __p = __sp.precision.unwrap_or(6);
+            let __raw = format!("{:.*e}", __p, __a);
+            let (__mant, __exp) = __raw.split_once('e').unwrap();
+            let __exp: i32 = __exp.parse().unwrap_or(0);
+            format!(
+                "{}{}{}{:02}",
+                __mant,
+                if __ty == 'E' { 'E' } else { 'e' },
+                if __exp < 0 { '-' } else { '+' },
+                __exp.abs()
+            )
+        }
+        _ => {
+            // 'g' / 'G' / default
+            let __p = __sp.precision.unwrap_or(6).max(1);
+            if __a == 0.0 {
+                "0".to_string()
+            } else {
+                let __exp = __a.log10().floor() as i32;
+                if __exp < -4 || __exp >= __p as i32 {
+                    let __raw = format!("{:.*e}", __p - 1, __a);
+                    let (__mant, __e) = __raw.split_once('e').unwrap();
+                    let __mant = __mant.trim_end_matches('0').trim_end_matches('.');
+                    let __e: i32 = __e.parse().unwrap_or(0);
+                    format!(
+                        "{}{}{}{:02}",
+                        __mant,
+                        if __ty == 'G' { 'E' } else { 'e' },
+                        if __e < 0 { '-' } else { '+' },
+                        __e.abs()
+                    )
+                } else {
+                    let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
+                    let __raw = format!("{:.*}", __dec, __a);
+                    let __trimmed = if __raw.contains('.') {
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
+                    } else {
+                        __raw
+                    };
+                    __xlate_group_body(&__trimmed, &__sp)
+                }
+            }
+        }
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('d');
+    if matches!(__ty, 'f' | 'F' | 'e' | 'E' | 'g' | 'G' | '%') {
+        return __xlate_pyformat_f64(__v as f64, __spec);
+    }
+    let __neg = __v < 0;
+    let __a = (__v as i128).unsigned_abs() as u64;
+    let __body = match __ty {
+        'x' => format!("{:x}", __a),
+        'X' => format!("{:X}", __a),
+        'o' => format!("{:o}", __a),
+        'b' => format!("{:b}", __a),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
+        _ => __xlate_group_body(&__a.to_string(), &__sp),
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __body: String = match __sp.precision {
+        Some(__p) => __v.chars().take(__p).collect(),
+        None => __v.to_string(),
+    };
+    __xlate_pad_spec(__body, &__sp, false)
 }
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
@@ -7120,10 +8227,13 @@ impl SessionResolutionTest {
             __xlate_py_builtin(
                 "all",
                 vec![__XlatePyVal::List(
-                    ((s.outs.values().into_iter().map(|v| v == 0)).collect::<Vec<_>>())
-                        .iter()
-                        .map(|__pyv_55| __XlatePyVal::Bool(*(__pyv_55)))
-                        .collect(),
+                    ((s.outs.values().iter().cloned().map(|v| {
+                        __xlate_value_compare("==", &v, &serde_json::to_value(&(0)).unwrap())
+                    }))
+                    .collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_55| __XlatePyVal::Bool(*(__pyv_55)))
+                    .collect(),
                 )],
             ),
             self.__base.long_message,
@@ -8131,12 +9241,12 @@ impl CogMessageTest {
             None,
         );
         {
-            let __v = __xlate_py_attr(
-                match &(self.session) {
-                    Some(__pyv_126) => __xlate_py_from_json((__pyv_126)),
-                    None => __XlatePyVal::Null,
-                },
-                "pending",
+            let __v = __xlate_py_from_json(
+                &((self.session)
+                    .as_ref()
+                    .and_then(|__v| __v.get("pending"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -8154,7 +9264,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_128| __XlatePyVal::Str((__pyv_128).to_string()))
+                    .map(|__pyv_125| __XlatePyVal::Str((__pyv_125).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8162,12 +9272,12 @@ impl CogMessageTest {
             None,
         );
         {
-            let __v = __xlate_py_attr(
-                match &(self.session) {
-                    Some(__pyv_131) => __xlate_py_from_json((__pyv_131)),
-                    None => __XlatePyVal::Null,
-                },
-                "pending",
+            let __v = __xlate_py_from_json(
+                &((self.session)
+                    .as_ref()
+                    .and_then(|__v| __v.get("pending"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -8193,12 +9303,12 @@ impl CogMessageTest {
         );
         (self.cog.on_message(message)).await;
         {
-            let __v = __xlate_py_attr(
-                match &(self.session) {
-                    Some(__pyv_134) => __xlate_py_from_json((__pyv_134)),
-                    None => __XlatePyVal::Null,
-                },
-                "pending",
+            let __v = __xlate_py_from_json(
+                &((self.session)
+                    .as_ref()
+                    .and_then(|__v| __v.get("pending"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -8213,7 +9323,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_136| __XlatePyVal::Str((__pyv_136).to_string()))
+                    .map(|__pyv_127| __XlatePyVal::Str((__pyv_127).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8221,12 +9331,12 @@ impl CogMessageTest {
             None,
         );
         {
-            let __v = __xlate_py_attr(
-                match &(self.session) {
-                    Some(__pyv_139) => __xlate_py_from_json((__pyv_139)),
-                    None => __XlatePyVal::Null,
-                },
-                "pending",
+            let __v = __xlate_py_from_json(
+                &((self.session)
+                    .as_ref()
+                    .and_then(|__v| __v.get("pending"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -8253,12 +9363,12 @@ impl CogMessageTest {
         );
         (self.cog.on_message(message)).await;
         {
-            let __v = __xlate_py_attr(
-                match &(self.session) {
-                    Some(__pyv_142) => __xlate_py_from_json((__pyv_142)),
-                    None => __XlatePyVal::Null,
-                },
-                "pending",
+            let __v = __xlate_py_from_json(
+                &((self.session)
+                    .as_ref()
+                    .and_then(|__v| __v.get("pending"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -8276,7 +9386,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (first.reactions)
                     .iter()
-                    .map(|__pyv_144| __XlatePyVal::Str((__pyv_144).to_string()))
+                    .map(|__pyv_129| __XlatePyVal::Str((__pyv_129).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -8290,7 +9400,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (second.reactions)
                     .iter()
-                    .map(|__pyv_146| __XlatePyVal::Str((__pyv_146).to_string()))
+                    .map(|__pyv_131| __XlatePyVal::Str((__pyv_131).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("💥").to_string())]),
@@ -8298,12 +9408,12 @@ impl CogMessageTest {
             None,
         );
         __xlate_assert_true(
-            __xlate_py_attr(
-                match &(self.session) {
-                    Some(__pyv_149) => __xlate_py_from_json((__pyv_149)),
-                    None => __XlatePyVal::Null,
-                },
-                "round_over",
+            __xlate_py_from_json(
+                &((self.session)
+                    .as_ref()
+                    .and_then(|__v| __v.get("round_over"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             self.__base.long_message,
             None,
@@ -8319,7 +9429,7 @@ impl CogMessageTest {
                         .map(|t| t.contains(&"カブり")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_152| __XlatePyVal::Bool(*(__pyv_152)))
+                    .map(|__pyv_134| __XlatePyVal::Bool(*(__pyv_134)))
                     .collect(),
                 )],
             ),
@@ -8335,7 +9445,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_154| __XlatePyVal::Str((__pyv_154).to_string()))
+                    .map(|__pyv_136| __XlatePyVal::Str((__pyv_136).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("❌").to_string())]),
@@ -8344,12 +9454,12 @@ impl CogMessageTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_attr(
-                    match &(self.session) {
-                        Some(__pyv_158) => __xlate_py_from_json((__pyv_158)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "outs",
+                __xlate_py_from_json(
+                    &((self.session)
+                        .as_ref()
+                        .and_then(|__v| __v.get("outs"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 __XlatePyVal::Int((2) as i128),
             ),
@@ -8359,12 +9469,12 @@ impl CogMessageTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Int((1) as i128),
-            __xlate_py_attr(
-                match &(self.session) {
-                    Some(__pyv_161) => __xlate_py_from_json((__pyv_161)),
-                    None => __XlatePyVal::Null,
-                },
-                "escaped",
+            __xlate_py_from_json(
+                &((self.session)
+                    .as_ref()
+                    .and_then(|__v| __v.get("escaped"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             ),
             self.__base.long_message,
             None,
@@ -8491,7 +9601,7 @@ impl CogMatchFlowTest {
                 vec![__XlatePyVal::List(
                     ((texts.into_iter().map(|t| t.contains(&"最終結果"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_164| __XlatePyVal::Bool(*(__pyv_164)))
+                        .map(|__pyv_140| __XlatePyVal::Bool(*(__pyv_140)))
                         .collect(),
                 )],
             ),
@@ -8508,7 +9618,7 @@ impl CogMatchFlowTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_167| __XlatePyVal::Bool(*(__pyv_167)))
+                    .map(|__pyv_143| __XlatePyVal::Bool(*(__pyv_143)))
                     .collect(),
                 )],
             ),
@@ -8568,13 +9678,13 @@ impl CogMatchFlowTest {
         }
         __xlate_assert_not_in(
             match &(channel.id) {
-                Some(__pyv_169) => __xlate_py_from_json((__pyv_169)),
+                Some(__pyv_145) => __xlate_py_from_json((__pyv_145)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Set(
                 (cog.channels)
                     .iter()
-                    .map(|__pyv_171| __xlate_py_from_json((__pyv_171)))
+                    .map(|__pyv_147| __xlate_py_from_json((__pyv_147)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -8587,7 +9697,7 @@ impl CogMatchFlowTest {
                     ((channel.texts().into_iter().map(|t| t.contains(&"最終結果")))
                         .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_174| __XlatePyVal::Bool(*(__pyv_174)))
+                    .map(|__pyv_150| __XlatePyVal::Bool(*(__pyv_150)))
                     .collect(),
                 )],
             ),

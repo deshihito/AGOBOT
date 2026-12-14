@@ -8053,10 +8053,16 @@ impl RecipeDefinitionTest {
     }
     pub fn test_all_references_exist_and_weights_are_positive(&mut self) {
         for recipe in crate::core::general::workshop::craft::__data_RECIPES() {
-            let (mut a, mut b) = (recipe)
-                .get("inputs")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inputs")))
-                .clone();
+            let (mut a, mut b) = {
+                let __seq = &((recipe)
+                    .get("inputs")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inputs")))
+                    .clone());
+                (
+                    __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                    __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+                )
+            };
             __xlate_assert_in(
                 __xlate_py_from_json(&(a)),
                 __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
@@ -8998,7 +9004,7 @@ impl CommissionBoostTest {
             "scrap".to_string(),
             "scrap".to_string(),
         );
-        fn rare_share(boost: f64) -> f64 {
+        let mut rare_share = |boost: f64| -> f64 {
             let mut weights = crate::core::general::workshop::craft::outcome_weights(
                 &(serde_json::to_value(&(recipe)).unwrap()),
                 boost,
@@ -9026,7 +9032,7 @@ impl CommissionBoostTest {
             .map(|(row, w)| w)
             .sum::<i64>();
             __truediv(rare, weights.iter().cloned().sum::<i64>())
-        }
+        };
         __xlate_assert_cmp(
             __XlatePyVal::Float((rare_share(2.0))),
             __XlatePyVal::Float((rare_share(1.0))),
@@ -9134,7 +9140,7 @@ impl CommissionBoostTest {
                 .clone()
         })
         .collect::<std::collections::HashSet<_>>();
-        fn rare_count(boost: f64) -> i64 {
+        let mut rare_count = |boost: f64| -> i64 {
             let mut rng = __XlateRandom::new_seeded(42);
             (0..2000)
                 .collect::<Vec<i64>>()
@@ -9150,7 +9156,7 @@ impl CommissionBoostTest {
                     )
                 })
                 .count() as i64
-        }
+        };
         __xlate_assert_cmp(
             __XlatePyVal::Int((rare_count(2.0)) as i128),
             __XlatePyVal::Int((rare_count(1.0)) as i128),

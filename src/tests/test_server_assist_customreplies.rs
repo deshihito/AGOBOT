@@ -9134,16 +9134,44 @@ impl CustomReplySettingsTest {
         let mut message = FakeMessage::new("草".to_string(), false);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_server_assist_customreplies.py:99:8)
         (message.reply).assert_awaited_once();
-        let (mut args, mut kwargs) = (message.reply).await_args();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let (mut args, mut kwargs) = {
+            let __c = (message.reply).await_args();
+            (__c.args_pyval(), __c.kwargs_pyval())
+        };
+        __xlate_assert_eq(
+            (args).clone(),
+            __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("ガチ草").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                (kwargs).clone(),
+                __XlatePyVal::Str(("mention_author").to_string()),
+            ),
+            __XlatePyVal::Bool((false)),
+            self.__base.long_message,
+            None,
         );
-        let mut mentions = kwargs["allowed_mentions"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut mentions = __xlate_py_subscript(
+            (kwargs).clone(),
+            __XlatePyVal::Str(("allowed_mentions").to_string()),
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                (__xlate_py_attr((mentions).clone(), "everyone")).clone(),
+                (__xlate_py_attr((mentions).clone(), "users")).clone(),
+                (__xlate_py_attr((mentions).clone(), "roles")).clone(),
+                (__xlate_py_attr((mentions).clone(), "replied_user")).clone(),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Bool((false)),
+                __XlatePyVal::Bool((false)),
+                __XlatePyVal::Bool((false)),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_disabled_bot_and_commands_are_ignored(&mut self) {

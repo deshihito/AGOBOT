@@ -2553,9 +2553,7 @@ pub fn render_levelup_card(
     let mut S = _LEVELUP_SS;
     let (mut W, mut H) = (LEVELUP_CARD_W * S, LEVELUP_CARD_H * S);
     let (_, mut can_cjk) = _levelup_pick_font();
-    fn px(v: f64) -> i64 {
-        ((__xlate_round_f64(v * (S as f64), None) as i64) as i64)
-    }
+    let mut px = |v: f64| -> i64 { ((__xlate_round_f64(v * (S as f64), None) as i64) as i64) };
     let mut pal = crate::core::general::exp::levelup_card::palette(Some(theme));
     let mut BG = {
         let mut __star_11: Vec<serde_json::Value> = Vec::new();

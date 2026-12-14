@@ -18,5 +18,9 @@
    "rule": "py-fn-def",
    "reason": "function `render_board_png` has unannotated parameter(s): highlight_guild_id"
   }
- ]
+ ],
+ "partial_notes": [],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": []
 }

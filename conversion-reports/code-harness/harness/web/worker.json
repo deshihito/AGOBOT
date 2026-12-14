@@ -78,5 +78,72 @@
    "rule": null,
    "reason": "method `get` has no rule"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "code-harness/harness/web/worker.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:26:22",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:29:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:32:8",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'a') lowered to std::fs file handle"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:46:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:50:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:18:0",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:57:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

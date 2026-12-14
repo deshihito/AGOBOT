@@ -8275,7 +8275,10 @@ impl PanelWrapTest {
             __XlateEmbed::new(Some("ライブラリ".to_string()), None, None, None, None),
         );
         let mut wrapper = as_panel_v2(view);
-        todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+        {
+            let _ = wrapper;
+            let _ = None;
+        };
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_spatial_view_embed_and_wrap(&mut self) {

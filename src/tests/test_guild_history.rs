@@ -6715,7 +6715,13 @@ impl GuildHistoryTest {
             self.__base.long_message,
             None,
         );
-        let (mut key, mut value) = __xlate_index(&history.set_calls, 0 as i64);
+        let (mut key, mut value) = {
+            let __seq = &(__xlate_index(&history.set_calls, 0 as i64));
+            (
+                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
+                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
+            )
+        };
         __xlate_assert_true(
             __xlate_py_method(
                 __xlate_py_from_json(&(key)),

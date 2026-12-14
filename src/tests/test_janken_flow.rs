@@ -6901,7 +6901,10 @@ impl JankenFlowTest {
         );
     }
     pub async fn test_multiplayer_draw_then_win(&mut self) {
-        let (mut m1, mut m2, mut m3) = self.members;
+        let (mut m1, mut m2, mut m3) = {
+            let __seq = &(self.members);
+            (__seq[0].clone(), __seq[1].clone(), __seq[2].clone())
+        };
         let mut before = serde_json::to_value(
             &(__get_or(
                 &crate::core::game::hub::party_ranking::shared().memory,
@@ -6962,7 +6965,10 @@ impl JankenFlowTest {
         );
     }
     pub async fn test_timeout_loses(&mut self) {
-        let (mut m1, mut m2, _) = self.members;
+        let (mut m1, mut m2, _) = {
+            let __seq = &(self.members);
+            (__seq[0].clone(), __seq[1].clone(), __seq[2].clone())
+        };
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_janken_flow.py:99:8)
         __xlate_assert_true(
             __xlate_py_builtin(

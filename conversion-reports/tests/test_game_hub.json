@@ -2,9 +2,9 @@
  "source": "tests/test_game_hub.py",
  "from": "python",
  "to": "rust",
- "total": 952,
- "full": 870,
- "partial": 27,
+ "total": 998,
+ "full": 893,
+ "partial": 60,
  "unsupported": [
   {
    "src": "tests/test_game_hub.py:8:0",
@@ -127,12 +127,6 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_game_hub.py:159:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_game_hub.py:164:59",
    "node": "Call",
    "rule": "py-isinstance",
@@ -163,22 +157,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_game_hub.py:180:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_hub.py:186:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_hub.py:188:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_game_hub.py:190:14",
@@ -187,16 +169,10 @@
    "reason": "unknown function `press` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_hub.py:191:8",
+   "src": "tests/test_game_hub.py:195:14",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_hub.py:193:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `start_jinrou_for_end` cannot be determined uniquely from its return statements"
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_hub.py:213:22",
@@ -205,28 +181,10 @@
    "reason": "unknown function `press` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_hub.py:214:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_hub.py:216:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
    "src": "tests/test_game_hub.py:221:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_hub.py:222:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_game_hub.py:224:8",
@@ -254,24 +212,6 @@
   },
   {
    "src": "tests/test_game_hub.py:244:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_hub.py:246:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_hub.py:247:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_hub.py:248:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -336,5 +276,176 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_game_hub.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_hub.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_game_hub.py:73:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `open_hub` inferred as `FakeMessage`"
+  },
+  {
+   "src": "tests/test_game_hub.py:104:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:108:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:111:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:113:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:126:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:129:21",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_game_hub.py:131:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:135:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:136:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_game_hub.py:141:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:146:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub.py:162:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:164:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub.py:169:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_game_hub.py:178:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:180:18",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_game_hub.py:193:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `start_jinrou_for_end` inferred as `(FakeMessage, Value)`"
+  },
+  {
+   "src": "tests/test_game_hub.py:199:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `plain_member` inferred from same-module call sites/defaults: user_id: i64"
+  },
+  {
+   "src": "tests/test_game_hub.py:199:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `plain_member` inferred as `FakeMember`"
+  },
+  {
+   "src": "tests/test_game_hub.py:205:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:216:16",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_game_hub.py:232:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:283:19",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_game_hub.py:302:8",
+   "node": "Delete",
+   "rule": "py-delete",
+   "reason": "deletion from a dynamic Value (object/array only)"
+  }
+ ],
+ "llm_filled": 0,
+ "elapsed_ms": 0.0,
+ "dependencies": [
+  "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

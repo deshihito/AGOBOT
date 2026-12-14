@@ -3249,9 +3249,10 @@ pub fn fetch_all_balances() -> Value {
     let mut balances: HashMap<String, i64> = HashMap::new();
     let mut offset = 0;
     while true {
-        let mut response = config
-            .db_api
-            .table("users")
+        let mut response = (config.db_api)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .table("users".to_string())
             .select("user_id, balance")
             .range(offset, offset + 999)
             .execute();
@@ -3520,18 +3521,18 @@ impl WalletCog {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                let mut current = config.db_api.table("users").select("balance").eq("user_id", user_id).execute();
+                let mut current = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).select("balance").eq("user_id", user_id).execute();
                 let mut old_balance = if current.data { ((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").get("balance") || (0 != 0)) as i64) } else { 0 };
                 if current.data {
-                    let mut updated = config.db_api.table("users").update(serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(amount)).unwrap())].into_iter().collect())).eq("user_id", user_id).eq("balance", old_balance).execute();
+                    let mut updated = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).update(&(serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(amount)).unwrap())].into_iter().collect())), HashMap::new()).eq("user_id", user_id).eq("balance", old_balance).execute();
                 } else {
-                    let mut updated = config.db_api.table("users").insert(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("balance").to_string(), serde_json::to_value(&(amount)).unwrap()), (("debt").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).execute();
+                    let mut updated = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).insert(&(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("balance").to_string(), serde_json::to_value(&(amount)).unwrap()), (("debt").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())), HashMap::new()).execute();
                 }
                 if !(updated.data) {
                     __xlate_raise("RuntimeError", format!("{}", "残高を更新できませんでした。"));
                 }
                 let mut delta = amount - old_balance;
-                config.db_api.table("transaction_history").insert(serde_json::Value::Object(vec![(("sender_id").to_string(), serde_json::to_value(&("SYSTEM_ADMIN")).unwrap()), (("receiver_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("amount").to_string(), serde_json::to_value(&((delta).abs())).unwrap()), (("reason").to_string(), serde_json::to_value(&(format!("admin_coin_set_to_{}", amount))).unwrap())].into_iter().collect())).execute();
+                (config.db_api).as_ref().expect("NoneType has no attribute").table("transaction_history".to_string()).insert(&(serde_json::Value::Object(vec![(("sender_id").to_string(), serde_json::to_value(&("SYSTEM_ADMIN")).unwrap()), (("receiver_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("amount").to_string(), serde_json::to_value(&((delta).abs())).unwrap()), (("reason").to_string(), serde_json::to_value(&(format!("admin_coin_set_to_{}", amount))).unwrap())].into_iter().collect())), HashMap::new()).execute();
                 (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
                 None
             })()).await;

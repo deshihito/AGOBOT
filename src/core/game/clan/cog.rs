@@ -4088,7 +4088,10 @@ pub const CLAN_COLOR: i64 = 3447003;
 
 pub fn clan_embed(cog: ClanCog, user_id: i64) -> __XlateEmbed {
     let mut uid = format!("{}", user_id);
-    let mut clan = cog.store.clan_of(uid);
+    let mut clan = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .clan_of(uid);
     let mut embed = __XlateEmbed::new(
         Some("クラン".to_string()),
         None,
@@ -4097,65 +4100,315 @@ pub fn clan_embed(cog: ClanCog, user_id: i64) -> __XlateEmbed {
         None,
     );
     if clan.is_none() {
-        let mut clans = cog.store.list_clans();
-        if !(clans) {
+        let mut clans = (cog.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .list_clans();
+        if !(!(clans).is_empty()) {
             embed.description =
                 Some("まだクランがありません。最初のクランを作れます。".to_string());
             return embed;
         }
-        let mut lines = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|c| format!("**{}**（Lv{}／{}人／貢献 {}）", c["name"], c["level"], c["member_count"], todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))).collect::<Vec<_>>();
+        let mut lines = __xlate_slice_vec(&clans, None, Some(10 as i64), None)
+            .iter()
+            .map(|c| {
+                format!(
+                    "**{}**（Lv{}／{}人／貢献 {}）",
+                    __str_of(
+                        &(*c)
+                            .get("name")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                            .clone()
+                    ),
+                    __str_of(
+                        &(*c)
+                            .get("level")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "level")))
+                            .clone()
+                    ),
+                    __str_of(
+                        &(*c)
+                            .get("member_count")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "member_count")
+                            ))
+                            .clone()
+                    ),
+                    __xlate_pyformat_value(
+                        &(*c)
+                            .get("total_points")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "total_points")
+                            ))
+                            .clone(),
+                        ","
+                    )
+                )
+            })
+            .collect::<Vec<_>>();
         embed.add_field("クラン一覧".to_string(), lines.join("\n"), false);
         return embed;
     }
-    let mut members = cog.store.members(clan["id"]);
+    let mut members = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .members(__str_of(
+            &((clan.clone().unwrap())
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()),
+        ));
     let mut own = members
-        .into_iter()
-        .filter(|m| m["user_id"] == uid)
+        .iter()
+        .cloned()
+        .filter(|m| {
+            __xlate_value_compare(
+                "==",
+                &(m).get("user_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                    .clone(),
+                &serde_json::to_value(&(uid)).unwrap(),
+            )
+        })
         .map(|m| m)
-        .into_iter()
+        .iter()
+        .cloned()
         .next()
         .unwrap_or(());
-    let mut badge = if clan["level"] >= 5 { " 🏅" } else { "" };
+    let mut badge = if __xlate_value_compare(
+        ">=",
+        &(clan.clone().unwrap())
+            .get("level")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "level")))
+            .clone(),
+        &serde_json::to_value(&(5)).unwrap(),
+    ) {
+        " 🏅"
+    } else {
+        ""
+    };
     embed.add_field(
         "クラン名".to_string(),
-        format!("**{}**{}", clan["name"], badge),
+        format!(
+            "**{}**{}",
+            __str_of(
+                &(clan.clone().unwrap())
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            ),
+            badge
+        ),
         true,
     );
     embed.add_field(
         "メンバー".to_string(),
         format!(
             "**{} 人**（定員 {} 人）",
-            clan["member_count"], clan["member_cap"]
+            __str_of(
+                &(clan.clone().unwrap())
+                    .get("member_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "member_count")))
+                    .clone()
+            ),
+            __str_of(
+                &(clan.clone().unwrap())
+                    .get("member_cap")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "member_cap")))
+                    .clone()
+            )
         ),
         true,
     );
-    embed.add_field("貢献ポイント".to_string(), format!("**{}**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
-    let mut level_value = format!("**Lv{}**", clan["level"]);
-    if clan["next_level_requirement"].is_some() {
-        level_value.push_str(&format!("／次のレベルまであと {} ポイント", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+    embed.add_field(
+        "貢献ポイント".to_string(),
+        format!(
+            "**{}**",
+            __xlate_pyformat_value(
+                &(clan.clone().unwrap())
+                    .get("total_points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_points")))
+                    .clone(),
+                ","
+            )
+        ),
+        true,
+    );
+    let mut level_value = format!(
+        "**Lv{}**",
+        __str_of(
+            &(clan.clone().unwrap())
+                .get("level")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "level")))
+                .clone()
+        )
+    );
+    if __xlate_value_compare(
+        "is-not",
+        &(clan.clone().unwrap())
+            .get("next_level_requirement")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "next_level_requirement")))
+            .clone(),
+        &{
+            let _ = (());
+            serde_json::Value::Null
+        },
+    ) {
+        level_value.push_str(&format!(
+            "／次のレベルまであと {} ポイント",
+            __xlate_pyformat_value(
+                &__xlate_value_binop(
+                    "-",
+                    &(clan.clone().unwrap())
+                        .get("next_level_requirement")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "next_level_requirement")
+                        ))
+                        .clone(),
+                    &(clan.clone().unwrap())
+                        .get("total_points")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "total_points")
+                        ))
+                        .clone()
+                ),
+                ","
+            )
+        ));
     }
     embed.add_field("レベル".to_string(), level_value, false);
-    let mut pending = cog.store.pending_level_up(clan["id"]);
+    let mut pending = (cog.store)
+        .as_ref()
+        .expect("NoneType has no attribute")
+        .pending_level_up(__str_of(
+            &((clan.clone().unwrap())
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()),
+        ));
     if pending.is_some() {
-        embed.description = Some(format!("🎉 クランが **Lv{}** に上がりました！", pending));
+        embed.description = Some(format!(
+            "🎉 クランが **Lv{}** に上がりました！",
+            pending.unwrap()
+        ));
     }
-    if clan["level"] >= crate::core::game::clan::clan::STATS_LEVEL {
-        let mut stats = clan["stats"];
-        embed.add_field("実績".to_string(), format!("総採掘 {} 回／総合成 {} 回／ガチャ {} 回", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), false);
+    if __xlate_value_compare(
+        ">=",
+        &(clan.clone().unwrap())
+            .get("level")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "level")))
+            .clone(),
+        &serde_json::to_value(&(crate::core::game::clan::clan::STATS_LEVEL)).unwrap(),
+    ) {
+        let mut stats = (clan.clone().unwrap())
+            .get("stats")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "stats")))
+            .clone();
+        embed.add_field(
+            "実績".to_string(),
+            format!(
+                "総採掘 {} 回／総合成 {} 回／ガチャ {} 回",
+                __xlate_pyformat_value(
+                    &(stats)
+                        .get("mining")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mining")))
+                        .clone(),
+                    ","
+                ),
+                __xlate_pyformat_value(
+                    &(stats)
+                        .get("craft")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "craft")))
+                        .clone(),
+                    ","
+                ),
+                __xlate_pyformat_value(
+                    &(stats)
+                        .get("gacha")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gacha")))
+                        .clone(),
+                    ","
+                )
+            ),
+            false,
+        );
     }
     if own.is_some() {
-        let mut role = if clan["leader"] == uid {
+        let mut role = if __xlate_value_compare(
+            "==",
+            &(clan.clone().unwrap())
+                .get("leader")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "leader")))
+                .clone(),
+            &serde_json::to_value(&(uid)).unwrap(),
+        ) {
             "リーダー"
         } else {
             "メンバー"
         };
-        embed.add_field("あなた".to_string(), format!("{}／貢献 **{}** ポイント", role, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), false);
+        embed.add_field(
+            "あなた".to_string(),
+            format!(
+                "{}／貢献 **{}** ポイント",
+                role,
+                __xlate_pyformat_value(
+                    &(own.clone().unwrap())
+                        .get("points")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                        .clone(),
+                    ","
+                )
+            ),
+            false,
+        );
     }
     let mut lines: Vec<String> = Vec::new();
-    for (rank, member) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
-        let mut mark = if member["user_id"] == clan["leader"] { "👑 " } else { "" };
-        let mut name = cached_display_name(cog.bot, member["user_id"], ());
-        lines.push(format!("{}. {}{} — {} pt", rank, mark, name, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+    for (rank, member) in __xlate_slice_vec(&members, None, Some(10 as i64), None)
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 1, __x))
+    {
+        let mut mark = if __xlate_value_compare(
+            "==",
+            &(member)
+                .get("user_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                .clone(),
+            &(clan.clone().unwrap())
+                .get("leader")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "leader")))
+                .clone(),
+        ) {
+            "👑 "
+        } else {
+            ""
+        };
+        let mut name = cached_display_name(
+            cog.bot,
+            (member)
+                .get("user_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                .clone(),
+            (),
+        );
+        lines.push(format!(
+            "{}. {}{} — {} pt",
+            rank,
+            mark,
+            name,
+            __xlate_pyformat_value(
+                &(member)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone(),
+                ","
+            )
+        ));
     }
     if !(lines).is_empty() {
         embed.add_field("クラン内ランキング".to_string(), lines.join("\n"), false);
@@ -4259,7 +4512,10 @@ impl ClanView {
     }
     pub fn refresh(&self) {
         self.clone().clear_items();
-        let mut clan = self.cog.store.clan_of(format!("{}", self.user_id));
+        let mut clan = (self.cog.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .clan_of(format!("{}", self.user_id));
         let mut buttons = vec![];
         if clan.is_none() {
             buttons.push(("クランを作る".to_string(), 3i64, self._create));
@@ -4268,7 +4524,14 @@ impl ClanView {
         } else {
             buttons.push(("メンバー一覧".to_string(), 2i64, self._members));
             buttons.push(("クランボーナス".to_string(), 3i64, self._bonus));
-            if clan["leader"] == format!("{}", self.user_id) {
+            if __xlate_value_compare(
+                "==",
+                &(clan.clone().unwrap())
+                    .get("leader")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "leader")))
+                    .clone(),
+                &serde_json::to_value(&(format!("{}", self.user_id))).unwrap(),
+            ) {
                 buttons.push(("招待コード".to_string(), 2i64, self._invite));
                 buttons.push(("改名する".to_string(), 2i64, self._rename));
                 buttons.push(("追放する".to_string(), 2i64, self._kick));
@@ -4986,7 +5249,10 @@ impl ClanCog {
         if self.flush_loop.is_running() {
             self.flush_loop.cancel();
         }
-        self.store.flush();
+        (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .flush();
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=clan_core.FLUSH_INTERVAL_SECONDS)` is unsupported by default (core/game/clan/cog.py:381:4)
     pub async fn flush_loop(&self) {
@@ -5115,7 +5381,12 @@ impl ClanCog {
         if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
             return blocked.clone().unwrap();
         }
-        if self.store.clan_of(uid).is_some() {
+        if (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .clan_of(uid)
+            .is_some()
+        {
             return "すでにクランに所属しています。".to_string();
         }
         name = format!("{}", name).trim().to_string();
@@ -5127,7 +5398,11 @@ impl ClanCog {
                 crate::core::game::clan::clan::MAX_NAME_LENGTH
             );
         }
-        if self.store.name_taken(name) {
+        if (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .name_taken(name, ())
+        {
             return "その名前のクランはすでにあります。".to_string();
         }
         let mut wallet = self._wallet();
@@ -5148,117 +5423,17 @@ impl ClanCog {
         if debit.is_none() {
             return COIN_UPDATE_FAILED_UNCHANGED;
         }
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:432:8)
-        (self._record_history(
-            uid,
-            "clan".to_string(),
-            crate::core::game::clan::clan::CREATE_COST,
-            crate::core::game::clan::clan::HISTORY_REASON,
-        ))
-        .await;
-        format!("🏳️ **クラン「{}」を作りました！**", clan["name"])
-    }
-    pub async fn join_clan(&self, user_id: i64, clan_id: String) -> String {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:451:8)
-        format!("🏳️ **クラン「{}」に参加しました！**", clan["name"])
-    }
-    pub async fn leave_clan(&self, user_id: i64) -> String {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:458:8)
-        format!("クラン「{}」を脱退しました。", clan["name"])
-    }
-    pub async fn join_clan_by_code(&self, user_id: i64, code: String) -> String {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:466:8)
-        format!("🏳️ **クラン「{}」に参加しました！**", clan["name"])
-    }
-    pub async fn rename_clan(&self, user_id: i64, mut name: String) -> String {
-        let mut uid = format!("{}", user_id);
-        let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
-        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            return blocked.clone().unwrap();
-        }
-        let mut clan = self.store.clan_of(uid);
-        if clan.is_none() {
-            return "クランに所属していません。".to_string();
-        }
-        if clan["leader"] != uid {
-            return "改名できるのはリーダーだけです。".to_string();
-        }
-        name = format!("{}", name).trim().to_string();
-        if !(!(name).is_empty())
-            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH
-        {
-            return format!(
-                "クラン名は1〜{}文字で入力してください。",
-                crate::core::game::clan::clan::MAX_NAME_LENGTH
-            );
-        }
-        if self.store.name_taken(name) {
-            return "その名前のクランはすでにあります。".to_string();
-        }
-        let mut wallet = self._wallet();
-        if wallet.is_none() {
-            return "ウォレット機能が読み込まれていません。".to_string();
-        }
-        let mut debit = (wallet
-            .clone()
-            .unwrap()
-            ._change_balance(uid, -crate::core::game::clan::clan::RENAME_COST))
-        .await;
-        if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
-            return format!(
-                "コインが足りません（{} AGO 必要です）。",
-                __xlate_pyformat_i64(crate::core::game::clan::clan::RENAME_COST, ",")
-            );
-        }
-        if debit.is_none() {
-            return COIN_UPDATE_FAILED_UNCHANGED;
-        }
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (renamed) escape into enclosing scope (core/game/clan/cog.py:496:8)
-        (self._record_history(
-            uid,
-            "clan".to_string(),
-            crate::core::game::clan::clan::RENAME_COST,
-            crate::core::game::clan::clan::HISTORY_REASON_RENAME,
-        ))
-        .await;
-        format!("🏳️ **クラン名を「{}」に変更しました！**", renamed["name"])
-    }
-    pub async fn kick_member(&self, leader_id: i64, target_id: String) -> String {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:515:8)
-        format!(
-            "<@{}> をクラン「{}」から追放しました。",
-            target_id, clan["name"]
-        )
-    }
-    pub async fn claim_clan_bonus(&self, user_id: i64) -> String {
-        let mut uid = format!("{}", user_id);
-        let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
-        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            return blocked.clone().unwrap();
-        }
-        if self.store.clan_of(uid).is_none() {
-            return "クランに所属していません。".to_string();
-        }
-        if !(self.store.try_claim_bonus(uid)) {
-            return "今日のクランボーナスは受け取り済みです。".to_string();
-        }
-        let mut items_cog = self.bot.get_cog_meta("ItemsCog");
+        let mut clan: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_34: Option<String> = None;
             let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_33 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                    if items_cog.is_none() {
-                        __xlate_raise("RuntimeError", format!("{}", "items cog not loaded"));
-                    }
-                    items_cog
-                        .clone()
-                        .unwrap()
-                        .get("store")
-                        .cloned()
-                        .unwrap_or(serde_json::Value::Null)
-                        .add(uid, "treasure_box", 1);
+                    clan = (self.store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .create(uid, name, { None });
                     None
                 }));
             match __try_res_33 {
@@ -5271,18 +5446,17 @@ impl ClanCog {
                 Err(__payload) => {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_36 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<String> {
-                                    __data_logger().exception(&format!(
-                                        "clan: クランボーナスの付与に失敗 user={}",
-                                        uid
-                                    ));
-                                    self.store.unclaim_bonus(uid);
-                                    return Some(CLAIM_FAILED_RETRY);
-                                    None
-                                }),
-                            );
+                        if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
+                            let __h_res_36 = __xlate_catch_future((async || -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                let mut refund = (wallet.clone().unwrap()._change_balance(uid, crate::core::game::clan::clan::CREATE_COST)).await;
+                                if refund.is_none() {
+                                    __data_logger().critical(&format!("clan: クラン作成の返金に失敗しました。手動で戻してください user={} amount={}", uid, crate::core::game::clan::clan::CREATE_COST));
+                                    return Some(format!("{}\n{}", exc, REFUND_FAILED_CONTACT));
+                                }
+                                return Some(format!("{}", exc));
+                                None
+                            })()).await;
                             match __h_res_36 {
                                 Ok(__hr) => {
                                     __try_ret_34 = __hr;
@@ -5306,11 +5480,575 @@ impl ClanCog {
                 return __v;
             }
         }
+        (self._record_history(
+            uid,
+            "clan".to_string(),
+            crate::core::game::clan::clan::CREATE_COST,
+            crate::core::game::clan::clan::HISTORY_REASON,
+        ))
+        .await;
+        format!(
+            "🏳️ **クラン「{}」を作りました！**",
+            __str_of(
+                &(clan)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )
+    }
+    pub async fn join_clan(&self, user_id: i64, clan_id: String) -> String {
+        let mut clan: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_38: Option<String> = None;
+            let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_37 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    clan = (self.store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .join(format!("{}", user_id), format!("{}", clan_id), { None });
+                    None
+                }));
+            match __try_res_37 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_38 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
+                            let __h_res_40 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(format!("{}", exc));
+                                    None
+                                }),
+                            );
+                            match __h_res_40 {
+                                Ok(__hr) => {
+                                    __try_ret_38 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_39 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_39 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_39 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_39 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_38 {
+                return __v;
+            }
+        }
+        format!(
+            "🏳️ **クラン「{}」に参加しました！**",
+            __str_of(
+                &(clan)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )
+    }
+    pub async fn leave_clan(&self, user_id: i64) -> String {
+        let mut clan: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_42: Option<String> = None;
+            let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_41 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    clan = (self.store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .leave(format!("{}", user_id), { None });
+                    None
+                }));
+            match __try_res_41 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_42 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
+                            let __h_res_44 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(format!("{}", exc));
+                                    None
+                                }),
+                            );
+                            match __h_res_44 {
+                                Ok(__hr) => {
+                                    __try_ret_42 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_43 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_43 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_43 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_43 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_42 {
+                return __v;
+            }
+        }
+        format!(
+            "クラン「{}」を脱退しました。",
+            __str_of(
+                &(clan)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )
+    }
+    pub async fn join_clan_by_code(&self, user_id: i64, code: String) -> String {
+        let mut clan: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_46: Option<String> = None;
+            let mut __try_pend_47: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_45 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    clan = (self.store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .join_by_code(format!("{}", user_id), code, { None });
+                    None
+                }));
+            match __try_res_45 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_46 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
+                            let __h_res_48 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(format!("{}", exc));
+                                    None
+                                }),
+                            );
+                            match __h_res_48 {
+                                Ok(__hr) => {
+                                    __try_ret_46 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_47 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_47 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_47 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_47 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_46 {
+                return __v;
+            }
+        }
+        format!(
+            "🏳️ **クラン「{}」に参加しました！**",
+            __str_of(
+                &(clan)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )
+    }
+    pub async fn rename_clan(&self, user_id: i64, mut name: String) -> String {
+        let mut uid = format!("{}", user_id);
+        let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
+        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            return blocked.clone().unwrap();
+        }
+        let mut clan = (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .clan_of(uid);
+        if clan.is_none() {
+            return "クランに所属していません。".to_string();
+        }
+        if __xlate_value_compare(
+            "!=",
+            &(clan.clone().unwrap())
+                .get("leader")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "leader")))
+                .clone(),
+            &serde_json::to_value(&(uid)).unwrap(),
+        ) {
+            return "改名できるのはリーダーだけです。".to_string();
+        }
+        name = format!("{}", name).trim().to_string();
+        if !(!(name).is_empty())
+            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH
+        {
+            return format!(
+                "クラン名は1〜{}文字で入力してください。",
+                crate::core::game::clan::clan::MAX_NAME_LENGTH
+            );
+        }
+        if (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .name_taken(
+                name,
+                (clan.clone().unwrap())
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone(),
+            )
+        {
+            return "その名前のクランはすでにあります。".to_string();
+        }
+        let mut wallet = self._wallet();
+        if wallet.is_none() {
+            return "ウォレット機能が読み込まれていません。".to_string();
+        }
+        let mut debit = (wallet
+            .clone()
+            .unwrap()
+            ._change_balance(uid, -crate::core::game::clan::clan::RENAME_COST))
+        .await;
+        if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+            return format!(
+                "コインが足りません（{} AGO 必要です）。",
+                __xlate_pyformat_i64(crate::core::game::clan::clan::RENAME_COST, ",")
+            );
+        }
+        if debit.is_none() {
+            return COIN_UPDATE_FAILED_UNCHANGED;
+        }
+        let mut renamed: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_50: Option<String> = None;
+            let mut __try_pend_51: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_49 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    renamed = (self.store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .rename(uid, name);
+                    None
+                }));
+            match __try_res_49 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_50 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
+                            let __h_res_52 = __xlate_catch_future((async || -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                let mut refund = (wallet.clone().unwrap()._change_balance(uid, crate::core::game::clan::clan::RENAME_COST)).await;
+                                if refund.is_none() {
+                                    __data_logger().critical(&format!("clan: クラン改名の返金に失敗しました。手動で戻してください user={} amount={}", uid, crate::core::game::clan::clan::RENAME_COST));
+                                    return Some(format!("{}\n{}", exc, REFUND_FAILED_CONTACT));
+                                }
+                                return Some(format!("{}", exc));
+                                None
+                            })()).await;
+                            match __h_res_52 {
+                                Ok(__hr) => {
+                                    __try_ret_50 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_51 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_51 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_51 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_51 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_50 {
+                return __v;
+            }
+        }
+        (self._record_history(
+            uid,
+            "clan".to_string(),
+            crate::core::game::clan::clan::RENAME_COST,
+            crate::core::game::clan::clan::HISTORY_REASON_RENAME,
+        ))
+        .await;
+        format!(
+            "🏳️ **クラン名を「{}」に変更しました！**",
+            __str_of(
+                &(renamed)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )
+    }
+    pub async fn kick_member(&self, leader_id: i64, target_id: String) -> String {
+        let mut clan: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_54: Option<String> = None;
+            let mut __try_pend_55: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_53 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    clan = (self.store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .kick(format!("{}", leader_id), format!("{}", target_id), { None });
+                    None
+                }));
+            match __try_res_53 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_54 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
+                            let __h_res_56 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(format!("{}", exc));
+                                    None
+                                }),
+                            );
+                            match __h_res_56 {
+                                Ok(__hr) => {
+                                    __try_ret_54 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_55 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_55 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_55 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_55 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_54 {
+                return __v;
+            }
+        }
+        format!(
+            "<@{}> をクラン「{}」から追放しました。",
+            target_id,
+            __str_of(
+                &(clan)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )
+    }
+    pub async fn claim_clan_bonus(&self, user_id: i64) -> String {
+        let mut uid = format!("{}", user_id);
+        let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
+        if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            return blocked.clone().unwrap();
+        }
+        if (self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .clan_of(uid)
+            .is_none()
+        {
+            return "クランに所属していません。".to_string();
+        }
+        if !((self.store)
+            .as_ref()
+            .expect("NoneType has no attribute")
+            .try_claim_bonus(uid, { None }))
+        {
+            return "今日のクランボーナスは受け取り済みです。".to_string();
+        }
+        let mut items_cog = self.bot.get_cog_meta("ItemsCog");
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_58: Option<String> = None;
+            let mut __try_pend_59: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_57 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    if items_cog.is_none() {
+                        __xlate_raise("RuntimeError", format!("{}", "items cog not loaded"));
+                    }
+                    items_cog
+                        .clone()
+                        .unwrap()
+                        .get("store")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                        .add(uid, "treasure_box", 1);
+                    None
+                }));
+            match __try_res_57 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_58 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_60 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    __data_logger().exception(&format!(
+                                        "clan: クランボーナスの付与に失敗 user={}",
+                                        uid
+                                    ));
+                                    (self.store)
+                                        .as_ref()
+                                        .expect("NoneType has no attribute")
+                                        .unclaim_bonus(uid);
+                                    return Some(CLAIM_FAILED_RETRY);
+                                    None
+                                }),
+                            );
+                            match __h_res_60 {
+                                Ok(__hr) => {
+                                    __try_ret_58 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_59 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_59 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_59 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_59 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_58 {
+                return __v;
+            }
+        }
         ("🎁 **クランボーナスを受け取りました！** 宝箱×1").to_string()
     }
     pub async fn disband_clan(&self, user_id: i64) -> String {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (clan) escape into enclosing scope (core/game/clan/cog.py:543:8)
-        format!("クラン「{}」を解散しました。", clan["name"])
+        let mut clan: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_62: Option<String> = None;
+            let mut __try_pend_63: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_61 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    clan = (self.store)
+                        .as_ref()
+                        .expect("NoneType has no attribute")
+                        .disband(format!("{}", user_id));
+                    None
+                }));
+            match __try_res_61 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_62 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
+                            let __h_res_64 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(format!("{}", exc));
+                                    None
+                                }),
+                            );
+                            match __h_res_64 {
+                                Ok(__hr) => {
+                                    __try_ret_62 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_63 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_63 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_63 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_63 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_62 {
+                return __v;
+            }
+        }
+        format!(
+            "クラン「{}」を解散しました。",
+            __str_of(
+                &(clan)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )
     }
     // UNIMPLEMENTED: function `open_manage` has unannotated parameter(s): interaction (core/game/clan/cog.py:550:4)
     // UNIMPLEMENTED: function `show_clan` has unannotated parameter(s): interaction (core/game/clan/cog.py:559:4)

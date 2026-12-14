@@ -462,11 +462,30 @@ impl Responder {
         }
     }
     pub fn is_done(&mut self) -> bool {
-        self.is_interaction && self.source.response.is_done()
+        self.is_interaction
+            && (self.source)
+                .as_ref()
+                .and_then(|__v| __v.get("response"))
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .is_done()
     }
     pub async fn defer(&mut self, ephemeral: bool) {
-        if self.is_interaction && !(self.source.response.is_done()) {
-            (self.source.response.defer()).await;
+        if self.is_interaction
+            && !((self.source)
+                .as_ref()
+                .and_then(|__v| __v.get("response"))
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .is_done())
+        {
+            ((self.source)
+                .as_ref()
+                .and_then(|__v| __v.get("response"))
+                .cloned()
+                .unwrap_or(serde_json::Value::Null)
+                .defer())
+            .await;
         }
     }
     pub async fn send<__T0, __T1, __T2, __T3, __T4, __T5, __T6, __T7>(

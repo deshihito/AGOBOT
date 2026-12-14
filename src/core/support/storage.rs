@@ -2947,10 +2947,14 @@ impl KVStore {
         let mut pending: Value = serde_json::Value::Object(vec![].into_iter().collect());
         if (raw).as_ref().map_or(false, |__v| (__v.is_object())) {
             for (key, item) in raw.iter() {
-                if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                if !(item.is_object()) {
                     continue;
                 }
-                if item.get("deleted") == true {
+                if __xlate_value_compare(
+                    "is",
+                    &(__get(&item, "deleted")).clone(),
+                    &serde_json::to_value(&(true)).unwrap(),
+                ) {
                     pending[format!("{}", key)] = serde_json::to_value(
                         &(serde_json::Value::Object(
                             vec![(
@@ -2962,12 +2966,22 @@ impl KVStore {
                         )),
                     )
                     .unwrap();
-                } else if item.contains(&"value") {
+                } else if __xlate_value_compare(
+                    "in",
+                    &serde_json::to_value(&("value")).unwrap(),
+                    &item,
+                ) {
                     pending[format!("{}", key)] = serde_json::to_value(
                         &(serde_json::Value::Object(
                             vec![(
                                 ("value").to_string(),
-                                serde_json::to_value(&(item["value"])).unwrap(),
+                                ((item)
+                                    .get("value")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "value"))
+                                    })
+                                    .clone())
+                                .clone(),
                             )]
                             .into_iter()
                             .collect(),

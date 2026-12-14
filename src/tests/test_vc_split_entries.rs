@@ -6572,7 +6572,12 @@ impl DispatchTest {
             self.__base.long_message,
             None,
         );
-        modal.keyword._value = "テスト曲";
+        (modal)
+            .as_ref()
+            .and_then(|__v| __v.get("keyword"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null)
+            ._value = "テスト曲";
         let mut submit_interaction = _FakeInteraction::new(1, 10);
         (modal.on_submit(submit_interaction)).await;
         music.get_attr("_search_impl").assert_awaited_once();

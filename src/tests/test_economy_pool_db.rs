@@ -15,6 +15,11 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
@@ -8051,20 +8056,18 @@ impl _TableQuery {
         )) {
             __xlate_raise("AssertionError", String::new());
         }
-        let mut row = self._client.row;
+        let mut row = (self._client)
+            .as_ref()
+            .and_then(|__v| __v.get("row"))
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
         if self._values.is_none() {
-            return _Response::new(
-                serde_json::to_value(
-                    &(if row.is_some() {
-                        vec![dict(row)]
-                    } else {
-                        vec![]
-                    }),
-                )
-                .unwrap(),
-            );
+            return _Response::new(serde_json::to_value(&(if __xlate_value_compare("is-not", &row, &{ let _ = (()); serde_json::Value::Null }) { serde_json::to_value(&(vec![serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null)])).unwrap() } else { serde_json::Value::Array(vec![]) })).unwrap());
         }
-        if row.is_none() {
+        if __xlate_value_compare("is", &row, &{
+            let _ = (());
+            serde_json::Value::Null
+        }) {
             return _Response::new(
                 serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             );
@@ -8073,14 +8076,29 @@ impl _TableQuery {
             if column.as_str() == "id" {
                 continue;
             }
-            if row.get(column) != value {
+            if __xlate_value_compare("!=", &(__get(&row, &column)).clone(), &value) {
                 return _Response::new(
                     serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                 );
             }
         }
-        row.update(self._values);
-        _Response::new(serde_json::to_value(&(vec![dict(row)])).unwrap())
+        {
+            let __src = serde_json::to_value(&(self._values)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (row)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        _Response::new(
+            serde_json::to_value(
+                &(vec![serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null)]),
+            )
+            .unwrap(),
+        )
     }
 }
 

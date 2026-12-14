@@ -6877,12 +6877,12 @@ impl UnoAutoplayTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:127:8)
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_attr(
-                    match &(self.game) {
-                        Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "hands",
+                __xlate_py_from_json(
+                    &((self.game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("hands"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 __XlatePyVal::Int((1) as i128),
             ),
@@ -6892,12 +6892,12 @@ impl UnoAutoplayTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_attr(
-                    match &(self.game) {
-                        Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "discard_pile",
+                __xlate_py_from_json(
+                    &((self.game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("discard_pile"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
                 __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
             ),
@@ -6907,19 +6907,19 @@ impl UnoAutoplayTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_attr(
-                    match &(self.game) {
-                        Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "players",
+                __xlate_py_from_json(
+                    &((self.game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("players"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
-                __xlate_py_attr(
-                    match &(self.game) {
-                        Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "current_player_idx",
+                __xlate_py_from_json(
+                    &((self.game)
+                        .as_ref()
+                        .and_then(|__v| __v.get("current_player_idx"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 ),
             ),
             __XlatePyVal::Int((2) as i128),
@@ -6936,7 +6936,7 @@ impl UnoAutoplayTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_26| __XlatePyVal::Bool(*(__pyv_26)))
+                    .map(|__pyv_14| __XlatePyVal::Bool(*(__pyv_14)))
                     .collect(),
                 )],
             ),
@@ -6954,12 +6954,12 @@ impl UnoAutoplayTest {
             __xlate_py_builtin(
                 "len",
                 vec![__xlate_py_subscript(
-                    __xlate_py_attr(
-                        match &(self.game) {
-                            Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
-                            None => __XlatePyVal::Null,
-                        },
-                        "hands",
+                    __xlate_py_from_json(
+                        &((self.game)
+                            .as_ref()
+                            .and_then(|__v| __v.get("hands"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
                     ),
                     __XlatePyVal::Int((1) as i128),
                 )],
@@ -6980,7 +6980,7 @@ impl UnoAutoplayTest {
                         .map(|m| m.text().contains(&"代わりに山札から1枚引いてパスしました")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_34| __XlatePyVal::Bool(*(__pyv_34)))
+                    .map(|__pyv_19| __XlatePyVal::Bool(*(__pyv_19)))
                     .collect(),
                 )],
             ),
@@ -7015,12 +7015,12 @@ impl UnoAutoplayTest {
             __xlate_py_builtin(
                 "len",
                 vec![__xlate_py_subscript(
-                    __xlate_py_attr(
-                        match &(self.game) {
-                            Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
-                            None => __XlatePyVal::Null,
-                        },
-                        "hands",
+                    __xlate_py_from_json(
+                        &((self.game)
+                            .as_ref()
+                            .and_then(|__v| __v.get("hands"))
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)),
                     ),
                     __XlatePyVal::Int((1) as i128),
                 )],
@@ -7041,7 +7041,7 @@ impl UnoAutoplayTest {
                         .map(|m| m.text().contains(&"時間切れのため、山札から1枚引いてパス")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_42| __XlatePyVal::Bool(*(__pyv_42)))
+                    .map(|__pyv_24| __XlatePyVal::Bool(*(__pyv_24)))
                     .collect(),
                 )],
             ),

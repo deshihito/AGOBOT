@@ -6542,12 +6542,12 @@ impl HelpFooterTest {
         );
         for embed in pages {
             {
-                let __v = __xlate_py_attr(
-                    match &(embed.footer) {
-                        Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
-                        None => __XlatePyVal::Null,
-                    },
-                    "text",
+                let __v = __xlate_py_from_json(
+                    &((embed.footer)
+                        .as_ref()
+                        .and_then(|__v| __v.get("text"))
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)),
                 );
                 if !matches!(__v, __XlatePyVal::Null) {
                     __xlate_assert_fail(
@@ -6560,7 +6560,7 @@ impl HelpFooterTest {
             __xlate_assert_in(
                 __XlatePyVal::Str(("<:book:").to_string()),
                 match &(embed.description) {
-                    Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
+                    Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -6573,7 +6573,7 @@ impl HelpFooterTest {
         __xlate_assert_in(
             __XlatePyVal::Str((BOOK_LEGEND).to_string()),
             match &(embed.description) {
-                Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6628,12 +6628,12 @@ impl GameFooterTest {
         let mut embed =
             crate::core::game::hub::cog::detail_embed(GAME_ORDER[(0) as usize].to_string());
         {
-            let __v = __xlate_py_attr(
-                match &(embed.footer) {
-                    Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
-                    None => __XlatePyVal::Null,
-                },
-                "text",
+            let __v = __xlate_py_from_json(
+                &((embed.footer)
+                    .as_ref()
+                    .and_then(|__v| __v.get("text"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -6658,12 +6658,12 @@ impl GameFooterTest {
             (),
         ));
         {
-            let __v = __xlate_py_attr(
-                match &(embed.footer) {
-                    Some(__pyv_24) => __xlate_py_from_json((__pyv_24)),
-                    None => __XlatePyVal::Null,
-                },
-                "text",
+            let __v = __xlate_py_from_json(
+                &((embed.footer)
+                    .as_ref()
+                    .and_then(|__v| __v.get("text"))
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Null)),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -6676,7 +6676,7 @@ impl GameFooterTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(embed.title) {
-                    Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
+                    Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 "endswith",

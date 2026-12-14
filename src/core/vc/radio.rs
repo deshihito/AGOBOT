@@ -2537,7 +2537,18 @@ impl RadioCog {
     pub fn session_has_radio(&self, guild_id: i64) -> bool {
         let mut session = self.manager.get(guild_id);
         session.is_some()
-            && (session.feature == FEATURE || session.shared_leases.contains(&FEATURE))
+            && ((session)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .feature
+                .clone()
+                .as_str()
+                == FEATURE
+                || (session)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .shared_leases
+                    .contains_key(FEATURE))
     }
     // UNIMPLEMENTED: function `start_radio` has unannotated parameter(s): guild, channel, user, text_channel (core/vc/radio.py:143:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): vc (core/vc/radio.py:168:4)
@@ -2582,8 +2593,22 @@ impl RadioCog {
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
             state.desired = false;
-            if state.restart_task.is_some() && !(state.restart_task.done()) {
-                state.restart_task.cancel();
+            if (state)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .restart_task
+                .is_some()
+                && !((state)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .restart_task
+                    .done())
+            {
+                (state)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .restart_task
+                    .cancel();
             }
         }
         let mut released =
@@ -2671,8 +2696,22 @@ impl RadioCog {
         }
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
-            if state.restart_task.is_some() && !(state.restart_task.done()) {
-                state.restart_task.cancel();
+            if (state)
+                .as_ref()
+                .expect("NoneType has no attribute")
+                .restart_task
+                .is_some()
+                && !((state)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .restart_task
+                    .done())
+            {
+                (state)
+                    .as_ref()
+                    .expect("NoneType has no attribute")
+                    .restart_task
+                    .cancel();
             }
             if !(__truthy(
                 &((radio_settings(guild_id))
