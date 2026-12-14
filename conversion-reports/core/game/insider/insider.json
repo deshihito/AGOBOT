@@ -1,0 +1,96 @@
+{
+  "source": "core/game/insider/insider.py",
+  "from": "python",
+  "to": "rust",
+  "total": 323,
+  "full": 310,
+  "partial": 13,
+  "unsupported": [],
+  "partial_notes": [
+    {
+      "src": "core/game/insider/insider.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/insider/insider.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/insider/insider.py:35:11",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+    },
+    {
+      "src": "core/game/insider/insider.py:38:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "core/game/insider/insider.py:44:21",
+      "node": "Call",
+      "rule": "py-stdlib-random",
+      "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+    },
+    {
+      "src": "core/game/insider/insider.py:51:37",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/game/insider/insider.py:56:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/insider/insider.py:94:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/game/insider/insider.py:95:23",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/game/insider/insider.py:95:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/insider/insider.py:101:18",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/game/insider/insider.py:102:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/insider/insider.py:102:37",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+    "unicode-normalization = \"0.1\""
+  ]
+}

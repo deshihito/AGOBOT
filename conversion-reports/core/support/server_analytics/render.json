@@ -1,0 +1,630 @@
+{
+  "source": "core/support/server_analytics/render.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1124,
+  "full": 1017,
+  "partial": 41,
+  "unsupported": [
+    {
+      "src": "core/support/server_analytics/render.py:23:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fit_text, fmt_int"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:35:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:55:12",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (_emoji_font_cache) escape into enclosing scope"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:71:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:75:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:79:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:82:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:85:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.thumbnail is unsupported (resampling filter is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:123:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:125:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:126:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fit_text` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:128:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:131:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:132:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:138:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:165:40",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:170:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:181:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:193:22",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:194:40",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:196:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:199:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:200:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:204:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:206:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:207:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:212:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:213:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:223:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:234:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:235:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:237:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:239:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:243:30",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:244:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:245:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:247:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:256:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:257:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:261:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:264:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:265:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:266:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:275:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:279:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fit_text` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:280:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:281:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_text_w` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:282:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:287:4",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.user_names` has unresolved symbol(s): fallback_name"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:290:40",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fallback_name` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:291:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:305:30",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:321:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:333:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_heat_color` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:360:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:364:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:366:19",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:370:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:377:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:382:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:383:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:384:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_text_w` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:386:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:390:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:392:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/support/server_analytics/render.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:19:0",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:21:0",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:38:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ACCENT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:43:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:46:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_emoji_font` inferred as `Option<bool>`"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:111:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_period_text` inferred from same-module call sites/defaults: start: __XlateDate, end: __XlateDate"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:147:42",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:148:8",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:148:29",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:148:51",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:149:8",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:150:8",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:150:21",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:151:8",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:151:21",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:152:8",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:152:21",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:174:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:185:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:201:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:221:13",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:227:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:236:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:269:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:286:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_named_rows` inferred from same-module call sites/defaults: pairs: Vec<(i64, i64)>"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:286:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_named_rows` inferred as `Vec<(String, String)>`"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:289:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:305:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:328:25",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:328:31",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:357:28",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:385:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:396:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "source": "core/leaderboard_image.py",
+  "from": "python",
+  "to": "rust",
+  "total": 364,
+  "full": 325,
+  "partial": 8,
+  "unsupported": [
+    {
+      "src": "core/leaderboard_image.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
+    },
+    {
+      "src": "core/leaderboard_image.py:58:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fmt_int` has unannotated parameter(s): value"
+    },
+    {
+      "src": "core/leaderboard_image.py:72:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_font` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/leaderboard_image.py:81:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_text_w` has unannotated parameter(s): font"
+    },
+    {
+      "src": "core/leaderboard_image.py:90:11",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:91:13",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.new is unsupported (size shape not proven)"
+    },
+    {
+      "src": "core/leaderboard_image.py:93:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:95:11",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.getextrema is unsupported (no proven rule)"
+    },
+    {
+      "src": "core/leaderboard_image.py:111:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fit_text` has unannotated parameter(s): font"
+    },
+    {
+      "src": "core/leaderboard_image.py:139:11",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:140:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:151:18",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:151:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/leaderboard_image.py:152:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `thumbnail` has no rule"
+    },
+    {
+      "src": "core/leaderboard_image.py:155:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `resize` has no rule"
+    },
+    {
+      "src": "core/leaderboard_image.py:158:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:166:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:168:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/leaderboard_image.py:172:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `draw_bar` has unannotated parameter(s): color"
+    },
+    {
+      "src": "core/leaderboard_image.py:181:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_darken` has unannotated parameter(s): color"
+    },
+    {
+      "src": "core/leaderboard_image.py:185:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_tint` has unannotated parameter(s): color"
+    },
+    {
+      "src": "core/leaderboard_image.py:190:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_card_rect` has unannotated parameter(s): box, fill, border"
+    },
+    {
+      "src": "core/leaderboard_image.py:204:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:207:11",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:208:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/leaderboard_image.py:216:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_version_of` has unannotated parameter(s): sections, avatars"
+    },
+    {
+      "src": "core/leaderboard_image.py:230:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `render_leaderboard_png` has unannotated parameter(s): sections, accent, highlight_user_id, avatars"
+    },
+    {
+      "src": "core/leaderboard_image.py:250:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_draw_leaderboard` has unannotated parameter(s): sections, accent, highlight_user_id, avatars"
+    },
+    {
+      "src": "core/leaderboard_image.py:305:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_draw_podium` has unannotated parameter(s): top_rows, avatars, highlight_user_id, accent"
+    },
+    {
+      "src": "core/leaderboard_image.py:347:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_draw_row` has unannotated parameter(s): row, rank, avatars, highlight_user_id, accent"
+    },
+    {
+      "src": "core/leaderboard_image.py:383:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fetch_avatar_bytes` has unannotated parameter(s): bot, user_ids"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/leaderboard_image.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/leaderboard_image.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/leaderboard_image.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/leaderboard_image.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/leaderboard_image.py:22:0",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/leaderboard_image.py:68:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_BOARD_FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/leaderboard_image.py:98:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `board_safe_name` inferred from same-module call sites/defaults: name: Option<String>"
+    },
+    {
+      "src": "core/leaderboard_image.py:105:13",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+    "unicode-normalization = \"0.1\""
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "source": "tests/test_public_share.py",
+  "from": "python",
+  "to": "rust",
+  "total": 310,
+  "full": 268,
+  "partial": 23,
+  "unsupported": [
+    {
+      "src": "tests/test_public_share.py:14:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.public_share` has unresolved symbol(s): PublicShareView"
+    },
+    {
+      "src": "tests/test_public_share.py:21:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `send_message` has unannotated parameter(s): content"
+    },
+    {
+      "src": "tests/test_public_share.py:25:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `channel_send` has unannotated parameter(s): content"
+    },
+    {
+      "src": "tests/test_public_share.py:31:44",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_public_share.py:35:25",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_public_share.py:56:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_public_share.py:58:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_public_share.py:64:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_public_share.py:71:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
+    },
+    {
+      "src": "tests/test_public_share.py:79:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `followup_send` has unannotated parameter(s): content"
+    },
+    {
+      "src": "tests/test_public_share.py:83:36",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_public_share.py:85:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_public_share.py:86:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_public_share.py:90:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_public_share.py:95:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.exp.exp_ui` has unresolved symbol(s): ExpStatusView"
+    },
+    {
+      "src": "tests/test_public_share.py:111:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_public_share.py:119:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.exp.exp_ui` has unresolved symbol(s): ExpRankingView"
+    },
+    {
+      "src": "tests/test_public_share.py:125:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_public_share.py:126:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_public_share.py:8:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_public_share.py:12:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_public_share.py:17:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `fake_interaction` inferred from same-module call sites/defaults: user_id: i64, with_channel: bool"
+    },
+    {
+      "src": "tests/test_public_share.py:17:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `fake_interaction` inferred as `(__XlateNamespace, Value, Vec<String>)`"
+    },
+    {
+      "src": "tests/test_public_share.py:28:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:30:13",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:31:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:33:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:39:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:74:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:75:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:75:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_public_share.py:84:17",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_public_share.py:94:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_view` inferred as `ExpStatusView`"
+    },
+    {
+      "src": "tests/test_public_share.py:109:17",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_public_share.py:123:17",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

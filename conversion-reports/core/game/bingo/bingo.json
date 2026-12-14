@@ -1,0 +1,78 @@
+{
+  "source": "core/game/bingo/bingo.py",
+  "from": "python",
+  "to": "rust",
+  "total": 210,
+  "full": 200,
+  "partial": 8,
+  "unsupported": [
+    {
+      "src": "core/game/bingo/bingo.py:22:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `generate` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:65:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `cards` has no usable type annotation (from the __init__ parameter)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/bingo/bingo.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:14:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:18:22",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:40:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_lines` inferred as `Vec<String>`"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:43:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:45:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:46:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:47:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

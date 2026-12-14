@@ -1,0 +1,56 @@
+{
+  "source": "tests/test_ai_input.py",
+  "from": "python",
+  "to": "rust",
+  "total": 176,
+  "full": 170,
+  "partial": 5,
+  "unsupported": [
+    {
+      "src": "tests/test_ai_input.py:42:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `writestr` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_ai_input.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_input.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `zipfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_input.py:9:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_ai_input.py:16:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `read` inferred as `Option<Value>`"
+    },
+    {
+      "src": "tests/test_ai_input.py:41:8",
+      "node": "With",
+      "rule": "py-with-zipfile",
+      "reason": "zipfile.ZipFile lowered to zip::ZipArchive"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+    "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
+  ]
+}

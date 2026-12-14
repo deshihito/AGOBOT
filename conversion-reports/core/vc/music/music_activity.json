@@ -1,0 +1,150 @@
+{
+  "source": "core/vc/music/music_activity.py",
+  "from": "python",
+  "to": "rust",
+  "total": 332,
+  "full": 308,
+  "partial": 12,
+  "unsupported": [
+    {
+      "src": "core/vc/music/music_activity.py:7:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `urllib.parse` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:16:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (host, parsed) escape into enclosing scope"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:26:20",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:26:20",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `split` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:27:34",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `endswith` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:28:19",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `parse_qs` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:28:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:32:38",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `split` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:32:38",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `split` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:35:43",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `endswith` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:36:34",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `split` has no rule"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:36:34",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `split` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/vc/music/music_activity.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:9:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_VIDEO_ID` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:9:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:32:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:33:47",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:36:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:61:11",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "tuple/list distinction is lost in the Value model"
+    },
+    {
+      "src": "core/vc/music/music_activity.py:87:4",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

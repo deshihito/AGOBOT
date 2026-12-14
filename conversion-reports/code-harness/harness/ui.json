@@ -1,0 +1,119 @@
+{
+  "source": "code-harness/harness/ui.py",
+  "from": "python",
+  "to": "rust",
+  "total": 131,
+  "full": 110,
+  "partial": 12,
+  "unsupported": [
+    {
+      "src": "code-harness/harness/ui.py:12:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `http.server` has no Rust mapping"
+    },
+    {
+      "src": "code-harness/harness/ui.py:15:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `agent` has unresolved symbol(s): AgentRunner"
+    },
+    {
+      "src": "code-harness/harness/ui.py:25:13",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "code-harness/harness/ui.py:44:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "code-harness/harness/ui.py:44:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `threading.Thread` has no rule"
+    },
+    {
+      "src": "code-harness/harness/ui.py:44:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `start` has no rule"
+    },
+    {
+      "src": "code-harness/harness/ui.py:51:4",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from BaseHTTPRequestHandler is not supported in v1"
+    },
+    {
+      "src": "code-harness/harness/ui.py:136:13",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `ThreadingHTTPServer` (no rule; not defined in this module)"
+    },
+    {
+      "src": "code-harness/harness/ui.py:140:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `serve_forever` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "code-harness/harness/ui.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/ui.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/ui.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/ui.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/ui.py:19:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "code-harness/harness/ui.py:20:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_RUNS_LOCK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "code-harness/harness/ui.py:25:13",
+      "node": "Call",
+      "rule": "py-stdlib-uuid",
+      "reason": "UUID modelled as its canonical string form"
+    },
+    {
+      "src": "code-harness/harness/ui.py:38:30",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to serde_json::Value object"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

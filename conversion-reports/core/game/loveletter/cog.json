@@ -1,0 +1,227 @@
+{
+  "source": "core/game/loveletter/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 557,
+  "full": 513,
+  "partial": 29,
+  "unsupported": [
+    {
+      "src": "core/game/loveletter/cog.py:18:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:19:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:49:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:105:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from GamePanelView is not supported in v1"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:178:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:219:30",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:219:30",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `send` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:224:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `safe_delete` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:225:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:225:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `send` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:230:22",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:235:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:235:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `send` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:252:8",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (guess, rank, target) escape into enclosing scope"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:305:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `send` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/loveletter/cog.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:37:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:213:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run_match` inferred from same-module call sites/defaults: session: Value"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:239:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run_turn` inferred from same-module call sites/defaults: session: Value"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:245:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:261:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_auto_play` inferred as `(Value, Option<Value>, Option<i64>)`"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:263:15",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:266:30",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:269:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_announce` inferred from same-module call sites/defaults: session: Value, event: Value"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:288:16",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:292:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:294:20",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/game/loveletter/cog.py:303:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

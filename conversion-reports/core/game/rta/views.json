@@ -1,0 +1,126 @@
+{
+  "source": "core/game/rta/views.py",
+  "from": "python",
+  "to": "rust",
+  "total": 24,
+  "full": 6,
+  "partial": 13,
+  "unsupported": [
+    {
+      "src": "core/game/rta/views.py:16:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
+    },
+    {
+      "src": "core/game/rta/views.py:19:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _white_embed"
+    },
+    {
+      "src": "core/game/rta/views.py:20:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+    },
+    {
+      "src": "core/game/rta/views.py:25:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
+    },
+    {
+      "src": "core/game/rta/views.py:69:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/rta/views.py:1:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `collections` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/views.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/views.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/views.py:15:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/views.py:18:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/game/rta/views.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

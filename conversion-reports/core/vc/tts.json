@@ -1,0 +1,517 @@
+{
+  "source": "core/vc/tts.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1076,
+  "full": 978,
+  "partial": 55,
+  "unsupported": [
+    {
+      "src": "core/vc/tts.py:7:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `shlex` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/tts.py:13:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `aiohttp` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/tts.py:14:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/tts.py:23:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+    },
+    {
+      "src": "core/vc/tts.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source"
+    },
+    {
+      "src": "core/vc/tts.py:25:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+    },
+    {
+      "src": "core/vc/tts.py:150:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `clean_message_text` has unannotated parameter(s): message"
+    },
+    {
+      "src": "core/vc/tts.py:165:30",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `get_manager` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/vc/tts.py:176:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `cancel` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:178:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `close` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:209:38",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `asdict` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/vc/tts.py:217:45",
+      "node": "Call",
+      "rule": "py-call-default",
+      "reason": "default argument requires non-literal expression or unsupported parameter signature"
+    },
+    {
+      "src": "core/vc/tts.py:234:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/vc/tts.py:267:28",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/vc/tts.py:267:28",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `aiohttp.ClientSession` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:275:12",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/vc/tts.py:277:23",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:278:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/vc/tts.py:291:8",
+      "node": "For",
+      "rule": "py-for-else",
+      "reason": "`for ... else` is unsupported"
+    },
+    {
+      "src": "core/vc/tts.py:303:8",
+      "node": "For",
+      "rule": "py-for-else",
+      "reason": "`for ... else` is unsupported"
+    },
+    {
+      "src": "core/vc/tts.py:316:12",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/vc/tts.py:320:18",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/vc/tts.py:325:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "core/vc/tts.py:335:8",
+      "node": "Try",
+      "rule": "py-try-unmodeled-exc",
+      "reason": "except handler for unmodeled exception `sarashina_ai.SarashinaHTTPError` is unsupported (inheritance hierarchy cannot be verified statically)"
+    },
+    {
+      "src": "core/vc/tts.py:342:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "core/vc/tts.py:361:39",
+      "node": "Starred",
+      "rule": "py-starred",
+      "reason": "starred unpacking expression is unsupported"
+    },
+    {
+      "src": "core/vc/tts.py:361:24",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/vc/tts.py:362:40",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/vc/tts.py:365:19",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/vc/tts.py:377:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_play_file` has unannotated parameter(s): vc"
+    },
+    {
+      "src": "core/vc/tts.py:399:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `enqueue` has unannotated parameter(s): guild"
+    },
+    {
+      "src": "core/vc/tts.py:410:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_worker` has unannotated parameter(s): guild"
+    },
+    {
+      "src": "core/vc/tts.py:440:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `on_message` has unannotated parameter(s): message"
+    },
+    {
+      "src": "core/vc/tts.py:464:69",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `is_connected` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:482:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_cleanup_tts` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/tts.py:498:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_start_impl` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/tts.py:520:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `empty` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:521:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_nowait` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:523:38",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `done` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:524:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `cancel` has no rule"
+    },
+    {
+      "src": "core/vc/tts.py:537:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_say_impl` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/tts.py:567:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
+    },
+    {
+      "src": "core/vc/tts.py:609:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/vc/tts.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/tts.py:15:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/tts.py:16:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/tts.py:27:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/vc/tts.py:29:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/tts.py:35:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TTS_API_KEY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/tts.py:50:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TTS_PITCH_RANGE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/tts.py:59:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TTS_SETTINGS_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/tts.py:68:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TTS_ENGINES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/tts.py:71:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TTS_SARASHINA_DEFAULT_VOICE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/tts.py:94:14",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/vc/tts.py:130:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/tts.py:175:25",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/vc/tts.py:175:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/tts.py:182:29",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "core/vc/tts.py:183:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/tts.py:202:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/vc/tts.py:206:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "mkdir mode/permissions are not modelled"
+    },
+    {
+      "src": "core/vc/tts.py:209:66",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/vc/tts.py:209:27",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to serde_json::Value object"
+    },
+    {
+      "src": "core/vc/tts.py:208:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "core/vc/tts.py:214:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/vc/tts.py:281:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/vc/tts.py:353:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/tts.py:356:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/tts.py:362:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/vc/tts.py:364:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/tts.py:375:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/vc/tts.py:478:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/vc/tts.py:552:11",
+      "node": "Call",
+      "rule": "py-str-method",
+      "reason": "unicode character classes may differ in rare codepoints"
+    },
+    {
+      "src": "core/vc/tts.py:557:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

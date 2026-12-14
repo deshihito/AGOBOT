@@ -1,0 +1,390 @@
+{
+  "source": "core/game/daifugo/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 674,
+  "full": 609,
+  "partial": 32,
+  "unsupported": [
+    {
+      "src": "core/game/daifugo/cog.py:23:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card_hand"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:80:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `label` has unannotated parameter(s): play"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:138:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `is_bot` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:141:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `name` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:148:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `next_active` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:157:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `start` has unannotated parameter `rng`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:170:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `legal` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:173:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `can_play` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:184:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `play` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:214:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `pass_turn` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:250:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `_advance` has unannotated parameter `uid`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:285:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `cards_specs` has unannotated parameter(s): cards"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:294:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:298:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `hand_file` has unannotated parameter(s): cards, filename"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:306:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Select is not supported in v1"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:316:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:323:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from GamePanelView is not supported in v1"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:360:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `start_recruit` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:400:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `run_game` has unannotated parameter(s): channel, rng"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:414:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_play_loop` has unannotated parameter(s): channel, rng"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:418:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `play_turn` has unannotated parameter(s): channel, rng"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:443:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_send_log` has unannotated parameter(s): channel"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:449:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `apply` has unannotated parameter(s): channel, uid, play"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:472:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_check_turn` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:479:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `open_hand` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:495:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `on_play` has unannotated parameter(s): interaction, play"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:504:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `on_pass` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:513:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `show_hand` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:525:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `finish` has unannotated parameter(s): channel"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:570:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:586:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:623:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_run_restored_session` has unannotated parameter(s): channel"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/daifugo/cog.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:21:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:25:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:28:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:39:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `BOT_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:47:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:84:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `legal_plays` inferred from same-module call sites/defaults: table: Option<Value>"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:87:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:88:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:90:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:92:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:93:25",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:93:31",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a dynamic Value (array/string only)"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:96:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:98:22",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:115:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:125:27",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:146:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:238:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:280:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `card_spec_of` inferred as `(String, String)`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:289:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `table_image` inferred as `Option<Vec<u8>>`"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:550:23",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:554:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:565:33",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:576:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/daifugo/cog.py:580:16",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

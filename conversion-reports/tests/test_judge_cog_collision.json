@@ -1,0 +1,277 @@
+{
+  "source": "tests/test_judge_cog_collision.py",
+  "from": "python",
+  "to": "rust",
+  "total": 213,
+  "full": 166,
+  "partial": 23,
+  "unsupported": [
+    {
+      "src": "tests/test_judge_cog_collision.py:13:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `importlib` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:14:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `importlib.util` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:17:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "import `types` has runtime use (types) and is not erased"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:39:7",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find_spec` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:41:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "`types.ModuleType()` has no Rust equivalent"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:43:4",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:51:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `os.chdir` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:56:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `os.chdir` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:59:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `pop` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:60:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `pop` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:73:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `importlib.import_module` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:74:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `setup` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:77:18",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .close() is unsupported"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:84:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:85:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:97:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assertIsInstance` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:98:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assertIsInstance` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:100:54",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_listeners` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:100:54",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_listeners` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:101:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assertIn` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:103:22",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .close() is unsupported"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:115:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assertIsInstance` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:116:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assertIsInstance` has no rule"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:120:22",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .close() is unsupported"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_judge_cog_collision.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:33:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:34:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:37:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_install_needle_stub` inferred as `bool`"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:62:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_load_both` inferred from same-module call sites/defaults: order: Vec<String>"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:62:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_load_both` inferred as `__XlateBot`"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:70:14",
+      "node": "Call",
+      "rule": "py-discord-cog",
+      "reason": "discord.Intents not modelled (transport); registration container only"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:72:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:95:24",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "get_cog returns registration metadata, not the typed cog instance"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:96:26",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "get_cog returns registration metadata, not the typed cog instance"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:100:33",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:115:38",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "get_cog returns registration metadata, not the typed cog instance"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:117:20",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "get_cog returns registration metadata, not the typed cog instance"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:21:15",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:22:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:25:0",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_judge_cog_collision.py:31:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

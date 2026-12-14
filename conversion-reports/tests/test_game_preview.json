@@ -1,0 +1,295 @@
+{
+  "source": "tests/test_game_preview.py",
+  "from": "python",
+  "to": "rust",
+  "total": 662,
+  "full": 611,
+  "partial": 32,
+  "unsupported": [
+    {
+      "src": "tests/test_game_preview.py:15:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, real_sleep"
+    },
+    {
+      "src": "tests/test_game_preview.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
+    },
+    {
+      "src": "tests/test_game_preview.py:30:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `panel_text` has unannotated parameter(s): view"
+    },
+    {
+      "src": "tests/test_game_preview.py:70:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_game_preview.py:73:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_game_preview.py:106:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_game_preview.py:146:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame"
+    },
+    {
+      "src": "tests/test_game_preview.py:174:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tests/test_game_preview.py:206:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `send` has unannotated parameter `content`"
+    },
+    {
+      "src": "tests/test_game_preview.py:214:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "tests/test_game_preview.py:223:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get_cog` has unannotated parameter `name`"
+    },
+    {
+      "src": "tests/test_game_preview.py:241:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_game_preview.py:245:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_game_preview.py:246:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_game_preview.py:247:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_game_preview.py:253:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_game_preview.py:255:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_game_preview.py:260:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_game_preview.py:261:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_game_preview.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_game_preview.py:9:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_game_preview.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_game_preview.py:27:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `EXPECTED_PREVIEW` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_game_preview.py:27:19",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_game_preview.py:41:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:47:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:52:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:59:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:66:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:78:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_all_options` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_game_preview.py:83:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:90:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:98:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_game_preview.py:100:21",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_game_preview.py:103:49",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_game_preview.py:135:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_game_preview.py:202:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_game_preview.py:219:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_game_preview.py:228:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_setup` inferred from same-module call sites/defaults: cogs: HashMap<String, _StubCog>"
+    },
+    {
+      "src": "tests/test_game_preview.py:228:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_setup` inferred as `(GameHub, FakeInteraction)`"
+    },
+    {
+      "src": "tests/test_game_preview.py:239:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_game_preview.py:251:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_game_preview.py:258:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

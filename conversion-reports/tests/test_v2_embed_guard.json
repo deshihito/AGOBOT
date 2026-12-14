@@ -1,0 +1,187 @@
+{
+  "source": "tests/test_v2_embed_guard.py",
+  "from": "python",
+  "to": "rust",
+  "total": 164,
+  "full": 134,
+  "partial": 19,
+  "unsupported": [
+    {
+      "src": "tests/test_v2_embed_guard.py:17:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `ast` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:32:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_is_none` has unannotated parameter(s): expr"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:36:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_builds_v2_view` has unannotated parameter(s): expr"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:48:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ast.walk` has no rule"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:48:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ast.parse` has no rule"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:49:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:52:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:55:41",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:55:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:58:20",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:68:37",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `relative_to` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_v2_embed_guard.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:21:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TARGET_DIRS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:23:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `V2_VIEW_FUNCS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:23:16",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:27:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `SEND_EDIT_ATTRS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:27:18",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:46:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_violations_in_source` inferred from same-module call sites/defaults: src: String, label: String"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:46:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_violations_in_source` inferred as `Vec<String>`"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:48:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:54:17",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:66:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_violations` inferred from same-module call sites/defaults: path: PathBuf"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:66:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_violations` inferred as `Vec<String>`"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:67:33",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:74:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:75:31",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+    },
+    {
+      "src": "tests/test_v2_embed_guard.py:75:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "source": "tests/test_vc_auto_start.py",
+  "from": "python",
+  "to": "rust",
+  "total": 848,
+  "full": 764,
+  "partial": 61,
+  "unsupported": [
+    {
+      "src": "tests/test_vc_auto_start.py:41:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `set` has unannotated parameter(s): key, value"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:44:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `delete` has unannotated parameter(s): key"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:131:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `walk` has unannotated parameter(s): item"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:139:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `walk` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:150:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `send` has unannotated parameter `content`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:171:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get_channel` has unannotated parameter `channel_id`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:190:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_start_impl` has unannotated parameter(s): r, channel"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:202:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_transcribe_impl` has unannotated parameter(s): r, action, channel"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:212:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_state` has unannotated parameter(s): guild_id"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:215:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_panel_impl` has unannotated parameter(s): r"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:225:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `_global_impl` has unannotated parameter `r`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:236:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get` has unannotated parameter `guild_id`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:245:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get_cog` has unannotated parameter `name`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:272:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:323:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:353:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceSessionManager"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:357:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `hook` has unannotated parameter(s): bot, session, user, text_channel"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:380:29",
+      "node": "Starred",
+      "rule": "py-starred",
+      "reason": "starred unpacking expression is unsupported"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:380:14",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:381:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:385:29",
+      "node": "Starred",
+      "rule": "py-starred",
+      "reason": "starred unpacking expression is unsupported"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:385:14",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:386:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_vc_auto_start.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:11:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:15:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:35:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `load_local` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:38:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `load_all` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:48:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_store` inferred as `GuildSettings`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:79:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `base` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:82:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:86:54",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:91:62",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:96:64",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:100:72",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:105:89",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:115:8",
+      "node": "Assign",
+      "rule": "py-assign-chained",
+      "reason": "chained assignment targets receive clones, not aliases"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:119:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:127:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_view_text` inferred from same-module call sites/defaults: view: Value"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:127:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_view_text` inferred as `String`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:138:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:143:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:160:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `text` inferred as `String`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:164:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:175:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:220:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:232:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:240:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:362:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:364:13",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:366:8",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `is_connected` inferred as `bool`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:371:8",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `connect` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:376:38",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:16:20",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:17:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:19:0",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_vc_auto_start.py:20:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

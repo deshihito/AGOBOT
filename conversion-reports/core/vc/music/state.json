@@ -1,0 +1,391 @@
+{
+  "source": "core/vc/music/state.py",
+  "from": "python",
+  "to": "rust",
+  "total": 172,
+  "full": 110,
+  "partial": 20,
+  "unsupported": [
+    {
+      "src": "core/vc/music/state.py:2:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
+    },
+    {
+      "src": "core/vc/music/state.py:16:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `yt_dlp` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/state.py:19:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.ext` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/state.py:22:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/state.py:23:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `scipy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/state.py:24:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/state.py:27:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.opus` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/state.py:29:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+    },
+    {
+      "src": "core/vc/music/state.py:30:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
+    },
+    {
+      "src": "core/vc/music/state.py:42:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `cancel` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:43:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `values` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:45:23",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:46:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `done` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:47:20",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `cancel` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:50:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `get_state` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/music/state.py:113:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:114:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `done` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:115:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `cancel` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:116:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `empty` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:117:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_nowait` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:118:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:119:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:120:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:121:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:122:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:123:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:124:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:125:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:126:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:127:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:128:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:129:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:130:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:131:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_clear_music_snapshot` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:134:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_music_cleanup` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/music/state.py:140:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_busy_message` has unannotated parameter(s): guild"
+    },
+    {
+      "src": "core/vc/music/state.py:148:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_acquire_music` has unannotated parameter(s): guild, channel, user, text_channel"
+    },
+    {
+      "src": "core/vc/music/state.py:158:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:159:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `done` has no rule"
+    },
+    {
+      "src": "core/vc/music/state.py:161:33",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:161:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/vc/music/state.py:165:8",
+      "node": "Try",
+      "rule": "py-try-await",
+      "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/vc/music/state.py:1:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/state.py:3:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/state.py:4:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/state.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/state.py:35:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/vc/music/state.py:37:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/music/state.py:43:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/music/state.py:44:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/music/state.py:112:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

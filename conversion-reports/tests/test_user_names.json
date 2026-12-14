@@ -1,0 +1,67 @@
+{
+  "source": "tests/test_user_names.py",
+  "from": "python",
+  "to": "rust",
+  "total": 178,
+  "full": 169,
+  "partial": 4,
+  "unsupported": [
+    {
+      "src": "tests/test_user_names.py:7:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name, fallback_name, resolve_display_names"
+    },
+    {
+      "src": "tests/test_user_names.py:18:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get_user` has unannotated parameter `uid`"
+    },
+    {
+      "src": "tests/test_user_names.py:22:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `fetch_user` has unannotated parameter `uid`"
+    },
+    {
+      "src": "tests/test_user_names.py:35:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fallback_name` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_user_names.py:36:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fallback_name` (no rule; not defined in this module)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_user_names.py:4:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_user_names.py:12:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_user_names.py:40:70",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

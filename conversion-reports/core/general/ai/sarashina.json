@@ -1,0 +1,180 @@
+{
+  "source": "core/general/ai/sarashina.py",
+  "from": "python",
+  "to": "rust",
+  "total": 369,
+  "full": 335,
+  "partial": 21,
+  "unsupported": [
+    {
+      "src": "core/general/ai/sarashina.py:20:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `aiohttp` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:131:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_with_key_failover` has unannotated parameter(s): attempt"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:153:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `aiohttp.FormData` has no rule"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:154:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_field` has no rule"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:155:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_field` has no rule"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:156:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:156:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_field` has no rule"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:172:8",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:184:11",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:184:40",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:185:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:186:104",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `type` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:209:8",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/general/ai/sarashina.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `collections.abc` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:30:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `VOICES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:40:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `DEFAULT_VOICE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:60:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:60:40",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:74:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:114:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:124:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:128:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/general/ai/sarashina.py:186:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

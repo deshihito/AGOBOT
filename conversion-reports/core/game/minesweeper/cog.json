@@ -1,0 +1,95 @@
+{
+  "source": "core/game/minesweeper/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 130,
+  "full": 117,
+  "partial": 6,
+  "unsupported": [
+    {
+      "src": "core/game/minesweeper/cog.py:27:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_minesweeper"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:31:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:68:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `board_png` has unannotated parameter(s): selected"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:75:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `board_file` has unannotated parameter(s): selected"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:79:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from GamePanelView is not supported in v1"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:219:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from GamePanelView is not supported in v1"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:254:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/minesweeper/cog.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:23:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:24:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:49:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `board_states` inferred as `Vec<String>`"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

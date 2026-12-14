@@ -1,0 +1,277 @@
+{
+  "source": "core/vc/music/playlists.py",
+  "from": "python",
+  "to": "rust",
+  "total": 164,
+  "full": 121,
+  "partial": 21,
+  "unsupported": [
+    {
+      "src": "core/vc/music/playlists.py:3:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
+    },
+    {
+      "src": "core/vc/music/playlists.py:17:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `yt_dlp` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/playlists.py:20:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.ext` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/playlists.py:23:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/playlists.py:24:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `scipy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/playlists.py:25:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/playlists.py:28:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.opus` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/playlists.py:30:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+    },
+    {
+      "src": "core/vc/music/playlists.py:31:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
+    },
+    {
+      "src": "core/vc/music/playlists.py:35:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.music.ui` has unresolved symbol(s): PlaylistLibraryView"
+    },
+    {
+      "src": "core/vc/music/playlists.py:53:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `PlaylistLibraryView` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/vc/music/playlists.py:58:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_state` has no rule"
+    },
+    {
+      "src": "core/vc/music/playlists.py:60:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/music/playlists.py:63:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/music/playlists.py:93:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_state` has no rule"
+    },
+    {
+      "src": "core/vc/music/playlists.py:96:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `add` has unannotated parameter(s): track, is_current"
+    },
+    {
+      "src": "core/vc/music/playlists.py:118:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/vc/music/playlists.py:118:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `add` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/vc/music/playlists.py:118:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/vc/music/playlists.py:120:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `add` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/vc/music/playlists.py:124:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_playlist_impl` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/music/playlists.py:231:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_play_server_playlist` cannot be determined uniquely from its return statements"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/vc/music/playlists.py:1:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/playlists.py:4:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/playlists.py:5:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/playlists.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:26:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/playlists.py:37:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/vc/music/playlists.py:39:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/music/playlists.py:56:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_serialize_personal_playlist` inferred as `Vec<String>`"
+    },
+    {
+      "src": "core/vc/music/playlists.py:71:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/music/playlists.py:86:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_server_playlist_ids` inferred as `Vec<String>`"
+    },
+    {
+      "src": "core/vc/music/playlists.py:119:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

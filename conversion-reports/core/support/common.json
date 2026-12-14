@@ -1,0 +1,300 @@
+{
+  "source": "core/support/common.py",
+  "from": "python",
+  "to": "rust",
+  "total": 892,
+  "full": 845,
+  "partial": 30,
+  "unsupported": [
+    {
+      "src": "core/support/common.py:25:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord` has no Rust mapping"
+    },
+    {
+      "src": "core/support/common.py:30:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.support` has unresolved symbol(s): get_intro_webhook, role_failure_reason"
+    },
+    {
+      "src": "core/support/common.py:31:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.channel_safety` has unresolved symbol(s): channel_display_name"
+    },
+    {
+      "src": "core/support/common.py:35:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+    },
+    {
+      "src": "core/support/common.py:41:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `edit_interaction_message` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/common.py:48:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `report_callback_error` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/common.py:293:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_support_int` has unannotated parameter(s): value"
+    },
+    {
+      "src": "core/support/common.py:394:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `assignable_role_error` has unannotated parameter(s): guild, role"
+    },
+    {
+      "src": "core/support/common.py:415:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `can_manage_guild` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/common.py:424:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `can_manage_support_panel` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/common.py:430:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `can_manage_auth_panel` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/common.py:434:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `can_manage_role_panel` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/common.py:463:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `self_clip` has unannotated parameter(s): value"
+    },
+    {
+      "src": "core/support/common.py:468:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `mention_with_id` has unannotated parameter(s): user"
+    },
+    {
+      "src": "core/support/common.py:475:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_vc_log_settings` has unannotated parameter(s): store"
+    },
+    {
+      "src": "core/support/common.py:490:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `vc_log_embed` has unannotated parameter(s): member"
+    },
+    {
+      "src": "core/support/common.py:507:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_activity_log_settings` has unannotated parameter(s): store"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/support/common.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `html` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/common.py:24:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/support/common.py:26:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/support/common.py:27:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/support/common.py:38:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/common.py:75:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `SUPPORT_ACTIONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/common.py:196:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/common.py:201:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_SUPPORT_ACTION_BY_VALUE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/common.py:201:27",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/common.py:205:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/support/common.py:299:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `normalize_auth_questions` inferred from same-module call sites/defaults: value: Value"
+    },
+    {
+      "src": "core/support/common.py:304:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/common.py:317:44",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/support/common.py:336:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `get_auth_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+    },
+    {
+      "src": "core/support/common.py:344:19",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/support/common.py:367:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `get_role_panel_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+    },
+    {
+      "src": "core/support/common.py:379:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/common.py:438:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `get_sticky_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+    },
+    {
+      "src": "core/support/common.py:455:11",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/common.py:529:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `get_voice_trigger_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+    },
+    {
+      "src": "core/support/common.py:535:25",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

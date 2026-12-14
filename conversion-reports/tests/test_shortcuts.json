@@ -1,0 +1,301 @@
+{
+  "source": "tests/test_shortcuts.py",
+  "from": "python",
+  "to": "rust",
+  "total": 542,
+  "full": 472,
+  "partial": 50,
+  "unsupported": [
+    {
+      "src": "tests/test_shortcuts.py:4:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.general` has unresolved symbol(s): GeneralPanel, GeneralCog, ShortcutRootPanel, ShortcutMessageInteraction"
+    },
+    {
+      "src": "tests/test_shortcuts.py:7:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
+    },
+    {
+      "src": "tests/test_shortcuts.py:16:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get` has unannotated parameter(s): guild_id, section"
+    },
+    {
+      "src": "tests/test_shortcuts.py:19:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `update` has unannotated parameter(s): guild_id, section"
+    },
+    {
+      "src": "tests/test_shortcuts.py:45:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_shortcuts.py:56:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_shortcuts.py:60:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_shortcuts.py:74:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_shortcuts.py:88:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_shortcuts.py:92:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_shortcuts.py:101:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_shortcuts.py:110:12",
+      "node": "GeneratorExp",
+      "rule": "py-list-comprehension",
+      "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
+    },
+    {
+      "src": "tests/test_shortcuts.py:118:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_shortcuts.py:147:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_shortcuts.py:155:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_shortcuts.py:158:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_shortcuts.py:161:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_shortcuts.py:165:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_shortcuts.py:179:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_shortcuts.py:180:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_shortcuts.py:1:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_shortcuts.py:22:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `ensure_loaded` inferred as `()`"
+    },
+    {
+      "src": "tests/test_shortcuts.py:52:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:53:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:69:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:70:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:84:28",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:85:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:98:27",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:99:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:109:15",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_shortcuts.py:114:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:115:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:141:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_shortcuts.py:149:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:150:19",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:151:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:162:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:162:47",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:168:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:168:52",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:168:82",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": "tests/test_shortcuts.py:169:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:170:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:171:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_shortcuts.py:173:20",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": "tests/test_shortcuts.py:174:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

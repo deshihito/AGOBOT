@@ -1,0 +1,245 @@
+{
+  "source": "core/support/localization/localization.py",
+  "from": "python",
+  "to": "rust",
+  "total": 650,
+  "full": 592,
+  "partial": 40,
+  "unsupported": [
+    {
+      "src": "core/support/localization/localization.py:4:0",
+      "node": "Import",
+      "rule": "py-import-typing",
+      "reason": "import `typing` has runtime use (Mapping) and is not erased"
+    },
+    {
+      "src": "core/support/localization/localization.py:92:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `locale_settings` has unannotated parameter(s): store"
+    },
+    {
+      "src": "core/support/localization/localization.py:101:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `guild_locale` has unannotated parameter(s): store"
+    },
+    {
+      "src": "core/support/localization/localization.py:110:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/localization/localization.py:124:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/localization/localization.py:150:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/localization/localization.py:152:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `setattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/localization/localization.py:155:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/localization/localization.py:155:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set_footer` has no rule"
+    },
+    {
+      "src": "core/support/localization/localization.py:158:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/localization/localization.py:158:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set_author` has no rule"
+    },
+    {
+      "src": "core/support/localization/localization.py:160:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/localization/localization.py:160:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set_field_at` has no rule"
+    },
+    {
+      "src": "core/support/localization/localization.py:168:79",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `id` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/localization/localization.py:170:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `id` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/localization/localization.py:172:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/localization/localization.py:175:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `setattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/localization/localization.py:184:23",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/support/localization/localization.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/localization/localization.py:68:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_KEY_CATALOG_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/localization/localization.py:69:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/support/localization/localization.py:69:43",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/localization/localization.py:78:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_CATALOG_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/localization/localization.py:131:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:149:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:159:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:165:24",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/support/localization/localization.py:171:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:178:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:183:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:186:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:210:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:222:44",
+      "node": "Call",
+      "rule": "py-getattr",
+      "reason": "hasattr on Value modelled as object key presence"
+    },
+    {
+      "src": "core/support/localization/localization.py:25:17",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/localization/localization.py:70:0",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/localization/localization.py:72:27",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "core/support/localization/localization.py:76:33",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/localization/localization.py:80:50",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

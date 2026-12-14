@@ -1,0 +1,138 @@
+{
+  "source": "core/vc/karaoke/common.py",
+  "from": "python",
+  "to": "rust",
+  "total": 51,
+  "full": 31,
+  "partial": 11,
+  "unsupported": [
+    {
+      "src": "core/vc/karaoke/common.py:11:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:15:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.opus` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:17:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.ext` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:21:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.vosk_model` has unresolved symbol(s): ensure_model"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:22:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:46:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `functools` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:28:4",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `vosk` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:49:5",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:49:5",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_partial` (no rule; not defined in this module)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/vc/karaoke/common.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:16:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/karaoke/common.py:33:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

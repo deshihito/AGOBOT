@@ -1,0 +1,101 @@
+{
+  "source": "core/game/jinrou/helpers.py",
+  "from": "python",
+  "to": "rust",
+  "total": 25,
+  "full": 11,
+  "partial": 11,
+  "unsupported": [
+    {
+      "src": "core/game/jinrou/helpers.py:25:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_guide_role_lookup` has unannotated parameter(s): game"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:30:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_get_display_role` has unannotated parameter(s): game"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:59:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_check_and_reveal_ura_yakushoku` has unannotated parameter(s): game"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/jinrou/helpers.py:1:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `collections` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:7:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:11:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:12:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:19:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/game/jinrou/helpers.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

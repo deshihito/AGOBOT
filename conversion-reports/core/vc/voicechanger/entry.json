@@ -1,0 +1,125 @@
+{
+  "source": "core/vc/voicechanger/entry.py",
+  "from": "python",
+  "to": "rust",
+  "total": 29,
+  "full": 11,
+  "partial": 6,
+  "unsupported": [
+    {
+      "src": "core/vc/voicechanger/entry.py:5:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:7:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.opus` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:9:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.ext` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:13:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:16:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, get_manager, _partial, we"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:17:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.restore` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, get_manager, _partial"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:18:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.session` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, get_manager, _partial"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:19:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, get_manager, _partial"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:20:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, get_manager, _partial, VoiceChangerSink"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:21:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.source` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, get_manager, _partial, WaitAndConnectAudioSource"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:26:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from SessionMixin, RestoreMixin, commands.Cog is not supported in v1"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:34:10",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .add_cog() is unsupported"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/vc/voicechanger/entry.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:6:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:8:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/voicechanger/entry.py:23:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

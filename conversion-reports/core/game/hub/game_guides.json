@@ -1,0 +1,101 @@
+{
+  "source": "core/game/hub/game_guides.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1342,
+  "full": 1298,
+  "partial": 38,
+  "unsupported": [
+    {
+      "src": "core/game/hub/game_guides.py:1814:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1814:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `splitlines` has no rule"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1815:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `startswith` has no rule"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1818:29",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1818:29",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1839:28",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/hub/game_guides.py:23:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1790:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `PREVIEW_GAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1790:16",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1790:26",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1812:11",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1814:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1824:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/hub/game_guides.py:1836:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

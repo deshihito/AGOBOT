@@ -1,0 +1,192 @@
+{
+  "source": "core/general/commentgacha/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 417,
+  "full": 355,
+  "partial": 52,
+  "unsupported": [
+    {
+      "src": "core/general/commentgacha/cog.py:34:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord` has no Rust mapping"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:88:4",
+      "node": "AsyncFor",
+      "rule": null,
+      "reason": "statement AsyncFor is not supported in v1"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:124:8",
+      "node": "AsyncFor",
+      "rule": null,
+      "reason": "statement AsyncFor is not supported in v1"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:160:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:163:33",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:166:29",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:169:34",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:187:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:206:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from commands.Cog is not supported in v1"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:335:22",
+      "node": "Call",
+      "rule": "py-call-default",
+      "reason": "default argument requires non-literal expression or unsupported parameter signature"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/general/commentgacha/cog.py:27:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:28:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:29:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:30:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:31:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:35:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:41:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:48:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `COOLDOWN_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:140:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_USER_MENTION_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:140:19",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:141:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_ROLE_MENTION_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:141:19",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:142:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_TRAILING_CHANNEL_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:142:23",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:156:12",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:157:12",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:188:11",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a dynamic Value (array/string only)"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:189:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/commentgacha/cog.py:200:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

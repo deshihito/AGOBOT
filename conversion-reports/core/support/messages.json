@@ -1,0 +1,22 @@
+{
+  "source": "core/support/messages.py",
+  "from": "python",
+  "to": "rust",
+  "total": 124,
+  "full": 123,
+  "partial": 1,
+  "unsupported": [],
+  "partial_notes": [
+    {
+      "src": "core/support/messages.py:18:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `VOICE_NOT_JOINED` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

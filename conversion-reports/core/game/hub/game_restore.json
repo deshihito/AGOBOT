@@ -1,0 +1,161 @@
+{
+  "source": "core/game/hub/game_restore.py",
+  "from": "python",
+  "to": "rust",
+  "total": 211,
+  "full": 180,
+  "partial": 28,
+  "unsupported": [
+    {
+      "src": "core/game/hub/game_restore.py:88:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from DirtyFlushMixin is not supported in v1"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:283:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `member_ref` has unannotated parameter(s): member"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:291:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `resolve_member` has unannotated parameter(s): user_id"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/hub/game_restore.py:50:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `copy` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:51:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:52:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:53:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:54:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:55:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:56:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:57:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:63:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:81:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:85:11",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to serde_json::Value object"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:197:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:198:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_store_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:209:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `reset_store` inferred from same-module call sites/defaults: path: Option<PathBuf>"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:237:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:250:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:260:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:262:15",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:263:41",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:264:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/hub/game_restore.py:279:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}
