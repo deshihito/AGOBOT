@@ -1,13 +1,17 @@
 {
- "source": "code-harness/harness/web/__init__.py",
- "from": "python",
- "to": "rust",
- "total": 1,
- "full": 1,
- "partial": 0,
- "unsupported": [],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": []
+ "rel_path": "code-harness/harness/web/__init__.py",
+ "dotted": "code-harness.harness.web",
+ "coverage": {
+  "source": "code-harness/harness/web/__init__.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1,
+  "full": 1,
+  "partial": 0,
+  "unsupported": [],
+  "partial_notes": [],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": []
+ }
 }

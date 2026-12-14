@@ -1,132 +1,136 @@
 {
- "source": "core/game/bingo/cog.py",
- "from": "python",
- "to": "rust",
- "total": 106,
- "full": 87,
- "partial": 8,
- "unsupported": [
-  {
-   "src": "core/game/bingo/cog.py:24:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession"
-  },
-  {
-   "src": "core/game/bingo/cog.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached"
-  },
-  {
-   "src": "core/game/bingo/cog.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, original_response_or_none, safe_delete, board_image_panel"
-  },
-  {
-   "src": "core/game/bingo/cog.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `card_png` has unannotated parameter(s): card"
-  },
-  {
-   "src": "core/game/bingo/cog.py:51:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/bingo/cog.py:73:8",
-   "node": "Assign",
-   "rule": "py-discord-ui",
-   "reason": "assignment to discord UI .callback attribute is unsupported"
-  },
-  {
-   "src": "core/game/bingo/cog.py:76:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_check` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/game/bingo/cog.py:104:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/game/bingo/cog.py:119:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_run` has unannotated parameter(s): channel, lobby_msg"
-  },
-  {
-   "src": "core/game/bingo/cog.py:148:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_once` has unannotated parameter(s): channel"
-  },
-  {
-   "src": "core/game/bingo/cog.py:177:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_loop` has unannotated parameter(s): channel"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/bingo/cog.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/bingo/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/bingo/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/bingo/cog.py:19:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/bingo/cog.py:20:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/bingo/cog.py:28:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/bingo/cog.py:50:26",
-   "node": "Call",
-   "rule": "py-builtin-tuple",
-   "reason": "tuple() lowered to Vec"
-  },
-  {
-   "src": "core/game/bingo/cog.py:102:24",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/game/bingo/cog.py",
+ "dotted": "core.game.bingo.cog",
+ "coverage": {
+  "source": "core/game/bingo/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 106,
+  "full": 87,
+  "partial": 8,
+  "unsupported": [
+   {
+    "src": "core/game/bingo/cog.py:24:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession"
+   },
+   {
+    "src": "core/game/bingo/cog.py:25:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached"
+   },
+   {
+    "src": "core/game/bingo/cog.py:26:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, original_response_or_none, safe_delete, board_image_panel"
+   },
+   {
+    "src": "core/game/bingo/cog.py:40:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `card_png` has unannotated parameter(s): card"
+   },
+   {
+    "src": "core/game/bingo/cog.py:51:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/game/bingo/cog.py:73:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/bingo/cog.py:76:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_check` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/bingo/cog.py:104:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/bingo/cog.py:119:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_run` has unannotated parameter(s): channel, lobby_msg"
+   },
+   {
+    "src": "core/game/bingo/cog.py:148:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_draw_once` has unannotated parameter(s): channel"
+   },
+   {
+    "src": "core/game/bingo/cog.py:177:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_draw_loop` has unannotated parameter(s): channel"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/bingo/cog.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/bingo/cog.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/bingo/cog.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/bingo/cog.py:19:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/bingo/cog.py:20:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/bingo/cog.py:28:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/bingo/cog.py:50:26",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/game/bingo/cog.py:102:24",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

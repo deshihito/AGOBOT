@@ -1,319 +1,323 @@
 {
- "source": "core/support/auth/cog.py",
- "from": "python",
- "to": "rust",
- "total": 351,
- "full": 282,
- "partial": 28,
- "unsupported": [
-  {
-   "src": "core/support/auth/cog.py:32:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:32:44",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/auth/cog.py:32:72",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:32:72",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/auth/cog.py:33:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:33:42",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/auth/cog.py:33:70",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `group` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:33:70",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/auth/cog.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_intro_webhook` has unannotated parameter(s): channel"
-  },
-  {
-   "src": "core/support/auth/cog.py:49:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `role_failure_reason` has unannotated parameter(s): guild, role"
-  },
-  {
-   "src": "core/support/auth/cog.py:89:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:90:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:91:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:92:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:95:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:95:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_message` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:99:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:99:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_message` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:103:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:103:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_message` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:106:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_role` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:108:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:108:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_message` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:111:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:111:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_message` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:115:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:115:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `defer` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:119:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:119:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_roles` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:121:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:121:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:128:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:128:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:133:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_channel` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:143:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:143:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:152:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/auth/cog.py:152:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  },
-  {
-   "src": "core/support/auth/cog.py:169:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_interaction` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auth/cog.py:175:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `start_verification` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auth/cog.py:194:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `sync_category_perms` has unannotated parameter(s): role"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/auth/cog.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/auth/cog.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/auth/cog.py:4:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/auth/cog.py:6:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/auth/cog.py:7:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/auth/cog.py:11:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/auth/cog.py:88:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `on_submit` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
-  },
-  {
-   "src": "core/support/auth/cog.py:127:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/support/auth/cog.py:150:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/support/auth/cog.py",
+ "dotted": "core.support.auth.cog",
+ "coverage": {
+  "source": "core/support/auth/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 351,
+  "full": 282,
+  "partial": 28,
+  "unsupported": [
+   {
+    "src": "core/support/auth/cog.py:32:44",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `group` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:32:44",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/support/auth/cog.py:32:72",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `group` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:32:72",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/support/auth/cog.py:33:42",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `group` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:33:42",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/support/auth/cog.py:33:70",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `group` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:33:70",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/support/auth/cog.py:40:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `get_intro_webhook` has unannotated parameter(s): channel"
+   },
+   {
+    "src": "core/support/auth/cog.py:49:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `role_failure_reason` has unannotated parameter(s): guild, role"
+   },
+   {
+    "src": "core/support/auth/cog.py:89:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `strip` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:90:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `strip` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:91:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `strip` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:92:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `strip` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:95:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:95:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send_message` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:99:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:99:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send_message` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:103:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:103:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send_message` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:106:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_role` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:108:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:108:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send_message` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:111:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:111:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send_message` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:115:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:115:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `defer` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:119:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:119:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `add_roles` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:121:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:121:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:128:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:128:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:133:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_channel` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:143:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:143:22",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:152:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/auth/cog.py:152:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   },
+   {
+    "src": "core/support/auth/cog.py:169:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_interaction` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auth/cog.py:175:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `start_verification` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auth/cog.py:194:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `sync_category_perms` has unannotated parameter(s): role"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/auth/cog.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/auth/cog.py:2:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/auth/cog.py:4:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/auth/cog.py:6:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/auth/cog.py:7:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/auth/cog.py:11:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/auth/cog.py:88:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `on_submit` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+   },
+   {
+    "src": "core/support/auth/cog.py:127:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/support/auth/cog.py:150:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

@@ -1,185 +1,189 @@
 {
- "source": "core/support/guild_settings.py",
- "from": "python",
- "to": "rust",
- "total": 524,
- "full": 488,
- "partial": 27,
- "unsupported": [
-  {
-   "src": "core/support/guild_settings.py:37:24",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/guild_settings.py:64:25",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/support/guild_settings.py:65:8",
-   "node": "AsyncWith",
-   "rule": null,
-   "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/support/guild_settings.py:94:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/guild_settings.py:103:41",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/guild_settings.py:103:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `copy.deepcopy` has no rule"
-  },
-  {
-   "src": "core/support/guild_settings.py:121:12",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment with an unproven value type is unsupported"
-  },
-  {
-   "src": "core/support/guild_settings.py:122:8",
-   "node": "AsyncWith",
-   "rule": null,
-   "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/support/guild_settings.py:207:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `weather_post_due` has unannotated parameter(s): now"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/guild_settings.py:19:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/guild_settings.py:20:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `copy` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/guild_settings.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/guild_settings.py:22:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/guild_settings.py:27:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/guild_settings.py:35:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "core/support/guild_settings.py:42:54",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/guild_settings.py:47:15",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to serde_json::Value object"
-  },
-  {
-   "src": "core/support/guild_settings.py:52:16",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/support/guild_settings.py:81:15",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to serde_json::Value object"
-  },
-  {
-   "src": "core/support/guild_settings.py:105:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/support/guild_settings.py:143:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/support/guild_settings.py:181:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `WEATHER_DEFAULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/guild_settings.py:233:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `NEWS_DEFAULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/guild_settings.py:261:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/guild_settings.py:266:25",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/guild_settings.py:271:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/guild_settings.py:286:32",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/guild_settings.py:290:34",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/support/guild_settings.py",
+ "dotted": "core.support.guild_settings",
+ "coverage": {
+  "source": "core/support/guild_settings.py",
+  "from": "python",
+  "to": "rust",
+  "total": 524,
+  "full": 488,
+  "partial": 27,
+  "unsupported": [
+   {
+    "src": "core/support/guild_settings.py:37:24",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "core/support/guild_settings.py:64:25",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/support/guild_settings.py:65:8",
+    "node": "AsyncWith",
+    "rule": null,
+    "reason": "statement AsyncWith is not supported in v1"
+   },
+   {
+    "src": "core/support/guild_settings.py:94:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
+   },
+   {
+    "src": "core/support/guild_settings.py:103:41",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "core/support/guild_settings.py:103:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `copy.deepcopy` has no rule"
+   },
+   {
+    "src": "core/support/guild_settings.py:121:12",
+    "node": "Assign",
+    "rule": "py-assign-chained",
+    "reason": "chained assignment with an unproven value type is unsupported"
+   },
+   {
+    "src": "core/support/guild_settings.py:122:8",
+    "node": "AsyncWith",
+    "rule": null,
+    "reason": "statement AsyncWith is not supported in v1"
+   },
+   {
+    "src": "core/support/guild_settings.py:207:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `weather_post_due` has unannotated parameter(s): now"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/guild_settings.py:19:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/guild_settings.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `copy` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/guild_settings.py:21:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/guild_settings.py:22:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/guild_settings.py:27:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/guild_settings.py:35:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "core/support/guild_settings.py:42:54",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/guild_settings.py:47:15",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "core/support/guild_settings.py:52:16",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/support/guild_settings.py:81:15",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "core/support/guild_settings.py:105:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/guild_settings.py:143:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/support/guild_settings.py:181:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `WEATHER_DEFAULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/guild_settings.py:233:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `NEWS_DEFAULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/guild_settings.py:261:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/guild_settings.py:266:25",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/guild_settings.py:271:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/guild_settings.py:286:32",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/guild_settings.py:290:34",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

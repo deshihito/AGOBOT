@@ -1,295 +1,299 @@
 {
- "source": "tests/test_nyokki.py",
- "from": "python",
- "to": "rust",
- "total": 1532,
- "full": 1476,
- "partial": 38,
- "unsupported": [
-  {
-   "src": "tests/test_nyokki.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): parse_declaration"
-  },
-  {
-   "src": "tests/test_nyokki.py:24:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.nyokki.cog` has unresolved symbol(s): Nyokki"
-  },
-  {
-   "src": "tests/test_nyokki.py:54:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:70:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:71:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:285:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from FakeChatMessage is not supported in v1"
-  },
-  {
-   "src": "tests/test_nyokki.py:301:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `sleep` has unannotated parameter(s): delay"
-  },
-  {
-   "src": "tests/test_nyokki.py:312:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:373:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:394:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:402:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:402:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:403:22",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_nyokki.py:406:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `press` has unannotated parameter(s): label, user"
-  },
-  {
-   "src": "tests/test_nyokki.py:410:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:411:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:412:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:414:18",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_nyokki.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_nyokki.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_nyokki.py:9:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_nyokki.py:12:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_nyokki.py:27:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `types_of` inferred from same-module call sites/defaults: events: Vec<Value>"
-  },
-  {
-   "src": "tests/test_nyokki.py:27:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `types_of` inferred as `Vec<Value>`"
-  },
-  {
-   "src": "tests/test_nyokki.py:28:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_nyokki.py:31:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `make_session` inferred from same-module call sites/defaults: players: Value, cpus: HashSet<i64>, seed: i64, start: f64"
-  },
-  {
-   "src": "tests/test_nyokki.py:31:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_session` inferred as `NyokkiSession`"
-  },
-  {
-   "src": "tests/test_nyokki.py:53:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_nyokki.py:69:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_nyokki.py:218:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_silent_round` inferred from same-module call sites/defaults: s: NyokkiSession, t: f64"
-  },
-  {
-   "src": "tests/test_nyokki.py:251:49",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_nyokki.py:257:30",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_nyokki.py:262:45",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_nyokki.py:271:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_nyokki.py:298:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `now` inferred as `f64`"
-  },
-  {
-   "src": "tests/test_nyokki.py:311:23",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_nyokki.py:312:26",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_nyokki.py:321:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `say` inferred from same-module call sites/defaults: uid: i64, text: String, channel: Option<FakeChannel>"
-  },
-  {
-   "src": "tests/test_nyokki.py:321:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `say` inferred as `ReactableMessage`"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_nyokki.py:373:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_nyokki.py:377:59",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_nyokki.py:394:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_nyokki.py:402:18",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_nyokki.py",
+ "dotted": "tests.test_nyokki",
+ "coverage": {
+  "source": "tests/test_nyokki.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1532,
+  "full": 1476,
+  "partial": 38,
+  "unsupported": [
+   {
+    "src": "tests/test_nyokki.py:16:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): parse_declaration"
+   },
+   {
+    "src": "tests/test_nyokki.py:24:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.nyokki.cog` has unresolved symbol(s): Nyokki"
+   },
+   {
+    "src": "tests/test_nyokki.py:54:29",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:70:30",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:71:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:285:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from FakeChatMessage is not supported in v1"
+   },
+   {
+    "src": "tests/test_nyokki.py:301:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `sleep` has unannotated parameter(s): delay"
+   },
+   {
+    "src": "tests/test_nyokki.py:312:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:373:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:394:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:402:39",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `walk_children` has no rule"
+   },
+   {
+    "src": "tests/test_nyokki.py:402:39",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `walk_children` has no rule"
+   },
+   {
+    "src": "tests/test_nyokki.py:403:22",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nyokki.py:406:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `press` has unannotated parameter(s): label, user"
+   },
+   {
+    "src": "tests/test_nyokki.py:410:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `press` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:411:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `press` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:412:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `press` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nyokki.py:414:18",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_nyokki.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_nyokki.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_nyokki.py:9:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_nyokki.py:12:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_nyokki.py:27:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `types_of` inferred from same-module call sites/defaults: events: Vec<Value>"
+   },
+   {
+    "src": "tests/test_nyokki.py:27:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `types_of` inferred as `Vec<Value>`"
+   },
+   {
+    "src": "tests/test_nyokki.py:28:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_nyokki.py:31:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `make_session` inferred from same-module call sites/defaults: players: Value, cpus: HashSet<i64>, seed: i64, start: f64"
+   },
+   {
+    "src": "tests/test_nyokki.py:31:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `make_session` inferred as `NyokkiSession`"
+   },
+   {
+    "src": "tests/test_nyokki.py:53:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nyokki.py:69:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nyokki.py:218:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_silent_round` inferred from same-module call sites/defaults: s: NyokkiSession, t: f64"
+   },
+   {
+    "src": "tests/test_nyokki.py:251:49",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_nyokki.py:257:30",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_nyokki.py:262:45",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_nyokki.py:271:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nyokki.py:298:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `now` inferred as `f64`"
+   },
+   {
+    "src": "tests/test_nyokki.py:311:23",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_nyokki.py:312:26",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_nyokki.py:321:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `say` inferred from same-module call sites/defaults: uid: i64, text: String, channel: Option<FakeChannel>"
+   },
+   {
+    "src": "tests/test_nyokki.py:321:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `say` inferred as `ReactableMessage`"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_nyokki.py:373:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_nyokki.py:377:59",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_nyokki.py:394:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_nyokki.py:402:18",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

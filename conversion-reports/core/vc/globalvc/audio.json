@@ -1,319 +1,323 @@
 {
- "source": "core/vc/globalvc/audio.py",
- "from": "python",
- "to": "rust",
- "total": 167,
- "full": 117,
- "partial": 17,
- "unsupported": [
-  {
-   "src": "core/vc/globalvc/audio.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `array` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.opus` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:39:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from voice_recv.AudioSink is not supported in v1"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:119:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:119:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `np.frombuffer` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:119:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astype` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:121:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:121:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `np.frombuffer` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:122:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:122:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `np.clip` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:123:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astype` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:123:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:126:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `array.array` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:127:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `frombytes` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:129:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `byteswap` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:131:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `array.array` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:131:79",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `zip` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:131:83",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:133:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `byteswap` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:134:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:142:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bytearray` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:147:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.AudioSource is not supported in v1"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:214:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_log_play_end` has unannotated parameter(s): error"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:219:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_ensure_playing` has unannotated parameter(s): vc"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:249:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_request_playback` has unannotated parameter(s): vc"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:272:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_room_name_of` has unannotated parameter(s): vc"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:279:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_relay_pcm` has unannotated parameter(s): origin_vc"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:309:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.AudioSource is not supported in v1"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:24:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `numpy` has no Rust mapping"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/globalvc/audio.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:15:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:33:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:109:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_SILENCE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:120:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:125:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:137:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:139:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:245:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/vc/globalvc/audio.py",
+ "dotted": "core.vc.globalvc.audio",
+ "coverage": {
+  "source": "core/vc/globalvc/audio.py",
+  "from": "python",
+  "to": "rust",
+  "total": 167,
+  "full": 117,
+  "partial": 17,
+  "unsupported": [
+   {
+    "src": "core/vc/globalvc/audio.py:2:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `array` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:13:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:14:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.opus` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:16:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ext` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:19:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:22:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:39:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from voice_recv.AudioSink is not supported in v1"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:119:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:119:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `np.frombuffer` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:119:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `astype` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:121:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:121:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `np.frombuffer` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:122:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:122:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `np.clip` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:123:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `astype` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:123:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `tobytes` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:126:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `array.array` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:127:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `frombytes` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:129:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `byteswap` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:131:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `array.array` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:131:79",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `zip` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:131:83",
+    "node": "Starred",
+    "rule": "py-starred",
+    "reason": "starred unpacking expression is unsupported"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:133:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `byteswap` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:134:11",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `tobytes` has no rule"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:142:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `bytearray` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:147:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.AudioSource is not supported in v1"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:214:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_log_play_end` has unannotated parameter(s): error"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:219:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_ensure_playing` has unannotated parameter(s): vc"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:249:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_request_playback` has unannotated parameter(s): vc"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:272:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_room_name_of` has unannotated parameter(s): vc"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:279:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_relay_pcm` has unannotated parameter(s): origin_vc"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:309:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.AudioSource is not supported in v1"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:24:4",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `numpy` has no Rust mapping"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/vc/globalvc/audio.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:15:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:28:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:33:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:109:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_SILENCE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:120:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:125:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:137:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:139:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+   },
+   {
+    "src": "core/vc/globalvc/audio.py:245:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

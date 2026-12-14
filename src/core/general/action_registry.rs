@@ -26,16 +26,13 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -165,7 +162,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -186,7 +186,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -214,7 +217,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -225,7 +231,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -233,14 +243,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -255,14 +271,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -274,7 +295,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -313,8 +335,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -324,16 +352,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -344,10 +369,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -363,7 +394,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -385,7 +420,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -436,8 +473,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -445,7 +488,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -484,7 +529,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -496,7 +543,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -533,7 +583,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -580,31 +633,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -614,7 +648,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -647,24 +684,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -788,7 +839,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -868,10 +920,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -880,29 +929,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -912,10 +949,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -925,9 +959,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -942,18 +975,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -969,18 +994,10 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1013,18 +1030,11 @@ fn __xlate_parse_int(s: &str) -> i64 {
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise(
-            "ValueError",
-            format!("could not convert string to float: '{}'", s),
-        ),
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
     }
 }
 fn __xlate_repr_str(__s: &str) -> String {
-    let __quote = if __s.contains('\'') && !__s.contains('"') {
-        '"'
-    } else {
-        '\''
-    };
+    let __quote = if __s.contains('\'') && !__s.contains('"') { '"' } else { '\'' };
     let mut __out = String::new();
     __out.push(__quote);
     for __c in __s.chars() {
@@ -1180,11 +1190,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1204,12 +1210,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1229,12 +1234,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1289,10 +1293,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1330,10 +1331,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1358,9 +1356,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1413,7 +1409,8 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated)
+                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -1513,9 +1510,7 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re
-            .replace_all(__text, __translated.as_str())
-            .into_owned()
+        self.re.replace_all(__text, __translated.as_str()).into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -1530,234 +1525,46 @@ impl __XlatePattern {
 
 pub fn __data_PARAM_TYPES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "text".to_string(),
-            "int".to_string(),
-            "number".to_string(),
-            "bool".to_string(),
-            "choice".to_string(),
-            "member".to_string(),
-            "user".to_string(),
-            "channel".to_string(),
-            "role".to_string(),
-            "duration".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["text".to_string(), "int".to_string(), "number".to_string(), "bool".to_string(), "choice".to_string(), "member".to_string(), "user".to_string(), "channel".to_string(), "role".to_string(), "duration".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_SURFACE_NAMES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "panel".to_string(),
-            "shortcut".to_string(),
-            "aitools".to_string(),
-            "palette".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "aitools".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_RISK_LEVELS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "safe".to_string(),
-            "confirm".to_string(),
-            "blocked".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["safe".to_string(), "confirm".to_string(), "blocked".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub const ROOT_ORDER: (&str, &str, &str, &str, &str) = ("general", "vc", "game", "support", "help");
 
-pub const ROOT_LABELS: &[(&str, &str)] = &[
-    ("general", "/general"),
-    ("vc", "/vc"),
-    ("game", "/game"),
-    ("support", "/support"),
-    ("help", "/help"),
-];
+pub const ROOT_LABELS: &[(&str, &str)] = &[("general", "/general"), ("vc", "/vc"), ("game", "/game"), ("support", "/support"), ("help", "/help")];
 
 pub fn __data_ALL_SURFACES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "panel".to_string(),
-            "shortcut".to_string(),
-            "aitools".to_string(),
-            "palette".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "aitools".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_AI_BLOCKED_IDS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "general:pay".to_string(),
-            "general:token_buy".to_string(),
-            "general:token_sell".to_string(),
-            "general:item_buy".to_string(),
-            "general:item_use".to_string(),
-            "general:box_open".to_string(),
-            "general:machine_buy".to_string(),
-            "general:workshop_claim".to_string(),
-            "general:craft".to_string(),
-            "general:mining".to_string(),
-            "general:lottery_buy".to_string(),
-            "general:steal".to_string(),
-            "general:slot".to_string(),
-            "general:double".to_string(),
-            "general:blackjack".to_string(),
-            "general:dice".to_string(),
-            "general:bj_duel".to_string(),
-            "general:daily_report".to_string(),
-            "general:gacha".to_string(),
-            "general:fujo_register".to_string(),
-            "general:fujo_freeze".to_string(),
-            "general:fujo_panic_disable".to_string(),
-            "general:shortcut_manage".to_string(),
-            "general:ai_default".to_string(),
-            "general:reasoning_default".to_string(),
-            "general:optout_settings".to_string(),
-            "general:translation_settings".to_string(),
-            "general:zeta_reset".to_string(),
-            "general:status".to_string(),
-            "general:miq_settings".to_string(),
-            "general:meme_create".to_string(),
-            "general:story54".to_string(),
-            "general:fast_html".to_string(),
-            "general:bg_cutout".to_string(),
-            "general:item_sell".to_string(),
-            "general:starter_claim".to_string(),
-            "general:daily_bonus_claim".to_string(),
-            "general:craft_commission".to_string(),
-            "general:miq_refuse".to_string(),
-            "general:miq_create".to_string(),
-            "general:ai_chat".to_string(),
-            "general:role_shop_manage".to_string(),
-            "general:gacha_party".to_string(),
-            "support:clear".to_string(),
-            "support:role_bulk".to_string(),
-            "support:muted".to_string(),
-            "support:ticket".to_string(),
-            "support:honeypot".to_string(),
-            "support:whisper".to_string(),
-            "support:binjou".to_string(),
-            "support:message_log".to_string(),
-            "support:moderation_log".to_string(),
-            "vc:record_start".to_string(),
-            "vc:transcribe_start".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["general:pay".to_string(), "general:token_buy".to_string(), "general:token_sell".to_string(), "general:item_buy".to_string(), "general:item_use".to_string(), "general:box_open".to_string(), "general:machine_buy".to_string(), "general:workshop_claim".to_string(), "general:craft".to_string(), "general:mining".to_string(), "general:lottery_buy".to_string(), "general:steal".to_string(), "general:slot".to_string(), "general:double".to_string(), "general:blackjack".to_string(), "general:dice".to_string(), "general:bj_duel".to_string(), "general:daily_report".to_string(), "general:gacha".to_string(), "general:fujo_register".to_string(), "general:fujo_freeze".to_string(), "general:fujo_panic_disable".to_string(), "general:shortcut_manage".to_string(), "general:ai_default".to_string(), "general:reasoning_default".to_string(), "general:optout_settings".to_string(), "general:translation_settings".to_string(), "general:zeta_reset".to_string(), "general:status".to_string(), "general:miq_settings".to_string(), "general:meme_create".to_string(), "general:story54".to_string(), "general:fast_html".to_string(), "general:bg_cutout".to_string(), "general:item_sell".to_string(), "general:starter_claim".to_string(), "general:daily_bonus_claim".to_string(), "general:craft_commission".to_string(), "general:miq_refuse".to_string(), "general:miq_create".to_string(), "general:ai_chat".to_string(), "general:role_shop_manage".to_string(), "general:gacha_party".to_string(), "support:clear".to_string(), "support:role_bulk".to_string(), "support:muted".to_string(), "support:ticket".to_string(), "support:honeypot".to_string(), "support:whisper".to_string(), "support:binjou".to_string(), "support:message_log".to_string(), "support:moderation_log".to_string(), "vc:record_start".to_string(), "vc:transcribe_start".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_MESSAGE_SHORTCUT_BLOCKED_IDS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "general:miq_settings".to_string(),
-            "general:ai_default".to_string(),
-            "general:reasoning_default".to_string(),
-            "general:translation_settings".to_string(),
-            "general:optout_settings".to_string(),
-            "general:exp_status".to_string(),
-            "general:status".to_string(),
-            "general:garden".to_string(),
-            "general:items".to_string(),
-            "general:workshop".to_string(),
-            "general:money_panel".to_string(),
-            "general:starter_claim".to_string(),
-            "general:daily_bonus_claim".to_string(),
-            "general:jailbreak".to_string(),
-            "general:miq_refuse".to_string(),
-            "general:fujo_status".to_string(),
-            "general:daily_report".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["general:miq_settings".to_string(), "general:ai_default".to_string(), "general:reasoning_default".to_string(), "general:translation_settings".to_string(), "general:optout_settings".to_string(), "general:exp_status".to_string(), "general:status".to_string(), "general:garden".to_string(), "general:items".to_string(), "general:workshop".to_string(), "general:money_panel".to_string(), "general:starter_claim".to_string(), "general:daily_bonus_claim".to_string(), "general:jailbreak".to_string(), "general:miq_refuse".to_string(), "general:fujo_status".to_string(), "general:daily_report".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_AI_CONFIRM_IDS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "vc:echo_start".to_string(),
-            "vc:karaoke_start".to_string(),
-            "vc:global_start".to_string(),
-            "vc:match_start".to_string(),
-            "vc:changer_start".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["vc:echo_start".to_string(), "vc:karaoke_start".to_string(), "vc:global_start".to_string(), "vc:match_start".to_string(), "vc:changer_start".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_SUPPORT_AI_EXCLUDED_VALUES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "sticky".to_string(),
-            "giveaway".to_string(),
-            "auth_panel".to_string(),
-            "role_panel".to_string(),
-            "language".to_string(),
-            "auto_react".to_string(),
-            "sns_notify".to_string(),
-            "quest_notify".to_string(),
-            "levelup_notify".to_string(),
-            "voice_trigger".to_string(),
-            "vc_auto_start".to_string(),
-            "globalchat".to_string(),
-            "bot_fixer".to_string(),
-            "sokunuke_settings".to_string(),
-            "person_analysis".to_string(),
-            "server_analytics".to_string(),
-            "bumprta_settings".to_string(),
-            "sns_youtube".to_string(),
-            "sns_x".to_string(),
-            "sns_github".to_string(),
-            "sns_rss".to_string(),
-            "sns_youtube_live".to_string(),
-            "earthquake".to_string(),
-            "bot_fixer_bots".to_string(),
-            "bot_fixer_rates".to_string(),
-            "muted_settings".to_string(),
-            "ticket_types".to_string(),
-            "ticket_transcript".to_string(),
-            "ticket_assign".to_string(),
-            "auth_questions".to_string(),
-            "globalchat_mod".to_string(),
-            "worldbox_link".to_string(),
-            "tempvoice_panel".to_string(),
-            "levelup_card_theme".to_string(),
-            "binjou_custom".to_string(),
-            "quest_manual".to_string(),
-            "commentgacha".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["sticky".to_string(), "giveaway".to_string(), "auth_panel".to_string(), "role_panel".to_string(), "language".to_string(), "auto_react".to_string(), "sns_notify".to_string(), "quest_notify".to_string(), "levelup_notify".to_string(), "voice_trigger".to_string(), "vc_auto_start".to_string(), "globalchat".to_string(), "bot_fixer".to_string(), "sokunuke_settings".to_string(), "person_analysis".to_string(), "server_analytics".to_string(), "bumprta_settings".to_string(), "sns_youtube".to_string(), "sns_x".to_string(), "sns_github".to_string(), "sns_rss".to_string(), "sns_youtube_live".to_string(), "earthquake".to_string(), "bot_fixer_bots".to_string(), "bot_fixer_rates".to_string(), "muted_settings".to_string(), "ticket_types".to_string(), "ticket_transcript".to_string(), "ticket_assign".to_string(), "auth_questions".to_string(), "globalchat_mod".to_string(), "worldbox_link".to_string(), "tempvoice_panel".to_string(), "levelup_card_theme".to_string(), "binjou_custom".to_string(), "quest_manual".to_string(), "commentgacha".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
@@ -1774,29 +1581,13 @@ pub struct ParamSpec {
 impl std::fmt::Display for ParamSpec {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "ParamSpec(")?;
-        write!(
-            __f,
-            "name='{}'",
-            self.name.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "name='{}'", self.name.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "label='{}'",
-            self.label.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "label='{}'", self.label.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "type='{}'",
-            self.r#type.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "type='{}'", self.r#type.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "required={}",
-            if self.required { "True" } else { "False" }
-        )?;
+        write!(__f, "required={}", if self.required { "True" } else { "False" })?;
         write!(__f, ", ")?;
         write!(__f, "default={:?}", self.default)?;
         write!(__f, ", ")?;
@@ -1804,193 +1595,43 @@ impl std::fmt::Display for ParamSpec {
         write!(__f, ", ")?;
         write!(__f, "max_value={:?}", self.max_value)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "help='{}'",
-            self.help.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "help='{}'", self.help.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ")")
     }
 }
 impl ParamSpec {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            name: String::new(),
-            label: String::new(),
-            r#type: String::new(),
-            required: false,
-            default: serde_json::Value::Null,
-            min_value: None,
-            max_value: None,
-            help: String::new(),
-        }
-    }
-    pub fn new(
-        name: String,
-        label: String,
-        r#type: String,
-        required: bool,
-        default: &Value,
-        min_value: Option<f64>,
-        max_value: Option<f64>,
-        help: String,
-    ) -> Self {
-        Self {
-            name,
-            label,
-            r#type,
-            required,
-            default,
-            min_value,
-            max_value,
-            help,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { name: String::new(), label: String::new(), r#type: String::new(), required: false, default: serde_json::Value::Null, min_value: None, max_value: None, help: String::new() } }
+    pub fn new(name: String, label: String, r#type: String, required: bool, default: &Value, min_value: Option<f64>, max_value: Option<f64>, help: String) -> Self {
+        Self { name, label, r#type, required, default: (default).clone(), min_value, max_value, help }
     }
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:184:4)
     pub fn __post_init__(&self) {
         if !__data_PARAM_TYPES().contains(&self.r#type) {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ParamSpec {}: 未知の型 {}",
-                        __xlate_repr_str(&self.name),
-                        __xlate_repr_str(&self.r#type)
-                    )
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 未知の型 {}", __xlate_repr_str(&self.name), __xlate_repr_str(&self.r#type))));
         }
-        let mut values = if self.choices {
-            self.choices
-                .into_iter()
-                .filter_map(|__comp_item| {
-                    let (_label, value) = __comp_item.clone();
-                    Some(value)
-                })
-                .collect::<Vec<_>>()
-        } else {
-            vec![]
-        };
-        if ((values).len() as i64)
-            != ((values
-                .into_iter()
-                .copied()
-                .collect::<std::collections::HashSet<_>>())
-            .len() as i64)
-        {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ParamSpec {}: choices の値が重複しています",
-                        __xlate_repr_str(&self.name)
-                    )
-                ),
-            );
+        let mut values = if self.choices { self.choices.into_iter().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(value) }).collect::<Vec<_>>() } else { vec![] };
+        if ((values).len() as i64) != ((values.into_iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64) {
+            __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: choices の値が重複しています", __xlate_repr_str(&self.name))));
         }
         if self.r#type.as_str() == "choice" && !(self.choices) {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ParamSpec {}: choice 型には choices が必要です",
-                        __xlate_repr_str(&self.name)
-                    )
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: choice 型には choices が必要です", __xlate_repr_str(&self.name))));
         }
         if self.choices && self.r#type.as_str() != "choice" {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ParamSpec {}: choices は choice 型でのみ使えます",
-                        __xlate_repr_str(&self.name)
-                    )
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: choices は choice 型でのみ使えます", __xlate_repr_str(&self.name))));
         }
-        if self.min_value.is_some()
-            && self.max_value.is_some()
-            && __xlate_value_compare(
-                ">",
-                &serde_json::to_value(&(self.min_value)).unwrap(),
-                &serde_json::to_value(&(self.max_value)).unwrap(),
-            )
-        {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ParamSpec {}: min_value が max_value を上回っています",
-                        __xlate_repr_str(&self.name)
-                    )
-                ),
-            );
+        if self.min_value.is_some() && self.max_value.is_some() && __xlate_value_compare(">", &serde_json::to_value(&(self.min_value)).unwrap(), &serde_json::to_value(&(self.max_value)).unwrap()) {
+            __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: min_value が max_value を上回っています", __xlate_repr_str(&self.name))));
         }
-        if __xlate_value_compare("is-not", &self.default, &{
-            let _ = (());
-            serde_json::Value::Null
-        }) {
+        if __xlate_value_compare("is-not", &self.default, &{ let _ = (()); serde_json::Value::Null }) {
             if self.r#type.as_str() == "choice" && !values.contains(&self.default) {
-                __xlate_raise(
-                    "ValueError",
-                    format!(
-                        "{}",
-                        format!(
-                            "ParamSpec {}: 既定値が choices に含まれていません",
-                            __xlate_repr_str(&self.name)
-                        )
-                    ),
-                );
+                __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 既定値が choices に含まれていません", __xlate_repr_str(&self.name))));
             }
-            if std::collections::HashSet::from([
-                "int".to_string(),
-                "number".to_string(),
-                "duration".to_string(),
-            ])
-            .contains(&self.r#type)
-            {
-                if self.min_value.is_some()
-                    && __xlate_value_compare(
-                        "<",
-                        &self.default,
-                        &serde_json::to_value(&(self.min_value)).unwrap(),
-                    )
-                {
-                    __xlate_raise(
-                        "ValueError",
-                        format!(
-                            "{}",
-                            format!(
-                                "ParamSpec {}: 既定値が min_value 未満です",
-                                __xlate_repr_str(&self.name)
-                            )
-                        ),
-                    );
+            if std::collections::HashSet::from(["int".to_string(), "number".to_string(), "duration".to_string()]).contains(&self.r#type) {
+                if self.min_value.is_some() && __xlate_value_compare("<", &self.default, &serde_json::to_value(&(self.min_value)).unwrap()) {
+                    __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 既定値が min_value 未満です", __xlate_repr_str(&self.name))));
                 }
-                if self.max_value.is_some()
-                    && __xlate_value_compare(
-                        ">",
-                        &self.default,
-                        &serde_json::to_value(&(self.max_value)).unwrap(),
-                    )
-                {
-                    __xlate_raise(
-                        "ValueError",
-                        format!(
-                            "{}",
-                            format!(
-                                "ParamSpec {}: 既定値が max_value を超えています",
-                                __xlate_repr_str(&self.name)
-                            )
-                        ),
-                    );
+                if self.max_value.is_some() && __xlate_value_compare(">", &self.default, &serde_json::to_value(&(self.max_value)).unwrap()) {
+                    __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 既定値が max_value を超えています", __xlate_repr_str(&self.name))));
                 }
             }
         }
@@ -2013,248 +1654,81 @@ pub struct ActionSpec {
 impl std::fmt::Display for ActionSpec {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "ActionSpec(")?;
-        write!(
-            __f,
-            "id='{}'",
-            self.id.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "id='{}'", self.id.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "root='{}'",
-            self.root.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "root='{}'", self.root.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "value='{}'",
-            self.value.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "value='{}'", self.value.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "label='{}'",
-            self.label.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "label='{}'", self.label.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "genre='{}'",
-            self.genre.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "genre='{}'", self.genre.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "genre_label='{}'",
-            self.genre_label.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "genre_label='{}'", self.genre_label.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "description='{}'",
-            self.description.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "description='{}'", self.description.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "permission={:?}", self.permission)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "risk='{}'",
-            self.risk.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "risk='{}'", self.risk.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "executor='{}'",
-            self.executor.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "executor='{}'", self.executor.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ")")
     }
 }
 impl ActionSpec {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            id: String::new(),
-            root: String::new(),
-            value: String::new(),
-            label: String::new(),
-            genre: String::new(),
-            genre_label: String::new(),
-            description: String::new(),
-            permission: None,
-            risk: String::new(),
-            executor: String::new(),
-        }
-    }
-    pub fn new(
-        id: String,
-        root: String,
-        value: String,
-        label: String,
-        genre: String,
-        genre_label: String,
-        description: String,
-        permission: Option<String>,
-        risk: String,
-        executor: String,
-    ) -> Self {
-        Self {
-            id,
-            root,
-            value,
-            label,
-            genre,
-            genre_label,
-            description,
-            permission,
-            risk,
-            executor,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { id: String::new(), root: String::new(), value: String::new(), label: String::new(), genre: String::new(), genre_label: String::new(), description: String::new(), permission: None, risk: String::new(), executor: String::new() } }
+    pub fn new(id: String, root: String, value: String, label: String, genre: String, genre_label: String, description: String, permission: Option<String>, risk: String, executor: String) -> Self {
+        Self { id, root, value, label, genre, genre_label, description, permission, risk, executor }
     }
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:222:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:223:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:226:4)
     pub fn __post_init__(&self) {
         if self.id != format!("{}:{}", self.root, self.value) {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ActionSpec: id {} が root:value と一致しません",
-                        __xlate_repr_str(&self.id)
-                    )
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("ActionSpec: id {} が root:value と一致しません", __xlate_repr_str(&self.id))));
         }
         if !__data_RISK_LEVELS().contains(&self.risk) {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ActionSpec {}: 未知の risk {}",
-                        __xlate_repr_str(&self.id),
-                        __xlate_repr_str(&self.risk)
-                    )
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: 未知の risk {}", __xlate_repr_str(&self.id), __xlate_repr_str(&self.risk))));
         }
-        let mut unknown = self
-            .surfaces
-            .into_iter()
-            .copied()
-            .collect::<std::collections::HashSet<_>>()
-            - __data_SURFACE_NAMES();
+        let mut unknown = self.surfaces.into_iter().copied().collect::<std::collections::HashSet<_>>() - __data_SURFACE_NAMES();
         if unknown {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ActionSpec {}: 未知の surfaces {}",
-                        __xlate_repr_str(&self.id),
-                        {
-                            let mut __v = unknown.clone();
-                            let __rev = false;
-                            __v.sort_by(|__a, __b| {
-                                let __o = __a.cmp(__b);
-                                if __rev {
-                                    __o.reverse()
-                                } else {
-                                    __o
-                                }
-                            });
-                            __v
-                        }
-                    )
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: 未知の surfaces {}", __xlate_repr_str(&self.id), { let mut __v = unknown.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })));
         }
         if !(self.surfaces) {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ActionSpec {}: surfaces が空です",
-                        __xlate_repr_str(&self.id)
-                    )
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: surfaces が空です", __xlate_repr_str(&self.id))));
         }
-        let mut names = self
-            .params
-            .into_iter()
-            .map(|param| param.name)
-            .collect::<Vec<_>>();
-        if ((names).len() as i64)
-            != ((names
-                .into_iter()
-                .copied()
-                .collect::<std::collections::HashSet<_>>())
-            .len() as i64)
-        {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!(
-                        "ActionSpec {}: params の名前が重複しています",
-                        __xlate_repr_str(&self.id)
-                    )
-                ),
-            );
+        let mut names = self.params.into_iter().map(|param| param.name).collect::<Vec<_>>();
+        if ((names).len() as i64) != ((names.into_iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64) {
+            __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: params の名前が重複しています", __xlate_repr_str(&self.id))));
         }
     }
 }
 
 pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
     // import re (mapped)
-    if ({
-        let _ = &param;
-        false
-    }) {
+    if ({ let _ = &param; false }) {
         let mut label = param.get("label") || param.get("name") || !("引数").is_empty();
         let mut ptype = param.get("type");
         let mut choices = param.get("choices") || !(vec![]).is_empty();
     } else {
-        let mut label = {
-            let __v = (param.label).clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                param.name
-            }
-        };
+        let mut label = { let __v = (param.label).clone(); if !(__v).is_empty() { __v } else { param.name } };
         let mut ptype = param.r#type;
         let mut choices = param.choices;
     }
-    raw = {
-        let __v = (raw).clone();
-        if !(__v).is_empty() {
-            __v
-        } else {
-            "".to_string()
-        }
-    }
-    .trim()
-    .to_string();
+    raw = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string();
     if ptype == "int" {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (core/general/action_registry.py:262:8)
     }
-    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()])
-        .contains(&ptype)
-    {
+    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()]).contains(&ptype) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<Value> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    return Some(serde_json::to_value(&(__xlate_parse_float(&raw))).unwrap());
-                    None
-                }));
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                return Some(serde_json::to_value(&(__xlate_parse_float(&raw))).unwrap());
+                None
+            }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2266,25 +1740,13 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Value> {
-                                    __xlate_raise(
-                                        "ValueError",
-                                        format!(
-                                            "{}",
-                                            format!("{}は数値で入力してください。", label)
-                                        ),
-                                    );
-                                    None
-                                },
-                            ));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                __xlate_raise("ValueError", format!("{}", format!("{}は数値で入力してください。", label)));
+                                None
+                            }));
                             match __h_res_3 {
-                                Ok(__hr) => {
-                                    __try_ret_1 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_1 = __hr; }
+                                Err(__hp) => { __try_pend_2 = Some(__hp); }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -2304,34 +1766,13 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
     }
     if ptype == "bool" {
         let mut lowered = raw.to_lowercase();
-        if std::collections::HashSet::from([
-            "true".to_string(),
-            "on".to_string(),
-            "オン".to_string(),
-            "有効".to_string(),
-            "yes".to_string(),
-            "1".to_string(),
-        ])
-        .contains(&lowered)
-        {
+        if std::collections::HashSet::from(["true".to_string(), "on".to_string(), "オン".to_string(), "有効".to_string(), "yes".to_string(), "1".to_string()]).contains(&lowered) {
             return serde_json::to_value(&(true)).unwrap();
         }
-        if std::collections::HashSet::from([
-            "false".to_string(),
-            "off".to_string(),
-            "オフ".to_string(),
-            "無効".to_string(),
-            "no".to_string(),
-            "0".to_string(),
-        ])
-        .contains(&lowered)
-        {
+        if std::collections::HashSet::from(["false".to_string(), "off".to_string(), "オフ".to_string(), "無効".to_string(), "no".to_string(), "0".to_string()]).contains(&lowered) {
             return serde_json::to_value(&(false)).unwrap();
         }
-        __xlate_raise(
-            "ValueError",
-            format!("{}", format!("{}はオン/オフで入力してください。", label)),
-        );
+        __xlate_raise("ValueError", format!("{}", format!("{}はオン/オフで入力してください。", label)));
     }
     if ptype == "choice" {
         for (choice_label, choice_value) in choices {
@@ -2339,25 +1780,12 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
                 return choice_value;
             }
         }
-        __xlate_raise(
-            "ValueError",
-            format!("{}", format!("{}は選択肢の中から入力してください。", label)),
-        );
+        __xlate_raise("ValueError", format!("{}", format!("{}は選択肢の中から入力してください。", label)));
     }
-    if std::collections::HashSet::from([
-        "member".to_string(),
-        "user".to_string(),
-        "channel".to_string(),
-        "role".to_string(),
-    ])
-    .contains(&ptype)
-    {
+    if std::collections::HashSet::from(["member".to_string(), "user".to_string(), "channel".to_string(), "role".to_string()]).contains(&ptype) {
         let mut digits = __XlatePattern::new(&"\\D").sub(&"", &raw);
         if !(!(digits).is_empty()) {
-            __xlate_raise(
-                "ValueError",
-                format!("{}", format!("{}は対象を指定してください。", label)),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("{}は対象を指定してください。", label)));
         }
         return serde_json::to_value(&(__xlate_parse_int(&digits))).unwrap();
     }
@@ -2368,31 +1796,15 @@ pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
     if !((params).as_ref().is_some_and(|__x| __truthy(__x))) {
         return serde_json::Value::Object(vec![].into_iter().collect());
     }
-    if !({
-        let __v = &(params.clone().unwrap());
-        (__v.is_object())
-    }) {
-        __xlate_raise(
-            "ValueError",
-            format!("{}", "params は辞書で指定してください。"),
-        );
+    if !(({ let __v = &(params.clone().unwrap()); (__v.is_object()) })) {
+        __xlate_raise("ValueError", format!("{}", "params は辞書で指定してください。"));
     }
-    let mut by_name = spec
-        .params
-        .into_iter()
-        .map(|param| (param.name, param))
-        .collect::<std::collections::HashMap<_, _>>();
+    let mut by_name = spec.params.into_iter().map(|param| (param.name, param)).collect::<std::collections::HashMap<_, _>>();
     let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());
     for (name, value) in params.clone().unwrap().as_object().unwrap().iter() {
         let mut param = by_name.get(name);
         if param.is_none() {
-            __xlate_raise(
-                "ValueError",
-                format!(
-                    "{}",
-                    format!("{}: 未知のパラメータです: {}", spec.label, name)
-                ),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("{}: 未知のパラメータです: {}", spec.label, name)));
         }
         cleaned[name] = serde_json::to_value(&(_validate_param_value(param, value))).unwrap();
     }
@@ -2403,58 +1815,15 @@ pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
 
 // UNIMPLEMENTED: function `_check_param_range` has unannotated parameter(s): param (core/general/action_registry.py:349:0)
 
-pub fn make_action(
-    root: String,
-    value: String,
-    label: String,
-    genre: String,
-    genre_label: String,
-    mut kwargs: HashMap<String, Value>,
-) -> ActionSpec {
+pub fn make_action(root: String, value: String, label: String, genre: String, genre_label: String, mut kwargs: HashMap<String, Value>) -> ActionSpec {
     let mut action_id = format!("{}:{}", root, value);
     if __data_AI_BLOCKED_IDS().contains(&action_id) {
-        kwargs
-            .entry("risk".to_string())
-            .or_insert(serde_json::Value::String(("blocked").to_string()))
-            .clone();
-        let mut surfaces = {
-            let __v = (kwargs
-                .get("surfaces")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(__data_ALL_SURFACES())).unwrap()));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        {
-            surfaces.remove("aitools");
-        };
-        kwargs.insert(
-            "surfaces".to_string(),
-            serde_json::to_value(
-                &(surfaces
-                    .iter()
-                    .cloned()
-                    .collect::<std::collections::HashSet<_>>()),
-            )
-            .unwrap(),
-        );
+        kwargs.entry("risk".to_string()).or_insert(serde_json::Value::String(("blocked").to_string())).clone();
+        let mut surfaces = { let __v = (kwargs.get("surfaces").cloned().unwrap_or(serde_json::to_value(&(__data_ALL_SURFACES())).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.cloned().collect::<std::collections::HashSet<_>>();
+        { surfaces.remove("aitools"); };
+        kwargs.insert("surfaces".to_string(), serde_json::to_value(&(surfaces.iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap());
     } else if __data_AI_CONFIRM_IDS().contains(&action_id) {
-        kwargs
-            .entry("risk".to_string())
-            .or_insert(serde_json::Value::String(("confirm").to_string()))
-            .clone();
+        kwargs.entry("risk".to_string()).or_insert(serde_json::Value::String(("confirm").to_string())).clone();
     }
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
@@ -2464,23 +1833,14 @@ pub struct ActionRegistry {
     pub _by_id: HashMap<String, ActionSpec>,
 }
 impl ActionRegistry {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            _by_id: std::collections::HashMap::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { _by_id: std::collections::HashMap::new() } }
     pub fn new(specs: Vec<ActionSpec>) -> Self {
         self.register_many(specs);
-        Self {
-            _by_id: HashMap::new(),
-        }
+        Self { _by_id: HashMap::new() }
     }
     pub fn register(&self, spec: ActionSpec) -> ActionSpec {
         if self._by_id.contains_key(&spec.id) {
-            __xlate_raise(
-                "ValueError",
-                format!("{}", format!("アクション id が重複しています: {}", spec.id)),
-            );
+            __xlate_raise("ValueError", format!("{}", format!("アクション id が重複しています: {}", spec.id)));
         }
         self._by_id.insert(spec.id, spec);
         spec
@@ -2491,13 +1851,7 @@ impl ActionRegistry {
         }
     }
     pub fn all(&self) -> Vec<ActionSpec> {
-        self._by_id
-            .values()
-            .cloned()
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>()
+        self._by_id.values().cloned().collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>()
     }
     pub fn __len__(&self) -> i64 {
         ((self._by_id).len() as i64)
@@ -2506,96 +1860,30 @@ impl ActionRegistry {
         self._by_id.contains_key(&action_id)
     }
     pub fn by_id(&self, action_id: String) -> ActionSpec {
-        self._by_id
-            .get(&action_id)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
-            .clone()
+        self._by_id.get(&action_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id))).clone()
     }
     pub fn get(&self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
-        self._by_id
-            .get(&action_id)
-            .cloned()
-            .map(|__v| Some(__v))
-            .unwrap_or(default)
+        self._by_id.get(&action_id).cloned().map(|__v| Some(__v)).unwrap_or(default)
     }
     pub fn by_root(&self, root: String) -> Vec<ActionSpec> {
-        self._by_id
-            .values()
-            .cloned()
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
-            .filter(|spec| spec.root == root)
-            .map(|spec| spec)
-            .collect::<Vec<_>>()
+        self._by_id.values().cloned().collect::<Vec<_>>().iter().cloned().filter(|spec| spec.root == root).map(|spec| spec).collect::<Vec<_>>()
     }
     pub fn for_surface(&self, surface: String) -> Vec<ActionSpec> {
-        self._by_id
-            .values()
-            .cloned()
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
-            .filter(|spec| spec.surfaces.contains(&surface))
-            .map(|spec| spec)
-            .collect::<Vec<_>>()
+        self._by_id.values().cloned().collect::<Vec<_>>().iter().cloned().filter(|spec| spec.surfaces.contains(&surface)).map(|spec| spec).collect::<Vec<_>>()
     }
 }
 
 pub fn build_general_actions(general_actions: &Value, general_genres: &Value) -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for (genre, items) in general_actions.as_object().unwrap().iter() {
-        let (mut genre_label, mut genre_desc) = {
-            let __seq = &((general_genres)
-                .get(genre)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", genre)))
-                .clone());
-            (
-                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
-                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
-            )
-        };
-        for (label, value) in {
-            let __v = (items);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        } {
-            let mut kwargs: Value = serde_json::Value::Object(
-                vec![(("description").to_string(), (genre_desc).clone())]
-                    .into_iter()
-                    .collect(),
-            );
+        let (mut genre_label, mut genre_desc) = { let __seq = &((general_genres).get(genre).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", genre))).clone()); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
+        for (label, value) in { let __v = (items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            let mut kwargs: Value = serde_json::Value::Object(vec![(("description").to_string(), (genre_desc).clone())].into_iter().collect());
             if value == "shortcut_manage" {
-                kwargs["surfaces"] = serde_json::to_value(
-                    &(std::collections::HashSet::from(["panel".to_string()])
-                        .iter()
-                        .cloned()
-                        .collect::<std::collections::HashSet<_>>()),
-                )
-                .unwrap();
+                kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
             }
             if __data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&format!("general:{}", value)) {
-                kwargs["surfaces"] = serde_json::to_value(
-                    &(std::collections::HashSet::from([
-                        "panel".to_string(),
-                        "palette".to_string(),
-                        "aitools".to_string(),
-                    ])
-                    .iter()
-                    .cloned()
-                    .collect::<std::collections::HashSet<_>>()),
-                )
-                .unwrap();
+                kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "palette".to_string(), "aitools".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
             }
             specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
         }
@@ -2605,206 +1893,30 @@ pub fn build_general_actions(general_actions: &Value, general_genres: &Value) ->
 
 pub fn __data_VC_SHORTCUT_ACTIONS() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        (
-            ("VC参加".to_string(), "join".to_string()),
-            ("VC退出".to_string(), "leave".to_string()),
-            ("VC状態".to_string(), "status".to_string()),
-            ("音楽操作パネル".to_string(), "music_panel".to_string()),
-            ("ラジオ".to_string(), "radio_panel".to_string()),
-            ("プレイリスト管理".to_string(), "music_playlist".to_string()),
-            ("立体音響設定".to_string(), "music_spatial".to_string()),
-            (
-                "自動再生・再生履歴管理".to_string(),
-                "music_autoplay".to_string(),
-            ),
-            ("キュー表示".to_string(), "music_queue".to_string()),
-            ("楽曲検索・追加".to_string(), "music_search".to_string()),
-            ("音声ファイルID一覧".to_string(), "music_files".to_string()),
-            (
-                "グロチャ自動接続設定".to_string(),
-                "gvc_auto_connect".to_string(),
-            ),
-            ("録音開始".to_string(), "record_start".to_string()),
-            ("録音停止".to_string(), "record_stop".to_string()),
-            ("やまびこ開始".to_string(), "echo_start".to_string()),
-            ("やまびこ停止".to_string(), "echo_stop".to_string()),
-            ("文字起こし開始".to_string(), "transcribe_start".to_string()),
-            ("文字起こし停止".to_string(), "transcribe_stop".to_string()),
-            ("カラオケ開始".to_string(), "karaoke_start".to_string()),
-            ("カラオケ停止".to_string(), "karaoke_stop".to_string()),
-            ("ランダム通話開始".to_string(), "match_start".to_string()),
-            ("ランダム通話終了".to_string(), "match_stop".to_string()),
-            ("グローバルVC開始".to_string(), "global_start".to_string()),
-            ("グローバルVC終了".to_string(), "global_stop".to_string()),
-            ("録音状態".to_string(), "record_status".to_string()),
-            ("録音音程解析".to_string(), "record_pitch".to_string()),
-            ("やまびこ状態".to_string(), "echo_status".to_string()),
-            ("カラオケ採点".to_string(), "karaoke_score".to_string()),
-            (
-                "ボイスチェンジャー開始".to_string(),
-                "changer_start".to_string(),
-            ),
-            (
-                "ボイスチェンジャー停止".to_string(),
-                "changer_stop".to_string(),
-            ),
-            (
-                "ボイスチェンジャー状態".to_string(),
-                "changer_status".to_string(),
-            ),
-            (
-                "グローバルVCルーム一覧".to_string(),
-                "gvc_room_list".to_string(),
-            ),
-            ("メンバー確認".to_string(), "gvc_members".to_string()),
-            (
-                "グロチャ接続解除".to_string(),
-                "gvc_chat_disconnect".to_string(),
-            ),
-            (
-                "グローバルVC言語設定".to_string(),
-                "gvc_lang_setting".to_string(),
-            ),
-            ("読み上げ停止".to_string(), "tts_stop".to_string()),
-            (
-                "音声トリガー一覧・削除".to_string(),
-                "trigger_panel".to_string(),
-            ),
-            (
-                "グローバルVCルーム作成".to_string(),
-                "gvc_room_create".to_string(),
-            ),
-            (
-                "グローバルVC常設ルームテーマ変更".to_string(),
-                "gvc_room_theme".to_string(),
-            ),
-            (
-                "グローバルVCルーム情報".to_string(),
-                "gvc_room_info".to_string(),
-            ),
-            (
-                "グローバルVCルーム削除".to_string(),
-                "gvc_room_delete".to_string(),
-            ),
-            ("グロチャ接続".to_string(), "gvc_chat_connect".to_string()),
-            ("読み上げ開始".to_string(), "tts_start".to_string()),
-            (("読み上げ: 1回だけ読む").to_string(), "tts_say".to_string()),
-            ("読み上げ設定".to_string(), "tts_config".to_string()),
-            (
-                "音声トリガー登録".to_string(),
-                "trigger_register".to_string(),
-            ),
-            ("やまびこ遅延変更".to_string(), "echo_delay".to_string()),
-        )
-    })
+    DATA.get_or_init(|| (("VC参加".to_string(), "join".to_string()), ("VC退出".to_string(), "leave".to_string()), ("VC状態".to_string(), "status".to_string()), ("音楽操作パネル".to_string(), "music_panel".to_string()), ("ラジオ".to_string(), "radio_panel".to_string()), ("プレイリスト管理".to_string(), "music_playlist".to_string()), ("立体音響設定".to_string(), "music_spatial".to_string()), ("自動再生・再生履歴管理".to_string(), "music_autoplay".to_string()), ("キュー表示".to_string(), "music_queue".to_string()), ("楽曲検索・追加".to_string(), "music_search".to_string()), ("音声ファイルID一覧".to_string(), "music_files".to_string()), ("グロチャ自動接続設定".to_string(), "gvc_auto_connect".to_string()), ("録音開始".to_string(), "record_start".to_string()), ("録音停止".to_string(), "record_stop".to_string()), ("やまびこ開始".to_string(), "echo_start".to_string()), ("やまびこ停止".to_string(), "echo_stop".to_string()), ("文字起こし開始".to_string(), "transcribe_start".to_string()), ("文字起こし停止".to_string(), "transcribe_stop".to_string()), ("カラオケ開始".to_string(), "karaoke_start".to_string()), ("カラオケ停止".to_string(), "karaoke_stop".to_string()), ("ランダム通話開始".to_string(), "match_start".to_string()), ("ランダム通話終了".to_string(), "match_stop".to_string()), ("グローバルVC開始".to_string(), "global_start".to_string()), ("グローバルVC終了".to_string(), "global_stop".to_string()), ("録音状態".to_string(), "record_status".to_string()), ("録音音程解析".to_string(), "record_pitch".to_string()), ("やまびこ状態".to_string(), "echo_status".to_string()), ("カラオケ採点".to_string(), "karaoke_score".to_string()), ("ボイスチェンジャー開始".to_string(), "changer_start".to_string()), ("ボイスチェンジャー停止".to_string(), "changer_stop".to_string()), ("ボイスチェンジャー状態".to_string(), "changer_status".to_string()), ("グローバルVCルーム一覧".to_string(), "gvc_room_list".to_string()), ("メンバー確認".to_string(), "gvc_members".to_string()), ("グロチャ接続解除".to_string(), "gvc_chat_disconnect".to_string()), ("グローバルVC言語設定".to_string(), "gvc_lang_setting".to_string()), ("読み上げ停止".to_string(), "tts_stop".to_string()), ("音声トリガー一覧・削除".to_string(), "trigger_panel".to_string()), ("グローバルVCルーム作成".to_string(), "gvc_room_create".to_string()), ("グローバルVC常設ルームテーマ変更".to_string(), "gvc_room_theme".to_string()), ("グローバルVCルーム情報".to_string(), "gvc_room_info".to_string()), ("グローバルVCルーム削除".to_string(), "gvc_room_delete".to_string()), ("グロチャ接続".to_string(), "gvc_chat_connect".to_string()), ("読み上げ開始".to_string(), "tts_start".to_string()), (("読み上げ: 1回だけ読む").to_string(), "tts_say".to_string()), ("読み上げ設定".to_string(), "tts_config".to_string()), ("音声トリガー登録".to_string(), "trigger_register".to_string()), ("やまびこ遅延変更".to_string(), "echo_delay".to_string())))
 }
 
 pub fn __data_VC_FORM_ACTION_VALUES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "gvc_room_create".to_string(),
-            "gvc_room_theme".to_string(),
-            "gvc_room_info".to_string(),
-            "gvc_room_delete".to_string(),
-            "gvc_lang_setting".to_string(),
-            "gvc_chat_connect".to_string(),
-            "tts_start".to_string(),
-            "tts_say".to_string(),
-            "tts_config".to_string(),
-            "trigger_register".to_string(),
-            "echo_delay".to_string(),
-            "music_search".to_string(),
-            "gvc_auto_connect".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["gvc_room_create".to_string(), "gvc_room_theme".to_string(), "gvc_room_info".to_string(), "gvc_room_delete".to_string(), "gvc_lang_setting".to_string(), "gvc_chat_connect".to_string(), "tts_start".to_string(), "tts_say".to_string(), "tts_config".to_string(), "trigger_register".to_string(), "echo_delay".to_string(), "music_search".to_string(), "gvc_auto_connect".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data__CHANGER_PARAMS() -> &'static (ParamSpec, ParamSpec, ParamSpec) {
-    static DATA: std::sync::OnceLock<(ParamSpec, ParamSpec, ParamSpec)> =
-        std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        (
-            ParamSpec::new(
-                "pitch".to_string(),
-                "ピッチ（半音）".to_string(),
-                "number".to_string(),
-                false,
-                {
-                    let _ = (());
-                    &serde_json::Value::Null
-                },
-                Some(-24.0),
-                Some(24.0),
-                "声の高さのずらし幅".to_string(),
-            ),
-            ParamSpec::new(
-                "buffer_ms".to_string(),
-                "目標バッファ（ms）".to_string(),
-                "number".to_string(),
-                false,
-                {
-                    let _ = (());
-                    &serde_json::Value::Null
-                },
-                Some(20.0),
-                Some(2000.0),
-                "".to_string(),
-            ),
-            ParamSpec::new(
-                "max_ms".to_string(),
-                "上限バッファ（ms）".to_string(),
-                "number".to_string(),
-                false,
-                {
-                    let _ = (());
-                    &serde_json::Value::Null
-                },
-                Some(20.0),
-                Some(4000.0),
-                "".to_string(),
-            ),
-        )
-    })
+    static DATA: std::sync::OnceLock<(ParamSpec, ParamSpec, ParamSpec)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (ParamSpec::new("pitch".to_string(), "ピッチ（半音）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(-24.0), Some(24.0), "声の高さのずらし幅".to_string()), ParamSpec::new("buffer_ms".to_string(), "目標バッファ（ms）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(20.0), Some(2000.0), "".to_string()), ParamSpec::new("max_ms".to_string(), "上限バッファ（ms）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(20.0), Some(4000.0), "".to_string())))
 }
 
 pub fn __data_VC_ACTION_PARAMS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("echo_start").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("karaoke_start").to_string(), serde_json::to_value(&((ParamSpec::new("lyrics".to_string(), "お題の歌詞".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "カラオケのお題にする歌詞".to_string()),))).unwrap()), (("changer_start").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("changer_status").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("echo_delay").to_string(), serde_json::to_value(&((ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), true, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()),))).unwrap()), (("gvc_room_create").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("max_servers".to_string(), "最大参加サーバー数（0=無制限）".to_string(), "int".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(((0) as f64)), Some(((9999) as f64)), "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "入力すると非公開ルーム".to_string()), ParamSpec::new("desc".to_string(), "説明".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "話の話題（空欄でテーマなし）".to_string())))).unwrap()), (("gvc_lang_setting").to_string(), serde_json::to_value(&((ParamSpec::new("lang".to_string(), "表示言語".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, ("空欄=サーバーの言語設定と同じ / all=すべて表示 / ja・en・zh・ko・id・th・ar・hi").to_string()),))).unwrap()), (("gvc_room_theme").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "「自動」で日替わり、「なし」でテーマなし、それ以外はそのテーマで固定".to_string())))).unwrap()), (("gvc_room_info").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()),))).unwrap()), (("gvc_room_delete").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()),))).unwrap()), (("gvc_chat_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのみ".to_string())))).unwrap()), (("gvc_auto_connect").to_string(), serde_json::to_value(&((ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()),))).unwrap()), (("global_start").to_string(), serde_json::to_value(&((ParamSpec::new("room".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "参加するグローバルVCルーム名".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのパスワード".to_string())))).unwrap())].into_iter().collect()))
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("echo_start").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()))).unwrap(),))).unwrap()), (("karaoke_start").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("lyrics".to_string(), "お題の歌詞".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "カラオケのお題にする歌詞".to_string()))).unwrap(),))).unwrap()), (("changer_start").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("changer_status").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("echo_delay").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), true, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()))).unwrap(),))).unwrap()), (("gvc_room_create").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("max_servers".to_string(), "最大参加サーバー数（0=無制限）".to_string(), "int".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(((0) as f64)), Some(((9999) as f64)), "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "入力すると非公開ルーム".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("desc".to_string(), "説明".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "話の話題（空欄でテーマなし）".to_string()))).unwrap()))).unwrap()), (("gvc_lang_setting").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("lang".to_string(), "表示言語".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, ("空欄=サーバーの言語設定と同じ / all=すべて表示 / ja・en・zh・ko・id・th・ar・hi").to_string()))).unwrap(),))).unwrap()), (("gvc_room_theme").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "「自動」で日替わり、「なし」でテーマなし、それ以外はそのテーマで固定".to_string()))).unwrap()))).unwrap()), (("gvc_room_info").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(),))).unwrap()), (("gvc_room_delete").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(),))).unwrap()), (("gvc_chat_connect").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのみ".to_string()))).unwrap()))).unwrap()), (("gvc_auto_connect").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(),))).unwrap()), (("global_start").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("room".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "参加するグローバルVCルーム名".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのパスワード".to_string()))).unwrap()))).unwrap())].into_iter().collect()))
 }
 
 pub fn build_vc_actions() -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for (label, value) in __data_VC_SHORTCUT_ACTIONS() {
-        let mut kwargs: Value = serde_json::Value::Object(
-            vec![(
-                ("params").to_string(),
-                (__get_or(
-                    &__data_VC_ACTION_PARAMS(),
-                    &value,
-                    serde_json::to_value(&(())).unwrap(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        );
+        let mut kwargs: Value = serde_json::Value::Object(vec![(("params").to_string(), (__get_or(&__data_VC_ACTION_PARAMS(), &value, serde_json::to_value(&(())).unwrap())).clone())].into_iter().collect());
         if __data_VC_FORM_ACTION_VALUES().contains(&value) {
-            kwargs["surfaces"] = serde_json::to_value(
-                &(std::collections::HashSet::from([
-                    "panel".to_string(),
-                    "shortcut".to_string(),
-                    "palette".to_string(),
-                ])
-                .iter()
-                .cloned()
-                .collect::<std::collections::HashSet<_>>()),
-            )
-            .unwrap();
+            kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
         }
         specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
     }
@@ -2812,166 +1924,30 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
 }
 
 pub fn build_game_actions(game_order: Vec<Value>, game_guides: &Value) -> Vec<ActionSpec> {
-    let mut specs = game_order
-        .iter()
-        .map(|game| {
-            make_action(
-                "game".to_string(),
-                format!("game:{}", __str_of(&(*game))),
-                __str_of(&__xlate_value_binop(
-                    "+",
-                    &serde_json::to_value(&("ゲーム開始: ")).unwrap(),
-                    &((game_guides)
-                        .get((*game).as_str().unwrap_or(""))
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (*game))))
-                        .clone())
-                    .get("name")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                    .clone(),
-                )),
-                "game".to_string(),
-                ROOT_LABELS
-                    .iter()
-                    .find(|(__k, _)| *__k == "game")
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "game")))
-                    .to_string(),
-                HashMap::new(),
-            )
-        })
-        .collect::<Vec<_>>();
-    specs.push(make_action(
-        "game".to_string(),
-        "game:monthly_king".to_string(),
-        "今月のゲーム王".to_string(),
-        "game".to_string(),
-        ROOT_LABELS
-            .iter()
-            .find(|(__k, _)| *__k == "game")
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "game")))
-            .to_string(),
-        HashMap::from([(
-            "description".to_string(),
-            serde_json::Value::String(("月間のゲーム勝利数ランキング").to_string()),
-        )]),
-    ));
+    let mut specs = game_order.iter().map(|game| make_action("game".to_string(), format!("game:{}", __str_of(&(*game))), __str_of(&__xlate_value_binop("+", &serde_json::to_value(&("ゲーム開始: ")).unwrap(), &((game_guides).get(((*game)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (*game)))).clone()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), "game".to_string(), ROOT_LABELS.iter().find(|(__k, _)| *__k == "game").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "game"))).to_string(), HashMap::new())).collect::<Vec<_>>();
+    specs.push(make_action("game".to_string(), "game:monthly_king".to_string(), "今月のゲーム王".to_string(), "game".to_string(), ROOT_LABELS.iter().find(|(__k, _)| *__k == "game").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "game"))).to_string(), HashMap::from([("description".to_string(), serde_json::Value::String(("月間のゲーム勝利数ランキング").to_string()))])));
     specs
 }
 
-pub fn build_support_actions(
-    support_actions: Vec<Value>,
-    actions_by_genre: &Value,
-    support_genres: &Value,
-) -> Vec<ActionSpec> {
-    let mut genre_by_value = {
-        let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
-        for __comp_item in actions_by_genre
-            .as_object()
-            .unwrap()
-            .iter()
-            .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<(String, serde_json::Value)>>()
-            .iter()
-        {
-            let (genre, items) = __comp_item.clone();
-            for __comp_item in {
-                let __v = (items);
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            } {
-                let (_label, value) = __comp_item.clone();
-                __out.insert(value, genre);
-            }
-        }
-        __out
-    };
+pub fn build_support_actions(support_actions: Vec<Value>, actions_by_genre: &Value, support_genres: &Value) -> Vec<ActionSpec> {
+    let mut genre_by_value = { let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new(); for __comp_item in actions_by_genre.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter() { let (genre, items) = __comp_item.clone(); for __comp_item in { let __v = (items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let (_label, value) = __comp_item.clone(); __out.insert(value, genre); }} __out };
     let mut assist_descriptions: Option<HashMap<String, String>> = { None };
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for choice in support_actions {
-        let mut value = choice
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        let mut genre = genre_by_value
-            .get(&value)
-            .cloned()
-            .unwrap_or("".to_string());
-        let (mut genre_label, mut genre_desc) = {
-            let __seq = &(__get_or(
-                &support_genres,
-                &genre,
-                serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap(),
-            ));
-            (
-                __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
-                __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
-            )
-        };
-        let mut kwargs: Value = serde_json::Value::Object(
-            vec![(("description").to_string(), (genre_desc).clone())]
-                .into_iter()
-                .collect(),
-        );
+        let mut value = choice.get("value").cloned().unwrap_or(serde_json::Value::Null);
+        let mut genre = genre_by_value.get(&value).cloned().unwrap_or("".to_string());
+        let (mut genre_label, mut genre_desc) = { let __seq = &(__get_or(&support_genres, &genre, serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap())); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
+        let mut kwargs: Value = serde_json::Value::Object(vec![(("description").to_string(), (genre_desc).clone())].into_iter().collect());
         if __data_SUPPORT_AI_EXCLUDED_VALUES().contains(&value) {
-            kwargs["surfaces"] = serde_json::to_value(
-                &(std::collections::HashSet::from([
-                    "panel".to_string(),
-                    "shortcut".to_string(),
-                    "palette".to_string(),
-                ])
-                .iter()
-                .cloned()
-                .collect::<std::collections::HashSet<_>>()),
-            )
-            .unwrap();
+            kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
         }
         if value.startswith("assist_") {
-            kwargs["surfaces"] = serde_json::to_value(
-                &(std::collections::HashSet::from([
-                    "panel".to_string(),
-                    "shortcut".to_string(),
-                    "palette".to_string(),
-                ])
-                .iter()
-                .cloned()
-                .collect::<std::collections::HashSet<_>>()),
-            )
-            .unwrap();
+            kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
             if assist_descriptions.is_none() {
                 use crate::core::support::server_assist::discover_features;
-                assist_descriptions = Some(
-                    discover_features(false)
-                        .iter()
-                        .map(|feature| {
-                            (
-                                format!("assist_{}", (*feature).key),
-                                ((*feature).description).clone(),
-                            )
-                        })
-                        .collect::<std::collections::HashMap<_, _>>(),
-                );
+                assist_descriptions = Some(discover_features(false).iter().map(|feature| (format!("assist_{}", (*feature).key), ((*feature).description).clone())).collect::<std::collections::HashMap<_, _>>());
             }
-            kwargs["description"] = serde_json::to_value(
-                &(assist_descriptions
-                    .clone()
-                    .unwrap()
-                    .get(&value)
-                    .cloned()
-                    .map(|__v| serde_json::to_value(&(__v)).unwrap())
-                    .unwrap_or(genre_desc)),
-            )
-            .unwrap();
+            kwargs["description"] = serde_json::to_value(&(assist_descriptions.clone().unwrap().get(&value).cloned().map(|__v| serde_json::to_value(&(__v)).unwrap()).unwrap_or(genre_desc))).unwrap();
         }
         specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
     }
@@ -2979,32 +1955,7 @@ pub fn build_support_actions(
 }
 
 pub fn build_help_actions() -> Vec<ActionSpec> {
-    vec![make_action(
-        "help".to_string(),
-        "overview".to_string(),
-        "ヘルプを表示".to_string(),
-        "help".to_string(),
-        ROOT_LABELS
-            .iter()
-            .find(|(__k, _)| *__k == "help")
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "help")))
-            .to_string(),
-        HashMap::from([(
-            "surfaces".to_string(),
-            serde_json::to_value(
-                &(std::collections::HashSet::from([
-                    "panel".to_string(),
-                    "shortcut".to_string(),
-                    "aitools".to_string(),
-                ])
-                .iter()
-                .cloned()
-                .collect::<std::collections::HashSet<_>>()),
-            )
-            .unwrap(),
-        )]),
-    )]
+    vec![make_action("help".to_string(), "overview".to_string(), "ヘルプを表示".to_string(), "help".to_string(), ROOT_LABELS.iter().find(|(__k, _)| *__k == "help").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "help"))).to_string(), HashMap::from([("surfaces".to_string(), serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "aitools".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap())]))]
 }
 
 pub fn default_action_specs() -> Vec<ActionSpec> {
@@ -3014,106 +1965,37 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (core/general/action_registry.py:653:4)
     use crate::core::game::hub::game_guides::GAME_ORDER;
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
-    specs.extend(build_general_actions(
-        &(serde_json::to_value(&(GENERAL_ACTIONS)).unwrap()),
-        &(serde_json::to_value(&(GENERAL_GENRES)).unwrap()),
-    ));
+    specs.extend(build_general_actions(&(serde_json::to_value(&(GENERAL_ACTIONS)).unwrap()), &(serde_json::to_value(&(GENERAL_GENRES)).unwrap())));
     specs.extend(build_vc_actions());
-    specs.extend(build_game_actions(
-        (GAME_ORDER)
-            .iter()
-            .map(|__x| serde_json::Value::String((*__x).to_string()))
-            .collect::<Vec<_>>(),
-        &(crate::core::game::hub::game_guides::__global_GAME_GUIDES()
-            .lock()
-            .unwrap()
-            .clone()),
-    ));
-    specs.extend(build_support_actions(
-        crate::core::support::common::__data_SUPPORT_ACTIONS(),
-        SUPPORT_ACTIONS_BY_GENRE,
-        &(serde_json::to_value(&(SUPPORT_GENRES)).unwrap()),
-    ));
+    specs.extend(build_game_actions((GAME_ORDER).iter().map(|__x| serde_json::Value::String((*__x).to_string())).collect::<Vec<_>>(), &(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())));
+    specs.extend(build_support_actions(crate::core::support::common::__data_SUPPORT_ACTIONS(), SUPPORT_ACTIONS_BY_GENRE, &(serde_json::to_value(&(SUPPORT_GENRES)).unwrap())));
     specs.extend(build_help_actions());
     specs
 }
 
 pub fn __global__default_registry() -> &'static std::sync::Mutex<Option<ActionRegistry>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<ActionRegistry>>> =
-        std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<ActionRegistry>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
 pub fn default_registry() -> ActionRegistry {
-    if __global__default_registry()
-        .lock()
-        .unwrap()
-        .clone()
-        .is_none()
-    {
-        *__global__default_registry().lock().unwrap() =
-            Some(ActionRegistry::new(default_action_specs()));
+    if __global__default_registry().lock().unwrap().clone().is_none() {
+        *__global__default_registry().lock().unwrap() = Some(ActionRegistry::new(default_action_specs()));
     }
     (__global__default_registry().lock().unwrap().clone()).unwrap()
 }
 
-pub fn build_shortcut_roots(
-    mut specs: Option<Vec<ActionSpec>>,
-) -> HashMap<String, (String, Vec<Value>)> {
+pub fn build_shortcut_roots(mut specs: Option<Vec<ActionSpec>>) -> HashMap<String, (String, Vec<Value>)> {
     if specs.is_none() {
         specs = Some(default_registry().all());
     }
-    let mut by_root: HashMap<String, Vec<Value>> = {
-        let __t = (ROOT_ORDER);
-        vec![
-            __t.0.clone(),
-            __t.1.clone(),
-            __t.2.clone(),
-            __t.3.clone(),
-            __t.4.clone(),
-        ]
-        .into_iter()
-    }
-    .map(|root| (root.to_string(), vec![]))
-    .collect::<std::collections::HashMap<_, _>>();
+    let mut by_root: HashMap<String, Vec<Value>> = { let __t = (ROOT_ORDER); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.to_string(), vec![])).collect::<std::collections::HashMap<_, _>>();
     for spec in specs.clone().unwrap() {
         if spec.surfaces.contains(&"shortcut") && by_root.contains_key(&spec.root) {
-            by_root
-                .get(&spec.root)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root)))
-                .clone()
-                .push(serde_json::to_value(&((spec.label, spec.value))).unwrap());
+            by_root.get(&spec.root).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))).clone().push(serde_json::to_value(&((spec.label, spec.value))).unwrap());
         }
     }
-    {
-        let __t = (ROOT_ORDER);
-        vec![
-            __t.0.clone(),
-            __t.1.clone(),
-            __t.2.clone(),
-            __t.3.clone(),
-            __t.4.clone(),
-        ]
-        .into_iter()
-    }
-    .map(|root| {
-        (
-            root.to_string(),
-            (
-                ROOT_LABELS
-                    .iter()
-                    .find(|(__k, _)| *__k == root)
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))
-                    .to_string(),
-                by_root
-                    .get(root)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))
-                    .clone(),
-            ),
-        )
-    })
-    .collect::<std::collections::HashMap<_, _>>()
+    { let __t = (ROOT_ORDER); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.to_string(), (ROOT_LABELS.iter().find(|(__k, _)| *__k == root).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root))).to_string(), by_root.get(root).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root))).clone()))).collect::<std::collections::HashMap<_, _>>()
 }
 
 fn main() {}

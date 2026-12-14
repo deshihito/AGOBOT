@@ -1,222 +1,226 @@
 {
- "source": "core/ads.py",
- "from": "python",
- "to": "rust",
- "total": 304,
- "full": 264,
- "partial": 28,
- "unsupported": [
-  {
-   "src": "core/ads.py:91:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_kv_factory` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/ads.py:95:11",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/ads.py:98:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `set_kv_factory` has unannotated parameter(s): factory"
-  },
-  {
-   "src": "core/ads.py:156:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
-  {
-   "src": "core/ads.py:157:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
-  {
-   "src": "core/ads.py:159:23",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/ads.py:160:36",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/ads.py:160:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `keys` has no rule"
-  },
-  {
-   "src": "core/ads.py:160:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `keys` has no rule"
-  },
-  {
-   "src": "core/ads.py:180:49",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `done` has no rule"
-  },
-  {
-   "src": "core/ads.py:182:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope"
-  },
-  {
-   "src": "core/ads.py:186:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_task` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/ads.py:33:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/ads.py:34:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `itertools` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/ads.py:35:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/ads.py:36:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/ads.py:37:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/ads.py:40:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/ads.py:63:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `CREATIVES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/ads.py:76:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_slot_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/ads.py:76:16",
-   "node": "Call",
-   "rule": "py-stdlib-itertools",
-   "reason": "itertools.count modelled with i64 counter"
-  },
-  {
-   "src": "core/ads.py:77:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_house_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/ads.py:77:17",
-   "node": "Call",
-   "rule": "py-stdlib-itertools",
-   "reason": "itertools.count modelled with i64 counter"
-  },
-  {
-   "src": "core/ads.py:78:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_partner_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/ads.py:78:19",
-   "node": "Call",
-   "rule": "py-stdlib-itertools",
-   "reason": "itertools.count modelled with i64 counter"
-  },
-  {
-   "src": "core/ads.py:81:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/ads.py:82:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/ads.py:83:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/ads.py:86:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/ads.py:116:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/ads.py:152:12",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/ads.py:160:12",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/ads.py:160:68",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/ads.py:177:12",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/ads.py",
+ "dotted": "core.ads",
+ "coverage": {
+  "source": "core/ads.py",
+  "from": "python",
+  "to": "rust",
+  "total": 304,
+  "full": 264,
+  "partial": 28,
+  "unsupported": [
+   {
+    "src": "core/ads.py:91:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_kv_factory` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/ads.py:95:11",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "core/ads.py:98:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `set_kv_factory` has unannotated parameter(s): factory"
+   },
+   {
+    "src": "core/ads.py:156:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `load_all` has no rule"
+   },
+   {
+    "src": "core/ads.py:157:25",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `load_all` has no rule"
+   },
+   {
+    "src": "core/ads.py:159:23",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "core/ads.py:160:36",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "core/ads.py:160:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `keys` has no rule"
+   },
+   {
+    "src": "core/ads.py:160:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `keys` has no rule"
+   },
+   {
+    "src": "core/ads.py:180:49",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `done` has no rule"
+   },
+   {
+    "src": "core/ads.py:182:4",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope"
+   },
+   {
+    "src": "core/ads.py:186:28",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `create_task` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/ads.py:33:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/ads.py:34:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `itertools` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/ads.py:35:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/ads.py:36:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/ads.py:37:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/ads.py:40:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/ads.py:63:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `CREATIVES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/ads.py:76:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_slot_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/ads.py:76:16",
+    "node": "Call",
+    "rule": "py-stdlib-itertools",
+    "reason": "itertools.count modelled with i64 counter"
+   },
+   {
+    "src": "core/ads.py:77:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_house_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/ads.py:77:17",
+    "node": "Call",
+    "rule": "py-stdlib-itertools",
+    "reason": "itertools.count modelled with i64 counter"
+   },
+   {
+    "src": "core/ads.py:78:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_partner_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/ads.py:78:19",
+    "node": "Call",
+    "rule": "py-stdlib-itertools",
+    "reason": "itertools.count modelled with i64 counter"
+   },
+   {
+    "src": "core/ads.py:81:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/ads.py:82:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/ads.py:83:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/ads.py:86:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/ads.py:116:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/ads.py:152:12",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/ads.py:160:12",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/ads.py:160:68",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/ads.py:177:12",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

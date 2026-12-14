@@ -1,445 +1,443 @@
 {
- "source": "tests/test_hanafuda_image.py",
- "from": "python",
- "to": "rust",
- "total": 658,
- "full": 587,
- "partial": 42,
- "unsupported": [
-  {
-   "src": "tests/test_hanafuda_image.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda_hand"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:25:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `png` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:29:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `card_pixel` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:45:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:84:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:89:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:90:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:93:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `mean_saturation` has unannotated parameter(s): data"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:124:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:128:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:147:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:155:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:156:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:157:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:159:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:160:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:172:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:192:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_hanafuda_image.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:17:0",
-   "node": "Import",
-   "rule": "py-pil",
-   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:36:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `by_tag` inferred from same-module call sites/defaults: tag: String"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:36:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `by_tag` inferred as `i64`"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:37:11",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:37:30",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:64:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:64:33",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:65:21",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:66:23",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:70:16",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:70:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:70:36",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:72:29",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:80:16",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:80:35",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:87:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:100:22",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:100:41",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:102:19",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:102:38",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1376:35",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1376:35",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:113:59",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1376:35",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1376:35",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:131:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:137:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_members` inferred as `HashMap<i64, _Member>`"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:138:11",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:145:16",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:146:17",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:146:36",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:146:63",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:148:16",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:148:40",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:165:25",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:178:17",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:180:70",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:181:28",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:184:22",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:185:61",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_hanafuda_image.py",
+ "dotted": "tests.test_hanafuda_image",
+ "coverage": {
+  "source": "tests/test_hanafuda_image.py",
+  "from": "python",
+  "to": "rust",
+  "total": 661,
+  "full": 591,
+  "partial": 42,
+  "unsupported": [
+   {
+    "src": "tests/test_hanafuda_image.py:12:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `inspect` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:20:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda_hand"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:21:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:25:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `png` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:29:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `card_pixel` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:45:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:52:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:76:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:77:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:79:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:83:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:84:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:89:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:90:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:93:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `mean_saturation` has unannotated parameter(s): data"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:104:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:117:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:124:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:128:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:147:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:151:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:156:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `dict` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:157:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:158:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:159:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:160:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:172:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:192:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_hanafuda_image.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:17:0",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:36:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `by_tag` inferred from same-module call sites/defaults: tag: String"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:36:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `by_tag` inferred as `i64`"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:37:11",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:37:30",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:64:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:64:33",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:65:21",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:66:23",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:70:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:70:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:70:36",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:72:29",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:80:16",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:80:35",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:87:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:100:22",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:100:41",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:102:19",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:102:38",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/hub/board_image.py:1376:35",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/game/hub/board_image.py:1376:35",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:113:59",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/game/hub/board_image.py:1376:35",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/game/hub/board_image.py:1376:35",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:131:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:137:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_members` inferred as `HashMap<i64, _Member>`"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:138:11",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:145:16",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:146:17",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:146:36",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:146:63",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:148:16",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:148:40",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:165:25",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:178:17",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:180:70",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:181:28",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:184:22",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_hanafuda_image.py:185:61",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

@@ -1,985 +1,989 @@
 {
- "source": "tests/test_voice_session.py",
- "from": "python",
- "to": "rust",
- "total": 1178,
- "full": 879,
- "partial": 168,
- "unsupported": [
-  {
-   "src": "tests/test_voice_session.py:47:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_view_text` has unannotated parameter(s): view"
-  },
-  {
-   "src": "tests/test_voice_session.py:69:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_voice_session.py:103:11",
-   "node": "Compare",
-   "rule": "py-identity-cmp",
-   "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:108:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `move_to` has unannotated parameter `channel`"
-  },
-  {
-   "src": "tests/test_voice_session.py:111:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `listen` has unannotated parameter `sink`"
-  },
-  {
-   "src": "tests/test_voice_session.py:121:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `play` has unannotated parameter `source`"
-  },
-  {
-   "src": "tests/test_voice_session.py:140:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `connect` has unannotated parameter `cls`"
-  },
-  {
-   "src": "tests/test_voice_session.py:154:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "tests/test_voice_session.py:158:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_world` has unannotated parameter(s): guild_id"
-  },
-  {
-   "src": "tests/test_voice_session.py:175:15",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:182:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_ctx` has unannotated parameter(s): world, bot"
-  },
-  {
-   "src": "tests/test_voice_session.py:189:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `state` has unannotated parameter(s): channel"
-  },
-  {
-   "src": "tests/test_voice_session.py:197:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `__call__` has unannotated parameter `reason`"
-  },
-  {
-   "src": "tests/test_voice_session.py:203:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:213:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:214:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:218:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:218:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:220:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:220:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:226:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:227:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:229:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:233:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:235:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:239:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:239:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:240:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:240:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:242:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:243:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:244:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:245:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:249:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:249:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:250:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:250:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:252:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:256:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:257:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remove` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:258:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:258:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:259:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:263:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:265:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:266:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:267:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:272:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:274:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:274:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:275:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:276:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:277:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:278:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:282:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:283:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:283:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:284:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:285:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:286:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:287:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:288:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:292:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:293:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:294:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:295:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:296:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:297:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:298:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:302:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:305:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:305:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:306:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:307:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:308:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:309:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:314:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:314:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:317:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `vc_state` has unannotated parameter(s): v"
-  },
-  {
-   "src": "tests/test_voice_session.py:319:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:320:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:321:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:322:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:323:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:328:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `broken` has unannotated parameter(s): reason"
-  },
-  {
-   "src": "tests/test_voice_session.py:330:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:330:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:332:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `release` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:333:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:339:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:339:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:340:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:342:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:343:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:344:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:351:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:351:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:355:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_voice_state_update` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:356:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:357:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:360:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_voice_state_update` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:361:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:363:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:370:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:371:18",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:373:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:378:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:378:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:384:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_voice_state_update` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:387:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:388:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:392:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:392:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:395:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_voice_state_update` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:398:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:402:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:403:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:403:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:404:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:408:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_voice_state_update` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:410:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:414:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:415:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:416:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `release` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:417:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `acquire` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:418:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_voice_session.py:419:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:420:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:421:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:425:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_voice_session.py:578:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_voice_session.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_voice_session.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_voice_session.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_voice_session.py:15:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_voice_session.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_voice_session.py:20:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_voice_session.py:27:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_voice_session.py:63:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_voice_session.py:83:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_edit` inferred as `()`"
-  },
-  {
-   "src": "tests/test_voice_session.py:86:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `text` inferred as `String`"
-  },
-  {
-   "src": "tests/test_voice_session.py:90:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_voice_session.py:97:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_connected` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_voice_session.py:105:50",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_voice_session.py:106:35",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_voice_session.py:115:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_listening` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_voice_session.py:127:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_playing` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_voice_session.py:130:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `is_paused` inferred as `bool`"
-  },
-  {
-   "src": "tests/test_voice_session.py:134:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_voice_session.py:147:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_voice_session.py:172:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_bot` inferred as `(__XlateNamespace, VoiceSessionManager)`"
-  },
-  {
-   "src": "tests/test_voice_session.py:173:10",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_voice_session.py:173:37",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_voice_session.py:193:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_voice_session.py:201:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `settle` inferred from same-module call sites/defaults: times: i64"
-  },
-  {
-   "src": "tests/test_voice_session.py:273:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_voice_session.py:367:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_voice_session.py:21:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_voice_session.py:22:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_voice_session.py:24:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_voice_session.py:25:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_voice_session.py",
+ "dotted": "tests.test_voice_session",
+ "coverage": {
+  "source": "tests/test_voice_session.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1178,
+  "full": 879,
+  "partial": 168,
+  "unsupported": [
+   {
+    "src": "tests/test_voice_session.py:47:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_view_text` has unannotated parameter(s): view"
+   },
+   {
+    "src": "tests/test_voice_session.py:69:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `send` has unannotated parameter `content`"
+   },
+   {
+    "src": "tests/test_voice_session.py:103:11",
+    "node": "Compare",
+    "rule": "py-identity-cmp",
+    "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
+   },
+   {
+    "src": "tests/test_voice_session.py:108:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `move_to` has unannotated parameter `channel`"
+   },
+   {
+    "src": "tests/test_voice_session.py:111:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `listen` has unannotated parameter `sink`"
+   },
+   {
+    "src": "tests/test_voice_session.py:121:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `play` has unannotated parameter `source`"
+   },
+   {
+    "src": "tests/test_voice_session.py:140:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `connect` has unannotated parameter `cls`"
+   },
+   {
+    "src": "tests/test_voice_session.py:154:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `get_channel` has unannotated parameter `channel_id`"
+   },
+   {
+    "src": "tests/test_voice_session.py:158:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `make_world` has unannotated parameter(s): guild_id"
+   },
+   {
+    "src": "tests/test_voice_session.py:175:15",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_voice_session.py:182:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fake_ctx` has unannotated parameter(s): world, bot"
+   },
+   {
+    "src": "tests/test_voice_session.py:189:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `state` has unannotated parameter(s): channel"
+   },
+   {
+    "src": "tests/test_voice_session.py:197:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `__call__` has unannotated parameter `reason`"
+   },
+   {
+    "src": "tests/test_voice_session.py:203:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_voice_session.py:213:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:214:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:218:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:218:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:220:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:220:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:226:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:227:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:229:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:233:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:235:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:239:20",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:239:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:240:20",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:240:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:242:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:243:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:244:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:245:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:249:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:249:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:250:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:250:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:252:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:256:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:257:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `remove` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:258:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:258:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:259:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:263:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:265:22",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:266:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:267:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:272:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:274:27",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:274:27",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:275:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:276:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:277:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:278:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:282:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:283:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:283:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:284:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:285:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:286:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:287:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:288:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:292:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:293:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:294:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:295:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:296:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:297:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:298:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:302:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:305:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:305:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:306:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:307:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:308:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:309:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:314:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:314:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:317:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `vc_state` has unannotated parameter(s): v"
+   },
+   {
+    "src": "tests/test_voice_session.py:319:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:320:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:321:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:322:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:323:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:328:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `broken` has unannotated parameter(s): reason"
+   },
+   {
+    "src": "tests/test_voice_session.py:330:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:330:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:332:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `release` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:333:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:339:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:339:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:340:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_voice_session.py:342:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:343:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:344:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:351:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:351:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:355:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `on_voice_state_update` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:356:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:357:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_voice_session.py:360:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `on_voice_state_update` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:361:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_voice_session.py:363:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:370:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:371:18",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_voice_session.py:373:16",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:378:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:378:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:384:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `on_voice_state_update` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:387:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:388:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:392:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:392:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:395:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `on_voice_state_update` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:398:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:402:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:403:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_voice_session.py:403:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:404:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:408:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `on_voice_state_update` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:410:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:414:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:415:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:416:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `release` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:417:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `acquire` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:418:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "tests/test_voice_session.py:419:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:420:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:421:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_session.py:425:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   },
+   {
+    "src": "tests/test_voice_session.py:578:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_voice_session.py:12:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_voice_session.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_voice_session.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_voice_session.py:15:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_voice_session.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_voice_session.py:20:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_voice_session.py:27:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_voice_session.py:63:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_voice_session.py:83:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_edit` inferred as `()`"
+   },
+   {
+    "src": "tests/test_voice_session.py:86:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `text` inferred as `String`"
+   },
+   {
+    "src": "tests/test_voice_session.py:90:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_voice_session.py:97:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_connected` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_voice_session.py:105:50",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_voice_session.py:106:35",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_voice_session.py:115:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_listening` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_voice_session.py:127:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_playing` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_voice_session.py:130:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_paused` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_voice_session.py:134:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_voice_session.py:147:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_voice_session.py:172:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `make_bot` inferred as `(__XlateNamespace, VoiceSessionManager)`"
+   },
+   {
+    "src": "tests/test_voice_session.py:173:10",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_voice_session.py:173:37",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_voice_session.py:193:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_voice_session.py:201:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `settle` inferred from same-module call sites/defaults: times: i64"
+   },
+   {
+    "src": "tests/test_voice_session.py:273:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_voice_session.py:367:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_voice_session.py:21:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_voice_session.py:22:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_voice_session.py:24:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_voice_session.py:25:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

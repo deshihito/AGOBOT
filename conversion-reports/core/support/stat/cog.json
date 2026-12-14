@@ -1,107 +1,111 @@
 {
- "source": "core/support/stat/cog.py",
- "from": "python",
- "to": "rust",
- "total": 74,
- "full": 59,
- "partial": 5,
- "unsupported": [
-  {
-   "src": "core/support/stat/cog.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `importlib.metadata` has no Rust mapping"
-  },
-  {
-   "src": "core/support/stat/cog.py:16:11",
-   "node": "Attribute",
-   "rule": "py-discord-cog",
-   "reason": "discord transport attribute .author is unsupported"
-  },
-  {
-   "src": "core/support/stat/cog.py:19:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/stat/cog.py:20:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (discord_version) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/stat/cog.py:27:78",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `distributions` has no rule"
-  },
-  {
-   "src": "core/support/stat/cog.py:27:78",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `distributions` has no rule"
-  },
-  {
-   "src": "core/support/stat/cog.py:31:18",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .send() is unsupported"
-  },
-  {
-   "src": "core/support/stat/cog.py:33:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/stat/cog.py:33:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.File` has no rule"
-  },
-  {
-   "src": "core/support/stat/cog.py:34:18",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .send() is unsupported"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/stat/cog.py:1:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/stat/cog.py:2:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/stat/cog.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/stat/cog.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/stat/cog.py:27:31",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/support/stat/cog.py",
+ "dotted": "core.support.stat.cog",
+ "coverage": {
+  "source": "core/support/stat/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 74,
+  "full": 59,
+  "partial": 5,
+  "unsupported": [
+   {
+    "src": "core/support/stat/cog.py:6:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `importlib.metadata` has no Rust mapping"
+   },
+   {
+    "src": "core/support/stat/cog.py:16:11",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .author is unsupported"
+   },
+   {
+    "src": "core/support/stat/cog.py:19:25",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "core/support/stat/cog.py:20:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (discord_version) escape into enclosing scope"
+   },
+   {
+    "src": "core/support/stat/cog.py:27:78",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `distributions` has no rule"
+   },
+   {
+    "src": "core/support/stat/cog.py:27:78",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `distributions` has no rule"
+   },
+   {
+    "src": "core/support/stat/cog.py:31:18",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .send() is unsupported"
+   },
+   {
+    "src": "core/support/stat/cog.py:33:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/stat/cog.py:33:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `discord.File` has no rule"
+   },
+   {
+    "src": "core/support/stat/cog.py:34:18",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .send() is unsupported"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/stat/cog.py:1:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/stat/cog.py:2:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/stat/cog.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/stat/cog.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/stat/cog.py:27:31",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

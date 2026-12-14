@@ -1,107 +1,111 @@
 {
- "source": "core/support/auto_defer.py",
- "from": "python",
- "to": "rust",
- "total": 55,
- "full": 40,
- "partial": 4,
- "unsupported": [
-  {
-   "src": "core/support/auto_defer.py:40:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ui.modal` has no Rust mapping"
-  },
-  {
-   "src": "core/support/auto_defer.py:41:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ui.view` has no Rust mapping"
-  },
-  {
-   "src": "core/support/auto_defer.py:62:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `auto_defer_exempt` has unannotated parameter(s): func"
-  },
-  {
-   "src": "core/support/auto_defer.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `defer_if_not_done` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auto_defer.py:88:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `send_or_followup` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/auto_defer.py:100:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_is_exempt` has unannotated parameter(s): view, item"
-  },
-  {
-   "src": "core/support/auto_defer.py:111:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_watchdog` has unannotated parameter(s): view, item, interaction"
-  },
-  {
-   "src": "core/support/auto_defer.py:126:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_scheduled_task_with_auto_defer` has unannotated parameter(s): self, item, interaction"
-  },
-  {
-   "src": "core/support/auto_defer.py:138:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_modal_scheduled_task_with_auto_defer` has unannotated parameter(s): self, interaction, components, namespace"
-  },
-  {
-   "src": "core/support/auto_defer.py:157:4",
-   "node": "Global",
-   "rule": "py-global",
-   "reason": "global variable has no statically known type/initial value"
-  },
-  {
-   "src": "core/support/auto_defer.py:163:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `info` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/auto_defer.py:36:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/auto_defer.py:37:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/auto_defer.py:39:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/support/auto_defer.py:43:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/support/auto_defer.py",
+ "dotted": "core.support.auto_defer",
+ "coverage": {
+  "source": "core/support/auto_defer.py",
+  "from": "python",
+  "to": "rust",
+  "total": 55,
+  "full": 40,
+  "partial": 4,
+  "unsupported": [
+   {
+    "src": "core/support/auto_defer.py:40:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ui.modal` has no Rust mapping"
+   },
+   {
+    "src": "core/support/auto_defer.py:41:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ui.view` has no Rust mapping"
+   },
+   {
+    "src": "core/support/auto_defer.py:62:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `auto_defer_exempt` has unannotated parameter(s): func"
+   },
+   {
+    "src": "core/support/auto_defer.py:68:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `defer_if_not_done` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auto_defer.py:88:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `send_or_followup` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/auto_defer.py:100:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_is_exempt` has unannotated parameter(s): view, item"
+   },
+   {
+    "src": "core/support/auto_defer.py:111:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_watchdog` has unannotated parameter(s): view, item, interaction"
+   },
+   {
+    "src": "core/support/auto_defer.py:126:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_scheduled_task_with_auto_defer` has unannotated parameter(s): self, item, interaction"
+   },
+   {
+    "src": "core/support/auto_defer.py:138:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_modal_scheduled_task_with_auto_defer` has unannotated parameter(s): self, interaction, components, namespace"
+   },
+   {
+    "src": "core/support/auto_defer.py:157:4",
+    "node": "Global",
+    "rule": "py-global",
+    "reason": "global variable has no statically known type/initial value"
+   },
+   {
+    "src": "core/support/auto_defer.py:163:4",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `info` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/auto_defer.py:36:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/auto_defer.py:37:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/auto_defer.py:39:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/auto_defer.py:43:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

@@ -1,101 +1,105 @@
 {
- "source": "core/support/panel.py",
- "from": "python",
- "to": "rust",
- "total": 64,
- "full": 50,
- "partial": 3,
- "unsupported": [
-  {
-   "src": "core/support/panel.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:96:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:115:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:177:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:212:0",
-   "node": "Call",
-   "rule": "py-discord-ui",
-   "reason": "discord.ui.Button keyword 'label' type is not provable"
-  },
-  {
-   "src": "core/support/panel.py:231:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/panel.py:246:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:277:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:317:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/panel.py:350:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/panel.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/support/panel.py:173:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/panel.py:173:12",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/support/panel.py",
+ "dotted": "core.support.panel",
+ "coverage": {
+  "source": "core/support/panel.py",
+  "from": "python",
+  "to": "rust",
+  "total": 64,
+  "full": 50,
+  "partial": 3,
+  "unsupported": [
+   {
+    "src": "core/support/panel.py:8:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:41:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:96:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Select is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:115:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Select is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:177:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Select is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:212:0",
+    "node": "Call",
+    "rule": "py-discord-ui",
+    "reason": "discord.ui.Button keyword 'label' type is not provable"
+   },
+   {
+    "src": "core/support/panel.py:231:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/panel.py:246:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:277:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:317:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/support/panel.py:350:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/panel.py:5:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   },
+   {
+    "src": "core/support/panel.py:173:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/panel.py:173:12",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a dynamic Value (array/string only)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

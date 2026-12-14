@@ -26,10 +26,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -38,29 +35,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -70,10 +55,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -83,9 +65,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -100,18 +81,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -130,97 +103,22 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
@@ -230,9 +128,7 @@ fn __xlate_parse_int(s: &str) -> i64 {
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
-    unsafe fn clone(_: *const ()) -> RawWaker {
-        raw()
-    }
+    unsafe fn clone(_: *const ()) -> RawWaker { raw() }
     unsafe fn wake(_: *const ()) {}
     unsafe fn wake_by_ref(_: *const ()) {}
     unsafe fn drop(_: *const ()) {}
@@ -280,7 +176,10 @@ impl std::fmt::Debug for __XlateObject {
     }
 }
 impl serde::Serialize for __XlateObject {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
         // A bare object() has no JSON representation; absorbed
         // into a Value slot it becomes an empty object (identity
         // is lost, as with any object -> JSON absorption).
@@ -290,116 +189,44 @@ impl serde::Serialize for __XlateObject {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct __XlateColor {
-    pub value: i64,
-}
+pub struct __XlateColor { pub value: i64 }
 impl __XlateColor {
-    fn new(value: i64) -> Self {
-        Self { value }
-    }
-    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
-        Self {
-            value: (r << 16) + (g << 8) + b,
-        }
-    }
-    fn teal() -> Self {
-        Self::new(0x1abc9c)
-    }
-    fn dark_teal() -> Self {
-        Self::new(0x11806a)
-    }
-    fn green() -> Self {
-        Self::new(0x2ecc71)
-    }
-    fn dark_green() -> Self {
-        Self::new(0x1f8b4c)
-    }
-    fn blue() -> Self {
-        Self::new(0x3498db)
-    }
-    fn dark_blue() -> Self {
-        Self::new(0x206694)
-    }
-    fn purple() -> Self {
-        Self::new(0x9b59b6)
-    }
-    fn dark_purple() -> Self {
-        Self::new(0x71368a)
-    }
-    fn magenta() -> Self {
-        Self::new(0xe91e63)
-    }
-    fn dark_magenta() -> Self {
-        Self::new(0xad1457)
-    }
-    fn gold() -> Self {
-        Self::new(0xf1c40f)
-    }
-    fn dark_gold() -> Self {
-        Self::new(0xc27c0e)
-    }
-    fn orange() -> Self {
-        Self::new(0xe67e22)
-    }
-    fn dark_orange() -> Self {
-        Self::new(0xa84300)
-    }
-    fn red() -> Self {
-        Self::new(0xe74c3c)
-    }
-    fn dark_red() -> Self {
-        Self::new(0x992d22)
-    }
-    fn lighter_grey() -> Self {
-        Self::new(0x95a5a6)
-    }
-    fn dark_grey() -> Self {
-        Self::new(0x607d8b)
-    }
-    fn light_grey() -> Self {
-        Self::new(0x979c9f)
-    }
-    fn darker_grey() -> Self {
-        Self::new(0x546e7a)
-    }
-    fn og_blurple() -> Self {
-        Self::new(0x7289da)
-    }
-    fn blurple() -> Self {
-        Self::new(0x5865f2)
-    }
-    fn greyple() -> Self {
-        Self::new(0x99aab5)
-    }
-    fn dark_theme() -> Self {
-        Self::new(0x1a1a1e)
-    }
-    fn fuchsia() -> Self {
-        Self::new(0xeb459e)
-    }
-    fn yellow() -> Self {
-        Self::new(0xfee75c)
-    }
-    fn brand_green() -> Self {
-        Self::new(0x57f287)
-    }
-    fn brand_red() -> Self {
-        Self::new(0xed4245)
-    }
-    fn pink() -> Self {
-        Self::new(0xeb459e)
-    }
-    fn default() -> Self {
-        Self::new(0)
-    }
-    fn random() -> Self {
-        Self::new(0)
-    }
+    fn new(value: i64) -> Self { Self { value } }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self { Self { value: (r << 16) + (g << 8) + b } }
+    fn teal() -> Self { Self::new(0x1abc9c) }
+    fn dark_teal() -> Self { Self::new(0x11806a) }
+    fn green() -> Self { Self::new(0x2ecc71) }
+    fn dark_green() -> Self { Self::new(0x1f8b4c) }
+    fn blue() -> Self { Self::new(0x3498db) }
+    fn dark_blue() -> Self { Self::new(0x206694) }
+    fn purple() -> Self { Self::new(0x9b59b6) }
+    fn dark_purple() -> Self { Self::new(0x71368a) }
+    fn magenta() -> Self { Self::new(0xe91e63) }
+    fn dark_magenta() -> Self { Self::new(0xad1457) }
+    fn gold() -> Self { Self::new(0xf1c40f) }
+    fn dark_gold() -> Self { Self::new(0xc27c0e) }
+    fn orange() -> Self { Self::new(0xe67e22) }
+    fn dark_orange() -> Self { Self::new(0xa84300) }
+    fn red() -> Self { Self::new(0xe74c3c) }
+    fn dark_red() -> Self { Self::new(0x992d22) }
+    fn lighter_grey() -> Self { Self::new(0x95a5a6) }
+    fn dark_grey() -> Self { Self::new(0x607d8b) }
+    fn light_grey() -> Self { Self::new(0x979c9f) }
+    fn darker_grey() -> Self { Self::new(0x546e7a) }
+    fn og_blurple() -> Self { Self::new(0x7289da) }
+    fn blurple() -> Self { Self::new(0x5865f2) }
+    fn greyple() -> Self { Self::new(0x99aab5) }
+    fn dark_theme() -> Self { Self::new(0x1a1a1e) }
+    fn fuchsia() -> Self { Self::new(0xeb459e) }
+    fn yellow() -> Self { Self::new(0xfee75c) }
+    fn brand_green() -> Self { Self::new(0x57f287) }
+    fn brand_red() -> Self { Self::new(0xed4245) }
+    fn pink() -> Self { Self::new(0xeb459e) }
+    fn default() -> Self { Self::new(0) }
+    fn random() -> Self { Self::new(0) }
 }
 impl std::fmt::Display for __XlateColor {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "#{:06x}", self.value)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "#{:06x}", self.value) }
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct __XlateEmbed {
@@ -415,150 +242,60 @@ pub struct __XlateEmbed {
     pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
-    fn new(
-        title: Option<String>,
-        description: Option<String>,
-        url: Option<String>,
-        color: Option<i64>,
-        timestamp: Option<String>,
-    ) -> Self {
-        Self {
-            title,
-            description,
-            url,
-            color,
-            timestamp,
-            footer: None,
-            image: None,
-            thumbnail: None,
-            author: None,
-            fields: Vec::new(),
-        }
+    fn new(title: Option<String>, description: Option<String>, url: Option<String>, color: Option<i64>, timestamp: Option<String>) -> Self {
+        Self { title, description, url, color, timestamp, footer: None, image: None, thumbnail: None, author: None, fields: Vec::new() }
     }
     fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
-        self.fields
-            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.fields.push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
         self.clone()
     }
     fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
-        let i = if index < 0 {
-            (self.fields.len() as i64 + index).max(0) as usize
-        } else {
-            (index as usize).min(self.fields.len())
-        };
-        self.fields.insert(
-            i,
-            serde_json::json!({ "inline": inline, "name": name, "value": value }),
-        );
+        let i = if index < 0 { (self.fields.len() as i64 + index).max(0) as usize } else { (index as usize).min(self.fields.len()) };
+        self.fields.insert(i, serde_json::json!({ "inline": inline, "name": name, "value": value }));
         self.clone()
     }
     fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
-        let i = if index < 0 {
-            (self.fields.len() as i64 + index) as usize
-        } else {
-            index as usize
-        };
+        let i = if index < 0 { (self.fields.len() as i64 + index) as usize } else { index as usize };
         self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
         self.clone()
     }
     fn remove_field(&mut self, index: i64) -> Self {
-        let i = if index < 0 {
-            (self.fields.len() as i64 + index) as usize
-        } else {
-            index as usize
-        };
-        if i < self.fields.len() {
-            self.fields.remove(i);
-        }
+        let i = if index < 0 { (self.fields.len() as i64 + index) as usize } else { index as usize };
+        if i < self.fields.len() { self.fields.remove(i); }
         self.clone()
     }
-    fn clear_fields(&mut self) -> Self {
-        self.fields.clear();
-        self.clone()
-    }
+    fn clear_fields(&mut self) -> Self { self.fields.clear(); self.clone() }
     fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
         let mut m = serde_json::Map::new();
-        if let Some(t) = text {
-            m.insert("text".to_string(), serde_json::Value::String(t));
-        }
-        if let Some(u) = icon_url {
-            m.insert("icon_url".to_string(), serde_json::Value::String(u));
-        }
+        if let Some(t) = text { m.insert("text".to_string(), serde_json::Value::String(t)); }
+        if let Some(u) = icon_url { m.insert("icon_url".to_string(), serde_json::Value::String(u)); }
         self.footer = Some(serde_json::Value::Object(m));
         self.clone()
     }
-    fn set_image(&mut self, url: String) -> Self {
-        self.image = Some(serde_json::json!({ "url": url }));
-        self.clone()
-    }
-    fn set_thumbnail(&mut self, url: String) -> Self {
-        self.thumbnail = Some(serde_json::json!({ "url": url }));
-        self.clone()
-    }
+    fn set_image(&mut self, url: String) -> Self { self.image = Some(serde_json::json!({ "url": url })); self.clone() }
+    fn set_thumbnail(&mut self, url: String) -> Self { self.thumbnail = Some(serde_json::json!({ "url": url })); self.clone() }
     fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
         let mut m = serde_json::Map::new();
         m.insert("name".to_string(), serde_json::Value::String(name));
-        if let Some(u) = url {
-            m.insert("url".to_string(), serde_json::Value::String(u));
-        }
-        if let Some(u) = icon_url {
-            m.insert("icon_url".to_string(), serde_json::Value::String(u));
-        }
+        if let Some(u) = url { m.insert("url".to_string(), serde_json::Value::String(u)); }
+        if let Some(u) = icon_url { m.insert("icon_url".to_string(), serde_json::Value::String(u)); }
         self.author = Some(serde_json::Value::Object(m));
         self.clone()
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut m = serde_json::Map::new();
-        if let Some(v) = &self.footer {
-            m.insert("footer".to_string(), v.clone());
-        }
-        if let Some(v) = &self.image {
-            m.insert("image".to_string(), v.clone());
-        }
-        if let Some(v) = &self.thumbnail {
-            m.insert("thumbnail".to_string(), v.clone());
-        }
-        if let Some(v) = &self.author {
-            m.insert("author".to_string(), v.clone());
-        }
-        if !self.fields.is_empty() {
-            m.insert(
-                "fields".to_string(),
-                serde_json::Value::Array(self.fields.clone()),
-            );
-        }
+        if let Some(v) = &self.footer { m.insert("footer".to_string(), v.clone()); }
+        if let Some(v) = &self.image { m.insert("image".to_string(), v.clone()); }
+        if let Some(v) = &self.thumbnail { m.insert("thumbnail".to_string(), v.clone()); }
+        if let Some(v) = &self.author { m.insert("author".to_string(), v.clone()); }
+        if !self.fields.is_empty() { m.insert("fields".to_string(), serde_json::Value::Array(self.fields.clone())); }
         m.insert("flags".to_string(), serde_json::json!(0));
-        if let Some(c) = self.color {
-            m.insert("color".to_string(), serde_json::json!(c));
-        }
-        if let Some(t) = &self.timestamp {
-            m.insert(
-                "timestamp".to_string(),
-                serde_json::Value::String(t.clone()),
-            );
-        }
-        m.insert(
-            "type".to_string(),
-            serde_json::Value::String("rich".to_string()),
-        );
-        if let Some(d) = &self.description {
-            if !d.is_empty() {
-                m.insert(
-                    "description".to_string(),
-                    serde_json::Value::String(d.clone()),
-                );
-            }
-        }
-        if let Some(u) = &self.url {
-            if !u.is_empty() {
-                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
-            }
-        }
-        if let Some(t) = &self.title {
-            if !t.is_empty() {
-                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
-            }
-        }
+        if let Some(c) = self.color { m.insert("color".to_string(), serde_json::json!(c)); }
+        if let Some(t) = &self.timestamp { m.insert("timestamp".to_string(), serde_json::Value::String(t.clone())); }
+        m.insert("type".to_string(), serde_json::Value::String("rich".to_string()));
+        if let Some(d) = &self.description { if !d.is_empty() { m.insert("description".to_string(), serde_json::Value::String(d.clone())); } }
+        if let Some(u) = &self.url { if !u.is_empty() { m.insert("url".to_string(), serde_json::Value::String(u.clone())); } }
+        if let Some(t) = &self.title { if !t.is_empty() { m.insert("title".to_string(), serde_json::Value::String(t.clone())); } }
         serde_json::Value::Object(m)
     }
 }
@@ -571,51 +308,23 @@ pub struct __XlateSelectOption {
     pub default: bool,
 }
 impl __XlateSelectOption {
-    fn new(
-        label: String,
-        value: String,
-        description: Option<String>,
-        emoji: Option<serde_json::Value>,
-        default: bool,
-    ) -> Self {
-        Self {
-            label,
-            value,
-            description,
-            emoji,
-            default,
-        }
+    fn new(label: String, value: String, description: Option<String>, emoji: Option<serde_json::Value>, default: bool) -> Self {
+        Self { label, value, description, emoji, default }
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut m = serde_json::Map::new();
-        m.insert(
-            "label".to_string(),
-            serde_json::Value::String(self.label.clone()),
-        );
-        m.insert(
-            "value".to_string(),
-            serde_json::Value::String(self.value.clone()),
-        );
+        m.insert("label".to_string(), serde_json::Value::String(self.label.clone()));
+        m.insert("value".to_string(), serde_json::Value::String(self.value.clone()));
         m.insert("default".to_string(), serde_json::json!(self.default));
-        if let Some(d) = &self.description {
-            m.insert(
-                "description".to_string(),
-                serde_json::Value::String(d.clone()),
-            );
-        }
-        if let Some(e) = &self.emoji {
-            m.insert("emoji".to_string(), e.clone());
-        }
+        if let Some(d) = &self.description { m.insert("description".to_string(), serde_json::Value::String(d.clone())); }
+        if let Some(e) = &self.emoji { m.insert("emoji".to_string(), e.clone()); }
         serde_json::Value::Object(m)
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -625,27 +334,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -658,24 +354,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -691,35 +372,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
@@ -750,11 +415,7 @@ impl __XlateNamespace {
             match v {
                 serde_json::Value::Null => "None".to_string(),
                 serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
+                    if *b { "True".to_string() } else { "False".to_string() }
                 }
                 serde_json::Value::String(s) => format!("'{}'", s),
                 serde_json::Value::Array(a) => format!(
@@ -785,7 +446,10 @@ impl std::fmt::Display for __XlateNamespace {
     }
 }
 impl serde::Serialize for __XlateNamespace {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeMap;
         let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
         for (k, v) in &self.attrs {
@@ -836,11 +500,7 @@ impl __XlatePartialEmoji {
     pub fn from_str(__s: String) -> Self {
         // PartialEmoji.from_str does not parse <:name:id> in 2.7.1;
         // the whole string becomes the name (oracle-measured).
-        Self {
-            name: __s,
-            id: None,
-            animated: false,
-        }
+        Self { name: __s, id: None, animated: false }
     }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
@@ -851,33 +511,18 @@ impl __XlatePartialEmoji {
                 None => serde_json::Value::Null,
             },
         );
-        __m.insert(
-            "name".to_string(),
-            serde_json::Value::String(self.name.clone()),
-        );
+        __m.insert("name".to_string(), serde_json::Value::String(self.name.clone()));
         if self.animated {
             __m.insert("animated".to_string(), serde_json::json!(true));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_name(&self) -> String {
-        self.name.clone()
-    }
-    pub fn set_name(&mut self, __v: String) {
-        self.name = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.id
-    }
-    pub fn set_id(&mut self, __v: Option<i64>) {
-        self.id = __v;
-    }
-    pub fn get_animated(&self) -> bool {
-        self.animated
-    }
-    pub fn set_animated(&mut self, __v: bool) {
-        self.animated = __v;
-    }
+    pub fn get_name(&self) -> String { self.name.clone() }
+    pub fn set_name(&mut self, __v: String) { self.name = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.id }
+    pub fn set_id(&mut self, __v: Option<i64>) { self.id = __v; }
+    pub fn get_animated(&self) -> bool { self.animated }
+    pub fn set_animated(&mut self, __v: bool) { self.animated = __v; }
 }
 impl std::fmt::Display for __XlatePartialEmoji {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -901,30 +546,17 @@ pub struct __XlateSelectDefaultValue {
 }
 #[allow(dead_code)]
 impl __XlateSelectDefaultValue {
-    pub fn new(id: i64, kind: String) -> Self {
-        Self { id, kind }
-    }
+    pub fn new(id: i64, kind: String) -> Self { Self { id, kind } }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
         __m.insert("id".to_string(), serde_json::json!(self.id));
-        __m.insert(
-            "type".to_string(),
-            serde_json::Value::String(self.kind.clone()),
-        );
+        __m.insert("type".to_string(), serde_json::Value::String(self.kind.clone()));
         serde_json::Value::Object(__m)
     }
-    pub fn get_id(&self) -> i64 {
-        self.id
-    }
-    pub fn set_id(&mut self, __v: i64) {
-        self.id = __v;
-    }
-    pub fn get_type(&self) -> String {
-        self.kind.clone()
-    }
-    pub fn set_type(&mut self, __v: String) {
-        self.kind = __v;
-    }
+    pub fn get_id(&self) -> i64 { self.id }
+    pub fn set_id(&mut self, __v: i64) { self.id = __v; }
+    pub fn get_type(&self) -> String { self.kind.clone() }
+    pub fn set_type(&mut self, __v: String) { self.kind = __v; }
 }
 
 // ---- Button ----
@@ -976,20 +608,10 @@ impl __XlateButton {
             style = 6;
         }
         __xlate_discord_check_row(row);
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateButtonInner {
-                style,
-                label,
-                disabled,
-                custom_id,
-                url,
-                emoji,
-                row,
-                rendered_row: None,
-                sku_id,
-                id,
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateButtonInner {
+            style, label, disabled, custom_id, url, emoji, row,
+            rendered_row: None, sku_id, id,
+        })))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __b = self.0.borrow();
@@ -1002,26 +624,17 @@ impl __XlateButton {
         }
         if let Some(__sku) = __b.sku_id {
             if __sku != 0 {
-                __m.insert(
-                    "sku_id".to_string(),
-                    serde_json::Value::String(__sku.to_string()),
-                );
+                __m.insert("sku_id".to_string(), serde_json::Value::String(__sku.to_string()));
             }
         }
         if let Some(__label) = &__b.label {
             if !__label.is_empty() {
-                __m.insert(
-                    "label".to_string(),
-                    serde_json::Value::String(__label.clone()),
-                );
+                __m.insert("label".to_string(), serde_json::Value::String(__label.clone()));
             }
         }
         if let Some(__cid) = &__b.custom_id {
             if !__cid.is_empty() {
-                __m.insert(
-                    "custom_id".to_string(),
-                    serde_json::Value::String(__cid.clone()),
-                );
+                __m.insert("custom_id".to_string(), serde_json::Value::String(__cid.clone()));
             }
         }
         if let Some(__url) = &__b.url {
@@ -1034,75 +647,33 @@ impl __XlateButton {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_style(&self) -> i64 {
-        self.0.borrow().style
-    }
-    pub fn set_style(&self, __v: i64) {
-        self.0.borrow_mut().style = __v;
-    }
-    pub fn get_label(&self) -> Option<String> {
-        self.0.borrow().label.clone()
-    }
-    pub fn set_label(&self, __v: Option<String>) {
-        self.0.borrow_mut().label = __v;
-    }
-    pub fn get_disabled(&self) -> bool {
-        self.0.borrow().disabled
-    }
-    pub fn set_disabled(&self, __v: bool) {
-        self.0.borrow_mut().disabled = __v;
-    }
-    pub fn get_custom_id(&self) -> Option<String> {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: Option<String>) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_url(&self) -> Option<String> {
-        self.0.borrow().url.clone()
-    }
-    pub fn set_url(&self, __v: Option<String>) {
-        self.0.borrow_mut().url = __v;
-    }
-    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
-        self.0.borrow().emoji.clone()
-    }
-    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
-        self.0.borrow_mut().emoji = __v;
-    }
-    pub fn get_row(&self) -> Option<i64> {
-        self.0.borrow().row
-    }
+    pub fn get_style(&self) -> i64 { self.0.borrow().style }
+    pub fn set_style(&self, __v: i64) { self.0.borrow_mut().style = __v; }
+    pub fn get_label(&self) -> Option<String> { self.0.borrow().label.clone() }
+    pub fn set_label(&self, __v: Option<String>) { self.0.borrow_mut().label = __v; }
+    pub fn get_disabled(&self) -> bool { self.0.borrow().disabled }
+    pub fn set_disabled(&self, __v: bool) { self.0.borrow_mut().disabled = __v; }
+    pub fn get_custom_id(&self) -> Option<String> { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: Option<String>) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_url(&self) -> Option<String> { self.0.borrow().url.clone() }
+    pub fn set_url(&self, __v: Option<String>) { self.0.borrow_mut().url = __v; }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> { self.0.borrow().emoji.clone() }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) { self.0.borrow_mut().emoji = __v; }
+    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
     pub fn set_row(&self, __v: Option<i64>) {
         __xlate_discord_check_row(__v);
         self.0.borrow_mut().row = __v;
     }
-    pub fn get_sku_id(&self) -> Option<i64> {
-        self.0.borrow().sku_id
-    }
-    pub fn set_sku_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().sku_id = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().id
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().id = __v;
-    }
-    pub fn width(&self) -> i64 {
-        1
-    }
-    pub fn get_width(&self) -> i64 {
-        1
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Button(self)
-    }
+    pub fn get_sku_id(&self) -> Option<i64> { self.0.borrow().sku_id }
+    pub fn set_sku_id(&self, __v: Option<i64>) { self.0.borrow_mut().sku_id = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
+    pub fn width(&self) -> i64 { 1 }
+    pub fn get_width(&self) -> i64 { 1 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Button(self) }
 }
 impl PartialEq for __XlateButton {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateButton {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1167,33 +738,19 @@ impl __XlateSelect {
         // discord.py Select stores row in a __slots__ attribute,
         // bypassing the Item.row validation (oracle-measured:
         // row=5 / row=-1 construct fine, add_item then errors).
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateSelectInner {
-                type_value,
-                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-                placeholder,
-                min_values,
-                max_values,
-                disabled,
-                required,
-                options,
-                channel_types,
-                default_values,
-                row,
-                rendered_row: None,
-                values: Vec::new(),
-                id,
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateSelectInner {
+            type_value,
+            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+            placeholder, min_values, max_values, disabled, required,
+            options, channel_types, default_values, row,
+            rendered_row: None, values: Vec::new(), id,
+        })))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __s = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(__s.type_value));
-        __m.insert(
-            "custom_id".to_string(),
-            serde_json::Value::String(__s.custom_id.clone()),
-        );
+        __m.insert("custom_id".to_string(), serde_json::Value::String(__s.custom_id.clone()));
         __m.insert("min_values".to_string(), serde_json::json!(__s.min_values));
         __m.insert("max_values".to_string(), serde_json::json!(__s.max_values));
         __m.insert("disabled".to_string(), serde_json::json!(__s.disabled));
@@ -1203,10 +760,7 @@ impl __XlateSelect {
         }
         if let Some(__ph) = &__s.placeholder {
             if !__ph.is_empty() {
-                __m.insert(
-                    "placeholder".to_string(),
-                    serde_json::Value::String(__ph.clone()),
-                );
+                __m.insert("placeholder".to_string(), serde_json::Value::String(__ph.clone()));
             }
         }
         if !__s.options.is_empty() {
@@ -1219,10 +773,7 @@ impl __XlateSelect {
             __m.insert(
                 "channel_types".to_string(),
                 serde_json::Value::Array(
-                    __s.channel_types
-                        .iter()
-                        .map(|__t| serde_json::json!(__t))
-                        .collect(),
+                    __s.channel_types.iter().map(|__t| serde_json::json!(__t)).collect(),
                 ),
             );
         }
@@ -1246,84 +797,36 @@ impl __XlateSelect {
         }
         __s.options.push(__option);
     }
-    pub fn get_custom_id(&self) -> String {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: String) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_placeholder(&self) -> Option<String> {
-        self.0.borrow().placeholder.clone()
-    }
-    pub fn set_placeholder(&self, __v: Option<String>) {
-        self.0.borrow_mut().placeholder = __v;
-    }
-    pub fn get_min_values(&self) -> i64 {
-        self.0.borrow().min_values
-    }
-    pub fn set_min_values(&self, __v: i64) {
-        self.0.borrow_mut().min_values = __v;
-    }
-    pub fn get_max_values(&self) -> i64 {
-        self.0.borrow().max_values
-    }
-    pub fn set_max_values(&self, __v: i64) {
-        self.0.borrow_mut().max_values = __v;
-    }
-    pub fn get_disabled(&self) -> bool {
-        self.0.borrow().disabled
-    }
-    pub fn set_disabled(&self, __v: bool) {
-        self.0.borrow_mut().disabled = __v;
-    }
-    pub fn get_required(&self) -> bool {
-        self.0.borrow().required
-    }
-    pub fn set_required(&self, __v: bool) {
-        self.0.borrow_mut().required = __v;
-    }
-    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
-        self.0.borrow().options.clone()
-    }
-    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
-        self.0.borrow_mut().options = __v;
-    }
-    pub fn get_channel_types(&self) -> Vec<i64> {
-        self.0.borrow().channel_types.clone()
-    }
-    pub fn set_channel_types(&self, __v: Vec<i64>) {
-        self.0.borrow_mut().channel_types = __v;
-    }
+    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_placeholder(&self) -> Option<String> { self.0.borrow().placeholder.clone() }
+    pub fn set_placeholder(&self, __v: Option<String>) { self.0.borrow_mut().placeholder = __v; }
+    pub fn get_min_values(&self) -> i64 { self.0.borrow().min_values }
+    pub fn set_min_values(&self, __v: i64) { self.0.borrow_mut().min_values = __v; }
+    pub fn get_max_values(&self) -> i64 { self.0.borrow().max_values }
+    pub fn set_max_values(&self, __v: i64) { self.0.borrow_mut().max_values = __v; }
+    pub fn get_disabled(&self) -> bool { self.0.borrow().disabled }
+    pub fn set_disabled(&self, __v: bool) { self.0.borrow_mut().disabled = __v; }
+    pub fn get_required(&self) -> bool { self.0.borrow().required }
+    pub fn set_required(&self, __v: bool) { self.0.borrow_mut().required = __v; }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> { self.0.borrow().options.clone() }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) { self.0.borrow_mut().options = __v; }
+    pub fn get_channel_types(&self) -> Vec<i64> { self.0.borrow().channel_types.clone() }
+    pub fn set_channel_types(&self, __v: Vec<i64>) { self.0.borrow_mut().channel_types = __v; }
     pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
         self.0.borrow().default_values.clone()
     }
     pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
         self.0.borrow_mut().default_values = __v;
     }
-    pub fn get_values(&self) -> Vec<String> {
-        self.0.borrow().values.clone()
-    }
-    pub fn get_row(&self) -> Option<i64> {
-        self.0.borrow().row
-    }
-    pub fn set_row(&self, __v: Option<i64>) {
-        self.0.borrow_mut().row = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().id
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().id = __v;
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Select(self)
-    }
+    pub fn get_values(&self) -> Vec<String> { self.0.borrow().values.clone() }
+    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
+    pub fn set_row(&self, __v: Option<i64>) { self.0.borrow_mut().row = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Select(self) }
     // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
     // UserSelect/MentionableSelect are sibling BaseSelect
     // subclasses distinguished by component type value
@@ -1342,9 +845,7 @@ impl __XlateSelect {
     }
 }
 impl PartialEq for __XlateSelect {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateSelect {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1399,21 +900,19 @@ impl __XlateTextInput {
         id: Option<i64>,
     ) -> Self {
         __xlate_discord_check_row(row);
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateTextInputInner {
-                style,
-                label,
-                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-                placeholder,
-                value: default,
-                required,
-                min_length,
-                max_length,
-                row,
-                rendered_row: None,
-                id,
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateTextInputInner {
+            style,
+            label,
+            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+            placeholder,
+            value: default,
+            required,
+            min_length,
+            max_length,
+            row,
+            rendered_row: None,
+            id,
+        })))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
@@ -1427,20 +926,14 @@ impl __XlateTextInput {
                 None => serde_json::Value::Null,
             },
         );
-        __m.insert(
-            "custom_id".to_string(),
-            serde_json::Value::String(__t.custom_id.clone()),
-        );
+        __m.insert("custom_id".to_string(), serde_json::Value::String(__t.custom_id.clone()));
         __m.insert("required".to_string(), serde_json::json!(__t.required));
         if let Some(__id) = __t.id {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         if let Some(__ph) = &__t.placeholder {
             if !__ph.is_empty() {
-                __m.insert(
-                    "placeholder".to_string(),
-                    serde_json::Value::String(__ph.clone()),
-                );
+                __m.insert("placeholder".to_string(), serde_json::Value::String(__ph.clone()));
             }
         }
         if let Some(__v) = &__t.value {
@@ -1460,84 +953,36 @@ impl __XlateTextInput {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_label(&self) -> Option<String> {
-        self.0.borrow().label.clone()
-    }
-    pub fn set_label(&self, __v: Option<String>) {
-        self.0.borrow_mut().label = __v;
-    }
-    pub fn get_style(&self) -> i64 {
-        self.0.borrow().style
-    }
-    pub fn set_style(&self, __v: i64) {
-        self.0.borrow_mut().style = __v;
-    }
-    pub fn get_custom_id(&self) -> String {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: String) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_placeholder(&self) -> Option<String> {
-        self.0.borrow().placeholder.clone()
-    }
-    pub fn set_placeholder(&self, __v: Option<String>) {
-        self.0.borrow_mut().placeholder = __v;
-    }
-    pub fn get_default(&self) -> Option<String> {
-        self.0.borrow().value.clone()
-    }
-    pub fn set_default(&self, __v: Option<String>) {
-        self.0.borrow_mut().value = __v;
-    }
-    pub fn get_value(&self) -> Option<String> {
-        self.0.borrow().value.clone()
-    }
-    pub fn get_required(&self) -> bool {
-        self.0.borrow().required
-    }
-    pub fn set_required(&self, __v: bool) {
-        self.0.borrow_mut().required = __v;
-    }
-    pub fn get_min_length(&self) -> Option<i64> {
-        self.0.borrow().min_length
-    }
-    pub fn set_min_length(&self, __v: Option<i64>) {
-        self.0.borrow_mut().min_length = __v;
-    }
-    pub fn get_max_length(&self) -> Option<i64> {
-        self.0.borrow().max_length
-    }
-    pub fn set_max_length(&self, __v: Option<i64>) {
-        self.0.borrow_mut().max_length = __v;
-    }
-    pub fn get_row(&self) -> Option<i64> {
-        self.0.borrow().row
-    }
+    pub fn get_label(&self) -> Option<String> { self.0.borrow().label.clone() }
+    pub fn set_label(&self, __v: Option<String>) { self.0.borrow_mut().label = __v; }
+    pub fn get_style(&self) -> i64 { self.0.borrow().style }
+    pub fn set_style(&self, __v: i64) { self.0.borrow_mut().style = __v; }
+    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_placeholder(&self) -> Option<String> { self.0.borrow().placeholder.clone() }
+    pub fn set_placeholder(&self, __v: Option<String>) { self.0.borrow_mut().placeholder = __v; }
+    pub fn get_default(&self) -> Option<String> { self.0.borrow().value.clone() }
+    pub fn set_default(&self, __v: Option<String>) { self.0.borrow_mut().value = __v; }
+    pub fn get_value(&self) -> Option<String> { self.0.borrow().value.clone() }
+    pub fn get_required(&self) -> bool { self.0.borrow().required }
+    pub fn set_required(&self, __v: bool) { self.0.borrow_mut().required = __v; }
+    pub fn get_min_length(&self) -> Option<i64> { self.0.borrow().min_length }
+    pub fn set_min_length(&self, __v: Option<i64>) { self.0.borrow_mut().min_length = __v; }
+    pub fn get_max_length(&self) -> Option<i64> { self.0.borrow().max_length }
+    pub fn set_max_length(&self, __v: Option<i64>) { self.0.borrow_mut().max_length = __v; }
+    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
     pub fn set_row(&self, __v: Option<i64>) {
         __xlate_discord_check_row(__v);
         self.0.borrow_mut().row = __v;
     }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().id
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().id = __v;
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::TextInput(self)
-    }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::TextInput(self) }
 }
 impl PartialEq for __XlateTextInput {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateTextInput {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1571,46 +1016,25 @@ impl __XlateTextDisplay {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(10));
-        __m.insert(
-            "content".to_string(),
-            serde_json::Value::String(__t.0.clone()),
-        );
+        __m.insert("content".to_string(), serde_json::Value::String(__t.0.clone()));
         if let Some(__id) = __t.1 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_content(&self) -> String {
-        self.0.borrow().0.clone()
-    }
-    pub fn set_content(&self, __v: String) {
-        self.0.borrow_mut().0 = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::TextDisplay(self)
-    }
+    pub fn get_content(&self) -> String { self.0.borrow().0.clone() }
+    pub fn set_content(&self, __v: String) { self.0.borrow_mut().0 = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::TextDisplay(self) }
 }
 impl PartialEq for __XlateTextDisplay {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateTextDisplay {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateTextDisplay {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1623,9 +1047,7 @@ pub struct __XlateSeparator(std::rc::Rc<std::cell::RefCell<(bool, i64, Option<i6
 #[allow(dead_code)]
 impl __XlateSeparator {
     pub fn new(visible: bool, spacing: i64, id: Option<i64>) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new((
-            visible, spacing, id,
-        ))))
+        Self(std::rc::Rc::new(std::cell::RefCell::new((visible, spacing, id))))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
@@ -1638,43 +1060,21 @@ impl __XlateSeparator {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_visible(&self) -> bool {
-        self.0.borrow().0
-    }
-    pub fn set_visible(&self, __v: bool) {
-        self.0.borrow_mut().0 = __v;
-    }
-    pub fn get_spacing(&self) -> i64 {
-        self.0.borrow().1
-    }
-    pub fn set_spacing(&self, __v: i64) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().2
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().2 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Separator(self)
-    }
+    pub fn get_visible(&self) -> bool { self.0.borrow().0 }
+    pub fn set_visible(&self, __v: bool) { self.0.borrow_mut().0 = __v; }
+    pub fn get_spacing(&self) -> i64 { self.0.borrow().1 }
+    pub fn set_spacing(&self, __v: i64) { self.0.borrow_mut().1 = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().2 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().2 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Separator(self) }
 }
 impl PartialEq for __XlateSeparator {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateSeparator {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateSeparator {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1692,47 +1092,25 @@ pub struct __XlateMediaGalleryItem {
 #[allow(dead_code)]
 impl __XlateMediaGalleryItem {
     pub fn new(media: String, description: Option<String>, spoiler: bool) -> Self {
-        Self {
-            media,
-            description,
-            spoiler,
-        }
+        Self { media, description, spoiler }
     }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __media = serde_json::Map::new();
-        __media.insert(
-            "url".to_string(),
-            serde_json::Value::String(self.media.clone()),
-        );
+        __media.insert("url".to_string(), serde_json::Value::String(self.media.clone()));
         let mut __m = serde_json::Map::new();
         __m.insert("media".to_string(), serde_json::Value::Object(__media));
         __m.insert("spoiler".to_string(), serde_json::json!(self.spoiler));
         if let Some(__d) = &self.description {
-            __m.insert(
-                "description".to_string(),
-                serde_json::Value::String(__d.clone()),
-            );
+            __m.insert("description".to_string(), serde_json::Value::String(__d.clone()));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_media(&self) -> String {
-        self.media.clone()
-    }
-    pub fn set_media(&mut self, __v: String) {
-        self.media = __v;
-    }
-    pub fn get_description(&self) -> Option<String> {
-        self.description.clone()
-    }
-    pub fn set_description(&mut self, __v: Option<String>) {
-        self.description = __v;
-    }
-    pub fn get_spoiler(&self) -> bool {
-        self.spoiler
-    }
-    pub fn set_spoiler(&mut self, __v: bool) {
-        self.spoiler = __v;
-    }
+    pub fn get_media(&self) -> String { self.media.clone() }
+    pub fn set_media(&mut self, __v: String) { self.media = __v; }
+    pub fn get_description(&self) -> Option<String> { self.description.clone() }
+    pub fn set_description(&mut self, __v: Option<String>) { self.description = __v; }
+    pub fn get_spoiler(&self) -> bool { self.spoiler }
+    pub fn set_spoiler(&mut self, __v: bool) { self.spoiler = __v; }
 }
 impl std::fmt::Display for __XlateMediaGalleryItem {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1750,10 +1128,7 @@ impl __XlateMediaGallery {
         Self(std::rc::Rc::new(std::cell::RefCell::new((items, id))))
     }
     pub fn add_item(&self, media: String, description: Option<String>, spoiler: bool) -> Self {
-        self.0
-            .borrow_mut()
-            .0
-            .push(__XlateMediaGalleryItem::new(media, description, spoiler));
+        self.0.borrow_mut().0.push(__XlateMediaGalleryItem::new(media, description, spoiler));
         self.clone()
     }
     pub fn append_item(&self, __item: __XlateMediaGalleryItem) -> Self {
@@ -1764,21 +1139,11 @@ impl __XlateMediaGallery {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> {
-        self.0.borrow().0.clone()
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
+    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> { self.0.borrow().0.clone() }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
@@ -1792,19 +1157,13 @@ impl __XlateMediaGallery {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::MediaGallery(self)
-    }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::MediaGallery(self) }
 }
 impl PartialEq for __XlateMediaGallery {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateMediaGallery {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateMediaGallery {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1813,7 +1172,9 @@ impl std::fmt::Display for __XlateMediaGallery {
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-pub struct __XlateActionRow(std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>);
+pub struct __XlateActionRow(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>,
+);
 #[allow(dead_code)]
 impl __XlateActionRow {
     pub fn new(children: Vec<__XlateUiItem>, id: Option<i64>) -> Self {
@@ -1835,47 +1196,33 @@ impl __XlateActionRow {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.0.borrow().0.clone()
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().0.clone() }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(1));
         __m.insert(
             "components".to_string(),
-            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+            serde_json::Value::Array(
+                __t.0.iter().map(|__c| __c.to_component_dict()).collect(),
+            ),
         );
         if let Some(__id) = __t.1 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::ActionRow(self)
-    }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::ActionRow(self) }
 }
 impl PartialEq for __XlateActionRow {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateActionRow {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateActionRow {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1895,9 +1242,7 @@ impl __XlateContainer {
         spoiler: bool,
         id: Option<i64>,
     ) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new((
-            children, accent, spoiler, id,
-        ))))
+        Self(std::rc::Rc::new(std::cell::RefCell::new((children, accent, spoiler, id))))
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
         self.0.borrow_mut().0.push(__item);
@@ -1915,39 +1260,17 @@ impl __XlateContainer {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.0.borrow().0.clone()
-    }
-    pub fn get_accent_colour(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn get_accent_color(&self) -> Option<i64> {
-        self.0.borrow().1
-    }
-    pub fn set_accent_colour(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn set_accent_color(&self, __v: Option<i64>) {
-        self.0.borrow_mut().1 = __v;
-    }
-    pub fn get_spoiler(&self) -> bool {
-        self.0.borrow().2
-    }
-    pub fn set_spoiler(&self, __v: bool) {
-        self.0.borrow_mut().2 = __v;
-    }
-    pub fn get_id(&self) -> Option<i64> {
-        self.0.borrow().3
-    }
-    pub fn set_id(&self, __v: Option<i64>) {
-        self.0.borrow_mut().3 = __v;
-    }
-    pub fn get_width(&self) -> i64 {
-        5
-    }
-    pub fn width(&self) -> i64 {
-        5
-    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().0.clone() }
+    pub fn get_accent_colour(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn get_accent_color(&self) -> Option<i64> { self.0.borrow().1 }
+    pub fn set_accent_colour(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn set_accent_color(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
+    pub fn get_spoiler(&self) -> bool { self.0.borrow().2 }
+    pub fn set_spoiler(&self, __v: bool) { self.0.borrow_mut().2 = __v; }
+    pub fn get_id(&self) -> Option<i64> { self.0.borrow().3 }
+    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().3 = __v; }
+    pub fn get_width(&self) -> i64 { 5 }
+    pub fn width(&self) -> i64 { 5 }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
@@ -1962,26 +1285,22 @@ impl __XlateContainer {
         __m.insert("spoiler".to_string(), serde_json::json!(__t.2));
         __m.insert(
             "components".to_string(),
-            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+            serde_json::Value::Array(
+                __t.0.iter().map(|__c| __c.to_component_dict()).collect(),
+            ),
         );
         if let Some(__id) = __t.3 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        __XlateUiItem::Container(self)
-    }
+    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Container(self) }
 }
 impl PartialEq for __XlateContainer {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateContainer {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateContainer {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2082,21 +1401,15 @@ impl __XlateUiItem {
             _ => {}
         }
     }
-    pub fn get_row(&self) -> Option<i64> {
-        self.row()
-    }
-    pub fn get_width(&self) -> i64 {
-        self.width()
-    }
+    pub fn get_row(&self) -> Option<i64> { self.row() }
+    pub fn get_width(&self) -> i64 { self.width() }
     pub fn get_value(&self) -> Option<String> {
         match self {
             __XlateUiItem::TextInput(__t) => __t.get_value(),
             _ => None,
         }
     }
-    pub fn get_default(&self) -> Option<String> {
-        self.get_value()
-    }
+    pub fn get_default(&self) -> Option<String> { self.get_value() }
     pub fn get_placeholder(&self) -> Option<String> {
         match self {
             __XlateUiItem::Select(__s) => __s.get_placeholder(),
@@ -2104,9 +1417,7 @@ impl __XlateUiItem {
             _ => None,
         }
     }
-    pub fn into_item(self) -> __XlateUiItem {
-        self
-    }
+    pub fn into_item(self) -> __XlateUiItem { self }
     // isinstance against a discord.ui item class, following
     // the discord.py 2.7.1 hierarchy (every variant is an
     // Item; the select family splits by type value).
@@ -2135,13 +1446,24 @@ impl __XlateUiItem {
     // emoji only on Button; row/width/id on every item.
     pub fn has_ui_attr(&self, __attr: &str) -> bool {
         match __attr {
-            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "label" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)
+            ),
             "custom_id" => matches!(
                 self,
-                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+                __XlateUiItem::Button(_)
+                    | __XlateUiItem::Select(_)
+                    | __XlateUiItem::TextInput(_)
             ),
-            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
-            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "placeholder" => matches!(
+                self,
+                __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "disabled" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_)
+            ),
             "value" | "default" => {
                 matches!(self, __XlateUiItem::TextInput(_))
             }
@@ -2209,17 +1531,15 @@ impl __XlateView {
         Self::with_layout(timeout, true)
     }
     pub fn with_layout(timeout: Option<f64>, layout: bool) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateViewInner {
-                timeout,
-                children: Vec::new(),
-                weights: [0; 5],
-                layout,
-                stopped: None,
-                wait_started: false,
-                id: __xlate_discord_auto_id(),
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateViewInner {
+            timeout,
+            children: Vec::new(),
+            weights: [0; 5],
+            layout,
+            stopped: None,
+            wait_started: false,
+            id: __xlate_discord_auto_id(),
+        })))
     }
     // Initial (decorator / class-attribute) children: discord.py
     // computes row weights over children sorted by row (None last,
@@ -2365,23 +1685,14 @@ impl __XlateView {
     pub fn get_children(&self) -> Vec<__XlateUiItem> {
         self.0.borrow().children.clone()
     }
-    pub fn get_timeout(&self) -> Option<f64> {
-        self.0.borrow().timeout
-    }
-    pub fn set_timeout(&self, __v: Option<f64>) {
-        self.0.borrow_mut().timeout = __v;
-    }
-    pub fn get_id(&self) -> String {
-        self.0.borrow().id.clone()
-    }
+    pub fn get_timeout(&self) -> Option<f64> { self.0.borrow().timeout }
+    pub fn set_timeout(&self, __v: Option<f64>) { self.0.borrow_mut().timeout = __v; }
+    pub fn get_id(&self) -> String { self.0.borrow().id.clone() }
     pub fn to_components(&self) -> serde_json::Value {
         let __v = self.0.borrow();
         if __v.layout {
             return serde_json::Value::Array(
-                __v.children
-                    .iter()
-                    .map(|__c| __c.to_component_dict())
-                    .collect(),
+                __v.children.iter().map(|__c| __c.to_component_dict()).collect(),
             );
         }
         let mut __children: Vec<__XlateUiItem> = __v.children.clone();
@@ -2420,9 +1731,7 @@ impl __XlateView {
             __v.stopped = Some(false);
         }
     }
-    pub fn is_finished(&self) -> bool {
-        self.0.borrow().stopped.is_some()
-    }
+    pub fn is_finished(&self) -> bool { self.0.borrow().stopped.is_some() }
     pub fn wait(&self) -> bool {
         // Partial: no transport, so the timeout task discord.py
         // starts on send is modelled by sleeping here. stop() before
@@ -2453,9 +1762,7 @@ impl __XlateView {
     }
 }
 impl PartialEq for __XlateView {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateView {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2499,17 +1806,15 @@ impl __XlateModal {
             Some(__t) => __t,
             None => __xlate_raise("ValueError", "Modal must have a title".to_string()),
         };
-        Self(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateModalInner {
-                title,
-                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-                timeout,
-                children: Vec::new(),
-                stopped: None,
-                wait_started: false,
-                id: __xlate_discord_auto_id(),
-            },
-        )))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateModalInner {
+            title,
+            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+            timeout,
+            children: Vec::new(),
+            stopped: None,
+            wait_started: false,
+            id: __xlate_discord_auto_id(),
+        })))
     }
     pub fn init_children(&self, __items: Vec<__XlateUiItem>) {
         self.0.borrow_mut().children = __items;
@@ -2540,30 +1845,14 @@ impl __XlateModal {
         self.0.borrow_mut().children.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.0.borrow().children.clone()
-    }
-    pub fn get_title(&self) -> String {
-        self.0.borrow().title.clone()
-    }
-    pub fn set_title(&self, __v: String) {
-        self.0.borrow_mut().title = __v;
-    }
-    pub fn get_custom_id(&self) -> String {
-        self.0.borrow().custom_id.clone()
-    }
-    pub fn set_custom_id(&self, __v: String) {
-        self.0.borrow_mut().custom_id = __v;
-    }
-    pub fn get_timeout(&self) -> Option<f64> {
-        self.0.borrow().timeout
-    }
-    pub fn set_timeout(&self, __v: Option<f64>) {
-        self.0.borrow_mut().timeout = __v;
-    }
-    pub fn get_id(&self) -> String {
-        self.0.borrow().id.clone()
-    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().children.clone() }
+    pub fn get_title(&self) -> String { self.0.borrow().title.clone() }
+    pub fn set_title(&self, __v: String) { self.0.borrow_mut().title = __v; }
+    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
+    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
+    pub fn get_timeout(&self) -> Option<f64> { self.0.borrow().timeout }
+    pub fn set_timeout(&self, __v: Option<f64>) { self.0.borrow_mut().timeout = __v; }
+    pub fn get_id(&self) -> String { self.0.borrow().id.clone() }
     pub fn to_components(&self) -> serde_json::Value {
         let mut __children: Vec<__XlateUiItem> = self.0.borrow().children.clone();
         // key: item._rendered_row or item.row or 0 (stable sort)
@@ -2609,9 +1898,7 @@ impl __XlateModal {
             __m.stopped = Some(false);
         }
     }
-    pub fn is_finished(&self) -> bool {
-        self.0.borrow().stopped.is_some()
-    }
+    pub fn is_finished(&self) -> bool { self.0.borrow().stopped.is_some() }
     pub fn wait(&self) -> bool {
         {
             let mut __m = self.0.borrow_mut();
@@ -2638,9 +1925,7 @@ impl __XlateModal {
     }
 }
 impl PartialEq for __XlateModal {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateModal {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2699,13 +1984,7 @@ struct __XlateTestCase {
 }
 impl __XlateTestCase {
     fn new() -> Self {
-        Self {
-            cleanups: Vec::new(),
-            sub_failures: Vec::new(),
-            long_message: true,
-            max_diff: None,
-            test_id: String::new(),
-        }
+        Self { cleanups: Vec::new(), sub_failures: Vec::new(), long_message: true, max_diff: None, test_id: String::new() }
     }
 }
 #[allow(dead_code)]
@@ -2733,9 +2012,7 @@ struct __XlateLogRecord {
     msg: String,
 }
 impl __XlateLogRecord {
-    fn get_message(&self) -> String {
-        self.msg.clone()
-    }
+    fn get_message(&self) -> String { self.msg.clone() }
 }
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2771,9 +2048,7 @@ struct __XlateTestSummary {
     skipped: i64,
 }
 impl __XlateTestSummary {
-    fn was_successful(&self) -> bool {
-        self.success
-    }
+    fn was_successful(&self) -> bool { self.success }
 }
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2790,55 +2065,24 @@ struct __XlateTestOpts {
     patterns: Vec<String>,
 }
 fn __xlate_py_float_repr(__v: f64) -> String {
-    if __v.is_nan() {
-        return "nan".to_string();
-    }
-    if __v.is_infinite() {
-        return if __v < 0.0 {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
-    }
-    if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
-    }
+    if __v.is_nan() { return "nan".to_string(); }
+    if __v.is_infinite() { return if __v < 0.0 { "-inf".to_string() } else { "inf".to_string() }; }
+    if __v == 0.0 { return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() }; }
     let __a = __v.abs();
     if __a >= 1e16 || __a < 1e-4 {
         let __s = format!("{:e}", __v);
         if let Some((__m, __e)) = __s.split_once('e') {
             let __exp: i64 = __e.parse().unwrap_or(0);
-            let __mant = if __m.contains('.') {
-                __m.to_string()
-            } else {
-                format!("{}.0", __m)
-            };
-            return format!(
-                "{}e{}{:02}",
-                __mant,
-                if __exp < 0 { "-" } else { "+" },
-                __exp.abs()
-            );
+            let __mant = if __m.contains('.') { __m.to_string() } else { format!("{}.0", __m) };
+            return format!("{}e{}{:02}", __mant, if __exp < 0 { "-" } else { "+" }, __exp.abs());
         }
         return __s;
     }
     let __s = format!("{}", __v);
-    if __s.contains('.') || __s.contains('e') {
-        __s
-    } else {
-        format!("{}.0", __s)
-    }
+    if __s.contains('.') || __s.contains('e') { __s } else { format!("{}.0", __s) }
 }
 fn __xlate_py_str_repr(__s: &str) -> String {
-    let __quote = if __s.contains('\'') && !__s.contains('"') {
-        '"'
-    } else {
-        '\''
-    };
+    let __quote = if __s.contains('\'') && !__s.contains('"') { '"' } else { '\'' };
     let mut __out = String::new();
     __out.push(__quote);
     for __c in __s.chars() {
@@ -2847,10 +2091,7 @@ fn __xlate_py_str_repr(__s: &str) -> String {
             '\n' => __out.push_str("\\n"),
             '\r' => __out.push_str("\\r"),
             '\t' => __out.push_str("\\t"),
-            __c if __c == __quote => {
-                __out.push('\\');
-                __out.push(__c);
-            }
+            __c if __c == __quote => { __out.push('\\'); __out.push(__c); }
             __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
                 __out.push_str(&format!("\\x{:02x}", __c as u32));
             }
@@ -2879,58 +2120,24 @@ fn __xlate_py_bytes_repr(__b: &[u8]) -> String {
 fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
     match __v {
         __XlatePyVal::Null => "None".to_string(),
-        __XlatePyVal::Bool(__b) => {
-            if *__b {
-                "True".to_string()
-            } else {
-                "False".to_string()
-            }
-        }
+        __XlatePyVal::Bool(__b) => if *__b { "True".to_string() } else { "False".to_string() },
         __XlatePyVal::Int(__n) => format!("{}", __n),
         __XlatePyVal::Float(__f) => __xlate_py_float_repr(*__f),
         __XlatePyVal::Str(__s) => __xlate_py_str_repr(__s),
         __XlatePyVal::Bytes(__b) => __xlate_py_bytes_repr(__b),
-        __XlatePyVal::List(__xs) => format!(
-            "[{}]",
-            __xs.iter()
-                .map(__xlate_py_repr)
-                .collect::<Vec<_>>()
-                .join(", ")
-        ),
+        __XlatePyVal::List(__xs) => format!("[{}]", __xs.iter().map(__xlate_py_repr).collect::<Vec<_>>().join(", ")),
         __XlatePyVal::Tuple(__xs) => {
             if __xs.len() == 1 {
                 format!("({},)", __xlate_py_repr(&__xs[0]))
             } else {
-                format!(
-                    "({})",
-                    __xs.iter()
-                        .map(__xlate_py_repr)
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                )
+                format!("({})", __xs.iter().map(__xlate_py_repr).collect::<Vec<_>>().join(", "))
             }
         }
         __XlatePyVal::Set(__xs) => {
-            if __xs.is_empty() {
-                "set()".to_string()
-            } else {
-                format!(
-                    "{{{}}}",
-                    __xs.iter()
-                        .map(__xlate_py_repr)
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                )
-            }
+            if __xs.is_empty() { "set()".to_string() }
+            else { format!("{{{}}}", __xs.iter().map(__xlate_py_repr).collect::<Vec<_>>().join(", ")) }
         }
-        __XlatePyVal::Dict(__pairs) => format!(
-            "{{{}}}",
-            __pairs
-                .iter()
-                .map(|(__k, __val)| format!("{}: {}", __xlate_py_repr(__k), __xlate_py_repr(__val)))
-                .collect::<Vec<_>>()
-                .join(", ")
-        ),
+        __XlatePyVal::Dict(__pairs) => format!("{{{}}}", __pairs.iter().map(|(__k, __val)| format!("{}: {}", __xlate_py_repr(__k), __xlate_py_repr(__val))).collect::<Vec<_>>().join(", ")),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
         __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
@@ -2975,30 +2182,19 @@ fn __xlate_py_path_norm(__p: &str) -> String {
         match __part {
             "" | "." => {}
             ".." => {
-                if __parts.last().is_some_and(|__l| *__l != "..") {
-                    __parts.pop();
-                } else if !__abs {
-                    __parts.push("..");
-                }
+                if __parts.last().is_some_and(|__l| *__l != "..") { __parts.pop(); }
+                else if !__abs { __parts.push(".."); }
             }
             __part => __parts.push(__part),
         }
     }
     let __joined = __parts.join("/");
-    if __abs {
-        format!("/{}", __joined)
-    } else if __joined.is_empty() {
-        ".".to_string()
-    } else {
-        __joined
-    }
+    if __abs { format!("/{}", __joined) } else if __joined.is_empty() { ".".to_string() } else { __joined }
 }
 fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
     use __XlatePyVal::*;
     // unittest.mock.ANY compares equal to everything.
-    if matches!(__a, Repr(__r, _) if __r == "<ANY>")
-        || matches!(__b, Repr(__r, _) if __r == "<ANY>")
-    {
+    if matches!(__a, Repr(__r, _) if __r == "<ANY>") || matches!(__b, Repr(__r, _) if __r == "<ANY>") {
         return true;
     }
     match (__a, __b) {
@@ -3008,23 +2204,16 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         (Str(__x), Str(__y)) => __x == __y,
         (Bytes(__x), Bytes(__y)) => __x == __y,
         (List(__x), List(__y)) | (Tuple(__x), Tuple(__y)) => {
-            __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __w)| __xlate_py_eq(__u, __w))
+            __x.len() == __y.len() && __x.iter().zip(__y.iter()).all(|(__u, __w)| __xlate_py_eq(__u, __w))
         }
         (Set(__x), Set(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)))
+                && __x.iter().all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)))
         }
         (Dict(__x), Dict(__y)) => {
             __x.len() == __y.len()
                 && __x.iter().all(|(__k, __v)| {
-                    __y.iter()
-                        .any(|(__k2, __v2)| __xlate_py_eq(__k, __k2) && __xlate_py_eq(__v, __v2))
+                    __y.iter().any(|(__k2, __v2)| __xlate_py_eq(__k, __k2) && __xlate_py_eq(__v, __v2))
                 })
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
@@ -3043,9 +2232,7 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         __XlatePyVal::Float(__f) => *__f != 0.0,
         __XlatePyVal::Str(__s) => !__s.is_empty(),
         __XlatePyVal::Bytes(__b) => !__b.is_empty(),
-        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => {
-            !__xs.is_empty()
-        }
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => !__xs.is_empty(),
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
         __XlatePyVal::Object(_, __t, __fields, _) => {
@@ -3053,32 +2240,26 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
             // is truthy exactly when it carries any content
             // (oracle-measured, discord.py 2.7.1).
             let __field = |__n: &str| {
-                __fields
-                    .iter()
-                    .find(|(__k, _)| __k == __n)
-                    .map(|(_, __v)| __v)
+                __fields.iter().find(|(__k, _)| __k == __n).map(|(_, __v)| __v)
             };
             match __t.as_str() {
                 "Permissions" | "Intents" | "MessageFlags" => {
                     matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
                 }
                 "Embed" => {
-                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __set = |__n: &str| {
+                        matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null))
+                    };
                     let __proxy_set = |__n: &str| match __field(__n) {
-                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
-                            .iter()
-                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => {
+                            __pf.iter().any(|(_, __v)| !matches!(__v, __XlatePyVal::Null))
+                        }
                         _ => false,
                     };
-                    __set("title")
-                        || __set("description")
-                        || __set("url")
-                        || __set("color")
-                        || __set("timestamp")
-                        || __proxy_set("footer")
-                        || __proxy_set("image")
-                        || __proxy_set("thumbnail")
-                        || __proxy_set("author")
+                    __set("title") || __set("description") || __set("url")
+                        || __set("color") || __set("timestamp")
+                        || __proxy_set("footer") || __proxy_set("image")
+                        || __proxy_set("thumbnail") || __proxy_set("author")
                         || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
                 }
                 _ => true,
@@ -3120,10 +2301,7 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
             __XlatePyVal::List(__xs.iter().map(__xlate_py_from_json).collect())
         }
         serde_json::Value::Object(__map) => __XlatePyVal::Dict(
-            __map
-                .iter()
-                .map(|(__k, __val)| (__XlatePyVal::Str(__k.clone()), __xlate_py_from_json(__val)))
-                .collect(),
+            __map.iter().map(|(__k, __val)| (__XlatePyVal::Str(__k.clone()), __xlate_py_from_json(__val))).collect(),
         ),
     }
 }
@@ -3133,14 +2311,8 @@ fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
     match __v {
         __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
         __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
-        __XlatePyVal::Str(__s) => __s
-            .chars()
-            .map(|__c| __XlatePyVal::Str(__c.to_string()))
-            .collect(),
-        __XlatePyVal::Bytes(__b) => __b
-            .into_iter()
-            .map(|__x| __XlatePyVal::Int(__x as i128))
-            .collect(),
+        __XlatePyVal::Str(__s) => __s.chars().map(|__c| __XlatePyVal::Str(__c.to_string())).collect(),
+        __XlatePyVal::Bytes(__b) => __b.into_iter().map(|__x| __XlatePyVal::Int(__x as i128)).collect(),
         __other => vec![__other],
     }
 }
@@ -3167,10 +2339,7 @@ fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
             for __item in __xlate_py_items(__other) {
                 let __kv = __xlate_py_items(__item);
                 if __kv.len() == 2 {
-                    if let Some(__slot) = __pairs
-                        .iter_mut()
-                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
-                    {
+                    if let Some(__slot) = __pairs.iter_mut().find(|(__k, _)| __xlate_py_eq(__k, &__kv[0])) {
                         __slot.1 = __kv[1].clone();
                     } else {
                         __pairs.push((__kv[0].clone(), __kv[1].clone()));
@@ -3194,10 +2363,7 @@ fn __xlate_py_int_val(__v: &__XlatePyVal) -> Option<i128> {
     }
 }
 fn __xlate_py_is_num(__v: &__XlatePyVal) -> bool {
-    matches!(
-        __v,
-        __XlatePyVal::Bool(_) | __XlatePyVal::Int(_) | __XlatePyVal::Float(_)
-    )
+    matches!(__v, __XlatePyVal::Bool(_) | __XlatePyVal::Int(_) | __XlatePyVal::Float(_))
 }
 fn __xlate_py_num_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
     // Exact int/float comparison (CPython semantics): no f64
@@ -3241,11 +2407,15 @@ fn __xlate_py_num_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp
         }
     };
     match (__a, __b) {
-        (_, __XlatePyVal::Float(__f)) if __ai.is_some() => __int_float(__ai.unwrap(), *__f),
+        (_, __XlatePyVal::Float(__f)) if __ai.is_some() => {
+            __int_float(__ai.unwrap(), *__f)
+        }
         (__XlatePyVal::Float(__f), _) if __bi.is_some() => {
             __int_float(__bi.unwrap(), *__f).map(|__o| __o.reverse())
         }
-        (__XlatePyVal::Float(__x), __XlatePyVal::Float(__y)) => __x.partial_cmp(__y),
+        (__XlatePyVal::Float(__x), __XlatePyVal::Float(__y)) => {
+            __x.partial_cmp(__y)
+        }
         _ => None,
     }
 }
@@ -3275,12 +2445,8 @@ fn __xlate_py_compare(__op: &str, __a: &__XlatePyVal, __b: &__XlatePyVal) -> boo
                         (__XlatePyVal::Set(__x), __XlatePyVal::Set(__y)) => (__x, __y),
                         _ => unreachable!(),
                     };
-                    let __subset = __x
-                        .iter()
-                        .all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)));
-                    let __superset = __y
-                        .iter()
-                        .all(|__u| __x.iter().any(|__w| __xlate_py_eq(__u, __w)));
+                    let __subset = __x.iter().all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)));
+                    let __superset = __y.iter().all(|__u| __x.iter().any(|__w| __xlate_py_eq(__u, __w)));
                     match __op {
                         "<=" => __subset,
                         "<" => __subset && !__superset,
@@ -3349,7 +2515,8 @@ fn __xlate_matching_blocks(__a: &[char], __b: &[char]) -> Vec<(usize, usize, usi
         __bhi: usize,
     ) -> (usize, usize, usize) {
         let (mut __besti, mut __bestj, mut __bestsize) = (__alo, __blo, 0usize);
-        let mut __j2len: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
+        let mut __j2len: std::collections::HashMap<usize, usize> =
+            std::collections::HashMap::new();
         for __i in __alo..__ahi {
             let mut __newj2len: std::collections::HashMap<usize, usize> =
                 std::collections::HashMap::new();
@@ -3375,7 +2542,10 @@ fn __xlate_matching_blocks(__a: &[char], __b: &[char]) -> Vec<(usize, usize, usi
         // Extend over junk-free equal elements (no junk set:
         // autojunk only removes popular elements from b2j, and
         // difflib still extends matches over them).
-        while __besti > __alo && __bestj > __blo && __a[__besti - 1] == __b[__bestj - 1] {
+        while __besti > __alo
+            && __bestj > __blo
+            && __a[__besti - 1] == __b[__bestj - 1]
+        {
             __besti -= 1;
             __bestj -= 1;
             __bestsize += 1;
@@ -3543,16 +2713,8 @@ fn __xlate_eq_standard_msg(__a: &__XlatePyVal, __b: &__XlatePyVal) -> String {
             }
         }
         (List(__x), List(__y)) | (Tuple(__x), Tuple(__y)) => {
-            let __kind = if matches!(__a, List(_)) {
-                "Lists"
-            } else {
-                "Tuples"
-            };
-            let __singular = if matches!(__a, List(_)) {
-                "list"
-            } else {
-                "tuple"
-            };
+            let __kind = if matches!(__a, List(_)) { "Lists" } else { "Tuples" };
+            let __singular = if matches!(__a, List(_)) { "list" } else { "tuple" };
             let mut __out = format!("{} differ: {} != {}\n", __kind, __ra, __rb);
             let __min = __x.len().min(__y.len());
             let mut __first: Option<usize> = None;
@@ -3594,28 +2756,14 @@ fn __xlate_eq_standard_msg(__a: &__XlatePyVal, __b: &__XlatePyVal) -> String {
             format!("{} != {}\n{}", __ra, __rb, __xlate_ndiff_pair(&__ra, &__rb))
         }
         (Set(__x), Set(__y)) => {
-            let __only_a: Vec<String> = __x
-                .iter()
-                .filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .map(__xlate_py_repr)
-                .collect();
-            let __only_b: Vec<String> = __y
-                .iter()
-                .filter(|__u| !__x.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .map(__xlate_py_repr)
-                .collect();
+            let __only_a: Vec<String> = __x.iter().filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w))).map(__xlate_py_repr).collect();
+            let __only_b: Vec<String> = __y.iter().filter(|__u| !__x.iter().any(|__w| __xlate_py_eq(__u, __w))).map(__xlate_py_repr).collect();
             let mut __parts = Vec::new();
             if !__only_a.is_empty() {
-                __parts.push(format!(
-                    "Items in the first set but not the second:\n{}",
-                    __only_a.join("\n")
-                ));
+                __parts.push(format!("Items in the first set but not the second:\n{}", __only_a.join("\n")));
             }
             if !__only_b.is_empty() {
-                __parts.push(format!(
-                    "Items in the second set but not the first:\n{}",
-                    __only_b.join("\n")
-                ));
+                __parts.push(format!("Items in the second set but not the first:\n{}", __only_b.join("\n")));
             }
             __parts.join("\n")
         }
@@ -3630,29 +2778,17 @@ fn __xlate_assert_eq(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: 
 }
 fn __xlate_assert_ne(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if __xlate_py_eq(&__a, &__b) {
-        __xlate_assert_fail(
-            __long,
-            format!("{} == {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} == {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)), __msg);
     }
 }
 fn __xlate_assert_true(__v: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if !__xlate_py_truthy(&__v) {
-        __xlate_assert_fail(
-            __long,
-            format!("{} is not true", __xlate_py_repr(&__v)),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} is not true", __xlate_py_repr(&__v)), __msg);
     }
 }
 fn __xlate_assert_false(__v: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if __xlate_py_truthy(&__v) {
-        __xlate_assert_fail(
-            __long,
-            format!("{} is not false", __xlate_py_repr(&__v)),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} is not false", __xlate_py_repr(&__v)), __msg);
     }
 }
 fn __xlate_py_contains(__container: &__XlatePyVal, __member: &__XlatePyVal) -> bool {
@@ -3660,85 +2796,32 @@ fn __xlate_py_contains(__container: &__XlatePyVal, __member: &__XlatePyVal) -> b
     match __container {
         Str(__s) => match __member {
             Str(__m) => __s.contains(__m.as_str()),
-            _ => __xlate_raise(
-                "TypeError",
-                format!(
-                    "'in <string>' requires string as left operand, not {}",
-                    __xlate_py_type_name(__member)
-                ),
-            ),
+            _ => __xlate_raise("TypeError", format!("'in <string>' requires string as left operand, not {}", __xlate_py_type_name(__member))),
         },
         Bytes(__b) => match __member {
             Bytes(__m) => {
-                if __m.is_empty() {
-                    true
-                } else {
-                    __b.windows(__m.len()).any(|__w| __w == __m.as_slice())
-                }
+                if __m.is_empty() { true }
+                else { __b.windows(__m.len()).any(|__w| __w == __m.as_slice()) }
             }
             Int(__n) => __n >= &0 && __n <= &255 && __b.contains(&(*__n as u8)),
-            _ => __xlate_raise(
-                "TypeError",
-                format!(
-                    "a bytes-like object is required, not '{}'",
-                    __xlate_py_type_name(__member)
-                ),
-            ),
+            _ => __xlate_raise("TypeError", format!("a bytes-like object is required, not '{}'", __xlate_py_type_name(__member))),
         },
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.iter().any(|__x| __xlate_py_eq(__x, __member)),
         Dict(__pairs) => __pairs.iter().any(|(__k, _)| __xlate_py_eq(__k, __member)),
-        _ => __xlate_raise(
-            "TypeError",
-            format!(
-                "argument of type '{}' is not iterable",
-                __xlate_py_type_name(__container)
-            ),
-        ),
+        _ => __xlate_raise("TypeError", format!("argument of type '{}' is not iterable", __xlate_py_type_name(__container))),
     }
 }
-fn __xlate_assert_in(
-    __member: __XlatePyVal,
-    __container: __XlatePyVal,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_in(__member: __XlatePyVal, __container: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if !__xlate_py_contains(&__container, &__member) {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "{} not found in {}",
-                __xlate_py_repr(&__member),
-                __xlate_py_repr(&__container)
-            ),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} not found in {}", __xlate_py_repr(&__member), __xlate_py_repr(&__container)), __msg);
     }
 }
-fn __xlate_assert_not_in(
-    __member: __XlatePyVal,
-    __container: __XlatePyVal,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_not_in(__member: __XlatePyVal, __container: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if __xlate_py_contains(&__container, &__member) {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "{} unexpectedly found in {}",
-                __xlate_py_repr(&__member),
-                __xlate_py_repr(&__container)
-            ),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} unexpectedly found in {}", __xlate_py_repr(&__member), __xlate_py_repr(&__container)), __msg);
     }
 }
-fn __xlate_assert_cmp(
-    __a: __XlatePyVal,
-    __b: __XlatePyVal,
-    __op: &str,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_cmp(__a: __XlatePyVal, __b: __XlatePyVal, __op: &str, __long: bool, __msg: Option<String>) {
     let __ord = match __xlate_py_cmp(&__a, &__b) {
         Some(__o) => __o,
         None => {
@@ -3752,16 +2835,7 @@ fn __xlate_assert_cmp(
                     "less" => "not less than",
                     _ => "not less than or equal to",
                 };
-                __xlate_assert_fail(
-                    __long,
-                    format!(
-                        "{} {} {}",
-                        __xlate_py_repr(&__a),
-                        __phrase,
-                        __xlate_py_repr(&__b)
-                    ),
-                    __msg,
-                );
+                __xlate_assert_fail(__long, format!("{} {} {}", __xlate_py_repr(&__a), __phrase, __xlate_py_repr(&__b)), __msg);
             }
             if matches!((&__a, &__b), (__XlatePyVal::Set(_), __XlatePyVal::Set(_))) {
                 // Set ordering is subset comparison; neither
@@ -3783,34 +2857,12 @@ fn __xlate_assert_cmp(
                         "less" => "not less than",
                         _ => "not less than or equal to",
                     };
-                    __xlate_assert_fail(
-                        __long,
-                        format!(
-                            "{} {} {}",
-                            __xlate_py_repr(&__a),
-                            __phrase,
-                            __xlate_py_repr(&__b)
-                        ),
-                        __msg,
-                    );
+                    __xlate_assert_fail(__long, format!("{} {} {}", __xlate_py_repr(&__a), __phrase, __xlate_py_repr(&__b)), __msg);
                 }
                 return;
             }
-            let __sym = match __op {
-                "greater" => ">",
-                "greater_equal" => ">=",
-                "less" => "<",
-                _ => "<=",
-            };
-            __xlate_raise(
-                "TypeError",
-                format!(
-                    "'{}' not supported between instances of '{}' and '{}'",
-                    __sym,
-                    __xlate_py_type_name(&__a),
-                    __xlate_py_type_name(&__b)
-                ),
-            );
+            let __sym = match __op { "greater" => ">", "greater_equal" => ">=", "less" => "<", _ => "<=" };
+            __xlate_raise("TypeError", format!("'{}' not supported between instances of '{}' and '{}'", __sym, __xlate_py_type_name(&__a), __xlate_py_type_name(&__b)));
         }
     };
     use std::cmp::Ordering::*;
@@ -3821,40 +2873,19 @@ fn __xlate_assert_cmp(
         _ => (__ord != Greater, "not less than or equal to"),
     };
     if !__ok {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "{} {} {}",
-                __xlate_py_repr(&__a),
-                __phrase,
-                __xlate_py_repr(&__b)
-            ),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} {} {}", __xlate_py_repr(&__a), __phrase, __xlate_py_repr(&__b)), __msg);
     }
 }
-fn __xlate_assert_is_instance(
-    __v: __XlatePyVal,
-    __types: &[&str],
-    __negate: bool,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_is_instance(__v: __XlatePyVal, __types: &[&str], __negate: bool, __long: bool, __msg: Option<String>) {
     let __actual = __xlate_py_type_name(&__v);
     let __bases: Vec<String> = match &__v {
         __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
         _ => Vec::new(),
     };
     let __matches = |__expected: &str| -> bool {
-        if __expected == "object" {
-            return true;
-        }
-        if __expected == __actual {
-            return true;
-        }
-        if __bases.iter().any(|__b| __b == __expected) {
-            return true;
-        }
+        if __expected == "object" { return true; }
+        if __expected == __actual { return true; }
+        if __bases.iter().any(|__b| __b == __expected) { return true; }
         match (__actual.as_str(), __expected) {
             ("bool", "int") => true,
             ("PosixPath", "Path" | "PurePath" | "PurePosixPath") => true,
@@ -3865,72 +2896,30 @@ fn __xlate_assert_is_instance(
     let __class_repr = if __types.len() == 1 {
         format!("<class '{}'>", __types[0])
     } else {
-        format!(
-            "({})",
-            __types
-                .iter()
-                .map(|__t| format!("<class '{}'>", __t))
-                .collect::<Vec<_>>()
-                .join(", ")
-        )
+        format!("({})", __types.iter().map(|__t| format!("<class '{}'>", __t)).collect::<Vec<_>>().join(", "))
     };
     if __is == __negate {
         let __standard = if __negate {
-            format!(
-                "{} is an instance of {}",
-                __xlate_py_repr(&__v),
-                __class_repr
-            )
+            format!("{} is an instance of {}", __xlate_py_repr(&__v), __class_repr)
         } else {
-            format!(
-                "{} is not an instance of {}",
-                __xlate_py_repr(&__v),
-                __class_repr
-            )
+            format!("{} is not an instance of {}", __xlate_py_repr(&__v), __class_repr)
         };
         __xlate_assert_fail(__long, __standard, __msg);
     }
 }
-fn __xlate_assert_almost_eq(
-    __a: __XlatePyVal,
-    __b: __XlatePyVal,
-    __places: Option<i64>,
-    __delta: Option<f64>,
-    __negate: bool,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_almost_eq(__a: __XlatePyVal, __b: __XlatePyVal, __places: Option<i64>, __delta: Option<f64>, __negate: bool, __long: bool, __msg: Option<String>) {
     let (__x, __y) = match (__xlate_py_num(&__a), __xlate_py_num(&__b)) {
         (Some(__x), Some(__y)) => (__x, __y),
-        _ => __xlate_raise(
-            "TypeError",
-            "assertAlmostEqual requires numeric arguments".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "assertAlmostEqual requires numeric arguments".to_string()),
     };
     let __diff = (__x - __y).abs();
     if let Some(__d) = __delta {
-        let __ok = if __negate {
-            __diff > __d
-        } else {
-            __diff <= __d
-        };
+        let __ok = if __negate { __diff > __d } else { __diff <= __d };
         if !__ok {
             let __standard = if __negate {
-                format!(
-                    "{} == {} within {} delta ({} difference)",
-                    __xlate_py_repr(&__a),
-                    __xlate_py_repr(&__b),
-                    __xlate_py_float_repr(__d),
-                    __xlate_py_float_repr(__diff)
-                )
+                format!("{} == {} within {} delta ({} difference)", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __xlate_py_float_repr(__d), __xlate_py_float_repr(__diff))
             } else {
-                format!(
-                    "{} != {} within {} delta ({} difference)",
-                    __xlate_py_repr(&__a),
-                    __xlate_py_repr(&__b),
-                    __xlate_py_float_repr(__d),
-                    __xlate_py_float_repr(__diff)
-                )
+                format!("{} != {} within {} delta ({} difference)", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __xlate_py_float_repr(__d), __xlate_py_float_repr(__diff))
             };
             __xlate_assert_fail(__long, __standard, __msg);
         }
@@ -3939,38 +2928,17 @@ fn __xlate_assert_almost_eq(
     let __places = __places.unwrap_or(7);
     let __factor = 10f64.powi(__places as i32);
     let __rounded = (__diff * __factor).round() / __factor;
-    let __ok = if __negate {
-        __rounded != 0.0
-    } else {
-        __rounded == 0.0
-    };
+    let __ok = if __negate { __rounded != 0.0 } else { __rounded == 0.0 };
     if !__ok {
         let __standard = if __negate {
-            format!(
-                "{} == {} within {} places",
-                __xlate_py_repr(&__a),
-                __xlate_py_repr(&__b),
-                __places
-            )
+            format!("{} == {} within {} places", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __places)
         } else {
-            format!(
-                "{} != {} within {} places ({} difference)",
-                __xlate_py_repr(&__a),
-                __xlate_py_repr(&__b),
-                __places,
-                __xlate_py_float_repr(__diff)
-            )
+            format!("{} != {} within {} places ({} difference)", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __places, __xlate_py_float_repr(__diff))
         };
         __xlate_assert_fail(__long, __standard, __msg);
     }
 }
-fn __xlate_assert_regex(
-    __text: String,
-    __pattern: String,
-    __negate: bool,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_regex(__text: String, __pattern: String, __negate: bool, __long: bool, __msg: Option<String>) {
     let __re = match regex::Regex::new(&__pattern) {
         Ok(__r) => __r,
         Err(__e) => __xlate_raise("error", format!("{}", __e)),
@@ -3978,41 +2946,19 @@ fn __xlate_assert_regex(
     match __re.find(&__text) {
         Some(__m) => {
             if __negate {
-                __xlate_assert_fail(
-                    __long,
-                    format!(
-                        "Regex matched: {} matches {} in {}",
-                        __xlate_py_str_repr(&__pattern),
-                        __xlate_py_str_repr(__m.as_str()),
-                        __xlate_py_str_repr(&__text)
-                    ),
-                    __msg,
-                );
+                __xlate_assert_fail(__long, format!("Regex matched: {} matches {} in {}", __xlate_py_str_repr(&__pattern), __xlate_py_str_repr(__m.as_str()), __xlate_py_str_repr(&__text)), __msg);
             }
         }
         None => {
             if !__negate {
-                __xlate_assert_fail(
-                    __long,
-                    format!(
-                        "Regex didn't match: {} not found in {}",
-                        __xlate_py_str_repr(&__pattern),
-                        __xlate_py_str_repr(&__text)
-                    ),
-                    __msg,
-                );
+                __xlate_assert_fail(__long, format!("Regex didn't match: {} not found in {}", __xlate_py_str_repr(&__pattern), __xlate_py_str_repr(&__text)), __msg);
             }
         }
     }
 }
 fn __xlate_exc_payload(__payload: Box<dyn std::any::Any + Send>) -> (String, String) {
     if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-        let __kind = __e
-            .kind
-            .split('|')
-            .next()
-            .unwrap_or("Exception")
-            .to_string();
+        let __kind = __e.kind.split('|').next().unwrap_or("Exception").to_string();
         return (__kind, __e.msg.clone());
     }
     if let Some(__s) = __payload.downcast_ref::<&str>() {
@@ -4037,9 +2983,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(
-    __f: F,
-) -> Result<(), (String, String)> {
+async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -4048,8 +2992,7 @@ async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(
             Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
             Err(__payload) => std::task::Poll::Ready(Err(__xlate_exc_payload(__payload))),
         }
-    })
-    .await
+    }).await
 }
 fn __xlate_skip(__reason: String) -> ! {
     __xlate_raise("__XlateSkipTest", __reason)
@@ -4063,10 +3006,7 @@ fn __xlate_exc_body(__kind: &str, __msg: &str) -> String {
     if __msg.is_empty() {
         format!("Traceback (most recent call last):\n{}: \n", __kind)
     } else {
-        format!(
-            "Traceback (most recent call last):\n{}: {}\n",
-            __kind, __msg
-        )
+        format!("Traceback (most recent call last):\n{}: {}\n", __kind, __msg)
     }
 }
 #[allow(dead_code)]
@@ -4096,8 +3036,7 @@ impl __XlateTestResult {
         }
     }
     fn should_stop(&self) -> bool {
-        self.failfast
-            && (!self.failures.is_empty() || !self.errors.is_empty() || !self.unexpected.is_empty())
+        self.failfast && (!self.failures.is_empty() || !self.errors.is_empty() || !self.unexpected.is_empty())
     }
     fn start_test(&self, __display: &str) {
         use std::io::Write;
@@ -4119,16 +3058,7 @@ impl __XlateTestResult {
         }
     }
     // outcome: ok | fail | error | skip | xfail | xpass
-    fn finish_test(
-        &mut self,
-        __display: &str,
-        __id: &str,
-        __outcome: &str,
-        __body: &str,
-        __skip_reason: &str,
-        __sub_failures: &[(String, String, String)],
-        __extra: &[(String, String, String)],
-    ) {
+    fn finish_test(&mut self, __display: &str, __id: &str, __outcome: &str, __body: &str, __skip_reason: &str, __sub_failures: &[(String, String, String)], __extra: &[(String, String, String)]) {
         self.tests_run += 1;
         let mut __sub_failed = false;
         for (__label, __kind, __msg) in __sub_failures {
@@ -4138,8 +3068,7 @@ impl __XlateTestResult {
             } else {
                 format!("{} ({})", __display, __label)
             };
-            self.failures
-                .push((__header, __xlate_exc_body(__kind, __msg)));
+            self.failures.push((__header, __xlate_exc_body(__kind, __msg)));
         }
         // CPython: a passing / expected-failure / unexpected-success
         // outcome is suppressed when tearDown or cleanups error;
@@ -4148,58 +3077,56 @@ impl __XlateTestResult {
             || ((__outcome == "xfail" || __outcome == "xpass")
                 && __extra.iter().any(|(__k, _, _)| __k == "error"));
         if !__suppress_main {
-            match __outcome {
-                "ok" => {
-                    if __sub_failed {
-                        for _ in __sub_failures {
-                            self.dot('F');
-                        }
-                        if self.verbosity > 1 {
-                            eprintln!();
-                            for (__label, _, _) in __sub_failures {
-                                if __label.is_empty() {
-                                    eprintln!("  {} ... FAIL", __display);
-                                } else {
-                                    eprintln!("  {} ({}) ... FAIL", __display, __label);
-                                }
+        match __outcome {
+            "ok" => {
+                if __sub_failed {
+                    for _ in __sub_failures {
+                        self.dot('F');
+                    }
+                    if self.verbosity > 1 {
+                        eprintln!();
+                        for (__label, _, _) in __sub_failures {
+                            if __label.is_empty() {
+                                eprintln!("  {} ... FAIL", __display);
+                            } else {
+                                eprintln!("  {} ({}) ... FAIL", __display, __label);
                             }
                         }
-                    } else {
-                        self.dot('.');
-                        self.verbose_word("ok");
                     }
+                } else {
+                    self.dot('.');
+                    self.verbose_word("ok");
                 }
-                "fail" => {
-                    self.dot('F');
-                    self.verbose_word("FAIL");
-                    self.failures
-                        .push((__display.to_string(), __body.to_string()));
-                }
-                "error" => {
-                    self.dot('E');
-                    self.verbose_word("ERROR");
-                    self.errors
-                        .push((__display.to_string(), __body.to_string()));
-                }
-                "skip" => {
-                    self.dot('s');
-                    self.skipped += 1;
-                    if self.verbosity > 1 {
-                        eprintln!("skipped {}", __xlate_py_str_repr(__skip_reason));
-                    }
-                }
-                "xfail" => {
-                    self.dot('x');
-                    self.expected_failures += 1;
-                    self.verbose_word("expected failure");
-                }
-                "xpass" => {
-                    self.dot('u');
-                    self.verbose_word("unexpected success");
-                    self.unexpected.push(__display.to_string());
-                }
-                _ => {}
             }
+            "fail" => {
+                self.dot('F');
+                self.verbose_word("FAIL");
+                self.failures.push((__display.to_string(), __body.to_string()));
+            }
+            "error" => {
+                self.dot('E');
+                self.verbose_word("ERROR");
+                self.errors.push((__display.to_string(), __body.to_string()));
+            }
+            "skip" => {
+                self.dot('s');
+                self.skipped += 1;
+                if self.verbosity > 1 {
+                    eprintln!("skipped {}", __xlate_py_str_repr(__skip_reason));
+                }
+            }
+            "xfail" => {
+                self.dot('x');
+                self.expected_failures += 1;
+                self.verbose_word("expected failure");
+            }
+            "xpass" => {
+                self.dot('u');
+                self.verbose_word("unexpected success");
+                self.unexpected.push(__display.to_string());
+            }
+            _ => {}
+        }
         }
         for (__i, (__kind, __ebody, __ereason)) in __extra.iter().enumerate() {
             let __word = match __kind.as_str() {
@@ -4240,8 +3167,7 @@ impl __XlateTestResult {
         } else {
             self.dot('E');
         }
-        self.errors
-            .push((__display.to_string(), __xlate_exc_body(__kind, __msg)));
+        self.errors.push((__display.to_string(), __xlate_exc_body(__kind, __msg)));
     }
     fn failed_test(&mut self, __name: &str, __module: &str) {
         self.tests_run += 1;
@@ -4253,10 +3179,7 @@ impl __XlateTestResult {
         }
         self.errors.push((
             __display,
-            format!(
-                "AttributeError: module '{}' has no attribute '{}'\n",
-                __module, __name
-            ),
+            format!("AttributeError: module '{}' has no attribute '{}'\n", __module, __name),
         ));
     }
     fn summary(&mut self) -> bool {
@@ -4288,15 +3211,10 @@ impl __XlateTestResult {
             __elapsed
         );
         eprintln!();
-        let __no_tests = self.tests_run == 0
-            && self.skipped == 0
-            && self.failures.is_empty()
-            && self.errors.is_empty()
+        let __no_tests = self.tests_run == 0 && self.skipped == 0
+            && self.failures.is_empty() && self.errors.is_empty()
             && self.unexpected.is_empty();
-        let __success = !__no_tests
-            && self.failures.is_empty()
-            && self.errors.is_empty()
-            && self.unexpected.is_empty();
+        let __success = !__no_tests && self.failures.is_empty() && self.errors.is_empty() && self.unexpected.is_empty();
         let mut __infos: Vec<String> = Vec::new();
         if !self.failures.is_empty() {
             __infos.push(format!("failures={}", self.failures.len()));
@@ -4333,25 +3251,13 @@ fn __xlate_test_usage(__prog: &str) -> String {
         __prog
     )
 }
-fn __xlate_parse_test_argv(
-    __argv: Option<Vec<String>>,
-    __verbosity: Option<i64>,
-    __failfast: Option<bool>,
-    __buffer: Option<bool>,
-) -> __XlateTestOpts {
+fn __xlate_parse_test_argv(__argv: Option<Vec<String>>, __verbosity: Option<i64>, __failfast: Option<bool>, __buffer: Option<bool>) -> __XlateTestOpts {
     let __raw: Vec<String> = match __argv {
         Some(__a) => __a,
         None => std::env::args().collect(),
     };
-    let __prog_full = __raw
-        .first()
-        .cloned()
-        .unwrap_or_else(|| "unittest".to_string());
-    let __prog = __prog_full
-        .rsplit('/')
-        .next()
-        .unwrap_or(&__prog_full)
-        .to_string();
+    let __prog_full = __raw.first().cloned().unwrap_or_else(|| "unittest".to_string());
+    let __prog = __prog_full.rsplit('/').next().unwrap_or(&__prog_full).to_string();
     let mut __opts = __XlateTestOpts {
         verbosity: __verbosity.unwrap_or(1),
         failfast: __failfast.unwrap_or(false),
@@ -4471,18 +3377,10 @@ fn __xlate_fnmatch(__pattern: &str, __text: &str) -> bool {
     }
     __m(&__p, &__t)
 }
-fn __xlate_test_selected(
-    __opts: &__XlateTestOpts,
-    __module: &str,
-    __class: &str,
-    __method: &str,
-) -> bool {
+fn __xlate_test_selected(__opts: &__XlateTestOpts, __module: &str, __class: &str, __method: &str) -> bool {
     let __id = format!("{}.{}.{}", __module, __class, __method);
     if !__opts.patterns.is_empty()
-        && !__opts
-            .patterns
-            .iter()
-            .any(|__p| __id.contains(__p.as_str()) || __xlate_fnmatch(__p, &__id))
+        && !__opts.patterns.iter().any(|__p| __id.contains(__p.as_str()) || __xlate_fnmatch(__p, &__id))
     {
         return false;
     }
@@ -4497,12 +3395,7 @@ fn __xlate_test_selected(
             || __name == &__id
     })
 }
-fn __xlate_test_name_known(
-    __opts: &__XlateTestOpts,
-    __name: &str,
-    __module: &str,
-    __classes: &[(&str, &[&str])],
-) -> bool {
+fn __xlate_test_name_known(__opts: &__XlateTestOpts, __name: &str, __module: &str, __classes: &[(&str, &[&str])]) -> bool {
     if __name == __module {
         return true;
     }
@@ -4525,10 +3418,7 @@ thread_local! {
     static __XLATE_WARN_CAPTURES: std::cell::RefCell<Vec<Vec<__XlateWarning>>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 fn __xlate_warn(__category: &str, __message: String) {
-    let __warning = __XlateWarning {
-        message: __message,
-        category: __category.to_string(),
-    };
+    let __warning = __XlateWarning { message: __message, category: __category.to_string() };
     let __captured = __XLATE_WARN_CAPTURES.with(|__caps| {
         let mut __caps = __caps.borrow_mut();
         if let Some(__top) = __caps.last_mut() {
@@ -4551,23 +3441,13 @@ fn __xlate_warn_capture_end() -> Vec<__XlateWarning> {
 fn __xlate_warning_matches(__actual: &str, __expected: &str) -> bool {
     __actual == __expected || __expected == "Warning" || __expected == "Exception"
 }
-fn __xlate_check_raises(
-    __res: Result<(), (String, String)>,
-    __match: &str,
-    __display: &str,
-    __regex: Option<String>,
-    __long: bool,
-    __msg: Option<String>,
-) -> __XlateExcContext {
+fn __xlate_check_raises(__res: Result<(), (String, String)>, __match: &str, __display: &str, __regex: Option<String>, __long: bool, __msg: Option<String>) -> __XlateExcContext {
     match __res {
         Ok(()) => {
             __xlate_assert_fail(__long, format!("{} not raised", __display), __msg);
         }
         Err((__kind, __text)) => {
-            let __exc = __XlateExc {
-                kind: __kind.clone(),
-                msg: __text.clone(),
-            };
+            let __exc = __XlateExc { kind: __kind.clone(), msg: __text.clone() };
             if !__xlate_exc_matches(&__exc, __match) {
                 __xlate_raise(&__kind, __text);
             }
@@ -4577,92 +3457,35 @@ fn __xlate_check_raises(
                     Err(__e) => __xlate_raise("error", format!("{}", __e)),
                 };
                 if !__re.is_match(&__text) {
-                    __xlate_assert_fail(
-                        __long,
-                        format!("{:?} does not match {:?}", __pattern, __text),
-                        __msg,
-                    );
+                    __xlate_assert_fail(__long, format!("{:?} does not match {:?}", __pattern, __text), __msg);
                 }
             }
-            __XlateExcContext {
-                exception: __XlateRaisedExc {
-                    kind: __kind,
-                    msg: __text,
-                },
-            }
+            __XlateExcContext { exception: __XlateRaisedExc { kind: __kind, msg: __text } }
         }
     }
 }
-fn __xlate_check_logs(
-    __res: Result<(), (String, String)>,
-    __records: Vec<(i64, String, String)>,
-    __target_name: String,
-    __level: i64,
-    __no_logs: bool,
-    __long: bool,
-) -> __XlateLogsContext {
+fn __xlate_check_logs(__res: Result<(), (String, String)>, __records: Vec<(i64, String, String)>, __target_name: String, __level: i64, __no_logs: bool, __long: bool) -> __XlateLogsContext {
     if let Err((__kind, __msg)) = __res {
         __xlate_raise(&__kind, __msg);
     }
-    let __output: Vec<String> = __records
-        .iter()
-        .map(|(__lvl, __name, __msg)| {
-            format!("{}:{}:{}", __xlate_log_level_name(*__lvl), __name, __msg)
-        })
-        .collect();
+    let __output: Vec<String> = __records.iter().map(|(__lvl, __name, __msg)| format!("{}:{}:{}", __xlate_log_level_name(*__lvl), __name, __msg)).collect();
     if __no_logs {
         if !__records.is_empty() {
-            __xlate_assert_fail(
-                __long,
-                format!(
-                    "Unexpected logs found: [{}]",
-                    __output
-                        .iter()
-                        .map(|__s| __xlate_py_str_repr(__s))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                None,
-            );
+            __xlate_assert_fail(__long, format!("Unexpected logs found: [{}]", __output.iter().map(|__s| __xlate_py_str_repr(__s)).collect::<Vec<_>>().join(", ")), None);
         }
     } else if __records.is_empty() {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "no logs of level {} or higher triggered on {}",
-                __xlate_log_level_name(__level),
-                __target_name
-            ),
-            None,
-        );
+        __xlate_assert_fail(__long, format!("no logs of level {} or higher triggered on {}", __xlate_log_level_name(__level), __target_name), None);
     }
     __XlateLogsContext {
         output: __output,
-        records: __records
-            .into_iter()
-            .map(|(__lvl, __name, __msg)| __XlateLogRecord {
-                levelno: __lvl,
-                levelname: __xlate_log_level_name(__lvl),
-                name: __name,
-                msg: __msg,
-            })
-            .collect(),
+        records: __records.into_iter().map(|(__lvl, __name, __msg)| __XlateLogRecord { levelno: __lvl, levelname: __xlate_log_level_name(__lvl), name: __name, msg: __msg }).collect(),
     }
 }
-fn __xlate_check_warns(
-    __res: Result<(), (String, String)>,
-    __warnings: Vec<__XlateWarning>,
-    __expected: &str,
-    __regex: Option<String>,
-    __long: bool,
-    __msg: Option<String>,
-) -> __XlateWarnContext {
+fn __xlate_check_warns(__res: Result<(), (String, String)>, __warnings: Vec<__XlateWarning>, __expected: &str, __regex: Option<String>, __long: bool, __msg: Option<String>) -> __XlateWarnContext {
     if let Err((__kind, __text)) = __res {
         __xlate_raise(&__kind, __text);
     }
-    let __found = __warnings
-        .iter()
-        .find(|__w| __xlate_warning_matches(&__w.category, __expected));
+    let __found = __warnings.iter().find(|__w| __xlate_warning_matches(&__w.category, __expected));
     match __found {
         None => {
             __xlate_assert_fail(__long, format!("{} not triggered", __expected), __msg);
@@ -4674,42 +3497,23 @@ fn __xlate_check_warns(
                     Err(__e) => __xlate_raise("error", format!("{}", __e)),
                 };
                 if !__re.is_match(&__w.message) {
-                    __xlate_assert_fail(
-                        __long,
-                        format!("{:?} does not match {:?}", __pattern, __w.message),
-                        __msg,
-                    );
+                    __xlate_assert_fail(__long, format!("{:?} does not match {:?}", __pattern, __w.message), __msg);
                 }
             }
-            __XlateWarnContext {
-                warning: __w.clone(),
-                filename: String::new(),
-                lineno: 0,
-            }
+            __XlateWarnContext { warning: __w.clone(), filename: String::new(), lineno: 0 }
         }
     }
 }
 
-fn __xlate_assert_count_eq(
-    __a: __XlatePyVal,
-    __b: __XlatePyVal,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_count_eq(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: Option<String>) {
     let __xs = match &__a {
         __XlatePyVal::List(__v) | __XlatePyVal::Tuple(__v) | __XlatePyVal::Set(__v) => __v.clone(),
-        __XlatePyVal::Str(__s) => __s
-            .chars()
-            .map(|__c| __XlatePyVal::Str(__c.to_string()))
-            .collect(),
+        __XlatePyVal::Str(__s) => __s.chars().map(|__c| __XlatePyVal::Str(__c.to_string())).collect(),
         _ => vec![__a.clone()],
     };
     let __ys = match &__b {
         __XlatePyVal::List(__v) | __XlatePyVal::Tuple(__v) | __XlatePyVal::Set(__v) => __v.clone(),
-        __XlatePyVal::Str(__s) => __s
-            .chars()
-            .map(|__c| __XlatePyVal::Str(__c.to_string()))
-            .collect(),
+        __XlatePyVal::Str(__s) => __s.chars().map(|__c| __XlatePyVal::Str(__c.to_string())).collect(),
         _ => vec![__b.clone()],
     };
     let mut __distinct: Vec<__XlatePyVal> = Vec::new();
@@ -4723,20 +3527,11 @@ fn __xlate_assert_count_eq(
         let __c1 = __xs.iter().filter(|__x| __xlate_py_eq(__x, __d)).count();
         let __c2 = __ys.iter().filter(|__x| __xlate_py_eq(__x, __d)).count();
         if __c1 != __c2 {
-            __lines.push(format!(
-                "First has {}, Second has {}:  {}",
-                __c1,
-                __c2,
-                __xlate_py_repr(__d)
-            ));
+            __lines.push(format!("First has {}, Second has {}:  {}", __c1, __c2, __xlate_py_repr(__d)));
         }
     }
     if !__lines.is_empty() {
-        __xlate_assert_fail(
-            __long,
-            format!("Element counts were not equal:\n{}", __lines.join("\n")),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("Element counts were not equal:\n{}", __lines.join("\n")), __msg);
     }
 }
 // ---- unittest.mock runtime (batch25) ----
@@ -4756,18 +3551,10 @@ struct __XlateCall {
 }
 impl __XlateCall {
     fn new(args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) -> Self {
-        Self {
-            args,
-            kwargs,
-            is_none: false,
-        }
+        Self { args, kwargs, is_none: false }
     }
     fn none() -> Self {
-        Self {
-            args: Vec::new(),
-            kwargs: Vec::new(),
-            is_none: true,
-        }
+        Self { args: Vec::new(), kwargs: Vec::new(), is_none: true }
     }
     fn repr_named(&self, __name: &str) -> String {
         let mut __parts: Vec<String> = self.args.iter().map(__xlate_py_repr).collect();
@@ -4783,40 +3570,24 @@ impl __XlateCall {
         !self.is_none
             && !__other.is_none
             && self.args.len() == __other.args.len()
-            && self
-                .args
-                .iter()
-                .zip(__other.args.iter())
-                .all(|(__a, __b)| __xlate_py_eq(__a, __b))
+            && self.args.iter().zip(__other.args.iter()).all(|(__a, __b)| __xlate_py_eq(__a, __b))
             && self.kwargs.len() == __other.kwargs.len()
             && self.kwargs.iter().all(|(__k, __v)| {
-                __other
-                    .kwargs
-                    .iter()
-                    .any(|(__k2, __v2)| __k == __k2 && __xlate_py_eq(__v, __v2))
+                __other.kwargs.iter().any(|(__k2, __v2)| __k == __k2 && __xlate_py_eq(__v, __v2))
             })
     }
     fn args_pyval(&self) -> __XlatePyVal {
         if self.is_none {
-            __xlate_raise(
-                "AttributeError",
-                "'NoneType' object has no attribute 'args'".to_string(),
-            );
+            __xlate_raise("AttributeError", "'NoneType' object has no attribute 'args'".to_string());
         }
         __XlatePyVal::Tuple(self.args.clone())
     }
     fn kwargs_pyval(&self) -> __XlatePyVal {
         if self.is_none {
-            __xlate_raise(
-                "AttributeError",
-                "'NoneType' object has no attribute 'kwargs'".to_string(),
-            );
+            __xlate_raise("AttributeError", "'NoneType' object has no attribute 'kwargs'".to_string());
         }
         __XlatePyVal::Dict(
-            self.kwargs
-                .iter()
-                .map(|(__k, __v)| (__XlatePyVal::Str(__k.clone()), __v.clone()))
-                .collect(),
+            self.kwargs.iter().map(|(__k, __v)| (__XlatePyVal::Str(__k.clone()), __v.clone())).collect(),
         )
     }
     fn pyval(&self) -> __XlatePyVal {
@@ -5112,8 +3883,7 @@ impl __XlateMock {
         self.record_mock_call(&__call);
         let kind = self.inner.borrow().kind.clone();
         if kind == "AsyncMock" {
-            let __pending =
-                Self::new_named("AsyncMock", &format!("{}()", self.inner.borrow().name));
+            let __pending = Self::new_named("AsyncMock", &format!("{}()", self.inner.borrow().name));
             __pending.inner.borrow_mut().pending = Some((self.clone(), __call));
             __pending
         } else {
@@ -5130,20 +3900,10 @@ impl __XlateMock {
         !self.inner.borrow().calls.is_empty()
     }
     fn call_args(&self) -> __XlateCall {
-        self.inner
-            .borrow()
-            .calls
-            .last()
-            .cloned()
-            .unwrap_or_else(__XlateCall::none)
+        self.inner.borrow().calls.last().cloned().unwrap_or_else(__XlateCall::none)
     }
     fn await_args(&self) -> __XlateCall {
-        self.inner
-            .borrow()
-            .awaits
-            .last()
-            .cloned()
-            .unwrap_or_else(__XlateCall::none)
+        self.inner.borrow().awaits.last().cloned().unwrap_or_else(__XlateCall::none)
     }
     fn call_args_list(&self) -> Vec<__XlateCall> {
         self.inner.borrow().calls.clone()
@@ -5158,7 +3918,8 @@ impl __XlateMock {
             __inner.awaits.clear();
             __inner.mock_calls.clear();
         }
-        let __children: Vec<__XlateMock> = self.inner.borrow().attrs.values().cloned().collect();
+        let __children: Vec<__XlateMock> =
+            self.inner.borrow().attrs.values().cloned().collect();
         for __c in __children {
             __c.reset_mock();
         }
@@ -5171,10 +3932,7 @@ impl __XlateMock {
     }
     fn assert_called(&self) {
         if self.inner.borrow().calls.is_empty() {
-            self.fail(format!(
-                "Expected '{}' to have been called.",
-                self.mock_name()
-            ));
+            self.fail(format!("Expected '{}' to have been called.", self.mock_name()));
         }
     }
     fn assert_called_once(&self) {
@@ -5199,11 +3957,7 @@ impl __XlateMock {
                 "Expected '{}' to not have been called. Called {} times.\nCalls: [{}].",
                 self.mock_name(),
                 __calls.len(),
-                __calls
-                    .iter()
-                    .map(|__c| __c.repr())
-                    .collect::<Vec<_>>()
-                    .join(", ")
+                __calls.iter().map(|__c| __c.repr()).collect::<Vec<_>>().join(", ")
             ));
         }
     }
@@ -5222,11 +3976,7 @@ impl __XlateMock {
             ));
         }
     }
-    fn assert_called_once_with(
-        &self,
-        args: Vec<__XlatePyVal>,
-        kwargs: Vec<(String, __XlatePyVal)>,
-    ) {
+    fn assert_called_once_with(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         let __n = self.call_count();
         if __n != 1 {
             self.fail(format!(
@@ -5239,25 +3989,13 @@ impl __XlateMock {
     }
     fn assert_any_call(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         let __expected = __XlateCall::new(args, kwargs);
-        if !self
-            .inner
-            .borrow()
-            .calls
-            .iter()
-            .any(|__c| __expected.matches(__c))
-        {
-            self.fail(format!(
-                "{} call not found",
-                __expected.repr_named(&self.mock_name())
-            ));
+        if !self.inner.borrow().calls.iter().any(|__c| __expected.matches(__c)) {
+            self.fail(format!("{} call not found", __expected.repr_named(&self.mock_name())));
         }
     }
     fn assert_awaited(&self) {
         if self.inner.borrow().awaits.is_empty() {
-            self.fail(format!(
-                "Expected {} to have been awaited.",
-                self.mock_name()
-            ));
+            self.fail(format!("Expected {} to have been awaited.", self.mock_name()));
         }
     }
     fn assert_awaited_once(&self) {
@@ -5297,54 +4035,32 @@ impl __XlateMock {
             ));
         }
     }
-    fn assert_awaited_once_with(
-        &self,
-        args: Vec<__XlatePyVal>,
-        kwargs: Vec<(String, __XlatePyVal)>,
-    ) {
+    fn assert_awaited_once_with(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         self.assert_awaited_once();
         self.assert_awaited_with(args, kwargs);
     }
     fn assert_any_await(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         let __expected = __XlateCall::new(args, kwargs);
-        if !self
-            .inner
-            .borrow()
-            .awaits
-            .iter()
-            .any(|__c| __expected.matches(__c))
-        {
-            self.fail(format!(
-                "{} await not found",
-                __expected.repr_named(&self.mock_name())
-            ));
+        if !self.inner.borrow().awaits.iter().any(|__c| __expected.matches(__c)) {
+            self.fail(format!("{} await not found", __expected.repr_named(&self.mock_name())));
         }
     }
     fn assert_has_calls(&self, __expected: Vec<__XlateCall>, __any_order: bool) {
         let __actual = self.inner.borrow().calls.clone();
         let __ok = if __any_order {
             __expected.len() == __actual.len()
-                && __expected
-                    .iter()
-                    .all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
+                && __expected.iter().all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
         } else {
             __expected.len() <= __actual.len()
                 && __actual.windows(__expected.len().max(1)).any(|__w| {
-                    __expected
-                        .iter()
-                        .zip(__w.iter())
-                        .all(|(__e, __a)| __e.matches(__a))
+                    __expected.iter().zip(__w.iter()).all(|(__e, __a)| __e.matches(__a))
                 })
                 && (__expected.is_empty() || __actual.len() >= __expected.len())
         };
         if !__ok {
             self.fail(format!(
                 "Calls not found.\nExpected: [{}]",
-                __expected
-                    .iter()
-                    .map(|__c| __c.repr())
-                    .collect::<Vec<_>>()
-                    .join(", ")
+                __expected.iter().map(|__c| __c.repr()).collect::<Vec<_>>().join(", ")
             ));
         }
     }
@@ -5352,26 +4068,17 @@ impl __XlateMock {
         let __actual = self.inner.borrow().awaits.clone();
         let __ok = if __any_order {
             __expected.len() == __actual.len()
-                && __expected
-                    .iter()
-                    .all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
+                && __expected.iter().all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
         } else {
             !__expected.is_empty()
                 && __actual.windows(__expected.len()).any(|__w| {
-                    __expected
-                        .iter()
-                        .zip(__w.iter())
-                        .all(|(__e, __a)| __e.matches(__a))
+                    __expected.iter().zip(__w.iter()).all(|(__e, __a)| __e.matches(__a))
                 })
         };
         if !__ok {
             self.fail(format!(
                 "Awaits not found.\nExpected: [{}]",
-                __expected
-                    .iter()
-                    .map(|__c| __c.repr())
-                    .collect::<Vec<_>>()
-                    .join(", ")
+                __expected.iter().map(|__c| __c.repr()).collect::<Vec<_>>().join(", ")
             ));
         }
     }
@@ -5579,6 +4286,8 @@ impl Drop for __XlatePatchGuard {
     }
 }
 
+
+
 fn __xlate_py_op_type_error(__op: &str, __a: &__XlatePyVal, __b: &__XlatePyVal) -> ! {
     __xlate_raise(
         "TypeError",
@@ -5637,7 +4346,10 @@ fn __xlate_py_repeat<T: Clone>(__xs: &[T], __n: i128) -> Vec<T> {
             }
             __out
         }
-        _ => __xlate_raise("OverflowError", "repeated sequence is too long".to_string()),
+        _ => __xlate_raise(
+            "OverflowError",
+            "repeated sequence is too long".to_string(),
+        ),
     }
 }
 fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __XlatePyVal {
@@ -5750,10 +4462,7 @@ fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __Xlate
             }
             "//" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float floor division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float floor division by zero".to_string());
                 }
                 Float(__xlate_py_float_floordiv(__x, __y))
             }
@@ -5804,19 +4513,11 @@ fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __Xlate
         }
         ("*", Str(__x), _) if __xlate_py_int_val(&__b).is_some() => {
             let __chars: Vec<char> = __x.chars().collect();
-            return Str(
-                __xlate_py_repeat(&__chars, __xlate_py_int_val(&__b).unwrap())
-                    .into_iter()
-                    .collect(),
-            );
+            return Str(__xlate_py_repeat(&__chars, __xlate_py_int_val(&__b).unwrap()).into_iter().collect());
         }
         ("*", _, Str(__y)) if __xlate_py_int_val(&__a).is_some() => {
             let __chars: Vec<char> = __y.chars().collect();
-            return Str(
-                __xlate_py_repeat(&__chars, __xlate_py_int_val(&__a).unwrap())
-                    .into_iter()
-                    .collect(),
-            );
+            return Str(__xlate_py_repeat(&__chars, __xlate_py_int_val(&__a).unwrap()).into_iter().collect());
         }
         ("*", Bytes(__x), _) if __xlate_py_int_val(&__b).is_some() => {
             return Bytes(__xlate_py_repeat(__x, __xlate_py_int_val(&__b).unwrap()));
@@ -5846,25 +4547,13 @@ fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __Xlate
             return Set(__out);
         }
         ("&", Set(__x), Set(__y)) => {
-            return Set(__x
-                .iter()
-                .filter(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect());
+            return Set(__x.iter().filter(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect());
         }
         ("-", Set(__x), Set(__y)) => {
-            return Set(__x
-                .iter()
-                .filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect());
+            return Set(__x.iter().filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect());
         }
         ("^", Set(__x), Set(__y)) => {
-            let mut __out: Vec<__XlatePyVal> = __x
-                .iter()
-                .filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect();
+            let mut __out: Vec<__XlatePyVal> = __x.iter().filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect();
             for __item in __y {
                 if !__x.iter().any(|__u| __xlate_py_eq(__u, __item)) {
                     __out.push(__item.clone());
@@ -5991,11 +4680,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                     __p.push(__chars[__i]);
                     __i += 1;
                 }
-                __prec = Some(if __p.is_empty() {
-                    0
-                } else {
-                    __p.parse::<i128>().unwrap_or(0)
-                });
+                __prec = Some(if __p.is_empty() { 0 } else { __p.parse::<i128>().unwrap_or(0) });
             }
         }
         if __i >= __chars.len() {
@@ -6005,10 +4690,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
         __i += 1;
         let __val: __XlatePyVal = match &__named {
             Some(__name) => match __arg {
-                __XlatePyVal::Dict(__pairs) => match __pairs
-                    .iter()
-                    .find(|(__k, _)| matches!(__k, __XlatePyVal::Str(__s) if __s == __name))
-                {
+                __XlatePyVal::Dict(__pairs) => match __pairs.iter().find(|(__k, _)| matches!(__k, __XlatePyVal::Str(__s) if __s == __name)) {
                     Some((_, __v)) => __v.clone(),
                     None => __xlate_raise("KeyError", __xlate_py_str_repr(__name)),
                 },
@@ -6019,10 +4701,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                     __ai += 1;
                     __v.clone()
                 }
-                None => __xlate_raise(
-                    "TypeError",
-                    "not enough arguments for format string".to_string(),
-                ),
+                None => __xlate_raise("TypeError", "not enough arguments for format string".to_string()),
             },
         };
         let __left = __flags.contains('-') || __width.is_some_and(|__w| __w < 0);
@@ -6052,14 +4731,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                     Some(__n) => __n,
                     None => match &__val {
                         __XlatePyVal::Float(__f) => *__f as i128,
-                        _ => __xlate_raise(
-                            "TypeError",
-                            format!(
-                                "%{} format: a real number is required, not {}",
-                                __conv,
-                                __xlate_py_type_name(&__val)
-                            ),
-                        ),
+                        _ => __xlate_raise("TypeError", format!("%{} format: a real number is required, not {}", __conv, __xlate_py_type_name(&__val))),
                     },
                 };
                 let __sign = if __n < 0 {
@@ -6088,14 +4760,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
             'x' | 'X' | 'o' => {
                 let __n = match __xlate_py_int_val(&__val) {
                     Some(__n) => __n,
-                    None => __xlate_raise(
-                        "TypeError",
-                        format!(
-                            "%{} format: an integer is required, not {}",
-                            __conv,
-                            __xlate_py_type_name(&__val)
-                        ),
-                    ),
+                    None => __xlate_raise("TypeError", format!("%{} format: an integer is required, not {}", __conv, __xlate_py_type_name(&__val))),
                 };
                 let __digits = match __conv {
                     'x' => format!("{:x}", __n.unsigned_abs()),
@@ -6125,10 +4790,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
             'f' | 'F' | 'e' | 'E' | 'g' | 'G' => {
                 let __x = match __xlate_py_num(&__val) {
                     Some(__x) => __x,
-                    None => __xlate_raise(
-                        "TypeError",
-                        format!("must be real number, not {}", __xlate_py_type_name(&__val)),
-                    ),
+                    None => __xlate_raise("TypeError", format!("must be real number, not {}", __xlate_py_type_name(&__val))),
                 };
                 let __p = __prec.filter(|__p| *__p >= 0).map(|__p| __p as usize);
                 let __s = match __conv {
@@ -6138,20 +4800,11 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                         let __fixed = match __raw.split_once('e') {
                             Some((__m, __e)) => {
                                 let __exp: i64 = __e.parse().unwrap_or(0);
-                                format!(
-                                    "{}e{}{:02}",
-                                    __m,
-                                    if __exp < 0 { "-" } else { "+" },
-                                    __exp.abs()
-                                )
+                                format!("{}e{}{:02}", __m, if __exp < 0 { "-" } else { "+" }, __exp.abs())
                             }
                             None => __raw,
                         };
-                        if __conv == 'E' {
-                            __fixed.to_uppercase()
-                        } else {
-                            __fixed
-                        }
+                        if __conv == 'E' { __fixed.to_uppercase() } else { __fixed }
                     }
                     _ => {
                         // %g: significant digits, strip trailing zeros.
@@ -6166,12 +4819,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                                     Some((__m, __e)) => {
                                         let __m = __m.trim_end_matches('0').trim_end_matches('.');
                                         let __exp2: i64 = __e.parse().unwrap_or(0);
-                                        format!(
-                                            "{}e{}{:02}",
-                                            __m,
-                                            if __exp2 < 0 { "-" } else { "+" },
-                                            __exp2.abs()
-                                        )
+                                        format!("{}e{}{:02}", __m, if __exp2 < 0 { "-" } else { "+" }, __exp2.abs())
                                     }
                                     None => __raw,
                                 }
@@ -6179,10 +4827,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                                 let __dec = (__sig as i64 - 1 - __exp).max(0) as usize;
                                 let __raw = format!("{:.*}", __dec, __x);
                                 if __raw.contains('.') {
-                                    __raw
-                                        .trim_end_matches('0')
-                                        .trim_end_matches('.')
-                                        .to_string()
+                                    __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                                 } else {
                                     __raw
                                 }
@@ -6190,11 +4835,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                         }
                     }
                 };
-                let __s = if __conv == 'G' {
-                    __s.to_uppercase()
-                } else {
-                    __s
-                };
+                let __s = if __conv == 'G' { __s.to_uppercase() } else { __s };
                 if !__s.starts_with('-') && __flags.contains('+') {
                     format!("+{}", __s)
                 } else if !__s.starts_with('-') && __flags.contains(' ') {
@@ -6208,18 +4849,12 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                 _ => match __xlate_py_int_val(&__val) {
                     Some(__n) if __n >= 0 && __n <= 0x10FFFF => match char::from_u32(__n as u32) {
                         Some(__c) => __c.to_string(),
-                        None => __xlate_raise(
-                            "OverflowError",
-                            "%c arg not in range(0x110000)".to_string(),
-                        ),
+                        None => __xlate_raise("OverflowError", "%c arg not in range(0x110000)".to_string()),
                     },
                     _ => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                 },
             },
-            _ => __xlate_raise(
-                "ValueError",
-                format!("unsupported format character '{}'", __conv),
-            ),
+            _ => __xlate_raise("ValueError", format!("unsupported format character '{}'", __conv)),
         };
         let __pad = __width_abs.saturating_sub(__body.chars().count());
         if __pad == 0 {
@@ -6227,16 +4862,9 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
         } else if __left {
             __out.push_str(&__body);
             __out.push_str(&" ".repeat(__pad));
-        } else if __zero
-            && matches!(
-                __conv,
-                'd' | 'i' | 'u' | 'x' | 'X' | 'o' | 'f' | 'F' | 'e' | 'E' | 'g' | 'G'
-            )
-        {
+        } else if __zero && matches!(__conv, 'd' | 'i' | 'u' | 'x' | 'X' | 'o' | 'f' | 'F' | 'e' | 'E' | 'g' | 'G') {
             // Zero-pad after any sign/prefix.
-            let __split = __body
-                .find(|__c: char| __c.is_ascii_digit() || __c == '.')
-                .unwrap_or(__body.len());
+            let __split = __body.find(|__c: char| __c.is_ascii_digit() || __c == '.').unwrap_or(__body.len());
             let (__head, __tail) = __body.split_at(__split);
             __out.push_str(__head);
             __out.push_str(&"0".repeat(__pad));
@@ -6251,10 +4879,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
         // extra tuple items are an error in CPython.
     }
     if matches!(__arg, __XlatePyVal::Tuple(_)) && __ai < __args.len() {
-        __xlate_raise(
-            "TypeError",
-            "not all arguments converted during string formatting".to_string(),
-        );
+        __xlate_raise("TypeError", "not all arguments converted during string formatting".to_string());
     }
     __out
 }
@@ -6266,52 +4891,25 @@ fn __xlate_py_unary(__op: &str, __a: __XlatePyVal) -> __XlatePyVal {
     match __op {
         "not" => Bool(!__xlate_py_truthy(&__a)),
         "-" | "+" => match &__a {
-            Bool(__b) => Int(if __op == "-" {
-                -(*__b as i128)
-            } else {
-                *__b as i128
-            }),
+            Bool(__b) => Int(if __op == "-" { -(*__b as i128) } else { *__b as i128 }),
             Int(__n) => {
                 if __op == "-" {
                     match __n.checked_neg() {
                         Some(__v) => Int(__v),
-                        None => __xlate_raise(
-                            "OverflowError",
-                            "integer result exceeds the modelled range".to_string(),
-                        ),
+                        None => __xlate_raise("OverflowError", "integer result exceeds the modelled range".to_string()),
                     }
                 } else {
                     Int(*__n)
                 }
             }
             Float(__f) => Float(if __op == "-" { -*__f } else { *__f }),
-            _ => __xlate_raise(
-                "TypeError",
-                format!(
-                    "bad operand type for unary {}: '{}'",
-                    __op,
-                    __xlate_py_type_name(&__a)
-                ),
-            ),
+            _ => __xlate_raise("TypeError", format!("bad operand type for unary {}: '{}'", __op, __xlate_py_type_name(&__a))),
         },
         "~" => match __xlate_py_int_val(&__a) {
             Some(__n) => Int(!__n),
-            None => __xlate_raise(
-                "TypeError",
-                format!(
-                    "bad operand type for unary ~: '{}'",
-                    __xlate_py_type_name(&__a)
-                ),
-            ),
+            None => __xlate_raise("TypeError", format!("bad operand type for unary ~: '{}'", __xlate_py_type_name(&__a))),
         },
-        _ => __xlate_raise(
-            "TypeError",
-            format!(
-                "bad operand type for unary {}: '{}'",
-                __op,
-                __xlate_py_type_name(&__a)
-            ),
-        ),
+        _ => __xlate_raise("TypeError", format!("bad operand type for unary {}: '{}'", __op, __xlate_py_type_name(&__a))),
     }
 }
 fn __xlate_py_index_of(__v: &__XlatePyVal, __len: usize, __kind: &str) -> usize {
@@ -6319,11 +4917,7 @@ fn __xlate_py_index_of(__v: &__XlatePyVal, __len: usize, __kind: &str) -> usize 
         Some(__n) => __n,
         None => __xlate_raise(
             "TypeError",
-            format!(
-                "{} indices must be integers or slices, not {}",
-                __kind,
-                __xlate_py_type_name(__v)
-            ),
+            format!("{} indices must be integers or slices, not {}", __kind, __xlate_py_type_name(__v)),
         ),
     };
     let __idx = if __n < 0 { __n + __len as i128 } else { __n };
@@ -6358,10 +4952,7 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         },
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "'{}' object is not subscriptable",
-                __xlate_py_type_name(&__container)
-            ),
+            format!("'{}' object is not subscriptable", __xlate_py_type_name(&__container)),
         ),
     }
 }
@@ -6376,11 +4967,7 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
     let __no_attr = |__recv: &__XlatePyVal| -> ! {
         __xlate_raise(
             "AttributeError",
-            format!(
-                "'{}' object has no attribute '{}'",
-                __xlate_py_type_name(__recv),
-                __name
-            ),
+            format!("'{}' object has no attribute '{}'", __xlate_py_type_name(__recv), __name),
         )
     };
     match &__recv {
@@ -6393,87 +4980,63 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
             }
             if __name == "__dict__" {
                 return Dict(
-                    __fields
-                        .iter()
+                    __fields.iter()
                         .filter(|(__k, _)| !__k.starts_with("__xlate_"))
                         .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
                         .collect(),
                 );
             }
             match __name {
-                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
-                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
-                    format!("<bound method {}.{}>", __t, __name),
-                    "method".to_string(),
-                ),
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset"
+                | "is_strict_subset" | "is_strict_superset" | "is_empty"
+                | "keys" | "values" | "items" | "get" => {
+                    Repr(format!("<bound method {}.{}>", __t, __name), "method".to_string())
+                }
                 _ => __no_attr(&__recv),
             }
         }
         Dict(_) => match __name {
-            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
-                format!("<built-in method {} of dict object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => {
+                Repr(format!("<built-in method {} of dict object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         List(_) => match __name {
-            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
-            | "clear" | "sort" | "reverse" => Repr(
-                format!("<built-in method {} of list object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove" | "clear" | "sort" | "reverse" => {
+                Repr(format!("<built-in method {} of list object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Tuple(_) => match __name {
-            "count" | "index" => Repr(
-                format!("<built-in method {} of tuple object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "count" | "index" => {
+                Repr(format!("<built-in method {} of tuple object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Set(_) => match __name {
-            "union"
-            | "intersection"
-            | "difference"
-            | "symmetric_difference"
-            | "issubset"
-            | "issuperset"
-            | "isdisjoint"
-            | "copy"
-            | "add"
-            | "discard"
-            | "remove"
-            | "clear"
-            | "pop" => Repr(
-                format!("<built-in method {} of set object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "union" | "intersection" | "difference" | "symmetric_difference" | "issubset" | "issuperset" | "isdisjoint" | "copy" | "add" | "discard" | "remove" | "clear" | "pop" => {
+                Repr(format!("<built-in method {} of set object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Str(_) => match __name {
-            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
-            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
-            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
-            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
-            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
-            | "isidentifier" | "casefold" => Repr(
-                format!("<built-in method {} of str object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip" | "rstrip"
+            | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith" | "endswith"
+            | "find" | "rfind" | "index" | "rindex" | "count" | "format" | "encode" | "zfill"
+            | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal" | "isalpha" | "isalnum"
+            | "isspace" | "isupper" | "islower" | "istitle" | "isidentifier" | "casefold" => {
+                Repr(format!("<built-in method {} of str object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
-        Bytes(_) => Repr(
-            format!("<built-in method {} of bytes object>", __name),
-            "builtin_function_or_method".to_string(),
-        ),
+        Bytes(_) => Repr(format!("<built-in method {} of bytes object>", __name), "builtin_function_or_method".to_string()),
         Int(__n) => match __name {
             "real" | "numerator" => Int(*__n),
             "imag" => Int(0),
             "denominator" => Int(1),
-            "bit_length" | "to_bytes" => Repr(
-                format!("<built-in method {} of int object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "bit_length" | "to_bytes" => {
+                Repr(format!("<built-in method {} of int object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Bool(__b) => match __name {
@@ -6485,10 +5048,9 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
         Float(__f) => match __name {
             "real" => Float(*__f),
             "imag" => Float(0.0),
-            "is_integer" | "hex" => Repr(
-                format!("<built-in method {} of float object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "is_integer" | "hex" => {
+                Repr(format!("<built-in method {} of float object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Path(__p) => {
@@ -6514,12 +5076,7 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
         _ => __no_attr(&__recv),
     }
 }
-fn __xlate_py_slice_indices(
-    __len: i128,
-    __start: Option<i128>,
-    __stop: Option<i128>,
-    __step: i128,
-) -> Vec<usize> {
+fn __xlate_py_slice_indices(__len: i128, __start: Option<i128>, __stop: Option<i128>, __step: i128) -> Vec<usize> {
     // CPython slice index computation.
     let mut __out = Vec::new();
     if __step == 0 {
@@ -6600,12 +5157,10 @@ fn __xlate_py_slice(
         ),
         Str(__s) => {
             let __chars: Vec<char> = __s.chars().collect();
-            Str(
-                __xlate_py_slice_indices(__chars.len() as i128, __start, __stop, __step)
-                    .into_iter()
-                    .map(|__i| __chars[__i])
-                    .collect(),
-            )
+            Str(__xlate_py_slice_indices(__chars.len() as i128, __start, __stop, __step)
+                .into_iter()
+                .map(|__i| __chars[__i])
+                .collect())
         }
         Bytes(__b) => Bytes(
             __xlate_py_slice_indices(__b.len() as i128, __start, __stop, __step)
@@ -6615,10 +5170,7 @@ fn __xlate_py_slice(
         ),
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "'{}' object is not subscriptable",
-                __xlate_py_type_name(&__container)
-            ),
+            format!("'{}' object is not subscriptable", __xlate_py_type_name(&__container)),
         ),
     }
 }
@@ -6638,31 +5190,22 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
                 _ => 0,
             };
             let __field = |__n: &str| {
-                __fields
-                    .iter()
-                    .find(|(__k, _)| __k == __n)
-                    .map(|(_, __v)| __v)
+                __fields.iter().find(|(__k, _)| __k == __n).map(|(_, __v)| __v)
             };
             let __proxy = |__n: &str, __sub: &str| match __field(__n) {
-                Some(Object(_, _, __pf, _)) => __chars(
-                    __pf.iter()
-                        .find(|(__k, _)| __k == __sub)
-                        .map(|(_, __v)| __v),
-                ),
+                Some(Object(_, _, __pf, _)) => {
+                    __chars(__pf.iter().find(|(__k, _)| __k == __sub).map(|(_, __v)| __v))
+                }
                 _ => 0,
             };
-            let mut __total = __chars(__field("title"))
-                + __chars(__field("description"))
-                + __proxy("footer", "text")
-                + __proxy("author", "name");
+            let mut __total = __chars(__field("title")) + __chars(__field("description"))
+                + __proxy("footer", "text") + __proxy("author", "name");
             if let Some(List(__xs)) = __field("fields") {
                 for __f in __xs {
                     if let Object(_, _, __pf, _) = __f {
                         for __sub in ["name", "value"] {
                             __total += __chars(
-                                __pf.iter()
-                                    .find(|(__k, _)| __k == __sub)
-                                    .map(|(_, __v)| __v),
+                                __pf.iter().find(|(__k, _)| __k == __sub).map(|(_, __v)| __v),
                             );
                         }
                     }
@@ -6672,10 +5215,7 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         }
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "object of type '{}' has no len()",
-                __xlate_py_type_name(__v)
-            ),
+            format!("object of type '{}' has no len()", __xlate_py_type_name(__v)),
         ),
     }
 }
@@ -6686,16 +5226,10 @@ fn __xlate_py_to_int(__v: &__XlatePyVal) -> i128 {
         Int(__n) => *__n,
         Float(__f) => {
             if __f.is_nan() {
-                __xlate_raise(
-                    "ValueError",
-                    "cannot convert float NaN to integer".to_string(),
-                );
+                __xlate_raise("ValueError", "cannot convert float NaN to integer".to_string());
             }
             if __f.is_infinite() {
-                __xlate_raise(
-                    "OverflowError",
-                    "cannot convert float infinity to integer".to_string(),
-                );
+                __xlate_raise("OverflowError", "cannot convert float infinity to integer".to_string());
             }
             *__f as i128
         }
@@ -6711,10 +5245,7 @@ fn __xlate_py_to_int(__v: &__XlatePyVal) -> i128 {
             if __digits.is_empty() || !__digits.chars().all(|__c| __c.is_ascii_digit()) {
                 __xlate_raise(
                     "ValueError",
-                    format!(
-                        "invalid literal for int() with base 10: {}",
-                        __xlate_py_str_repr(__s)
-                    ),
+                    format!("invalid literal for int() with base 10: {}", __xlate_py_str_repr(__s)),
                 );
             }
             match __digits.parse::<i128>() {
@@ -6757,10 +5288,7 @@ fn __xlate_py_to_float(__v: &__XlatePyVal) -> f64 {
                 Ok(__f) => __f,
                 Err(_) => __xlate_raise(
                     "ValueError",
-                    format!(
-                        "could not convert string to float: {}",
-                        __xlate_py_str_repr(__s)
-                    ),
+                    format!("could not convert string to float: {}", __xlate_py_str_repr(__s)),
                 ),
             }
         }
@@ -6783,13 +5311,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
         if __args.len() < __lo || __args.len() > __hi {
             __xlate_raise(
                 "TypeError",
-                format!(
-                    "{}() takes from {} to {} positional arguments but {} were given",
-                    __name,
-                    __lo,
-                    __hi,
-                    __args.len()
-                ),
+                format!("{}() takes from {} to {} positional arguments but {} were given", __name, __lo, __hi, __args.len()),
             );
         }
     };
@@ -6812,10 +5334,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 let __s = match &__args[0] {
                     Str(__s) => __s.trim().replace('_', ""),
                     Bytes(__b) => String::from_utf8_lossy(__b).trim().replace('_', ""),
-                    _ => __xlate_raise(
-                        "TypeError",
-                        "int() can't convert non-string with explicit base".to_string(),
-                    ),
+                    _ => __xlate_raise("TypeError", "int() can't convert non-string with explicit base".to_string()),
                 };
                 if __base == 0 {
                     let __t = __s.trim_start_matches(['+', '-']);
@@ -6831,10 +5350,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     return __xlate_py_builtin("int", vec![Str(__s), Int(__detected)]);
                 }
                 if !(2..=36).contains(&__base) {
-                    __xlate_raise(
-                        "ValueError",
-                        "int() base must be >= 2 and <= 36, or 0".to_string(),
-                    );
+                    __xlate_raise("ValueError", "int() base must be >= 2 and <= 36, or 0".to_string());
                 }
                 let (__sign, __digits) = if let Some(__r) = __s.strip_prefix('-') {
                     (-1i128, __r)
@@ -6844,29 +5360,16 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     (1i128, __s.as_str())
                 };
                 let __digits = match __base {
-                    16 => __digits
-                        .strip_prefix("0x")
-                        .or_else(|| __digits.strip_prefix("0X"))
-                        .unwrap_or(__digits),
-                    8 => __digits
-                        .strip_prefix("0o")
-                        .or_else(|| __digits.strip_prefix("0O"))
-                        .unwrap_or(__digits),
-                    2 => __digits
-                        .strip_prefix("0b")
-                        .or_else(|| __digits.strip_prefix("0B"))
-                        .unwrap_or(__digits),
+                    16 => __digits.strip_prefix("0x").or_else(|| __digits.strip_prefix("0X")).unwrap_or(__digits),
+                    8 => __digits.strip_prefix("0o").or_else(|| __digits.strip_prefix("0O")).unwrap_or(__digits),
+                    2 => __digits.strip_prefix("0b").or_else(|| __digits.strip_prefix("0B")).unwrap_or(__digits),
                     _ => __digits,
                 };
                 return match i128::from_str_radix(__digits, __base as u32) {
                     Ok(__n) => Int(__sign * __n),
                     Err(_) => __xlate_raise(
                         "ValueError",
-                        format!(
-                            "invalid literal for int() with base {}: {}",
-                            __base,
-                            __xlate_py_repr(&__args[0])
-                        ),
+                        format!("invalid literal for int() with base {}: {}", __base, __xlate_py_repr(&__args[0])),
                     ),
                 };
             }
@@ -6896,19 +5399,10 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 Bool(__b) => Int(*__b as i128),
                 Int(__n) => match __n.checked_abs() {
                     Some(__v) => Int(__v),
-                    None => __xlate_raise(
-                        "OverflowError",
-                        "integer result exceeds the modelled range".to_string(),
-                    ),
+                    None => __xlate_raise("OverflowError", "integer result exceeds the modelled range".to_string()),
                 },
                 Float(__f) => Float(__f.abs()),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "bad operand type for abs(): '{}'",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                _ => __xlate_raise("TypeError", format!("bad operand type for abs(): '{}'", __xlate_py_type_name(&__args[0]))),
             }
         }
         "round" => {
@@ -6945,16 +5439,10 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     match __ndigits {
                         None => {
                             if __x.is_nan() {
-                                __xlate_raise(
-                                    "ValueError",
-                                    "cannot convert float NaN to integer".to_string(),
-                                );
+                                __xlate_raise("ValueError", "cannot convert float NaN to integer".to_string());
                             }
                             if __x.is_infinite() {
-                                __xlate_raise(
-                                    "OverflowError",
-                                    "cannot convert float infinity to integer".to_string(),
-                                );
+                                __xlate_raise("OverflowError", "cannot convert float infinity to integer".to_string());
                             }
                             Int(__x.round_ties_even() as i128)
                         }
@@ -6994,50 +5482,27 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 Bytes(__b) if __b.len() == 1 => Int(__b[0] as i128),
                 Str(__s) => __xlate_raise(
                     "TypeError",
-                    format!(
-                        "ord() expected a character, but string of length {} found",
-                        __s.chars().count()
-                    ),
+                    format!("ord() expected a character, but string of length {} found", __s.chars().count()),
                 ),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "ord() expected string of length 1, but {} found",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                _ => __xlate_raise("TypeError", format!("ord() expected string of length 1, but {} found", __xlate_py_type_name(&__args[0]))),
             }
         }
         "hex" | "oct" | "bin" => {
             __arity(1, 1);
             let __n = match __xlate_py_int_val(&__args[0]) {
                 Some(__n) => __n,
-                None => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "'{}' object cannot be interpreted as an integer",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                None => __xlate_raise("TypeError", format!("'{}' object cannot be interpreted as an integer", __xlate_py_type_name(&__args[0]))),
             };
             let (__prefix, __digits) = match __name {
                 "hex" => ("0x", format!("{:x}", __n.unsigned_abs())),
                 "oct" => ("0o", format!("{:o}", __n.unsigned_abs())),
                 _ => ("0b", format!("{:b}", __n.unsigned_abs())),
             };
-            Str(format!(
-                "{}{}{}",
-                if __n < 0 { "-" } else { "" },
-                __prefix,
-                __digits
-            ))
+            Str(format!("{}{}{}", if __n < 0 { "-" } else { "" }, __prefix, __digits))
         }
         "min" | "max" => {
             if __args.is_empty() {
-                __xlate_raise(
-                    "TypeError",
-                    format!("{} expected at least 1 argument, got 0", __name),
-                );
+                __xlate_raise("TypeError", format!("{} expected at least 1 argument, got 0", __name));
             }
             let __items: Vec<__XlatePyVal> = if __args.len() == 1 {
                 __xlate_py_items(__args[0].clone())
@@ -7045,10 +5510,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 __args.clone()
             };
             if __items.is_empty() {
-                __xlate_raise(
-                    "ValueError",
-                    format!("{}() iterable argument is empty", __name),
-                );
+                __xlate_raise("ValueError", format!("{}() iterable argument is empty", __name));
             }
             let mut __best = __items[0].clone();
             for __item in &__items[1..] {
@@ -7098,13 +5560,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 Bytes(__b) => Bytes(__b.iter().rev().cloned().collect()),
                 List(__xs) | Tuple(__xs) => List(__xs.iter().rev().cloned().collect()),
                 Dict(__pairs) => List(__pairs.iter().rev().map(|(__k, _)| __k.clone()).collect()),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "'{}' object is not reversible",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                _ => __xlate_raise("TypeError", format!("'{}' object is not reversible", __xlate_py_type_name(&__args[0]))),
             }
         }
         "any" | "all" => {
@@ -7135,10 +5591,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     for __item in __xlate_py_items(__other.clone()) {
                         match __xlate_py_int_val(&__item) {
                             Some(__n) if (0..=255).contains(&__n) => __out.push(__n as u8),
-                            _ => __xlate_raise(
-                                "ValueError",
-                                "bytes must be in range(0, 256)".to_string(),
-                            ),
+                            _ => __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string()),
                         }
                     }
                     Bytes(__out)
@@ -7148,11 +5601,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
         _ => __xlate_raise("NameError", format!("name '{}' is not defined", __name)),
     }
 }
-fn __xlate_py_method(
-    __recv: __XlatePyVal,
-    __name: &str,
-    __args: Vec<__XlatePyVal>,
-) -> __XlatePyVal {
+fn __xlate_py_method(__recv: __XlatePyVal, __name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
     // Pure methods on modelled values (no mutation: the
     // converter only emits this for methods whose result is a
     // new value, so cloning the receiver is exact).
@@ -7160,71 +5609,36 @@ fn __xlate_py_method(
     let __no_attr = |__recv: &__XlatePyVal| -> ! {
         __xlate_raise(
             "AttributeError",
-            format!(
-                "'{}' object has no attribute '{}'",
-                __xlate_py_type_name(__recv),
-                __name
-            ),
+            format!("'{}' object has no attribute '{}'", __xlate_py_type_name(__recv), __name),
         )
     };
     match (&__recv, __name) {
         (Dict(__pairs), "get") => {
             if __args.is_empty() || __args.len() > 2 {
-                __xlate_raise(
-                    "TypeError",
-                    format!("get expected at most 2 arguments, got {}", __args.len()),
-                );
+                __xlate_raise("TypeError", format!("get expected at most 2 arguments, got {}", __args.len()));
             }
-            match __pairs
-                .iter()
-                .find(|(__k, _)| __xlate_py_eq(__k, &__args[0]))
-            {
+            match __pairs.iter().find(|(__k, _)| __xlate_py_eq(__k, &__args[0])) {
                 Some((_, __v)) => __v.clone(),
                 None => __args.get(1).cloned().unwrap_or(Null),
             }
         }
         (Dict(__pairs), "keys") => List(__pairs.iter().map(|(__k, _)| __k.clone()).collect()),
         (Dict(__pairs), "values") => List(__pairs.iter().map(|(_, __v)| __v.clone()).collect()),
-        (Dict(__pairs), "items") => List(
-            __pairs
-                .iter()
-                .map(|(__k, __v)| Tuple(vec![__k.clone(), __v.clone()]))
-                .collect(),
-        ),
+        (Dict(__pairs), "items") => List(__pairs.iter().map(|(__k, __v)| Tuple(vec![__k.clone(), __v.clone()])).collect()),
         (Dict(_), "copy") => __recv.clone(),
         (List(_), "copy") => __recv.clone(),
         (Set(_), "copy") => __recv.clone(),
         (List(__xs), "count") | (Tuple(__xs), "count") => {
             if __args.len() != 1 {
-                __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "count() takes exactly one argument ({} given)",
-                        __args.len()
-                    ),
-                );
+                __xlate_raise("TypeError", format!("count() takes exactly one argument ({} given)", __args.len()));
             }
-            Int(__xs
-                .iter()
-                .filter(|__x| __xlate_py_eq(__x, &__args[0]))
-                .count() as i128)
+            Int(__xs.iter().filter(|__x| __xlate_py_eq(__x, &__args[0])).count() as i128)
         }
         (List(__xs), "index") | (Tuple(__xs), "index") => {
             let __start = __args.get(1).map(|__v| __xlate_py_to_int(__v)).unwrap_or(0);
-            let __stop = __args
-                .get(2)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(__xs.len() as i128);
-            let __lo = if __start < 0 {
-                (__start + __xs.len() as i128).max(0)
-            } else {
-                __start.min(__xs.len() as i128)
-            };
-            let __hi = if __stop < 0 {
-                (__stop + __xs.len() as i128).max(0)
-            } else {
-                __stop.min(__xs.len() as i128)
-            };
+            let __stop = __args.get(2).map(|__v| __xlate_py_to_int(__v)).unwrap_or(__xs.len() as i128);
+            let __lo = if __start < 0 { (__start + __xs.len() as i128).max(0) } else { __start.min(__xs.len() as i128) };
+            let __hi = if __stop < 0 { (__stop + __xs.len() as i128).max(0) } else { __stop.min(__xs.len() as i128) };
             let mut __i = __lo;
             while __i < __hi {
                 if __xlate_py_eq(&__xs[__i as usize], &__args[0]) {
@@ -7232,10 +5646,7 @@ fn __xlate_py_method(
                 }
                 __i += 1;
             }
-            __xlate_raise(
-                "ValueError",
-                format!("{} is not in list", __xlate_py_repr(&__args[0])),
-            )
+            __xlate_raise("ValueError", format!("{} is not in list", __xlate_py_repr(&__args[0])))
         }
         (Set(__xs), "union") => {
             let mut __out = __xs.clone();
@@ -7266,11 +5677,7 @@ fn __xlate_py_method(
         }
         (Set(__xs), "symmetric_difference") => {
             let __items = __xlate_py_items(__args[0].clone());
-            let mut __out: Vec<__XlatePyVal> = __xs
-                .iter()
-                .filter(|__u| !__items.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect();
+            let mut __out: Vec<__XlatePyVal> = __xs.iter().filter(|__u| !__items.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect();
             for __item in __items {
                 if !__xs.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
                     __out.push(__item);
@@ -7280,34 +5687,19 @@ fn __xlate_py_method(
         }
         (Set(__xs), "issubset") => {
             let __items = __xlate_py_items(__args[0].clone());
-            Bool(
-                __xs.iter()
-                    .all(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))),
-            )
+            Bool(__xs.iter().all(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))))
         }
         (Set(__xs), "issuperset") => {
             let __items = __xlate_py_items(__args[0].clone());
-            Bool(
-                __items
-                    .iter()
-                    .all(|__u| __xs.iter().any(|__w| __xlate_py_eq(__u, __w))),
-            )
+            Bool(__items.iter().all(|__u| __xs.iter().any(|__w| __xlate_py_eq(__u, __w))))
         }
         (Set(__xs), "isdisjoint") => {
             let __items = __xlate_py_items(__args[0].clone());
-            Bool(
-                !__xs
-                    .iter()
-                    .any(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))),
-            )
+            Bool(!__xs.iter().any(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))))
         }
         (Str(__s), _) => __xlate_py_str_method(__s, __name, &__args),
         (Bytes(__b), _) => __xlate_py_bytes_method(__b, __name, &__args),
-        (Int(__n), "bit_length") => Int(if *__n == 0 {
-            0
-        } else {
-            128 - __n.unsigned_abs().leading_zeros() as i128
-        }),
+        (Int(__n), "bit_length") => Int(if *__n == 0 { 0 } else { 128 - __n.unsigned_abs().leading_zeros() as i128 }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
         (Object(_, __t, __fields, _), __m) => {
             // Modelled object methods (batch27): the payload
@@ -7317,10 +5709,7 @@ fn __xlate_py_method(
             // the two Permissions objects from the captured
             // allow/deny bitfields.
             let __field = |__n: &str| {
-                __fields
-                    .iter()
-                    .find(|(__k, _)| __k == __n)
-                    .map(|(_, __v)| __v.clone())
+                __fields.iter().find(|(__k, _)| __k == __n).map(|(_, __v)| __v.clone())
             };
             match __m {
                 "to_dict" => match __field("__xlate_dict") {
@@ -7341,10 +5730,7 @@ fn __xlate_py_method(
                             vec!["Permissions".to_string()],
                         )
                     };
-                    Tuple(vec![
-                        __perm(__bits("__xlate_allow")),
-                        __perm(__bits("__xlate_deny")),
-                    ])
+                    Tuple(vec![__perm(__bits("__xlate_allow")), __perm(__bits("__xlate_deny"))])
                 }
                 "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
                     let __mine = match __field("value") {
@@ -7355,9 +5741,7 @@ fn __xlate_py_method(
                         Some(Object(_, _, __of, _)) => {
                             match __of.iter().find(|(__k, _)| __k == "value") {
                                 Some((_, Int(__v))) => *__v,
-                                _ => {
-                                    __xlate_raise("TypeError", "expected a flag object".to_string())
-                                }
+                                _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
                             }
                         }
                         _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
@@ -7380,8 +5764,7 @@ fn __xlate_py_method(
                     // SimpleNamespace-style objects: delegate to
                     // the captured __dict__.
                     let __d = Dict(
-                        __fields
-                            .iter()
+                        __fields.iter()
                             .filter(|(__k, _)| !__k.starts_with("__xlate_"))
                             .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
                             .collect(),
@@ -7399,16 +5782,9 @@ fn __xlate_py_str_arg(__args: &[__XlatePyVal], __i: usize, __name: &str) -> Stri
         Some(__XlatePyVal::Str(__s)) => __s.clone(),
         Some(__other) => __xlate_raise(
             "TypeError",
-            format!(
-                "{} arg must be str, not {}",
-                __name,
-                __xlate_py_type_name(__other)
-            ),
+            format!("{} arg must be str, not {}", __name, __xlate_py_type_name(__other)),
         ),
-        None => __xlate_raise(
-            "TypeError",
-            format!("{} expected at least {} argument(s)", __name, __i + 1),
-        ),
+        None => __xlate_raise("TypeError", format!("{} expected at least {} argument(s)", __name, __i + 1)),
     }
 }
 fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __XlatePyVal {
@@ -7439,9 +5815,10 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let mut __it = __s.chars();
             match __it.next() {
                 None => Str(String::new()),
-                Some(__first) => {
-                    Str(__first.to_uppercase().collect::<String>() + &__it.as_str().to_lowercase())
-                }
+                Some(__first) => Str(
+                    __first.to_uppercase().collect::<String>()
+                        + &__it.as_str().to_lowercase(),
+                ),
             }
         }
         "swapcase" => Str(__s
@@ -7458,13 +5835,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __set: Option<Vec<char>> = match __args.first() {
                 None | Some(Null) => None,
                 Some(Str(__c)) => Some(__c.chars().collect()),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "strip arg must be str or None, not {}",
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("strip arg must be str or None, not {}", __xlate_py_type_name(__other))),
             };
             let __is_stripped = |__c: char| match &__set {
                 None => __c.is_whitespace(),
@@ -7473,19 +5844,12 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __start = if __name == "rstrip" {
                 0
             } else {
-                __chars
-                    .iter()
-                    .position(|__c| !__is_stripped(*__c))
-                    .unwrap_or(__chars.len())
+                __chars.iter().position(|__c| !__is_stripped(*__c)).unwrap_or(__chars.len())
             };
             let __end = if __name == "lstrip" {
                 __chars.len()
             } else {
-                __chars
-                    .iter()
-                    .rposition(|__c| !__is_stripped(*__c))
-                    .map(|__i| __i + 1)
-                    .unwrap_or(0)
+                __chars.iter().rposition(|__c| !__is_stripped(*__c)).map(|__i| __i + 1).unwrap_or(0)
             };
             if __start >= __end {
                 Str(String::new())
@@ -7494,10 +5858,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             }
         }
         "split" | "rsplit" => {
-            let __maxsplit = __args
-                .get(1)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __maxsplit = __args.get(1).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             match __args.first() {
                 None | Some(Null) => {
                     // Whitespace split: runs of whitespace, no empties.
@@ -7539,8 +5900,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                     }
                     if __name == "rsplit" && __maxsplit >= 0 {
                         // Recompute from the right for bounded rsplit.
-                        let __all: Vec<String> =
-                            __s.split_whitespace().map(|__p| __p.to_string()).collect();
+                        let __all: Vec<String> = __s.split_whitespace().map(|__p| __p.to_string()).collect();
                         if (__all.len() as i128) > __maxsplit {
                             let __cut = __all.len() - __maxsplit as usize;
                             let __head = __all[..__cut].join(" ");
@@ -7579,27 +5939,17 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                         __xlate_raise("ValueError", "empty separator".to_string());
                     }
                     let __parts: Vec<String> = if __maxsplit < 0 {
-                        __s.split(__sep.as_str())
-                            .map(|__p| __p.to_string())
-                            .collect()
+                        __s.split(__sep.as_str()).map(|__p| __p.to_string()).collect()
                     } else if __name == "split" {
-                        __s.splitn(__maxsplit as usize + 1, __sep.as_str())
-                            .map(|__p| __p.to_string())
-                            .collect()
+                        __s.splitn(__maxsplit as usize + 1, __sep.as_str()).map(|__p| __p.to_string()).collect()
                     } else {
-                        let mut __rev: Vec<String> = __s
-                            .rsplitn(__maxsplit as usize + 1, __sep.as_str())
-                            .map(|__p| __p.to_string())
-                            .collect();
+                        let mut __rev: Vec<String> = __s.rsplitn(__maxsplit as usize + 1, __sep.as_str()).map(|__p| __p.to_string()).collect();
                         __rev.reverse();
                         __rev
                     };
                     List(__parts.into_iter().map(Str).collect())
                 }
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!("must be str or None, not {}", __xlate_py_type_name(__other)),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("must be str or None, not {}", __xlate_py_type_name(__other))),
             }
         }
         "splitlines" => {
@@ -7635,11 +5985,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                     Str(__p) => __parts.push(__p.clone()),
                     __other => __xlate_raise(
                         "TypeError",
-                        format!(
-                            "sequence item {}: expected str instance, {} found",
-                            __i,
-                            __xlate_py_type_name(__other)
-                        ),
+                        format!("sequence item {}: expected str instance, {} found", __i, __xlate_py_type_name(__other)),
                     ),
                 }
             }
@@ -7648,10 +5994,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
         "replace" => {
             let __old = __xlate_py_str_arg(__args, 0, "replace");
             let __new = __xlate_py_str_arg(__args, 1, "replace");
-            let __count = __args
-                .get(2)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __count = __args.get(2).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             if __count < 0 {
                 Str(__s.replace(&__old, &__new))
             } else {
@@ -7665,28 +6008,11 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                     .iter()
                     .map(|__x| match __x {
                         Str(__p) => __p.clone(),
-                        __other => __xlate_raise(
-                            "TypeError",
-                            format!(
-                                "tuple for {} must only contain str, not {}",
-                                __name,
-                                __xlate_py_type_name(__other)
-                            ),
-                        ),
+                        __other => __xlate_raise("TypeError", format!("tuple for {} must only contain str, not {}", __name, __xlate_py_type_name(__other))),
                     })
                     .collect(),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "{} first arg must be str or a tuple of str, not {}",
-                        __name,
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
-                None => __xlate_raise(
-                    "TypeError",
-                    format!("{} expected at least 1 argument", __name),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("{} first arg must be str or a tuple of str, not {}", __name, __xlate_py_type_name(__other))),
+                None => __xlate_raise("TypeError", format!("{} expected at least 1 argument", __name)),
             };
             // Optional start/end bounds.
             let __start = __args.get(1).map(|__v| __xlate_py_to_int(__v));
@@ -7735,8 +6061,9 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             } else {
                 __chars[__lo as usize..__hi as usize].iter().collect()
             };
-            let __char_pos =
-                |__byte_pos: usize| -> i128 { __lo + __hay[..__byte_pos].chars().count() as i128 };
+            let __char_pos = |__byte_pos: usize| -> i128 {
+                __lo + __hay[..__byte_pos].chars().count() as i128
+            };
             match __name {
                 "count" => {
                     if __sub.is_empty() {
@@ -7762,14 +6089,8 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
         "isalpha" => Bool(!__s.is_empty() && __s.chars().all(|__c| __c.is_alphabetic())),
         "isalnum" => Bool(!__s.is_empty() && __s.chars().all(|__c| __c.is_alphanumeric())),
         "isspace" => Bool(!__s.is_empty() && __s.chars().all(|__c| __c.is_whitespace())),
-        "isupper" => Bool(
-            __s.chars().any(|__c| __c.is_alphabetic())
-                && !__s.chars().any(|__c| __c.is_lowercase()),
-        ),
-        "islower" => Bool(
-            __s.chars().any(|__c| __c.is_alphabetic())
-                && !__s.chars().any(|__c| __c.is_uppercase()),
-        ),
+        "isupper" => Bool(__s.chars().any(|__c| __c.is_alphabetic()) && !__s.chars().any(|__c| __c.is_lowercase())),
+        "islower" => Bool(__s.chars().any(|__c| __c.is_alphabetic()) && !__s.chars().any(|__c| __c.is_uppercase())),
         "istitle" => {
             let mut __prev_alpha = false;
             let mut __any = false;
@@ -7818,10 +6139,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __fill = match __args.get(1) {
                 None => ' ',
                 Some(Str(__f)) if __f.chars().count() == 1 => __f.chars().next().unwrap(),
-                _ => __xlate_raise(
-                    "TypeError",
-                    "The fill character must be exactly one character long".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "The fill character must be exactly one character long".to_string()),
             };
             let __len = __chars.len() as i128;
             if __width <= __len {
@@ -7848,13 +6166,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __enc = match __args.first() {
                 None => "utf-8".to_string(),
                 Some(Str(__e)) => __e.to_lowercase().replace('_', "-"),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "encode() argument 1 must be str, not {}",
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("encode() argument 1 must be str, not {}", __xlate_py_type_name(__other))),
             };
             match __enc.as_str() {
                 "utf-8" | "utf8" => Bytes(__s.as_bytes().to_vec()),
@@ -7872,10 +6184,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             // str.format with positional {} / {0} and attribute /
             // index access is not modelled here; the converter
             // does not emit this method.
-            __xlate_raise(
-                "AttributeError",
-                "'str' object has no attribute 'format'".to_string(),
-            )
+            __xlate_raise("AttributeError", "'str' object has no attribute 'format'".to_string())
         }
         _ => __xlate_raise(
             "AttributeError",
@@ -7890,13 +6199,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
             let __enc = match __args.first() {
                 None => "utf-8".to_string(),
                 Some(Str(__e)) => __e.to_lowercase().replace('_', "-"),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "decode() argument 1 must be str, not {}",
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("decode() argument 1 must be str, not {}", __xlate_py_type_name(__other))),
             };
             let __errors = match __args.get(1) {
                 None => "strict".to_string(),
@@ -7940,20 +6243,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                     .iter()
                     .map(|__x| match __x {
                         Bytes(__p) => __p.clone(),
-                        __other => __xlate_raise(
-                            "TypeError",
-                            format!(
-                                "tuple for {} must only contain bytes, not {}",
-                                __name,
-                                __xlate_py_type_name(__other)
-                            ),
-                        ),
+                        __other => __xlate_raise("TypeError", format!("tuple for {} must only contain bytes, not {}", __name, __xlate_py_type_name(__other))),
                     })
                     .collect(),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!("{} first arg must be bytes or a tuple of bytes", __name),
-                ),
+                _ => __xlate_raise("TypeError", format!("{} first arg must be bytes or a tuple of bytes", __name)),
             };
             Bool(__prefixes.iter().any(|__p| {
                 if __name == "startswith" {
@@ -7976,17 +6269,12 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
             let __start = if __name == "rstrip" {
                 0
             } else {
-                __b.iter()
-                    .position(|__c| !__is_stripped(*__c))
-                    .unwrap_or(__b.len())
+                __b.iter().position(|__c| !__is_stripped(*__c)).unwrap_or(__b.len())
             };
             let __end = if __name == "lstrip" {
                 __b.len()
             } else {
-                __b.iter()
-                    .rposition(|__c| !__is_stripped(*__c))
-                    .map(|__i| __i + 1)
-                    .unwrap_or(0)
+                __b.iter().rposition(|__c| !__is_stripped(*__c)).map(|__i| __i + 1).unwrap_or(0)
             };
             if __start >= __end {
                 Bytes(Vec::new())
@@ -7997,10 +6285,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
         "lower" => Bytes(__b.to_ascii_lowercase()),
         "upper" => Bytes(__b.to_ascii_uppercase()),
         "split" | "rsplit" => {
-            let __maxsplit = __args
-                .get(1)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __maxsplit = __args.get(1).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             match __args.first() {
                 None | Some(Null) => {
                     let __parts: Vec<__XlatePyVal> = __b
@@ -8022,10 +6307,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                             if __maxsplit >= 0 && __splits >= __maxsplit {
                                 break;
                             }
-                            match __rest
-                                .windows(__sep.len())
-                                .position(|__w| __w == __sep.as_slice())
-                            {
+                            match __rest.windows(__sep.len()).position(|__w| __w == __sep.as_slice()) {
                                 Some(__pos) => {
                                     __parts.push(__rest[..__pos].to_vec());
                                     __rest = &__rest[__pos + __sep.len()..];
@@ -8041,10 +6323,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                             if __maxsplit >= 0 && __splits >= __maxsplit {
                                 break;
                             }
-                            match __rest
-                                .windows(__sep.len())
-                                .rposition(|__w| __w == __sep.as_slice())
-                            {
+                            match __rest.windows(__sep.len()).rposition(|__w| __w == __sep.as_slice()) {
                                 Some(__pos) => {
                                     __rev.push(__rest[__pos + __sep.len()..].to_vec());
                                     __rest = &__rest[..__pos];
@@ -8073,11 +6352,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                     Bytes(__p) => __out.extend_from_slice(__p),
                     __other => __xlate_raise(
                         "TypeError",
-                        format!(
-                            "sequence item {}: expected a bytes-like object, {} found",
-                            __i,
-                            __xlate_py_type_name(__other)
-                        ),
+                        format!("sequence item {}: expected a bytes-like object, {} found", __i, __xlate_py_type_name(__other)),
                     ),
                 }
             }
@@ -8092,10 +6367,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                 Some(Bytes(__v)) => __v.clone(),
                 _ => __xlate_raise("TypeError", "replace arg must be bytes".to_string()),
             };
-            let __count = __args
-                .get(2)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __count = __args.get(2).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             let mut __out: Vec<u8> = Vec::new();
             let mut __rest: &[u8] = __b;
             let mut __done = 0i128;
@@ -8120,10 +6392,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                 if __count >= 0 && __done >= __count {
                     break;
                 }
-                match __rest
-                    .windows(__old.len())
-                    .position(|__w| __w == __old.as_slice())
-                {
+                match __rest.windows(__old.len()).position(|__w| __w == __old.as_slice()) {
                     Some(__pos) => {
                         __out.extend_from_slice(&__rest[..__pos]);
                         __out.extend_from_slice(&__new);
@@ -8141,15 +6410,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                 Some(Bytes(__v)) => __v.clone(),
                 Some(__other) => match __xlate_py_int_val(__other) {
                     Some(__n) if (0..=255).contains(&__n) => vec![__n as u8],
-                    _ => __xlate_raise(
-                        "TypeError",
-                        "argument should be bytes-like or int".to_string(),
-                    ),
+                    _ => __xlate_raise("TypeError", "argument should be bytes-like or int".to_string()),
                 },
-                None => __xlate_raise(
-                    "TypeError",
-                    format!("{} expected at least 1 argument", __name),
-                ),
+                None => __xlate_raise("TypeError", format!("{} expected at least 1 argument", __name)),
             };
             if __sub.is_empty() {
                 return Int(match __name {
@@ -8196,6 +6459,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
     }
 }
 
+
 // import unittest (mapped)
 
 // import types (SimpleNamespace mapped)
@@ -8221,31 +6485,16 @@ pub use crate::core::game::hub::cog::ChessModeSelect;
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_chess_ai.py:11:0)
 
 pub fn empty_board() -> Vec<Vec<String>> {
-    (0..8)
-        .collect::<Vec<i64>>()
-        .iter()
-        .map(|_| {
-            "........"
-                .chars()
-                .map(|__c| __c.to_string())
-                .collect::<Vec<_>>()
-        })
-        .collect::<Vec<_>>()
+    (0..8).collect::<Vec<i64>>().iter().map(|_| "........".chars().map(|__c| __c.to_string()).collect::<Vec<_>>()).collect::<Vec<_>>()
 }
 
 pub struct ChessAiTest {
     pub __base: __XlateTestCase,
 }
 impl ChessAiTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -8254,30 +6503,16 @@ impl ChessAiTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_each_difficulty_returns_a_legal_move" => __xlate_catch(|| {
-                            self.test_each_difficulty_returns_a_legal_move();
-                        }),
-                        "test_apply_move_does_not_mutate_original" => __xlate_catch(|| {
-                            self.test_apply_move_does_not_mutate_original();
-                        }),
-                        "test_difficulty_selector_has_values_one_to_ten" => __xlate_catch(|| {
-                            self.test_difficulty_selector_has_values_one_to_ten();
-                        }),
-                        "test_chess_detail_view_exposes_mode_and_difficulty" => {
-                            __xlate_catch(|| {
-                                self.test_chess_detail_view_exposes_mode_and_difficulty();
-                            })
-                        }
+                        "test_each_difficulty_returns_a_legal_move" => __xlate_catch(|| { self.test_each_difficulty_returns_a_legal_move(); }),
+                        "test_apply_move_does_not_mutate_original" => __xlate_catch(|| { self.test_apply_move_does_not_mutate_original(); }),
+                        "test_difficulty_selector_has_values_one_to_ten" => __xlate_catch(|| { self.test_difficulty_selector_has_values_one_to_ten(); }),
+                        "test_chess_detail_view_exposes_mode_and_difficulty" => __xlate_catch(|| { self.test_chess_detail_view_exposes_mode_and_difficulty(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
@@ -8285,171 +6520,33 @@ impl ChessAiTest {
     }
     pub fn test_each_difficulty_returns_a_legal_move(&mut self) {
         for difficulty in 1..11 {
-            let __ut_label_1 = vec![format!(
-                "difficulty={}",
-                __xlate_py_repr(&__XlatePyVal::Int((difficulty) as i128))
-            )]
-            .join(", ");
+            let __ut_label_1 = vec![format!("difficulty={}", __xlate_py_repr(&__XlatePyVal::Int(((difficulty)) as i128)))].join(", ");
             let __ut_res_0 = __xlate_catch(|| {
-                let mut board = START_BOARD
-                    .iter()
-                    .map(|row| __xlate_slice_vec(&(*row), None, None, None))
-                    .collect::<Vec<_>>();
+                let mut board = START_BOARD.iter().map(|row| __xlate_slice_vec(&(*row), None, None, None)).collect::<Vec<_>>();
                 let mut r#move = choose_ai_move(board, "black", difficulty, (), ());
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-                __xlate_assert_eq(
-                    __XlatePyVal::List(
-                        (board)
-                            .iter()
-                            .map(|__pyv_4| {
-                                __XlatePyVal::List(
-                                    (__pyv_4)
-                                        .iter()
-                                        .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
-                                        .collect(),
-                                )
-                            })
-                            .collect(),
-                    ),
-                    __XlatePyVal::List(
-                        (START_BOARD)
-                            .iter()
-                            .map(|__pyv_8| {
-                                __XlatePyVal::List(
-                                    (__pyv_8)
-                                        .iter()
-                                        .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
-                                        .collect(),
-                                )
-                            })
-                            .collect(),
-                    ),
-                    self.__base.long_message,
-                    None,
-                );
+                __xlate_assert_eq(__XlatePyVal::List((board).iter().map(|__pyv_4| __XlatePyVal::List((__pyv_4).iter().map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string())).collect())).collect()), __XlatePyVal::List((START_BOARD).iter().map(|__pyv_8| __XlatePyVal::List((__pyv_8).iter().map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string())).collect())).collect()), self.__base.long_message, None);
             });
-            if let Err((__kind, __msg)) = __ut_res_0 {
-                if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_1, __kind, __msg));
-                } else {
-                    __xlate_raise(&__kind, __msg);
-                }
-            }
+            if let Err((__kind, __msg)) = __ut_res_0 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_1, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
     }
     pub fn test_apply_move_does_not_mutate_original(&mut self) {
         let mut r#move = ((6, 4), (4, 4));
         let mut board = apply_move(START_BOARD, r#move, ());
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __xlate_py_subscript(
-                    __XlatePyVal::List(
-                        (START_BOARD)
-                            .iter()
-                            .map(|__pyv_16| {
-                                __XlatePyVal::List(
-                                    (__pyv_16)
-                                        .iter()
-                                        .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
-                                        .collect(),
-                                )
-                            })
-                            .collect(),
-                    ),
-                    __XlatePyVal::Int((6) as i128),
-                ),
-                __XlatePyVal::Int((4) as i128),
-            ),
-            __XlatePyVal::Str(("P").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((START_BOARD).iter().map(|__pyv_16| __XlatePyVal::List((__pyv_16).iter().map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string())).collect())).collect()), __XlatePyVal::Int(((6)) as i128)), __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Str(("P").to_string()), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_difficulty_selector_has_values_one_to_ten(&mut self) {
         let mut selector = ChessDifficultySelect::new(5);
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (selector
-                    .clone()
-                    .get_options()
-                    .iter()
-                    .map(|option| __xlate_parse_int(&(*option).value))
-                    .collect::<Vec<_>>())
-                .iter()
-                .map(|__pyv_19| __XlatePyVal::Int((*(__pyv_19)) as i128))
-                .collect(),
-            ),
-            __xlate_py_list_of(__XlatePyVal::List(
-                ((1..11).collect::<Vec<i64>>())
-                    .iter()
-                    .map(|__pyv_22| __XlatePyVal::Int((*(__pyv_22)) as i128))
-                    .collect(),
-            )),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_true(
-            __XlatePyVal::Bool((__xlate_index(&selector.clone().get_options(), 4 as i64).default)),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((selector.clone().get_options().iter().map(|option| __xlate_parse_int(&(*option).value)).collect::<Vec<_>>()).iter().map(|__pyv_19| __XlatePyVal::Int((*(__pyv_19)) as i128)).collect()), __xlate_py_list_of(__XlatePyVal::List(((1..11).collect::<Vec<i64>>()).iter().map(|__pyv_22| __XlatePyVal::Int((*(__pyv_22)) as i128)).collect())), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((__xlate_index(&selector.clone().get_options(), 4 as i64).default)), self.__base.long_message, None);
     }
     pub fn test_chess_detail_view_exposes_mode_and_difficulty(&mut self) {
-        let mut view = GameDetailView::new(
-            (r#type(
-                "Cog",
-                (),
-                serde_json::Value::Object(vec![].into_iter().collect()),
-            ))(),
-            "chess",
-            false,
-            (),
-            (),
-        );
-        let mut selects = view
-            .children
-            .into_iter()
-            .filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            .map(|child| child)
-            .collect::<Vec<_>>();
-        __xlate_assert_true(
-            __xlate_py_builtin(
-                "any",
-                vec![__XlatePyVal::List(
-                    ((selects.into_iter().map(|child| {
-                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    }))
-                    .collect::<Vec<_>>())
-                    .iter()
-                    .map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25)))
-                    .collect(),
-                )],
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_true(
-            __xlate_py_builtin(
-                "any",
-                vec![__XlatePyVal::List(
-                    ((selects.into_iter().map(|child| {
-                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    }))
-                    .collect::<Vec<_>>())
-                    .iter()
-                    .map(|__pyv_28| __XlatePyVal::Bool(*(__pyv_28)))
-                    .collect(),
-                )],
-            ),
-            self.__base.long_message,
-            None,
-        );
+        let mut view = GameDetailView::new((r#type("Cog", (), serde_json::Value::Object(vec![].into_iter().collect())))(), "chess", false, (), ());
+        let mut selects = view.children.into_iter().filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|child| child).collect::<Vec<_>>();
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_28| __XlatePyVal::Bool(*(__pyv_28))).collect())]), self.__base.long_message, None);
     }
 }
 
@@ -8457,15 +6554,9 @@ pub struct ChessBoardSetupTest {
     pub __base: __XlateTestCase,
 }
 impl ChessBoardSetupTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -8474,25 +6565,15 @@ impl ChessBoardSetupTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_start_board_empty_rows_are_independent" => __xlate_catch(|| {
-                            self.test_start_board_empty_rows_are_independent();
-                        }),
-                        "test_white_sprite_mapping_uses_measured_rows" => __xlate_catch(|| {
-                            self.test_white_sprite_mapping_uses_measured_rows();
-                        }),
-                        "test_render_board_returns_800x800_png" => __xlate_catch(|| {
-                            self.test_render_board_returns_800x800_png();
-                        }),
+                        "test_start_board_empty_rows_are_independent" => __xlate_catch(|| { self.test_start_board_empty_rows_are_independent(); }),
+                        "test_white_sprite_mapping_uses_measured_rows" => __xlate_catch(|| { self.test_white_sprite_mapping_uses_measured_rows(); }),
+                        "test_render_board_returns_800x800_png" => __xlate_catch(|| { self.test_render_board_returns_800x800_png(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
@@ -8500,112 +6581,28 @@ impl ChessBoardSetupTest {
     }
     pub fn test_start_board_empty_rows_are_independent(&mut self) {
         let mut rows = __xlate_slice_vec(&START_BOARD, Some(2 as i64), Some(6 as i64), None);
-        __xlate_assert_eq(
-            __xlate_py_builtin(
-                "len",
-                vec![__XlatePyVal::Set(
-                    (rows
-                        .iter()
-                        .map(|row| id((*row)))
-                        .collect::<std::collections::HashSet<_>>())
-                    .iter()
-                    .map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128))
-                    .collect(),
-                )],
-            ),
-            __XlatePyVal::Int((4) as i128),
-            self.__base.long_message,
-            None,
-        );
-        let mut board = START_BOARD
-            .iter()
-            .map(|row| __xlate_slice_vec(&(*row), None, None, None))
-            .collect::<Vec<_>>();
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Set((rows.iter().map(|row| id((*row))).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128)).collect())]), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
+        let mut board = START_BOARD.iter().map(|row| __xlate_slice_vec(&(*row), None, None, None)).collect::<Vec<_>>();
         board[2 as usize][0 as usize] = "X";
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __xlate_py_subscript(
-                    __XlatePyVal::List(
-                        (board)
-                            .iter()
-                            .map(|__pyv_38| {
-                                __XlatePyVal::List(
-                                    (__pyv_38)
-                                        .iter()
-                                        .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
-                                        .collect(),
-                                )
-                            })
-                            .collect(),
-                    ),
-                    __XlatePyVal::Int((3) as i128),
-                ),
-                __XlatePyVal::Int((0) as i128),
-            ),
-            __XlatePyVal::Str((".").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __xlate_py_subscript(
-                    __XlatePyVal::List(
-                        (START_BOARD)
-                            .iter()
-                            .map(|__pyv_46| {
-                                __XlatePyVal::List(
-                                    (__pyv_46)
-                                        .iter()
-                                        .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
-                                        .collect(),
-                                )
-                            })
-                            .collect(),
-                    ),
-                    __XlatePyVal::Int((2) as i128),
-                ),
-                __XlatePyVal::Int((0) as i128),
-            ),
-            __XlatePyVal::Str((".").to_string()),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((board).iter().map(|__pyv_38| __XlatePyVal::List((__pyv_38).iter().map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string())).collect())).collect()), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((START_BOARD).iter().map(|__pyv_46| __XlatePyVal::List((__pyv_46).iter().map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string())).collect())).collect()), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
     }
     pub fn test_white_sprite_mapping_uses_measured_rows(&mut self) {
         let mut sheet = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
         let mut sprites = build_sprites(sheet);
         // UNIMPLEMENTED: function `crop` has unannotated parameter(s): x, y (tests/test_chess_ai.py:59:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_render_board_returns_800x800_png(&mut self) {
-        let mut out = render_board(
-            START_BOARD
-                .iter()
-                .map(|row| __xlate_slice_vec(&(*row), None, None, None))
-                .collect::<Vec<_>>(),
-            (),
-            (),
-        );
+        let mut out = render_board(START_BOARD.iter().map(|row| __xlate_slice_vec(&(*row), None, None, None)).collect::<Vec<_>>(), (), ());
         let mut image = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
 
@@ -8613,15 +6610,9 @@ pub struct ChessCastlingTest {
     pub __base: __XlateTestCase,
 }
 impl ChessCastlingTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -8630,33 +6621,17 @@ impl ChessCastlingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "board" => __xlate_catch(|| {
-                            self.board();
-                        }),
-                        "test_castling_is_legal_and_moves_the_rook" => __xlate_catch(|| {
-                            self.test_castling_is_legal_and_moves_the_rook();
-                        }),
-                        "test_castling_through_check_is_illegal" => __xlate_catch(|| {
-                            self.test_castling_through_check_is_illegal();
-                        }),
-                        "test_castling_out_of_check_is_illegal" => __xlate_catch(|| {
-                            self.test_castling_out_of_check_is_illegal();
-                        }),
-                        "test_castling_rights_are_lost_after_king_or_rook_moves" => {
-                            __xlate_catch(|| {
-                                self.test_castling_rights_are_lost_after_king_or_rook_moves();
-                            })
-                        }
+                        "board" => __xlate_catch(|| { self.board(); }),
+                        "test_castling_is_legal_and_moves_the_rook" => __xlate_catch(|| { self.test_castling_is_legal_and_moves_the_rook(); }),
+                        "test_castling_through_check_is_illegal" => __xlate_catch(|| { self.test_castling_through_check_is_illegal(); }),
+                        "test_castling_out_of_check_is_illegal" => __xlate_catch(|| { self.test_castling_out_of_check_is_illegal(); }),
+                        "test_castling_rights_are_lost_after_king_or_rook_moves" => __xlate_catch(|| { self.test_castling_rights_are_lost_after_king_or_rook_moves(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
@@ -8673,173 +6648,36 @@ impl ChessCastlingTest {
     pub fn test_castling_is_legal_and_moves_the_rook(&mut self) {
         let mut board = self.board();
         let mut moves = legal_moves(board, "white", (), ());
-        __xlate_assert_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((6) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (moves)
-                    .iter()
-                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((2) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (moves)
-                    .iter()
-                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect()), self.__base.long_message, None);
         let mut after = apply_move(board, ((7, 4), (7, 6)), ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_castling_through_check_is_illegal(&mut self) {
         let mut board = self.board();
         board[0 as usize][5 as usize] = "r";
         let mut moves = legal_moves(board, "white", (), ());
-        __xlate_assert_not_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((6) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (moves)
-                    .iter()
-                    .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((2) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (moves)
-                    .iter()
-                    .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_castling_out_of_check_is_illegal(&mut self) {
         let mut board = self.board();
         board[0 as usize][0 as usize] = ".";
         board[1 as usize][4 as usize] = "r";
-        __xlate_assert_true(
-            __XlatePyVal::Bool((in_check(board, "white"))),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_true(__XlatePyVal::Bool((in_check(board, "white"))), self.__base.long_message, None);
         let mut moves = legal_moves(board, "white", (), ());
-        __xlate_assert_not_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((6) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (moves)
-                    .iter()
-                    .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_not_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((2) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (moves)
-                    .iter()
-                    .map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_castling_rights_are_lost_after_king_or_rook_moves(&mut self) {
         let mut board = self.board();
-        let mut rights = std::collections::HashSet::from([
-            "K".to_string(),
-            "Q".to_string(),
-            "k".to_string(),
-            "q".to_string(),
-        ]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        let mut rights = std::collections::HashSet::from(["K".to_string(), "Q".to_string(), "k".to_string(), "q".to_string()]);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
 
@@ -8847,15 +6685,9 @@ pub struct ChessEnPassantTest {
     pub __base: __XlateTestCase,
 }
 impl ChessEnPassantTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -8864,22 +6696,14 @@ impl ChessEnPassantTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_en_passant_is_offered_and_applied" => __xlate_catch(|| {
-                            self.test_en_passant_is_offered_and_applied();
-                        }),
-                        "test_double_push_sets_en_passant_square" => __xlate_catch(|| {
-                            self.test_double_push_sets_en_passant_square();
-                        }),
+                        "test_en_passant_is_offered_and_applied" => __xlate_catch(|| { self.test_en_passant_is_offered_and_applied(); }),
+                        "test_double_push_sets_en_passant_square" => __xlate_catch(|| { self.test_double_push_sets_en_passant_square(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
@@ -8891,70 +6715,20 @@ impl ChessEnPassantTest {
         board[0 as usize][4 as usize] = "k";
         board[3 as usize][4 as usize] = "P";
         board[3 as usize][3 as usize] = "p";
-        __xlate_assert_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((3) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((2) as i128),
-                    __XlatePyVal::Int((3) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (legal_moves(board, "white", (), (2, 3)))
-                    .iter()
-                    .map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_not_in(
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((3) as i128),
-                    __XlatePyVal::Int((4) as i128),
-                ]),
-                __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((2) as i128),
-                    __XlatePyVal::Int((3) as i128),
-                ]),
-            ]),
-            __XlatePyVal::List(
-                (legal_moves(board, "white", (), ()))
-                    .iter()
-                    .map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)])]), __XlatePyVal::List((legal_moves(board, "white", (), (2, 3))).iter().map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)])]), __XlatePyVal::List((legal_moves(board, "white", (), ())).iter().map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string())).collect()), self.__base.long_message, None);
         let mut after = apply_move(board, ((3, 4), (2, 3)), (2, 3));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_double_push_sets_en_passant_square(&mut self) {
         let mut board = empty_board();
         board[1 as usize][3 as usize] = "p";
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         board[6 as usize][4 as usize] = "P";
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
 }
 
@@ -8962,15 +6736,9 @@ pub struct ChessEndgameTest {
     pub __base: __XlateTestCase,
 }
 impl ChessEndgameTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -8979,93 +6747,39 @@ impl ChessEndgameTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_checkmate_position_has_no_legal_moves" => __xlate_catch(|| {
-                            self.test_checkmate_position_has_no_legal_moves();
-                        }),
-                        "test_stalemate_position_has_no_legal_moves_without_check" => {
-                            __xlate_catch(|| {
-                                self.test_stalemate_position_has_no_legal_moves_without_check();
-                            })
-                        }
+                        "test_checkmate_position_has_no_legal_moves" => __xlate_catch(|| { self.test_checkmate_position_has_no_legal_moves(); }),
+                        "test_stalemate_position_has_no_legal_moves_without_check" => __xlate_catch(|| { self.test_stalemate_position_has_no_legal_moves_without_check(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
         __errs
     }
     pub fn test_checkmate_position_has_no_legal_moves(&mut self) {
-        let mut board = START_BOARD
-            .iter()
-            .map(|row| __xlate_slice_vec(&(*row), None, None, None))
-            .collect::<Vec<_>>();
-        let mut castling = std::collections::HashSet::from([
-            "K".to_string(),
-            "Q".to_string(),
-            "k".to_string(),
-            "q".to_string(),
-        ]);
+        let mut board = START_BOARD.iter().map(|row| __xlate_slice_vec(&(*row), None, None, None)).collect::<Vec<_>>();
+        let mut castling = std::collections::HashSet::from(["K".to_string(), "Q".to_string(), "k".to_string(), "q".to_string()]);
         let mut ep = ();
-        for r#move in {
-            let __t = ((
-                ((6, 5), (5, 5)),
-                ((1, 4), (3, 4)),
-                ((6, 6), (4, 6)),
-                ((0, 3), (4, 7)),
-            ));
-            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
-        } {
+        for r#move in { let __t = ((((6, 5), (5, 5)), ((1, 4), (3, 4)), ((6, 6), (4, 6)), ((0, 3), (4, 7)))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
             castling = updated_castling(castling, board, r#move);
             let mut new_ep = next_ep_square(board, r#move);
             board = apply_move(board, r#move, ep);
             ep = new_ep;
         }
-        __xlate_assert_true(
-            __XlatePyVal::Bool((in_check(board, "white"))),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (legal_moves(board, "white", castling, ep))
-                    .iter()
-                    .map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_true(__XlatePyVal::Bool((in_check(board, "white"))), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((legal_moves(board, "white", castling, ep)).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_stalemate_position_has_no_legal_moves_without_check(&mut self) {
         let mut board = empty_board();
         board[0 as usize][0 as usize] = "k";
         board[2 as usize][1 as usize] = "Q";
         board[7 as usize][2 as usize] = "K";
-        __xlate_assert_false(
-            __XlatePyVal::Bool((in_check(board, "black"))),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (legal_moves(board, "black", (), ()))
-                    .iter()
-                    .map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_false(__XlatePyVal::Bool((in_check(board, "black"))), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((legal_moves(board, "black", (), ())).iter().map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
 }
 
@@ -9083,15 +6797,9 @@ pub struct ChessPaginationTest {
     pub __base: __XlateTestCase,
 }
 impl ChessPaginationTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -9100,91 +6808,40 @@ impl ChessPaginationTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_queen_destinations_are_all_reachable_across_pages" => {
-                            __xlate_catch(|| {
-                                self.test_queen_destinations_are_all_reachable_across_pages();
-                            })
-                        }
-                        "test_single_page_has_no_navigation_options" => __xlate_catch(|| {
-                            self.test_single_page_has_no_navigation_options();
-                        }),
-                        "test_chess_has_no_reaction_input_path" => __xlate_catch(|| {
-                            self.test_chess_has_no_reaction_input_path();
-                        }),
+                        "test_queen_destinations_are_all_reachable_across_pages" => __xlate_catch(|| { self.test_queen_destinations_are_all_reachable_across_pages(); }),
+                        "test_single_page_has_no_navigation_options" => __xlate_catch(|| { self.test_single_page_has_no_navigation_options(); }),
+                        "test_chess_has_no_reaction_input_path" => __xlate_catch(|| { self.test_chess_has_no_reaction_input_path(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
         __errs
     }
     pub fn test_queen_destinations_are_all_reachable_across_pages(&mut self) {
-        let mut destinations =
-            queen_destinations(Some(serde_json::to_value(&(queen_board())).unwrap()));
-        __xlate_assert_cmp(
-            __XlatePyVal::Int(((destinations).len() as i64) as i128),
-            __XlatePyVal::Int((25) as i128),
-            "greater",
-            self.__base.long_message,
-            None,
-        );
-        let mut labels = destinations
-            .into_iter()
-            .enumerate()
-            .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
-            .collect::<Vec<_>>()
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (i, dest) = __comp_item.clone();
-                Some((move_label(i), dest))
-            })
-            .collect::<Vec<_>>();
+        let mut destinations = queen_destinations(Some(serde_json::to_value(&(queen_board())).unwrap()));
+        __xlate_assert_cmp(__XlatePyVal::Int(((((destinations).len() as i64))) as i128), __XlatePyVal::Int(((25)) as i128), "greater", self.__base.long_message, None);
+        let mut labels = destinations.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, dest) = __comp_item.clone(); Some((move_label(i), dest)) }).collect::<Vec<_>>();
         let mut reached = vec![];
         let mut page = 0;
         while true {
             let (mut page_labels, mut page, mut total) = paginate_labels(labels, page);
-            __xlate_assert_cmp(
-                __XlatePyVal::Int(((page_labels).len() as i64) as i128),
-                __XlatePyVal::Int((24) as i128),
-                "less_equal",
-                self.__base.long_message,
-                None,
-            );
-            reached.extend(page_labels.into_iter().filter_map(|__comp_item| {
-                let (_, pos) = __comp_item.clone();
-                Some(pos)
-            }));
+            __xlate_assert_cmp(__XlatePyVal::Int(((((page_labels).len() as i64))) as i128), __XlatePyVal::Int(((24)) as i128), "less_equal", self.__base.long_message, None);
+            reached.extend(page_labels.into_iter().filter_map(|__comp_item| { let (_, pos) = __comp_item.clone(); Some(pos) }));
             if page + 1 >= total {
                 break;
             }
             page += 1;
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         for page_index in 0..total {
-            let mut select =
-                ChessMoveSelect((), __XlateObject::new(), labels, "destination", page_index);
-            __xlate_assert_cmp(
-                __XlatePyVal::Int(((select.options).len() as i64) as i128),
-                __XlatePyVal::Int((25) as i128),
-                "less_equal",
-                self.__base.long_message,
-                None,
-            );
-            let mut values = select
-                .options
-                .into_iter()
-                .map(|option| option.value)
-                .collect::<Vec<_>>();
+            let mut select = ChessMoveSelect((), __XlateObject::new(), labels, "destination", page_index);
+            __xlate_assert_cmp(__XlatePyVal::Int(((((select.options).len() as i64))) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
+            let mut values = select.options.into_iter().map(|option| option.value).collect::<Vec<_>>();
             if page_index > 0 {
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             }
@@ -9194,40 +6851,14 @@ impl ChessPaginationTest {
         }
     }
     pub fn test_single_page_has_no_navigation_options(&mut self) {
-        let mut labels = (0..10)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|i| (move_label((*i)), (0, (*i))))
-            .collect::<Vec<_>>();
+        let mut labels = (0..10).collect::<Vec<i64>>().iter().map(|i| (move_label((*i)), (0, (*i)))).collect::<Vec<_>>();
         let mut select = ChessMoveSelect((), __XlateObject::new(), labels, "source", 0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_chess_has_no_reaction_input_path(&mut self) {
-        __xlate_assert_false(
-            __XlatePyVal::Bool((hasattr(Chess, "on_reaction_add"))),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_false(
-            __XlatePyVal::Bool((hasattr(chess_module, "reaction_emoji"))),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_false(
-            __XlatePyVal::Bool(
-                (hasattr(
-                    Chess::new({
-                        let _ = (());
-                        serde_json::Value::Null
-                    }),
-                    "reaction_sessions",
-                )),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_false(__XlatePyVal::Bool((hasattr(Chess, "on_reaction_add"))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((hasattr(chess_module, "reaction_emoji"))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((hasattr(Chess::new({ let _ = (()); serde_json::Value::Null }), "reaction_sessions"))), self.__base.long_message, None);
     }
 }
 
@@ -9235,15 +6866,9 @@ pub struct ChessPageTurnTest {
     pub __base: __XlateTestCase,
 }
 impl ChessPageTurnTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -9252,32 +6877,15 @@ impl ChessPageTurnTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_interaction" => __xlate_catch(|| {
-                            self.make_interaction();
-                        }),
-                        "test_page_navigation_does_not_change_board_or_turn" => {
-                            __xlate_catch(|| {
-                                __xlate_block_on(async {
-                                    (self.test_page_navigation_does_not_change_board_or_turn())
-                                        .await;
-                                });
-                            })
-                        }
-                        "test_candidate_on_second_page_executes_the_move" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_candidate_on_second_page_executes_the_move()).await;
-                            });
-                        }),
+                        "make_interaction" => __xlate_catch(|| { self.make_interaction(); }),
+                        "test_page_navigation_does_not_change_board_or_turn" => __xlate_catch(|| { __xlate_block_on(async { (self.test_page_navigation_does_not_change_board_or_turn()).await; }); }),
+                        "test_candidate_on_second_page_executes_the_move" => __xlate_catch(|| { __xlate_block_on(async { (self.test_candidate_on_second_page_executes_the_move()).await; }); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
@@ -9289,216 +6897,61 @@ impl ChessPageTurnTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_interaction" => __xlate_catch(|| {
-                            self.make_interaction();
-                        }),
-                        "test_page_navigation_does_not_change_board_or_turn" => {
-                            __xlate_catch_future(async {
-                                (self.test_page_navigation_does_not_change_board_or_turn()).await;
-                            })
-                            .await
-                        }
-                        "test_candidate_on_second_page_executes_the_move" => {
-                            __xlate_catch_future(async {
-                                (self.test_candidate_on_second_page_executes_the_move()).await;
-                            })
-                            .await
-                        }
+                        "make_interaction" => __xlate_catch(|| { self.make_interaction(); }),
+                        "test_page_navigation_does_not_change_board_or_turn" => __xlate_catch_future(async { (self.test_page_navigation_does_not_change_board_or_turn()).await; }).await,
+                        "test_candidate_on_second_page_executes_the_move" => __xlate_catch_future(async { (self.test_candidate_on_second_page_executes_the_move()).await; }).await,
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
         __errs
     }
     pub fn make_interaction(&mut self) -> __XlateNamespace {
-        __XlateNamespace::new(vec![
-            (
-                "response".to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "defer".to_string(),
-                        serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
-                    )])),
-                )
-                .unwrap(),
-            ),
-            (
-                "message".to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "edit".to_string(),
-                        serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
-                    )])),
-                )
-                .unwrap(),
-            ),
-        ])
+        __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())])
     }
     pub async fn test_page_navigation_does_not_change_board_or_turn(&mut self) {
-        let mut cog = Chess::new({
-            let _ = (());
-            serde_json::Value::Null
-        });
-        let mut g = ChessGame::new(
-            serde_json::to_value(&(1)).unwrap(),
-            serde_json::to_value(&(1)).unwrap(),
-            serde_json::to_value(&(1)).unwrap(),
-            "cpu".to_string(),
-            5,
-        );
+        let mut cog = Chess::new({ let _ = (()); serde_json::Value::Null });
+        let mut g = ChessGame::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "cpu".to_string(), 5);
         g.phase = "playing".to_string();
         g.board = Some(serde_json::to_value(&(queen_board())).unwrap());
         g.selected = Some(serde_json::to_value(&((4, 3))).unwrap());
         let mut destinations = queen_destinations(g.board);
-        let mut labels = destinations
-            .into_iter()
-            .enumerate()
-            .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
-            .collect::<Vec<_>>()
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (i, dest) = __comp_item.clone();
-                Some((move_label(i), dest))
-            })
-            .collect::<Vec<_>>();
+        let mut labels = destinations.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, dest) = __comp_item.clone(); Some((move_label(i), dest)) }).collect::<Vec<_>>();
         let mut board_before = g.board.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
         let mut interaction = self.make_interaction();
-        (cog.handle_select(
-            interaction,
-            g,
-            labels,
-            "destination".to_string(),
-            PAGE_NEXT_VALUE,
-            0,
-        ))
-        .await;
-        __xlate_assert_false(
-            __XlatePyVal::Bool((g.acted)),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str((g.turn).to_string()),
-            __XlatePyVal::Str(("white").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            match &(g.selected) {
-                Some(__pyv_73) => __xlate_py_from_json((__pyv_73)),
-                None => __XlatePyVal::Null,
-            },
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Int((4) as i128),
-                __XlatePyVal::Int((3) as i128),
-            ]),
-            self.__base.long_message,
-            None,
-        );
-        interaction
-            .get_attr("message")
-            .get("edit")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null)
-            .assert_awaited_once();
-        let mut view = interaction
-            .get_attr("message")
-            .get("edit")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null)
-            .call_args
-            .kwargs["view"];
+        (cog.handle_select(interaction, g, labels, "destination".to_string(), PAGE_NEXT_VALUE, 0)).await;
+        __xlate_assert_false(__XlatePyVal::Bool((g.acted)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str((g.turn).to_string()), __XlatePyVal::Str(("white").to_string()), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match &(g.selected) { Some(__pyv_73) => __xlate_py_from_json((__pyv_73)), None => __XlatePyVal::Null }, __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
+        interaction.get_attr("message").get("edit").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        let mut view = interaction.get_attr("message").get("edit").cloned().unwrap_or(serde_json::Value::Null).call_args.kwargs["view"];
         let mut select = view.select;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_candidate_on_second_page_executes_the_move(&mut self) {
-        let mut cog = Chess::new({
-            let _ = (());
-            serde_json::Value::Null
-        });
-        let mut g = ChessGame::new(
-            serde_json::to_value(&(1)).unwrap(),
-            serde_json::to_value(&(1)).unwrap(),
-            serde_json::to_value(&(1)).unwrap(),
-            "cpu".to_string(),
-            5,
-        );
+        let mut cog = Chess::new({ let _ = (()); serde_json::Value::Null });
+        let mut g = ChessGame::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "cpu".to_string(), 5);
         g.phase = "playing".to_string();
         g.board = Some(serde_json::to_value(&(queen_board())).unwrap());
         g.selected = Some(serde_json::to_value(&((4, 3))).unwrap());
         let mut destinations = queen_destinations(g.board);
-        let mut labels = destinations
-            .into_iter()
-            .enumerate()
-            .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
-            .collect::<Vec<_>>()
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (i, dest) = __comp_item.clone();
-                Some((move_label(i), dest))
-            })
-            .collect::<Vec<_>>();
+        let mut labels = destinations.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, dest) = __comp_item.clone(); Some((move_label(i), dest)) }).collect::<Vec<_>>();
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
         let (mut label, mut dest) = page_labels[(0) as usize];
         let mut interaction = self.make_interaction();
         (cog.handle_select(interaction, g, labels, "destination".to_string(), label, 1)).await;
-        __xlate_assert_true(
-            __XlatePyVal::Bool((g.acted)),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str((g.turn).to_string()),
-            __XlatePyVal::Str(("black").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __xlate_py_from_json(
-                &((g.board[dest[(0) as usize]])
-                    .get((dest[(1) as usize]) as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()),
-            ),
-            __XlatePyVal::Str(("Q").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __xlate_py_subscript(
-                    match &(g.board) {
-                        Some(__pyv_78) => __xlate_py_from_json((__pyv_78)),
-                        None => __XlatePyVal::Null,
-                    },
-                    __XlatePyVal::Int((4) as i128),
-                ),
-                __XlatePyVal::Int((3) as i128),
-            ),
-            __XlatePyVal::Str((".").to_string()),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_true(__XlatePyVal::Bool((g.acted)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str((g.turn).to_string()), __XlatePyVal::Str(("black").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((g.board[dest[(0) as usize]]).get(((dest[(1) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), __XlatePyVal::Str(("Q").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(g.board) { Some(__pyv_78) => __xlate_py_from_json((__pyv_78)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
     }
 }
 
@@ -9506,1878 +6959,801 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
-            let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
-            let mut __ut_result = __XlateTestResult::new(&__ut_opts);
-            for __ut_name in __ut_opts.names.clone() {
-                if !__xlate_test_name_known(
-                    &__ut_opts,
-                    &__ut_name,
-                    "tests.test_chess_ai",
-                    &[
-                        (
-                            "ChessAiTest",
-                            &[
-                                "test_apply_move_does_not_mutate_original",
-                                "test_chess_detail_view_exposes_mode_and_difficulty",
-                                "test_difficulty_selector_has_values_one_to_ten",
-                                "test_each_difficulty_returns_a_legal_move",
-                            ],
-                        ),
-                        (
-                            "ChessBoardSetupTest",
-                            &[
-                                "test_render_board_returns_800x800_png",
-                                "test_start_board_empty_rows_are_independent",
-                                "test_white_sprite_mapping_uses_measured_rows",
-                            ],
-                        ),
-                        (
-                            "ChessCastlingTest",
-                            &[
-                                "test_castling_is_legal_and_moves_the_rook",
-                                "test_castling_out_of_check_is_illegal",
-                                "test_castling_rights_are_lost_after_king_or_rook_moves",
-                                "test_castling_through_check_is_illegal",
-                            ],
-                        ),
-                        (
-                            "ChessEnPassantTest",
-                            &[
-                                "test_double_push_sets_en_passant_square",
-                                "test_en_passant_is_offered_and_applied",
-                            ],
-                        ),
-                        (
-                            "ChessEndgameTest",
-                            &[
-                                "test_checkmate_position_has_no_legal_moves",
-                                "test_stalemate_position_has_no_legal_moves_without_check",
-                            ],
-                        ),
-                        (
-                            "ChessPaginationTest",
-                            &[
-                                "test_chess_has_no_reaction_input_path",
-                                "test_queen_destinations_are_all_reachable_across_pages",
-                                "test_single_page_has_no_navigation_options",
-                            ],
-                        ),
-                        (
-                            "ChessPageTurnTest",
-                            &[
-                                "test_candidate_on_second_page_executes_the_move",
-                                "test_page_navigation_does_not_change_board_or_turn",
-                            ],
-                        ),
-                    ],
-                ) {
-                    __ut_result.failed_test(&__ut_name, "tests.test_chess_ai");
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessAiTest",
-                "test_apply_move_does_not_mutate_original",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessAiTest",
-                "test_chess_detail_view_exposes_mode_and_difficulty",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessAiTest",
-                "test_difficulty_selector_has_values_one_to_ten",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessAiTest",
-                "test_each_difficulty_returns_a_legal_move",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessAiTest",
-                        "test_apply_move_does_not_mutate_original",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_apply_move_does_not_mutate_original (tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_apply_move_does_not_mutate_original (tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original)", "tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessAiTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_apply_move_does_not_mutate_original();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_apply_move_does_not_mutate_original (tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original)", "tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessAiTest",
-                        "test_chess_detail_view_exposes_mode_and_difficulty",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_chess_detail_view_exposes_mode_and_difficulty (tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_chess_detail_view_exposes_mode_and_difficulty (tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty)", "tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessAiTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_chess_detail_view_exposes_mode_and_difficulty();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_chess_detail_view_exposes_mode_and_difficulty (tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty)", "tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessAiTest",
-                        "test_difficulty_selector_has_values_one_to_ten",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_difficulty_selector_has_values_one_to_ten (tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_difficulty_selector_has_values_one_to_ten (tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten)", "tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessAiTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_difficulty_selector_has_values_one_to_ten();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_difficulty_selector_has_values_one_to_ten (tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten)", "tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessAiTest",
-                        "test_each_difficulty_returns_a_legal_move",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_each_difficulty_returns_a_legal_move (tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_each_difficulty_returns_a_legal_move (tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move)", "tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessAiTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_each_difficulty_returns_a_legal_move();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_each_difficulty_returns_a_legal_move (tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move)", "tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessBoardSetupTest",
-                "test_render_board_returns_800x800_png",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessBoardSetupTest",
-                "test_start_board_empty_rows_are_independent",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessBoardSetupTest",
-                "test_white_sprite_mapping_uses_measured_rows",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessBoardSetupTest",
-                        "test_render_board_returns_800x800_png",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_render_board_returns_800x800_png (tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_render_board_returns_800x800_png (tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png)", "tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessBoardSetupTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_render_board_returns_800x800_png();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_render_board_returns_800x800_png (tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png)", "tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessBoardSetupTest",
-                        "test_start_board_empty_rows_are_independent",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_start_board_empty_rows_are_independent (tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_start_board_empty_rows_are_independent (tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent)", "tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessBoardSetupTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_start_board_empty_rows_are_independent();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_start_board_empty_rows_are_independent (tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent)", "tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessBoardSetupTest",
-                        "test_white_sprite_mapping_uses_measured_rows",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_white_sprite_mapping_uses_measured_rows (tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_white_sprite_mapping_uses_measured_rows (tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows)", "tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessBoardSetupTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_white_sprite_mapping_uses_measured_rows();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_white_sprite_mapping_uses_measured_rows (tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows)", "tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessCastlingTest",
-                "test_castling_is_legal_and_moves_the_rook",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessCastlingTest",
-                "test_castling_out_of_check_is_illegal",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessCastlingTest",
-                "test_castling_rights_are_lost_after_king_or_rook_moves",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessCastlingTest",
-                "test_castling_through_check_is_illegal",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessCastlingTest",
-                        "test_castling_is_legal_and_moves_the_rook",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_castling_is_legal_and_moves_the_rook (tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_castling_is_legal_and_moves_the_rook (tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook)", "tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessCastlingTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_castling_is_legal_and_moves_the_rook();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_castling_is_legal_and_moves_the_rook (tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook)", "tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessCastlingTest",
-                        "test_castling_out_of_check_is_illegal",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_castling_out_of_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_castling_out_of_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessCastlingTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_castling_out_of_check_is_illegal();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_castling_out_of_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessCastlingTest",
-                        "test_castling_rights_are_lost_after_king_or_rook_moves",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_castling_rights_are_lost_after_king_or_rook_moves (tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_castling_rights_are_lost_after_king_or_rook_moves (tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves)", "tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessCastlingTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_castling_rights_are_lost_after_king_or_rook_moves();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_castling_rights_are_lost_after_king_or_rook_moves (tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves)", "tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessCastlingTest",
-                        "test_castling_through_check_is_illegal",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_castling_through_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_castling_through_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessCastlingTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_castling_through_check_is_illegal();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_castling_through_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessEnPassantTest",
-                "test_double_push_sets_en_passant_square",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessEnPassantTest",
-                "test_en_passant_is_offered_and_applied",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessEnPassantTest",
-                        "test_double_push_sets_en_passant_square",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_double_push_sets_en_passant_square (tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_double_push_sets_en_passant_square (tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square)", "tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessEnPassantTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_double_push_sets_en_passant_square();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_double_push_sets_en_passant_square (tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square)", "tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessEnPassantTest",
-                        "test_en_passant_is_offered_and_applied",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_en_passant_is_offered_and_applied (tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_en_passant_is_offered_and_applied (tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied)", "tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessEnPassantTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_en_passant_is_offered_and_applied();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_en_passant_is_offered_and_applied (tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied)", "tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessEndgameTest",
-                "test_checkmate_position_has_no_legal_moves",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessEndgameTest",
-                "test_stalemate_position_has_no_legal_moves_without_check",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessEndgameTest",
-                        "test_checkmate_position_has_no_legal_moves",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_checkmate_position_has_no_legal_moves (tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_checkmate_position_has_no_legal_moves (tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves)", "tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessEndgameTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_checkmate_position_has_no_legal_moves();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_checkmate_position_has_no_legal_moves (tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves)", "tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessEndgameTest",
-                        "test_stalemate_position_has_no_legal_moves_without_check",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_stalemate_position_has_no_legal_moves_without_check (tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_stalemate_position_has_no_legal_moves_without_check (tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check)", "tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessEndgameTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case
-                                    .test_stalemate_position_has_no_legal_moves_without_check();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_stalemate_position_has_no_legal_moves_without_check (tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check)", "tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessPageTurnTest",
-                "test_candidate_on_second_page_executes_the_move",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessPageTurnTest",
-                "test_page_navigation_does_not_change_board_or_turn",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessPageTurnTest",
-                        "test_candidate_on_second_page_executes_the_move",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_candidate_on_second_page_executes_the_move (tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_candidate_on_second_page_executes_the_move (tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move)", "tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessPageTurnTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_candidate_on_second_page_executes_the_move(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_candidate_on_second_page_executes_the_move (tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move)", "tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessPageTurnTest",
-                        "test_page_navigation_does_not_change_board_or_turn",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_page_navigation_does_not_change_board_or_turn (tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_page_navigation_does_not_change_board_or_turn (tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn)", "tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessPageTurnTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_page_navigation_does_not_change_board_or_turn(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_page_navigation_does_not_change_board_or_turn (tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn)", "tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessPaginationTest",
-                "test_chess_has_no_reaction_input_path",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessPaginationTest",
-                "test_queen_destinations_are_all_reachable_across_pages",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_chess_ai",
-                "ChessPaginationTest",
-                "test_single_page_has_no_navigation_options",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessPaginationTest",
-                        "test_chess_has_no_reaction_input_path",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_chess_has_no_reaction_input_path (tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_chess_has_no_reaction_input_path (tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path)", "tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessPaginationTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_chess_has_no_reaction_input_path();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_chess_has_no_reaction_input_path (tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path)", "tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessPaginationTest",
-                        "test_queen_destinations_are_all_reachable_across_pages",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_queen_destinations_are_all_reachable_across_pages (tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_queen_destinations_are_all_reachable_across_pages (tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages)", "tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessPaginationTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_queen_destinations_are_all_reachable_across_pages();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_queen_destinations_are_all_reachable_across_pages (tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages)", "tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_chess_ai",
-                        "ChessPaginationTest",
-                        "test_single_page_has_no_navigation_options",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_single_page_has_no_navigation_options (tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_single_page_has_no_navigation_options (tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options)", "tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ChessPaginationTest::new();
-                        __ut_case.__base.test_id = "tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_single_page_has_no_navigation_options();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_single_page_has_no_navigation_options (tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options)", "tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            let __ut_success = __ut_result.summary();
-            if true {
-                std::process::exit(
-                    if __ut_result.tests_run == 0
-                        && __ut_result.skipped == 0
-                        && __ut_result.failures.is_empty()
-                        && __ut_result.errors.is_empty()
-                    {
-                        5
-                    } else if __ut_success {
-                        0
-                    } else {
-                        1
-                    },
-                );
-            }
-            __XlateTestProgram {
-                result: __XlateTestSummary {
-                    success: __ut_success,
-                    tests_run: __ut_result.tests_run,
-                    failures: __ut_result.failures.len() as i64,
-                    errors: __ut_result.errors.len() as i64,
-                    skipped: __ut_result.skipped,
-                },
-            }
-        };
+let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
+let mut __ut_result = __XlateTestResult::new(&__ut_opts);
+for __ut_name in __ut_opts.names.clone() { if !__xlate_test_name_known(&__ut_opts, &__ut_name, "tests.test_chess_ai", &[("ChessAiTest", &["test_apply_move_does_not_mutate_original", "test_chess_detail_view_exposes_mode_and_difficulty", "test_difficulty_selector_has_values_one_to_ten", "test_each_difficulty_returns_a_legal_move"]), ("ChessBoardSetupTest", &["test_render_board_returns_800x800_png", "test_start_board_empty_rows_are_independent", "test_white_sprite_mapping_uses_measured_rows"]), ("ChessCastlingTest", &["test_castling_is_legal_and_moves_the_rook", "test_castling_out_of_check_is_illegal", "test_castling_rights_are_lost_after_king_or_rook_moves", "test_castling_through_check_is_illegal"]), ("ChessEnPassantTest", &["test_double_push_sets_en_passant_square", "test_en_passant_is_offered_and_applied"]), ("ChessEndgameTest", &["test_checkmate_position_has_no_legal_moves", "test_stalemate_position_has_no_legal_moves_without_check"]), ("ChessPaginationTest", &["test_chess_has_no_reaction_input_path", "test_queen_destinations_are_all_reachable_across_pages", "test_single_page_has_no_navigation_options"]), ("ChessPageTurnTest", &["test_candidate_on_second_page_executes_the_move", "test_page_navigation_does_not_change_board_or_turn"])]) { __ut_result.failed_test(&__ut_name, "tests.test_chess_ai"); } }
+if (__xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_apply_move_does_not_mutate_original") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_chess_detail_view_exposes_mode_and_difficulty") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_difficulty_selector_has_values_one_to_ten") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_each_difficulty_returns_a_legal_move")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_apply_move_does_not_mutate_original") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_apply_move_does_not_mutate_original (tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_apply_move_does_not_mutate_original (tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original)", "tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessAiTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_apply_move_does_not_mutate_original(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_apply_move_does_not_mutate_original (tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original)", "tests.test_chess_ai.ChessAiTest.test_apply_move_does_not_mutate_original", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_chess_detail_view_exposes_mode_and_difficulty") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_chess_detail_view_exposes_mode_and_difficulty (tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_chess_detail_view_exposes_mode_and_difficulty (tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty)", "tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessAiTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_chess_detail_view_exposes_mode_and_difficulty(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_chess_detail_view_exposes_mode_and_difficulty (tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty)", "tests.test_chess_ai.ChessAiTest.test_chess_detail_view_exposes_mode_and_difficulty", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_difficulty_selector_has_values_one_to_ten") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_difficulty_selector_has_values_one_to_ten (tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_difficulty_selector_has_values_one_to_ten (tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten)", "tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessAiTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_difficulty_selector_has_values_one_to_ten(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_difficulty_selector_has_values_one_to_ten (tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten)", "tests.test_chess_ai.ChessAiTest.test_difficulty_selector_has_values_one_to_ten", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessAiTest", "test_each_difficulty_returns_a_legal_move") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_each_difficulty_returns_a_legal_move (tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_each_difficulty_returns_a_legal_move (tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move)", "tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessAiTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_each_difficulty_returns_a_legal_move(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_each_difficulty_returns_a_legal_move (tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move)", "tests.test_chess_ai.ChessAiTest.test_each_difficulty_returns_a_legal_move", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessBoardSetupTest", "test_render_board_returns_800x800_png") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessBoardSetupTest", "test_start_board_empty_rows_are_independent") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessBoardSetupTest", "test_white_sprite_mapping_uses_measured_rows")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessBoardSetupTest", "test_render_board_returns_800x800_png") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_render_board_returns_800x800_png (tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_render_board_returns_800x800_png (tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png)", "tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessBoardSetupTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_render_board_returns_800x800_png(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_render_board_returns_800x800_png (tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png)", "tests.test_chess_ai.ChessBoardSetupTest.test_render_board_returns_800x800_png", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessBoardSetupTest", "test_start_board_empty_rows_are_independent") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_start_board_empty_rows_are_independent (tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_start_board_empty_rows_are_independent (tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent)", "tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessBoardSetupTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_start_board_empty_rows_are_independent(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_start_board_empty_rows_are_independent (tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent)", "tests.test_chess_ai.ChessBoardSetupTest.test_start_board_empty_rows_are_independent", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessBoardSetupTest", "test_white_sprite_mapping_uses_measured_rows") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_white_sprite_mapping_uses_measured_rows (tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_white_sprite_mapping_uses_measured_rows (tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows)", "tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessBoardSetupTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_white_sprite_mapping_uses_measured_rows(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_white_sprite_mapping_uses_measured_rows (tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows)", "tests.test_chess_ai.ChessBoardSetupTest.test_white_sprite_mapping_uses_measured_rows", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_is_legal_and_moves_the_rook") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_out_of_check_is_illegal") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_rights_are_lost_after_king_or_rook_moves") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_through_check_is_illegal")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_is_legal_and_moves_the_rook") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_castling_is_legal_and_moves_the_rook (tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_castling_is_legal_and_moves_the_rook (tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook)", "tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessCastlingTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_castling_is_legal_and_moves_the_rook(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_castling_is_legal_and_moves_the_rook (tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook)", "tests.test_chess_ai.ChessCastlingTest.test_castling_is_legal_and_moves_the_rook", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_out_of_check_is_illegal") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_castling_out_of_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_castling_out_of_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessCastlingTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_castling_out_of_check_is_illegal(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_castling_out_of_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_out_of_check_is_illegal", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_rights_are_lost_after_king_or_rook_moves") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_castling_rights_are_lost_after_king_or_rook_moves (tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_castling_rights_are_lost_after_king_or_rook_moves (tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves)", "tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessCastlingTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_castling_rights_are_lost_after_king_or_rook_moves(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_castling_rights_are_lost_after_king_or_rook_moves (tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves)", "tests.test_chess_ai.ChessCastlingTest.test_castling_rights_are_lost_after_king_or_rook_moves", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessCastlingTest", "test_castling_through_check_is_illegal") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_castling_through_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_castling_through_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessCastlingTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_castling_through_check_is_illegal(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_castling_through_check_is_illegal (tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal)", "tests.test_chess_ai.ChessCastlingTest.test_castling_through_check_is_illegal", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEnPassantTest", "test_double_push_sets_en_passant_square") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEnPassantTest", "test_en_passant_is_offered_and_applied")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEnPassantTest", "test_double_push_sets_en_passant_square") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_double_push_sets_en_passant_square (tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_double_push_sets_en_passant_square (tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square)", "tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessEnPassantTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_double_push_sets_en_passant_square(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_double_push_sets_en_passant_square (tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square)", "tests.test_chess_ai.ChessEnPassantTest.test_double_push_sets_en_passant_square", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEnPassantTest", "test_en_passant_is_offered_and_applied") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_en_passant_is_offered_and_applied (tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_en_passant_is_offered_and_applied (tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied)", "tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessEnPassantTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_en_passant_is_offered_and_applied(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_en_passant_is_offered_and_applied (tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied)", "tests.test_chess_ai.ChessEnPassantTest.test_en_passant_is_offered_and_applied", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEndgameTest", "test_checkmate_position_has_no_legal_moves") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEndgameTest", "test_stalemate_position_has_no_legal_moves_without_check")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEndgameTest", "test_checkmate_position_has_no_legal_moves") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_checkmate_position_has_no_legal_moves (tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_checkmate_position_has_no_legal_moves (tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves)", "tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessEndgameTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_checkmate_position_has_no_legal_moves(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_checkmate_position_has_no_legal_moves (tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves)", "tests.test_chess_ai.ChessEndgameTest.test_checkmate_position_has_no_legal_moves", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessEndgameTest", "test_stalemate_position_has_no_legal_moves_without_check") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_stalemate_position_has_no_legal_moves_without_check (tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_stalemate_position_has_no_legal_moves_without_check (tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check)", "tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessEndgameTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_stalemate_position_has_no_legal_moves_without_check(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_stalemate_position_has_no_legal_moves_without_check (tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check)", "tests.test_chess_ai.ChessEndgameTest.test_stalemate_position_has_no_legal_moves_without_check", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPageTurnTest", "test_candidate_on_second_page_executes_the_move") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPageTurnTest", "test_page_navigation_does_not_change_board_or_turn")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPageTurnTest", "test_candidate_on_second_page_executes_the_move") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_candidate_on_second_page_executes_the_move (tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_candidate_on_second_page_executes_the_move (tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move)", "tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessPageTurnTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_candidate_on_second_page_executes_the_move()));
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_candidate_on_second_page_executes_the_move (tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move)", "tests.test_chess_ai.ChessPageTurnTest.test_candidate_on_second_page_executes_the_move", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPageTurnTest", "test_page_navigation_does_not_change_board_or_turn") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_page_navigation_does_not_change_board_or_turn (tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_page_navigation_does_not_change_board_or_turn (tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn)", "tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessPageTurnTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_block_on(__xlate_catch_future(__ut_case.test_page_navigation_does_not_change_board_or_turn()));
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_page_navigation_does_not_change_board_or_turn (tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn)", "tests.test_chess_ai.ChessPageTurnTest.test_page_navigation_does_not_change_board_or_turn", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPaginationTest", "test_chess_has_no_reaction_input_path") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPaginationTest", "test_queen_destinations_are_all_reachable_across_pages") || __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPaginationTest", "test_single_page_has_no_navigation_options")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPaginationTest", "test_chess_has_no_reaction_input_path") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_chess_has_no_reaction_input_path (tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_chess_has_no_reaction_input_path (tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path)", "tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessPaginationTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_chess_has_no_reaction_input_path(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_chess_has_no_reaction_input_path (tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path)", "tests.test_chess_ai.ChessPaginationTest.test_chess_has_no_reaction_input_path", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPaginationTest", "test_queen_destinations_are_all_reachable_across_pages") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_queen_destinations_are_all_reachable_across_pages (tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_queen_destinations_are_all_reachable_across_pages (tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages)", "tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessPaginationTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_queen_destinations_are_all_reachable_across_pages(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_queen_destinations_are_all_reachable_across_pages (tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages)", "tests.test_chess_ai.ChessPaginationTest.test_queen_destinations_are_all_reachable_across_pages", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_chess_ai", "ChessPaginationTest", "test_single_page_has_no_navigation_options") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_single_page_has_no_navigation_options (tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_single_page_has_no_navigation_options (tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options)", "tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = ChessPaginationTest::new();
+__ut_case.__base.test_id = "tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_single_page_has_no_navigation_options(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_single_page_has_no_navigation_options (tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options)", "tests.test_chess_ai.ChessPaginationTest.test_single_page_has_no_navigation_options", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+let __ut_success = __ut_result.summary();
+if true { std::process::exit(if __ut_result.tests_run == 0 && __ut_result.skipped == 0 && __ut_result.failures.is_empty() && __ut_result.errors.is_empty() { 5 } else if __ut_success { 0 } else { 1 }); }
+__XlateTestProgram { result: __XlateTestSummary { success: __ut_success, tests_run: __ut_result.tests_run, failures: __ut_result.failures.len() as i64, errors: __ut_result.errors.len() as i64, skipped: __ut_result.skipped } }
+};
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

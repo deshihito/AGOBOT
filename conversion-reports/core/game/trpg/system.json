@@ -1,149 +1,153 @@
 {
- "source": "core/game/trpg/system.py",
- "from": "python",
- "to": "rust",
- "total": 618,
- "full": 594,
- "partial": 23,
- "unsupported": [
-  {
-   "src": "core/game/trpg/system.py:150:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/trpg/system.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/trpg/system.py:16:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `CORE_SKILLS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/trpg/system.py:16:42",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/trpg/system.py:61:11",
-   "node": "MethodCall",
-   "rule": "py-boolop-module",
-   "reason": "optional instance or module-global instance dispatch"
-  },
-  {
-   "src": "core/game/trpg/system.py:65:4",
-   "node": "Assign",
-   "rule": "py-alias",
-   "reason": "optional-or-module instance alias inlined at call sites"
-  },
-  {
-   "src": "core/game/trpg/system.py:66:15",
-   "node": "MethodCall",
-   "rule": "py-boolop-module",
-   "reason": "optional instance or module-global instance dispatch"
-  },
-  {
-   "src": "core/game/trpg/system.py:92:4",
-   "node": "Assign",
-   "rule": "py-alias",
-   "reason": "optional-or-module instance alias inlined at call sites"
-  },
-  {
-   "src": "core/game/trpg/system.py:93:11",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/trpg/system.py:107:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/trpg/system.py:109:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/trpg/system.py:110:22",
-   "node": "Call",
-   "rule": "py-builtin-tuple",
-   "reason": "tuple() lowered to Vec"
-  },
-  {
-   "src": "core/game/trpg/system.py:126:55",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/trpg/system.py:126:13",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/trpg/system.py:128:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/trpg/system.py:131:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/trpg/system.py:167:47",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/trpg/system.py:168:72",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict items lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/trpg/system.py:168:31",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/trpg/system.py:169:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/trpg/system.py:180:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/trpg/system.py:193:64",
-   "node": "UnaryOp",
-   "rule": "py-unary-value",
-   "reason": "dynamic Value unary operation (JSON value model)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/game/trpg/system.py",
+ "dotted": "core.game.trpg.system",
+ "coverage": {
+  "source": "core/game/trpg/system.py",
+  "from": "python",
+  "to": "rust",
+  "total": 618,
+  "full": 594,
+  "partial": 23,
+  "unsupported": [
+   {
+    "src": "core/game/trpg/system.py:150:38",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/trpg/system.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/trpg/system.py:16:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `CORE_SKILLS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/trpg/system.py:16:42",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/game/trpg/system.py:61:11",
+    "node": "MethodCall",
+    "rule": "py-boolop-module",
+    "reason": "optional instance or module-global instance dispatch"
+   },
+   {
+    "src": "core/game/trpg/system.py:65:4",
+    "node": "Assign",
+    "rule": "py-alias",
+    "reason": "optional-or-module instance alias inlined at call sites"
+   },
+   {
+    "src": "core/game/trpg/system.py:66:15",
+    "node": "MethodCall",
+    "rule": "py-boolop-module",
+    "reason": "optional instance or module-global instance dispatch"
+   },
+   {
+    "src": "core/game/trpg/system.py:92:4",
+    "node": "Assign",
+    "rule": "py-alias",
+    "reason": "optional-or-module instance alias inlined at call sites"
+   },
+   {
+    "src": "core/game/trpg/system.py:93:11",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/trpg/system.py:107:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/system.py:109:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/system.py:110:22",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/game/trpg/system.py:126:55",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/trpg/system.py:126:13",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/trpg/system.py:128:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/system.py:131:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/system.py:167:47",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/game/trpg/system.py:168:72",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/trpg/system.py:168:31",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/trpg/system.py:169:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/system.py:180:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/system.py:193:64",
+    "node": "UnaryOp",
+    "rule": "py-unary-value",
+    "reason": "dynamic Value unary operation (JSON value model)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

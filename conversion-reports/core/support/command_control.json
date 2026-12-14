@@ -1,174 +1,178 @@
 {
- "source": "core/support/command_control.py",
- "from": "python",
- "to": "rust",
- "total": 429,
- "full": 400,
- "partial": 26,
- "unsupported": [
-  {
-   "src": "core/support/command_control.py:150:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_clock` has no rule"
-  },
-  {
-   "src": "core/support/command_control.py:198:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `guard` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/command_control.py:238:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `guard_message` has unannotated parameter(s): message"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/command_control.py:29:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/command_control.py:30:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/command_control.py:31:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/command_control.py:32:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/command_control.py:33:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/command_control.py:36:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/command_control.py:42:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `SELF_ACTION_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/command_control.py:42:18",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/support/command_control.py:42:28",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/support/command_control.py:55:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MESSAGE_ONLY_ACTION_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/command_control.py:63:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MODES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/command_control.py:64:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MODE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/command_control.py:70:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `RATE_MAX_WINDOW_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/support/command_control.py:81:21",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/support/command_control.py:82:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/command_control.py:86:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/command_control.py:89:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/command_control.py:104:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_settings` inferred from same-module call sites/defaults: store: GuildSettings"
-  },
-  {
-   "src": "core/support/command_control.py:130:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "core/support/command_control.py:135:56",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/command_control.py:137:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_prune` inferred from same-module call sites/defaults: key: (i64, i64, String)"
-  },
-  {
-   "src": "core/support/command_control.py:139:23",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/support/command_control.py:163:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_DEFAULT_COUNTER` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/support/command_control.py",
+ "dotted": "core.support.command_control",
+ "coverage": {
+  "source": "core/support/command_control.py",
+  "from": "python",
+  "to": "rust",
+  "total": 429,
+  "full": 400,
+  "partial": 26,
+  "unsupported": [
+   {
+    "src": "core/support/command_control.py:150:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_clock` has no rule"
+   },
+   {
+    "src": "core/support/command_control.py:198:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `guard` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/command_control.py:238:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `guard_message` has unannotated parameter(s): message"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/command_control.py:29:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/command_control.py:30:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `math` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/command_control.py:31:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/command_control.py:32:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/command_control.py:33:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/command_control.py:36:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/command_control.py:42:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `SELF_ACTION_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/command_control.py:42:18",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/command_control.py:42:28",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/command_control.py:55:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `MESSAGE_ONLY_ACTION_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/command_control.py:63:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `MODES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/command_control.py:64:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `MODE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/command_control.py:70:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `RATE_MAX_WINDOW_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/command_control.py:81:21",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/command_control.py:82:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/command_control.py:86:39",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/command_control.py:89:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/command_control.py:104:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `get_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+   },
+   {
+    "src": "core/support/command_control.py:130:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "core/support/command_control.py:135:56",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/command_control.py:137:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_prune` inferred from same-module call sites/defaults: key: (i64, i64, String)"
+   },
+   {
+    "src": "core/support/command_control.py:139:23",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/support/command_control.py:163:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_DEFAULT_COUNTER` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

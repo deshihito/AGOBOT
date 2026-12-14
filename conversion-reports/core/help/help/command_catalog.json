@@ -1,552 +1,550 @@
 {
- "source": "core/help/help/command_catalog.py",
- "from": "python",
- "to": "rust",
- "total": 1188,
- "full": 1098,
- "partial": 48,
- "unsupported": [
-  {
-   "src": "core/help/help/command_catalog.py:27:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:28:0",
-   "node": "Import",
-   "rule": "py-import-typing",
-   "reason": "import `typing` has runtime use (typing) and is not erased"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:31:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:33:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:99:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_check_info` has unannotated parameter(s): check"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:128:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:138:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_slash_option` has unannotated parameter(s): parameter"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:169:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:170:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:175:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:179:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:195:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_annotation_type` has unannotated parameter(s): annotation"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:224:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:226:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:248:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:269:19",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .walk_commands() is unsupported"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:270:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:272:19",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .walk_commands() is unsupported"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:298:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:311:65",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:313:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:314:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:318:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:353:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:361:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `expect` has unannotated parameter(s): condition, message"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:365:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:372:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:373:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:374:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:375:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:376:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:378:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:382:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:383:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:384:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:385:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:387:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:389:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:391:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:393:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:398:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:399:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `expect` (no rule; not defined in this module)"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/help/help/command_catalog.py:29:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:32:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:38:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `OTHER_CATEGORY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:96:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:118:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:119:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:126:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_slash_root` inferred from same-module call sites/defaults: command: Command"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:126:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_slash_root` inferred as `Command`"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:160:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:175:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:180:14",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:223:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:237:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:243:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:269:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:272:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:278:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:282:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:298:17",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:299:19",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:301:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:310:12",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:312:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:315:14",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:315:15",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to serde_json::Value object"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:317:32",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:318:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:318:23",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to serde_json::Value object"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:330:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:340:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:352:14",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:365:11",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:365:27",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:371:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:372:15",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:372:32",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:378:27",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:379:11",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:380:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:382:15",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:382:31",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:386:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:388:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:390:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:394:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:395:47",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:395:62",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/help/help/command_catalog.py",
+ "dotted": "core.help.help.command_catalog",
+ "coverage": {
+  "source": "core/help/help/command_catalog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1181,
+  "full": 1091,
+  "partial": 49,
+  "unsupported": [
+   {
+    "src": "core/help/help/command_catalog.py:27:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `inspect` has no Rust mapping"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:28:0",
+    "node": "Import",
+    "rule": "py-import-typing",
+    "reason": "import `typing` has runtime use (typing) and is not erased"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:31:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord` has no Rust mapping"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:33:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ext` has no Rust mapping"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:99:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_check_info` has unannotated parameter(s): check"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:128:10",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:138:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_slash_option` has unannotated parameter(s): parameter"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:169:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:170:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:175:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:179:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:195:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_annotation_type` has unannotated parameter(s): annotation"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:224:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `strip` has no rule"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:226:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `splitlines` has no rule"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:248:27",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `strip` has no rule"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:269:19",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .walk_commands() is unsupported"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:270:15",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:272:19",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .walk_commands() is unsupported"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:311:65",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `index` has no rule"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:313:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `setdefault` has no rule"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:314:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:318:31",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:353:31",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `index` has no rule"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:361:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `expect` has unannotated parameter(s): condition, message"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:365:4",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:372:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:373:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:374:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:375:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:376:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:378:4",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:382:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:383:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:384:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:385:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:387:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:389:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:391:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:393:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:398:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:399:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `expect` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/help/help/command_catalog.py:29:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:32:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:38:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `OTHER_CATEGORY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:96:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:118:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:119:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:126:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_slash_root` inferred from same-module call sites/defaults: command: Command"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:126:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_slash_root` inferred as `Command`"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:160:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:175:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:180:14",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:223:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:237:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:243:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:269:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:272:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:278:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:282:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:298:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:299:19",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:301:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:310:12",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:312:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:315:14",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:315:15",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:317:32",
+    "node": "MethodCall",
+    "rule": "py-stdlib-datetime",
+    "reason": "naive now() modelled in UTC"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:318:22",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:318:23",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:330:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:340:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:352:14",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:365:11",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:365:27",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:371:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:372:15",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:372:32",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:378:27",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:379:11",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:380:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:382:15",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:382:31",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:386:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:388:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:390:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:394:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:395:47",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/help/help/command_catalog.py:395:62",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

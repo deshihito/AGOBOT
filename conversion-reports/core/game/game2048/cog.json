@@ -1,84 +1,88 @@
 {
- "source": "core/game/game2048/cog.py",
- "from": "python",
- "to": "rust",
- "total": 52,
- "full": 41,
- "partial": 6,
- "unsupported": [
-  {
-   "src": "core/game/game2048/cog.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
-  },
-  {
-   "src": "core/game/game2048/cog.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/game/game2048/cog.py:30:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/game2048/cog.py:37:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
-  },
-  {
-   "src": "core/game/game2048/cog.py:116:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/game2048/cog.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/game2048/cog.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/game2048/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/game2048/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/game2048/cog.py:29:19",
-   "node": "Call",
-   "rule": "py-builtin-tuple",
-   "reason": "tuple() lowered to Vec"
-  },
-  {
-   "src": "core/game/game2048/cog.py:29:25",
-   "node": "Call",
-   "rule": "py-builtin-tuple",
-   "reason": "tuple() lowered to Vec"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "core/game/game2048/cog.py",
+ "dotted": "core.game.game2048.cog",
+ "coverage": {
+  "source": "core/game/game2048/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 52,
+  "full": 41,
+  "partial": 6,
+  "unsupported": [
+   {
+    "src": "core/game/game2048/cog.py:20:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
+   },
+   {
+    "src": "core/game/game2048/cog.py:23:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+   },
+   {
+    "src": "core/game/game2048/cog.py:30:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/game/game2048/cog.py:37:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from GamePanelView is not supported in v1"
+   },
+   {
+    "src": "core/game/game2048/cog.py:116:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/game2048/cog.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/game2048/cog.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/game2048/cog.py:16:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/game2048/cog.py:17:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/game2048/cog.py:29:19",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/game/game2048/cog.py:29:25",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }

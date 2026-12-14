@@ -1,13 +1,17 @@
 {
- "source": "core/support/earthquake/__init__.py",
- "from": "python",
- "to": "rust",
- "total": 1,
- "full": 1,
- "partial": 0,
- "unsupported": [],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": []
+ "rel_path": "core/support/earthquake/__init__.py",
+ "dotted": "core.support.earthquake",
+ "coverage": {
+  "source": "core/support/earthquake/__init__.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1,
+  "full": 1,
+  "partial": 0,
+  "unsupported": [],
+  "partial_notes": [],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": []
+ }
 }

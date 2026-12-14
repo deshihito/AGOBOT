@@ -1,217 +1,221 @@
 {
- "source": "tests/test_cog_loading.py",
- "from": "python",
- "to": "rust",
- "total": 179,
- "full": 139,
- "partial": 23,
- "unsupported": [
-  {
-   "src": "tests/test_cog_loading.py:47:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `os.chdir` has no rule"
-  },
-  {
-   "src": "tests/test_cog_loading.py:48:8",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to undeclared class attribute `cls.failures` is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:48:8",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to undeclared class attribute `cls.skipped` is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:48:8",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to undeclared class attribute `cls.slash_names` is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:54:26",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .load_extension() is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:57:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_cog_loading.py:57:20",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:59:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_cog_loading.py:60:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_cog_loading.py:61:20",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:66:26",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .unload_extension() is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:69:18",
-   "node": "MethodCall",
-   "rule": "py-discord-cog",
-   "reason": "discord transport method .close() is unsupported"
-  },
-  {
-   "src": "tests/test_cog_loading.py:75:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `os.chdir` has no rule"
-  },
-  {
-   "src": "tests/test_cog_loading.py:78:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_cog_loading.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_cog_loading.py:82:55",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `count` has no rule"
-  },
-  {
-   "src": "tests/test_cog_loading.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_cog_loading.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_cog_loading.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_cog_loading.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_cog_loading.py:25:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_cog_loading.py:26:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_cog_loading.py:34:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_cog_modules` inferred as `Vec<String>`"
-  },
-  {
-   "src": "tests/test_cog_loading.py:51:18",
-   "node": "Call",
-   "rule": "py-discord-cog",
-   "reason": "discord.Intents not modelled (transport); registration container only"
-  },
-  {
-   "src": "tests/test_cog_loading.py:52:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_cog_loading.py:60:16",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_cog_loading.py:62:30",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_cog_loading.py:64:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_cog_loading.py:82:23",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_cog_loading.py:13:15",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_cog_loading.py:14:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_cog_loading.py:17:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_cog_loading.py:23:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "rel_path": "tests/test_cog_loading.py",
+ "dotted": "tests.test_cog_loading",
+ "coverage": {
+  "source": "tests/test_cog_loading.py",
+  "from": "python",
+  "to": "rust",
+  "total": 179,
+  "full": 139,
+  "partial": 23,
+  "unsupported": [
+   {
+    "src": "tests/test_cog_loading.py:47:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `os.chdir` has no rule"
+   },
+   {
+    "src": "tests/test_cog_loading.py:48:8",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to undeclared class attribute `cls.failures` is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:48:8",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to undeclared class attribute `cls.skipped` is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:48:8",
+    "node": "Assign",
+    "rule": "py-stdlib-unittest",
+    "reason": "assignment to undeclared class attribute `cls.slash_names` is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:54:26",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .load_extension() is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:57:43",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `type` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_cog_loading.py:57:20",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:59:25",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "tests/test_cog_loading.py:60:36",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_cog_loading.py:61:20",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:66:26",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .unload_extension() is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:69:18",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .close() is unsupported"
+   },
+   {
+    "src": "tests/test_cog_loading.py:75:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `os.chdir` has no rule"
+   },
+   {
+    "src": "tests/test_cog_loading.py:78:51",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `items` has no rule"
+   },
+   {
+    "src": "tests/test_cog_loading.py:79:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_cog_loading.py:82:55",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `count` has no rule"
+   },
+   {
+    "src": "tests/test_cog_loading.py:83:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_cog_loading.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_cog_loading.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_cog_loading.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_cog_loading.py:25:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_cog_loading.py:26:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_cog_loading.py:34:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_cog_modules` inferred as `Vec<String>`"
+   },
+   {
+    "src": "tests/test_cog_loading.py:51:18",
+    "node": "Call",
+    "rule": "py-discord-cog",
+    "reason": "discord.Intents not modelled (transport); registration container only"
+   },
+   {
+    "src": "tests/test_cog_loading.py:52:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_cog_loading.py:60:16",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_cog_loading.py:62:30",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_cog_loading.py:64:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_cog_loading.py:82:23",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_cog_loading.py:13:15",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_cog_loading.py:14:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_cog_loading.py:17:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_cog_loading.py:23:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
 }
