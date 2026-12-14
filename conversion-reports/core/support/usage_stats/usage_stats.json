@@ -1,7 +1,4 @@
 {
- "rel_path": "core/support/usage_stats/usage_stats.py",
- "dotted": "core.support.usage_stats.usage_stats",
- "coverage": {
   "source": "core/support/usage_stats/usage_stats.py",
   "from": "python",
   "to": "rust",
@@ -9,301 +6,300 @@
   "full": 568,
   "partial": 53,
   "unsupported": [
-   {
-    "src": "core/support/usage_stats/usage_stats.py:72:57",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `isdigit` has no rule"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:105:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `__init__` has unannotated parameter(s): path"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:240:12",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (found) escape into enclosing scope"
-   }
+    {
+      "src": "core/support/usage_stats/usage_stats.py:72:57",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `isdigit` has no rule"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:105:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `__init__` has unannotated parameter(s): path"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:240:12",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (found) escape into enclosing scope"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/support/usage_stats/usage_stats.py:21:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `copy` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:22:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:23:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:24:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:25:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `threading` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:26:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:27:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:28:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:33:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:35:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:49:16",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:68:15",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:69:11",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:78:15",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:79:40",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:80:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:91:15",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:92:39",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:93:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:133:31",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:134:27",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:149:8",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "mkdir mode/permissions are not modelled"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:151:8",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:161:16",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:167:21",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:170:26",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:173:20",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:177:23",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:177:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:178:16",
-    "node": "Delete",
-    "rule": "py-delete",
-    "reason": "deletion from a dynamic Value (object/array only)"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:182:19",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:184:21",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:186:26",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:188:23",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:188:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:189:16",
-    "node": "Delete",
-    "rule": "py-delete",
-    "reason": "deletion from a dynamic Value (object/array only)"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:204:44",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:216:18",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict items lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:233:16",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict values lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:237:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:251:0",
-    "node": "AnnAssign",
-    "rule": "py-global",
-    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:266:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:274:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:281:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   },
-   {
-    "src": "core/support/usage_stats/usage_stats.py:288:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   }
+    {
+      "src": "core/support/usage_stats/usage_stats.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `copy` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:26:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:27:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:28:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:33:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:35:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:49:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:68:15",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:69:11",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:78:15",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:79:40",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:80:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:91:15",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:92:39",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:93:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:133:31",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:134:27",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:149:8",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "mkdir mode/permissions are not modelled"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:151:8",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:161:16",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:167:21",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:170:26",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:173:20",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:177:23",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:177:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:178:16",
+      "node": "Delete",
+      "rule": "py-delete",
+      "reason": "deletion from a dynamic Value (object/array only)"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:182:19",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:184:21",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:186:26",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:188:23",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:188:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:189:16",
+      "node": "Delete",
+      "rule": "py-delete",
+      "reason": "deletion from a dynamic Value (object/array only)"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:204:44",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:216:18",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:233:16",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:237:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:251:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:266:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:274:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:281:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/support/usage_stats/usage_stats.py:288:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

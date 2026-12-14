@@ -33,7 +33,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -42,17 +45,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -62,7 +77,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -72,8 +90,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -88,10 +107,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -110,33 +137,114 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -146,14 +254,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -166,9 +287,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -184,19 +320,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __out: Vec<String> = Vec::new();
@@ -204,7 +356,8 @@ fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __chars = __s.chars().peekable();
     while let Some(__c) = __chars.next() {
         match __c {
-            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}' | '\u{2029}' => {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
                 __out.push(std::mem::take(&mut __cur));
             }
             '\r' => {
@@ -256,7 +409,11 @@ fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> Strin
         "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
         "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
         "zfill" => {
-            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') { 1 } else { 0 };
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__s[..__sign_len],
@@ -280,7 +437,11 @@ fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, 
     if __sep.is_empty() {
         __xlate_raise("ValueError", "empty separator".to_string());
     }
-    let __pos = if __right { __s.rfind(__sep) } else { __s.find(__sep) };
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
     match __pos {
         Some(__b) => (
             __s[..__b].to_string(),
@@ -351,8 +512,7 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated)
-                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -452,7 +612,9 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re.replace_all(__text, __translated.as_str()).into_owned()
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -482,12 +644,26 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub fn __data_REPO_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __xlate_index(&std::env::current_exe().unwrap().ancestors().skip(1).map(|__p| __p.to_path_buf()).collect::<Vec<std::path::PathBuf>>(), 3 as i64))
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            3 as i64,
+        )
+    })
 }
 
 pub fn __data_HARNESS_ENTRY() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __data_REPO_ROOT().join("code-harness").join("ago_harness.py"))
+    DATA.get_or_init(|| {
+        __data_REPO_ROOT()
+            .join("code-harness")
+            .join("ago_harness.py")
+    })
 }
 
 pub const TASK_PREAMBLE: &str = "あなたはAGO Coderです。次の質問に、日本語で簡潔に回答してください。このリポジトリを実際に読み取り調査した内容に基づいて答えてください。plan モードのため、ファイルの編集は行わず、調査結果と回答だけを最終テキストとして出力してください。\n\n質問: ";
@@ -501,18 +677,40 @@ pub struct CoderReply {
 impl std::fmt::Display for CoderReply {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "CoderReply(")?;
-        write!(__f, "text='{}'", self.text.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "text='{}'",
+            self.text.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
-        write!(__f, "provider='{}'", self.provider.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "provider='{}'",
+            self.provider.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
-        write!(__f, "model='{}'", self.model.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "model='{}'",
+            self.model.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ")")
     }
 }
 impl CoderReply {
-    pub fn __xlate_placeholder() -> Self { Self { text: String::new(), provider: String::new(), model: String::new() } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            text: String::new(),
+            provider: String::new(),
+            model: String::new(),
+        }
+    }
     pub fn new(text: String, provider: String, model: String) -> Self {
-        Self { text, provider, model }
+        Self {
+            text,
+            provider,
+            model,
+        }
     }
 }
 
@@ -521,10 +719,13 @@ pub fn _timeout_seconds() -> f64 {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<f64> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
-            return Some(__xlate_parse_float(&std::env::var(&"AGO_CODER_TIMEOUT").unwrap_or_else(|_| "240".to_string())));
-            None
-        }));
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
+                return Some(__xlate_parse_float(
+                    &std::env::var(&"AGO_CODER_TIMEOUT").unwrap_or_else(|_| "240".to_string()),
+                ));
+                None
+            }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -536,13 +737,19 @@ pub fn _timeout_seconds() -> f64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
-                            return Some(240.0);
-                            None
-                        }));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<f64> {
+                                return Some(240.0);
+                                None
+                            },
+                        ));
                         match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -563,33 +770,103 @@ pub fn _timeout_seconds() -> f64 {
 }
 
 pub fn _profile_name() -> String {
-    { let __v = (std::env::var(&"AGO_CODER_PROFILE").unwrap_or_else(|_| "main".to_string()).trim().to_string()).clone(); if !(__v).is_empty() { __v } else { "main".to_string() } }
+    {
+        let __v = (std::env::var(&"AGO_CODER_PROFILE")
+            .unwrap_or_else(|_| "main".to_string())
+            .trim()
+            .to_string())
+        .clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "main".to_string()
+        }
+    }
 }
 
 pub fn _extract_result(stdout: String) -> (String, String) {
     let mut marker = "=== RESULT ===";
     let mut index = __xlate_str_find(&stdout, &marker);
-    let mut section = if index >= 0 { __xlate_slice_str(&stdout, Some(index + ((marker).chars().count() as i64) as i64), None, None) } else { stdout };
+    let mut section = if index >= 0 {
+        __xlate_slice_str(
+            &stdout,
+            Some(index + ((marker).chars().count() as i64) as i64),
+            None,
+            None,
+        )
+    } else {
+        stdout
+    };
     let mut status = "";
     let mut run_dir = "";
     let mut body_lines: Vec<String> = Vec::<String>::new();
     for line in __xlate_splitlines(&section) {
         let mut stripped = line.trim().to_string();
         if stripped.starts_with(&"status:") {
-            status = if stripped.contains(":") { __xlate_index(&__xlate_index(&{ let __m = 1; if __m < 0 { stripped.split(&":").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { stripped.splitn((__m + 1) as usize, &":").map(|__s| __s.to_string()).collect::<Vec<String>>() } }, 1 as i64).split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>(), 0 as i64) } else { "".to_string() };
+            status = if stripped.contains(":") {
+                __xlate_index(
+                    &__xlate_index(
+                        &{
+                            let __m = 1;
+                            if __m < 0 {
+                                stripped
+                                    .split(&":")
+                                    .map(|__s| __s.to_string())
+                                    .collect::<Vec<String>>()
+                            } else {
+                                stripped
+                                    .splitn((__m + 1) as usize, &":")
+                                    .map(|__s| __s.to_string())
+                                    .collect::<Vec<String>>()
+                            }
+                        },
+                        1 as i64,
+                    )
+                    .split_whitespace()
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>(),
+                    0 as i64,
+                )
+            } else {
+                "".to_string()
+            };
             continue;
         }
         if stripped.starts_with(&"tokens:") || stripped.starts_with(&"diff stat:") {
             continue;
         }
         if stripped.starts_with(&"artifacts:") {
-            run_dir = __xlate_index(&{ let __m = 1; if __m < 0 { stripped.split(&":").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { stripped.splitn((__m + 1) as usize, &":").map(|__s| __s.to_string()).collect::<Vec<String>>() } }, 1 as i64).trim().to_string();
+            run_dir = __xlate_index(
+                &{
+                    let __m = 1;
+                    if __m < 0 {
+                        stripped
+                            .split(&":")
+                            .map(|__s| __s.to_string())
+                            .collect::<Vec<String>>()
+                    } else {
+                        stripped
+                            .splitn((__m + 1) as usize, &":")
+                            .map(|__s| __s.to_string())
+                            .collect::<Vec<String>>()
+                    }
+                },
+                1 as i64,
+            )
+            .trim()
+            .to_string();
             continue;
         }
         body_lines.push(line.clone());
     }
     if !(run_dir).is_empty() {
-        for name in { let __t = (("implementation_plan.md".to_string(), "walkthrough.md".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
+        for name in {
+            let __t = ((
+                "implementation_plan.md".to_string(),
+                "walkthrough.md".to_string(),
+            ));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             let mut path = std::path::PathBuf::from(run_dir).join(&name);
             let mut text: String = String::new();
             {
@@ -597,10 +874,12 @@ pub fn _extract_result(stdout: String) -> (String, String) {
                 let mut __try_ret_6: Option<(String, String)> = None;
                 let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_4: u8 = 0;
-                let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(String, String)> {
-                    text = std::fs::read_to_string(&path).unwrap().trim().to_string();
-                    None
-                }));
+                let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<(String, String)> {
+                        text = std::fs::read_to_string(&path).unwrap().trim().to_string();
+                        None
+                    },
+                ));
                 match __try_res_5 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -612,13 +891,22 @@ pub fn _extract_result(stdout: String) -> (String, String) {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "OSError") {
-                                let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(String, String)> {
-                                    { __try_jump_4 = 2; return None; }
-                                    None
-                                }));
+                                let __h_res_8 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<(String, String)> {
+                                        {
+                                            __try_jump_4 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
                                 match __h_res_8 {
-                                    Ok(__hr) => { __try_ret_6 = __hr; }
-                                    Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_6 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_7 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_7 = Some(__payload);
@@ -634,7 +922,11 @@ pub fn _extract_result(stdout: String) -> (String, String) {
                 if let Some(__v) = __try_ret_6 {
                     return __v;
                 }
-                if __try_jump_4 == 1 { break; } else if __try_jump_4 == 2 { continue; }
+                if __try_jump_4 == 1 {
+                    break;
+                } else if __try_jump_4 == 2 {
+                    continue;
+                }
             }
             if !(!(text).is_empty()) {
                 continue;
@@ -654,18 +946,40 @@ pub fn _extract_result(stdout: String) -> (String, String) {
 }
 
 pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String {
-    let mut command = vec![std::env::current_exe().map(|__p| __p.to_string_lossy().into_owned()).unwrap_or_default(), __data_HARNESS_ENTRY().to_string_lossy().into_owned(), "run".to_string(), task, "--dir".to_string(), __data_REPO_ROOT().to_string_lossy().into_owned(), "--mode".to_string(), "plan".to_string(), "--profile".to_string(), profile, "--no-branch".to_string()];
+    let mut command = vec![
+        std::env::current_exe()
+            .map(|__p| __p.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+        __data_HARNESS_ENTRY().to_string_lossy().into_owned(),
+        "run".to_string(),
+        task,
+        "--dir".to_string(),
+        __data_REPO_ROOT().to_string_lossy().into_owned(),
+        "--mode".to_string(),
+        "plan".to_string(),
+        "--profile".to_string(),
+        profile,
+        "--no-branch".to_string(),
+    ];
     let mut process = (todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (stderr_bytes, stdout_bytes) escape into enclosing scope (core/general/ai/coder_service.py:108:4)
     let mut stdout = stdout_bytes.decode("utf-8");
     let (mut status, mut final_text) = _extract_result(stdout);
     if process.returncode != 0 || status.as_str() != "completed" {
-        let mut detail = stderr_bytes.decode("utf-8").strip() || !(final_text).is_empty() || !(format!("exit code {}", process.returncode)).is_empty();
+        let mut detail = stderr_bytes.decode("utf-8").strip()
+            || !(final_text).is_empty()
+            || !(format!("exit code {}", process.returncode)).is_empty();
         __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", { let __v = (status).clone(); if !(__v).is_empty() { __v } else { "-".to_string() } }, process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
-        __xlate_raise("RuntimeError", format!("{}", "AGO CODE harness did not complete"));
+        __xlate_raise(
+            "RuntimeError",
+            format!("{}", "AGO CODE harness did not complete"),
+        );
     }
     if !(!(final_text).is_empty()) {
-        __xlate_raise("RuntimeError", format!("{}", "AGO CODE harness returned an empty reply"));
+        __xlate_raise(
+            "RuntimeError",
+            format!("{}", "AGO CODE harness returned an empty reply"),
+        );
     }
     final_text
 }

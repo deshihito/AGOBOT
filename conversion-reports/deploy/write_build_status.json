@@ -1,7 +1,4 @@
 {
- "rel_path": "deploy/write_build_status.py",
- "dotted": "deploy.write_build_status",
- "coverage": {
   "source": "deploy/write_build_status.py",
   "from": "python",
   "to": "rust",
@@ -9,146 +6,145 @@
   "full": 293,
   "partial": 26,
   "unsupported": [
-   {
-    "src": "deploy/write_build_status.py:109:23",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `json.load` has no rule"
-   },
-   {
-    "src": "deploy/write_build_status.py:129:28",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `os.getpid` has no rule"
-   },
-   {
-    "src": "deploy/write_build_status.py:131:8",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "deploy/write_build_status.py:131:8",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `json.dump` has no rule"
-   }
+    {
+      "src": "deploy/write_build_status.py:109:23",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `json.load` has no rule"
+    },
+    {
+      "src": "deploy/write_build_status.py:129:28",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `os.getpid` has no rule"
+    },
+    {
+      "src": "deploy/write_build_status.py:131:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "deploy/write_build_status.py:131:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `json.dump` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "deploy/write_build_status.py:19:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `argparse` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "deploy/write_build_status.py:20:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "deploy/write_build_status.py:21:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "deploy/write_build_status.py:22:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "deploy/write_build_status.py:23:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "deploy/write_build_status.py:24:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "deploy/write_build_status.py:25:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "deploy/write_build_status.py:27:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `PR_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "deploy/write_build_status.py:27:8",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-   },
-   {
-    "src": "deploy/write_build_status.py:28:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `MERGE_SUBJECT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "deploy/write_build_status.py:28:19",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-   },
-   {
-    "src": "deploy/write_build_status.py:59:21",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "deploy/write_build_status.py:60:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "deploy/write_build_status.py:66:21",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "deploy/write_build_status.py:90:11",
-    "node": "Call",
-    "rule": "py-stdlib-argparse",
-    "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
-   },
-   {
-    "src": "deploy/write_build_status.py:102:10",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "deploy/write_build_status.py:108:8",
-    "node": "With",
-    "rule": "py-with-open",
-    "reason": "with open(..., 'r') lowered to std::fs file handle"
-   },
-   {
-    "src": "deploy/write_build_status.py:130:4",
-    "node": "With",
-    "rule": "py-with-open",
-    "reason": "with open(..., 'w') lowered to std::fs file handle"
-   }
+    {
+      "src": "deploy/write_build_status.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "deploy/write_build_status.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "deploy/write_build_status.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "deploy/write_build_status.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "deploy/write_build_status.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "deploy/write_build_status.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "deploy/write_build_status.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "deploy/write_build_status.py:27:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `PR_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "deploy/write_build_status.py:27:8",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "deploy/write_build_status.py:28:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `MERGE_SUBJECT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "deploy/write_build_status.py:28:19",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "deploy/write_build_status.py:59:21",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "deploy/write_build_status.py:60:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "deploy/write_build_status.py:66:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "deploy/write_build_status.py:90:11",
+      "node": "Call",
+      "rule": "py-stdlib-argparse",
+      "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+    },
+    {
+      "src": "deploy/write_build_status.py:102:10",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "deploy/write_build_status.py:108:8",
+      "node": "With",
+      "rule": "py-with-open",
+      "reason": "with open(..., 'r') lowered to std::fs file handle"
+    },
+    {
+      "src": "deploy/write_build_status.py:130:4",
+      "node": "With",
+      "rule": "py-with-open",
+      "reason": "with open(..., 'w') lowered to std::fs file handle"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

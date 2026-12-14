@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/news/feeds.py",
- "dotted": "core.general.news.feeds",
- "coverage": {
   "source": "core/general/news/feeds.py",
   "from": "python",
   "to": "rust",
@@ -9,332 +6,331 @@
   "full": 452,
   "partial": 19,
   "unsupported": [
-   {
-    "src": "core/general/news/feeds.py:17:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `xml.etree.ElementTree` has no Rust mapping"
-   },
-   {
-    "src": "core/general/news/feeds.py:20:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `email.utils` has no Rust mapping"
-   },
-   {
-    "src": "core/general/news/feeds.py:21:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `urllib.parse` has no Rust mapping"
-   },
-   {
-    "src": "core/general/news/feeds.py:86:24",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `urlencode` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/news/feeds.py:91:15",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strptime` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:91:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/news/feeds.py:91:15",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `replace` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:135:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/news/feeds.py:180:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:183:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strip` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:187:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/news/feeds.py:194:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/news/feeds.py:194:17",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `replace` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:204:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/news/feeds.py:209:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/news/feeds.py:209:17",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `replace` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:219:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (root) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/news/feeds.py:224:7",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `endswith` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:225:21",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `findall` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:228:29",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `findall` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:229:22",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:230:42",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:231:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:231:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strip` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:234:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:236:28",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:236:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strip` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:240:29",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/news/feeds.py:246:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:249:17",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `findall` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:253:19",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:254:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:255:23",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strip` has no rule"
-   },
-   {
-    "src": "core/general/news/feeds.py:258:25",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/news/feeds.py:273:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   }
+    {
+      "src": "core/general/news/feeds.py:17:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `xml.etree.ElementTree` has no Rust mapping"
+    },
+    {
+      "src": "core/general/news/feeds.py:20:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `email.utils` has no Rust mapping"
+    },
+    {
+      "src": "core/general/news/feeds.py:21:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `urllib.parse` has no Rust mapping"
+    },
+    {
+      "src": "core/general/news/feeds.py:86:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `urlencode` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/news/feeds.py:91:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strptime` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:91:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/news/feeds.py:91:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `replace` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:135:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/news/feeds.py:180:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:183:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:187:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/news/feeds.py:194:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/news/feeds.py:194:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `replace` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:204:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/news/feeds.py:209:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/news/feeds.py:209:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `replace` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:219:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (root) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/news/feeds.py:224:7",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `endswith` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:225:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `findall` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:228:29",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `findall` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:229:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:230:42",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:231:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:231:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:234:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:236:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:236:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:240:29",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/news/feeds.py:246:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:249:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `findall` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:253:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:254:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:255:23",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/general/news/feeds.py:258:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/news/feeds.py:273:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/news/feeds.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/news/feeds.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/news/feeds.py:18:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/news/feeds.py:19:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/news/feeds.py:23:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/news/feeds.py:25:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/news/feeds.py:35:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `TOPICS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/news/feeds.py:35:37",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/general/news/feeds.py:106:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "core/general/news/feeds.py:113:27",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/news/feeds.py:114:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/news/feeds.py:160:11",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/news/feeds.py:161:12",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/general/news/feeds.py:225:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/news/feeds.py:228:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/news/feeds.py:249:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/news/feeds.py:265:12",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/general/news/feeds.py:266:14",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   }
+    {
+      "src": "core/general/news/feeds.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/news/feeds.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/news/feeds.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/news/feeds.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/news/feeds.py:23:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/news/feeds.py:25:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/news/feeds.py:35:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TOPICS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/news/feeds.py:35:37",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/general/news/feeds.py:106:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/general/news/feeds.py:113:27",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/news/feeds.py:114:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/news/feeds.py:160:11",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/news/feeds.py:161:12",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/news/feeds.py:225:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/news/feeds.py:228:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/news/feeds.py:249:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/news/feeds.py:265:12",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/news/feeds.py:266:14",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

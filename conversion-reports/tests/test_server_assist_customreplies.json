@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_server_assist_customreplies.py",
- "dotted": "tests.test_server_assist_customreplies",
- "coverage": {
   "source": "tests/test_server_assist_customreplies.py",
   "from": "python",
   "to": "rust",
@@ -9,471 +6,470 @@
   "full": 681,
   "partial": 70,
   "unsupported": [
-   {
-    "src": "tests/test_server_assist_customreplies.py:71:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:73:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:74:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_called_once_with` has no rule"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:99:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:137:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:138:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:160:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:161:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:171:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:192:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:193:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:230:14",
-    "node": "MethodCall",
-    "rule": "py-discord-ui",
-    "reason": "discord UI method callback has no rule"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:243:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:253:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   }
+    {
+      "src": "tests/test_server_assist_customreplies.py:71:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:73:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:74:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_called_once_with` has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:99:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:137:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:138:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:160:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:161:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:171:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:192:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:193:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:230:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:243:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:253:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_server_assist_customreplies.py:4:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:5:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:7:0",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:15:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:24:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:32:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:33:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:40:19",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:51:15",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:82:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:117:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:134:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:134:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:139:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:140:17",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:141:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:143:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:157:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:157:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:162:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:163:17",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:164:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:166:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:175:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:175:66",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:176:29",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:177:17",
-    "node": "SetComp",
-    "rule": "py-setcomp",
-    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:185:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:185:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:194:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:195:17",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:196:34",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:198:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:203:19",
-    "node": "SetComp",
-    "rule": "py-setcomp",
-    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:211:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:211:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:221:17",
-    "node": "Call",
-    "rule": "py-builtin-next",
-    "reason": "next() modelled on a cloned iterator snapshot"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:222:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:223:17",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:224:34",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:226:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:231:19",
-    "node": "SetComp",
-    "rule": "py-setcomp",
-    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:239:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:239:40",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:244:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:245:17",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:246:34",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:248:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:12:15",
-    "node": "Attribute",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path modelled as empty under static import resolution"
-   },
-   {
-    "src": "tests/test_server_assist_customreplies.py:13:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path.insert has no effect under static import resolution"
-   }
+    {
+      "src": "tests/test_server_assist_customreplies.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:7:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:15:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:24:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:32:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:33:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:40:19",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:51:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:82:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:117:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:134:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:134:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:139:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:140:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:141:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:143:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:157:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:157:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:162:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:163:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:164:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:166:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:175:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:175:66",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:176:29",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:177:17",
+      "node": "SetComp",
+      "rule": "py-setcomp",
+      "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:185:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:185:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:194:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:195:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:196:34",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:198:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:203:19",
+      "node": "SetComp",
+      "rule": "py-setcomp",
+      "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:211:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:211:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:221:17",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:222:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:223:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:224:34",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:226:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:231:19",
+      "node": "SetComp",
+      "rule": "py-setcomp",
+      "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:239:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:239:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:244:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:245:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:246:34",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:248:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:12:15",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_server_assist_customreplies.py:13:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

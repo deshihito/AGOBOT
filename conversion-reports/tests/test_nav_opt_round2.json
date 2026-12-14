@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_nav_opt_round2.py",
- "dotted": "tests.test_nav_opt_round2",
- "coverage": {
   "source": "tests/test_nav_opt_round2.py",
   "from": "python",
   "to": "rust",
@@ -9,45 +6,44 @@
   "full": 82,
   "partial": 3,
   "unsupported": [
-   {
-    "src": "tests/test_nav_opt_round2.py:38:8",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
-   },
-   {
-    "src": "tests/test_nav_opt_round2.py:42:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_nav_opt_round2.py:38:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
+    },
+    {
+      "src": "tests/test_nav_opt_round2.py:42:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_nav_opt_round2.py:3:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_nav_opt_round2.py:18:16",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_nav_opt_round2.py:41:22",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   }
+    {
+      "src": "tests/test_nav_opt_round2.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_nav_opt_round2.py:18:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_nav_opt_round2.py:41:22",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

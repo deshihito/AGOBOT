@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/ai/ai_deepai_code.py",
- "dotted": "core.general.ai.ai_deepai_code",
- "coverage": {
   "source": "core/general/ai/ai_deepai_code.py",
   "from": "python",
   "to": "rust",
@@ -9,236 +6,235 @@
   "full": 734,
   "partial": 37,
   "unsupported": [
-   {
-    "src": "core/general/ai/ai_deepai_code.py:151:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:272:44",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `lower` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:281:8",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:354:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:358:22",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:391:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:403:11",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:433:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:445:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (content) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:449:7",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:452:15",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:452:42",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:451:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   }
+    {
+      "src": "core/general/ai/ai_deepai_code.py:151:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:272:44",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `lower` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:281:8",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:354:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:358:22",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:391:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:403:11",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:433:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:445:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (content) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:449:7",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:452:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:452:42",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:451:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/ai/ai_deepai_code.py:19:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:20:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:21:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:22:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:23:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:26:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:28:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:55:0",
-    "node": "AnnAssign",
-    "rule": "py-global",
-    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:56:0",
-    "node": "AnnAssign",
-    "rule": "py-global",
-    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:93:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:95:20",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:135:64",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:201:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:252:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:269:17",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "tuple/list distinction is lost in the Value model"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:268:38",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:286:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:299:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:301:11",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:309:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_deepai_code.py:341:12",
-    "node": "Call",
-    "rule": "py-builtin-next",
-    "reason": "next() modelled on a cloned iterator snapshot"
-   }
+    {
+      "src": "core/general/ai/ai_deepai_code.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:26:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:28:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:55:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:56:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:93:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:95:20",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:135:64",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:201:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:252:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:269:17",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "tuple/list distinction is lost in the Value model"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:268:38",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:286:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:299:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:301:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:309:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_deepai_code.py:341:12",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

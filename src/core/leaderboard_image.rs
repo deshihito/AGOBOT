@@ -31,18 +31,29 @@ fn __truediv(a: f64, b: f64) -> f64 {
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
     }
     let r = a % b;
-    if r != 0 && ((r < 0) != (b < 0)) { r + b } else { r }
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -68,7 +79,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -77,17 +91,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -97,7 +123,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -107,8 +136,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -123,10 +153,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -137,22 +175,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 #[derive(Clone, Debug)]
@@ -174,7 +287,11 @@ struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
 impl std::fmt::Debug for __XlateImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let im = self.0.borrow();
-        write!(f, "<PIL.Image.Image mode={} size={}x{} px={:?}>", im.mode, im.w, im.h, im.px)
+        write!(
+            f,
+            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
+            im.mode, im.w, im.h, im.px
+        )
     }
 }
 #[derive(Clone, Debug)]
@@ -198,7 +315,11 @@ fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
     if let Some(hex) = lower.strip_prefix('#') {
         if hex.len() == 6 {
             if let Ok(v) = u32::from_str_radix(hex, 16) {
-                return Some((((v >> 16) & 255) as u8, ((v >> 8) & 255) as u8, (v & 255) as u8));
+                return Some((
+                    ((v >> 16) & 255) as u8,
+                    ((v >> 8) & 255) as u8,
+                    (v & 255) as u8,
+                ));
             }
         }
         if hex.len() == 3 {
@@ -242,7 +363,9 @@ impl __XlatePilColor {
             __XlatePilColor::Name(name) => {
                 let (r, g, b) = match __pil_named_color(name) {
                     Some(c) => c,
-                    None => __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name)),
+                    None => {
+                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
+                    }
                 };
                 match mode {
                     "L" => vec![__pil_l_of(r, g, b)],
@@ -256,7 +379,13 @@ impl __XlatePilColor {
                 // value, clamped per channel by masking.
                 let bytes = (*v as u32).to_le_bytes();
                 match mode {
-                    "L" => vec![if *v > 255 { 255 } else if *v < 0 { 0 } else { *v as u8 }],
+                    "L" => vec![if *v > 255 {
+                        255
+                    } else if *v < 0 {
+                        0
+                    } else {
+                        *v as u8
+                    }],
                     _ => bytes[..ch].to_vec(),
                 }
             }
@@ -267,7 +396,10 @@ impl __XlatePilColor {
                     _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
                 };
                 if !ok {
-                    __xlate_raise("TypeError", "color must be int or tuple of matching length".to_string());
+                    __xlate_raise(
+                        "TypeError",
+                        "color must be int or tuple of matching length".to_string(),
+                    );
                 }
                 let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
                 if mode == "RGBA" && out.len() == 3 {
@@ -293,22 +425,26 @@ impl __XlateImage {
         for _ in 0..(w * h) {
             px.extend_from_slice(&px0);
         }
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn mode(&self) -> String {
         self.0.borrow().mode.clone()
@@ -390,7 +526,10 @@ impl __XlateImage {
                 }
                 "RGB" => out.extend_from_slice(&[r, g, b]),
                 "RGBA" => out.extend_from_slice(&[r, g, b, a]),
-                _ => __xlate_raise("ValueError", format!("conversion from {} to {} not supported", im.mode, mode)),
+                _ => __xlate_raise(
+                    "ValueError",
+                    format!("conversion from {} to {} not supported", im.mode, mode),
+                ),
             }
         }
         __XlateImage::from_inner(mode, im.w, im.h, out)
@@ -418,7 +557,11 @@ impl __XlateImage {
         // source must already match, except L/RGB/RGBA promotion
         // through convert is pixel-identical for the proven modes).
         let dst_mode = self.mode();
-        let src_c = if src.mode() == dst_mode { src.copy() } else { src.convert(&dst_mode) };
+        let src_c = if src.mode() == dst_mode {
+            src.copy()
+        } else {
+            src.convert(&dst_mode)
+        };
         let (sw, sh) = src_c.size();
         if let Some(m) = mask {
             if m.size() != (sw, sh) {
@@ -447,7 +590,11 @@ impl __XlateImage {
                     Some((mw, _mh, mpx, mch)) => {
                         // Mask value: L band, or alpha band of LA/RGBA.
                         let mi = ((sy * mw + sx) as usize) * mch;
-                        let mv = if *mch == 1 { mpx[mi] } else { mpx[mi + mch - 1] } as u32;
+                        let mv = if *mch == 1 {
+                            mpx[mi]
+                        } else {
+                            mpx[mi + mch - 1]
+                        } as u32;
                         for c in 0..ch {
                             let s = src_px[si + c] as u32;
                             let d = im.px[di + c] as u32;
@@ -556,7 +703,11 @@ impl __XlateImage {
             for &byte in data {
                 crc ^= byte as u32;
                 for _ in 0..8 {
-                    crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb88320 } else { crc >> 1 };
+                    crc = if crc & 1 != 0 {
+                        (crc >> 1) ^ 0xedb88320
+                    } else {
+                        crc >> 1
+                    };
                 }
             }
             !crc
@@ -604,7 +755,10 @@ fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
         __xlate_raise("ValueError", "band count does not match mode".to_string());
     }
     let (w, h) = bands[0].size();
-    let band_px: Vec<Vec<u8>> = bands.iter().map(|b| b.convert("L").0.borrow().px.clone()).collect();
+    let band_px: Vec<Vec<u8>> = bands
+        .iter()
+        .map(|b| b.convert("L").0.borrow().px.clone())
+        .collect();
     let mut px = vec![0u8; (w * h) as usize * ch];
     for n in 0..(w * h) as usize {
         for c in 0..ch {
@@ -618,7 +772,12 @@ fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
     if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
         __xlate_raise("ValueError", "images do not match".to_string());
     }
-    let px: Vec<u8> = ai.px.iter().zip(bi.px.iter()).map(|(&x, &y)| x.abs_diff(y)).collect();
+    let px: Vec<u8> = ai
+        .px
+        .iter()
+        .zip(bi.px.iter())
+        .map(|(&x, &y)| x.abs_diff(y))
+        .collect();
     __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
 }
 fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
@@ -665,12 +824,27 @@ impl __XlateImageDraw {
         let i = ((y * im.w + x) as usize) * ch;
         im.px[i..i + ch].copy_from_slice(color);
     }
-    fn rectangle(&self, x0: i64, y0: i64, x1: i64, y1: i64, fill: Option<__XlatePilColor>, outline: Option<__XlatePilColor>, width: i64) {
+    fn rectangle(
+        &self,
+        x0: i64,
+        y0: i64,
+        x1: i64,
+        y1: i64,
+        fill: Option<__XlatePilColor>,
+        outline: Option<__XlatePilColor>,
+        width: i64,
+    ) {
         if x1 < x0 {
-            __xlate_raise("ValueError", "x1 must be greater than or equal to x0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "x1 must be greater than or equal to x0".to_string(),
+            );
         }
         if y1 < y0 {
-            __xlate_raise("ValueError", "y1 must be greater than or equal to y0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "y1 must be greater than or equal to y0".to_string(),
+            );
         }
         let mode = self.img.mode();
         if let Some(f) = &fill {
@@ -752,43 +926,120 @@ fn __xlate_unicode_normalize(__form: &str, __s: &str) -> String {
 fn __xlate_html_unescape(__s: &str) -> String {
     fn named(__name: &str) -> Option<&'static str> {
         Some(match __name {
-            "amp" => "&", "lt" => "<", "gt" => ">", "quot" => "\"", "apos" => "'",
-            "nbsp" => "\u{a0}", "copy" => "\u{a9}", "reg" => "\u{ae}", "trade" => "\u{2122}",
-            "hellip" => "\u{2026}", "mdash" => "\u{2014}", "ndash" => "\u{2013}",
-            "lsquo" => "\u{2018}", "rsquo" => "\u{2019}", "ldquo" => "\u{201c}",
-            "rdquo" => "\u{201d}", "laquo" => "\u{ab}", "raquo" => "\u{bb}",
-            "times" => "\u{d7}", "divide" => "\u{f7}", "plusmn" => "\u{b1}",
-            "deg" => "\u{b0}", "micro" => "\u{b5}", "para" => "\u{b6}",
-            "middot" => "\u{b7}", "bull" => "\u{2022}", "dagger" => "\u{2020}",
-            "Dagger" => "\u{2021}", "permil" => "\u{2030}", "prime" => "\u{2032}",
-            "Prime" => "\u{2033}", "euro" => "\u{20ac}", "pound" => "\u{a3}",
-            "yen" => "\u{a5}", "cent" => "\u{a2}", "curren" => "\u{a4}",
-            "sect" => "\u{a7}", "uml" => "\u{a8}", "ordf" => "\u{aa}",
-            "ordm" => "\u{ba}", "iexcl" => "\u{a1}", "iquest" => "\u{bf}",
-            "szlig" => "\u{df}", "agrave" => "\u{e0}", "aacute" => "\u{e1}",
-            "acirc" => "\u{e2}", "atilde" => "\u{e3}", "auml" => "\u{e4}",
-            "aring" => "\u{e5}", "aelig" => "\u{e6}", "ccedil" => "\u{e7}",
-            "egrave" => "\u{e8}", "eacute" => "\u{e9}", "ecirc" => "\u{ea}",
-            "euml" => "\u{eb}", "igrave" => "\u{ec}", "iacute" => "\u{ed}",
-            "icirc" => "\u{ee}", "iuml" => "\u{ef}", "ntilde" => "\u{f1}",
-            "ograve" => "\u{f2}", "oacute" => "\u{f3}", "ocirc" => "\u{f4}",
-            "otilde" => "\u{f5}", "ouml" => "\u{f6}", "oslash" => "\u{f8}",
-            "ugrave" => "\u{f9}", "uacute" => "\u{fa}", "ucirc" => "\u{fb}",
-            "uuml" => "\u{fc}", "yacute" => "\u{fd}", "yuml" => "\u{ff}",
-            "alpha" => "\u{3b1}", "beta" => "\u{3b2}", "gamma" => "\u{3b3}",
-            "delta" => "\u{3b4}", "epsilon" => "\u{3b5}", "lambda" => "\u{3bb}",
-            "mu" => "\u{3bc}", "pi" => "\u{3c0}", "sigma" => "\u{3c3}",
-            "omega" => "\u{3c9}", "infin" => "\u{221e}", "ne" => "\u{2260}",
-            "le" => "\u{2264}", "ge" => "\u{2265}", "minus" => "\u{2212}",
-            "lowast" => "\u{2217}", "radic" => "\u{221a}", "prop" => "\u{221d}",
-            "part" => "\u{2202}", "int" => "\u{222b}", "asymp" => "\u{2248}",
-            "equiv" => "\u{2261}", "isin" => "\u{2208}", "notin" => "\u{2209}",
-            "prod" => "\u{220f}", "sum" => "\u{2211}", "larr" => "\u{2190}",
-            "uarr" => "\u{2191}", "rarr" => "\u{2192}", "darr" => "\u{2193}",
-            "harr" => "\u{2194}", "spades" => "\u{2660}", "clubs" => "\u{2663}",
-            "hearts" => "\u{2665}", "diams" => "\u{2666}", "check" => "\u{2713}",
-            "cross" => "\u{2717}", "star" => "\u{2605}", "phone" => "\u{260e}",
-            "female" => "\u{2640}", "male" => "\u{2642}", "music" => "\u{266b}",
+            "amp" => "&",
+            "lt" => "<",
+            "gt" => ">",
+            "quot" => "\"",
+            "apos" => "'",
+            "nbsp" => "\u{a0}",
+            "copy" => "\u{a9}",
+            "reg" => "\u{ae}",
+            "trade" => "\u{2122}",
+            "hellip" => "\u{2026}",
+            "mdash" => "\u{2014}",
+            "ndash" => "\u{2013}",
+            "lsquo" => "\u{2018}",
+            "rsquo" => "\u{2019}",
+            "ldquo" => "\u{201c}",
+            "rdquo" => "\u{201d}",
+            "laquo" => "\u{ab}",
+            "raquo" => "\u{bb}",
+            "times" => "\u{d7}",
+            "divide" => "\u{f7}",
+            "plusmn" => "\u{b1}",
+            "deg" => "\u{b0}",
+            "micro" => "\u{b5}",
+            "para" => "\u{b6}",
+            "middot" => "\u{b7}",
+            "bull" => "\u{2022}",
+            "dagger" => "\u{2020}",
+            "Dagger" => "\u{2021}",
+            "permil" => "\u{2030}",
+            "prime" => "\u{2032}",
+            "Prime" => "\u{2033}",
+            "euro" => "\u{20ac}",
+            "pound" => "\u{a3}",
+            "yen" => "\u{a5}",
+            "cent" => "\u{a2}",
+            "curren" => "\u{a4}",
+            "sect" => "\u{a7}",
+            "uml" => "\u{a8}",
+            "ordf" => "\u{aa}",
+            "ordm" => "\u{ba}",
+            "iexcl" => "\u{a1}",
+            "iquest" => "\u{bf}",
+            "szlig" => "\u{df}",
+            "agrave" => "\u{e0}",
+            "aacute" => "\u{e1}",
+            "acirc" => "\u{e2}",
+            "atilde" => "\u{e3}",
+            "auml" => "\u{e4}",
+            "aring" => "\u{e5}",
+            "aelig" => "\u{e6}",
+            "ccedil" => "\u{e7}",
+            "egrave" => "\u{e8}",
+            "eacute" => "\u{e9}",
+            "ecirc" => "\u{ea}",
+            "euml" => "\u{eb}",
+            "igrave" => "\u{ec}",
+            "iacute" => "\u{ed}",
+            "icirc" => "\u{ee}",
+            "iuml" => "\u{ef}",
+            "ntilde" => "\u{f1}",
+            "ograve" => "\u{f2}",
+            "oacute" => "\u{f3}",
+            "ocirc" => "\u{f4}",
+            "otilde" => "\u{f5}",
+            "ouml" => "\u{f6}",
+            "oslash" => "\u{f8}",
+            "ugrave" => "\u{f9}",
+            "uacute" => "\u{fa}",
+            "ucirc" => "\u{fb}",
+            "uuml" => "\u{fc}",
+            "yacute" => "\u{fd}",
+            "yuml" => "\u{ff}",
+            "alpha" => "\u{3b1}",
+            "beta" => "\u{3b2}",
+            "gamma" => "\u{3b3}",
+            "delta" => "\u{3b4}",
+            "epsilon" => "\u{3b5}",
+            "lambda" => "\u{3bb}",
+            "mu" => "\u{3bc}",
+            "pi" => "\u{3c0}",
+            "sigma" => "\u{3c3}",
+            "omega" => "\u{3c9}",
+            "infin" => "\u{221e}",
+            "ne" => "\u{2260}",
+            "le" => "\u{2264}",
+            "ge" => "\u{2265}",
+            "minus" => "\u{2212}",
+            "lowast" => "\u{2217}",
+            "radic" => "\u{221a}",
+            "prop" => "\u{221d}",
+            "part" => "\u{2202}",
+            "int" => "\u{222b}",
+            "asymp" => "\u{2248}",
+            "equiv" => "\u{2261}",
+            "isin" => "\u{2208}",
+            "notin" => "\u{2209}",
+            "prod" => "\u{220f}",
+            "sum" => "\u{2211}",
+            "larr" => "\u{2190}",
+            "uarr" => "\u{2191}",
+            "rarr" => "\u{2192}",
+            "darr" => "\u{2193}",
+            "harr" => "\u{2194}",
+            "spades" => "\u{2660}",
+            "clubs" => "\u{2663}",
+            "hearts" => "\u{2665}",
+            "diams" => "\u{2666}",
+            "check" => "\u{2713}",
+            "cross" => "\u{2717}",
+            "star" => "\u{2605}",
+            "phone" => "\u{260e}",
+            "female" => "\u{2640}",
+            "male" => "\u{2642}",
+            "music" => "\u{266b}",
             _ => return None,
         })
     }
@@ -869,7 +1120,10 @@ fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
 }
 fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
     if __b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let __q = __floordiv(__a, __b);
     (__q, __a - __q * __b)
@@ -880,12 +1134,19 @@ fn __xlate_ord(__s: &str) -> i64 {
         (Some(__c), None) => __c as i64,
         _ => __xlate_raise(
             "TypeError",
-            format!("ord() expected a character, but string of length {} found", __s.chars().count()),
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
         ),
     }
 }
 fn __xlate_chr(__n: i64) -> String {
-    match if (0..0x110000).contains(&__n) { char::from_u32(__n as u32) } else { None } {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
     }
@@ -929,11 +1190,19 @@ pub const MUTE: (i64, i64, i64) = (107, 114, 130);
 
 pub const TRACK: (i64, i64, i64) = (231, 234, 241);
 
-pub const MEDAL_FILLS: &[(i64, (i64, i64, i64))] = &[(1, (245, 197, 66)), (2, (203, 213, 225)), (3, (232, 168, 110))];
+pub const MEDAL_FILLS: &[(i64, (i64, i64, i64))] = &[
+    (1, (245, 197, 66)),
+    (2, (203, 213, 225)),
+    (3, (232, 168, 110)),
+];
 
 pub const MEDAL_INK: (i64, i64, i64) = (74, 56, 10);
 
-pub const RANK_INKS: &[(i64, (i64, i64, i64))] = &[(1, (184, 134, 11)), (2, (119, 130, 148)), (3, (176, 106, 54))];
+pub const RANK_INKS: &[(i64, (i64, i64, i64))] = &[
+    (1, (184, 134, 11)),
+    (2, (119, 130, 148)),
+    (3, (176, 106, 54)),
+];
 
 pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
@@ -948,22 +1217,54 @@ pub struct BoardRow {
 impl std::fmt::Display for BoardRow {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "BoardRow(")?;
-        write!(__f, "name='{}'", self.name.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
-        write!(__f, "value='{}'", self.value.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "value='{}'",
+            self.value.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "user_id={:?}", self.user_id)?;
         write!(__f, ", ")?;
-        write!(__f, "sub='{}'", self.sub.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "sub='{}'",
+            self.sub.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "bar={:?}", self.bar)?;
         write!(__f, ")")
     }
 }
 impl BoardRow {
-    pub fn __xlate_placeholder() -> Self { Self { name: String::new(), value: String::new(), user_id: None, sub: String::new(), bar: None } }
-    pub fn new(name: String, value: String, user_id: Option<i64>, sub: String, bar: Option<f64>) -> Self {
-        Self { name, value, user_id, sub, bar }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            value: String::new(),
+            user_id: None,
+            sub: String::new(),
+            bar: None,
+        }
+    }
+    pub fn new(
+        name: String,
+        value: String,
+        user_id: Option<i64>,
+        sub: String,
+        bar: Option<f64>,
+    ) -> Self {
+        Self {
+            name,
+            value,
+            user_id,
+            sub,
+            bar,
+        }
     }
 }
 
@@ -971,7 +1272,15 @@ impl BoardRow {
 
 pub fn __data__BOARD_FONT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::game::hub::board_image::__data_FONT_PATH().parent().unwrap_or(std::path::Path::new("")).to_path_buf().join("assets").join("fonts").join("MPLUSRounded1c-Regular.ttf"))
+    DATA.get_or_init(|| {
+        crate::core::game::hub::board_image::__data_FONT_PATH()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("assets")
+            .join("fonts")
+            .join("MPLUSRounded1c-Regular.ttf")
+    })
 }
 
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/leaderboard_image.py:72:0)
@@ -980,7 +1289,9 @@ pub fn __data__BOARD_FONT_PATH() -> &'static PathBuf {
 
 pub fn _has_ink(text: String) -> bool {
     let mut font = _font(32);
-    let mut probe = __XlateImageDraw { img: (__XlateImage::new("L", (8), (8), __XlatePilColor::Int(0))).clone() };
+    let mut probe = __XlateImageDraw {
+        img: (__XlateImage::new("L", (8), (8), __XlatePilColor::Int(0))).clone(),
+    };
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut canvas = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -988,46 +1299,178 @@ pub fn _has_ink(text: String) -> bool {
 }
 
 pub fn board_safe_name(name: Option<String>, fallback: String) -> String {
-    let mut folded = __xlate_unicode_normalize(&"NFKC", &format!("{}", { let __v = (name).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } })).trim().to_string();
-    if __truthy(&({ let __v = (folded).clone(); if !(__v).is_empty() { serde_json::to_value(&(_has_ink(folded))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    let mut folded = __xlate_unicode_normalize(
+        &"NFKC",
+        &format!("{}", {
+            let __v = (name).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                "".to_string()
+            }
+        }),
+    )
+    .trim()
+    .to_string();
+    if __truthy(
+        &({
+            let __v = (folded).clone();
+            if !(__v).is_empty() {
+                serde_json::to_value(&(_has_ink(folded))).unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         return folded;
     }
-    format!("{}", { let __v = (fallback).clone(); if !(__v).is_empty() { __v } else { "".to_string() } })
+    format!("{}", {
+        let __v = (fallback).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "".to_string()
+        }
+    })
 }
 
 // UNIMPLEMENTED: function `fit_text` has unannotated parameter(s): font (core/leaderboard_image.py:111:0)
 
-pub const _PLACEHOLDER_COLORS: ((i64, i64, i64), (i64, i64, i64), (i64, i64, i64), (i64, i64, i64), (i64, i64, i64), (i64, i64, i64), (i64, i64, i64), (i64, i64, i64)) = ((88, 101, 242), (235, 69, 158), (87, 178, 115), (250, 166, 26), (32, 167, 201), (155, 89, 182), (231, 76, 60), (52, 152, 219));
+pub const _PLACEHOLDER_COLORS: (
+    (i64, i64, i64),
+    (i64, i64, i64),
+    (i64, i64, i64),
+    (i64, i64, i64),
+    (i64, i64, i64),
+    (i64, i64, i64),
+    (i64, i64, i64),
+    (i64, i64, i64),
+) = (
+    (88, 101, 242),
+    (235, 69, 158),
+    (87, 178, 115),
+    (250, 166, 26),
+    (32, 167, 201),
+    (155, 89, 182),
+    (231, 76, 60),
+    (52, 152, 219),
+);
 
 pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __XlateImage {
-    let mut seed = if user_id.is_some() { ((user_id.unwrap()) as i64) } else { { let __v = (name).clone(); if !(__v).is_empty() { __v } else { "?".to_string() } }.chars().map(|__c| __c.to_string()).enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().map(|(i, c)| (i + 1) * __xlate_ord(&c)).sum::<i64>() };
-    let mut color = { let __tup = _PLACEHOLDER_COLORS; match (__pymod(seed, ((_PLACEHOLDER_COLORS).len() as i64)) as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), 3 => __tup.3.clone(), 4 => __tup.4.clone(), 5 => __tup.5.clone(), 6 => __tup.6.clone(), 7 => __tup.7.clone(), -8 => __tup.0.clone(), -7 => __tup.1.clone(), -6 => __tup.2.clone(), -5 => __tup.3.clone(), -4 => __tup.4.clone(), -3 => __tup.5.clone(), -2 => __tup.6.clone(), -1 => __tup.7.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } };
-    let mut img = __XlateImage::new("RGB", (size), (size), { let __pilcol_0 = color; __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2]) });
+    let mut seed = if user_id.is_some() {
+        ((user_id.unwrap()) as i64)
+    } else {
+        {
+            let __v = (name).clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                "?".to_string()
+            }
+        }
+        .chars()
+        .map(|__c| __c.to_string())
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .map(|(i, c)| (i + 1) * __xlate_ord(&c))
+        .sum::<i64>()
+    };
+    let mut color = {
+        let __tup = _PLACEHOLDER_COLORS;
+        match (__pymod(seed, ((_PLACEHOLDER_COLORS).len() as i64)) as i64) {
+            0 => __tup.0.clone(),
+            1 => __tup.1.clone(),
+            2 => __tup.2.clone(),
+            3 => __tup.3.clone(),
+            4 => __tup.4.clone(),
+            5 => __tup.5.clone(),
+            6 => __tup.6.clone(),
+            7 => __tup.7.clone(),
+            -8 => __tup.0.clone(),
+            -7 => __tup.1.clone(),
+            -6 => __tup.2.clone(),
+            -5 => __tup.3.clone(),
+            -4 => __tup.4.clone(),
+            -3 => __tup.5.clone(),
+            -2 => __tup.6.clone(),
+            -1 => __tup.7.clone(),
+            _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
+        }
+    };
+    let mut img = __XlateImage::new("RGB", (size), (size), {
+        let __pilcol_0 = color;
+        __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
+    });
     let mut draw = __XlateImageDraw { img: (img).clone() };
-    let mut initial = { let __v = (__xlate_slice_str(&{ let __v = (name).clone(); if !(__v).is_empty() { __v } else { "?".to_string() } }.trim().to_string(), None, Some(1 as i64), None)).clone(); if !(__v).is_empty() { __v } else { "?".to_string() } };
+    let mut initial = {
+        let __v = (__xlate_slice_str(
+            &{
+                let __v = (name).clone();
+                if !(__v).is_empty() {
+                    __v
+                } else {
+                    "?".to_string()
+                }
+            }
+            .trim()
+            .to_string(),
+            None,
+            Some(1 as i64),
+            None,
+        ))
+        .clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "?".to_string()
+        }
+    };
     let mut font = _font((((size as f64) * 0.52) as i64));
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     img
 }
 
-pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Vec<u8>>, size: i64) -> __XlateImage {
+pub fn circle_avatar(
+    user_id: Option<i64>,
+    name: String,
+    avatar_bytes: Option<Vec<u8>>,
+    size: i64,
+) -> __XlateImage {
     let mut img = ();
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_2: Option<__XlateImage> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<__XlateImage> {
-                let mut src = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
-                src.thumbnail((size * 2, size * 2), Image.LANCZOS);
-                let mut canvas = __XlateImage::new("RGBA", (size), (size), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
-                let mut scale = std::cmp::max(__truediv((size as f64), (src.width as f64)), __truediv((size as f64), (src.height as f64)));
-                let mut resized = src.resize((std::cmp::max(1, ((src.width * scale) as i64)), std::cmp::max(1, ((src.height * scale) as i64))), Image.LANCZOS);
-                todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
-                img = canvas;
-                None
-            }));
+            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<__XlateImage> {
+                    let mut src = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
+                    src.thumbnail((size * 2, size * 2), Image.LANCZOS);
+                    let mut canvas = __XlateImage::new(
+                        "RGBA",
+                        (size),
+                        (size),
+                        __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+                    );
+                    let mut scale = std::cmp::max(
+                        __truediv((size as f64), (src.width as f64)),
+                        __truediv((size as f64), (src.height as f64)),
+                    );
+                    let mut resized = src.resize(
+                        (
+                            std::cmp::max(1, ((src.width * scale) as i64)),
+                            std::cmp::max(1, ((src.height * scale) as i64)),
+                        ),
+                        Image.LANCZOS,
+                    );
+                    todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
+                    img = canvas;
+                    None
+                },
+            ));
             match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1039,13 +1482,19 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<__XlateImage> {
-                                img = ();
-                                None
-                            }));
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<__XlateImage> {
+                                    img = ();
+                                    None
+                                },
+                            ));
                             match __h_res_4 {
-                                Ok(__hr) => { __try_ret_2 = __hr; }
-                                Err(__hp) => { __try_pend_3 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_3 = Some(__payload);
@@ -1068,7 +1517,12 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
     }
     let mut mask = __XlateImage::new("L", (size), (size), __XlatePilColor::Int(0));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    let mut out = __XlateImage::new("RGBA", (size), (size), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
+    let mut out = __XlateImage::new(
+        "RGBA",
+        (size),
+        (size),
+        __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+    );
     todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
     out
 }
@@ -1082,7 +1536,10 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
 // UNIMPLEMENTED: function `_card_rect` has unannotated parameter(s): box, fill, border (core/leaderboard_image.py:190:0)
 
 pub fn _medal(draw: __XlateImageDraw, cx: i64, cy: i64, r: i64, rank: i64) {
-    let mut color = MEDAL_FILLS.iter().find(|(__k, _)| *__k == rank).map(|(_, __v)| *__v);
+    let mut color = MEDAL_FILLS
+        .iter()
+        .find(|(__k, _)| *__k == rank)
+        .map(|(_, __v)| *__v);
     if color.is_none() {
         return;
     }

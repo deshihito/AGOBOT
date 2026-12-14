@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_game_session_persistence.py",
- "dotted": "tests.test_game_session_persistence",
- "coverage": {
   "source": "tests/test_game_session_persistence.py",
   "from": "python",
   "to": "rust",
@@ -9,141 +6,140 @@
   "full": 132,
   "partial": 12,
   "unsupported": [
-   {
-    "src": "tests/test_game_session_persistence.py:18:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, fast_time, real_sleep"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:34:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from FakeChannel is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:81:4",
-    "node": "Function",
-    "rule": "py-stdlib-unittest",
-    "reason": "method `wait_until` has unannotated parameter `predicate`"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:114:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:172:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:200:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:228:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:258:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:287:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:326:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:359:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:412:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-   }
+    {
+      "src": "tests/test_game_session_persistence.py:18:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, fast_time, real_sleep"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:34:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from FakeChannel is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:81:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "method `wait_until` has unannotated parameter `predicate`"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:114:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:172:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:200:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:228:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:258:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:287:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:326:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:359:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:412:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_game_session_persistence.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:14:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:54:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `make_world` inferred from same-module call sites/defaults: channel_id: i64, guild_id: i64, user_ids: (i64, i64)"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:54:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `make_world` inferred as `(FakeBot, FakeGuild, FetchChannel, HashMap<i64, FakeMember>)`"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:57:14",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:64:19",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_game_session_persistence.py:109:8",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-   }
+    {
+      "src": "tests/test_game_session_persistence.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:54:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `make_world` inferred from same-module call sites/defaults: channel_id: i64, guild_id: i64, user_ids: (i64, i64)"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:54:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_world` inferred as `(FakeBot, FakeGuild, FetchChannel, HashMap<i64, FakeMember>)`"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:57:14",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:64:19",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_game_session_persistence.py:109:8",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

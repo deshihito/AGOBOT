@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/game2048/game2048.py",
- "dotted": "core.game.game2048.game2048",
- "coverage": {
   "source": "core/game/game2048/game2048.py",
   "from": "python",
   "to": "rust",
@@ -9,187 +6,186 @@
   "full": 309,
   "partial": 22,
   "unsupported": [
-   {
-    "src": "core/game/game2048/game2048.py:16:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_merge_line` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:55:19",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `max` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:55:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `max` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:55:19",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `max` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:74:21",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:80:16",
-    "node": "Assign",
-    "rule": "py-assign-target",
-    "reason": "assignment target is unsupported"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:107:33",
-    "node": "JoinedStr",
-    "rule": "py-fstring",
-    "reason": "f-string format spec `>5` on a value whose type is not statically known is unsupported"
-   }
+    {
+      "src": "core/game/game2048/game2048.py:16:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_merge_line` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:55:19",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `max` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:55:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `max` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:55:19",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `max` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:74:21",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:80:16",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:107:33",
+      "node": "JoinedStr",
+      "rule": "py-fstring",
+      "reason": "f-string format spec `>5` on a value whose type is not statically known is unsupported"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/game2048/game2048.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:35:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:37:26",
-    "node": "Call",
-    "rule": "py-stdlib-random",
-    "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:38:21",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:38:22",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a dynamic Value (array/string only)"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:38:61",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:47:16",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:57:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_lines` inferred from same-module call sites/defaults: direction: String"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:57:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_lines` inferred as `Vec<Vec<(i64, i64)>>`"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:61:19",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:61:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:63:19",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:63:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:65:19",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:65:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:66:15",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:66:16",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:74:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:75:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:76:19",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:79:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/game2048/game2048.py:106:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "core/game/game2048/game2048.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:35:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:37:26",
+      "node": "Call",
+      "rule": "py-stdlib-random",
+      "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:38:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:38:22",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a dynamic Value (array/string only)"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:38:61",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:47:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:57:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_lines` inferred from same-module call sites/defaults: direction: String"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:57:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_lines` inferred as `Vec<Vec<(i64, i64)>>`"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:61:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:61:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:63:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:63:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:65:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:65:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:66:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:66:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:74:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:75:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:76:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:79:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:106:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

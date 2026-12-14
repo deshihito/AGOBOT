@@ -1,7 +1,4 @@
 {
- "rel_path": "tools/export_commands.py",
- "dotted": "tools.export_commands",
- "coverage": {
   "source": "tools/export_commands.py",
   "from": "python",
   "to": "rust",
@@ -9,261 +6,260 @@
   "full": 153,
   "partial": 29,
   "unsupported": [
-   {
-    "src": "tools/export_commands.py:16:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `importlib.util` has no Rust mapping"
-   },
-   {
-    "src": "tools/export_commands.py:19:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `socket` has no Rust mapping"
-   },
-   {
-    "src": "tools/export_commands.py:45:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `__getattr__` has unannotated parameter(s): name"
-   },
-   {
-    "src": "tools/export_commands.py:69:0",
-    "node": "Decorator",
-    "rule": "py-decorator",
-    "reason": "decorator `@contextlib.contextmanager` is unsupported by default"
-   },
-   {
-    "src": "tools/export_commands.py:75:4",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "tools/export_commands.py:106:15",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tools/export_commands.py:118:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find_spec` has no rule"
-   },
-   {
-    "src": "tools/export_commands.py:121:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "tools/export_commands.py:126:25",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "tools/export_commands.py:126:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tools/export_commands.py:126:25",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "tools/export_commands.py:138:20",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tools/export_commands.py:139:27",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.current_task()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tools/export_commands.py:140:16",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `cancel` has no rule"
-   },
-   {
-    "src": "tools/export_commands.py:143:4",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "tools/export_commands.py:147:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `__py_main` has unannotated parameter(s): argv"
-   }
+    {
+      "src": "tools/export_commands.py:16:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `importlib.util` has no Rust mapping"
+    },
+    {
+      "src": "tools/export_commands.py:19:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `socket` has no Rust mapping"
+    },
+    {
+      "src": "tools/export_commands.py:45:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `__getattr__` has unannotated parameter(s): name"
+    },
+    {
+      "src": "tools/export_commands.py:69:0",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@contextlib.contextmanager` is unsupported by default"
+    },
+    {
+      "src": "tools/export_commands.py:75:4",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tools/export_commands.py:106:15",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tools/export_commands.py:118:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find_spec` has no rule"
+    },
+    {
+      "src": "tools/export_commands.py:121:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tools/export_commands.py:126:25",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tools/export_commands.py:126:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tools/export_commands.py:126:25",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tools/export_commands.py:138:20",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tools/export_commands.py:139:27",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.current_task()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tools/export_commands.py:140:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `cancel` has no rule"
+    },
+    {
+      "src": "tools/export_commands.py:143:4",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tools/export_commands.py:147:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `__py_main` has unannotated parameter(s): argv"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tools/export_commands.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `argparse` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:14:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:17:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:18:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:20:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:21:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:22:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:23:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/export_commands.py:26:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "tools/export_commands.py:48:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `__call__` inferred as `OfflineDBAPI`"
-   },
-   {
-    "src": "tools/export_commands.py:51:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `execute` inferred as `_Result`"
-   },
-   {
-    "src": "tools/export_commands.py:56:4",
-    "node": "Assign",
-    "rule": "py-class-var",
-    "reason": "class variable lowered to a lazily initialised static; access clones the value"
-   },
-   {
-    "src": "tools/export_commands.py:71:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/export_commands.py:72:8",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "tools/export_commands.py:99:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `load_offline_bot` inferred as `(__XlateBot, Value)`"
-   },
-   {
-    "src": "tools/export_commands.py:101:4",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "tools/export_commands.py:102:4",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "tools/export_commands.py:104:10",
-    "node": "Call",
-    "rule": "py-discord-cog",
-    "reason": "discord.Intents not modelled (transport); registration container only"
-   },
-   {
-    "src": "tools/export_commands.py:113:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/export_commands.py:135:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `run` inferred as `Value`"
-   },
-   {
-    "src": "tools/export_commands.py:138:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/export_commands.py:27:20",
-    "node": "Attribute",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path modelled as empty under static import resolution"
-   },
-   {
-    "src": "tools/export_commands.py:28:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path.insert has no effect under static import resolution"
-   },
-   {
-    "src": "tools/export_commands.py:163:4",
-    "node": "Raise",
-    "rule": "py-raise",
-    "reason": "SystemExit exits via process::exit; it cannot be caught"
-   }
+    {
+      "src": "tools/export_commands.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/export_commands.py:26:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tools/export_commands.py:48:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `__call__` inferred as `OfflineDBAPI`"
+    },
+    {
+      "src": "tools/export_commands.py:51:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `execute` inferred as `_Result`"
+    },
+    {
+      "src": "tools/export_commands.py:56:4",
+      "node": "Assign",
+      "rule": "py-class-var",
+      "reason": "class variable lowered to a lazily initialised static; access clones the value"
+    },
+    {
+      "src": "tools/export_commands.py:71:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/export_commands.py:72:8",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "tools/export_commands.py:99:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `load_offline_bot` inferred as `(__XlateBot, Value)`"
+    },
+    {
+      "src": "tools/export_commands.py:101:4",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tools/export_commands.py:102:4",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tools/export_commands.py:104:10",
+      "node": "Call",
+      "rule": "py-discord-cog",
+      "reason": "discord.Intents not modelled (transport); registration container only"
+    },
+    {
+      "src": "tools/export_commands.py:113:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/export_commands.py:135:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `run` inferred as `Value`"
+    },
+    {
+      "src": "tools/export_commands.py:138:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/export_commands.py:27:20",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tools/export_commands.py:28:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tools/export_commands.py:163:4",
+      "node": "Raise",
+      "rule": "py-raise",
+      "reason": "SystemExit exits via process::exit; it cannot be caught"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

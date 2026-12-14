@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/quick/cog.py",
- "dotted": "core.general.quick.cog",
- "coverage": {
   "source": "core/general/quick/cog.py",
   "from": "python",
   "to": "rust",
@@ -9,116 +6,115 @@
   "full": 196,
   "partial": 9,
   "unsupported": [
-   {
-    "src": "core/general/quick/cog.py:87:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_send_ephemeral` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/general/quick/cog.py:94:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `dispatch_action` has unannotated parameter(s): bot, interaction"
-   },
-   {
-    "src": "core/general/quick/cog.py:172:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `on_submit` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/general/quick/cog.py:206:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `input_button` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/general/quick/cog.py:211:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `cancel_button` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/general/quick/cog.py:229:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `quick` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/general/quick/cog.py:251:4",
-    "node": "Decorator",
-    "rule": "py-decorator",
-    "reason": "decorator `@quick.autocomplete(\"action\")` is unsupported by default"
-   },
-   {
-    "src": "core/general/quick/cog.py:251:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `quick_action_autocomplete` has unannotated parameter(s): interaction"
-   }
+    {
+      "src": "core/general/quick/cog.py:87:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_send_ephemeral` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/general/quick/cog.py:94:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `dispatch_action` has unannotated parameter(s): bot, interaction"
+    },
+    {
+      "src": "core/general/quick/cog.py:172:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `on_submit` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/general/quick/cog.py:206:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `input_button` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/general/quick/cog.py:211:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `cancel_button` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/general/quick/cog.py:229:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `quick` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/general/quick/cog.py:251:4",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@quick.autocomplete(\"action\")` is unsupported by default"
+    },
+    {
+      "src": "core/general/quick/cog.py:251:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `quick_action_autocomplete` has unannotated parameter(s): interaction"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/quick/cog.py:19:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/quick/cog.py:22:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/quick/cog.py:23:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/quick/cog.py:24:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/quick/cog.py:29:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/quick/cog.py:67:14",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/general/quick/cog.py:77:11",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/general/quick/cog.py:140:11",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/general/quick/cog.py:162:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "core/general/quick/cog.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/quick/cog.py:22:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/quick/cog.py:23:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/quick/cog.py:24:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/quick/cog.py:29:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/quick/cog.py:67:14",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/quick/cog.py:77:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/quick/cog.py:140:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/quick/cog.py:162:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

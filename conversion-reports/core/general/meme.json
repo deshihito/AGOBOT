@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/meme.py",
- "dotted": "core.general.meme",
- "coverage": {
   "source": "core/general/meme.py",
   "from": "python",
   "to": "rust",
@@ -9,200 +6,199 @@
   "full": 324,
   "partial": 13,
   "unsupported": [
-   {
-    "src": "core/general/meme.py:6:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.general.attachment_wait` has unresolved symbol(s): AttachmentWaitCancelView, edit_original_response_quietly, wait_for_attachment"
-   },
-   {
-    "src": "core/general/meme.py:11:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `miq.miq` has unresolved symbol(s): _miq_load_font, _miq_save_png, _miq_wrap"
-   },
-   {
-    "src": "core/general/meme.py:35:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_meme_fit` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/general/meme.py:69:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (img) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/meme.py:81:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `resize` has no rule"
-   },
-   {
-    "src": "core/general/meme.py:83:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `resize` has no rule"
-   },
-   {
-    "src": "core/general/meme.py:86:8",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
-   },
-   {
-    "src": "core/general/meme.py:100:16",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/meme.py:105:8",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/meme.py:107:8",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/meme.py:108:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/meme.py:111:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_meme_image_attachment` has unannotated parameter(s): message"
-   },
-   {
-    "src": "core/general/meme.py:130:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-   },
-   {
-    "src": "core/general/meme.py:198:12",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/meme.py:203:32",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `BytesIO` has no rule"
-   },
-   {
-    "src": "core/general/meme.py:205:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `_miq_pillow_missing` has no rule"
-   },
-   {
-    "src": "core/general/meme.py:214:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_meme_panel_texts_done` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/general/meme.py:237:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_meme_wait_for_image` has unannotated parameter(s): interaction, key, event"
-   },
-   {
-    "src": "core/general/meme.py:293:12",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/meme.py:306:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `meme_context` has unannotated parameter(s): interaction, message"
-   }
+    {
+      "src": "core/general/meme.py:6:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.attachment_wait` has unresolved symbol(s): AttachmentWaitCancelView, edit_original_response_quietly, wait_for_attachment"
+    },
+    {
+      "src": "core/general/meme.py:11:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `miq.miq` has unresolved symbol(s): _miq_load_font, _miq_save_png, _miq_wrap"
+    },
+    {
+      "src": "core/general/meme.py:35:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_meme_fit` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/general/meme.py:69:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (img) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/meme.py:81:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `resize` has no rule"
+    },
+    {
+      "src": "core/general/meme.py:83:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `resize` has no rule"
+    },
+    {
+      "src": "core/general/meme.py:86:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/meme.py:100:16",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/meme.py:105:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/meme.py:107:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/meme.py:108:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/meme.py:111:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_meme_image_attachment` has unannotated parameter(s): message"
+    },
+    {
+      "src": "core/general/meme.py:130:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
+    },
+    {
+      "src": "core/general/meme.py:198:12",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/meme.py:203:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `BytesIO` has no rule"
+    },
+    {
+      "src": "core/general/meme.py:205:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_miq_pillow_missing` has no rule"
+    },
+    {
+      "src": "core/general/meme.py:214:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_meme_panel_texts_done` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/general/meme.py:237:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_meme_wait_for_image` has unannotated parameter(s): interaction, key, event"
+    },
+    {
+      "src": "core/general/meme.py:293:12",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/meme.py:306:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `meme_context` has unannotated parameter(s): interaction, message"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/meme.py:5:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/general/meme.py:18:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `MEME_MAX_IMAGE_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/meme.py:28:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/meme.py:29:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/meme.py:61:4",
-    "node": "Import",
-    "rule": "py-pil",
-    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-   },
-   {
-    "src": "core/general/meme.py:98:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/meme.py:179:19",
-    "node": "Call",
-    "rule": "py-builtin-next",
-    "reason": "next() modelled on a cloned iterator snapshot"
-   },
-   {
-    "src": "core/general/meme.py:188:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_meme_size_limit` inferred from same-module call sites/defaults: guild: ()"
-   },
-   {
-    "src": "core/general/meme.py:210:12",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   },
-   {
-    "src": "core/general/meme.py:289:8",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/meme.py:302:12",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   }
+    {
+      "src": "core/general/meme.py:5:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/general/meme.py:18:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `MEME_MAX_IMAGE_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/meme.py:28:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/meme.py:29:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/meme.py:61:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/meme.py:98:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/meme.py:179:19",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "core/general/meme.py:188:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_meme_size_limit` inferred from same-module call sites/defaults: guild: ()"
+    },
+    {
+      "src": "core/general/meme.py:210:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/meme.py:289:8",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/meme.py:302:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

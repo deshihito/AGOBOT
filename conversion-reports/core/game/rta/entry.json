@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/rta/entry.py",
- "dotted": "core.game.rta.entry",
- "coverage": {
   "source": "core/game/rta/entry.py",
   "from": "python",
   "to": "rust",
@@ -9,134 +6,133 @@
   "full": 13,
   "partial": 11,
   "unsupported": [
-   {
-    "src": "core/game/rta/entry.py:8:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `concurrent.futures` has no Rust mapping"
-   },
-   {
-    "src": "core/game/rta/entry.py:15:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-   },
-   {
-    "src": "core/game/rta/entry.py:16:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once"
-   },
-   {
-    "src": "core/game/rta/entry.py:17:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.rta.common` has unresolved symbol(s): ALLOWED_CHANNEL_TYPES"
-   },
-   {
-    "src": "core/game/rta/entry.py:18:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.rta.detect` has unresolved symbol(s): _named_field_next_time, _sabacha_next_time, detect_event"
-   },
-   {
-    "src": "core/game/rta/entry.py:20:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _collect_embed_text, _collect_component_text, _collect_message_text, _has_rich_content, _white_embed, _snowflake_ts, _snowflake_datetime, _parse_dt, _rank_line, _interaction_id, _event_time, _timing_summary"
-   },
-   {
-    "src": "core/game/rta/entry.py:24:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.rta.views` has unresolved symbol(s): BumpRtaRoleView, RtaBoardView"
-   },
-   {
-    "src": "core/game/rta/entry.py:30:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from SettingsMixin, ReminderMixin, WorkerMixin, EventsMixin, commands.Cog is not supported in v1"
-   },
-   {
-    "src": "core/game/rta/entry.py:72:10",
-    "node": "MethodCall",
-    "rule": "py-discord-cog",
-    "reason": "discord transport method .add_cog() is unsupported"
-   }
+    {
+      "src": "core/game/rta/entry.py:8:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `concurrent.futures` has no Rust mapping"
+    },
+    {
+      "src": "core/game/rta/entry.py:15:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
+    },
+    {
+      "src": "core/game/rta/entry.py:16:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once"
+    },
+    {
+      "src": "core/game/rta/entry.py:17:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.rta.common` has unresolved symbol(s): ALLOWED_CHANNEL_TYPES"
+    },
+    {
+      "src": "core/game/rta/entry.py:18:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.rta.detect` has unresolved symbol(s): _named_field_next_time, _sabacha_next_time, detect_event"
+    },
+    {
+      "src": "core/game/rta/entry.py:20:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _collect_embed_text, _collect_component_text, _collect_message_text, _has_rich_content, _white_embed, _snowflake_ts, _snowflake_datetime, _parse_dt, _rank_line, _interaction_id, _event_time, _timing_summary"
+    },
+    {
+      "src": "core/game/rta/entry.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.rta.views` has unresolved symbol(s): BumpRtaRoleView, RtaBoardView"
+    },
+    {
+      "src": "core/game/rta/entry.py:30:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from SettingsMixin, ReminderMixin, WorkerMixin, EventsMixin, commands.Cog is not supported in v1"
+    },
+    {
+      "src": "core/game/rta/entry.py:72:10",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .add_cog() is unsupported"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/rta/entry.py:1:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/entry.py:2:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/entry.py:3:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/entry.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/entry.py:7:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `collections` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/entry.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/entry.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/entry.py:12:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/entry.py:13:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/entry.py:14:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/entry.py:27:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   }
+    {
+      "src": "core/game/rta/entry.py:1:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/entry.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/entry.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/entry.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/entry.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `collections` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/entry.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/entry.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/entry.py:12:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/entry.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/entry.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/entry.py:27:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

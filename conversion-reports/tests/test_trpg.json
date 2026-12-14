@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_trpg.py",
- "dotted": "tests.test_trpg",
- "coverage": {
   "source": "tests/test_trpg.py",
   "from": "python",
   "to": "rust",
@@ -9,195 +6,194 @@
   "full": 854,
   "partial": 30,
   "unsupported": [
-   {
-    "src": "tests/test_trpg.py:169:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_trpg.py:170:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_trpg.py:172:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_trpg.py:169:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_trpg.py:170:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_trpg.py:172:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_trpg.py:2:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_trpg.py:36:22",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_trpg.py:50:22",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_trpg.py:57:66",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict values lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_trpg.py:75:22",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_trpg.py:77:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:79:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:90:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:94:16",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:97:16",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:98:20",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:102:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_session` inferred from same-module call sites/defaults: pack_id: String"
-   },
-   {
-    "src": "tests/test_trpg.py:102:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_session` inferred as `TrpgSession`"
-   },
-   {
-    "src": "tests/test_trpg.py:107:22",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_trpg.py:110:22",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_trpg.py:185:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:195:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_trpg.py:202:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_trpg.py:203:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_trpg.py:205:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_trpg.py:205:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_trpg.py:210:26",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_trpg.py:217:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_trpg.py:218:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_trpg.py:220:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_trpg.py:220:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_trpg.py:226:26",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   }
+    {
+      "src": "tests/test_trpg.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_trpg.py:36:22",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_trpg.py:50:22",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_trpg.py:57:66",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_trpg.py:75:22",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_trpg.py:77:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:79:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:90:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:94:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:97:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:98:20",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:102:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_session` inferred from same-module call sites/defaults: pack_id: String"
+    },
+    {
+      "src": "tests/test_trpg.py:102:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_session` inferred as `TrpgSession`"
+    },
+    {
+      "src": "tests/test_trpg.py:107:22",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_trpg.py:110:22",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_trpg.py:185:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:195:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_trpg.py:202:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_trpg.py:203:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_trpg.py:205:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_trpg.py:205:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_trpg.py:210:26",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_trpg.py:217:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_trpg.py:218:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_trpg.py:220:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_trpg.py:220:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_trpg.py:226:26",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

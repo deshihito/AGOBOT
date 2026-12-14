@@ -36,7 +36,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -45,17 +48,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -65,7 +80,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -75,8 +93,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -91,10 +110,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -107,17 +134,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
-        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
     ];
     let mut h: [u32; 8] = [
-        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
     ];
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u64) * 8;
@@ -129,7 +159,12 @@ fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut w = [0u32; 64];
         for i in 0..16 {
-            w[i] = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         for i in 16..64 {
             let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
@@ -174,30 +209,96 @@ fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
 }
 fn __xlate_sha512(__data: &[u8]) -> Vec<u8> {
     const K: [u64; 80] = [
-        0x428a2f98d728ae22, 0x7137449123ef65cd, 0xb5c0fbcfec4d3b2f, 0xe9b5dba58189dbbc,
-        0x3956c25bf348b538, 0x59f111f1b605d019, 0x923f82a4af194f9b, 0xab1c5ed5da6d8118,
-        0xd807aa98a3030242, 0x12835b0145706fbe, 0x243185be4ee4b28c, 0x550c7dc3d5ffb4e2,
-        0x72be5d74f27b896f, 0x80deb1fe3b1696b1, 0x9bdc06a725c71235, 0xc19bf174cf692694,
-        0xe49b69c19ef14ad2, 0xefbe4786384f25e3, 0x0fc19dc68b8cd5b5, 0x240ca1cc77ac9c65,
-        0x2de92c6f592b0275, 0x4a7484aa6ea6e483, 0x5cb0a9dcbd41fbd4, 0x76f988da831153b5,
-        0x983e5152ee66dfab, 0xa831c66d2db43210, 0xb00327c898fb213f, 0xbf597fc7beef0ee4,
-        0xc6e00bf33da88fc2, 0xd5a79147930aa725, 0x06ca6351e003826f, 0x142929670a0e6e70,
-        0x27b70a8546d22ffc, 0x2e1b21385c26c926, 0x4d2c6dfc5ac42aed, 0x53380d139d95b3df,
-        0x650a73548baf63de, 0x766a0abb3c77b2a8, 0x81c2c92e47edaee6, 0x92722c851482353b,
-        0xa2bfe8a14cf10364, 0xa81a664bbc423001, 0xc24b8b70d0f89791, 0xc76c51a30654be30,
-        0xd192e819d6ef5218, 0xd69906245565a910, 0xf40e35855771202a, 0x106aa07032bbd1b8,
-        0x19a4c116b8d2d0c8, 0x1e376c085141ab53, 0x2748774cdf8eeb99, 0x34b0bcb5e19b48a8,
-        0x391c0cb3c5c95a63, 0x4ed8aa4ae3418acb, 0x5b9cca4f7763e373, 0x682e6ff3d6b2b8a3,
-        0x748f82ee5defb2fc, 0x78a5636f43172f60, 0x84c87814a1f0ab72, 0x8cc702081a6439ec,
-        0x90befffa23631e28, 0xa4506cebde82bde9, 0xbef9a3f7b2c67915, 0xc67178f2e372532b,
-        0xca273eceea26619c, 0xd186b8c721c0c207, 0xeada7dd6cde0eb1e, 0xf57d4f7fee6ed178,
-        0x06f067aa72176fba, 0x0a637dc5a2c898a6, 0x113f9804bef90dae, 0x1b710b35131c471b,
-        0x28db77f523047d84, 0x32caab7b40c72493, 0x3c9ebe0a15c9bebc, 0x431d67c49c100d4c,
-        0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817,
+        0x428a2f98d728ae22,
+        0x7137449123ef65cd,
+        0xb5c0fbcfec4d3b2f,
+        0xe9b5dba58189dbbc,
+        0x3956c25bf348b538,
+        0x59f111f1b605d019,
+        0x923f82a4af194f9b,
+        0xab1c5ed5da6d8118,
+        0xd807aa98a3030242,
+        0x12835b0145706fbe,
+        0x243185be4ee4b28c,
+        0x550c7dc3d5ffb4e2,
+        0x72be5d74f27b896f,
+        0x80deb1fe3b1696b1,
+        0x9bdc06a725c71235,
+        0xc19bf174cf692694,
+        0xe49b69c19ef14ad2,
+        0xefbe4786384f25e3,
+        0x0fc19dc68b8cd5b5,
+        0x240ca1cc77ac9c65,
+        0x2de92c6f592b0275,
+        0x4a7484aa6ea6e483,
+        0x5cb0a9dcbd41fbd4,
+        0x76f988da831153b5,
+        0x983e5152ee66dfab,
+        0xa831c66d2db43210,
+        0xb00327c898fb213f,
+        0xbf597fc7beef0ee4,
+        0xc6e00bf33da88fc2,
+        0xd5a79147930aa725,
+        0x06ca6351e003826f,
+        0x142929670a0e6e70,
+        0x27b70a8546d22ffc,
+        0x2e1b21385c26c926,
+        0x4d2c6dfc5ac42aed,
+        0x53380d139d95b3df,
+        0x650a73548baf63de,
+        0x766a0abb3c77b2a8,
+        0x81c2c92e47edaee6,
+        0x92722c851482353b,
+        0xa2bfe8a14cf10364,
+        0xa81a664bbc423001,
+        0xc24b8b70d0f89791,
+        0xc76c51a30654be30,
+        0xd192e819d6ef5218,
+        0xd69906245565a910,
+        0xf40e35855771202a,
+        0x106aa07032bbd1b8,
+        0x19a4c116b8d2d0c8,
+        0x1e376c085141ab53,
+        0x2748774cdf8eeb99,
+        0x34b0bcb5e19b48a8,
+        0x391c0cb3c5c95a63,
+        0x4ed8aa4ae3418acb,
+        0x5b9cca4f7763e373,
+        0x682e6ff3d6b2b8a3,
+        0x748f82ee5defb2fc,
+        0x78a5636f43172f60,
+        0x84c87814a1f0ab72,
+        0x8cc702081a6439ec,
+        0x90befffa23631e28,
+        0xa4506cebde82bde9,
+        0xbef9a3f7b2c67915,
+        0xc67178f2e372532b,
+        0xca273eceea26619c,
+        0xd186b8c721c0c207,
+        0xeada7dd6cde0eb1e,
+        0xf57d4f7fee6ed178,
+        0x06f067aa72176fba,
+        0x0a637dc5a2c898a6,
+        0x113f9804bef90dae,
+        0x1b710b35131c471b,
+        0x28db77f523047d84,
+        0x32caab7b40c72493,
+        0x3c9ebe0a15c9bebc,
+        0x431d67c49c100d4c,
+        0x4cc5d4becb3e42b6,
+        0x597f299cfc657e2a,
+        0x5fcb6fab3ad6faec,
+        0x6c44198c4a475817,
     ];
     let mut h: [u64; 8] = [
-        0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
-        0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179,
+        0x6a09e667f3bcc908,
+        0xbb67ae8584caa73b,
+        0x3c6ef372fe94f82b,
+        0xa54ff53a5f1d36f1,
+        0x510e527fade682d1,
+        0x9b05688c2b3e6c1f,
+        0x1f83d9abfb41bd6b,
+        0x5be0cd19137e2179,
     ];
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u128) * 8;
@@ -266,7 +367,12 @@ fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut w = [0u32; 80];
         for i in 0..16 {
-            w[i] = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         for i in 16..80 {
             w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
@@ -301,22 +407,24 @@ fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
 }
 fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
     const S: [u32; 64] = [
-        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
-        5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
-        4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
-        6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5,
+        9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10,
+        15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
     ];
     const K: [u32; 64] = [
-        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
-        0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821,
-        0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8,
-        0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a,
-        0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70,
-        0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665,
-        0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
-        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391,
+        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613,
+        0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193,
+        0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d,
+        0x02441453, 0xd8a1e681, 0xe7d3fbc8, 0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed,
+        0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122,
+        0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa,
+        0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, 0xf4292244,
+        0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb,
+        0xeb86d391,
     ];
-    let (mut a0, mut b0, mut c0, mut d0) = (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
+    let (mut a0, mut b0, mut c0, mut d0) =
+        (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u64) * 8;
     msg.push(0x80);
@@ -327,7 +435,12 @@ fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut m = [0u32; 16];
         for i in 0..16 {
-            m[i] = u32::from_le_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            m[i] = u32::from_le_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         let (mut a, mut b, mut c, mut d) = (a0, b0, c0, d0);
         for i in 0..64 {
@@ -496,7 +609,6 @@ fn __xlate_uuid4() -> String {
     )
 }
 
-
 // from __future__ import annotations (compile-time only)
 
 // import os (mapped)
@@ -518,32 +630,83 @@ pub struct Store {
     pub conn: Option<Value>,
 }
 impl Store {
-    pub fn __xlate_placeholder() -> Self { Self { db_path: std::path::PathBuf::new(), _lock: None, conn: None } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            db_path: std::path::PathBuf::new(),
+            _lock: None,
+            conn: None,
+        }
+    }
     pub fn new(db_path: Value) -> Self {
-        let mut __this = Self { db_path: std::path::PathBuf::new(), _lock: None, conn: None };
+        let mut __this = Self {
+            db_path: std::path::PathBuf::new(),
+            _lock: None,
+            conn: None,
+        };
         __this.db_path = std::path::PathBuf::from(db_path);
-        { let __r = if true { std::fs::create_dir_all(&__this.db_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&__this.db_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &__this
+                        .db_path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &__this
+                        .db_path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         __this._lock = Some(serde_json::to_value(&(__import__("threading").Lock())).unwrap());
-        __this.conn = Some(serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned()))).unwrap());
+        __this.conn = Some(
+            serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned())))
+                .unwrap(),
+        );
         __this.conn.row_factory = sqlite3.Row;
         __this.conn.executescript(SCHEMA);
-        let mut proj_cols = __this.conn.execute("PRAGMA table_info(projects)").into_iter().map(|r| r[(1) as usize]).collect::<std::collections::HashSet<_>>();
+        let mut proj_cols = __this
+            .conn
+            .execute("PRAGMA table_info(projects)")
+            .into_iter()
+            .map(|r| r[(1) as usize])
+            .collect::<std::collections::HashSet<_>>();
         if !proj_cols.contains(&"github_repos") {
-            __this.conn.execute("ALTER TABLE projects ADD COLUMN github_repos TEXT");
+            __this
+                .conn
+                .execute("ALTER TABLE projects ADD COLUMN github_repos TEXT");
         }
-        let mut job_cols = __this.conn.execute("PRAGMA table_info(jobs)").into_iter().map(|r| r[(1) as usize]).collect::<std::collections::HashSet<_>>();
+        let mut job_cols = __this
+            .conn
+            .execute("PRAGMA table_info(jobs)")
+            .into_iter()
+            .map(|r| r[(1) as usize])
+            .collect::<std::collections::HashSet<_>>();
         if !job_cols.contains(&"pr_urls") {
-            __this.conn.execute("ALTER TABLE jobs ADD COLUMN pr_urls TEXT");
+            __this
+                .conn
+                .execute("ALTER TABLE jobs ADD COLUMN pr_urls TEXT");
         }
         __this.conn.commit();
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                os.chmod(__this.db_path, 384);
-                None
-            }));
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    os.chmod(__this.db_path, 384);
+                    None
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -555,12 +718,16 @@ impl Store {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                None
-                            }));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> { None },
+                            ));
                             match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -586,52 +753,137 @@ impl Store {
         todo!("UNIMPLEMENTED: method `_one` has unannotated parameter `params`")
     }
     // UNIMPLEMENTED: return type of `_all` cannot be determined uniquely from its return statements (code-harness/harness/web/store.py:95:4)
-    pub fn upsert_user(&mut self, discord_id: String, username: String, avatar: Option<String>) -> Value {
+    pub fn upsert_user(
+        &mut self,
+        discord_id: String,
+        username: String,
+        avatar: Option<String>,
+    ) -> Value {
         self._exec(("INSERT INTO users(discord_id, username, avatar, created_at) VALUES(?,?,?,?) ON CONFLICT(discord_id) DO UPDATE SET username=excluded.username, avatar=excluded.avatar").to_string(), (discord_id, username, avatar, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
-        self._one(("SELECT * FROM users WHERE discord_id=?").to_string(), (discord_id,))
+        self._one(
+            ("SELECT * FROM users WHERE discord_id=?").to_string(),
+            (discord_id,),
+        )
     }
     pub fn create_session(&mut self, user_id: i64) -> String {
-        let mut token = String::from_utf8(__xlate_b64encode(&__xlate_random_bytes(32 as usize), true)).unwrap().trim_end_matches('=').to_string();
-        self._exec(("INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)").to_string(), (token, user_id, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64) + 30 * 24 * 3600));
+        let mut token =
+            String::from_utf8(__xlate_b64encode(&__xlate_random_bytes(32 as usize), true))
+                .unwrap()
+                .trim_end_matches('=')
+                .to_string();
+        self._exec(
+            ("INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)").to_string(),
+            (
+                token,
+                user_id,
+                ((std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64()) as i64)
+                    + 30 * 24 * 3600,
+            ),
+        );
         token
     }
     pub fn user_for_session(&mut self, token: Option<String>) -> Option<Value> {
         if !((token).as_ref().is_some_and(|__x| !__x.is_empty())) {
             return { None };
         }
-        let mut row = self._one(("SELECT user_id, expires_at FROM sessions WHERE token=?").to_string(), (token.clone().unwrap(),));
-        if !(row) || row["expires_at"] < ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64) {
+        let mut row = self._one(
+            ("SELECT user_id, expires_at FROM sessions WHERE token=?").to_string(),
+            (token.clone().unwrap(),),
+        );
+        if !(row)
+            || row["expires_at"]
+                < ((std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64()) as i64)
+        {
             return { None };
         }
-        self._one(("SELECT * FROM users WHERE id=?").to_string(), (row["user_id"],))
+        self._one(
+            ("SELECT * FROM users WHERE id=?").to_string(),
+            (row["user_id"],),
+        )
     }
     pub fn drop_session(&mut self, token: String) {
-        self._exec(("DELETE FROM sessions WHERE token=?").to_string(), (token.clone().unwrap(),));
+        self._exec(
+            ("DELETE FROM sessions WHERE token=?").to_string(),
+            (token.clone().unwrap(),),
+        );
     }
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
         self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token.clone().unwrap(), login, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
     }
     pub fn github(&mut self, user_id: i64) -> Option<Value> {
-        self._one(("SELECT * FROM github_connections WHERE user_id=?").to_string(), (user_id,))
+        self._one(
+            ("SELECT * FROM github_connections WHERE user_id=?").to_string(),
+            (user_id,),
+        )
     }
     pub fn drop_github(&mut self, user_id: i64) {
-        self._exec(("DELETE FROM github_connections WHERE user_id=?").to_string(), (user_id,));
+        self._exec(
+            ("DELETE FROM github_connections WHERE user_id=?").to_string(),
+            (user_id,),
+        );
     }
-    pub fn create_project(&mut self, user_id: i64, name: String, source: String, github_full_name: Option<String>, workspace: String, github_repos: Option<Vec<String>>) -> Value {
-        let mut pid = __xlate_random_bytes(6 as usize).iter().map(|__b| format!("{:02x}", __b)).collect::<String>();
-        let mut repos = { let __v = (github_repos).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { if (github_full_name).as_ref().is_some_and(|__x| !__x.is_empty()) { vec![github_full_name.clone().unwrap()] } else { vec![] } } };
+    pub fn create_project(
+        &mut self,
+        user_id: i64,
+        name: String,
+        source: String,
+        github_full_name: Option<String>,
+        workspace: String,
+        github_repos: Option<Vec<String>>,
+    ) -> Value {
+        let mut pid = __xlate_random_bytes(6 as usize)
+            .iter()
+            .map(|__b| format!("{:02x}", __b))
+            .collect::<String>();
+        let mut repos = {
+            let __v = (github_repos).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                if (github_full_name)
+                    .as_ref()
+                    .is_some_and(|__x| !__x.is_empty())
+                {
+                    vec![github_full_name.clone().unwrap()]
+                } else {
+                    vec![]
+                }
+            }
+        };
         self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, user_id, name.clone(), source, github_full_name, __import__("json").dumps(repos), workspace, ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64)));
         self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
     pub fn projects_of(&mut self, user_id: i64) -> Vec<Value> {
-        self._all(("SELECT * FROM projects WHERE user_id=? ORDER BY created_at DESC").to_string(), &(serde_json::to_value(&((serde_json::to_value(&(user_id)).unwrap(),))).unwrap()))
+        self._all(
+            ("SELECT * FROM projects WHERE user_id=? ORDER BY created_at DESC").to_string(),
+            &(serde_json::to_value(&((serde_json::to_value(&(user_id)).unwrap(),))).unwrap()),
+        )
     }
     pub fn project(&mut self, pid: String) -> Option<Value> {
         self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
-    pub fn create_job(&mut self, user_id: i64, project_id: String, task: String, profile: String, mode: String) -> Value {
-        let mut jid = __xlate_random_bytes(6 as usize).iter().map(|__b| format!("{:02x}", __b)).collect::<String>();
-        let mut now = ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64);
+    pub fn create_job(
+        &mut self,
+        user_id: i64,
+        project_id: String,
+        task: String,
+        profile: String,
+        mode: String,
+    ) -> Value {
+        let mut jid = __xlate_random_bytes(6 as usize)
+            .iter()
+            .map(|__b| format!("{:02x}", __b))
+            .collect::<String>();
+        let mut now = ((std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()) as i64);
         self._exec(("INSERT INTO jobs(id, user_id, project_id, task, profile, mode, status, created_at, updated_at) VALUES(?,?,?,?,?,?, 'queued', ?, ?)").to_string(), (jid, user_id, project_id, task, profile, mode, now, now));
         self._one(("SELECT * FROM jobs WHERE id=?").to_string(), (jid,))
     }
@@ -639,24 +891,73 @@ impl Store {
         self._one(("SELECT * FROM jobs WHERE id=?").to_string(), (jid,))
     }
     pub fn jobs_of_project(&mut self, project_id: String, limit: i64) -> Vec<Value> {
-        self._all(("SELECT * FROM jobs WHERE project_id=? ORDER BY created_at DESC LIMIT ?").to_string(), &(serde_json::to_value(&((serde_json::to_value(&(project_id)).unwrap(), serde_json::to_value(&(limit)).unwrap()))).unwrap()))
+        self._all(
+            ("SELECT * FROM jobs WHERE project_id=? ORDER BY created_at DESC LIMIT ?").to_string(),
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(project_id)).unwrap(),
+                    serde_json::to_value(&(limit)).unwrap(),
+                )),
+            )
+            .unwrap()),
+        )
     }
     pub fn queued_jobs(&mut self) -> Vec<Value> {
-        self._all(("SELECT * FROM jobs WHERE status='queued' ORDER BY created_at ASC").to_string(), { let _ = (()); &serde_json::Value::Null })
+        self._all(
+            ("SELECT * FROM jobs WHERE status='queued' ORDER BY created_at ASC").to_string(),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+        )
     }
     pub fn active_jobs(&mut self) -> Vec<Value> {
-        self._all(("SELECT * FROM jobs WHERE status='running'").to_string(), { let _ = (()); &serde_json::Value::Null })
+        self._all(("SELECT * FROM jobs WHERE status='running'").to_string(), {
+            let _ = (());
+            &serde_json::Value::Null
+        })
     }
     pub fn count_user_jobs_since(&mut self, user_id: i64, since_ts: i64) -> i64 {
-        let mut row = self._one(("SELECT COUNT(*) AS c FROM jobs WHERE user_id=? AND created_at>=?").to_string(), (user_id, since_ts));
-        if row { ((row["c"]) as i64) } else { 0 }
+        let mut row = self._one(
+            ("SELECT COUNT(*) AS c FROM jobs WHERE user_id=? AND created_at>=?").to_string(),
+            (user_id, since_ts),
+        );
+        if row {
+            ((row["c"]) as i64)
+        } else {
+            0
+        }
     }
     pub fn update_job(&mut self, jid: String, fields: HashMap<String, Value>) {
         if !(!(fields).is_empty()) {
             return;
         }
-        let mut cols = ((fields).keys().cloned().collect::<Vec<_>>().into_iter().map(|k| format!("{}=?", k))).collect::<Vec<_>>().join(", ");
-        self._exec(format!("UPDATE jobs SET {}, updated_at=? WHERE id=?", cols), { let mut __star_4: Vec<serde_json::Value> = Vec::new(); __star_4.extend(fields.values().cloned().collect::<Vec<_>>().iter().cloned()); __star_4.push(serde_json::to_value(&(((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64))).unwrap()); __star_4.push(serde_json::to_value(&(jid)).unwrap()); __star_4 });
+        let mut cols = ((fields)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|k| format!("{}=?", k)))
+        .collect::<Vec<_>>()
+        .join(", ");
+        self._exec(
+            format!("UPDATE jobs SET {}, updated_at=? WHERE id=?", cols),
+            {
+                let mut __star_4: Vec<serde_json::Value> = Vec::new();
+                __star_4.extend(fields.values().cloned().collect::<Vec<_>>().iter().cloned());
+                __star_4.push(
+                    serde_json::to_value(
+                        &((std::time::SystemTime::now()
+                            .duration_since(std::time::UNIX_EPOCH)
+                            .unwrap()
+                            .as_secs_f64()) as i64),
+                    )
+                    .unwrap(),
+                );
+                __star_4.push(serde_json::to_value(&(jid)).unwrap());
+                __star_4
+            },
+        );
     }
 }
 

@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_gvc_theme_i18n.py",
- "dotted": "tests.test_gvc_theme_i18n",
- "coverage": {
   "source": "tests/test_gvc_theme_i18n.py",
   "from": "python",
   "to": "rust",
@@ -9,141 +6,140 @@
   "full": 225,
   "partial": 23,
   "unsupported": [
-   {
-    "src": "tests/test_gvc_theme_i18n.py:41:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:42:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:43:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:44:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_gvc_theme_i18n.py:41:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:42:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:43:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:44:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_gvc_theme_i18n.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:11:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:12:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:14:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:16:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:29:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `DAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:35:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:51:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:61:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:62:19",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:73:19",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:81:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_add_auto_room` inferred from same-module call sites/defaults: name: String, language: String"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:17:20",
-    "node": "Attribute",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path modelled as empty under static import resolution"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:18:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path.insert has no effect under static import resolution"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:20:0",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_gvc_theme_i18n.py:21:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   }
+    {
+      "src": "tests/test_gvc_theme_i18n.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:16:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:29:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `DAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:35:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:51:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:61:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:62:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:73:19",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:81:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_add_auto_room` inferred from same-module call sites/defaults: name: String, language: String"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:17:20",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:18:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:20:0",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_gvc_theme_i18n.py:21:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

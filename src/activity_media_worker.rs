@@ -20,7 +20,11 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -150,10 +154,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -174,10 +175,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -205,10 +203,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -219,11 +214,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -231,20 +222,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -259,19 +244,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -283,8 +263,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -323,14 +302,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -340,13 +313,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -357,16 +333,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -382,11 +352,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -408,9 +374,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -461,14 +425,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -476,9 +434,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -517,9 +473,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -531,10 +485,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -571,10 +522,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -621,12 +569,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -636,10 +603,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -672,38 +636,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -827,8 +777,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -913,7 +862,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -922,17 +874,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -942,7 +906,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -952,8 +919,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -968,10 +936,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -982,32 +958,115 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1039,11 +1098,17 @@ fn __xlate_parse_int(s: &str) -> i64 {
 }
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
-    START.get_or_init(std::time::Instant::now).elapsed().as_secs_f64()
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
 }
 fn __xlate_time_sleep(secs: f64) {
     if secs < 0.0 {
-        __xlate_raise("ValueError", "sleep length must be non-negative".to_string());
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
@@ -1061,7 +1126,10 @@ impl<T> __XlateDeque<T> {
                 __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
             }
         }
-        Self { items: std::collections::VecDeque::new(), maxlen }
+        Self {
+            items: std::collections::VecDeque::new(),
+            maxlen,
+        }
     }
     pub fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
         let mut __d = Self::new(maxlen);
@@ -1187,7 +1255,11 @@ impl<T: PartialEq> __XlateDeque<T> {
     }
     pub fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
         let __len = self.items.len() as i64;
-        let mut __s = if __start < 0 { __len + __start } else { __start };
+        let mut __s = if __start < 0 {
+            __len + __start
+        } else {
+            __start
+        };
         if __s < 0 {
             __s = 0;
         }
@@ -1219,15 +1291,9 @@ impl<T: std::fmt::Debug> std::fmt::Display for __XlateDeque<T> {
         // CPython repr: deque([1, 2]) / deque([1, 2], maxlen=3).
         // Element Debug matches repr for the modelled scalar
         // and container element types.
-        let __items: Vec<String> =
-            self.items.iter().map(|__x| format!("{:?}", __x)).collect();
+        let __items: Vec<String> = self.items.iter().map(|__x| format!("{:?}", __x)).collect();
         match self.maxlen {
-            Some(__m) => write!(
-                __f,
-                "deque([{}], maxlen={})",
-                __items.join(", "),
-                __m
-            ),
+            Some(__m) => write!(__f, "deque([{}], maxlen={})", __items.join(", "), __m),
             None => write!(__f, "deque([{}])", __items.join(", ")),
         }
     }
@@ -1238,10 +1304,7 @@ impl<T: PartialEq> PartialEq for __XlateDeque<T> {
     }
 }
 impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
-    fn serialize<S: serde::Serializer>(
-        &self,
-        __serializer: S,
-    ) -> Result<S::Ok, S::Error> {
+    fn serialize<S: serde::Serializer>(&self, __serializer: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeSeq;
         let mut __seq = __serializer.serialize_seq(Some(self.items.len()))?;
         for __x in &self.items {
@@ -1252,9 +1315,12 @@ impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
 }
 
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -1264,14 +1330,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1284,9 +1363,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1302,19 +1396,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 #[allow(dead_code)]
@@ -1341,9 +1451,8 @@ fn __xlate_temp_candidate(
         .duration_since(std::time::UNIX_EPOCH)
         .map(|__d| __d.as_nanos())
         .unwrap_or(0);
-    let mut __x = (__ns as u64)
-        ^ ((std::process::id() as u64) << 32)
-        ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
     const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
     let mut __rand = String::with_capacity(8);
     for _ in 0..8 {
@@ -1538,10 +1647,7 @@ impl __XlateTempFileInner {
     }
     fn check_open(&self) {
         if self.closed {
-            __xlate_raise(
-                "ValueError",
-                "I/O operation on closed file.".to_string(),
-            );
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
         }
     }
 }
@@ -1594,16 +1700,14 @@ impl __XlateTempFile {
             match __opts.open(&__p) {
                 Ok(__f) => {
                     return Self {
-                        inner: std::rc::Rc::new(std::cell::RefCell::new(
-                            __XlateTempFileInner {
-                                name: __p.to_string_lossy().into_owned(),
-                                file: Some(__f),
-                                delete: __delete,
-                                delete_on_close: __delete_on_close,
-                                closed: false,
-                                text: __text,
-                            },
-                        )),
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
                     };
                 }
                 Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
@@ -1789,25 +1893,105 @@ impl __XlateTempFile {
     }
 }
 
-struct __XlateLock { state: std::sync::Mutex<bool>, cv: std::sync::Condvar }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
 impl __XlateLock {
-    fn new() -> std::sync::Arc<Self> { std::sync::Arc::new(Self { state: std::sync::Mutex::new(false), cv: std::sync::Condvar::new() }) }
-    fn acquire(&self) -> bool { let mut g = self.state.lock().unwrap(); while *g { g = self.cv.wait(g).unwrap(); } *g = true; true }
-    fn release(&self) { let mut g = self.state.lock().unwrap(); if !*g { __xlate_raise("RuntimeError", "release unlocked lock".to_string()); } *g = false; self.cv.notify_one(); }
-    fn locked(&self) -> bool { *self.state.lock().unwrap() }
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
 }
-struct __XlateRLock { state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>, cv: std::sync::Condvar }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
 impl __XlateRLock {
-    fn new() -> std::sync::Arc<Self> { std::sync::Arc::new(Self { state: std::sync::Mutex::new((None, 0)), cv: std::sync::Condvar::new() }) }
-    fn acquire(&self) -> bool { let me = std::thread::current().id(); let mut g = self.state.lock().unwrap(); loop { match g.0 { None => { *g = (Some(me), 1); return true; } Some(owner) if owner == me => { g.1 += 1; return true; } _ => { g = self.cv.wait(g).unwrap(); } } } }
-    fn release(&self) { let me = std::thread::current().id(); let mut g = self.state.lock().unwrap(); if g.0 != Some(me) { __xlate_raise("RuntimeError", "cannot release un-acquired lock".to_string()); } g.1 -= 1; if g.1 == 0 { g.0 = None; self.cv.notify_one(); } }
-    fn locked(&self) -> bool { self.state.lock().unwrap().0.is_some() }
-    fn _is_owned(&self) -> bool { self.state.lock().unwrap().0 == Some(std::thread::current().id()) }
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
 }
-struct __XlateLockGuard { lock: std::sync::Arc<__XlateLock> }
-impl Drop for __XlateLockGuard { fn drop(&mut self) { self.lock.release(); } }
-struct __XlateRLockGuard { lock: std::sync::Arc<__XlateRLock> }
-impl Drop for __XlateRLockGuard { fn drop(&mut self) { self.lock.release(); } }
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
     let __digits = if __neg { &__int_part[1..] } else { __int_part };
@@ -1879,7 +2063,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1899,11 +2087,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1923,11 +2112,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1982,7 +2172,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -2020,7 +2213,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -2045,7 +2241,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -2098,8 +2296,7 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated)
-                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -2199,7 +2396,9 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re.replace_all(__text, __translated.as_str()).into_owned()
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -2207,17 +2406,20 @@ impl __XlatePattern {
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
-        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
     ];
     let mut h: [u32; 8] = [
-        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
     ];
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u64) * 8;
@@ -2229,7 +2431,12 @@ fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut w = [0u32; 64];
         for i in 0..16 {
-            w[i] = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         for i in 16..64 {
             let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
@@ -2274,30 +2481,96 @@ fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
 }
 fn __xlate_sha512(__data: &[u8]) -> Vec<u8> {
     const K: [u64; 80] = [
-        0x428a2f98d728ae22, 0x7137449123ef65cd, 0xb5c0fbcfec4d3b2f, 0xe9b5dba58189dbbc,
-        0x3956c25bf348b538, 0x59f111f1b605d019, 0x923f82a4af194f9b, 0xab1c5ed5da6d8118,
-        0xd807aa98a3030242, 0x12835b0145706fbe, 0x243185be4ee4b28c, 0x550c7dc3d5ffb4e2,
-        0x72be5d74f27b896f, 0x80deb1fe3b1696b1, 0x9bdc06a725c71235, 0xc19bf174cf692694,
-        0xe49b69c19ef14ad2, 0xefbe4786384f25e3, 0x0fc19dc68b8cd5b5, 0x240ca1cc77ac9c65,
-        0x2de92c6f592b0275, 0x4a7484aa6ea6e483, 0x5cb0a9dcbd41fbd4, 0x76f988da831153b5,
-        0x983e5152ee66dfab, 0xa831c66d2db43210, 0xb00327c898fb213f, 0xbf597fc7beef0ee4,
-        0xc6e00bf33da88fc2, 0xd5a79147930aa725, 0x06ca6351e003826f, 0x142929670a0e6e70,
-        0x27b70a8546d22ffc, 0x2e1b21385c26c926, 0x4d2c6dfc5ac42aed, 0x53380d139d95b3df,
-        0x650a73548baf63de, 0x766a0abb3c77b2a8, 0x81c2c92e47edaee6, 0x92722c851482353b,
-        0xa2bfe8a14cf10364, 0xa81a664bbc423001, 0xc24b8b70d0f89791, 0xc76c51a30654be30,
-        0xd192e819d6ef5218, 0xd69906245565a910, 0xf40e35855771202a, 0x106aa07032bbd1b8,
-        0x19a4c116b8d2d0c8, 0x1e376c085141ab53, 0x2748774cdf8eeb99, 0x34b0bcb5e19b48a8,
-        0x391c0cb3c5c95a63, 0x4ed8aa4ae3418acb, 0x5b9cca4f7763e373, 0x682e6ff3d6b2b8a3,
-        0x748f82ee5defb2fc, 0x78a5636f43172f60, 0x84c87814a1f0ab72, 0x8cc702081a6439ec,
-        0x90befffa23631e28, 0xa4506cebde82bde9, 0xbef9a3f7b2c67915, 0xc67178f2e372532b,
-        0xca273eceea26619c, 0xd186b8c721c0c207, 0xeada7dd6cde0eb1e, 0xf57d4f7fee6ed178,
-        0x06f067aa72176fba, 0x0a637dc5a2c898a6, 0x113f9804bef90dae, 0x1b710b35131c471b,
-        0x28db77f523047d84, 0x32caab7b40c72493, 0x3c9ebe0a15c9bebc, 0x431d67c49c100d4c,
-        0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817,
+        0x428a2f98d728ae22,
+        0x7137449123ef65cd,
+        0xb5c0fbcfec4d3b2f,
+        0xe9b5dba58189dbbc,
+        0x3956c25bf348b538,
+        0x59f111f1b605d019,
+        0x923f82a4af194f9b,
+        0xab1c5ed5da6d8118,
+        0xd807aa98a3030242,
+        0x12835b0145706fbe,
+        0x243185be4ee4b28c,
+        0x550c7dc3d5ffb4e2,
+        0x72be5d74f27b896f,
+        0x80deb1fe3b1696b1,
+        0x9bdc06a725c71235,
+        0xc19bf174cf692694,
+        0xe49b69c19ef14ad2,
+        0xefbe4786384f25e3,
+        0x0fc19dc68b8cd5b5,
+        0x240ca1cc77ac9c65,
+        0x2de92c6f592b0275,
+        0x4a7484aa6ea6e483,
+        0x5cb0a9dcbd41fbd4,
+        0x76f988da831153b5,
+        0x983e5152ee66dfab,
+        0xa831c66d2db43210,
+        0xb00327c898fb213f,
+        0xbf597fc7beef0ee4,
+        0xc6e00bf33da88fc2,
+        0xd5a79147930aa725,
+        0x06ca6351e003826f,
+        0x142929670a0e6e70,
+        0x27b70a8546d22ffc,
+        0x2e1b21385c26c926,
+        0x4d2c6dfc5ac42aed,
+        0x53380d139d95b3df,
+        0x650a73548baf63de,
+        0x766a0abb3c77b2a8,
+        0x81c2c92e47edaee6,
+        0x92722c851482353b,
+        0xa2bfe8a14cf10364,
+        0xa81a664bbc423001,
+        0xc24b8b70d0f89791,
+        0xc76c51a30654be30,
+        0xd192e819d6ef5218,
+        0xd69906245565a910,
+        0xf40e35855771202a,
+        0x106aa07032bbd1b8,
+        0x19a4c116b8d2d0c8,
+        0x1e376c085141ab53,
+        0x2748774cdf8eeb99,
+        0x34b0bcb5e19b48a8,
+        0x391c0cb3c5c95a63,
+        0x4ed8aa4ae3418acb,
+        0x5b9cca4f7763e373,
+        0x682e6ff3d6b2b8a3,
+        0x748f82ee5defb2fc,
+        0x78a5636f43172f60,
+        0x84c87814a1f0ab72,
+        0x8cc702081a6439ec,
+        0x90befffa23631e28,
+        0xa4506cebde82bde9,
+        0xbef9a3f7b2c67915,
+        0xc67178f2e372532b,
+        0xca273eceea26619c,
+        0xd186b8c721c0c207,
+        0xeada7dd6cde0eb1e,
+        0xf57d4f7fee6ed178,
+        0x06f067aa72176fba,
+        0x0a637dc5a2c898a6,
+        0x113f9804bef90dae,
+        0x1b710b35131c471b,
+        0x28db77f523047d84,
+        0x32caab7b40c72493,
+        0x3c9ebe0a15c9bebc,
+        0x431d67c49c100d4c,
+        0x4cc5d4becb3e42b6,
+        0x597f299cfc657e2a,
+        0x5fcb6fab3ad6faec,
+        0x6c44198c4a475817,
     ];
     let mut h: [u64; 8] = [
-        0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
-        0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179,
+        0x6a09e667f3bcc908,
+        0xbb67ae8584caa73b,
+        0x3c6ef372fe94f82b,
+        0xa54ff53a5f1d36f1,
+        0x510e527fade682d1,
+        0x9b05688c2b3e6c1f,
+        0x1f83d9abfb41bd6b,
+        0x5be0cd19137e2179,
     ];
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u128) * 8;
@@ -2366,7 +2639,12 @@ fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut w = [0u32; 80];
         for i in 0..16 {
-            w[i] = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         for i in 16..80 {
             w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
@@ -2401,22 +2679,24 @@ fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
 }
 fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
     const S: [u32; 64] = [
-        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
-        5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
-        4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
-        6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5,
+        9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10,
+        15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
     ];
     const K: [u32; 64] = [
-        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
-        0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821,
-        0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8,
-        0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a,
-        0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70,
-        0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665,
-        0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
-        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391,
+        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613,
+        0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193,
+        0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d,
+        0x02441453, 0xd8a1e681, 0xe7d3fbc8, 0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed,
+        0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122,
+        0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa,
+        0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, 0xf4292244,
+        0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb,
+        0xeb86d391,
     ];
-    let (mut a0, mut b0, mut c0, mut d0) = (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
+    let (mut a0, mut b0, mut c0, mut d0) =
+        (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u64) * 8;
     msg.push(0x80);
@@ -2427,7 +2707,12 @@ fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut m = [0u32; 16];
         for i in 0..16 {
-            m[i] = u32::from_le_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            m[i] = u32::from_le_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         let (mut a, mut b, mut c, mut d) = (a0, b0, c0, d0);
         for i in 0..64 {
@@ -2596,7 +2881,6 @@ fn __xlate_uuid4() -> String {
     )
 }
 
-
 // from __future__ import annotations (compile-time only)
 
 // import hashlib (mapped)
@@ -2636,12 +2920,19 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub fn __data_SECRET() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").unwrap_or_else(|_| "".to_string()))
+    DATA.get_or_init(|| {
+        std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").unwrap_or_else(|_| "".to_string())
+    })
 }
 
 pub fn __data_CACHE_TTL_SECONDS() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    *DATA.get_or_init(|| __xlate_parse_int(&std::env::var(&"ACTIVITY_MEDIA_CACHE_TTL_SECONDS").unwrap_or_else(|_| format!("{}", 15 * 60).to_string())))
+    *DATA.get_or_init(|| {
+        __xlate_parse_int(
+            &std::env::var(&"ACTIVITY_MEDIA_CACHE_TTL_SECONDS")
+                .unwrap_or_else(|_| format!("{}", 15 * 60).to_string()),
+        )
+    })
 }
 
 pub const SIGNATURE_TTL_SECONDS: i64 = 60;
@@ -2665,33 +2956,41 @@ pub fn __data__state_lock() -> &'static std::sync::Arc<__XlateRLock> {
     DATA.get_or_init(|| __XlateRLock::new())
 }
 
-pub fn __global__video_locks() -> &'static std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>>> = std::sync::OnceLock::new();
+pub fn __global__video_locks(
+) -> &'static std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>> {
+    static DATA: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>>,
+    > = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn __global__processes() -> &'static std::sync::Mutex<HashMap<String, Popen>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Popen>>> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, Popen>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn __global__status() -> &'static std::sync::Mutex<HashMap<String, String>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn __global__last_access() -> &'static std::sync::Mutex<HashMap<String, f64>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn __global__used_nonces() -> &'static std::sync::Mutex<HashMap<String, f64>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, f64>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn __global__errors() -> &'static std::sync::Mutex<HashMap<String, (f64, String)>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, (f64, String)>>> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, (f64, String)>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
@@ -2700,32 +2999,93 @@ pub struct HlsFailed {
     pub message: String,
 }
 impl HlsFailed {
-    pub fn new(message: String) -> Self { Self { message } }
-    pub fn __xlate_placeholder() -> Self { Self { message: String::new() } }
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
+    }
 }
 impl std::fmt::Display for HlsFailed {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
 }
 
 pub fn _pick_video_source(info: &Value) -> (String, Value) {
-    let mut candidates = { let __v = (__get(&info, "requested_formats")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(vec![info])).unwrap() } };
-    for fmt in { let __v = (candidates); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    let mut candidates = {
+        let __v = (__get(&info, "requested_formats")).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::to_value(&(vec![info])).unwrap()
+        }
+    };
+    for fmt in {
+        let __v = (candidates);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
         let mut url = __get(&fmt, "url");
-        if !((url.is_string())) || !(!(url.as_str().unwrap().to_string()).is_empty()) {
+        if !(url.is_string()) || !(!(url.as_str().unwrap().to_string()).is_empty()) {
             continue;
         }
-        if __len(&candidates) > 1 && __xlate_value_compare("in", &(__get(&fmt, "vcodec")).clone(), &serde_json::to_value(&(((), "none".to_string()))).unwrap()) {
+        if __len(&candidates) > 1
+            && __xlate_value_compare(
+                "in",
+                &(__get(&fmt, "vcodec")).clone(),
+                &serde_json::to_value(&(((), "none".to_string()))).unwrap(),
+            )
+        {
             continue;
         }
-        let mut headers = { let __v = (__get(&fmt, "http_headers")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&info, "http_headers")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } } } };
+        let mut headers = {
+            let __v = (__get(&fmt, "http_headers")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                {
+                    let __v = (__get(&info, "http_headers")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                }
+            }
+        };
         return (url.as_str().unwrap().to_string(), headers);
     }
-    __xlate_raise("RuntimeError", format!("{}", "yt-dlp did not return a playable video stream URL"));
+    __xlate_raise(
+        "RuntimeError",
+        format!("{}", "yt-dlp did not return a playable video stream URL"),
+    );
 }
 
 pub fn _video_lock(video_id: String) -> std::sync::Arc<__XlateLock> {
-    let __lock_0 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-    return { let __ga0 = video_id; let __ga1 = __XlateLock::new(); let mut __g = __global__video_locks().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() };
+    let __lock_0 = {
+        let __l = (__data__state_lock()).clone();
+        __l.acquire();
+        __XlateRLockGuard { lock: __l }
+    };
+    return {
+        let __ga0 = video_id;
+        let __ga1 = __XlateLock::new();
+        let mut __g = __global__video_locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    };
     drop(__lock_0);
 }
 
@@ -2739,19 +3099,33 @@ pub fn _authorized() -> bool {
     let mut timestamp = request.headers.get("X-AGO-Media-Timestamp", "");
     let mut nonce = request.headers.get("X-AGO-Media-Nonce", "");
     let mut signature = request.headers.get("X-AGO-Media-Signature", "");
-    if !((__XlatePattern::new(&"\\d{10,20}").fullmatch(&timestamp)).as_ref().is_some_and(|__x| true)) || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce)).as_ref().is_some_and(|__x| true)) {
+    if !((__XlatePattern::new(&"\\d{10,20}").fullmatch(&timestamp))
+        .as_ref()
+        .is_some_and(|__x| true))
+        || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce))
+            .as_ref()
+            .is_some_and(|__x| true))
+    {
         return false;
     }
     {
         __xlate_install_exc_hook();
         let mut __try_ret_2: Option<bool> = None;
         let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-            if (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - (((timestamp) as i64) as f64)).abs() > (SIGNATURE_TTL_SECONDS as f64) {
-                return Some(false);
-            }
-            None
-        }));
+        let __try_res_1 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                if (std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64()
+                    - (((timestamp) as i64) as f64))
+                    .abs()
+                    > (SIGNATURE_TTL_SECONDS as f64)
+                {
+                    return Some(false);
+                }
+                None
+            }));
         match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -2763,13 +3137,19 @@ pub fn _authorized() -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ValueError") {
-                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                            return Some(false);
-                            None
-                        }));
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                return Some(false);
+                                None
+                            },
+                        ));
                         match __h_res_4 {
-                            Ok(__hr) => { __try_ret_2 = __hr; }
-                            Err(__hp) => { __try_pend_3 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_2 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_3 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_3 = Some(__payload);
@@ -2787,22 +3167,67 @@ pub fn _authorized() -> bool {
         }
     }
     let mut body_hash = __XlateHash::new("sha256", &request.get_data()).hexdigest();
-    let mut signed = format!("POST\n/v1/hls\n{}\n{}\n{}", timestamp, nonce, body_hash).as_bytes().to_vec();
-    let mut expected = __XlateHash { algo: "sha256".to_string(), data: Vec::new(), precomputed: Some(__xlate_hmac_digest("sha256", &__data_SECRET().as_bytes().to_vec(), &signed)) }.hexdigest();
-    if !((signature == expected)) {
+    let mut signed = format!("POST\n/v1/hls\n{}\n{}\n{}", timestamp, nonce, body_hash)
+        .as_bytes()
+        .to_vec();
+    let mut expected = __XlateHash {
+        algo: "sha256".to_string(),
+        data: Vec::new(),
+        precomputed: Some(__xlate_hmac_digest(
+            "sha256",
+            &__data_SECRET().as_bytes().to_vec(),
+            &signed,
+        )),
+    }
+    .hexdigest();
+    if !(signature == expected) {
         return false;
     }
     let mut now = __xlate_monotonic();
-    let __lock_5 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-    for (old, expires) in __global__used_nonces().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+    let __lock_5 = {
+        let __l = (__data__state_lock()).clone();
+        __l.acquire();
+        __XlateRLockGuard { lock: __l }
+    };
+    for (old, expires) in __global__used_nonces()
+        .lock()
+        .unwrap()
+        .clone()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+    {
         if expires <= now {
-            { let __k = old; if __global__used_nonces().lock().unwrap().clone().remove(&__k).is_none() { __xlate_raise("KeyError", format!("'{}'", __k)); } }
+            {
+                let __k = old;
+                if __global__used_nonces()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .remove(&__k)
+                    .is_none()
+                {
+                    __xlate_raise("KeyError", format!("'{}'", __k));
+                }
+            }
         }
     }
-    if __global__used_nonces().lock().unwrap().clone().contains_key(&nonce) {
+    if __global__used_nonces()
+        .lock()
+        .unwrap()
+        .clone()
+        .contains_key(&nonce)
+    {
         return false;
     }
-    { let __k = nonce; let __v = now + (SIGNATURE_TTL_SECONDS as f64); __global__used_nonces().lock().unwrap().insert(__k, __v); }
+    {
+        let __k = nonce;
+        let __v = now + (SIGNATURE_TTL_SECONDS as f64);
+        __global__used_nonces().lock().unwrap().insert(__k, __v);
+    }
     drop(__lock_5);
     true
 }
@@ -2814,51 +3239,170 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
         __xlate_install_exc_hook();
         let mut __try_ret_7: Option<()> = None;
         let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-            let mut options = serde_json::Value::Object(vec![(("format").to_string(), serde_json::to_value(&("bestvideo[height<=720]/best[height<=720]/best")).unwrap()), (("noplaylist").to_string(), serde_json::to_value(&(true)).unwrap()), (("quiet").to_string(), serde_json::to_value(&(true)).unwrap()), (("no_warnings").to_string(), serde_json::to_value(&(true)).unwrap()), (("socket_timeout").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect());
-            // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:119:8)
-            let (mut stream_url, mut headers) = _pick_video_source(info);
-            let mut header_value = (headers.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().filter_map(|__comp_item| { let (key, value) = __comp_item.clone(); Some(format!("{}: {}\r\n", key, __str_of(&value))) })).collect::<Vec<_>>().join("");
-            let mut command = vec!["ffmpeg".to_string(), "-hide_banner".to_string(), "-loglevel".to_string(), "error".to_string()];
-            if !(header_value).is_empty() {
-                command.extend(vec!["-headers".to_string(), header_value]);
-            }
-            command.extend(vec!["-re".to_string(), "-i".to_string(), stream_url, "-map".to_string(), "0:v:0".to_string(), "-an".to_string(), "-c:v".to_string(), "libx264".to_string(), "-preset".to_string(), "ultrafast".to_string(), "-tune".to_string(), "zerolatency".to_string(), "-r".to_string(), "24".to_string(), "-pix_fmt".to_string(), "yuv420p".to_string(), "-g".to_string(), "48".to_string(), "-keyint_min".to_string(), "48".to_string(), "-sc_threshold".to_string(), "0".to_string(), "-force_key_frames".to_string(), "expr:gte(t,n_forced*2)".to_string(), "-f".to_string(), "hls".to_string(), "-hls_time".to_string(), "2".to_string(), "-hls_list_size".to_string(), "0".to_string(), "-hls_flags".to_string(), "independent_segments".to_string(), "-hls_segment_filename".to_string(), directory.join("seg-%06d.ts").to_string_lossy().into_owned(), manifest.to_string_lossy().into_owned()]);
-            process = subprocess.Popen(command);
-            let __lock_9 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-            { let __k = video_id; let __v = process; __global__processes().lock().unwrap().insert(__k, __v); }
-            drop(__lock_9);
-            fn drain_errors(proc: Popen) {
-                if proc.stderr.is_none() {
-                    return Some(());
+        let __try_res_6 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut options = serde_json::Value::Object(
+                    vec![
+                        (
+                            ("format").to_string(),
+                            serde_json::to_value(
+                                &("bestvideo[height<=720]/best[height<=720]/best"),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("noplaylist").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("quiet").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("no_warnings").to_string(),
+                            serde_json::to_value(&(true)).unwrap(),
+                        ),
+                        (
+                            ("socket_timeout").to_string(),
+                            serde_json::to_value(&(10)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                );
+                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:119:8)
+                let (mut stream_url, mut headers) = _pick_video_source(info);
+                let mut header_value = (headers
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
+                    .cloned()
+                    .filter_map(|__comp_item| {
+                        let (key, value) = __comp_item.clone();
+                        Some(format!("{}: {}\r\n", key, __str_of(&value)))
+                    }))
+                .collect::<Vec<_>>()
+                .join("");
+                let mut command = vec![
+                    "ffmpeg".to_string(),
+                    "-hide_banner".to_string(),
+                    "-loglevel".to_string(),
+                    "error".to_string(),
+                ];
+                if !(header_value).is_empty() {
+                    command.extend(vec!["-headers".to_string(), header_value]);
                 }
-                for line in proc.stderr {
-                    line = line.strip();
-                    if line {
-                        stderr_tail.push(line);
-                        __data_logger().error(&format!("[Activity HLS][{}] {}", video_id, line));
+                command.extend(vec![
+                    "-re".to_string(),
+                    "-i".to_string(),
+                    stream_url,
+                    "-map".to_string(),
+                    "0:v:0".to_string(),
+                    "-an".to_string(),
+                    "-c:v".to_string(),
+                    "libx264".to_string(),
+                    "-preset".to_string(),
+                    "ultrafast".to_string(),
+                    "-tune".to_string(),
+                    "zerolatency".to_string(),
+                    "-r".to_string(),
+                    "24".to_string(),
+                    "-pix_fmt".to_string(),
+                    "yuv420p".to_string(),
+                    "-g".to_string(),
+                    "48".to_string(),
+                    "-keyint_min".to_string(),
+                    "48".to_string(),
+                    "-sc_threshold".to_string(),
+                    "0".to_string(),
+                    "-force_key_frames".to_string(),
+                    "expr:gte(t,n_forced*2)".to_string(),
+                    "-f".to_string(),
+                    "hls".to_string(),
+                    "-hls_time".to_string(),
+                    "2".to_string(),
+                    "-hls_list_size".to_string(),
+                    "0".to_string(),
+                    "-hls_flags".to_string(),
+                    "independent_segments".to_string(),
+                    "-hls_segment_filename".to_string(),
+                    directory.join("seg-%06d.ts").to_string_lossy().into_owned(),
+                    manifest.to_string_lossy().into_owned(),
+                ]);
+                process = subprocess.Popen(command);
+                let __lock_9 = {
+                    let __l = (__data__state_lock()).clone();
+                    __l.acquire();
+                    __XlateRLockGuard { lock: __l }
+                };
+                {
+                    let __k = video_id;
+                    let __v = process;
+                    __global__processes().lock().unwrap().insert(__k, __v);
+                }
+                drop(__lock_9);
+                fn drain_errors(proc: Popen) {
+                    if proc.stderr.is_none() {
+                        return Some(());
+                    }
+                    for line in proc.stderr {
+                        line = line.strip();
+                        if line {
+                            stderr_tail.push(line);
+                            __data_logger()
+                                .error(&format!("[Activity HLS][{}] {}", video_id, line));
+                        }
                     }
                 }
-            }
-            threading.Thread().start();
-            let mut deadline = __xlate_monotonic() + (MANIFEST_WAIT_SECONDS as f64);
-            while !(manifest.exists()) && process.poll().is_none() && __xlate_monotonic() < deadline {
-                __xlate_time_sleep(0.25);
-            }
-            if !(manifest.exists()) {
-                if process.poll().is_none() {
-                    process.terminate();
-                    __xlate_raise("RuntimeError", format!("{}", "FFmpeg did not create an HLS manifest in time"));
+                threading.Thread().start();
+                let mut deadline = __xlate_monotonic() + (MANIFEST_WAIT_SECONDS as f64);
+                while !(manifest.exists())
+                    && process.poll().is_none()
+                    && __xlate_monotonic() < deadline
+                {
+                    __xlate_time_sleep(0.25);
                 }
-                __xlate_time_sleep(0.2);
-                let mut reason = { let __v = ((stderr_tail).to_vec().join(" / ")).clone(); if !(__v).is_empty() { __v } else { format!("exit code {}", process.returncode) } };
-                __xlate_raise("RuntimeError", format!("{}", format!("FFmpeg exited before creating a manifest: {}", reason)));
-            }
-            let __lock_10 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-            { let __k = video_id; let __v = "ready".to_string(); __global__status().lock().unwrap().insert(__k, __v); }
-            drop(__lock_10);
-            None
-        }));
+                if !(manifest.exists()) {
+                    if process.poll().is_none() {
+                        process.terminate();
+                        __xlate_raise(
+                            "RuntimeError",
+                            format!("{}", "FFmpeg did not create an HLS manifest in time"),
+                        );
+                    }
+                    __xlate_time_sleep(0.2);
+                    let mut reason = {
+                        let __v = ((stderr_tail).to_vec().join(" / ")).clone();
+                        if !(__v).is_empty() {
+                            __v
+                        } else {
+                            format!("exit code {}", process.returncode)
+                        }
+                    };
+                    __xlate_raise(
+                        "RuntimeError",
+                        format!(
+                            "{}",
+                            format!("FFmpeg exited before creating a manifest: {}", reason)
+                        ),
+                    );
+                }
+                let __lock_10 = {
+                    let __l = (__data__state_lock()).clone();
+                    __l.acquire();
+                    __XlateRLockGuard { lock: __l }
+                };
+                {
+                    let __k = video_id;
+                    let __v = "ready".to_string();
+                    __global__status().lock().unwrap().insert(__k, __v);
+                }
+                drop(__lock_10);
+                None
+            }));
         match __try_res_6 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -2870,22 +3414,55 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            let exc: String = __exc.msg.clone();
-                            let mut detail = __xlate_slice_str(&format!("{}", exc), None, Some(400 as i64), None);
-                            __data_logger().error(&format!("Activity HLS worker failed for {}: {}", video_id, detail));
-                            if { let __v = (process).clone(); if (__v).as_ref().is_some_and(|__x| true) { process.poll().is_none() } else { __v } } {
-                                process.terminate();
-                            }
-                            let __lock_12 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-                            { let __k = video_id; let __v = "error".to_string(); __global__status().lock().unwrap().insert(__k, __v); }
-                            { let __k = video_id; let __v = (__xlate_monotonic(), detail); __global__errors().lock().unwrap().insert(__k, __v); }
-                            drop(__lock_12);
-                            None
-                        }));
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                let exc: String = __exc.msg.clone();
+                                let mut detail = __xlate_slice_str(
+                                    &format!("{}", exc),
+                                    None,
+                                    Some(400 as i64),
+                                    None,
+                                );
+                                __data_logger().error(&format!(
+                                    "Activity HLS worker failed for {}: {}",
+                                    video_id, detail
+                                ));
+                                if {
+                                    let __v = (process).clone();
+                                    if (__v).as_ref().is_some_and(|__x| true) {
+                                        process.poll().is_none()
+                                    } else {
+                                        __v
+                                    }
+                                } {
+                                    process.terminate();
+                                }
+                                let __lock_12 = {
+                                    let __l = (__data__state_lock()).clone();
+                                    __l.acquire();
+                                    __XlateRLockGuard { lock: __l }
+                                };
+                                {
+                                    let __k = video_id;
+                                    let __v = "error".to_string();
+                                    __global__status().lock().unwrap().insert(__k, __v);
+                                }
+                                {
+                                    let __k = video_id;
+                                    let __v = (__xlate_monotonic(), detail);
+                                    __global__errors().lock().unwrap().insert(__k, __v);
+                                }
+                                drop(__lock_12);
+                                None
+                            },
+                        ));
                         match __h_res_11 {
-                            Ok(__hr) => { __try_ret_7 = __hr; }
-                            Err(__hp) => { __try_pend_8 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_7 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_8 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_8 = Some(__payload);
@@ -2905,51 +3482,168 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
 }
 
 pub fn _prepare(video_id: String) -> Option<PathBuf> {
-    { let __r = if true { std::fs::create_dir_all(&CACHE_DIR) } else { std::fs::create_dir(&CACHE_DIR) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
+    {
+        let __r = if true {
+            std::fs::create_dir_all(&CACHE_DIR)
+        } else {
+            std::fs::create_dir(&CACHE_DIR)
+        };
+        match __r {
+            Ok(()) => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
     let mut directory = CACHE_DIR.join(&video_id);
     let mut manifest = directory.join("index.m3u8");
-    let __lock_13 = { let __l = (_video_lock(video_id)).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
-    { let __k = video_id; let __v = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(); __global__last_access().lock().unwrap().insert(__k, __v); }
-    let __lock_14 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-    let mut status = __global__status().lock().unwrap().clone().get(&video_id).cloned();
-    let mut process = __global__processes().lock().unwrap().clone().get(&video_id).cloned();
-    if __xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("error")).unwrap()) {
-        let (mut failed_at, mut detail) = __global__errors().lock().unwrap().clone().get(&video_id).cloned().unwrap_or((0.0, ("unknown error").to_string()));
+    let __lock_13 = {
+        let __l = (_video_lock(video_id)).clone();
+        __l.acquire();
+        __XlateLockGuard { lock: __l }
+    };
+    {
+        let __k = video_id;
+        let __v = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64();
+        __global__last_access().lock().unwrap().insert(__k, __v);
+    }
+    let __lock_14 = {
+        let __l = (__data__state_lock()).clone();
+        __l.acquire();
+        __XlateRLockGuard { lock: __l }
+    };
+    let mut status = __global__status()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&video_id)
+        .cloned();
+    let mut process = __global__processes()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&video_id)
+        .cloned();
+    if __xlate_value_compare(
+        "==",
+        &serde_json::to_value(&(status)).unwrap(),
+        &serde_json::to_value(&("error")).unwrap(),
+    ) {
+        let (mut failed_at, mut detail) = __global__errors()
+            .lock()
+            .unwrap()
+            .clone()
+            .get(&video_id)
+            .cloned()
+            .unwrap_or((0.0, ("unknown error").to_string()));
         if __xlate_monotonic() - failed_at < (ERROR_COOLDOWN_SECONDS as f64) {
             __xlate_raise("HlsFailed|RuntimeError|Exception", format!("{}", detail));
         }
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__errors().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        status = { let _ = (()); None };
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__status().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__errors().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
+        status = {
+            let _ = (());
+            None
+        };
     }
-    if __xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("ready")).unwrap()) && process.is_some() && manifest.exists() {
+    if __xlate_value_compare(
+        "==",
+        &serde_json::to_value(&(status)).unwrap(),
+        &serde_json::to_value(&("ready")).unwrap(),
+    ) && process.is_some()
+        && manifest.exists()
+    {
         let mut code = process.poll();
         if code.is_none() {
             return Some(directory);
         }
-        if code == 0 && std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - manifest.stat().st_mtime < 60 {
+        if code == 0
+            && std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs_f64()
+                - manifest.stat().st_mtime
+                < 60
+        {
             return Some(directory);
         }
     }
-    if __xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("ready")).unwrap()) {
+    if __xlate_value_compare(
+        "==",
+        &serde_json::to_value(&(status)).unwrap(),
+        &serde_json::to_value(&("ready")).unwrap(),
+    ) {
         if process.is_some() && process.poll().is_none() {
             process.terminate();
         }
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__processes().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        status = { let _ = (()); None };
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__status().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
+        {
+            let __ga0 = video_id;
+            let __ga1 = ();
+            let mut __g = __global__processes().lock().unwrap();
+            __g.remove(&__ga0).unwrap_or(__ga1)
+        };
+        status = {
+            let _ = (());
+            None
+        };
     }
     if status.is_none() {
-        { let __r = if true { std::fs::create_dir_all(&directory) } else { std::fs::create_dir(&directory) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-        for old in std::fs::read_dir(&directory).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>() {
-            { let __missing_ok = true; match std::fs::remove_file(&old) { Ok(()) => (), Err(__e) if __missing_ok && __e.kind() == std::io::ErrorKind::NotFound => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
+        {
+            let __r = if true {
+                std::fs::create_dir_all(&directory)
+            } else {
+                std::fs::create_dir(&directory)
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        for old in std::fs::read_dir(&directory)
+            .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+            .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+            .collect::<Vec<std::path::PathBuf>>()
+        {
+            {
+                let __missing_ok = true;
+                match std::fs::remove_file(&old) {
+                    Ok(()) => (),
+                    Err(__e) if __missing_ok && __e.kind() == std::io::ErrorKind::NotFound => (),
+                    Err(__e) => __xlate_raise("OSError", __e.to_string()),
+                }
+            };
         }
-        { let __k = video_id; let __v = "processing".to_string(); __global__status().lock().unwrap().insert(__k, __v); }
+        {
+            let __k = video_id;
+            let __v = "processing".to_string();
+            __global__status().lock().unwrap().insert(__k, __v);
+        }
         threading.Thread().start();
     }
     drop(__lock_14);
     drop(__lock_13);
-    { None }
+    {
+        None
+    }
 }
 
 // UNIMPLEMENTED: decorator `@app.post("/v1/hls")` is unsupported by default (activity_media_worker.py:225:0)
@@ -2958,32 +3652,82 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
 pub fn _cleanup_worker() {
     while true {
         __xlate_time_sleep(60.0);
-        let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
-        let __lock_15 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-        for (video_id, process) in __global__processes().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
-            if now - __global__last_access().lock().unwrap().clone().get(&video_id).cloned().unwrap_or(((0) as f64)) <= (__data_CACHE_TTL_SECONDS() as f64) {
+        let mut now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64();
+        let __lock_15 = {
+            let __l = (__data__state_lock()).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        for (video_id, process) in __global__processes()
+            .lock()
+            .unwrap()
+            .clone()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            if now
+                - __global__last_access()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get(&video_id)
+                    .cloned()
+                    .unwrap_or(((0) as f64))
+                <= (__data_CACHE_TTL_SECONDS() as f64)
+            {
                 continue;
             }
             if process.poll().is_none() {
                 process.terminate();
             }
-            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__processes().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__errors().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            {
+                let __ga0 = video_id;
+                let __ga1 = ();
+                let mut __g = __global__processes().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
+            {
+                let __ga0 = video_id;
+                let __ga1 = ();
+                let mut __g = __global__status().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
+            {
+                let __ga0 = video_id;
+                let __ga1 = ();
+                let mut __g = __global__errors().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
         }
         drop(__lock_15);
         if CACHE_DIR.exists() {
-            for directory in std::fs::read_dir(&CACHE_DIR).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>() {
+            for directory in std::fs::read_dir(&CACHE_DIR)
+                .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+                .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+                .collect::<Vec<std::path::PathBuf>>()
+            {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_17: Option<()> = None;
                     let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                        if directory.is_dir() && now - directory.stat().st_mtime > __data_CACHE_TTL_SECONDS() {
-                            { let _ = std::fs::remove_dir_all(&directory); };
-                        }
-                        None
-                    }));
+                    let __try_res_16 =
+                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            if directory.is_dir()
+                                && now - directory.stat().st_mtime > __data_CACHE_TTL_SECONDS()
+                            {
+                                {
+                                    let _ = std::fs::remove_dir_all(&directory);
+                                };
+                            }
+                            None
+                        }));
                     match __try_res_16 {
                         Ok(__r) => {
                             if __r.is_some() {
@@ -2995,12 +3739,16 @@ pub fn _cleanup_worker() {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "OSError") {
-                                    let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                        None
-                                    }));
+                                    let __h_res_19 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                    );
                                     match __h_res_19 {
-                                        Ok(__hr) => { __try_ret_17 = __hr; }
-                                        Err(__hp) => { __try_pend_18 = Some(__hp); }
+                                        Ok(__hr) => {
+                                            __try_ret_17 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_18 = Some(__hp);
+                                        }
                                     }
                                 } else {
                                     __try_pend_18 = Some(__payload);
@@ -3027,7 +3775,15 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut app = Flask("activity_media_worker".to_string());
         // UNIMPLEMENTED: assignment target is unsupported (activity_media_worker.py:27:0)
-        let mut CACHE_DIR = std::path::PathBuf::from(std::env::var(&"ACTIVITY_MEDIA_CACHE_DIR").unwrap_or_else(|_| std::env::temp_dir().to_string_lossy().into_owned().to_string())).join("agobot-activity-hls");
+        let mut CACHE_DIR = std::path::PathBuf::from(
+            std::env::var(&"ACTIVITY_MEDIA_CACHE_DIR").unwrap_or_else(|_| {
+                std::env::temp_dir()
+                    .to_string_lossy()
+                    .into_owned()
+                    .to_string()
+            }),
+        )
+        .join("agobot-activity-hls");
         logging.basicConfig();
         threading.Thread().start();
         app.run();

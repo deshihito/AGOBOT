@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/trpg/session.py",
- "dotted": "core.game.trpg.session",
- "coverage": {
   "source": "core/game/trpg/session.py",
   "from": "python",
   "to": "rust",
@@ -9,116 +6,115 @@
   "full": 750,
   "partial": 14,
   "unsupported": [
-   {
-    "src": "core/game/trpg/session.py:149:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `remove` has no rule"
-   },
-   {
-    "src": "core/game/trpg/session.py:207:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/game/trpg/session.py:207:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `cls` (no rule; not defined in this module)"
-   }
+    {
+      "src": "core/game/trpg/session.py:149:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `remove` has no rule"
+    },
+    {
+      "src": "core/game/trpg/session.py:207:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/game/trpg/session.py:207:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `cls` (no rule; not defined in this module)"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/trpg/session.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `copy` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/trpg/session.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/trpg/session.py:27:68",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict items lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "core/game/trpg/session.py:27:26",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to serde_json::Value object"
-   },
-   {
-    "src": "core/game/trpg/session.py:35:38",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/game/trpg/session.py:42:15",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/trpg/session.py:65:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/trpg/session.py:90:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/trpg/session.py:95:39",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "core/game/trpg/session.py:118:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/trpg/session.py:133:70",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "core/game/trpg/session.py:136:78",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "core/game/trpg/session.py:168:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/trpg/session.py:177:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "core/game/trpg/session.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `copy` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/trpg/session.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/trpg/session.py:27:68",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/game/trpg/session.py:27:26",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to serde_json::Value object"
+    },
+    {
+      "src": "core/game/trpg/session.py:35:38",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/game/trpg/session.py:42:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/trpg/session.py:65:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/trpg/session.py:90:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/trpg/session.py:95:39",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "core/game/trpg/session.py:118:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/trpg/session.py:133:70",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "core/game/trpg/session.py:136:78",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "core/game/trpg/session.py:168:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/trpg/session.py:177:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

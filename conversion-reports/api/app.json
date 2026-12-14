@@ -1,7 +1,4 @@
 {
- "rel_path": "api/app.py",
- "dotted": "api.app",
- "coverage": {
   "source": "api/app.py",
   "from": "python",
   "to": "rust",
@@ -9,871 +6,870 @@
   "full": 626,
   "partial": 67,
   "unsupported": [
-   {
-    "src": "api/app.py:12:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `fastapi` has no Rust mapping"
-   },
-   {
-    "src": "api/app.py:13:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `pydantic` has no Rust mapping"
-   },
-   {
-    "src": "api/app.py:14:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `psycopg` has no Rust mapping"
-   },
-   {
-    "src": "api/app.py:15:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `psycopg` has no Rust mapping"
-   },
-   {
-    "src": "api/app.py:16:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `psycopg.rows` has no Rust mapping"
-   },
-   {
-    "src": "api/app.py:17:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `psycopg.types.json` has no Rust mapping"
-   },
-   {
-    "src": "api/app.py:18:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `psycopg_pool` has no Rust mapping"
-   },
-   {
-    "src": "api/app.py:67:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from BaseModel is not supported in v1"
-   },
-   {
-    "src": "api/app.py:74:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from BaseModel is not supported in v1"
-   },
-   {
-    "src": "api/app.py:80:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from BaseModel is not supported in v1"
-   },
-   {
-    "src": "api/app.py:93:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from BaseModel is not supported in v1"
-   },
-   {
-    "src": "api/app.py:121:4",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "api/app.py:138:4",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "api/app.py:158:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Identifier` has no rule"
-   },
-   {
-    "src": "api/app.py:162:7",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "`types.get()` has no Rust equivalent"
-   },
-   {
-    "src": "api/app.py:163:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `Jsonb` (no rule; not defined in this module)"
-   },
-   {
-    "src": "api/app.py:164:7",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "`types.get()` has no Rust equivalent"
-   },
-   {
-    "src": "api/app.py:165:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `Json` (no rule; not defined in this module)"
-   },
-   {
-    "src": "api/app.py:181:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:181:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:183:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:183:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:185:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:185:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:189:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:189:63",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:189:104",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:189:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:194:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:196:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:196:50",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Placeholder` has no rule"
-   },
-   {
-    "src": "api/app.py:196:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `join` has no rule"
-   },
-   {
-    "src": "api/app.py:197:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:197:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:200:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:200:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:203:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:203:59",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:203:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:206:15",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:207:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:207:32",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:207:32",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `join` has no rule"
-   },
-   {
-    "src": "api/app.py:212:15",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:214:13",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strip` has no rule"
-   },
-   {
-    "src": "api/app.py:217:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:217:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `join` has no rule"
-   },
-   {
-    "src": "api/app.py:222:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Identifier` has no rule"
-   },
-   {
-    "src": "api/app.py:226:4",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "api/app.py:297:17",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:297:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:297:63",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Identifier` has no rule"
-   },
-   {
-    "src": "api/app.py:297:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:297:17",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `join` has no rule"
-   },
-   {
-    "src": "api/app.py:298:16",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `SQL` has no rule"
-   },
-   {
-    "src": "api/app.py:298:58",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Identifier` has no rule"
-   },
-   {
-    "src": "api/app.py:298:84",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Identifier` has no rule"
-   },
-   {
-    "src": "api/app.py:298:16",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `format` has no rule"
-   },
-   {
-    "src": "api/app.py:299:4",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "api/app.py:310:0",
-    "node": "Decorator",
-    "rule": "py-decorator",
-    "reason": "decorator `@asynccontextmanager` is unsupported by default"
-   },
-   {
-    "src": "api/app.py:315:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "api/app.py:315:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `ConnectionPool` (no rule; not defined in this module)"
-   },
-   {
-    "src": "api/app.py:323:4",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "api/app.py:323:4",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `open` has no rule"
-   },
-   {
-    "src": "api/app.py:326:8",
-    "node": "Yield",
-    "rule": null,
-    "reason": "expression Yield is not supported in v1"
-   },
-   {
-    "src": "api/app.py:328:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `close` has no rule"
-   },
-   {
-    "src": "api/app.py:335:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "api/app.py:342:12",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "api/app.py:343:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "api/app.py:346:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "api/app.py:346:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `HTTPException` (no rule; not defined in this module)"
-   },
-   {
-    "src": "api/app.py:351:0",
-    "node": "Decorator",
-    "rule": "py-decorator",
-    "reason": "decorator `@app.get(\"/healthz\")` is unsupported by default"
-   },
-   {
-    "src": "api/app.py:354:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "api/app.py:363:0",
-    "node": "Decorator",
-    "rule": "py-decorator",
-    "reason": "decorator `@app.post(\"/v1/query\")` is unsupported by default"
-   },
-   {
-    "src": "api/app.py:366:4",
-    "node": "Try",
-    "rule": "py-try-unmodeled-exc",
-    "reason": "except handler for unmodeled exception `HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
-   },
-   {
-    "src": "api/app.py:379:0",
-    "node": "Decorator",
-    "rule": "py-decorator",
-    "reason": "decorator `@app.post(\"/v1/rpc\")` is unsupported by default"
-   },
-   {
-    "src": "api/app.py:382:4",
-    "node": "Try",
-    "rule": "py-try-unmodeled-exc",
-    "reason": "except handler for unmodeled exception `HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
-   },
-   {
-    "src": "api/app.py:331:6",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "api/app.py:331:6",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `FastAPI` (no rule; not defined in this module)"
-   }
+    {
+      "src": "api/app.py:12:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `fastapi` has no Rust mapping"
+    },
+    {
+      "src": "api/app.py:13:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `pydantic` has no Rust mapping"
+    },
+    {
+      "src": "api/app.py:14:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `psycopg` has no Rust mapping"
+    },
+    {
+      "src": "api/app.py:15:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `psycopg` has no Rust mapping"
+    },
+    {
+      "src": "api/app.py:16:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `psycopg.rows` has no Rust mapping"
+    },
+    {
+      "src": "api/app.py:17:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `psycopg.types.json` has no Rust mapping"
+    },
+    {
+      "src": "api/app.py:18:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `psycopg_pool` has no Rust mapping"
+    },
+    {
+      "src": "api/app.py:67:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from BaseModel is not supported in v1"
+    },
+    {
+      "src": "api/app.py:74:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from BaseModel is not supported in v1"
+    },
+    {
+      "src": "api/app.py:80:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from BaseModel is not supported in v1"
+    },
+    {
+      "src": "api/app.py:93:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from BaseModel is not supported in v1"
+    },
+    {
+      "src": "api/app.py:121:4",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "api/app.py:138:4",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "api/app.py:158:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Identifier` has no rule"
+    },
+    {
+      "src": "api/app.py:162:7",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "`types.get()` has no Rust equivalent"
+    },
+    {
+      "src": "api/app.py:163:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `Jsonb` (no rule; not defined in this module)"
+    },
+    {
+      "src": "api/app.py:164:7",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "`types.get()` has no Rust equivalent"
+    },
+    {
+      "src": "api/app.py:165:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `Json` (no rule; not defined in this module)"
+    },
+    {
+      "src": "api/app.py:181:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:181:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:183:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:183:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:185:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:185:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:189:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:189:63",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:189:104",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:189:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:194:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:196:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:196:50",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Placeholder` has no rule"
+    },
+    {
+      "src": "api/app.py:196:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `join` has no rule"
+    },
+    {
+      "src": "api/app.py:197:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:197:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:200:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:200:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:203:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:203:59",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:203:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:206:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:207:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:207:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:207:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `join` has no rule"
+    },
+    {
+      "src": "api/app.py:212:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:214:13",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "api/app.py:217:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:217:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `join` has no rule"
+    },
+    {
+      "src": "api/app.py:222:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Identifier` has no rule"
+    },
+    {
+      "src": "api/app.py:226:4",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "api/app.py:297:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:297:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:297:63",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Identifier` has no rule"
+    },
+    {
+      "src": "api/app.py:297:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:297:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `join` has no rule"
+    },
+    {
+      "src": "api/app.py:298:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `SQL` has no rule"
+    },
+    {
+      "src": "api/app.py:298:58",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Identifier` has no rule"
+    },
+    {
+      "src": "api/app.py:298:84",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Identifier` has no rule"
+    },
+    {
+      "src": "api/app.py:298:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "api/app.py:299:4",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "api/app.py:310:0",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@asynccontextmanager` is unsupported by default"
+    },
+    {
+      "src": "api/app.py:315:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "api/app.py:315:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `ConnectionPool` (no rule; not defined in this module)"
+    },
+    {
+      "src": "api/app.py:323:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "api/app.py:323:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `open` has no rule"
+    },
+    {
+      "src": "api/app.py:326:8",
+      "node": "Yield",
+      "rule": null,
+      "reason": "expression Yield is not supported in v1"
+    },
+    {
+      "src": "api/app.py:328:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `close` has no rule"
+    },
+    {
+      "src": "api/app.py:335:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "api/app.py:342:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "api/app.py:343:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "api/app.py:346:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "api/app.py:346:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `HTTPException` (no rule; not defined in this module)"
+    },
+    {
+      "src": "api/app.py:351:0",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@app.get(\"/healthz\")` is unsupported by default"
+    },
+    {
+      "src": "api/app.py:354:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "api/app.py:363:0",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@app.post(\"/v1/query\")` is unsupported by default"
+    },
+    {
+      "src": "api/app.py:366:4",
+      "node": "Try",
+      "rule": "py-try-unmodeled-exc",
+      "reason": "except handler for unmodeled exception `HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+    },
+    {
+      "src": "api/app.py:379:0",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@app.post(\"/v1/rpc\")` is unsupported by default"
+    },
+    {
+      "src": "api/app.py:382:4",
+      "node": "Try",
+      "rule": "py-try-unmodeled-exc",
+      "reason": "except handler for unmodeled exception `HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+    },
+    {
+      "src": "api/app.py:331:6",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "api/app.py:331:6",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `FastAPI` (no rule; not defined in this module)"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "api/app.py:4:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `hmac` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "api/app.py:5:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "api/app.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "api/app.py:7:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "api/app.py:8:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "api/app.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "api/app.py:20:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "api/app.py:24:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `TABLES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "api/app.py:24:9",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:24:19",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:36:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `RPC_ARGUMENTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "api/app.py:37:22",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:37:32",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:38:28",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:38:38",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:39:29",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:39:39",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:40:35",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:40:45",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:41:43",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:41:53",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:42:44",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:42:54",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:43:52",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:43:62",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:44:33",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:44:43",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:45:29",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:45:39",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:46:25",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:46:35",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:51:30",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:51:40",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:52:33",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:52:43",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:53:29",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:53:39",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:54:24",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:54:34",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:55:27",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:55:37",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:57:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `RPC_SCALAR_RESULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "api/app.py:57:21",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:57:31",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:62:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `FILTER_OPERATORS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "api/app.py:62:19",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:62:29",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:100:15",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "api/app.py:102:65",
-    "node": "Call",
-    "rule": "py-stdlib-hmac",
-    "reason": "compare_digest modelled as equality (timing differs)"
-   },
-   {
-    "src": "api/app.py:111:0",
-    "node": "AnnAssign",
-    "rule": "py-global",
-    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-   },
-   {
-    "src": "api/app.py:111:58",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "api/app.py:112:0",
-    "node": "AnnAssign",
-    "rule": "py-global",
-    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-   },
-   {
-    "src": "api/app.py:112:57",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "api/app.py:173:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "api/app.py:188:24",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:214:12",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "api/app.py:294:33",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "api/app.py:311:10",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "api/app.py:312:14",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "api/app.py:345:4",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "api/app.py:351:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `healthz` inferred as `Value`"
-   },
-   {
-    "src": "api/app.py:357:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "api/app.py:363:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `query` inferred as `Value`"
-   },
-   {
-    "src": "api/app.py:379:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `rpc` inferred as `Value`"
-   }
+    {
+      "src": "api/app.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `hmac` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "api/app.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "api/app.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "api/app.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "api/app.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "api/app.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "api/app.py:20:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "api/app.py:24:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TABLES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "api/app.py:24:9",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:24:19",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:36:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `RPC_ARGUMENTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "api/app.py:37:22",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:37:32",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:38:28",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:38:38",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:39:29",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:39:39",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:40:35",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:40:45",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:41:43",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:41:53",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:42:44",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:42:54",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:43:52",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:43:62",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:44:33",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:44:43",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:45:29",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:45:39",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:46:25",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:46:35",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:51:30",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:51:40",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:52:33",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:52:43",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:53:29",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:53:39",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:54:24",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:54:34",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:55:27",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:55:37",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:57:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `RPC_SCALAR_RESULTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "api/app.py:57:21",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:57:31",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:62:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `FILTER_OPERATORS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "api/app.py:62:19",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:62:29",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:100:15",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "api/app.py:102:65",
+      "node": "Call",
+      "rule": "py-stdlib-hmac",
+      "reason": "compare_digest modelled as equality (timing differs)"
+    },
+    {
+      "src": "api/app.py:111:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "api/app.py:111:58",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "api/app.py:112:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "api/app.py:112:57",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "api/app.py:173:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "api/app.py:188:24",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:214:12",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "api/app.py:294:33",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "api/app.py:311:10",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "api/app.py:312:14",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "api/app.py:345:4",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "api/app.py:351:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `healthz` inferred as `Value`"
+    },
+    {
+      "src": "api/app.py:357:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "api/app.py:363:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `query` inferred as `Value`"
+    },
+    {
+      "src": "api/app.py:379:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `rpc` inferred as `Value`"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

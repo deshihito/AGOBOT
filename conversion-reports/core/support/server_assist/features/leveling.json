@@ -1,154 +1,150 @@
 {
- "rel_path": "core/support/server_assist/features/leveling.py",
- "dotted": "core.support.server_assist.features.leveling",
- "coverage": {
   "source": "core/support/server_assist/features/leveling.py",
   "from": "python",
   "to": "rust",
   "total": 296,
-  "full": 268,
-  "partial": 19,
+  "full": 267,
+  "partial": 20,
   "unsupported": [
-   {
-    "src": "core/support/server_assist/features/leveling.py:13:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:65:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get_role` has no rule"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:66:23",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:78:14",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:78:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_roles` has no rule"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:124:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `callback` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:133:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:171:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_toggle_require` has unannotated parameter(s): view, interaction, value"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:179:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from AssistFeatureView is not supported in v1"
-   }
+    {
+      "src": "core/support/server_assist/features/leveling.py:13:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:65:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_role` has no rule"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:66:23",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:78:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:78:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_roles` has no rule"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:124:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `callback` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:133:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:171:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_toggle_require` has unannotated parameter(s): view, interaction, value"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:179:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from AssistFeatureView is not supported in v1"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/support/server_assist/features/leveling.py:4:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:5:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:8:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:15:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:20:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:31:30",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:34:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:44:36",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict items lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:51:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:80:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:98:30",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:99:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/support/server_assist/features/leveling.py:117:23",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict items lowered to Vec (insertion order not preserved)"
-   }
+    {
+      "src": "core/support/server_assist/features/leveling.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:8:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:15:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:20:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:31:30",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:34:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:44:36",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:51:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:80:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:98:30",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:99:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_assist/features/leveling.py:117:23",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

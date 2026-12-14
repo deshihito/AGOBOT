@@ -31,7 +31,11 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -161,10 +165,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -185,10 +186,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -216,10 +214,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -230,11 +225,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -242,20 +233,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -270,19 +255,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -294,8 +274,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -334,14 +313,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -351,13 +324,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -368,16 +344,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -393,11 +363,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -419,9 +385,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -472,14 +436,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -487,9 +445,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -528,9 +484,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -542,10 +496,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -582,10 +533,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -632,12 +580,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -647,10 +614,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -683,38 +647,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -838,8 +788,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -916,7 +865,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -925,17 +877,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -945,7 +909,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -955,8 +922,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -971,10 +939,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -985,7 +961,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -1019,10 +997,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1076,10 +1062,7 @@ impl std::fmt::Debug for __XlateObject {
     }
 }
 impl serde::Serialize for __XlateObject {
-    fn serialize<S: serde::Serializer>(
-        &self,
-        serializer: S,
-    ) -> Result<S::Ok, S::Error> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         // A bare object() has no JSON representation; absorbed
         // into a Value slot it becomes an empty object (identity
         // is lost, as with any object -> JSON absorption).
@@ -1089,9 +1072,12 @@ impl serde::Serialize for __XlateObject {
 }
 
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -1101,14 +1087,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1121,9 +1120,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1139,19 +1153,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 #[allow(dead_code)]
@@ -1178,9 +1208,8 @@ fn __xlate_temp_candidate(
         .duration_since(std::time::UNIX_EPOCH)
         .map(|__d| __d.as_nanos())
         .unwrap_or(0);
-    let mut __x = (__ns as u64)
-        ^ ((std::process::id() as u64) << 32)
-        ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
     const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
     let mut __rand = String::with_capacity(8);
     for _ in 0..8 {
@@ -1375,10 +1404,7 @@ impl __XlateTempFileInner {
     }
     fn check_open(&self) {
         if self.closed {
-            __xlate_raise(
-                "ValueError",
-                "I/O operation on closed file.".to_string(),
-            );
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
         }
     }
 }
@@ -1431,16 +1457,14 @@ impl __XlateTempFile {
             match __opts.open(&__p) {
                 Ok(__f) => {
                     return Self {
-                        inner: std::rc::Rc::new(std::cell::RefCell::new(
-                            __XlateTempFileInner {
-                                name: __p.to_string_lossy().into_owned(),
-                                file: Some(__f),
-                                delete: __delete,
-                                delete_on_close: __delete_on_close,
-                                closed: false,
-                                text: __text,
-                            },
-                        )),
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
                     };
                 }
                 Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
@@ -1626,25 +1650,105 @@ impl __XlateTempFile {
     }
 }
 
-struct __XlateLock { state: std::sync::Mutex<bool>, cv: std::sync::Condvar }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
 impl __XlateLock {
-    fn new() -> std::sync::Arc<Self> { std::sync::Arc::new(Self { state: std::sync::Mutex::new(false), cv: std::sync::Condvar::new() }) }
-    fn acquire(&self) -> bool { let mut g = self.state.lock().unwrap(); while *g { g = self.cv.wait(g).unwrap(); } *g = true; true }
-    fn release(&self) { let mut g = self.state.lock().unwrap(); if !*g { __xlate_raise("RuntimeError", "release unlocked lock".to_string()); } *g = false; self.cv.notify_one(); }
-    fn locked(&self) -> bool { *self.state.lock().unwrap() }
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
 }
-struct __XlateRLock { state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>, cv: std::sync::Condvar }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
 impl __XlateRLock {
-    fn new() -> std::sync::Arc<Self> { std::sync::Arc::new(Self { state: std::sync::Mutex::new((None, 0)), cv: std::sync::Condvar::new() }) }
-    fn acquire(&self) -> bool { let me = std::thread::current().id(); let mut g = self.state.lock().unwrap(); loop { match g.0 { None => { *g = (Some(me), 1); return true; } Some(owner) if owner == me => { g.1 += 1; return true; } _ => { g = self.cv.wait(g).unwrap(); } } } }
-    fn release(&self) { let me = std::thread::current().id(); let mut g = self.state.lock().unwrap(); if g.0 != Some(me) { __xlate_raise("RuntimeError", "cannot release un-acquired lock".to_string()); } g.1 -= 1; if g.1 == 0 { g.0 = None; self.cv.notify_one(); } }
-    fn locked(&self) -> bool { self.state.lock().unwrap().0.is_some() }
-    fn _is_owned(&self) -> bool { self.state.lock().unwrap().0 == Some(std::thread::current().id()) }
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
 }
-struct __XlateLockGuard { lock: std::sync::Arc<__XlateLock> }
-impl Drop for __XlateLockGuard { fn drop(&mut self) { self.lock.release(); } }
-struct __XlateRLockGuard { lock: std::sync::Arc<__XlateRLock> }
-impl Drop for __XlateRLockGuard { fn drop(&mut self) { self.lock.release(); } }
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
     let __p_cow = __p_in.as_ref().to_string_lossy();
     let __p: &str = __p_cow.as_ref();
@@ -1816,7 +1920,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1836,11 +1944,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1860,11 +1969,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1919,7 +2029,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1957,7 +2070,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -1982,7 +2098,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -2043,13 +2161,21 @@ pub fn __data__MISSING() -> &'static __XlateObject {
     DATA.get_or_init(|| __XlateObject::new())
 }
 
-pub fn __global__file_locks() -> &'static std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>>> = std::sync::OnceLock::new();
+pub fn __global__file_locks(
+) -> &'static std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>> {
+    static DATA: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<String, std::sync::Arc<__XlateLock>>>,
+    > = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
 pub fn _lock_for(path: String) -> std::sync::Arc<__XlateLock> {
-    { let __ga0 = __xlate_abspath(&path); let __ga1 = __XlateLock::new(); let mut __g = __global__file_locks().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() }
+    {
+        let __ga0 = __xlate_abspath(&path);
+        let __ga1 = __XlateLock::new();
+        let mut __g = __global__file_locks().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    }
 }
 
 pub fn _value_matches(mut value: &Value, r#match: &Value) -> bool {
@@ -2058,10 +2184,14 @@ pub fn _value_matches(mut value: &Value, r#match: &Value) -> bool {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<bool> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                value = serde_json::from_str::<serde_json::Value>(&value.as_str().unwrap().to_string()).unwrap();
-                None
-            }));
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                    value = serde_json::from_str::<serde_json::Value>(
+                        &value.as_str().unwrap().to_string(),
+                    )
+                    .unwrap();
+                    None
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2073,13 +2203,19 @@ pub fn _value_matches(mut value: &Value, r#match: &Value) -> bool {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                return Some(false);
-                                None
-                            }));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<bool> {
+                                    return Some(false);
+                                    None
+                                },
+                            ));
                             match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -2097,15 +2233,46 @@ pub fn _value_matches(mut value: &Value, r#match: &Value) -> bool {
             }
         }
     }
-    if !((value.is_object())) {
+    if !(value.is_object()) {
         return false;
     }
-    r#match.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(key, expected)| __get(&value, key) == expected)
+    r#match
+        .as_object()
+        .unwrap()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
+        .all(|(key, expected)| __get(&value, key) == expected)
 }
 
 pub fn is_missing_table(error: Exception) -> bool {
-    let mut text = format!("{} {} {}", getattr(error, "code", ""), getattr(error, "message", ""), error);
-    { let __t = (("TABLE_NOT_FOUND".to_string(), "TABLE_NOT_ALLOWED".to_string(), "PGRST205".to_string(), "42P01".to_string(), ("does not exist").to_string(), ("Could not find the table").to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.any(|s| text.contains(&(*s)))
+    let mut text = format!(
+        "{} {} {}",
+        getattr(error, "code", ""),
+        getattr(error, "message", ""),
+        error
+    );
+    {
+        let __t = ((
+            "TABLE_NOT_FOUND".to_string(),
+            "TABLE_NOT_ALLOWED".to_string(),
+            "PGRST205".to_string(),
+            "42P01".to_string(),
+            ("does not exist").to_string(),
+            ("Could not find the table").to_string(),
+        ));
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+        ]
+        .into_iter()
+    }
+    .any(|s| text.contains(&(*s)))
 }
 
 pub struct KVStore {
@@ -2126,18 +2293,48 @@ pub struct KVStore {
     pub _local_versions: HashMap<String, i64>,
 }
 impl KVStore {
-    pub fn __xlate_placeholder() -> Self { Self { namespace: String::new(), client: serde_json::Value::Null, path: String::new(), timeout: 0.0f64, retry_delay: 0.0f64, max_retry_delay: 0.0f64, _remote_only: false, _remote_disabled: false, _warned: false, _remote_down: false, _pending: serde_json::Value::Null, _locks: std::collections::HashMap::new(), _tasks: std::collections::HashSet::new(), _retry_task: None, _local_versions: std::collections::HashMap::new() } }
-    pub fn new(namespace: String, mut client: &Value, path: Option<String>, timeout: f64, retry_delay: f64, max_retry_delay: f64, remote_only: bool) -> Self {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            namespace: String::new(),
+            client: serde_json::Value::Null,
+            path: String::new(),
+            timeout: 0.0f64,
+            retry_delay: 0.0f64,
+            max_retry_delay: 0.0f64,
+            _remote_only: false,
+            _remote_disabled: false,
+            _warned: false,
+            _remote_down: false,
+            _pending: serde_json::Value::Null,
+            _locks: std::collections::HashMap::new(),
+            _tasks: std::collections::HashSet::new(),
+            _retry_task: None,
+            _local_versions: std::collections::HashMap::new(),
+        }
+    }
+    pub fn new(
+        namespace: String,
+        mut client: &Value,
+        path: Option<String>,
+        timeout: f64,
+        retry_delay: f64,
+        max_retry_delay: f64,
+        remote_only: bool,
+    ) -> Self {
         if client == __data__MISSING() {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_5: Option<Self> = None;
                 let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Self> {
-                    // project import `config` resolved via crate::
-                    client = { let _ = (getattr(config, "db_api", ())); &serde_json::Value::Null };
-                    None
-                }));
+                let __try_res_4 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Self> {
+                        // project import `config` resolved via crate::
+                        client = {
+                            let _ = (getattr(config, "db_api", ()));
+                            &serde_json::Value::Null
+                        };
+                        None
+                    }));
                 match __try_res_4 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -2149,13 +2346,22 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Self> {
-                                    client = { let _ = (()); &serde_json::Value::Null };
-                                    None
-                                }));
+                                let __h_res_7 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Self> {
+                                        client = {
+                                            let _ = (());
+                                            &serde_json::Value::Null
+                                        };
+                                        None
+                                    }),
+                                );
                                 match __h_res_7 {
-                                    Ok(__hr) => { __try_ret_5 = __hr; }
-                                    Err(__hp) => { __try_pend_6 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_5 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_6 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_6 = Some(__payload);
@@ -2174,10 +2380,47 @@ impl KVStore {
             }
         }
         _instances.add(self);
-        Self { namespace, client: (client).clone(), path: { let __v = (path).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"BOT_KV_FILE").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { DEFAULT_PATH.to_string() } } } }, timeout, retry_delay, max_retry_delay, _remote_only: remote_only, _remote_disabled: false, _warned: false, _remote_down: false, _pending: if remote_only { serde_json::Value::Object(vec![].into_iter().collect()) } else { self._load_pending() }, _locks: HashMap::new(), _tasks: std::collections::HashSet::new(), _retry_task: None, _local_versions: HashMap::new() }
+        Self {
+            namespace,
+            client: (client).clone(),
+            path: {
+                let __v = (path).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    __v.unwrap()
+                } else {
+                    {
+                        let __v = (std::env::var(&"BOT_KV_FILE").ok()).clone();
+                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                            __v.unwrap()
+                        } else {
+                            DEFAULT_PATH.to_string()
+                        }
+                    }
+                }
+            },
+            timeout,
+            retry_delay,
+            max_retry_delay,
+            _remote_only: remote_only,
+            _remote_disabled: false,
+            _warned: false,
+            _remote_down: false,
+            _pending: if remote_only {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            } else {
+                self._load_pending()
+            },
+            _locks: HashMap::new(),
+            _tasks: std::collections::HashSet::new(),
+            _retry_task: None,
+            _local_versions: HashMap::new(),
+        }
     }
     pub fn remote_enabled(&self) -> bool {
-        __xlate_value_compare("is-not", &self.client, &{ let _ = (()); serde_json::Value::Null }) && !(self._remote_disabled)
+        __xlate_value_compare("is-not", &self.client, &{
+            let _ = (());
+            serde_json::Value::Null
+        }) && !(self._remote_disabled)
     }
     pub fn has_pending(&self) -> bool {
         __truthy(&(self._pending))
@@ -2189,15 +2432,32 @@ impl KVStore {
         if !(self._remote_down) {
             self._remote_down = true;
             self._warned = true;
-            __data_logger().warning(&format!("自前API の {} を {} できませんでした。ローカルのファイル（{}）を使います{}: {}", TABLE, action, self.path, if self._remote_disabled { "（テーブルがありません。docs/sql/bot_kv.sql を実行してください）" } else { "" }, error));
+            __data_logger().warning(&format!(
+                "自前API の {} を {} できませんでした。ローカルのファイル（{}）を使います{}: {}",
+                TABLE,
+                action,
+                self.path,
+                if self._remote_disabled {
+                    "（テーブルがありません。docs/sql/bot_kv.sql を実行してください）"
+                } else {
+                    ""
+                },
+                error
+            ));
         } else {
-            __data_logger().debug(&format!("自前API の {} を {} できませんでした: {}", TABLE, action, error));
+            __data_logger().debug(&format!(
+                "自前API の {} を {} できませんでした: {}",
+                TABLE, action, error
+            ));
         }
     }
     pub fn _remote_recovered(&self, action: String) {
         if self._remote_down {
             self._remote_down = false;
-            __data_logger().info(&format!("自前API の {} への接続が復旧しました（{}）", TABLE, action));
+            __data_logger().info(&format!(
+                "自前API の {} への接続が復旧しました（{}）",
+                TABLE, action
+            ));
         }
     }
     pub async fn _wait_for_thread(&self, future: Future) -> bool {
@@ -2213,10 +2473,11 @@ impl KVStore {
                 __xlate_install_exc_hook();
                 let mut __try_ret_10: Option<bool> = None;
                 let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                    future.exception();
-                    None
-                }));
+                let __try_res_9 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                        future.exception();
+                        None
+                    }));
                 match __try_res_9 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -2228,12 +2489,16 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                    None
-                                }));
+                                let __h_res_12 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
+                                );
                                 match __h_res_12 {
-                                    Ok(__hr) => { __try_ret_10 = __hr; }
-                                    Err(__hp) => { __try_pend_11 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_10 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_11 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_11 = Some(__payload);
@@ -2255,7 +2520,25 @@ impl KVStore {
     }
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): build (core/support/storage.py:162:4)
     pub fn _row(&self, key: String, value: &Value) -> Value {
-        serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&(self.namespace)).unwrap()), (("key").to_string(), serde_json::to_value(&(key)).unwrap()), (("value").to_string(), (value).clone()), (("updated_at").to_string(), serde_json::to_value(&(datetime.datetime.now(datetime.timezone.utc).isoformat())).unwrap())].into_iter().collect())
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("namespace").to_string(),
+                    serde_json::to_value(&(self.namespace)).unwrap(),
+                ),
+                (("key").to_string(), serde_json::to_value(&(key)).unwrap()),
+                (("value").to_string(), (value).clone()),
+                (
+                    ("updated_at").to_string(),
+                    serde_json::to_value(
+                        &(datetime.datetime.now(datetime.timezone.utc).isoformat()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub async fn _upsert_remote(&self, key: String, value: &Value) {
         let mut row = self._row(key, value);
@@ -2267,9 +2550,23 @@ impl KVStore {
         while true {
             // UNIMPLEMENTED: return type of `build` cannot be determined uniquely from its return statements (core/support/storage.py:193:12)
             let mut response = (self._run(build)).await;
-            let mut rows = { let __v = (getattr(response, "data", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
+            let mut rows = {
+                let __v = (getattr(response, "data", ())).clone();
+                if {
+                    let _ = (__v);
+                    false
+                } {
+                    __v
+                } else {
+                    vec![]
+                }
+            }
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
             for row in rows {
-                result[format!("{}", __xlate_str_index(&row, "key" as i64))] = serde_json::to_value(&(row.get("value"))).unwrap();
+                result[format!("{}", __xlate_str_index(&row, "key" as i64))] =
+                    serde_json::to_value(&(row.get("value"))).unwrap();
             }
             if ((rows).len() as i64) < PAGE_SIZE {
                 break;
@@ -2280,7 +2577,10 @@ impl KVStore {
     }
     pub async fn _load_remote_only(&self, r#match: Option<Value>) -> Value {
         if !(self.remote_enabled()) {
-            __xlate_raise("RuntimeError", format!("{}", "remote_only の KVStore は自前APIが使えません"));
+            __xlate_raise(
+                "RuntimeError",
+                format!("{}", "remote_only の KVStore は自前APIが使えません"),
+            );
         }
         let mut result: Value = serde_json::Value::Null;
         {
@@ -2290,7 +2590,8 @@ impl KVStore {
             let __try_res_13 = __xlate_catch_future((async || -> Option<Value> {
                 result = (self._fetch_remote(r#match)).await;
                 None
-            })()).await;
+            })())
+            .await;
             match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2302,15 +2603,21 @@ impl KVStore {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                let error: String = __exc.msg.clone();
-                                self._remote_failed("読み込み".to_string(), error);
-                                __xlate_raise(&__exc.kind, __exc.msg.clone());
-                                None
-                            }));
+                            let __h_res_16 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    let error: String = __exc.msg.clone();
+                                    self._remote_failed("読み込み".to_string(), error);
+                                    __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                    None
+                                }),
+                            );
                             match __h_res_16 {
-                                Ok(__hr) => { __try_ret_14 = __hr; }
-                                Err(__hp) => { __try_pend_15 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_14 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_15 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_15 = Some(__payload);
@@ -2331,7 +2638,14 @@ impl KVStore {
         result
     }
     pub async fn _delete_remote(&self, key: String) {
-        (self._run(|| self.client.table(TABLE).delete().eq("namespace", self.namespace).eq("key", key))).await;
+        (self._run(|| {
+            self.client
+                .table(TABLE)
+                .delete()
+                .eq("namespace", self.namespace)
+                .eq("key", key)
+        }))
+        .await;
     }
     pub fn _lock_for_key(&self, key: String) -> Lock {
         let mut lock = self._locks.get(&key).cloned();
@@ -2342,7 +2656,9 @@ impl KVStore {
     }
     pub fn _spawn(&self, coro: Option<bool>) -> Task {
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-        { self._tasks.insert(task); };
+        {
+            self._tasks.insert(task);
+        };
         task.add_done_callback(self._tasks.discard);
         task
     }
@@ -2363,14 +2679,42 @@ impl KVStore {
         if self._retry_task.is_some() && !(self._retry_task.done()) {
             return;
         }
-        self._retry_task = Some(self._spawn({ let _ = (self._retry_loop()); None }));
+        self._retry_task = Some(self._spawn({
+            let _ = (self._retry_loop());
+            None
+        }));
     }
     pub async fn _retry_loop(&self) {
         let mut delay = self.retry_delay;
-        while __truthy(&({ let __v = (self._pending).clone(); if __truthy(&(__v)) { serde_json::to_value(&(self.remote_enabled())).unwrap() } else { __v } })) {
+        while __truthy(
+            &({
+                let __v = (self._pending).clone();
+                if __truthy(&(__v)) {
+                    serde_json::to_value(&(self.remote_enabled())).unwrap()
+                } else {
+                    __v
+                }
+            }),
+        ) {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             delay = (delay * 2.0).min(self.max_retry_delay);
-            for key in { let __v = (self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+            for key in {
+                let __v = (self._pending);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .collect::<Vec<_>>()
+            {
                 if !(self.remote_enabled()) {
                     return;
                 }
@@ -2387,12 +2731,35 @@ impl KVStore {
         if !(self.remote_enabled()) {
             return false;
         }
-        let mut tasks = { let __v = (self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().map(|key| self._spawn(Some(self._write_key(__str_of(&((*key))))))).collect::<Vec<_>>();
+        let mut tasks = {
+            let __v = (self._pending);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>()
+        .iter()
+        .map(|key| self._spawn(Some(self._write_key(__str_of(&(*key))))))
+        .collect::<Vec<_>>();
         let (mut done, mut pending) = (todo!("UNIMPLEMENTED: `asyncio.wait()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if pending {
             return false;
         }
-        !(__truthy(&(self._pending))) && done.into_iter().all(|task| (*task).cancelled() == false && (*task).exception().is_none() && (*task).result() == true)
+        !(__truthy(&(self._pending)))
+            && done.into_iter().all(|task| {
+                (*task).cancelled() == false
+                    && (*task).exception().is_none()
+                    && (*task).result() == true
+            })
     }
     pub async fn aclose(&self) {
         let mut tasks = self._tasks.iter().cloned().collect::<Vec<_>>();
@@ -2409,11 +2776,12 @@ impl KVStore {
             __xlate_install_exc_hook();
             let mut __try_ret_18: Option<Value> = None;
             let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                let f = self.path.to_string();
-                data = json.load(f);
-                None
-            }));
+            let __try_res_17 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    let f = self.path.to_string();
+                    data = json.load(f);
+                    None
+                }));
             match __try_res_17 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2425,23 +2793,42 @@ impl KVStore {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                            let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                return Some(serde_json::Value::Object(vec![].into_iter().collect()));
-                                None
-                            }));
+                            let __h_res_20 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
+                                    ));
+                                    None
+                                }),
+                            );
                             match __h_res_20 {
-                                Ok(__hr) => { __try_ret_18 = __hr; }
-                                Err(__hp) => { __try_pend_19 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_18 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_19 = Some(__hp);
+                                }
                             }
                         } else if __xlate_exc_matches(&__exc, "OSError|ValueError") {
-                            let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                __data_logger().exception(&format!("保存ファイルを読めませんでした: {}", self.path));
-                                return Some(serde_json::Value::Object(vec![].into_iter().collect()));
-                                None
-                            }));
+                            let __h_res_21 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    __data_logger().exception(&format!(
+                                        "保存ファイルを読めませんでした: {}",
+                                        self.path
+                                    ));
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
+                                    ));
+                                    None
+                                }),
+                            );
                             match __h_res_21 {
-                                Ok(__hr) => { __try_ret_18 = __hr; }
-                                Err(__hp) => { __try_pend_19 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_18 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_19 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_19 = Some(__payload);
@@ -2458,20 +2845,29 @@ impl KVStore {
                 return __v;
             }
         }
-        if (data.is_object()) { data } else { serde_json::Value::Object(vec![].into_iter().collect()) }
+        if (data.is_object()) {
+            data
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
     }
     pub fn _write_file(&self, data: &Value) {
-        let mut folder = std::path::Path::new(&__xlate_abspath(&self.path)).parent().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default();
+        let mut folder = std::path::Path::new(&__xlate_abspath(&self.path))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default();
         {
             __xlate_install_exc_hook();
             let mut __try_ret_23: Option<()> = None;
             let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let (mut fd, mut tmp) = __xlate_mkstemp(Some(".json"), Some(".bot_kv_"), Some(&*folder), false);
-                // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:333:12)
-                std::fs::rename(&tmp, &self.path).unwrap();
-                None
-            }));
+            let __try_res_22 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let (mut fd, mut tmp) =
+                        __xlate_mkstemp(Some(".json"), Some(".bot_kv_"), Some(&*folder), false);
+                    // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:333:12)
+                    std::fs::rename(&tmp, &self.path).unwrap();
+                    None
+                }));
             match __try_res_22 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2483,13 +2879,22 @@ impl KVStore {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("保存ファイルに書けませんでした: {}", self.path));
-                                None
-                            }));
+                            let __h_res_25 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "保存ファイルに書けませんでした: {}",
+                                        self.path
+                                    ));
+                                    None
+                                }),
+                            );
                             match __h_res_25 {
-                                Ok(__hr) => { __try_ret_23 = __hr; }
-                                Err(__hp) => { __try_pend_24 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_23 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_24 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_24 = Some(__payload);
@@ -2508,38 +2913,95 @@ impl KVStore {
         }
     }
     pub fn load_local(&self) -> Value {
-        let __lock_26 = { let __l = (_lock_for(self.path)).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_26 = {
+            let __l = (_lock_for(self.path)).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
         let mut section = __get(&self._read_file(), &self.namespace);
         drop(__lock_26);
-        if (section.is_object()) { serde_json::to_value(&(section)).unwrap_or(serde_json::Value::Null) } else { serde_json::Value::Object(vec![].into_iter().collect()) }
+        if (section.is_object()) {
+            serde_json::to_value(&(section)).unwrap_or(serde_json::Value::Null)
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
     }
     // UNIMPLEMENTED: function `_update_local` has unannotated parameter(s): change (core/support/storage.py:344:4)
     pub fn _load_pending(&self) -> Value {
-        let __lock_27 = { let __l = (_lock_for(self.path)).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_27 = {
+            let __l = (_lock_for(self.path)).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
         let mut data = self._read_file();
         drop(__lock_27);
         let mut group = __get(&data, PENDING_SECTION);
-        let mut raw = if (group.is_object()) { Some((__get(&group, &self.namespace)).clone()) } else { { let _ = (()); None } };
+        let mut raw = if (group.is_object()) {
+            Some((__get(&group, &self.namespace)).clone())
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
         let mut pending: Value = serde_json::Value::Object(vec![].into_iter().collect());
         if (raw).as_ref().map_or(false, |__v| (__v.is_object())) {
             for (key, item) in raw.iter() {
-                if !((item.is_object())) {
+                if !(item.is_object()) {
                     continue;
                 }
-                if __xlate_value_compare("is", &(__get(&item, "deleted")).clone(), &serde_json::to_value(&(true)).unwrap()) {
-                    pending[format!("{}", key)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("deleted").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect()))).unwrap();
-                } else if __xlate_value_compare("in", &serde_json::to_value(&("value")).unwrap(), &item) {
-                    pending[format!("{}", key)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("value").to_string(), ((item).get("value").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value"))).clone()).clone())].into_iter().collect()))).unwrap();
+                if __xlate_value_compare(
+                    "is",
+                    &(__get(&item, "deleted")).clone(),
+                    &serde_json::to_value(&(true)).unwrap(),
+                ) {
+                    pending[format!("{}", key)] = serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("deleted").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap();
+                } else if __xlate_value_compare(
+                    "in",
+                    &serde_json::to_value(&("value")).unwrap(),
+                    &item,
+                ) {
+                    pending[format!("{}", key)] = serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("value").to_string(),
+                                ((item)
+                                    .get("value")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "value"))
+                                    })
+                                    .clone())
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap();
                 }
             }
         }
         pending
     }
     pub fn _persist_pending(&self) {
-        let __lock_28 = { let __l = (_lock_for(self.path)).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_28 = {
+            let __l = (_lock_for(self.path)).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
         let mut data = self._read_file();
         let mut group = __get(&data, PENDING_SECTION);
-        if !((group.is_object())) {
+        if !(group.is_object()) {
             group = serde_json::Value::Object(vec![].into_iter().collect());
         }
         if __truthy(&(self._pending)) {
@@ -2550,13 +3012,21 @@ impl KVStore {
         if __truthy(&(group)) {
             data[PENDING_SECTION] = serde_json::to_value(&(group)).unwrap();
         } else {
-            (data).as_object_mut().unwrap().shift_remove(&(PENDING_SECTION).to_string()).unwrap_or(serde_json::to_value(&(())).unwrap());
+            (data)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&(PENDING_SECTION).to_string())
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
         }
         self._write_file(&(data));
         drop(__lock_28);
     }
     pub fn _record_pending(&self, key: String, item: &Value) -> bool {
-        if __xlate_value_compare("is", &self.client, &{ let _ = (()); serde_json::Value::Null }) && !(__truthy(&(self._pending))) {
+        if __xlate_value_compare("is", &self.client, &{
+            let _ = (());
+            serde_json::Value::Null
+        }) && !(__truthy(&(self._pending)))
+        {
             return false;
         }
         self._pending[key] = serde_json::to_value(&(item)).unwrap();
@@ -2568,14 +3038,18 @@ impl KVStore {
     // UNIMPLEMENTED: function `_update_local_async` has unannotated parameter(s): change (core/support/storage.py:409:4)
     // UNIMPLEMENTED: function `_write_local_state` has unannotated parameter(s): change (core/support/storage.py:412:4)
     pub fn _bump(&self, key: String) {
-        self._local_versions.insert(key, self._local_versions.get(&key).cloned().unwrap_or(0) + 1);
+        self._local_versions.insert(
+            key,
+            self._local_versions.get(&key).cloned().unwrap_or(0) + 1,
+        );
     }
     pub async fn load_all(&self) -> Value {
         if self._remote_only {
             return (self._load_remote_only({ None })).await;
         }
         if self.remote_enabled() {
-            let mut snapshot = serde_json::to_value(&(self._pending)).unwrap_or(serde_json::Value::Null);
+            let mut snapshot =
+                serde_json::to_value(&(self._pending)).unwrap_or(serde_json::Value::Null);
             let mut versions = self._local_versions.clone();
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/support/storage.py:430:12)
         }
@@ -2589,18 +3063,55 @@ impl KVStore {
             return (self._load_remote_only(Some((r#match).clone()))).await;
         }
         let mut records = (self.load_all()).await;
-        serde_json::Value::Object(records.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if _value_matches(&(v), r#match) { Some((k, (v).clone())) } else { None } }).collect::<serde_json::Map<_, _>>())
+        serde_json::Value::Object(
+            records
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    if _value_matches(&(v), r#match) {
+                        Some((k, (v).clone()))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        )
     }
     pub async fn load_one(&self, mut key: String) -> Value {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
-                __xlate_raise("RuntimeError", format!("{}", "remote_only の KVStore は自前APIが使えません"));
+                __xlate_raise(
+                    "RuntimeError",
+                    format!("{}", "remote_only の KVStore は自前APIが使えません"),
+                );
             }
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (response) escape into enclosing scope (core/support/storage.py:497:12)
             self._remote_recovered("読み込み".to_string());
-            let mut rows = { let __v = (getattr(response, "data", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
-            return if !(rows).is_empty() { __xlate_index(&rows, 0 as i64).get("value") } else { () };
+            let mut rows = {
+                let __v = (getattr(response, "data", ())).clone();
+                if {
+                    let _ = (__v);
+                    false
+                } {
+                    __v
+                } else {
+                    vec![]
+                }
+            }
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
+            return if !(rows).is_empty() {
+                __xlate_index(&rows, 0 as i64).get("value")
+            } else {
+                ()
+            };
         }
         if self.remote_enabled() {
             let mut snapshot = __get(&self._pending, &key);
@@ -2617,7 +3128,10 @@ impl KVStore {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
-                __xlate_raise("RuntimeError", format!("{}", "remote_only の KVStore は自前APIが使えません"));
+                __xlate_raise(
+                    "RuntimeError",
+                    format!("{}", "remote_only の KVStore は自前APIが使えません"),
+                );
             }
             {
                 __xlate_install_exc_hook();
@@ -2626,7 +3140,8 @@ impl KVStore {
                 let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
                     (self._upsert_remote(key, value)).await;
                     None
-                })()).await;
+                })())
+                .await;
                 match __try_res_29 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -2638,15 +3153,21 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    let error: String = __exc.msg.clone();
-                                    self._remote_failed("保存".to_string(), error);
-                                    __xlate_raise(&__exc.kind, __exc.msg.clone());
-                                    None
-                                }));
+                                let __h_res_32 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        let error: String = __exc.msg.clone();
+                                        self._remote_failed("保存".to_string(), error);
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                        None
+                                    }),
+                                );
                                 match __h_res_32 {
-                                    Ok(__hr) => { __try_ret_30 = __hr; }
-                                    Err(__hp) => { __try_pend_31 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_30 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_31 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_31 = Some(__payload);
@@ -2667,7 +3188,14 @@ impl KVStore {
             return;
         }
         self._bump(key);
-        let mut recorded = self._record_pending(key, &(serde_json::Value::Object(vec![(("value").to_string(), (value).clone())].into_iter().collect())));
+        let mut recorded = self._record_pending(
+            key,
+            &(serde_json::Value::Object(
+                vec![(("value").to_string(), (value).clone())]
+                    .into_iter()
+                    .collect(),
+            )),
+        );
         (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if !(self.remote_enabled()) {
             return;
@@ -2677,14 +3205,20 @@ impl KVStore {
                 self._schedule_retry();
             }
         } else {
-            self._spawn({ let _ = (self._write_in_background(key)); None });
+            self._spawn({
+                let _ = (self._write_in_background(key));
+                None
+            });
         }
     }
     pub async fn delete(&self, mut key: String, wait: bool) {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
-                __xlate_raise("RuntimeError", format!("{}", "remote_only の KVStore は自前APIが使えません"));
+                __xlate_raise(
+                    "RuntimeError",
+                    format!("{}", "remote_only の KVStore は自前APIが使えません"),
+                );
             }
             {
                 __xlate_install_exc_hook();
@@ -2693,7 +3227,8 @@ impl KVStore {
                 let __try_res_33 = __xlate_catch_future((async || -> Option<()> {
                     (self._delete_remote(key)).await;
                     None
-                })()).await;
+                })())
+                .await;
                 match __try_res_33 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -2705,15 +3240,21 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_36 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    let error: String = __exc.msg.clone();
-                                    self._remote_failed("削除".to_string(), error);
-                                    __xlate_raise(&__exc.kind, __exc.msg.clone());
-                                    None
-                                }));
+                                let __h_res_36 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        let error: String = __exc.msg.clone();
+                                        self._remote_failed("削除".to_string(), error);
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                        None
+                                    }),
+                                );
                                 match __h_res_36 {
-                                    Ok(__hr) => { __try_ret_34 = __hr; }
-                                    Err(__hp) => { __try_pend_35 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_34 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_35 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_35 = Some(__payload);
@@ -2734,7 +3275,17 @@ impl KVStore {
             return;
         }
         self._bump(key);
-        let mut recorded = self._record_pending(key, &(serde_json::Value::Object(vec![(("deleted").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())));
+        let mut recorded = self._record_pending(
+            key,
+            &(serde_json::Value::Object(
+                vec![(
+                    ("deleted").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if !(self.remote_enabled()) {
             return;
@@ -2744,13 +3295,22 @@ impl KVStore {
                 self._schedule_retry();
             }
         } else {
-            self._spawn({ let _ = (self._write_in_background(key)); None });
+            self._spawn({
+                let _ = (self._write_in_background(key));
+                None
+            });
         }
     }
 }
 
 pub async fn flush_all(timeout: f64) -> bool {
-    let mut stores = _instances.into_iter().collect::<Vec<_>>().into_iter().filter(|store| store._pending).map(|store| store).collect::<Vec<_>>();
+    let mut stores = _instances
+        .into_iter()
+        .collect::<Vec<_>>()
+        .into_iter()
+        .filter(|store| store._pending)
+        .map(|store| store)
+        .collect::<Vec<_>>();
     if !(stores) {
         return true;
     }

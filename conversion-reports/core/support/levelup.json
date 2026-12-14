@@ -1,7 +1,4 @@
 {
- "rel_path": "core/support/levelup.py",
- "dotted": "core.support.levelup",
- "coverage": {
   "source": "core/support/levelup.py",
   "from": "python",
   "to": "rust",
@@ -9,68 +6,67 @@
   "full": 4,
   "partial": 1,
   "unsupported": [
-   {
-    "src": "core/support/levelup.py:9:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
-   },
-   {
-    "src": "core/support/levelup.py:29:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Button is not supported in v1"
-   },
-   {
-    "src": "core/support/levelup.py:47:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Button is not supported in v1"
-   },
-   {
-    "src": "core/support/levelup.py:64:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Button is not supported in v1"
-   },
-   {
-    "src": "core/support/levelup.py:89:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Button is not supported in v1"
-   },
-   {
-    "src": "core/support/levelup.py:108:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
-   },
-   {
-    "src": "core/support/levelup.py:213:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `show_levelup_notify_settings` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/support/levelup.py:230:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `show_levelup_card_theme_settings` has unannotated parameter(s): interaction"
-   }
+    {
+      "src": "core/support/levelup.py:9:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+    },
+    {
+      "src": "core/support/levelup.py:29:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Button is not supported in v1"
+    },
+    {
+      "src": "core/support/levelup.py:47:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Button is not supported in v1"
+    },
+    {
+      "src": "core/support/levelup.py:64:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Button is not supported in v1"
+    },
+    {
+      "src": "core/support/levelup.py:89:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Button is not supported in v1"
+    },
+    {
+      "src": "core/support/levelup.py:108:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+    },
+    {
+      "src": "core/support/levelup.py:213:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `show_levelup_notify_settings` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/levelup.py:230:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `show_levelup_card_theme_settings` has unannotated parameter(s): interaction"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/support/levelup.py:5:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   }
+    {
+      "src": "core/support/levelup.py:5:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

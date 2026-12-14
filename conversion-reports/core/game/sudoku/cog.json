@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/sudoku/cog.py",
- "dotted": "core.game.sudoku.cog",
- "coverage": {
   "source": "core/game/sudoku/cog.py",
   "from": "python",
   "to": "rust",
@@ -9,103 +6,102 @@
   "full": 16,
   "partial": 7,
   "unsupported": [
-   {
-    "src": "core/game/sudoku/cog.py:25:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_sudoku"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:27:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): board_text, is_complete_and_valid"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:28:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:33:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `board_png` has unannotated parameter(s): board, givens, selected"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:39:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `board_file` has unannotated parameter(s): board, givens, selected"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:43:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from GamePanelView is not supported in v1"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:165:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from GamePanelView is not supported in v1"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:205:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `start_recruit` has unannotated parameter(s): interaction"
-   }
+    {
+      "src": "core/game/sudoku/cog.py:25:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_sudoku"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:27:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): board_text, is_complete_and_valid"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:28:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:33:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `board_png` has unannotated parameter(s): board, givens, selected"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:39:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `board_file` has unannotated parameter(s): board, givens, selected"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:43:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from GamePanelView is not supported in v1"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:165:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from GamePanelView is not supported in v1"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:205:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/sudoku/cog.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `io` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:17:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:18:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:19:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:21:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/sudoku/cog.py:22:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   }
+    {
+      "src": "core/game/sudoku/cog.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:21:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/sudoku/cog.py:22:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

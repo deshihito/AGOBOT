@@ -1,12 +1,15 @@
 use std::collections::HashSet;
 
-
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -136,10 +139,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -160,10 +160,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -191,10 +188,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -205,11 +199,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -217,20 +207,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -245,19 +229,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -269,8 +248,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -309,14 +287,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -326,13 +298,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -343,16 +318,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -368,11 +337,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -394,9 +359,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -447,14 +410,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -462,9 +419,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -503,9 +458,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -517,10 +470,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -557,10 +507,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -607,12 +554,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -622,10 +588,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -658,38 +621,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -813,8 +762,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -866,11 +814,18 @@ fn __truthy(v: &serde_json::Value) -> bool {
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -896,7 +851,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -905,17 +863,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -925,7 +895,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -935,8 +908,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -951,10 +925,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -973,32 +955,115 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1022,40 +1087,62 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
-struct __XlateMt19937 { mt: [u32; 624], index: usize }
+struct __XlateMt19937 {
+    mt: [u32; 624],
+    index: usize,
+}
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
         let mut mt = [0u32; 624];
         mt[0] = 19650218u32;
         for i in 1..624 {
-            mt[i] = 1812433253u32.wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_add(i as u32);
+            mt[i] = 1812433253u32
+                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
+                .wrapping_add(i as u32);
         }
         let mut i: usize = 1;
         let mut j: usize = 0;
         let k = if 624 > key.len() { 624 } else { key.len() };
         for _ in 0..k {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
-                .wrapping_add(key[j]).wrapping_add(j as u32);
-            i += 1; j += 1;
-            if i >= 624 { mt[0] = mt[623]; i = 1; }
-            if j >= key.len() { j = 0; }
+                .wrapping_add(key[j])
+                .wrapping_add(j as u32);
+            i += 1;
+            j += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+            if j >= key.len() {
+                j = 0;
+            }
         }
         for _ in 0..623 {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
                 .wrapping_sub(i as u32);
             i += 1;
-            if i >= 624 { mt[0] = mt[623]; i = 1; }
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
         }
         mt[0] = 0x80000000u32;
         Self { mt, index: 624 }
     }
     fn from_u128(mut v: u128) -> Self {
         let mut key = Vec::new();
-        while v > 0 { key.push((v & 0xffffffff) as u32); v >>= 32; }
-        if key.is_empty() { key.push(0); }
+        while v > 0 {
+            key.push((v & 0xffffffff) as u32);
+            v >>= 32;
+        }
+        if key.is_empty() {
+            key.push(0);
+        }
         Self::from_seed_words(&key)
     }
-    fn from_i64(seed: i64) -> Self { Self::from_u128(seed.unsigned_abs() as u128) }
+    fn from_i64(seed: i64) -> Self {
+        Self::from_u128(seed.unsigned_abs() as u128)
+    }
     fn genrand_u32(&mut self) -> u32 {
         const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
         if self.index >= 624 {
@@ -1085,7 +1172,9 @@ impl __XlateMt19937 {
         (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
     }
     fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
-        if k == 0 { return 0; }
+        if k == 0 {
+            return 0;
+        }
         let mut res: u128 = 0;
         let mut shift: u32 = 0;
         while k > 32 {
@@ -1097,43 +1186,73 @@ impl __XlateMt19937 {
         res
     }
     fn randbelow_u128(&mut self, n: u128) -> u128 {
-        if n <= 1 { return 0; }
+        if n <= 1 {
+            return 0;
+        }
         let k = 128 - n.leading_zeros();
         loop {
             let r = self.getrandbits_u128(k);
-            if r < n { return r; }
+            if r < n {
+                return r;
+            }
         }
     }
-    fn randbelow(&mut self, n: u64) -> u64 { self.randbelow_u128(n as u128) as u64 }
+    fn randbelow(&mut self, n: u64) -> u64 {
+        self.randbelow_u128(n as u128) as u64
+    }
 }
 fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
     static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
     RNG.get_or_init(|| {
-        let ns = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as i64).unwrap_or(0);
+        let ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos() as i64)
+            .unwrap_or(0);
         std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
     })
 }
-fn __xlate_rand_seed(seed: i64) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed); }
-fn __xlate_rand_seed_u128(seed: u128) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed); }
-fn __xlate_rand_random() -> f64 { __xlate_rng().lock().unwrap().genrand_res53() }
-fn __xlate_rand_uniform(a: f64, b: f64) -> f64 { a + (b - a) * __xlate_rand_random() }
+fn __xlate_rand_seed(seed: i64) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
+}
+fn __xlate_rand_seed_u128(seed: u128) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
+}
+fn __xlate_rand_random() -> f64 {
+    __xlate_rng().lock().unwrap().genrand_res53()
+}
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
+    a + (b - a) * __xlate_rand_random()
+}
 fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
-    if a > b { __xlate_raise("ValueError", "empty range for randrange()".to_string()); }
+    if a > b {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    }
     let span: u128 = (b as i128 - a as i128 + 1) as u128;
     let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
     (a as i128 + r as i128) as i64
 }
 fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
-    if step == 0 { __xlate_raise("ValueError", "zero step for randrange()".to_string()); }
+    if step == 0 {
+        __xlate_raise("ValueError", "zero step for randrange()".to_string());
+    }
     let width = stop as i128 - start as i128;
-    let n = if step > 0 && width > 0 { (width + step as i128 - 1) / step as i128 }
-            else if step < 0 && width < 0 { (width + step as i128 + 1) / step as i128 }
-            else { __xlate_raise("ValueError", "empty range for randrange()".to_string()); };
+    let n = if step > 0 && width > 0 {
+        (width + step as i128 - 1) / step as i128
+    } else if step < 0 && width < 0 {
+        (width + step as i128 + 1) / step as i128
+    } else {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    };
     let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
     (start as i128 + (step as i128) * (r as i128)) as i64
 }
 fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
-    if xs.is_empty() { __xlate_raise("IndexError", "Cannot choose from an empty sequence".to_string()); }
+    if xs.is_empty() {
+        __xlate_raise(
+            "IndexError",
+            "Cannot choose from an empty sequence".to_string(),
+        );
+    }
     let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
     xs[idx].clone()
 }
@@ -1159,9 +1278,7 @@ impl std::fmt::Debug for __XlateRandom {
 impl __XlateRandom {
     fn new_seeded(__seed: i64) -> Self {
         Self {
-            mt: std::rc::Rc::new(std::cell::RefCell::new(
-                __XlateMt19937::from_i64(__seed),
-            )),
+            mt: std::rc::Rc::new(std::cell::RefCell::new(__XlateMt19937::from_i64(__seed))),
             gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
         }
     }
@@ -1174,10 +1291,8 @@ impl __XlateRandom {
     }
     fn reseed_unseeded(&self) {
         let __fresh = Self::new_unseeded();
-        *self.mt.borrow_mut() = std::mem::replace(
-            &mut *__fresh.mt.borrow_mut(),
-            __XlateMt19937::from_i64(0),
-        );
+        *self.mt.borrow_mut() =
+            std::mem::replace(&mut *__fresh.mt.borrow_mut(), __XlateMt19937::from_i64(0));
         *self.gauss_next.borrow_mut() = None;
     }
     fn seed(&self, __seed: i64) {
@@ -1217,10 +1332,7 @@ impl __XlateRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            );
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
         }
         let __span: u128 = (__b as i128 - __a as i128 + 1) as u128;
         let __r = self.mt.borrow_mut().randbelow_u128(__span);
@@ -1236,10 +1348,7 @@ impl __XlateRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            )
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
         };
         let __r = self.mt.borrow_mut().randbelow_u128(__n as u128);
         (__start as i128 + (__step as i128) * (__r as i128)) as i64
@@ -1302,12 +1411,7 @@ impl __XlateRandom {
         }
         __result
     }
-    fn sample_counts<T: Clone>(
-        &self,
-        __pop: &[T],
-        __k: i64,
-        __counts: &[i64],
-    ) -> Vec<T> {
+    fn sample_counts<T: Clone>(&self, __pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
         if __counts.len() != __pop.len() {
             __xlate_raise(
                 "ValueError",
@@ -1391,10 +1495,7 @@ impl __XlateRandom {
             );
         }
         if !__total.is_finite() {
-            __xlate_raise(
-                "ValueError",
-                "Total of weights must be finite".to_string(),
-            );
+            __xlate_raise("ValueError", "Total of weights must be finite".to_string());
         }
         (0..__k)
             .map(|_| {
@@ -1460,10 +1561,7 @@ impl __XlateSystemRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            );
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
         }
         let __span = (__b as i128 - __a as i128 + 1) as u64;
         __a + self.randbelow(__span) as i64
@@ -1478,10 +1576,7 @@ impl __XlateSystemRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            )
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
         };
         __start + __step * self.randbelow(__n as u64) as i64
     }
@@ -1547,11 +1642,7 @@ fn __xlate_rand_sample<T: Clone>(__pop: &[T], __k: i64) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample(__pop, __k))
 }
 #[allow(dead_code)]
-fn __xlate_rand_sample_counts<T: Clone>(
-    __pop: &[T],
-    __k: i64,
-    __counts: &[i64],
-) -> Vec<T> {
+fn __xlate_rand_sample_counts<T: Clone>(__pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample_counts(__pop, __k, __counts))
 }
 #[allow(dead_code)]
@@ -1581,11 +1672,13 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
-
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -1595,14 +1688,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1615,9 +1721,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1633,19 +1754,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -1718,7 +1855,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1738,11 +1879,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1762,11 +1904,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1821,7 +1964,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1859,7 +2005,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -1884,7 +2033,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1955,10 +2106,11 @@ pub fn __data_logger() -> &'static __XlateLogger {
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
-pub struct LifecycleMixin {
-}
+pub struct LifecycleMixin {}
 impl LifecycleMixin {
-    pub fn __xlate_placeholder() -> Self { Self {  } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `get_game` has unannotated parameter(s): channel_id (core/game/jinrou/lifecycle.py:31:4)
     // UNIMPLEMENTED: function `get_wolves_names` has unannotated parameter(s): game (core/game/jinrou/lifecycle.py:37:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/jinrou/lifecycle.py:51:4)
@@ -1972,17 +2124,99 @@ impl LifecycleMixin {
         }
         let mut num = ((game.players).len() as i64);
         let mut num_wolves = std::cmp::max(1, __floordiv(num, 4));
-        let mut promotion_map = serde_json::Value::Object(vec![(("人狼").to_string(), serde_json::to_value(&("デカ狼")).unwrap()), (("騎士").to_string(), serde_json::to_value(&("罠師")).unwrap()), (("一般通過あごむに").to_string(), serde_json::to_value(&("タフむに")).unwrap()), (("狂人").to_string(), serde_json::to_value(&("狂信者")).unwrap()), (("入狼").to_string(), serde_json::to_value(&("ワンころ")).unwrap()), (("ハゲ").to_string(), serde_json::to_value(&("コウモリむに")).unwrap()), (("霊媒師").to_string(), serde_json::to_value(&("大霊媒師")).unwrap()), (("陽キャ").to_string(), serde_json::to_value(&("ミュージシャン")).unwrap()), (("ビー玉ブレイカー").to_string(), serde_json::to_value(&("もくもく")).unwrap()), (("メンヘラ").to_string(), serde_json::to_value(&("ヤンデレ")).unwrap())].into_iter().collect());
+        let mut promotion_map = serde_json::Value::Object(
+            vec![
+                (
+                    ("人狼").to_string(),
+                    serde_json::to_value(&("デカ狼")).unwrap(),
+                ),
+                (
+                    ("騎士").to_string(),
+                    serde_json::to_value(&("罠師")).unwrap(),
+                ),
+                (
+                    ("一般通過あごむに").to_string(),
+                    serde_json::to_value(&("タフむに")).unwrap(),
+                ),
+                (
+                    ("狂人").to_string(),
+                    serde_json::to_value(&("狂信者")).unwrap(),
+                ),
+                (
+                    ("入狼").to_string(),
+                    serde_json::to_value(&("ワンころ")).unwrap(),
+                ),
+                (
+                    ("ハゲ").to_string(),
+                    serde_json::to_value(&("コウモリむに")).unwrap(),
+                ),
+                (
+                    ("霊媒師").to_string(),
+                    serde_json::to_value(&("大霊媒師")).unwrap(),
+                ),
+                (
+                    ("陽キャ").to_string(),
+                    serde_json::to_value(&("ミュージシャン")).unwrap(),
+                ),
+                (
+                    ("ビー玉ブレイカー").to_string(),
+                    serde_json::to_value(&("もくもく")).unwrap(),
+                ),
+                (
+                    ("メンヘラ").to_string(),
+                    serde_json::to_value(&("ヤンデレ")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: function `maybe_promote` has unannotated parameter(s): role (core/game/jinrou/lifecycle.py:181:8)
-        let mut excluded = game.excluded_roles.iter().cloned().collect::<std::collections::HashSet<_>>();
+        let mut excluded = game
+            .excluded_roles
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>();
         let mut required = game.required_roles.iter().cloned().collect::<Vec<_>>();
         let mut pool = required.iter().cloned().collect::<Vec<_>>();
-        let mut wolf_in_req = required.iter().filter(|r| __xlate_value_compare("in", &r, &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string()])).unwrap())).count() as i64;
+        let mut wolf_in_req = required
+            .iter()
+            .filter(|r| {
+                __xlate_value_compare(
+                    "in",
+                    &r,
+                    &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string()]))
+                        .unwrap(),
+                )
+            })
+            .count() as i64;
         let mut additional_wolves = std::cmp::max(0, num_wolves - wolf_in_req);
         for _ in 0..std::cmp::min(additional_wolves, num - ((pool).len() as i64)) {
             pool.push(maybe_promote("人狼"));
         }
-        let mut candidates = vec!["占い師".to_string(), "騎士".to_string(), "霊媒師".to_string(), "パン屋".to_string(), "マサイ族".to_string(), "入狼".to_string(), "議長".to_string(), "ビー玉ブレイカー".to_string(), "陽キャ".to_string(), "狂人".to_string(), "ハゲ".to_string(), "メンヘラ".to_string(), "あごむに破道砲".to_string(), "ネット民".to_string(), "アホ".to_string()].iter().filter(|r| !excluded.contains(&(**r)) && !required.contains(&(serde_json::to_value(&((**r))).unwrap()))).map(|r| ((*r)).clone()).collect::<Vec<_>>();
+        let mut candidates = vec![
+            "占い師".to_string(),
+            "騎士".to_string(),
+            "霊媒師".to_string(),
+            "パン屋".to_string(),
+            "マサイ族".to_string(),
+            "入狼".to_string(),
+            "議長".to_string(),
+            "ビー玉ブレイカー".to_string(),
+            "陽キャ".to_string(),
+            "狂人".to_string(),
+            "ハゲ".to_string(),
+            "メンヘラ".to_string(),
+            "あごむに破道砲".to_string(),
+            "ネット民".to_string(),
+            "アホ".to_string(),
+        ]
+        .iter()
+        .filter(|r| {
+            !excluded.contains(&(**r))
+                && !required.contains(&(serde_json::to_value(&(**r)).unwrap()))
+        })
+        .map(|r| (*r).clone())
+        .collect::<Vec<_>>();
         rng.shuffle(&mut candidates);
         let mut ci = 0;
         while ((pool).len() as i64) < num {
@@ -1997,44 +2231,160 @@ impl LifecycleMixin {
         pool = __xlate_slice_vec(&pool, None, Some(num as i64), None);
         if game.game_mode.as_str() == "プロ" && num >= 8 && rng.random() < 0.3 {
             let mut pair_type = rng.choice(&vec!["リア充".to_string(), "貴族奴隷".to_string()]);
-            let mut pair_roles = if pair_type.as_str() == "リア充" { vec!["リア充".to_string(), "リア充".to_string()] } else { vec!["貴族".to_string(), "奴隷".to_string()] };
-            let mut replaceable = pool.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, r) = __comp_item.clone(); if __xlate_value_compare("in", &r, &serde_json::to_value(&(vec!["一般通過あごむに".to_string(), "タフむに".to_string()])).unwrap()) { Some(i) } else { None } }).collect::<Vec<_>>();
+            let mut pair_roles = if pair_type.as_str() == "リア充" {
+                vec!["リア充".to_string(), "リア充".to_string()]
+            } else {
+                vec!["貴族".to_string(), "奴隷".to_string()]
+            };
+            let mut replaceable = pool
+                .iter()
+                .enumerate()
+                .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+                .collect::<Vec<_>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (i, r) = __comp_item.clone();
+                    if __xlate_value_compare(
+                        "in",
+                        &r,
+                        &serde_json::to_value(
+                            &(vec!["一般通過あごむに".to_string(), "タフむに".to_string()]),
+                        )
+                        .unwrap(),
+                    ) {
+                        Some(i)
+                    } else {
+                        None
+                    }
+                })
+                .collect::<Vec<_>>();
             if ((replaceable).len() as i64) >= 2 {
                 let mut idxs = rng.sample(replaceable, 2);
-                for (i, idx) in idxs.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-                    pool[idx as usize] = serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
+                for (i, idx) in idxs
+                    .iter()
+                    .cloned()
+                    .enumerate()
+                    .map(|(__i, __x)| (__i as i64 + 0, __x))
+                {
+                    pool[idx as usize] =
+                        serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
                 }
             } else if ((replaceable).len() as i64) == 1 {
-                pool[__xlate_index(&replaceable, 0 as i64) as usize] = serde_json::to_value(&(__xlate_index(&pair_roles, 0 as i64))).unwrap();
+                pool[__xlate_index(&replaceable, 0 as i64) as usize] =
+                    serde_json::to_value(&(__xlate_index(&pair_roles, 0 as i64))).unwrap();
                 if ((pool).len() as i64) < num {
-                    pool.push(serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap());
+                    pool.push(
+                        serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap(),
+                    );
                 } else {
-                    pool[-1 as usize] = serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap();
+                    pool[-1 as usize] =
+                        serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap();
                 }
             } else {
-                let mut safe = pool.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, r) = __comp_item.clone(); if __xlate_value_compare("not-in", &r, &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string(), "占い師".to_string()])).unwrap()) { Some(i) } else { None } }).collect::<Vec<_>>();
+                let mut safe = pool
+                    .iter()
+                    .enumerate()
+                    .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (i, r) = __comp_item.clone();
+                        if __xlate_value_compare(
+                            "not-in",
+                            &r,
+                            &serde_json::to_value(
+                                &(vec![
+                                    "人狼".to_string(),
+                                    "デカ狼".to_string(),
+                                    "占い師".to_string(),
+                                ]),
+                            )
+                            .unwrap(),
+                        ) {
+                            Some(i)
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<Vec<_>>();
                 if ((safe).len() as i64) >= 2 {
                     let mut idxs = rng.sample(safe, 2);
-                    for (i, idx) in idxs.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-                        pool[idx as usize] = serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
+                    for (i, idx) in idxs
+                        .iter()
+                        .cloned()
+                        .enumerate()
+                        .map(|(__i, __x)| (__i as i64 + 0, __x))
+                    {
+                        pool[idx as usize] =
+                            serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
                     }
                 }
             }
         }
         pool = __xlate_slice_vec(&pool, None, Some(num as i64), None);
         rng.shuffle(&mut pool);
-        for (i, p) in game.players.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-            game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
-            game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
-            game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(false)).unwrap();
-            if __xlate_value_compare("==", &__xlate_index(&pool, i as i64), &serde_json::to_value(&("アホ")).unwrap()) {
-                game.aho_fake_role[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(rng.choice(AHO_FAKE_CANDIDATES))).unwrap();
+        for (i, p) in game
+            .players
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+                serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+            game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+                serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+            game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+                serde_json::to_value(&(false)).unwrap();
+            if __xlate_value_compare(
+                "==",
+                &__xlate_index(&pool, i as i64),
+                &serde_json::to_value(&("アホ")).unwrap(),
+            ) {
+                game.aho_fake_role[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
+                    serde_json::to_value(&(rng.choice(AHO_FAKE_CANDIDATES))).unwrap();
             }
         }
-        let mut wolves_ids = game.roles.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (p_id, r) = __comp_item.clone(); if __xlate_value_compare("in", &r, &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string()])).unwrap()) { Some(p_id) } else { None } }).collect::<Vec<_>>();
+        let mut wolves_ids = game
+            .roles
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (p_id, r) = __comp_item.clone();
+                if __xlate_value_compare(
+                    "in",
+                    &r,
+                    &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string()]))
+                        .unwrap(),
+                ) {
+                    Some(p_id)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
         for (p_id, r) in game.roles.as_object().unwrap().iter() {
-            if __truthy(&({ let __v = (__xlate_value_compare("==", &(r).clone(), &serde_json::to_value(&("ヤンデレ")).unwrap())).clone(); if __v { serde_json::to_value(&(wolves_ids)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
-                game.yandere_targets[p_id] = serde_json::to_value(&(rng.choice(&wolves_ids))).unwrap();
+            if __truthy(
+                &({
+                    let __v = (__xlate_value_compare(
+                        "==",
+                        &(r).clone(),
+                        &serde_json::to_value(&("ヤンデレ")).unwrap(),
+                    ))
+                    .clone();
+                    if __v {
+                        serde_json::to_value(&(wolves_ids)).unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
+                game.yandere_targets[p_id] =
+                    serde_json::to_value(&(rng.choice(&wolves_ids))).unwrap();
             }
         }
         let mut riacchu_ids = vec![];
@@ -2043,26 +2393,71 @@ impl LifecycleMixin {
         let mut kizoku_id = __chain_1;
         let mut dorei_id = __chain_0;
         for p in game.players {
-            let mut role = (game.roles).get(((p.get("id").cloned().unwrap_or(serde_json::Value::Null))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+            let mut role = (game.roles)
+                .get(
+                    (p.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                        .as_str()
+                        .unwrap_or(""),
+                )
+                .unwrap_or_else(|| {
+                    __xlate_raise(
+                        "KeyError",
+                        format!(
+                            "'{}'",
+                            p.get("id").cloned().unwrap_or(serde_json::Value::Null)
+                        ),
+                    )
+                })
+                .clone();
             if __xlate_value_compare("==", &role, &serde_json::to_value(&("リア充")).unwrap()) {
                 riacchu_ids.push(p.get("id").cloned().unwrap_or(serde_json::Value::Null));
-            } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("貴族")).unwrap()) {
+            } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("貴族")).unwrap())
+            {
                 kizoku_id = p.get("id").cloned().unwrap_or(serde_json::Value::Null);
-            } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("奴隷")).unwrap()) {
+            } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("奴隷")).unwrap())
+            {
                 dorei_id = p.get("id").cloned().unwrap_or(serde_json::Value::Null);
             }
         }
         if ((riacchu_ids).len() as i64) >= 2 {
-            game.riacchu_pairs.push((__xlate_index(&riacchu_ids, 0 as i64), __xlate_index(&riacchu_ids, 1 as i64)));
+            game.riacchu_pairs.push((
+                __xlate_index(&riacchu_ids, 0 as i64),
+                __xlate_index(&riacchu_ids, 1 as i64),
+            ));
         }
-        if { let _ = ({ let __v = (kizoku_id).clone(); if { let _ = (__v); false } { dorei_id } else { __v } }); false } {
+        if {
+            let _ = ({
+                let __v = (kizoku_id).clone();
+                if {
+                    let _ = (__v);
+                    false
+                } {
+                    dorei_id
+                } else {
+                    __v
+                }
+            });
+            false
+        } {
             game.kizoku_slave[kizoku_id] = serde_json::to_value(&(dorei_id)).unwrap();
         }
     }
     // UNIMPLEMENTED: function `_check_mokumoku_reveal` has unannotated parameter(s): game, dead_id (core/game/jinrou/lifecycle.py:274:4)
     // UNIMPLEMENTED: return type of `force_end` cannot be determined uniquely from its return statements (core/game/jinrou/lifecycle.py:294:4)
     pub async fn start_recruit(&self, interaction: FakeInteraction, mode: String) {
-        (self.open_setup(interaction, if { let __in_lhs = mode; let __in_t = ("local".to_string(), "global".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } { mode } else { "local".to_string() })).await;
+        (self.open_setup(
+            interaction,
+            if {
+                let __in_lhs = mode;
+                let __in_t = ("local".to_string(), "global".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
+                mode
+            } else {
+                "local".to_string()
+            },
+        ))
+        .await;
     }
     // UNIMPLEMENTED: return type of `open_setup` cannot be determined uniquely from its return statements (core/game/jinrou/lifecycle.py:356:4)
 }

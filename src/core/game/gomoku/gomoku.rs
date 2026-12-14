@@ -30,7 +30,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -39,17 +42,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -59,7 +74,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -69,8 +87,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -85,10 +104,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -105,14 +132,19 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 pub const SIZE: i64 = 15;
 
 pub fn __data_DIRECTIONS() -> &'static ((i64, i64), (i64, i64), (i64, i64), (i64, i64)) {
-    static DATA: std::sync::OnceLock<((i64, i64), (i64, i64), (i64, i64), (i64, i64))> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<((i64, i64), (i64, i64), (i64, i64), (i64, i64))> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| ((0, 1), (1, 0), (1, 1), (1, -1)))
 }
 
 // UNIMPLEMENTED: return type of `new_board` cannot be determined uniquely from its return statements (core/game/gomoku/gomoku.py:15:0)
 
 pub fn opponent(player: String) -> String {
-    if player == BLACK { WHITE } else { BLACK }
+    if player == BLACK {
+        WHITE
+    } else {
+        BLACK
+    }
 }
 
 // UNIMPLEMENTED: function `_in` has unannotated parameter(s): r, c (core/game/gomoku/gomoku.py:23:0)
@@ -124,7 +156,24 @@ pub fn opponent(player: String) -> String {
 // UNIMPLEMENTED: function `winner` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:50:0)
 
 pub fn legal_moves(board: Option<Value>) -> Vec<(i64, i64)> {
-    { let mut __out: Vec<_> = Vec::new(); for r in (0..SIZE).collect::<Vec<i64>>().iter() { for c in (0..SIZE).collect::<Vec<i64>>().iter() { if (board[((*r)) as usize]).get((((*c))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() == EMPTY { __out.push(((*r), (*c))); }}} __out }
+    {
+        let mut __out: Vec<_> = Vec::new();
+        for r in (0..SIZE).collect::<Vec<i64>>().iter() {
+            for c in (0..SIZE).collect::<Vec<i64>>().iter() {
+                if (board[(*r) as usize])
+                    .get((*c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                    == EMPTY
+                {
+                    __out.push(((*r), (*c)));
+                }
+            }
+        }
+        __out
+    }
 }
 
 // UNIMPLEMENTED: function `is_full` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:63:0)

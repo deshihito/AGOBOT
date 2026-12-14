@@ -36,7 +36,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -45,17 +48,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -65,7 +80,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -75,8 +93,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -91,10 +110,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -165,12 +192,12 @@ fn __xlate_glob_match(__pat: &str, __name: &str) -> bool {
     }
     __m(&__p, &__n)
 }
-fn __xlate_glob(__base: &std::path::Path, __pat: &str, __recursive: bool) -> Vec<std::path::PathBuf> {
-    fn __walk(
-        __dir: &std::path::Path,
-        __parts: &[&str],
-        __out: &mut Vec<std::path::PathBuf>,
-    ) {
+fn __xlate_glob(
+    __base: &std::path::Path,
+    __pat: &str,
+    __recursive: bool,
+) -> Vec<std::path::PathBuf> {
+    fn __walk(__dir: &std::path::Path, __parts: &[&str], __out: &mut Vec<std::path::PathBuf>) {
         if __parts.is_empty() {
             return;
         }
@@ -249,8 +276,7 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated)
-                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -350,7 +376,9 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re.replace_all(__text, __translated.as_str()).into_owned()
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -363,44 +391,161 @@ impl __XlatePattern {
 
 pub fn __data_OUT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ROOT.join("core").join("locales").join("ja_to_en_source.json"))
+    DATA.get_or_init(|| {
+        ROOT.join("core")
+            .join("locales")
+            .join("ja_to_en_source.json")
+    })
 }
 
 pub fn __global_values() -> &'static std::sync::Mutex<Value> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
+    DATA.get_or_init(|| {
+        std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect()))
+    })
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = __xlate_index(&pathlib.Path(std::path::PathBuf::from(file!())).canonicalize().unwrap_or_else(|_| pathlib.Path(std::path::PathBuf::from(file!())).to_path_buf()).ancestors().skip(1).map(|__p| __p.to_path_buf()).collect::<Vec<std::path::PathBuf>>(), 1 as i64);
-        for folder in { let __t = ((ROOT.join("cogs"), ROOT.join("core"))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
+        let mut ROOT = __xlate_index(
+            &pathlib
+                .Path(std::path::PathBuf::from(file!()))
+                .canonicalize()
+                .unwrap_or_else(|_| {
+                    pathlib
+                        .Path(std::path::PathBuf::from(file!()))
+                        .to_path_buf()
+                })
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            1 as i64,
+        );
+        for folder in {
+            let __t = ((ROOT.join("cogs"), ROOT.join("core")));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             for path in __xlate_glob(&folder, &"*.py", true) {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (tree) escape into enclosing scope (scripts/generate_l10n_catalog.py:12:8)
                 for node in ast.walk(tree) {
-                    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+                        || !(todo!(
+                            "UNIMPLEMENTED: isinstance target/class is not statically known"
+                        ))
+                    {
                         continue;
                     }
                     let mut value = node.value;
-                    if !((__XlatePattern::new(&"[ぁ-んァ-ン一-龥]").search(&value)).as_ref().is_some_and(|__x| true)) || !(value.strip()) {
+                    if !((__XlatePattern::new(&"[ぁ-んァ-ン一-龥]").search(&value))
+                        .as_ref()
+                        .is_some_and(|__x| true))
+                        || !(value.strip())
+                    {
                         continue;
                     }
-                    if ((value).len() as i64) > 500 || value.startswith(("http://".to_string(), "https://".to_string(), ("SELECT ").to_string(), ("INSERT ").to_string(), ("UPDATE ").to_string(), ("CREATE ").to_string(), ("ALTER ").to_string())) {
+                    if ((value).len() as i64) > 500
+                        || value.startswith((
+                            "http://".to_string(),
+                            "https://".to_string(),
+                            ("SELECT ").to_string(),
+                            ("INSERT ").to_string(),
+                            ("UPDATE ").to_string(),
+                            ("CREATE ").to_string(),
+                            ("ALTER ").to_string(),
+                        ))
+                    {
                         continue;
                     }
-                    let mut entry = (__global_values().lock().unwrap().clone()).as_object_mut().unwrap().entry(value).or_insert(serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&(value)).unwrap()), (("locations").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())).clone();
-                    let mut locations = (entry).get("locations").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locations"))).clone();
-                    if !((locations.is_array())) { __xlate_raise("AssertionError", String::new()); }
+                    let mut entry = (__global_values().lock().unwrap().clone())
+                        .as_object_mut()
+                        .unwrap()
+                        .entry(value)
+                        .or_insert(serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("text").to_string(),
+                                    serde_json::to_value(&(value)).unwrap(),
+                                ),
+                                (
+                                    ("locations").to_string(),
+                                    serde_json::to_value(&(Vec::<serde_json::Value>::new()))
+                                        .unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone();
+                    let mut locations = (entry)
+                        .get("locations")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locations")))
+                        .clone();
+                    if !(locations.is_array()) {
+                        __xlate_raise("AssertionError", String::new());
+                    }
                     if ((locations.as_array().unwrap().clone()).len() as i64) < 5 {
-                        locations.as_array_mut().unwrap().push(serde_json::to_value(&(format!("{}:{}", path.relative_to(ROOT), node.lineno))).unwrap());
+                        locations.as_array_mut().unwrap().push(
+                            serde_json::to_value(
+                                &(format!("{}:{}", path.relative_to(ROOT), node.lineno)),
+                            )
+                            .unwrap(),
+                        );
                     }
                 }
             }
         }
-        { let __r = if true { std::fs::create_dir_all(&__data_OUT().parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&__data_OUT().parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-        { let __s = &format!("{}{}", serde_json::to_string(&__global_values().lock().unwrap().clone().as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>()).unwrap(), "\n"); std::fs::write(&__data_OUT(), __s).unwrap(); __s.chars().count() as i64 };
-        println!("wrote {} source strings to {}", __len(&__global_values().lock().unwrap().clone()), __data_OUT().display());
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &__data_OUT()
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &__data_OUT()
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        {
+            let __s = &format!(
+                "{}{}",
+                serde_json::to_string(
+                    &__global_values()
+                        .lock()
+                        .unwrap()
+                        .clone()
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .cloned()
+                        .collect::<Vec<serde_json::Value>>()
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>()
+                )
+                .unwrap(),
+                "\n"
+            );
+            std::fs::write(&__data_OUT(), __s).unwrap();
+            __s.chars().count() as i64
+        };
+        println!(
+            "wrote {} source strings to {}",
+            __len(&__global_values().lock().unwrap().clone()),
+            __data_OUT().display()
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

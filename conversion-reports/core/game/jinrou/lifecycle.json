@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/jinrou/lifecycle.py",
- "dotted": "core.game.jinrou.lifecycle",
- "coverage": {
   "source": "core/game/jinrou/lifecycle.py",
   "from": "python",
   "to": "rust",
@@ -9,260 +6,259 @@
   "full": 413,
   "partial": 33,
   "unsupported": [
-   {
-    "src": "core/game/jinrou/lifecycle.py:7:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `discord` has no Rust mapping"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:10:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:24:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.jinrou.ratings` has unresolved symbol(s): can_end_game, surrender_winner_is_wolf"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:25:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): GlobalJoinView, SetupView"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:31:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `get_game` has unannotated parameter(s): channel_id"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:37:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `get_wolves_names` has unannotated parameter(s): game"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:51:4",
-    "node": "Decorator",
-    "rule": "py-decorator",
-    "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:51:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `on_message` has unannotated parameter(s): message"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:181:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `maybe_promote` has unannotated parameter(s): role"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:197:24",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:213:28",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:215:28",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:226:23",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `sample` has no rule"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:238:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `sample` has no rule"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:274:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_check_mokumoku_reveal` has unannotated parameter(s): game, dead_id"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:294:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `force_end` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:356:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `open_setup` cannot be determined uniquely from its return statements"
-   }
+    {
+      "src": "core/game/jinrou/lifecycle.py:7:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord` has no Rust mapping"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:10:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.jinrou.ratings` has unresolved symbol(s): can_end_game, surrender_winner_is_wolf"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:25:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): GlobalJoinView, SetupView"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:31:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_game` has unannotated parameter(s): channel_id"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:37:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_wolves_names` has unannotated parameter(s): game"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:51:4",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:51:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `on_message` has unannotated parameter(s): message"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:181:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `maybe_promote` has unannotated parameter(s): role"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:197:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:213:28",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:215:28",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:226:23",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `sample` has no rule"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:238:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `sample` has no rule"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:274:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_check_mokumoku_reveal` has unannotated parameter(s): game, dead_id"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:294:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `force_end` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:356:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `open_setup` cannot be determined uniquely from its return statements"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/jinrou/lifecycle.py:1:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:3:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:4:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:5:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `collections` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:13:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:14:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:18:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `math` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:21:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:27:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:155:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `assign_roles` inferred from same-module call sites/defaults: game: JinrouGame"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:158:14",
-    "node": "Call",
-    "rule": "py-stdlib-random",
-    "reason": "SystemRandom draws from /dev/urandom per call"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:189:19",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:200:21",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:224:26",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:227:16",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:236:23",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:239:20",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:245:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:255:21",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:256:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:261:8",
-    "node": "Assign",
-    "rule": "py-assign-chained",
-    "reason": "chained assignment targets receive clones, not aliases"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:262:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/jinrou/lifecycle.py:351:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `start_recruit` inferred from same-module call sites/defaults: interaction: FakeInteraction"
-   }
+    {
+      "src": "core/game/jinrou/lifecycle.py:1:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `collections` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:21:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:27:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:155:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `assign_roles` inferred from same-module call sites/defaults: game: JinrouGame"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:158:14",
+      "node": "Call",
+      "rule": "py-stdlib-random",
+      "reason": "SystemRandom draws from /dev/urandom per call"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:189:19",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:200:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:224:26",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:227:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:236:23",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:239:20",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:245:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:255:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:256:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:261:8",
+      "node": "Assign",
+      "rule": "py-assign-chained",
+      "reason": "chained assignment targets receive clones, not aliases"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:262:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/jinrou/lifecycle.py:351:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `start_recruit` inferred from same-module call sites/defaults: interaction: FakeInteraction"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

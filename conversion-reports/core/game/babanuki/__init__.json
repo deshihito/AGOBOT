@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/babanuki/__init__.py",
- "dotted": "core.game.babanuki",
- "coverage": {
   "source": "core/game/babanuki/__init__.py",
   "from": "python",
   "to": "rust",
@@ -13,5 +10,4 @@
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": []
- }
 }

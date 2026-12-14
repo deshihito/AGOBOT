@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/ai/coder_service.py",
- "dotted": "core.general.ai.coder_service",
- "coverage": {
   "source": "core/general/ai/coder_service.py",
   "from": "python",
   "to": "rust",
@@ -9,177 +6,176 @@
   "full": 256,
   "partial": 20,
   "unsupported": [
-   {
-    "src": "core/general/ai/coder_service.py:86:24",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `re.search` has no rule"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:104:8",
-    "node": "Starred",
-    "rule": "py-starred",
-    "reason": "starred unpacking expression is unsupported"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:103:20",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:108:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (stderr_bytes, stdout_bytes) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:116:13",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:116:13",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `decode` has no rule"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:119:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:119:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `decode` has no rule"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:119:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strip` has no rule"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:123:47",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:138:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:31:17",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"
-   }
+    {
+      "src": "core/general/ai/coder_service.py:86:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `re.search` has no rule"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:104:8",
+      "node": "Starred",
+      "rule": "py-starred",
+      "reason": "starred unpacking expression is unsupported"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:103:20",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:108:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (stderr_bytes, stdout_bytes) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:116:13",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:116:13",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decode` has no rule"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:119:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:119:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decode` has no rule"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:119:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:123:47",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:138:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:31:17",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/ai/coder_service.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:11:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:12:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:14:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:18:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:20:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:21:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `HARNESS_ENTRY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:65:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:77:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:80:23",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:97:8",
-    "node": "Attribute",
-    "rule": "py-import-stdlib",
-    "reason": "sys.executable modelled as the current executable path"
-   },
-   {
-    "src": "core/general/ai/coder_service.py:121:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   }
+    {
+      "src": "core/general/ai/coder_service.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:18:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:20:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:21:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `HARNESS_ENTRY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:65:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:77:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:80:23",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:97:8",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.executable modelled as the current executable path"
+    },
+    {
+      "src": "core/general/ai/coder_service.py:121:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/market/worldbox_bridge.py",
- "dotted": "core.general.market.worldbox_bridge",
- "coverage": {
   "source": "core/general/market/worldbox_bridge.py",
   "from": "python",
   "to": "rust",
@@ -9,350 +6,349 @@
   "full": 502,
   "partial": 19,
   "unsupported": [
-   {
-    "src": "core/general/market/worldbox_bridge.py:26:0",
-    "node": "Import",
-    "rule": "py-import-typing",
-    "reason": "import `typing` has runtime use (Any, Awaitable, Callable) and is not erased"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:99:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `snapshot` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:100:21",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `halt_status` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:103:21",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:103:21",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:103:21",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:103:21",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:102:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:102:55",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:106:22",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:110:23",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `trade_cap_aga` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:113:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:113:35",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `items` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:113:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:113:35",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `items` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:145:41",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `_snapshot` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:145:14",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:145:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `set` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:149:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `load_all` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:150:15",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:156:42",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:158:21",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:163:26",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:164:19",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:165:44",
-    "node": "DictLit",
-    "rule": "py-dict-unpack",
-    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:165:26",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:165:26",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `set` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:182:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:182:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `set` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:191:14",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:191:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `set` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:197:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `load_one` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:198:15",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:198:44",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:201:8",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (result) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:211:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:217:29",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:220:14",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:220:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `set` has no rule"
-   }
+    {
+      "src": "core/general/market/worldbox_bridge.py:26:0",
+      "node": "Import",
+      "rule": "py-import-typing",
+      "reason": "import `typing` has runtime use (Any, Awaitable, Callable) and is not erased"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:99:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `snapshot` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:100:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `halt_status` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:103:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:103:21",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:103:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:103:21",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:102:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:102:55",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:106:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:110:23",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `trade_cap_aga` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:113:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:113:35",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `items` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:113:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:113:35",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `items` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:145:41",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_snapshot` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:145:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:145:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:149:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `load_all` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:150:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:156:42",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:158:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:163:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:164:19",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:165:44",
+      "node": "DictLit",
+      "rule": "py-dict-unpack",
+      "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:165:26",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:165:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:182:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:182:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:191:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:191:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:197:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `load_one` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:198:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:198:44",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:201:8",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (result) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:211:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:217:29",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:220:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:220:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/market/worldbox_bridge.py:21:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:22:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:23:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:24:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:25:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:28:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:30:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:37:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `OP_ID_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:37:11",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:38:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `DISCORD_ID_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:38:16",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:50:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `_KINDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:98:17",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:101:14",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:111:20",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:153:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/market/worldbox_bridge.py:176:16",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging exc_info traceback is not reproduced"
-   }
+    {
+      "src": "core/general/market/worldbox_bridge.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:28:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:30:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:37:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `OP_ID_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:37:11",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:38:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `DISCORD_ID_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:38:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:50:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_KINDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:98:17",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:101:14",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:111:20",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:153:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/market/worldbox_bridge.py:176:16",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

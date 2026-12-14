@@ -11,7 +11,11 @@ fn __pymod(a: i64, b: i64) -> i64 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
     }
     let r = a % b;
-    if r != 0 && ((r < 0) != (b < 0)) { r + b } else { r }
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -37,7 +41,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -46,17 +53,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -66,7 +85,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -76,8 +98,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -92,10 +115,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -106,22 +137,97 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 macro_rules! __xlate_flag_type {
@@ -194,113 +300,254 @@ macro_rules! __xlate_flag_type {
         }
     };
 }
-__xlate_flag_type!(__XlatePermissions, "permission",
-    ("create_instant_invite", 1), ("kick_members", 2), ("ban_members", 4),
-    ("administrator", 8), ("manage_channels", 16), ("manage_guild", 32),
-    ("add_reactions", 64), ("view_audit_log", 128), ("priority_speaker", 256),
-    ("stream", 512), ("read_messages", 1024), ("view_channel", 1024),
-    ("send_messages", 2048), ("send_tts_messages", 4096), ("manage_messages", 8192),
-    ("embed_links", 16384), ("attach_files", 32768), ("read_message_history", 65536),
-    ("mention_everyone", 131072), ("external_emojis", 262144),
-    ("use_external_emojis", 262144), ("view_guild_insights", 524288),
-    ("connect", 1048576), ("speak", 2097152), ("mute_members", 4194304),
-    ("deafen_members", 8388608), ("move_members", 16777216),
-    ("use_voice_activation", 33554432), ("change_nickname", 67108864),
-    ("manage_nicknames", 134217728), ("manage_roles", 268435456),
-    ("manage_permissions", 268435456), ("manage_webhooks", 536870912),
-    ("manage_expressions", 1073741824), ("manage_emojis", 1073741824),
-    ("manage_emojis_and_stickers", 1073741824), ("use_application_commands", 2147483648),
-    ("request_to_speak", 4294967296), ("manage_events", 8589934592),
-    ("manage_threads", 17179869184), ("create_public_threads", 34359738368),
-    ("create_private_threads", 68719476736), ("external_stickers", 137438953472),
-    ("use_external_stickers", 137438953472), ("send_messages_in_threads", 274877906944),
-    ("use_embedded_activities", 549755813888), ("moderate_members", 1099511627776),
+__xlate_flag_type!(
+    __XlatePermissions,
+    "permission",
+    ("create_instant_invite", 1),
+    ("kick_members", 2),
+    ("ban_members", 4),
+    ("administrator", 8),
+    ("manage_channels", 16),
+    ("manage_guild", 32),
+    ("add_reactions", 64),
+    ("view_audit_log", 128),
+    ("priority_speaker", 256),
+    ("stream", 512),
+    ("read_messages", 1024),
+    ("view_channel", 1024),
+    ("send_messages", 2048),
+    ("send_tts_messages", 4096),
+    ("manage_messages", 8192),
+    ("embed_links", 16384),
+    ("attach_files", 32768),
+    ("read_message_history", 65536),
+    ("mention_everyone", 131072),
+    ("external_emojis", 262144),
+    ("use_external_emojis", 262144),
+    ("view_guild_insights", 524288),
+    ("connect", 1048576),
+    ("speak", 2097152),
+    ("mute_members", 4194304),
+    ("deafen_members", 8388608),
+    ("move_members", 16777216),
+    ("use_voice_activation", 33554432),
+    ("change_nickname", 67108864),
+    ("manage_nicknames", 134217728),
+    ("manage_roles", 268435456),
+    ("manage_permissions", 268435456),
+    ("manage_webhooks", 536870912),
+    ("manage_expressions", 1073741824),
+    ("manage_emojis", 1073741824),
+    ("manage_emojis_and_stickers", 1073741824),
+    ("use_application_commands", 2147483648),
+    ("request_to_speak", 4294967296),
+    ("manage_events", 8589934592),
+    ("manage_threads", 17179869184),
+    ("create_public_threads", 34359738368),
+    ("create_private_threads", 68719476736),
+    ("external_stickers", 137438953472),
+    ("use_external_stickers", 137438953472),
+    ("send_messages_in_threads", 274877906944),
+    ("use_embedded_activities", 549755813888),
+    ("moderate_members", 1099511627776),
     ("view_creator_monetization_analytics", 2199023255552),
-    ("use_soundboard", 4398046511104), ("create_expressions", 8796093022208),
-    ("create_events", 17592186044416), ("use_external_sounds", 35184372088832),
-    ("send_voice_messages", 70368744177664), ("set_voice_channel_status", 281474976710656),
-    ("send_polls", 562949953421312), ("create_polls", 562949953421312),
-    ("use_external_apps", 1125899906842624), ("pin_messages", 2251799813685248),
-    ("bypass_slowmode", 4503599627370496));
+    ("use_soundboard", 4398046511104),
+    ("create_expressions", 8796093022208),
+    ("create_events", 17592186044416),
+    ("use_external_sounds", 35184372088832),
+    ("send_voice_messages", 70368744177664),
+    ("set_voice_channel_status", 281474976710656),
+    ("send_polls", 562949953421312),
+    ("create_polls", 562949953421312),
+    ("use_external_apps", 1125899906842624),
+    ("pin_messages", 2251799813685248),
+    ("bypass_slowmode", 4503599627370496)
+);
 impl __XlatePermissions {
-    fn all() -> Self { Self::new(8866461766385663) }
-    fn none() -> Self { Self::new(0) }
-    fn general() -> Self { Self::new(10996995851440) }
-    fn membership() -> Self { Self::new(1099712954375) }
-    fn text() -> Self { Self::new(8515152769448000) }
-    fn voice() -> Self { Self::new(321607217185536) }
-    fn stage() -> Self { Self::new(4294967296) }
-    fn stage_moderator() -> Self { Self::new(20971536) }
-    fn elevated() -> Self { Self::new(1118570553406) }
-    fn apps() -> Self { Self::new(1126451810140160) }
-    fn events() -> Self { Self::new(17600775979008) }
-    fn advanced() -> Self { Self::new(8) }
-    fn all_channel() -> Self { Self::new(8555290110197585) }
-    fn is_subset(&self, __o: Self) -> bool { self.value & __o.value == self.value }
-    fn is_superset(&self, __o: Self) -> bool { self.value & __o.value == __o.value }
-    fn is_strict_subset(&self, __o: Self) -> bool { self.is_subset(__o) && self.value != __o.value }
-    fn is_strict_superset(&self, __o: Self) -> bool { self.is_superset(__o) && self.value != __o.value }
-    fn update(&mut self, __flags: Vec<(&str, bool)>) { *self = self.with_flags(__flags); }
+    fn all() -> Self {
+        Self::new(8866461766385663)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
+    fn general() -> Self {
+        Self::new(10996995851440)
+    }
+    fn membership() -> Self {
+        Self::new(1099712954375)
+    }
+    fn text() -> Self {
+        Self::new(8515152769448000)
+    }
+    fn voice() -> Self {
+        Self::new(321607217185536)
+    }
+    fn stage() -> Self {
+        Self::new(4294967296)
+    }
+    fn stage_moderator() -> Self {
+        Self::new(20971536)
+    }
+    fn elevated() -> Self {
+        Self::new(1118570553406)
+    }
+    fn apps() -> Self {
+        Self::new(1126451810140160)
+    }
+    fn events() -> Self {
+        Self::new(17600775979008)
+    }
+    fn advanced() -> Self {
+        Self::new(8)
+    }
+    fn all_channel() -> Self {
+        Self::new(8555290110197585)
+    }
+    fn is_subset(&self, __o: Self) -> bool {
+        self.value & __o.value == self.value
+    }
+    fn is_superset(&self, __o: Self) -> bool {
+        self.value & __o.value == __o.value
+    }
+    fn is_strict_subset(&self, __o: Self) -> bool {
+        self.is_subset(__o) && self.value != __o.value
+    }
+    fn is_strict_superset(&self, __o: Self) -> bool {
+        self.is_superset(__o) && self.value != __o.value
+    }
+    fn update(&mut self, __flags: Vec<(&str, bool)>) {
+        *self = self.with_flags(__flags);
+    }
     fn handle_overwrite(&mut self, __allow: i64, __deny: i64) {
         self.value = (self.value & !__deny) | __allow;
     }
 }
-__xlate_flag_type!(__XlateIntents, "flag",
-    ("guilds", 1), ("members", 2), ("moderation", 4), ("bans", 4),
-    ("emojis", 8), ("emojis_and_stickers", 8), ("expressions", 8),
-    ("integrations", 16), ("webhooks", 32), ("invites", 64),
-    ("voice_states", 128), ("presences", 256), ("messages", 4608),
-    ("guild_messages", 512), ("dm_messages", 4096), ("reactions", 9216),
-    ("guild_reactions", 1024), ("dm_reactions", 8192), ("typing", 18432),
-    ("guild_typing", 2048), ("dm_typing", 16384), ("message_content", 32768),
-    ("guild_scheduled_events", 65536), ("auto_moderation", 3145728),
-    ("auto_moderation_configuration", 1048576), ("auto_moderation_execution", 2097152),
-    ("polls", 50331648), ("guild_polls", 16777216), ("dm_polls", 33554432));
+__xlate_flag_type!(
+    __XlateIntents,
+    "flag",
+    ("guilds", 1),
+    ("members", 2),
+    ("moderation", 4),
+    ("bans", 4),
+    ("emojis", 8),
+    ("emojis_and_stickers", 8),
+    ("expressions", 8),
+    ("integrations", 16),
+    ("webhooks", 32),
+    ("invites", 64),
+    ("voice_states", 128),
+    ("presences", 256),
+    ("messages", 4608),
+    ("guild_messages", 512),
+    ("dm_messages", 4096),
+    ("reactions", 9216),
+    ("guild_reactions", 1024),
+    ("dm_reactions", 8192),
+    ("typing", 18432),
+    ("guild_typing", 2048),
+    ("dm_typing", 16384),
+    ("message_content", 32768),
+    ("guild_scheduled_events", 65536),
+    ("auto_moderation", 3145728),
+    ("auto_moderation_configuration", 1048576),
+    ("auto_moderation_execution", 2097152),
+    ("polls", 50331648),
+    ("guild_polls", 16777216),
+    ("dm_polls", 33554432)
+);
 impl __XlateIntents {
-    fn all() -> Self { Self::new(53608447) }
-    fn default_intents() -> Self { Self::new(53575421) }
-    fn none() -> Self { Self::new(0) }
+    fn all() -> Self {
+        Self::new(53608447)
+    }
+    fn default_intents() -> Self {
+        Self::new(53575421)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
 }
-__xlate_flag_type!(__XlateMessageFlags, "flag",
-    ("crossposted", 1), ("is_crossposted", 2), ("suppress_embeds", 4),
-    ("source_message_deleted", 8), ("urgent", 16), ("has_thread", 32),
-    ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
-    ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
-    ("forwarded", 16384), ("components_v2", 32768));
+__xlate_flag_type!(
+    __XlateMessageFlags,
+    "flag",
+    ("crossposted", 1),
+    ("is_crossposted", 2),
+    ("suppress_embeds", 4),
+    ("source_message_deleted", 8),
+    ("urgent", 16),
+    ("has_thread", 32),
+    ("ephemeral", 64),
+    ("loading", 128),
+    ("failed_to_mention_some_roles_in_thread", 256),
+    ("suppress_notifications", 4096),
+    ("silent", 4096),
+    ("voice", 8192),
+    ("forwarded", 16384),
+    ("components_v2", 32768)
+);
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
-struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
+struct __XlatePermissionOverwrite {
+    allow: i64,
+    deny: i64,
+}
 impl __XlatePermissionOverwrite {
-    fn new() -> Self { Self { allow: 0, deny: 0 } }
+    fn new() -> Self {
+        Self { allow: 0, deny: 0 }
+    }
     fn from_flags(__flags: Vec<(&str, Option<bool>)>) -> Self {
         let mut __s = Self::new();
         __s.update(__flags);
         __s
     }
     fn from_pair(__allow: __XlatePermissions, __deny: __XlatePermissions) -> Self {
-        Self { allow: __allow.value, deny: __deny.value }
+        Self {
+            allow: __allow.value,
+            deny: __deny.value,
+        }
     }
     fn pair(&self) -> (__XlatePermissions, __XlatePermissions) {
-        (__XlatePermissions::new(self.allow), __XlatePermissions::new(self.deny))
+        (
+            __XlatePermissions::new(self.allow),
+            __XlatePermissions::new(self.deny),
+        )
     }
-    fn is_empty(&self) -> bool { self.allow == 0 && self.deny == 0 }
+    fn is_empty(&self) -> bool {
+        self.allow == 0 && self.deny == 0
+    }
     fn get_flag(&self, __n: &str) -> Option<bool> {
         let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
-        if self.allow & __bit != 0 { Some(true) }
-        else if self.deny & __bit != 0 { Some(false) }
-        else { None }
+        if self.allow & __bit != 0 {
+            Some(true)
+        } else if self.deny & __bit != 0 {
+            Some(false)
+        } else {
+            None
+        }
     }
     fn set_flag(&mut self, __n: &str, __v: Option<bool>) {
         let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
         match __v {
-            Some(true) => { self.allow |= __bit; self.deny &= !__bit; }
-            Some(false) => { self.deny |= __bit; self.allow &= !__bit; }
-            None => { self.allow &= !__bit; self.deny &= !__bit; }
+            Some(true) => {
+                self.allow |= __bit;
+                self.deny &= !__bit;
+            }
+            Some(false) => {
+                self.deny |= __bit;
+                self.allow &= !__bit;
+            }
+            None => {
+                self.allow &= !__bit;
+                self.deny &= !__bit;
+            }
         }
     }
     fn update(&mut self, __flags: Vec<(&str, Option<bool>)>) {
         for (__n, __v) in __flags {
             // PermissionOverwrite raises ValueError for unknown names.
-            if __XlatePermissions::new(0).flag_items().iter().all(|(__f, _)| __f != __n) {
+            if __XlatePermissions::new(0)
+                .flag_items()
+                .iter()
+                .all(|(__f, _)| __f != __n)
+            {
                 __xlate_raise("ValueError", format!("no permission called {}.", __n));
             }
             self.set_flag(__n, __v);
@@ -309,22 +556,41 @@ impl __XlatePermissionOverwrite {
 }
 impl std::fmt::Display for __XlatePermissionOverwrite {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
+        write!(
+            __f,
+            "<PermissionOverwrite allow={} deny={}>",
+            self.allow, self.deny
+        )
     }
 }
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-struct __XlateDiscordObject { id: i64 }
+struct __XlateDiscordObject {
+    id: i64,
+}
 impl __XlateDiscordObject {
-    fn new(id: i64) -> Self { Self { id } }
-    fn get_id(&self) -> i64 { self.id }
+    fn new(id: i64) -> Self {
+        Self { id }
+    }
+    fn get_id(&self) -> i64 {
+        self.id
+    }
 }
 impl std::fmt::Display for __XlateDiscordObject {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "<Object id={} type=<class 'discord.object.Object'>>", self.id)
+        write!(
+            __f,
+            "<Object id={} type=<class 'discord.object.Object'>>",
+            self.id
+        )
     }
 }
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
-enum __XlateMentionSet { Default, All, None_, Ids(Vec<i64>) }
+enum __XlateMentionSet {
+    Default,
+    All,
+    None_,
+    Ids(Vec<i64>),
+}
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
@@ -333,41 +599,97 @@ struct __XlateAllowedMentions {
     replied_user: Option<bool>,
 }
 impl __XlateAllowedMentions {
-    fn new(everyone: Option<bool>, users: __XlateMentionSet, roles: __XlateMentionSet, replied_user: Option<bool>) -> Self {
-        Self { everyone, users, roles, replied_user }
+    fn new(
+        everyone: Option<bool>,
+        users: __XlateMentionSet,
+        roles: __XlateMentionSet,
+        replied_user: Option<bool>,
+    ) -> Self {
+        Self {
+            everyone,
+            users,
+            roles,
+            replied_user,
+        }
     }
     fn all() -> Self {
-        Self::new(Some(true), __XlateMentionSet::All, __XlateMentionSet::All, Some(true))
+        Self::new(
+            Some(true),
+            __XlateMentionSet::All,
+            __XlateMentionSet::All,
+            Some(true),
+        )
     }
     fn none() -> Self {
-        Self::new(Some(false), __XlateMentionSet::None_, __XlateMentionSet::None_, Some(false))
+        Self::new(
+            Some(false),
+            __XlateMentionSet::None_,
+            __XlateMentionSet::None_,
+            Some(false),
+        )
     }
-    fn get_everyone(&self) -> bool { self.everyone.unwrap_or(true) }
-    fn get_replied_user(&self) -> bool { self.replied_user.unwrap_or(true) }
+    fn get_everyone(&self) -> bool {
+        self.everyone.unwrap_or(true)
+    }
+    fn get_replied_user(&self) -> bool {
+        self.replied_user.unwrap_or(true)
+    }
     fn merge(&self, __o: Self) -> Self {
         Self {
-            everyone: if __o.everyone.is_none() { self.everyone } else { __o.everyone },
-            users: if __o.users == __XlateMentionSet::Default { self.users.clone() } else { __o.users },
-            roles: if __o.roles == __XlateMentionSet::Default { self.roles.clone() } else { __o.roles },
-            replied_user: if __o.replied_user.is_none() { self.replied_user } else { __o.replied_user },
+            everyone: if __o.everyone.is_none() {
+                self.everyone
+            } else {
+                __o.everyone
+            },
+            users: if __o.users == __XlateMentionSet::Default {
+                self.users.clone()
+            } else {
+                __o.users
+            },
+            roles: if __o.roles == __XlateMentionSet::Default {
+                self.roles.clone()
+            } else {
+                __o.roles
+            },
+            replied_user: if __o.replied_user.is_none() {
+                self.replied_user
+            } else {
+                __o.replied_user
+            },
         }
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut __parse: Vec<serde_json::Value> = Vec::new();
         let mut __m = serde_json::Map::new();
-        if self.get_everyone() { __parse.push(serde_json::json!("everyone")); }
+        if self.get_everyone() {
+            __parse.push(serde_json::json!("everyone"));
+        }
         match &self.users {
-            __XlateMentionSet::Default | __XlateMentionSet::All => __parse.push(serde_json::json!("users")),
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("users"))
+            }
             __XlateMentionSet::None_ => {}
             __XlateMentionSet::Ids(__ids) => {
-                __m.insert("users".to_string(), serde_json::Value::Array(__ids.iter().map(|__i| serde_json::json!(__i)).collect()));
+                __m.insert(
+                    "users".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
             }
         }
         match &self.roles {
-            __XlateMentionSet::Default | __XlateMentionSet::All => __parse.push(serde_json::json!("roles")),
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("roles"))
+            }
             __XlateMentionSet::None_ => {}
             __XlateMentionSet::Ids(__ids) => {
-                __m.insert("roles".to_string(), serde_json::Value::Array(__ids.iter().map(|__i| serde_json::json!(__i)).collect()));
+                __m.insert(
+                    "roles".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
             }
         }
         if self.get_replied_user() {
@@ -379,7 +701,12 @@ impl __XlateAllowedMentions {
 }
 impl std::fmt::Display for __XlateAllowedMentions {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
+        write!(
+            __f,
+            "AllowedMentions(everyone={}, replied_user={})",
+            self.get_everyone(),
+            self.get_replied_user()
+        )
     }
 }
 #[derive(Clone, Debug, PartialEq)]
@@ -391,10 +718,19 @@ struct __XlateDiscordFile {
     original_pos: usize,
 }
 impl __XlateDiscordFile {
-    fn __finish(__data: Vec<u8>, __filename: Option<String>, __default_name: String, __spoiler: Option<bool>, __description: Option<String>, __pos: usize) -> Self {
+    fn __finish(
+        __data: Vec<u8>,
+        __filename: Option<String>,
+        __default_name: String,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+        __pos: usize,
+    ) -> Self {
         let __name = __filename.unwrap_or(__default_name);
         let mut __stripped = __name.as_str();
-        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") { __stripped = __rest; }
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
         let __filename_spoiler = __stripped != __name;
         Self {
             data: __data,
@@ -404,37 +740,70 @@ impl __XlateDiscordFile {
             original_pos: __pos,
         }
     }
-    fn from_bytesio(__fp: __XlateBytesIO, __filename: Option<String>, __spoiler: Option<bool>, __description: Option<String>) -> Self {
+    fn from_bytesio(
+        __fp: __XlateBytesIO,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
         let __pos = __fp.pos;
-        Self::__finish(__fp.buf, __filename, "untitled".to_string(), __spoiler, __description, __pos)
+        Self::__finish(
+            __fp.buf,
+            __filename,
+            "untitled".to_string(),
+            __spoiler,
+            __description,
+            __pos,
+        )
     }
-    fn from_path(__path: String, __filename: Option<String>, __spoiler: Option<bool>, __description: Option<String>) -> Self {
+    fn from_path(
+        __path: String,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
         let __data = match std::fs::read(&__path) {
             Ok(__d) => __d,
-            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => {
-                __xlate_raise("FileNotFoundError", format!("[Errno 2] No such file or directory: '{}'", __path))
-            }
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => __xlate_raise(
+                "FileNotFoundError",
+                format!("[Errno 2] No such file or directory: '{}'", __path),
+            ),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         };
         let __default = __path.rsplit('/').next().unwrap_or(&__path).to_string();
         Self::__finish(__data, __filename, __default, __spoiler, __description, 0)
     }
     fn get_filename(&self) -> String {
-        if self.spoiler { format!("SPOILER_{}", self.filename) } else { self.filename.clone() }
+        if self.spoiler {
+            format!("SPOILER_{}", self.filename)
+        } else {
+            self.filename.clone()
+        }
     }
     fn set_filename(&mut self, __v: String) {
         let mut __stripped = __v.as_str();
-        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") { __stripped = __rest; }
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
         self.spoiler = __stripped != __v;
         self.filename = __stripped.to_string();
     }
-    fn get_uri(&self) -> String { format!("attachment://{}", self.get_filename()) }
-    fn get_spoiler(&self) -> bool { self.spoiler }
-    fn get_description(&self) -> Option<String> { self.description.clone() }
+    fn get_uri(&self) -> String {
+        format!("attachment://{}", self.get_filename())
+    }
+    fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
     fn to_dict(&self, __index: i64) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
         __m.insert("id".to_string(), serde_json::json!(__index));
-        __m.insert("filename".to_string(), serde_json::json!(self.get_filename()));
+        __m.insert(
+            "filename".to_string(),
+            serde_json::json!(self.get_filename()),
+        );
         if let Some(__d) = &self.description {
             __m.insert("description".to_string(), serde_json::json!(__d));
         }
@@ -457,14 +826,36 @@ struct __XlateClientTimeout {
     ceil_threshold: f64,
 }
 impl __XlateClientTimeout {
-    fn new(total: Option<f64>, connect: Option<f64>, sock_read: Option<f64>, sock_connect: Option<f64>, ceil_threshold: f64) -> Self {
-        Self { total, connect, sock_read, sock_connect, ceil_threshold }
+    fn new(
+        total: Option<f64>,
+        connect: Option<f64>,
+        sock_read: Option<f64>,
+        sock_connect: Option<f64>,
+        ceil_threshold: f64,
+    ) -> Self {
+        Self {
+            total,
+            connect,
+            sock_read,
+            sock_connect,
+            ceil_threshold,
+        }
     }
-    fn get_total(&self) -> Option<f64> { self.total }
-    fn get_connect(&self) -> Option<f64> { self.connect }
-    fn get_sock_read(&self) -> Option<f64> { self.sock_read }
-    fn get_sock_connect(&self) -> Option<f64> { self.sock_connect }
-    fn get_ceil_threshold(&self) -> f64 { self.ceil_threshold }
+    fn get_total(&self) -> Option<f64> {
+        self.total
+    }
+    fn get_connect(&self) -> Option<f64> {
+        self.connect
+    }
+    fn get_sock_read(&self) -> Option<f64> {
+        self.sock_read
+    }
+    fn get_sock_connect(&self) -> Option<f64> {
+        self.sock_connect
+    }
+    fn get_ceil_threshold(&self) -> f64 {
+        self.ceil_threshold
+    }
 }
 impl std::fmt::Display for __XlateClientTimeout {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -474,89 +865,156 @@ impl std::fmt::Display for __XlateClientTimeout {
 }
 
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO { buf: Vec<char>, pos: usize }
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
         for ch in &chars {
-            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String { self.buf.iter().collect() }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() { return String::new(); }
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
         for &byte in b {
-            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() { return Vec::new(); }
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
@@ -669,8 +1127,7 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated)
-                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -770,7 +1227,9 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re.replace_all(__text, __translated.as_str()).into_owned()
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -778,17 +1237,20 @@ impl __XlatePattern {
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
-        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
     ];
     let mut h: [u32; 8] = [
-        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
     ];
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u64) * 8;
@@ -800,7 +1262,12 @@ fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut w = [0u32; 64];
         for i in 0..16 {
-            w[i] = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         for i in 16..64 {
             let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
@@ -845,30 +1312,96 @@ fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
 }
 fn __xlate_sha512(__data: &[u8]) -> Vec<u8> {
     const K: [u64; 80] = [
-        0x428a2f98d728ae22, 0x7137449123ef65cd, 0xb5c0fbcfec4d3b2f, 0xe9b5dba58189dbbc,
-        0x3956c25bf348b538, 0x59f111f1b605d019, 0x923f82a4af194f9b, 0xab1c5ed5da6d8118,
-        0xd807aa98a3030242, 0x12835b0145706fbe, 0x243185be4ee4b28c, 0x550c7dc3d5ffb4e2,
-        0x72be5d74f27b896f, 0x80deb1fe3b1696b1, 0x9bdc06a725c71235, 0xc19bf174cf692694,
-        0xe49b69c19ef14ad2, 0xefbe4786384f25e3, 0x0fc19dc68b8cd5b5, 0x240ca1cc77ac9c65,
-        0x2de92c6f592b0275, 0x4a7484aa6ea6e483, 0x5cb0a9dcbd41fbd4, 0x76f988da831153b5,
-        0x983e5152ee66dfab, 0xa831c66d2db43210, 0xb00327c898fb213f, 0xbf597fc7beef0ee4,
-        0xc6e00bf33da88fc2, 0xd5a79147930aa725, 0x06ca6351e003826f, 0x142929670a0e6e70,
-        0x27b70a8546d22ffc, 0x2e1b21385c26c926, 0x4d2c6dfc5ac42aed, 0x53380d139d95b3df,
-        0x650a73548baf63de, 0x766a0abb3c77b2a8, 0x81c2c92e47edaee6, 0x92722c851482353b,
-        0xa2bfe8a14cf10364, 0xa81a664bbc423001, 0xc24b8b70d0f89791, 0xc76c51a30654be30,
-        0xd192e819d6ef5218, 0xd69906245565a910, 0xf40e35855771202a, 0x106aa07032bbd1b8,
-        0x19a4c116b8d2d0c8, 0x1e376c085141ab53, 0x2748774cdf8eeb99, 0x34b0bcb5e19b48a8,
-        0x391c0cb3c5c95a63, 0x4ed8aa4ae3418acb, 0x5b9cca4f7763e373, 0x682e6ff3d6b2b8a3,
-        0x748f82ee5defb2fc, 0x78a5636f43172f60, 0x84c87814a1f0ab72, 0x8cc702081a6439ec,
-        0x90befffa23631e28, 0xa4506cebde82bde9, 0xbef9a3f7b2c67915, 0xc67178f2e372532b,
-        0xca273eceea26619c, 0xd186b8c721c0c207, 0xeada7dd6cde0eb1e, 0xf57d4f7fee6ed178,
-        0x06f067aa72176fba, 0x0a637dc5a2c898a6, 0x113f9804bef90dae, 0x1b710b35131c471b,
-        0x28db77f523047d84, 0x32caab7b40c72493, 0x3c9ebe0a15c9bebc, 0x431d67c49c100d4c,
-        0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817,
+        0x428a2f98d728ae22,
+        0x7137449123ef65cd,
+        0xb5c0fbcfec4d3b2f,
+        0xe9b5dba58189dbbc,
+        0x3956c25bf348b538,
+        0x59f111f1b605d019,
+        0x923f82a4af194f9b,
+        0xab1c5ed5da6d8118,
+        0xd807aa98a3030242,
+        0x12835b0145706fbe,
+        0x243185be4ee4b28c,
+        0x550c7dc3d5ffb4e2,
+        0x72be5d74f27b896f,
+        0x80deb1fe3b1696b1,
+        0x9bdc06a725c71235,
+        0xc19bf174cf692694,
+        0xe49b69c19ef14ad2,
+        0xefbe4786384f25e3,
+        0x0fc19dc68b8cd5b5,
+        0x240ca1cc77ac9c65,
+        0x2de92c6f592b0275,
+        0x4a7484aa6ea6e483,
+        0x5cb0a9dcbd41fbd4,
+        0x76f988da831153b5,
+        0x983e5152ee66dfab,
+        0xa831c66d2db43210,
+        0xb00327c898fb213f,
+        0xbf597fc7beef0ee4,
+        0xc6e00bf33da88fc2,
+        0xd5a79147930aa725,
+        0x06ca6351e003826f,
+        0x142929670a0e6e70,
+        0x27b70a8546d22ffc,
+        0x2e1b21385c26c926,
+        0x4d2c6dfc5ac42aed,
+        0x53380d139d95b3df,
+        0x650a73548baf63de,
+        0x766a0abb3c77b2a8,
+        0x81c2c92e47edaee6,
+        0x92722c851482353b,
+        0xa2bfe8a14cf10364,
+        0xa81a664bbc423001,
+        0xc24b8b70d0f89791,
+        0xc76c51a30654be30,
+        0xd192e819d6ef5218,
+        0xd69906245565a910,
+        0xf40e35855771202a,
+        0x106aa07032bbd1b8,
+        0x19a4c116b8d2d0c8,
+        0x1e376c085141ab53,
+        0x2748774cdf8eeb99,
+        0x34b0bcb5e19b48a8,
+        0x391c0cb3c5c95a63,
+        0x4ed8aa4ae3418acb,
+        0x5b9cca4f7763e373,
+        0x682e6ff3d6b2b8a3,
+        0x748f82ee5defb2fc,
+        0x78a5636f43172f60,
+        0x84c87814a1f0ab72,
+        0x8cc702081a6439ec,
+        0x90befffa23631e28,
+        0xa4506cebde82bde9,
+        0xbef9a3f7b2c67915,
+        0xc67178f2e372532b,
+        0xca273eceea26619c,
+        0xd186b8c721c0c207,
+        0xeada7dd6cde0eb1e,
+        0xf57d4f7fee6ed178,
+        0x06f067aa72176fba,
+        0x0a637dc5a2c898a6,
+        0x113f9804bef90dae,
+        0x1b710b35131c471b,
+        0x28db77f523047d84,
+        0x32caab7b40c72493,
+        0x3c9ebe0a15c9bebc,
+        0x431d67c49c100d4c,
+        0x4cc5d4becb3e42b6,
+        0x597f299cfc657e2a,
+        0x5fcb6fab3ad6faec,
+        0x6c44198c4a475817,
     ];
     let mut h: [u64; 8] = [
-        0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
-        0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179,
+        0x6a09e667f3bcc908,
+        0xbb67ae8584caa73b,
+        0x3c6ef372fe94f82b,
+        0xa54ff53a5f1d36f1,
+        0x510e527fade682d1,
+        0x9b05688c2b3e6c1f,
+        0x1f83d9abfb41bd6b,
+        0x5be0cd19137e2179,
     ];
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u128) * 8;
@@ -937,7 +1470,12 @@ fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut w = [0u32; 80];
         for i in 0..16 {
-            w[i] = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         for i in 16..80 {
             w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
@@ -972,22 +1510,24 @@ fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
 }
 fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
     const S: [u32; 64] = [
-        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
-        5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
-        4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
-        6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5,
+        9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10,
+        15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
     ];
     const K: [u32; 64] = [
-        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
-        0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821,
-        0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8,
-        0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a,
-        0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70,
-        0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665,
-        0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
-        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391,
+        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613,
+        0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193,
+        0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d,
+        0x02441453, 0xd8a1e681, 0xe7d3fbc8, 0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed,
+        0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122,
+        0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa,
+        0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, 0xf4292244,
+        0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb,
+        0xeb86d391,
     ];
-    let (mut a0, mut b0, mut c0, mut d0) = (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
+    let (mut a0, mut b0, mut c0, mut d0) =
+        (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
     let mut msg = __data.to_vec();
     let bitlen = (__data.len() as u64) * 8;
     msg.push(0x80);
@@ -998,7 +1538,12 @@ fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
     for chunk in msg.chunks_exact(64) {
         let mut m = [0u32; 16];
         for i in 0..16 {
-            m[i] = u32::from_le_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
+            m[i] = u32::from_le_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
         }
         let (mut a, mut b, mut c, mut d) = (a0, b0, c0, d0);
         for i in 0..64 {
@@ -1167,7 +1712,6 @@ fn __xlate_uuid4() -> String {
     )
 }
 
-
 // from __future__ import annotations (compile-time only)
 
 // import asyncio (mapped)
@@ -1217,11 +1761,19 @@ pub struct WebSearchError {
     pub message: String,
 }
 impl WebSearchError {
-    pub fn new(message: String) -> Self { Self { message } }
-    pub fn __xlate_placeholder() -> Self { Self { message: String::new() } }
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
+    }
 }
 impl std::fmt::Display for WebSearchError {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
 }
 
 pub fn _is_public_ip(address: String) -> bool {
@@ -1231,7 +1783,10 @@ pub fn _is_public_ip(address: String) -> bool {
 
 pub fn _is_public_url(url: String) -> bool {
     let mut parsed = urlparse(url);
-    if !std::collections::HashSet::from(["http".to_string(), "https".to_string()]).contains(&parsed.scheme) || !(parsed.hostname) {
+    if !std::collections::HashSet::from(["http".to_string(), "https".to_string()])
+        .contains(&parsed.scheme)
+        || !(parsed.hostname)
+    {
         return false;
     }
     if parsed.username || parsed.password {
@@ -1242,11 +1797,20 @@ pub fn _is_public_url(url: String) -> bool {
         return false;
     }
     let mut hostname = parsed.hostname.lower().rstrip(".");
-    if std::collections::HashSet::from(["localhost".to_string(), "localhost.localdomain".to_string()]).contains(&hostname) || hostname.endswith(".local") {
+    if std::collections::HashSet::from([
+        "localhost".to_string(),
+        "localhost.localdomain".to_string(),
+    ])
+    .contains(&hostname)
+        || hostname.endswith(".local")
+    {
         return false;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (addresses) escape into enclosing scope (core/general/web_search.py:54:4)
-    addresses && addresses.into_iter().all(|address| _is_public_ip((*address)))
+    addresses
+        && addresses
+            .into_iter()
+            .all(|address| _is_public_ip((*address)))
 }
 
 // UNIMPLEMENTED: class PublicResolver: inheritance from AbstractResolver is not supported in v1 (core/general/web_search.py:61:0)
@@ -1269,14 +1833,16 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<String> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                let mut padded = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + ("=").repeat(((__pymod(-((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).len() as i64), 4))).max(0) as usize);
-                let mut decoded = __xlate_bytes_decode(&__xlate_b64decode(&padded, true));
-                if (decoded.starts_with(&"http://") || decoded.starts_with(&"https://")) {
-                    return Some(decoded);
-                }
-                None
-            }));
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<String> {
+                    let mut padded = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + ("=").repeat(((__pymod(-((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).len() as i64), 4))).max(0) as usize);
+                    let mut decoded = __xlate_bytes_decode(&__xlate_b64decode(&padded, true));
+                    if (decoded.starts_with(&"http://") || decoded.starts_with(&"https://")) {
+                        return Some(decoded);
+                    }
+                    None
+                },
+            ));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1288,12 +1854,16 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError|UnicodeError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                                None
-                            }));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<String> { None },
+                            ));
                             match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -1318,17 +1888,41 @@ pub async fn _fetch_html(session: ClientSession, url: String) -> (String, String
     let mut current_url = url;
     for _ in 0..MAX_REDIRECTS + 1 {
         if !(_is_public_url(current_url)) {
-            __xlate_raise("WebSearchError|RuntimeError|Exception", format!("{}", "公開HTTP(S) URL以外は取得できません。"));
+            __xlate_raise(
+                "WebSearchError|RuntimeError|Exception",
+                format!("{}", "公開HTTP(S) URL以外は取得できません。"),
+            );
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/web_search.py:108:8)
     }
-    __xlate_raise("WebSearchError|RuntimeError|Exception", format!("{}", "リダイレクトが多すぎます。"));
+    __xlate_raise(
+        "WebSearchError|RuntimeError|Exception",
+        format!("{}", "リダイレクトが多すぎます。"),
+    );
 }
 
 pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<String, String>> {
-    query = __xlate_slice_str(&__XlatePattern::new(&"\\s+").sub(&" ", &{ let __v = (query).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).trim().to_string(), None, Some(MAX_QUERY_LENGTH as i64), None);
+    query = __xlate_slice_str(
+        &__XlatePattern::new(&"\\s+")
+            .sub(&" ", &{
+                let __v = (query).clone();
+                if !(__v).is_empty() {
+                    __v
+                } else {
+                    "".to_string()
+                }
+            })
+            .trim()
+            .to_string(),
+        None,
+        Some(MAX_QUERY_LENGTH as i64),
+        None,
+    );
     if !(!(query).is_empty()) {
-        __xlate_raise("WebSearchError|RuntimeError|Exception", format!("{}", "検索語が空です。"));
+        __xlate_raise(
+            "WebSearchError|RuntimeError|Exception",
+            format!("{}", "検索語が空です。"),
+        );
     }
     max_results = std::cmp::max(1, std::cmp::min(max_results, 5));
     let mut url = format!("https://html.duckduckgo.com/html/?q={}", quote_plus(query));
@@ -1376,8 +1970,21 @@ pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<Stri
 
 pub fn _extract_text(html: String) -> (String, String) {
     let mut soup = BeautifulSoup(html, "html.parser");
-    let mut title = if soup.title { soup.title.get_text(" ") } else { "" };
-    for tag in soup(vec!["script".to_string(), "style".to_string(), "noscript".to_string(), "nav".to_string(), "footer".to_string(), "header".to_string(), "aside".to_string(), "form".to_string()]) {
+    let mut title = if soup.title {
+        soup.title.get_text(" ")
+    } else {
+        ""
+    };
+    for tag in soup(vec![
+        "script".to_string(),
+        "style".to_string(),
+        "noscript".to_string(),
+        "nav".to_string(),
+        "footer".to_string(),
+        "header".to_string(),
+        "aside".to_string(),
+        "form".to_string(),
+    ]) {
         tag.decompose();
     }
     let mut main = soup.find("main") || soup.find("article") || soup.body || soup;
@@ -1394,8 +2001,26 @@ pub async fn retrieve(query: String, max_results: i64) -> Vec<HashMap<String, St
 
 pub fn compact_documents(documents: Vec<HashMap<String, String>>) -> String {
     let mut blocks: Vec<String> = Vec::new();
-    for (index, document) in documents.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
-        blocks.push(format!("[Source {}] {}\nURL: {}\n本文: {}", index, document.get("title").cloned().unwrap_or("".to_string()), document.get("url").cloned().unwrap_or("".to_string()), { let __v = (document.get("content").cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { document.get("snippet").cloned().unwrap_or("".to_string()) } }));
+    for (index, document) in documents
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 1, __x))
+    {
+        blocks.push(format!(
+            "[Source {}] {}\nURL: {}\n本文: {}",
+            index,
+            document.get("title").cloned().unwrap_or("".to_string()),
+            document.get("url").cloned().unwrap_or("".to_string()),
+            {
+                let __v = (document.get("content").cloned()).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    __v.unwrap()
+                } else {
+                    document.get("snippet").cloned().unwrap_or("".to_string())
+                }
+            }
+        ));
     }
     __xlate_slice_str(&blocks.join("\n\n"), None, Some(18000 as i64), None)
 }

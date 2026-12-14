@@ -5,10 +5,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -62,10 +70,7 @@ impl std::fmt::Debug for __XlateObject {
     }
 }
 impl serde::Serialize for __XlateObject {
-    fn serialize<S: serde::Serializer>(
-        &self,
-        serializer: S,
-    ) -> Result<S::Ok, S::Error> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         // A bare object() has no JSON representation; absorbed
         // into a Value slot it becomes an empty object (identity
         // is lost, as with any object -> JSON absorption).
@@ -75,9 +80,12 @@ impl serde::Serialize for __XlateObject {
 }
 
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -87,14 +95,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -107,9 +128,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -125,19 +161,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 // import asyncio (mapped)
@@ -190,7 +242,11 @@ pub struct _Reminder {
 impl std::fmt::Display for _Reminder {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "_Reminder(")?;
-        write!(__f, "message_id='{}'", self.message_id.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "message_id='{}'",
+            self.message_id.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "guild_id={}", self.guild_id)?;
         write!(__f, ", ")?;
@@ -198,18 +254,52 @@ impl std::fmt::Display for _Reminder {
         write!(__f, ", ")?;
         write!(__f, "user_id={:?}", self.user_id)?;
         write!(__f, ", ")?;
-        write!(__f, "kind='{}'", self.kind.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "kind='{}'",
+            self.kind.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "due_ts={}", __xlate_fmt_f64(self.due_ts))?;
         write!(__f, ", ")?;
-        write!(__f, "overdue={}", if self.overdue { "True" } else { "False" })?;
+        write!(
+            __f,
+            "overdue={}",
+            if self.overdue { "True" } else { "False" }
+        )?;
         write!(__f, ")")
     }
 }
 impl _Reminder {
-    pub fn __xlate_placeholder() -> Self { Self { message_id: String::new(), guild_id: 0i64, channel_id: 0i64, user_id: serde_json::Value::Null, kind: String::new(), due_ts: 0.0f64, overdue: false } }
-    pub fn new(message_id: String, guild_id: i64, channel_id: i64, user_id: &Value, kind: String, due_ts: f64, overdue: bool) -> Self {
-        Self { message_id, guild_id, channel_id, user_id: (user_id).clone(), kind, due_ts, overdue }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message_id: String::new(),
+            guild_id: 0i64,
+            channel_id: 0i64,
+            user_id: serde_json::Value::Null,
+            kind: String::new(),
+            due_ts: 0.0f64,
+            overdue: false,
+        }
+    }
+    pub fn new(
+        message_id: String,
+        guild_id: i64,
+        channel_id: i64,
+        user_id: &Value,
+        kind: String,
+        due_ts: f64,
+        overdue: bool,
+    ) -> Self {
+        Self {
+            message_id,
+            guild_id,
+            channel_id,
+            user_id: (user_id).clone(),
+            kind,
+            due_ts,
+            overdue,
+        }
     }
 }
 

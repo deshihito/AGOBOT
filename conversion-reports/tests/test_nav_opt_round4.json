@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_nav_opt_round4.py",
- "dotted": "tests.test_nav_opt_round4",
- "coverage": {
   "source": "tests/test_nav_opt_round4.py",
   "from": "python",
   "to": "rust",
@@ -9,171 +6,170 @@
   "full": 197,
   "partial": 26,
   "unsupported": [
-   {
-    "src": "tests/test_nav_opt_round4.py:41:8",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.general.circulation.cog` has unresolved symbol(s): MiningView"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:50:53",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `MiningView` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:57:8",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.general.circulation.cog` has unresolved symbol(s): StealView"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:75:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `StealView` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:84:22",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:85:47",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `type` (no rule; not defined in this module)"
-   }
+    {
+      "src": "tests/test_nav_opt_round4.py:41:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.circulation.cog` has unresolved symbol(s): MiningView"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:50:53",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `MiningView` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:57:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.circulation.cog` has unresolved symbol(s): StealView"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:75:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `StealView` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:84:22",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:85:47",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `type` (no rule; not defined in this module)"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_nav_opt_round4.py:23:17",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:25:21",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict values lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:25:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:39:8",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:43:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:44:25",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:46:26",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:50:17",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:55:8",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:64:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:65:24",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:76:17",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:83:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:84:21",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:88:8",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:89:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:94:14",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:95:16",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:97:39",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_nav_opt_round4.py:101:17",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   }
+    {
+      "src": "tests/test_nav_opt_round4.py:23:17",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:25:21",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:25:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:39:8",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:43:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:44:25",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:46:26",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:50:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:55:8",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:64:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:65:24",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:76:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:83:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:84:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:88:8",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:89:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:94:14",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:95:16",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:97:39",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_nav_opt_round4.py:101:17",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

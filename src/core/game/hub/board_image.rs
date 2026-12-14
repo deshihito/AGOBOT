@@ -34,7 +34,11 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -164,10 +168,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -188,10 +189,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -219,10 +217,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -233,11 +228,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -245,20 +236,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -273,19 +258,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -297,8 +277,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -337,14 +316,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -354,13 +327,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -371,16 +347,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -396,11 +366,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -422,9 +388,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -475,14 +439,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -490,9 +448,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -531,9 +487,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -545,10 +499,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -585,10 +536,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -635,12 +583,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -650,10 +617,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -686,38 +650,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -841,8 +791,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -886,7 +835,10 @@ fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde
     v.get(k).cloned().unwrap_or(default)
 }
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
-    v.get(k).and_then(|x| x.as_str()).map(|s| s.to_string()).unwrap_or_else(|| default.to_string())
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
 }
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
@@ -917,18 +869,29 @@ fn __truediv(a: f64, b: f64) -> f64 {
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
     }
     let r = a % b;
-    if r != 0 && ((r < 0) != (b < 0)) { r + b } else { r }
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -954,7 +917,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -963,17 +929,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -983,7 +961,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -993,8 +974,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -1009,10 +991,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -1040,32 +1030,115 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     }
     __chars[__i as usize].to_string()
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1098,7 +1171,10 @@ fn __xlate_parse_int(s: &str) -> i64 {
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
     }
 }
 
@@ -1121,7 +1197,11 @@ struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
 impl std::fmt::Debug for __XlateImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let im = self.0.borrow();
-        write!(f, "<PIL.Image.Image mode={} size={}x{} px={:?}>", im.mode, im.w, im.h, im.px)
+        write!(
+            f,
+            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
+            im.mode, im.w, im.h, im.px
+        )
     }
 }
 #[derive(Clone, Debug)]
@@ -1145,7 +1225,11 @@ fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
     if let Some(hex) = lower.strip_prefix('#') {
         if hex.len() == 6 {
             if let Ok(v) = u32::from_str_radix(hex, 16) {
-                return Some((((v >> 16) & 255) as u8, ((v >> 8) & 255) as u8, (v & 255) as u8));
+                return Some((
+                    ((v >> 16) & 255) as u8,
+                    ((v >> 8) & 255) as u8,
+                    (v & 255) as u8,
+                ));
             }
         }
         if hex.len() == 3 {
@@ -1189,7 +1273,9 @@ impl __XlatePilColor {
             __XlatePilColor::Name(name) => {
                 let (r, g, b) = match __pil_named_color(name) {
                     Some(c) => c,
-                    None => __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name)),
+                    None => {
+                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
+                    }
                 };
                 match mode {
                     "L" => vec![__pil_l_of(r, g, b)],
@@ -1203,7 +1289,13 @@ impl __XlatePilColor {
                 // value, clamped per channel by masking.
                 let bytes = (*v as u32).to_le_bytes();
                 match mode {
-                    "L" => vec![if *v > 255 { 255 } else if *v < 0 { 0 } else { *v as u8 }],
+                    "L" => vec![if *v > 255 {
+                        255
+                    } else if *v < 0 {
+                        0
+                    } else {
+                        *v as u8
+                    }],
                     _ => bytes[..ch].to_vec(),
                 }
             }
@@ -1214,7 +1306,10 @@ impl __XlatePilColor {
                     _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
                 };
                 if !ok {
-                    __xlate_raise("TypeError", "color must be int or tuple of matching length".to_string());
+                    __xlate_raise(
+                        "TypeError",
+                        "color must be int or tuple of matching length".to_string(),
+                    );
                 }
                 let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
                 if mode == "RGBA" && out.len() == 3 {
@@ -1240,22 +1335,26 @@ impl __XlateImage {
         for _ in 0..(w * h) {
             px.extend_from_slice(&px0);
         }
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn mode(&self) -> String {
         self.0.borrow().mode.clone()
@@ -1337,7 +1436,10 @@ impl __XlateImage {
                 }
                 "RGB" => out.extend_from_slice(&[r, g, b]),
                 "RGBA" => out.extend_from_slice(&[r, g, b, a]),
-                _ => __xlate_raise("ValueError", format!("conversion from {} to {} not supported", im.mode, mode)),
+                _ => __xlate_raise(
+                    "ValueError",
+                    format!("conversion from {} to {} not supported", im.mode, mode),
+                ),
             }
         }
         __XlateImage::from_inner(mode, im.w, im.h, out)
@@ -1365,7 +1467,11 @@ impl __XlateImage {
         // source must already match, except L/RGB/RGBA promotion
         // through convert is pixel-identical for the proven modes).
         let dst_mode = self.mode();
-        let src_c = if src.mode() == dst_mode { src.copy() } else { src.convert(&dst_mode) };
+        let src_c = if src.mode() == dst_mode {
+            src.copy()
+        } else {
+            src.convert(&dst_mode)
+        };
         let (sw, sh) = src_c.size();
         if let Some(m) = mask {
             if m.size() != (sw, sh) {
@@ -1394,7 +1500,11 @@ impl __XlateImage {
                     Some((mw, _mh, mpx, mch)) => {
                         // Mask value: L band, or alpha band of LA/RGBA.
                         let mi = ((sy * mw + sx) as usize) * mch;
-                        let mv = if *mch == 1 { mpx[mi] } else { mpx[mi + mch - 1] } as u32;
+                        let mv = if *mch == 1 {
+                            mpx[mi]
+                        } else {
+                            mpx[mi + mch - 1]
+                        } as u32;
                         for c in 0..ch {
                             let s = src_px[si + c] as u32;
                             let d = im.px[di + c] as u32;
@@ -1503,7 +1613,11 @@ impl __XlateImage {
             for &byte in data {
                 crc ^= byte as u32;
                 for _ in 0..8 {
-                    crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb88320 } else { crc >> 1 };
+                    crc = if crc & 1 != 0 {
+                        (crc >> 1) ^ 0xedb88320
+                    } else {
+                        crc >> 1
+                    };
                 }
             }
             !crc
@@ -1551,7 +1665,10 @@ fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
         __xlate_raise("ValueError", "band count does not match mode".to_string());
     }
     let (w, h) = bands[0].size();
-    let band_px: Vec<Vec<u8>> = bands.iter().map(|b| b.convert("L").0.borrow().px.clone()).collect();
+    let band_px: Vec<Vec<u8>> = bands
+        .iter()
+        .map(|b| b.convert("L").0.borrow().px.clone())
+        .collect();
     let mut px = vec![0u8; (w * h) as usize * ch];
     for n in 0..(w * h) as usize {
         for c in 0..ch {
@@ -1565,7 +1682,12 @@ fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
     if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
         __xlate_raise("ValueError", "images do not match".to_string());
     }
-    let px: Vec<u8> = ai.px.iter().zip(bi.px.iter()).map(|(&x, &y)| x.abs_diff(y)).collect();
+    let px: Vec<u8> = ai
+        .px
+        .iter()
+        .zip(bi.px.iter())
+        .map(|(&x, &y)| x.abs_diff(y))
+        .collect();
     __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
 }
 fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
@@ -1612,12 +1734,27 @@ impl __XlateImageDraw {
         let i = ((y * im.w + x) as usize) * ch;
         im.px[i..i + ch].copy_from_slice(color);
     }
-    fn rectangle(&self, x0: i64, y0: i64, x1: i64, y1: i64, fill: Option<__XlatePilColor>, outline: Option<__XlatePilColor>, width: i64) {
+    fn rectangle(
+        &self,
+        x0: i64,
+        y0: i64,
+        x1: i64,
+        y1: i64,
+        fill: Option<__XlatePilColor>,
+        outline: Option<__XlatePilColor>,
+        width: i64,
+    ) {
         if x1 < x0 {
-            __xlate_raise("ValueError", "x1 must be greater than or equal to x0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "x1 must be greater than or equal to x0".to_string(),
+            );
         }
         if y1 < y0 {
-            __xlate_raise("ValueError", "y1 must be greater than or equal to y0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "y1 must be greater than or equal to y0".to_string(),
+            );
         }
         let mode = self.img.mode();
         if let Some(f) = &fill {
@@ -1684,94 +1821,165 @@ impl __XlateImageDraw {
 }
 
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO { buf: Vec<char>, pos: usize }
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
         for ch in &chars {
-            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String { self.buf.iter().collect() }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() { return String::new(); }
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
         for &byte in b {
-            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() { return Vec::new(); }
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
 fn __xlate_repr_str(__s: &str) -> String {
-    let __quote = if __s.contains('\'') && !__s.contains('"') { '"' } else { '\'' };
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
     let mut __out = String::new();
     __out.push(__quote);
     for __c in __s.chars() {
@@ -1927,7 +2135,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1947,11 +2159,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1971,11 +2184,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -2030,7 +2244,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -2068,7 +2285,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -2093,7 +2313,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -2110,21 +2332,51 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
     match __v {
         serde_json::Value::Number(__n) => {
-            if let Some(__i) = __n.as_i64() { __i }
-            else if let Some(__f) = __n.as_f64() { __f as i64 }
-            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
         }
-        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
         serde_json::Value::String(__s) => __xlate_parse_int(__s),
-        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
     }
 }
 fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
     match __v {
-        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
-        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
         serde_json::Value::String(__s) => __xlate_parse_float(__s),
-        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
     }
 }
 
@@ -2166,12 +2418,42 @@ pub fn __data__render_cache() -> &'static OrderedDict {
 
 // UNIMPLEMENTED: function `_centered` has unannotated parameter(s): cx, cy, text, font, fill (core/game/hub/board_image.py:67:0)
 
-pub fn render_tiles(rows: Vec<Vec<(String, (i64, i64, i64))>>, tile: i64, title: Option<String>) -> Vec<u8> {
-    let mut cols = rows.iter().cloned().map(|r| ((r).len() as i64)).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| 0);
-    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 34 } else { 0 };
+pub fn render_tiles(
+    rows: Vec<Vec<(String, (i64, i64, i64))>>,
+    tile: i64,
+    title: Option<String>,
+) -> Vec<u8> {
+    let mut cols = rows
+        .iter()
+        .cloned()
+        .map(|r| ((r).len() as i64))
+        .reduce(|__a: i64, __b: i64| {
+            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .unwrap_or_else(|| 0);
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        34
+    } else {
+        0
+    };
     let mut width = PAD * 2 + cols * tile + std::cmp::max(0, cols - 1) * GAP;
-    let mut height = PAD * 2 + title_h + ((rows).len() as i64) * tile + std::cmp::max(0, ((rows).len() as i64) - 1) * GAP;
-    let mut img = __XlateImage::new("RGB", (std::cmp::max(width, 120)), (std::cmp::max(height, 80)), { let __pilcol_0 = BG; __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2]) });
+    let mut height = PAD * 2
+        + title_h
+        + ((rows).len() as i64) * tile
+        + std::cmp::max(0, ((rows).len() as i64) - 1) * GAP;
+    let mut img = __XlateImage::new(
+        "RGB",
+        (std::cmp::max(width, 120)),
+        (std::cmp::max(height, 80)),
+        {
+            let __pilcol_0 = BG;
+            __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
+        },
+    );
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut y = PAD;
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -2185,7 +2467,10 @@ pub fn render_tiles(rows: Vec<Vec<(String, (i64, i64, i64))>>, tile: i64, title:
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
             if !(label).is_empty() {
                 let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                let (mut tw, mut th) = (bbox[(2) as usize] - bbox[(0) as usize], bbox[(3) as usize] - bbox[(1) as usize]);
+                let (mut tw, mut th) = (
+                    bbox[(2) as usize] - bbox[(0) as usize],
+                    bbox[(3) as usize] - bbox[(1) as usize],
+                );
                 todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             }
             x += tile + GAP;
@@ -2193,15 +2478,27 @@ pub fn render_tiles(rows: Vec<Vec<(String, (i64, i64, i64))>>, tile: i64, title:
         y += tile + GAP;
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
-pub fn render_gauge(center: Option<i64>, guess: Option<i64>, scale: i64, left: String, right: String) -> Vec<u8> {
+pub fn render_gauge(
+    center: Option<i64>,
+    guess: Option<i64>,
+    scale: i64,
+    left: String,
+    right: String,
+) -> Vec<u8> {
     let mut cell = 52;
     let mut width = PAD * 2 + (scale + 1) * cell;
     let mut height = 150;
-    let mut img = __XlateImage::new("RGB", (width), (height), { let __pilcol_1 = BG; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) });
+    let mut img = __XlateImage::new("RGB", (width), (height), {
+        let __pilcol_1 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2])
+    });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut font = _font(18);
     let (mut y0, mut y1) = (44, 96);
@@ -2212,7 +2509,10 @@ pub fn render_gauge(center: Option<i64>, guess: Option<i64>, scale: i64, left: S
             color = (70, 76, 90);
         } else {
             let mut d = (pos - center.unwrap()).abs();
-            color = HashMap::from([(0, (255, 193, 7)), (1, (255, 152, 0)), (2, (255, 213, 79))]).get(&d).cloned().unwrap_or((70, 76, 90));
+            color = HashMap::from([(0, (255, 193, 7)), (1, (255, 152, 0)), (2, (255, 213, 79))])
+                .get(&d)
+                .cloned()
+                .unwrap_or((70, 76, 90));
         }
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         let mut label = format!("{}", pos);
@@ -2236,11 +2536,23 @@ pub fn render_gauge(center: Option<i64>, guess: Option<i64>, scale: i64, left: S
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
-pub const MS_NUMBER_COLORS: &[(i64, (i64, i64, i64))] = &[(1, (37, 99, 235)), (2, (22, 163, 74)), (3, (220, 38, 38)), (4, (30, 58, 138)), (5, (154, 52, 18)), (6, (13, 148, 136)), (7, (30, 30, 30)), (8, (107, 114, 128))];
+pub const MS_NUMBER_COLORS: &[(i64, (i64, i64, i64))] = &[
+    (1, (37, 99, 235)),
+    (2, (22, 163, 74)),
+    (3, (220, 38, 38)),
+    (4, (30, 58, 138)),
+    (5, (154, 52, 18)),
+    (6, (13, 148, 136)),
+    (7, (30, 30, 30)),
+    (8, (107, 114, 128)),
+];
 
 pub const MS_HIDDEN: (i64, i64, i64) = (172, 182, 198);
 
@@ -2256,32 +2568,86 @@ pub const MS_OPEN_BG: (i64, i64, i64) = (224, 227, 232);
 
 // UNIMPLEMENTED: function `render_minesweeper` has unannotated parameter(s): selected (core/game/hub/board_image.py:186:0)
 
-pub const TILE2048_COLORS: &[(i64, (i64, i64, i64))] = &[(0, (205, 193, 180)), (2, (238, 228, 218)), (4, (237, 224, 200)), (8, (242, 177, 121)), (16, (245, 149, 99)), (32, (246, 124, 95)), (64, (246, 94, 59)), (128, (237, 207, 114)), (256, (237, 204, 97)), (512, (237, 200, 80)), (1024, (237, 197, 63)), (2048, (237, 194, 46))];
+pub const TILE2048_COLORS: &[(i64, (i64, i64, i64))] = &[
+    (0, (205, 193, 180)),
+    (2, (238, 228, 218)),
+    (4, (237, 224, 200)),
+    (8, (242, 177, 121)),
+    (16, (245, 149, 99)),
+    (32, (246, 124, 95)),
+    (64, (246, 94, 59)),
+    (128, (237, 207, 114)),
+    (256, (237, 204, 97)),
+    (512, (237, 200, 80)),
+    (1024, (237, 197, 63)),
+    (2048, (237, 194, 46)),
+];
 
 pub const TILE2048_SUPER: (i64, i64, i64) = (62, 58, 50);
 
 pub fn render_2048(board: Option<Value>, tile: i64, gap: i64, pad: i64) -> Vec<u8> {
     let mut n = ((board).len() as i64);
     let mut size = pad * 2 + n * tile + (n - 1) * gap;
-    let mut img = __XlateImage::new("RGB", (size), (size), __XlatePilColor::Tuple(vec![(187), (173), (160)]));
+    let mut img = __XlateImage::new(
+        "RGB",
+        (size),
+        (size),
+        __XlatePilColor::Tuple(vec![(187), (173), (160)]),
+    );
     let mut draw = __XlateImageDraw { img: (img).clone() };
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     for r in 0..n {
         for c in 0..n {
-            let mut v = (board[(r) as usize]).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+            let mut v = (board[(r) as usize])
+                .get((c) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone();
             let (mut x, mut y) = (pad + c * (tile + gap), pad + r * (tile + gap));
-            let mut color = TILE2048_COLORS.iter().find(|(__k, _)| *__k == v).map(|(_, __v)| *__v).unwrap_or(TILE2048_SUPER);
+            let mut color = TILE2048_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == v)
+                .map(|(_, __v)| *__v)
+                .unwrap_or(TILE2048_SUPER);
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
             if __truthy(&(v)) {
                 let mut digits = ((__str_of(&v)).chars().count() as i64);
-                let mut font = _font(if digits <= 2 { 44 } else { if digits == 3 { 36 } else { if digits == 4 { 29 } else { 24 } } });
-                let mut fill = if __xlate_value_compare("<=", &v, &serde_json::to_value(&(4)).unwrap()) { (119, 110, 101) } else { (249, 246, 242) };
-                _centered(draw, x + __floordiv(tile, 2), y + __floordiv(tile, 2), __str_of(&v), font, fill);
+                let mut font = _font(if digits <= 2 {
+                    44
+                } else {
+                    if digits == 3 {
+                        36
+                    } else {
+                        if digits == 4 {
+                            29
+                        } else {
+                            24
+                        }
+                    }
+                });
+                let mut fill =
+                    if __xlate_value_compare("<=", &v, &serde_json::to_value(&(4)).unwrap()) {
+                        (119, 110, 101)
+                    } else {
+                        (249, 246, 242)
+                    };
+                _centered(
+                    draw,
+                    x + __floordiv(tile, 2),
+                    y + __floordiv(tile, 2),
+                    __str_of(&v),
+                    font,
+                    fill,
+                );
             }
         }
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
@@ -2295,15 +2661,57 @@ pub const WIRE_CUT: (i64, i64, i64) = (129, 199, 132);
 
 pub const WIRE_RED: (i64, i64, i64) = (183, 28, 28);
 
-pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64, fuse_max: i64) -> Vec<u8> {
-    let mut max_tiles = players.iter().cloned().map(|p| __len(&(p).get("slots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots"))).clone())).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| 0);
-    let mut tile = if max_tiles <= 12 { 56 } else { if max_tiles <= 18 { 46 } else { 38 } };
+pub fn render_wirecut_board(
+    players: Vec<Value>,
+    remaining: i64,
+    fuse_left: i64,
+    fuse_max: i64,
+) -> Vec<u8> {
+    let mut max_tiles = players
+        .iter()
+        .cloned()
+        .map(|p| {
+            __len(
+                &(p).get("slots")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots")))
+                    .clone(),
+            )
+        })
+        .reduce(|__a: i64, __b: i64| {
+            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .unwrap_or_else(|| 0);
+    let mut tile = if max_tiles <= 12 {
+        56
+    } else {
+        if max_tiles <= 18 {
+            46
+        } else {
+            38
+        }
+    };
     let mut label_h = 28;
     let mut row_gap = 16;
     let mut title_h = 38;
     let mut width = PAD * 2 + max_tiles * tile + std::cmp::max(0, max_tiles - 1) * GAP;
-    let mut height = PAD + title_h + ((players).len() as i64) * (label_h + tile) + std::cmp::max(0, ((players).len() as i64) - 1) * row_gap + PAD;
-    let mut img = __XlateImage::new("RGB", (std::cmp::max(width, 200)), (std::cmp::max(height, 120)), { let __pilcol_2 = BG; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) });
+    let mut height = PAD
+        + title_h
+        + ((players).len() as i64) * (label_h + tile)
+        + std::cmp::max(0, ((players).len() as i64) - 1) * row_gap
+        + PAD;
+    let mut img = __XlateImage::new(
+        "RGB",
+        (std::cmp::max(width, 200)),
+        (std::cmp::max(height, 120)),
+        {
+            let __pilcol_2 = BG;
+            __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2])
+        },
+    );
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut title_font = _font(21);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2316,16 +2724,83 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += label_h;
         let mut x = PAD;
-        for (i, slot) in { let __v = ((player).get("slots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-            if __xlate_value_compare("==", &(slot).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&("cut")).unwrap()) {
-                let (mut color, mut main, mut main_fill) = (WIRE_CUT, __str_of(&(slot).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()), (20, 20, 20));
+        for (i, slot) in {
+            let __v = ((player)
+                .get("slots")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            if __xlate_value_compare(
+                "==",
+                &(slot)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                &serde_json::to_value(&("cut")).unwrap(),
+            ) {
+                let (mut color, mut main, mut main_fill) = (
+                    WIRE_CUT,
+                    __str_of(
+                        &(slot)
+                            .get((1) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone(),
+                    ),
+                    (20, 20, 20),
+                );
             } else {
-                let mut parity = if __len(&slot) > 1 { Some((slot).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) } else { { let _ = (()); None } };
-                if __xlate_value_compare("==", &(parity).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("red")).unwrap()) {
-                    let (mut color, mut main, mut main_fill) = (WIRE_RED, "赤".to_string(), (255, 255, 255));
-                } else if __xlate_value_compare("==", &(parity).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("even")).unwrap()) {
+                let mut parity = if __len(&slot) > 1 {
+                    Some(
+                        (slot)
+                            .get((1) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone(),
+                    )
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                };
+                if __xlate_value_compare(
+                    "==",
+                    &(parity).unwrap_or(serde_json::Value::Null),
+                    &serde_json::to_value(&("red")).unwrap(),
+                ) {
+                    let (mut color, mut main, mut main_fill) =
+                        (WIRE_RED, "赤".to_string(), (255, 255, 255));
+                } else if __xlate_value_compare(
+                    "==",
+                    &(parity).unwrap_or(serde_json::Value::Null),
+                    &serde_json::to_value(&("even")).unwrap(),
+                ) {
                     let (mut color, mut main, mut main_fill) = (WIRE_HIDDEN, "偶".to_string(), FG);
-                } else if __xlate_value_compare("==", &(parity).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("odd")).unwrap()) {
+                } else if __xlate_value_compare(
+                    "==",
+                    &(parity).unwrap_or(serde_json::Value::Null),
+                    &serde_json::to_value(&("odd")).unwrap(),
+                ) {
                     let (mut color, mut main, mut main_fill) = (WIRE_HIDDEN, "奇".to_string(), FG);
                 } else {
                     let (mut color, mut main, mut main_fill) = (WIRE_HIDDEN, "？".to_string(), FG);
@@ -2333,17 +2808,94 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
             }
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-            _centered(draw, x + __floordiv(tile, 2), y + __floordiv(tile, 2) + 3, main, main_font, main_fill);
-            if __truthy(&({ let __v = (__xlate_value_compare("==", &(slot).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&("hidden")).unwrap())).clone(); if __v { { let __v = (__len(&slot) > 2).clone(); if __v { (slot).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
-                let mut note = format!("{}{}", "≠", ({ let __v = ((slot).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|n| __str_of(&n))).collect::<Vec<_>>().join(","));
-                _centered(draw, x + __floordiv(tile, 2), y + tile - 9, note, sub_font, (255, 213, 79));
+            _centered(
+                draw,
+                x + __floordiv(tile, 2),
+                y + __floordiv(tile, 2) + 3,
+                main,
+                main_font,
+                main_fill,
+            );
+            if __truthy(
+                &({
+                    let __v = (__xlate_value_compare(
+                        "==",
+                        &(slot)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone(),
+                        &serde_json::to_value(&("hidden")).unwrap(),
+                    ))
+                    .clone();
+                    if __v {
+                        {
+                            let __v = (__len(&slot) > 2).clone();
+                            if __v {
+                                (slot)
+                                    .get((2) as usize)
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise(
+                                            "IndexError",
+                                            "list index out of range".to_string(),
+                                        )
+                                    })
+                                    .clone()
+                            } else {
+                                serde_json::to_value(&(__v)).unwrap()
+                            }
+                        }
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
+                let mut note = format!(
+                    "{}{}",
+                    "≠",
+                    ({
+                        let __v = ((slot)
+                            .get((2) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .map(|n| __str_of(&n)))
+                    .collect::<Vec<_>>()
+                    .join(",")
+                );
+                _centered(
+                    draw,
+                    x + __floordiv(tile, 2),
+                    y + tile - 9,
+                    note,
+                    sub_font,
+                    (255, 213, 79),
+                );
             }
             x += tile + GAP;
         }
         y += tile + row_gap;
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
@@ -2357,7 +2909,23 @@ pub const BINGO_UNMARKED: (i64, i64, i64) = (236, 239, 241);
 
 // UNIMPLEMENTED: function `render_bingo_card` has unannotated parameter(s): grid, marked (core/game/hub/board_image.py:446:0)
 
-pub const CARD_RANKS: (&str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str, &str) = ("A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K");
+pub const CARD_RANKS: (
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+    &str,
+) = (
+    "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K",
+);
 
 pub const CARD_SUITS: (&str, &str, &str, &str) = ("S", "H", "D", "C");
 
@@ -2383,9 +2951,15 @@ pub const CARD_H: i64 = 146;
 
 pub fn suited_card_spec(card: String, joker: String) -> (String, String) {
     if card == joker {
-        return { let __t = (CARD_JOKER); (__t.0.to_string(), __t.1.to_string()) };
+        return {
+            let __t = (CARD_JOKER);
+            (__t.0.to_string(), __t.1.to_string())
+        };
     }
-    card_spec(__xlate_slice_str(&card, Some(1 as i64), None, None), __xlate_str_index(&card, 0 as i64))
+    card_spec(
+        __xlate_slice_str(&card, Some(1 as i64), None, None),
+        __xlate_str_index(&card, 0 as i64),
+    )
 }
 
 // UNIMPLEMENTED: function `card_hand_file` has unannotated parameter(s): specs (core/game/hub/board_image.py:508:0)
@@ -2405,9 +2979,25 @@ pub fn _draw_star(draw: __XlateImageDraw, cx: &Value, cy: &Value, r: f64, color:
     // import math (mapped)
     let mut pts = vec![];
     for i in 0..10 {
-        let mut ang = __truediv(-std::f64::consts::PI, 2.0) + __truediv((i as f64) * std::f64::consts::PI, 5.0);
+        let mut ang = __truediv(-std::f64::consts::PI, 2.0)
+            + __truediv((i as f64) * std::f64::consts::PI, 5.0);
         let mut rad = if __pymod(i, 2) == 0 { r } else { r * 0.45 };
-        pts.push(((__xlate_value_binop("+", &(cx).clone(), &serde_json::to_value(&(rad * (ang as f64).cos())).unwrap())).as_f64().unwrap(), (__xlate_value_binop("+", &(cy).clone(), &serde_json::to_value(&(rad * (ang as f64).sin())).unwrap())).as_f64().unwrap()));
+        pts.push((
+            (__xlate_value_binop(
+                "+",
+                &(cx).clone(),
+                &serde_json::to_value(&(rad * (ang as f64).cos())).unwrap(),
+            ))
+            .as_f64()
+            .unwrap(),
+            (__xlate_value_binop(
+                "+",
+                &(cy).clone(),
+                &serde_json::to_value(&(rad * (ang as f64).sin())).unwrap(),
+            ))
+            .as_f64()
+            .unwrap(),
+        ));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
 }
@@ -2428,18 +3018,45 @@ pub fn render_card_pile(count: i64, label: Option<String>, card_w: i64) -> Vec<u
     let mut fan = 14;
     let mut width = w + fan * 2 + 190 + PAD * 2;
     let mut height = h + fan + PAD * 2;
-    let mut img = __XlateImage::new("RGB", (width), (std::cmp::max(height, 120)), { let __pilcol_3 = BG; __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2]) });
+    let mut img = __XlateImage::new("RGB", (width), (std::cmp::max(height, 120)), {
+        let __pilcol_3 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2])
+    });
     for i in 0..3 {
-        _paint_card(img, PAD + i * fan, PAD + (2 - i) * __floordiv(fan, 2), w, h, ());
+        _paint_card(
+            img,
+            PAD + i * fan,
+            PAD + (2 - i) * __floordiv(fan, 2),
+            w,
+            h,
+            (),
+        );
     }
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut tx = PAD + w + fan * 2 + 22;
-    _centered(draw, tx + 80, PAD + __floordiv(h, 2) - 18, format!("{}枚", count), _font(40), FG);
+    _centered(
+        draw,
+        tx + 80,
+        PAD + __floordiv(h, 2) - 18,
+        format!("{}枚", count),
+        _font(40),
+        FG,
+    );
     if (label).as_ref().is_some_and(|__x| !__x.is_empty()) {
-        _centered(draw, tx + 80, PAD + __floordiv(h, 2) + 26, label.clone().unwrap(), _font(19), (170, 178, 195));
+        _centered(
+            draw,
+            tx + 80,
+            PAD + __floordiv(h, 2) + 26,
+            label.clone().unwrap(),
+            _font(19),
+            (170, 178, 195),
+        );
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
@@ -2467,7 +3084,8 @@ pub const HANA_BACK_EDGE: (i64, i64, i64) = (70, 22, 20);
 
 pub const HANA_BACK_INNER: (i64, i64, i64) = (110, 26, 24);
 
-pub const HANA_TAN_COLORS: &[(&str, (i64, i64, i64))] = &[("redtan", (203, 44, 44)), ("bluetan", (72, 82, 178))];
+pub const HANA_TAN_COLORS: &[(&str, (i64, i64, i64))] =
+    &[("redtan", (203, 44, 44)), ("bluetan", (72, 82, 178))];
 
 pub const HANA_TAN_PLAIN: (i64, i64, i64) = (238, 228, 196);
 
@@ -2505,33 +3123,112 @@ pub const HANA_TAN_PLAIN: (i64, i64, i64) = (238, 228, 196);
 
 pub fn __data__HANA_MOTIFS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![((1).to_string(), serde_json::to_value(&(_motif_pine)).unwrap()), ((2).to_string(), serde_json::to_value(&(_motif_plum)).unwrap()), ((3).to_string(), serde_json::to_value(&(_motif_cherry)).unwrap()), ((4).to_string(), serde_json::to_value(&(_motif_wisteria)).unwrap()), ((5).to_string(), serde_json::to_value(&(_motif_iris)).unwrap()), ((6).to_string(), serde_json::to_value(&(_motif_peony)).unwrap()), ((7).to_string(), serde_json::to_value(&(_motif_hagi)).unwrap()), ((8).to_string(), serde_json::to_value(&(_motif_susuki)).unwrap()), ((9).to_string(), serde_json::to_value(&(_motif_chrysanth)).unwrap()), ((10).to_string(), serde_json::to_value(&(_motif_maple)).unwrap()), ((11).to_string(), serde_json::to_value(&(_motif_rain)).unwrap()), ((12).to_string(), serde_json::to_value(&(_motif_paulownia)).unwrap())].into_iter().collect()))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    (1).to_string(),
+                    serde_json::to_value(&(_motif_pine)).unwrap(),
+                ),
+                (
+                    (2).to_string(),
+                    serde_json::to_value(&(_motif_plum)).unwrap(),
+                ),
+                (
+                    (3).to_string(),
+                    serde_json::to_value(&(_motif_cherry)).unwrap(),
+                ),
+                (
+                    (4).to_string(),
+                    serde_json::to_value(&(_motif_wisteria)).unwrap(),
+                ),
+                (
+                    (5).to_string(),
+                    serde_json::to_value(&(_motif_iris)).unwrap(),
+                ),
+                (
+                    (6).to_string(),
+                    serde_json::to_value(&(_motif_peony)).unwrap(),
+                ),
+                (
+                    (7).to_string(),
+                    serde_json::to_value(&(_motif_hagi)).unwrap(),
+                ),
+                (
+                    (8).to_string(),
+                    serde_json::to_value(&(_motif_susuki)).unwrap(),
+                ),
+                (
+                    (9).to_string(),
+                    serde_json::to_value(&(_motif_chrysanth)).unwrap(),
+                ),
+                (
+                    (10).to_string(),
+                    serde_json::to_value(&(_motif_maple)).unwrap(),
+                ),
+                (
+                    (11).to_string(),
+                    serde_json::to_value(&(_motif_rain)).unwrap(),
+                ),
+                (
+                    (12).to_string(),
+                    serde_json::to_value(&(_motif_paulownia)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 // UNIMPLEMENTED: function `_paint_hanafuda` has unannotated parameter(s): x, w, h, card_id (core/game/hub/board_image.py:1302:0)
 
 pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
-    (card_w, ((__truediv((card_w * HANA_H as f64), (HANA_W as f64))) as i64))
+    (
+        card_w,
+        ((__truediv((card_w * HANA_H as f64), (HANA_W as f64))) as i64),
+    )
 }
 
 pub fn render_hanafuda(card_id: Option<i64>, card_w: i64) -> Vec<u8> {
     if card_id.is_some() && !_HANAFUDA_CARDS.contains_key(&card_id.unwrap()) {
-        __xlate_raise("ValueError", format!("{}", format!("不正な花札 id: {}", format!("{:?}", card_id.unwrap()))));
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!("不正な花札 id: {}", format!("{:?}", card_id.unwrap()))
+            ),
+        );
     }
     let (mut w, mut h) = hanafuda_size(card_w);
-    let mut img = __XlateImage::new("RGB", (w + PAD * 2), (h + PAD * 2), { let __pilcol_4 = BG; __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2]) });
+    let mut img = __XlateImage::new("RGB", (w + PAD * 2), (h + PAD * 2), {
+        let __pilcol_4 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2])
+    });
     _paint_hanafuda(img, PAD, PAD, w, h, card_id);
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
 // UNIMPLEMENTED: function `render_hanafuda_hand` has unannotated parameter(s): cards, highlight (core/game/hub/board_image.py:1374:0)
 
-pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64, max_width: i64) -> Vec<u8> {
+pub fn render_hanafuda_rows(
+    rows: Vec<Value>,
+    title: Option<String>,
+    card_w: i64,
+    max_width: i64,
+) -> Vec<u8> {
     let (mut w, mut h) = hanafuda_size(card_w);
     let mut label_h = 26;
-    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 32 } else { 0 };
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        32
+    } else {
+        0
+    };
     let mut per_row = std::cmp::max(1, __floordiv(max_width - PAD * 2 + GAP, w + GAP));
     let mut chunks = vec![];
     let mut height = PAD + title_h + PAD;
@@ -2542,7 +3239,15 @@ pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64
         height += label_h + n_chunks * h + (n_chunks - 1) * GAP + GAP;
     }
     height -= GAP;
-    let mut img = __XlateImage::new("RGB", (std::cmp::max(max_width, 200)), (std::cmp::max(height, 100)), { let __pilcol_5 = BG; __XlatePilColor::Tuple(vec![__pilcol_5.0, __pilcol_5.1, __pilcol_5.2]) });
+    let mut img = __XlateImage::new(
+        "RGB",
+        (std::cmp::max(max_width, 200)),
+        (std::cmp::max(height, 100)),
+        {
+            let __pilcol_5 = BG;
+            __XlatePilColor::Tuple(vec![__pilcol_5.0, __pilcol_5.1, __pilcol_5.2])
+        },
+    );
     let mut draw = __XlateImageDraw { img: (img).clone() };
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2562,24 +3267,55 @@ pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64
         }
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
 // UNIMPLEMENTED: function `_fit_font` has unannotated parameter(s): text, max_w (core/game/hub/board_image.py:1468:0)
 
-pub const CODENAMES_COLORS: &[(&str, (i64, i64, i64))] = &[("red", (198, 52, 60)), ("blue", (44, 96, 196)), ("neutral", (196, 178, 138)), ("assassin", (38, 38, 46))];
+pub const CODENAMES_COLORS: &[(&str, (i64, i64, i64))] = &[
+    ("red", (198, 52, 60)),
+    ("blue", (44, 96, 196)),
+    ("neutral", (196, 178, 138)),
+    ("assassin", (38, 38, 46)),
+];
 
 pub const CODENAMES_FACE: (i64, i64, i64) = (238, 233, 218);
 
 // UNIMPLEMENTED: function `render_codenames_board` has unannotated parameter(s): cells (core/game/hub/board_image.py:1488:0)
 
-pub fn codenames_public_cells(key: Option<Value>, revealed: Vec<bool>) -> Vec<(Option<Value>, bool)> {
-    (0..25).collect::<Vec<i64>>().iter().map(|i| (if __xlate_index(&revealed, (*i) as i64) { Some(key[((*i)) as usize]) } else { { let _ = (()); None } }, __xlate_index(&revealed, (*i) as i64))).collect::<Vec<_>>()
+pub fn codenames_public_cells(
+    key: Option<Value>,
+    revealed: Vec<bool>,
+) -> Vec<(Option<Value>, bool)> {
+    (0..25)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| {
+            (
+                if __xlate_index(&revealed, (*i) as i64) {
+                    Some(key[(*i) as usize])
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                },
+                __xlate_index(&revealed, (*i) as i64),
+            )
+        })
+        .collect::<Vec<_>>()
 }
 
 pub fn codenames_key_cells(key: Option<Value>, revealed: Vec<bool>) -> Vec<(Value, bool)> {
-    (0..25).collect::<Vec<i64>>().iter().map(|i| (key[((*i)) as usize], __xlate_index(&revealed, (*i) as i64))).collect::<Vec<_>>()
+    (0..25)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| (key[(*i) as usize], __xlate_index(&revealed, (*i) as i64)))
+        .collect::<Vec<_>>()
 }
 
 pub const BINGO_DRAWN: (i64, i64, i64) = (232, 126, 32);
@@ -2587,17 +3323,48 @@ pub const BINGO_DRAWN: (i64, i64, i64) = (232, 126, 32);
 pub const BINGO_UNDRAWN: (i64, i64, i64) = (52, 56, 68);
 
 pub fn render_bingo_board(mut drawn: &Value, cell: i64) -> Vec<u8> {
-    drawn = { let __v = (drawn); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|n| __xlate_val_to_i64(&n)).collect::<std::collections::HashSet<_>>();
+    drawn = {
+        let __v = (drawn);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|n| __xlate_val_to_i64(&n))
+    .collect::<std::collections::HashSet<_>>();
     let mut header_h = 34;
     let mut width = PAD * 2 + 5 * cell + 4 * GAP;
     let mut height = PAD * 2 + header_h + 15 * cell + 14 * GAP;
-    let mut img = __XlateImage::new("RGB", (width), (height), { let __pilcol_6 = BG; __XlatePilColor::Tuple(vec![__pilcol_6.0, __pilcol_6.1, __pilcol_6.2]) });
+    let mut img = __XlateImage::new("RGB", (width), (height), {
+        let __pilcol_6 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_6.0, __pilcol_6.1, __pilcol_6.2])
+    });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut head_font = _font(24);
     let mut num_font = _font(21);
-    for (col, letter) in "BINGO".chars().map(|__c| __c.to_string()).enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+    for (col, letter) in "BINGO"
+        .chars()
+        .map(|__c| __c.to_string())
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
         let mut x = PAD + col * (cell + GAP);
-        _centered(draw, x + __floordiv(cell, 2), PAD + __floordiv(header_h, 2), letter, head_font, FG);
+        _centered(
+            draw,
+            x + __floordiv(cell, 2),
+            PAD + __floordiv(header_h, 2),
+            letter,
+            head_font,
+            FG,
+        );
         for row in 0..15 {
             let mut n = col * 15 + row + 1;
             let mut y = PAD + header_h + row * (cell + GAP);
@@ -2609,11 +3376,21 @@ pub fn render_bingo_board(mut drawn: &Value, cell: i64) -> Vec<u8> {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
                 color = (148, 154, 168);
             }
-            _centered(draw, x + __floordiv(cell, 2), y + __floordiv(cell, 2), format!("{}", n), num_font, color);
+            _centered(
+                draw,
+                x + __floordiv(cell, 2),
+                y + __floordiv(cell, 2),
+                format!("{}", n),
+                num_font,
+                color,
+            );
         }
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
@@ -2627,16 +3404,60 @@ pub const BAR_DEFAULT: (i64, i64, i64) = (66, 110, 210);
 
 // UNIMPLEMENTED: function `render_bars` has unannotated parameter(s): rows, bar_color (core/game/hub/board_image.py:1587:0)
 
-pub const MENDOU_COLORS: &[(&str, (i64, i64, i64))] = &[("宿題", (64, 110, 190)), ("残業", (96, 84, 170)), ("掃除当番", (38, 148, 120)), ("ゴミ出し", (110, 140, 60)), ("買い出し", (200, 130, 40)), ("プレゼン", (178, 74, 92)), ("修理", (90, 100, 116)), ("洗濯", (52, 140, 178))];
+pub const MENDOU_COLORS: &[(&str, (i64, i64, i64))] = &[
+    ("宿題", (64, 110, 190)),
+    ("残業", (96, 84, 170)),
+    ("掃除当番", (38, 148, 120)),
+    ("ゴミ出し", (110, 140, 60)),
+    ("買い出し", (200, 130, 40)),
+    ("プレゼン", (178, 74, 92)),
+    ("修理", (90, 100, 116)),
+    ("洗濯", (52, 140, 178)),
+];
 
 // UNIMPLEMENTED: function `_mendou_tiles_height` has unannotated parameter(s): rows, per_row (core/game/hub/board_image.py:1641:0)
 
 pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width: i64) -> Vec<u8> {
-    rows = { let __src: Vec<(String, Vec<(String, i64)>)> = (rows.iter().filter_map(|__comp_item| { let (label, kinds) = __comp_item.clone(); Some((format!("{}", label), kinds.into_iter().filter_map(|__comp_item| { let (k, c) = __comp_item.clone(); if ((c) as i64) > 0 { Some((format!("{}", k), ((c) as i64))) } else { None } }).collect::<Vec<_>>())) }).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
-    let mut per_row = std::cmp::max(1, __floordiv(max_width - PAD * 2 + GAP, MENDOU_TILE_W + GAP));
-    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 34 } else { 0 };
+    rows = {
+        let __src: Vec<(String, Vec<(String, i64)>)> = (rows
+            .iter()
+            .filter_map(|__comp_item| {
+                let (label, kinds) = __comp_item.clone();
+                Some((
+                    format!("{}", label),
+                    kinds
+                        .into_iter()
+                        .filter_map(|__comp_item| {
+                            let (k, c) = __comp_item.clone();
+                            if ((c) as i64) > 0 {
+                                Some((format!("{}", k), ((c) as i64)))
+                            } else {
+                                None
+                            }
+                        })
+                        .collect::<Vec<_>>(),
+                ))
+            })
+            .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    };
+    let mut per_row = std::cmp::max(
+        1,
+        __floordiv(max_width - PAD * 2 + GAP, MENDOU_TILE_W + GAP),
+    );
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        34
+    } else {
+        0
+    };
     let mut height = _mendou_tiles_height(rows, per_row) + title_h;
-    let mut img = __XlateImage::new("RGB", (max_width), (std::cmp::max(height, 80)), { let __pilcol_7 = BG; __XlatePilColor::Tuple(vec![__pilcol_7.0, __pilcol_7.1, __pilcol_7.2]) });
+    let mut img = __XlateImage::new("RGB", (max_width), (std::cmp::max(height, 80)), {
+        let __pilcol_7 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_7.0, __pilcol_7.1, __pilcol_7.2])
+    });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut y = PAD;
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -2657,10 +3478,21 @@ pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width
                     x = PAD;
                     y += MENDOU_TILE_H + GAP;
                 }
-                let mut color = MENDOU_COLORS.iter().find(|(__k, _)| *__k == kind).map(|(_, __v)| *__v).unwrap_or((100, 104, 118));
+                let mut color = MENDOU_COLORS
+                    .iter()
+                    .find(|(__k, _)| *__k == kind)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or((100, 104, 118));
                 todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
                 let mut font = _fit_font(draw, kind, MENDOU_TILE_W - 10, 20, 10);
-                _centered(draw, x + __floordiv(MENDOU_TILE_W, 2), y + __floordiv(MENDOU_TILE_H, 2), kind, font, (255, 255, 255));
+                _centered(
+                    draw,
+                    x + __floordiv(MENDOU_TILE_W, 2),
+                    y + __floordiv(MENDOU_TILE_H, 2),
+                    kind,
+                    font,
+                    (255, 255, 255),
+                );
                 x += MENDOU_TILE_W + GAP;
                 col += 1;
             }
@@ -2668,16 +3500,49 @@ pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width
         y += MENDOU_TILE_H + GAP;
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
-pub const LOVELETTER_COLORS: &[(i64, (i64, i64, i64))] = &[(1, (96, 104, 118)), (2, (64, 110, 190)), (3, (178, 74, 92)), (4, (64, 158, 120)), (5, (150, 96, 190)), (6, (200, 140, 40)), (7, (190, 84, 150)), (8, (210, 170, 60))];
+pub const LOVELETTER_COLORS: &[(i64, (i64, i64, i64))] = &[
+    (1, (96, 104, 118)),
+    (2, (64, 110, 190)),
+    (3, (178, 74, 92)),
+    (4, (64, 158, 120)),
+    (5, (150, 96, 190)),
+    (6, (200, 140, 40)),
+    (7, (190, 84, 150)),
+    (8, (210, 170, 60)),
+];
 
 pub fn render_loveletter_cards(mut cards: Vec<(Value, String)>, title: Option<String>) -> Vec<u8> {
-    cards = { let __src: Vec<(i64, String)> = (cards.iter().filter_map(|__comp_item| { let (rank, name) = __comp_item.clone(); Some((__xlate_val_to_i64(&rank), format!("{}", name))) }).collect::<Vec<_>>()); __src.into_iter().map(|__x| { let __t = (__x); (serde_json::to_value(&(__t.0)).unwrap(), __t.1) }).collect::<Vec<(Value, String)>>() };
-    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 34 } else { 0 };
-    let mut width = PAD * 2 + ((cards).len() as i64) * LOVELETTER_W + std::cmp::max(0, ((cards).len() as i64) - 1) * GAP;
+    cards = {
+        let __src: Vec<(i64, String)> = (cards
+            .iter()
+            .filter_map(|__comp_item| {
+                let (rank, name) = __comp_item.clone();
+                Some((__xlate_val_to_i64(&rank), format!("{}", name)))
+            })
+            .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| {
+                let __t = (__x);
+                (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
+            })
+            .collect::<Vec<(Value, String)>>()
+    };
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        34
+    } else {
+        0
+    };
+    let mut width = PAD * 2
+        + ((cards).len() as i64) * LOVELETTER_W
+        + std::cmp::max(0, ((cards).len() as i64) - 1) * GAP;
     let mut height = PAD * 2 + title_h + LOVELETTER_H;
     let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     let mut draw = __XlateImageDraw { img: (img).clone() };
@@ -2687,19 +3552,52 @@ pub fn render_loveletter_cards(mut cards: Vec<(Value, String)>, title: Option<St
         y += title_h;
     }
     let mut rank_font = _font(52);
-    for (i, (rank, name)) in cards.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+    for (i, (rank, name)) in cards
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
         let mut x = PAD + i * (LOVELETTER_W + GAP);
-        let mut color = LOVELETTER_COLORS.iter().find(|(__k, _)| *__k == rank).map(|(_, __v)| *__v).unwrap_or((100, 104, 118));
+        let mut color = LOVELETTER_COLORS
+            .iter()
+            .find(|(__k, _)| *__k == rank)
+            .map(|(_, __v)| *__v)
+            .unwrap_or((100, 104, 118));
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.rectangle is unsupported (box shape not proven)");
-        _centered(draw, x + __floordiv(LOVELETTER_W, 2), y + 22, format!("{}", rank), _font(26), (255, 255, 255));
-        _centered(draw, x + __floordiv(LOVELETTER_W, 2), y + 96, format!("{}", rank), rank_font, color);
+        _centered(
+            draw,
+            x + __floordiv(LOVELETTER_W, 2),
+            y + 22,
+            format!("{}", rank),
+            _font(26),
+            (255, 255, 255),
+        );
+        _centered(
+            draw,
+            x + __floordiv(LOVELETTER_W, 2),
+            y + 96,
+            format!("{}", rank),
+            rank_font,
+            color,
+        );
         let mut font = _fit_font(draw, name, LOVELETTER_W - 12, 24, 10);
-        _centered(draw, x + __floordiv(LOVELETTER_W, 2), y + 148, name, font, (43, 45, 56));
+        _centered(
+            draw,
+            x + __floordiv(LOVELETTER_W, 2),
+            y + 148,
+            name,
+            font,
+            (43, 45, 56),
+        );
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 
@@ -2707,11 +3605,37 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
     let mut disc = 46;
     let mut label_w = 250;
     let mut row_h = 62;
-    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 36 } else { 0 };
-    let mut max_discs = rows.iter().cloned().map(|r| __xlate_val_to_i64(&__get_or(&r, "stack", serde_json::to_value(&(0)).unwrap())) + __len(&__get_or(&r, "flipped", serde_json::Value::Array(vec![])))).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| 0);
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        36
+    } else {
+        0
+    };
+    let mut max_discs = rows
+        .iter()
+        .cloned()
+        .map(|r| {
+            __xlate_val_to_i64(&__get_or(&r, "stack", serde_json::to_value(&(0)).unwrap()))
+                + __len(&__get_or(&r, "flipped", serde_json::Value::Array(vec![])))
+        })
+        .reduce(|__a: i64, __b: i64| {
+            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .unwrap_or_else(|| 0);
     let mut width = PAD * 2 + label_w + std::cmp::max(1, max_discs) * (disc + GAP);
     let mut height = PAD * 2 + title_h + std::cmp::max(1, ((rows).len() as i64)) * row_h;
-    let mut img = __XlateImage::new("RGB", (std::cmp::min(width, 1024)), (std::cmp::max(height, 80)), { let __pilcol_8 = BG; __XlatePilColor::Tuple(vec![__pilcol_8.0, __pilcol_8.1, __pilcol_8.2]) });
+    let mut img = __XlateImage::new(
+        "RGB",
+        (std::cmp::min(width, 1024)),
+        (std::cmp::max(height, 80)),
+        {
+            let __pilcol_8 = BG;
+            __XlatePilColor::Tuple(vec![__pilcol_8.0, __pilcol_8.1, __pilcol_8.2])
+        },
+    );
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut y = PAD;
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -2722,29 +3646,67 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
     for row in rows {
         let mut label = format!("{}", __get_str(&row, "label", ""));
         let mut font = _fit_font(draw, label, label_w - 10, 19, 10);
-        let mut color = if __truthy(&(__get(&row, "active"))) { (250, 204, 21) } else { FG };
+        let mut color = if __truthy(&(__get(&row, "active"))) {
+            (250, 204, 21)
+        } else {
+            FG
+        };
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut x = PAD + label_w;
         let mut cy = y + __floordiv(row_h, 2);
-        for kind in { let __v = (__get_or(&row, "flipped", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for kind in {
+            let __v = (__get_or(&row, "flipped", serde_json::Value::Array(vec![])));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
             if __xlate_value_compare("==", &kind, &serde_json::to_value(&("star")).unwrap()) {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-                _draw_star(draw, &(serde_json::to_value(&(x + __floordiv(disc, 2))).unwrap()), &(serde_json::to_value(&(cy)).unwrap()), (disc as f64) * 0.3, (120, 84, 8));
+                _draw_star(
+                    draw,
+                    &(serde_json::to_value(&(x + __floordiv(disc, 2))).unwrap()),
+                    &(serde_json::to_value(&(cy)).unwrap()),
+                    (disc as f64) * 0.3,
+                    (120, 84, 8),
+                );
             } else {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
             }
             x += disc + GAP;
         }
-        for _ in 0..__xlate_val_to_i64(&__get_or(&row, "stack", serde_json::to_value(&(0)).unwrap())) {
+        for _ in 0..__xlate_val_to_i64(&__get_or(
+            &row,
+            "stack",
+            serde_json::to_value(&(0)).unwrap(),
+        )) {
             todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-            _centered(draw, x + __floordiv(disc, 2), cy, "?", _font(22), (220, 214, 250));
+            _centered(
+                draw,
+                x + __floordiv(disc, 2),
+                cy,
+                "?",
+                _font(22),
+                (220, 214, 250),
+            );
             x += disc + GAP;
         }
         y += row_h;
     }
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
     buf.getvalue()
 }
 

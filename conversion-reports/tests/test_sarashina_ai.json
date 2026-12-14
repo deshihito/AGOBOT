@@ -1,395 +1,391 @@
 {
- "rel_path": "tests/test_sarashina_ai.py",
- "dotted": "tests.test_sarashina_ai",
- "coverage": {
   "source": "tests/test_sarashina_ai.py",
   "from": "python",
   "to": "rust",
-  "total": 638,
-  "full": 573,
-  "partial": 42,
+  "total": 640,
+  "full": 574,
+  "partial": 43,
   "unsupported": [
-   {
-    "src": "tests/test_sarashina_ai.py:19:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "field `headers` has no usable type annotation (from the __init__ parameter)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:53:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `__aexit__` has unannotated parameter `exc_type`"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:56:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `post` has unannotated parameter `url`"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:73:15",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `pop` has no rule"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:168:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:170:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:183:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:185:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:191:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:202:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:204:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:212:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:215:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:221:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:224:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:229:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:239:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:241:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:256:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:263:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:271:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:279:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:281:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_sarashina_ai.py:19:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `headers` has no usable type annotation (from the __init__ parameter)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:53:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `__aexit__` has unannotated parameter `exc_type`"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:56:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `post` has unannotated parameter `url`"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:73:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `pop` has no rule"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:168:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:170:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:183:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:185:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:191:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:202:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:204:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:212:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:215:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:221:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:224:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:229:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:239:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:241:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:256:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:263:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:271:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:279:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:281:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_sarashina_ai.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:7:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:46:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:50:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `__aenter__` inferred as `FakeSession`"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:63:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:70:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `next_response` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:75:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `client_session` inferred as `FakeSession`"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:78:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `auths` inferred as `Vec<Value>`"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:79:15",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:82:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `form_fields` inferred from same-module call sites/defaults: form: Value"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:82:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `form_fields` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:85:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:98:33",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:98:26",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:99:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:100:12",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:104:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:106:16",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:108:16",
-    "node": "Assign",
-    "rule": "py-stdlib-os",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:112:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:114:16",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:116:16",
-    "node": "Assign",
-    "rule": "py-stdlib-os",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:13:12",
-    "node": "Call",
-    "rule": "py-builtin-tuple",
-    "reason": "tuple() lowered to Vec"
-   },
-   {
-    "src": "tests/test_sarashina_ai.py:15:6",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   }
+    {
+      "src": "tests/test_sarashina_ai.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:46:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:50:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `__aenter__` inferred as `FakeSession`"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:63:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:70:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `next_response` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:75:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `client_session` inferred as `FakeSession`"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:78:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `auths` inferred as `Vec<Value>`"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:79:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:82:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `form_fields` inferred from same-module call sites/defaults: form: Value"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:82:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `form_fields` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:85:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:98:33",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:98:26",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:99:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:100:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:104:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:106:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:108:16",
+      "node": "Assign",
+      "rule": "py-stdlib-os",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:112:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:114:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:116:16",
+      "node": "Assign",
+      "rule": "py-stdlib-os",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:13:12",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "tests/test_sarashina_ai.py:15:6",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

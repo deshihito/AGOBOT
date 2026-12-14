@@ -1,365 +1,325 @@
 {
- "rel_path": "tests/test_quick_palette.py",
- "dotted": "tests.test_quick_palette",
- "coverage": {
   "source": "tests/test_quick_palette.py",
   "from": "python",
   "to": "rust",
-  "total": 549,
-  "full": 465,
-  "partial": 64,
+  "total": 568,
+  "full": 474,
+  "partial": 80,
   "unsupported": [
-   {
-    "src": "tests/test_quick_palette.py:59:28",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `startswith` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:85:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:87:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_quick_palette.py:95:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:97:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_quick_palette.py:105:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:113:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:120:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:122:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_quick_palette.py:132:30",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "tests/test_quick_palette.py:134:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `run_quick` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "tests/test_quick_palette.py:141:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:150:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:158:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_not_awaited` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:159:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:161:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_quick_palette.py:162:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_quick_palette.py:180:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI ._value attribute is unsupported"
-   },
-   {
-    "src": "tests/test_quick_palette.py:183:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once` has no rule"
-   },
-   {
-    "src": "tests/test_quick_palette.py:185:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_quick_palette.py:59:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `startswith` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:85:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:95:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:105:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:113:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:120:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:132:30",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_quick_palette.py:134:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `run_quick` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_quick_palette.py:141:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:150:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:158:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:159:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_quick_palette.py:180:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._value attribute is unsupported"
+    },
+    {
+      "src": "tests/test_quick_palette.py:183:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_quick_palette.py:6:0",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_quick_palette.py:14:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `registry` inferred as `ActionRegistry`"
-   },
-   {
-    "src": "tests/test_quick_palette.py:18:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `fake_interaction` inferred as `__XlateNamespace`"
-   },
-   {
-    "src": "tests/test_quick_palette.py:19:15",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_quick_palette.py:24:15",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_quick_palette.py:25:11",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_quick_palette.py:26:13",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_quick_palette.py:30:49",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_quick_palette.py:34:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `fake_bot` inferred as `__XlateNamespace`"
-   },
-   {
-    "src": "tests/test_quick_palette.py:35:11",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_quick_palette.py:45:17",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_quick_palette.py:49:17",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_quick_palette.py:57:17",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_quick_palette.py:63:17",
-    "node": "Call",
-    "rule": "py-builtin-next",
-    "reason": "next() modelled on a cloned iterator snapshot"
-   },
-   {
-    "src": "tests/test_quick_palette.py:72:52",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_quick_palette.py:80:18",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:90:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:101:18",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:109:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:131:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `make_cog` inferred as `QuickCog`"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:146:18",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:153:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:167:12",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_quick_palette.py:170:12",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_quick_palette.py:175:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_quick_palette.py:191:44",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   }
+    {
+      "src": "tests/test_quick_palette.py:6:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_quick_palette.py:14:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `registry` inferred as `ActionRegistry`"
+    },
+    {
+      "src": "tests/test_quick_palette.py:18:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `fake_interaction` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_quick_palette.py:19:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_quick_palette.py:24:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_quick_palette.py:25:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_quick_palette.py:26:13",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_quick_palette.py:30:49",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_quick_palette.py:34:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `fake_bot` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_quick_palette.py:35:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_quick_palette.py:45:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_quick_palette.py:49:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_quick_palette.py:57:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_quick_palette.py:63:17",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_quick_palette.py:72:52",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_quick_palette.py:80:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:90:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:101:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:109:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:131:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_cog` inferred as `QuickCog`"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:146:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:153:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:167:12",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_quick_palette.py:170:12",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_quick_palette.py:175:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_quick_palette.py:191:44",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

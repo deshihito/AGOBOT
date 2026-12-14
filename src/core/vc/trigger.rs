@@ -28,7 +28,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -37,17 +40,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -57,7 +72,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -67,8 +85,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -83,10 +102,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -97,7 +124,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -114,10 +143,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -148,9 +185,12 @@ fn __xlate_parse_int(s: &str) -> i64 {
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -160,14 +200,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -180,9 +233,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -198,19 +266,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 #[allow(dead_code)]
@@ -237,9 +321,8 @@ fn __xlate_temp_candidate(
         .duration_since(std::time::UNIX_EPOCH)
         .map(|__d| __d.as_nanos())
         .unwrap_or(0);
-    let mut __x = (__ns as u64)
-        ^ ((std::process::id() as u64) << 32)
-        ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
     const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
     let mut __rand = String::with_capacity(8);
     for _ in 0..8 {
@@ -434,10 +517,7 @@ impl __XlateTempFileInner {
     }
     fn check_open(&self) {
         if self.closed {
-            __xlate_raise(
-                "ValueError",
-                "I/O operation on closed file.".to_string(),
-            );
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
         }
     }
 }
@@ -490,16 +570,14 @@ impl __XlateTempFile {
             match __opts.open(&__p) {
                 Ok(__f) => {
                     return Self {
-                        inner: std::rc::Rc::new(std::cell::RefCell::new(
-                            __XlateTempFileInner {
-                                name: __p.to_string_lossy().into_owned(),
-                                file: Some(__f),
-                                delete: __delete,
-                                delete_on_close: __delete_on_close,
-                                closed: false,
-                                text: __text,
-                            },
-                        )),
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
                     };
                 }
                 Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
@@ -685,7 +763,6 @@ impl __XlateTempFile {
     }
 }
 
-
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
 #[derive(Clone, Debug)]
 #[allow(dead_code)]
@@ -694,17 +771,33 @@ struct __XlateCog {
 }
 #[allow(dead_code)]
 impl __XlateCog {
-    fn new(meta: serde_json::Value) -> Self { Self { meta } }
-    fn placeholder() -> Self { Self { meta: serde_json::Value::Null } }
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
     fn get_qualified_name(&self) -> String {
-        self.meta.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
     fn get_description(&self) -> String {
-        self.meta.get("description").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
 }
 impl PartialEq for __XlateCog {
-    fn eq(&self, __other: &Self) -> bool { self.meta == __other.meta }
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
 }
 impl std::fmt::Display for __XlateCog {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -731,9 +824,15 @@ fn __xlate_cog_meta_merge(
         }
         if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
             for __item in __arr {
-                let __name = __item.get("name").and_then(|__v| __v.as_str()).unwrap_or_default();
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
                 if let Some(__pos) = __out.iter().position(|__e| {
-                    __e.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
                 }) {
                     __out[__pos] = __item.clone();
                 } else {
@@ -753,29 +852,43 @@ fn __xlate_cog_meta_merge(
     let mut __m = serde_json::Map::new();
     __m.insert(
         "qualified_name".to_string(),
-        __own.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert(
         "description".to_string(),
-        __own.get("description").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert("commands".to_string(), __merge_named("commands"));
     __m.insert("app_commands".to_string(), __merge_named("app_commands"));
-    __m.insert("listeners".to_string(), serde_json::Value::Array(__listeners));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
     serde_json::Value::Object(__m)
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-struct __XlateCommandTree(
-    std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
-);
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
 #[allow(dead_code)]
 impl __XlateCommandTree {
     fn add_command(&self, __meta: serde_json::Value) {
-        let __name = __meta.get("name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string();
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
         let mut __cmds = self.0.borrow_mut();
         if __cmds.iter().any(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             drop(__cmds);
             __xlate_raise(
@@ -788,20 +901,29 @@ impl __XlateCommandTree {
     fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __cmds = self.0.borrow_mut();
         if let Some(__pos) = __cmds.iter().position(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             Some(__cmds.remove(__pos))
         } else {
             None
         }
     }
-    fn get_commands(&self) -> Vec<serde_json::Value> { self.0.borrow().clone() }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
 }
 impl PartialEq for __XlateCommandTree {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateCommandTree {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateCommandTree {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -829,22 +951,22 @@ impl __XlateBot {
             let mut __m = serde_json::Map::new();
             __m.insert("name".to_string(), serde_json::json!("help"));
             __m.insert("aliases".to_string(), serde_json::json!([]));
-            __m.insert(
-                "help".to_string(),
-                serde_json::json!("Shows this message"),
-            );
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
             __m.insert("brief".to_string(), serde_json::Value::Null);
             __m.insert("description".to_string(), serde_json::json!(""));
             __m.insert("usage".to_string(), serde_json::Value::Null);
             __m.insert("hidden".to_string(), serde_json::json!(false));
             __m.insert("enabled".to_string(), serde_json::json!(true));
-            __m.insert("params".to_string(), serde_json::json!([{
-                "name": "command",
-                "annotation": "Optional[str]",
-                "required": false,
-                "has_default": true,
-                "default": null,
-            }]));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
             __commands.push(serde_json::Value::Object(__m));
         }
         Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
@@ -855,7 +977,9 @@ impl __XlateBot {
             listeners: Vec::new(),
         })))
     }
-    fn placeholder() -> Self { Self::new(serde_json::Value::Null, false) }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
     fn add_cog(&self, __meta: serde_json::Value) {
         let __name = __meta
             .get("qualified_name")
@@ -864,7 +988,9 @@ impl __XlateBot {
             .to_string();
         let mut __b = self.0.borrow_mut();
         if __b.cogs.iter().any(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         }) {
             drop(__b);
@@ -892,7 +1018,9 @@ impl __XlateBot {
     fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __b = self.0.borrow_mut();
         let __pos = __b.cogs.iter().position(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         })?;
         let __meta = __b.cogs.remove(__pos);
@@ -900,7 +1028,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.commands.retain(|__c| {
@@ -916,7 +1046,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.app_commands.borrow_mut().retain(|__c| {
@@ -929,7 +1061,10 @@ impl __XlateBot {
             });
         }
         __b.listeners.retain(|__l| {
-            __l.get("cog").and_then(|__v| __v.as_str()).unwrap_or_default() != __name
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
         });
         Some(__meta)
     }
@@ -939,7 +1074,9 @@ impl __XlateBot {
             .cogs
             .iter()
             .find(|__c| {
-                __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
                     == __name
             })
             .cloned()
@@ -973,7 +1110,9 @@ impl __XlateBot {
                 __b.cogs
                     .iter()
                     .map(|__c| {
-                        __c.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null)
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
                     })
                     .collect(),
             ),
@@ -994,10 +1133,14 @@ impl __XlateBot {
     }
 }
 impl PartialEq for __XlateBot {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateBot {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateBot {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1022,7 +1165,6 @@ impl std::fmt::Display for __XlateInteraction {
         write!(__f, "<Interaction>")
     }
 }
-
 
 // from __future__ import annotations (compile-time only)
 
@@ -1066,9 +1208,9 @@ pub use crate::core::support::emojis::FAILED;
 
 pub use crate::core::support::legacy::Responder;
 
-pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_session::feature_label;
 pub use crate::core::vc::voice_session::stop_hint;
+pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/trigger.py:22:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/trigger.py:23:0)
@@ -1085,7 +1227,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub fn __data_VOICE_TRIGGER_DIR() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::path::PathBuf::from(std::env::var(&"VOICE_TRIGGER_DIR").unwrap_or_else(|_| "data/voice_triggers".to_string())))
+    DATA.get_or_init(|| {
+        std::path::PathBuf::from(
+            std::env::var(&"VOICE_TRIGGER_DIR")
+                .unwrap_or_else(|_| "data/voice_triggers".to_string()),
+        )
+    })
 }
 
 pub const VOICE_TRIGGER_MAX_SECONDS: f64 = 5.0;
@@ -1106,17 +1253,28 @@ pub struct VoiceTriggerError {
     pub message: String,
 }
 impl VoiceTriggerError {
-    pub fn new(message: String) -> Self { Self { message } }
-    pub fn __xlate_placeholder() -> Self { Self { message: String::new() } }
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
+    }
 }
 impl std::fmt::Display for VoiceTriggerError {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
 }
 
 pub fn _get_encodec_model() {
     if __global__ENCODEC_MODEL().lock().unwrap().clone().is_none() {
         if !(VOICE_TRIGGER_AVAILABLE) {
-            __xlate_raise("VoiceTriggerError|Exception|Exception", format!("{}", "EnCodec が利用できません。"));
+            __xlate_raise(
+                "VoiceTriggerError|Exception|Exception",
+                format!("{}", "EnCodec が利用できません。"),
+            );
         }
         let mut model = encodec.EncodecModel.encodec_model_24khz();
         model.set_target_bandwidth(VOICE_TRIGGER_BANDWIDTH);
@@ -1127,21 +1285,47 @@ pub fn _get_encodec_model() {
 }
 
 pub fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {
-    let mut cmd = vec!["ffmpeg".to_string(), "-y".to_string(), "-i".to_string(), src_path, "-t".to_string(), __xlate_fmt_f64(max_seconds), "-ar".to_string(), format!("{}", VOICE_TRIGGER_SAMPLE_RATE), "-ac".to_string(), "1".to_string(), "-f".to_string(), "wav".to_string(), dst_path];
+    let mut cmd = vec![
+        "ffmpeg".to_string(),
+        "-y".to_string(),
+        "-i".to_string(),
+        src_path,
+        "-t".to_string(),
+        __xlate_fmt_f64(max_seconds),
+        "-ar".to_string(),
+        format!("{}", VOICE_TRIGGER_SAMPLE_RATE),
+        "-ac".to_string(),
+        "1".to_string(),
+        "-f".to_string(),
+        "wav".to_string(),
+        dst_path,
+    ];
     let mut result = subprocess.run(cmd);
     if result.returncode != 0 {
-        __xlate_raise("VoiceTriggerError|Exception|Exception", format!("{}", "音声の変換に失敗しました。対応形式か確認してください。"));
+        __xlate_raise(
+            "VoiceTriggerError|Exception|Exception",
+            format!(
+                "{}",
+                "音声の変換に失敗しました。対応形式か確認してください。"
+            ),
+        );
     }
 }
 
 pub fn _encodec_compress(wav_path: String, ecdc_path: String) {
     if !(VOICE_TRIGGER_AVAILABLE) {
-        __xlate_raise("VoiceTriggerError|Exception|Exception", format!("{}", "EnCodec が利用できません。"));
+        __xlate_raise(
+            "VoiceTriggerError|Exception|Exception",
+            format!("{}", "EnCodec が利用できません。"),
+        );
     }
     let mut model = _get_encodec_model();
     let (mut data, mut sr) = sf.read(wav_path);
     if sr != VOICE_TRIGGER_SAMPLE_RATE {
-        __xlate_raise("VoiceTriggerError|Exception|Exception", format!("{}", "サンプルレートが不正です。"));
+        __xlate_raise(
+            "VoiceTriggerError|Exception|Exception",
+            format!("{}", "サンプルレートが不正です。"),
+        );
     }
     let mut wav = torch.from_numpy(data.T).unsqueeze(0);
     // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/trigger.py:85:4)
@@ -1150,7 +1334,10 @@ pub fn _encodec_compress(wav_path: String, ecdc_path: String) {
 
 pub fn _encodec_decompress(ecdc_path: String, wav_path: String) {
     if !(VOICE_TRIGGER_AVAILABLE) {
-        __xlate_raise("VoiceTriggerError|Exception|Exception", format!("{}", "EnCodec が利用できません。"));
+        __xlate_raise(
+            "VoiceTriggerError|Exception|Exception",
+            format!("{}", "EnCodec が利用できません。"),
+        );
     }
     let mut model = _get_encodec_model();
     // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/trigger.py:95:4)
@@ -1166,7 +1353,33 @@ pub struct VoiceTriggerCog {
     pub triggers: HashMap<i64, Value>,
 }
 impl VoiceTriggerCog {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("VoiceTriggerCog".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![serde_json::Value::String("on_message".to_string())])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), voice_sessions: VoiceSessionManager::__xlate_placeholder(), triggers: std::collections::HashMap::new() } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("VoiceTriggerCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "listeners".to_string(),
+                    serde_json::Value::Array(vec![serde_json::Value::String(
+                        "on_message".to_string(),
+                    )]),
+                );
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            voice_sessions: VoiceSessionManager::__xlate_placeholder(),
+            triggers: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
@@ -1175,13 +1388,22 @@ impl VoiceTriggerCog {
         if VOICE_TRIGGER_AVAILABLE {
             __this._load();
         } else {
-            __data_logger().warning(&format!("{}", "音声トリガー機能は無効です（encodec / torch / soundfile が未導入）"));
+            __data_logger().warning(&format!(
+                "{}",
+                "音声トリガー機能は無効です（encodec / torch / soundfile が未導入）"
+            ));
         }
         __this
     }
-    pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
-    pub fn get_qualified_name(&self) -> String { "VoiceTriggerCog".to_string() }
-    pub fn get_description(&self) -> String { "".to_string() }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "VoiceTriggerCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
     pub async fn cog_load(&self) {
         if !(VOICE_TRIGGER_AVAILABLE) {
             return;
@@ -1206,13 +1428,22 @@ impl VoiceTriggerCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("{}", "EnCodec モデルのウォームアップに失敗"));
-                                None
-                            }));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "EnCodec モデルのウォームアップに失敗"
+                                    ));
+                                    None
+                                },
+                            ));
                             match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -1232,7 +1463,18 @@ impl VoiceTriggerCog {
     }
     pub fn _guild_dir(&self, guild_id: i64) -> PathBuf {
         let mut path = __data_VOICE_TRIGGER_DIR().join(&format!("{}", guild_id));
-        { let __r = if true { std::fs::create_dir_all(&path) } else { std::fs::create_dir(&path) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
+        {
+            let __r = if true {
+                std::fs::create_dir_all(&path)
+            } else {
+                std::fs::create_dir(&path)
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
         path
     }
     pub fn _meta_path(&self, guild_id: i64) -> PathBuf {
@@ -1247,10 +1489,17 @@ impl VoiceTriggerCog {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<()> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                entries = std::fs::read_dir(&__data_VOICE_TRIGGER_DIR()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned().collect::<Vec<_>>();
-                None
-            }));
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    entries = std::fs::read_dir(&__data_VOICE_TRIGGER_DIR())
+                        .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+                        .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+                        .collect::<Vec<std::path::PathBuf>>()
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>();
+                    None
+                }));
             match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1262,14 +1511,23 @@ impl VoiceTriggerCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("{}", "音声トリガーディレクトリの読み込みに失敗しました"));
-                                return Some(());
-                                None
-                            }));
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "音声トリガーディレクトリの読み込みに失敗しました"
+                                    ));
+                                    return Some(());
+                                    None
+                                },
+                            ));
                             match __h_res_7 {
-                                Ok(__hr) => { __try_ret_5 = __hr; }
-                                Err(__hp) => { __try_pend_6 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_6 = Some(__payload);
@@ -1296,10 +1554,16 @@ impl VoiceTriggerCog {
                 let mut __try_ret_10: Option<()> = None;
                 let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_8: u8 = 0;
-                let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    guild_id = __xlate_parse_int(&guild_dir.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default());
-                    None
-                }));
+                let __try_res_9 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        guild_id = __xlate_parse_int(
+                            &guild_dir
+                                .file_name()
+                                .map(|__s| __s.to_string_lossy().into_owned())
+                                .unwrap_or_default(),
+                        );
+                        None
+                    }));
                 match __try_res_9 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -1311,13 +1575,22 @@ impl VoiceTriggerCog {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "ValueError") {
-                                let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    { __try_jump_8 = 2; return None; }
-                                    None
-                                }));
+                                let __h_res_12 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        {
+                                            __try_jump_8 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
                                 match __h_res_12 {
-                                    Ok(__hr) => { __try_ret_10 = __hr; }
-                                    Err(__hp) => { __try_pend_11 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_10 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_11 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_11 = Some(__payload);
@@ -1333,7 +1606,11 @@ impl VoiceTriggerCog {
                 if let Some(__v) = __try_ret_10 {
                     return;
                 }
-                if __try_jump_8 == 1 { break; } else if __try_jump_8 == 2 { continue; }
+                if __try_jump_8 == 1 {
+                    break;
+                } else if __try_jump_8 == 2 {
+                    continue;
+                }
             }
             let mut meta_path = guild_dir.join("meta.json");
             if meta_path.exists() {
@@ -1341,10 +1618,17 @@ impl VoiceTriggerCog {
                     __xlate_install_exc_hook();
                     let mut __try_ret_14: Option<()> = None;
                     let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                        self.triggers.insert(guild_id, serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&meta_path).unwrap()).unwrap());
-                        None
-                    }));
+                    let __try_res_13 =
+                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            self.triggers.insert(
+                                guild_id,
+                                serde_json::from_str::<serde_json::Value>(
+                                    &std::fs::read_to_string(&meta_path).unwrap(),
+                                )
+                                .unwrap(),
+                            );
+                            None
+                        }));
                     match __try_res_13 {
                         Ok(__r) => {
                             if __r.is_some() {
@@ -1356,13 +1640,22 @@ impl VoiceTriggerCog {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                        __data_logger().exception(&format!("トリガー設定の読み込みに失敗 (guild={})", guild_id));
-                                        None
-                                    }));
+                                    let __h_res_16 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                            __data_logger().exception(&format!(
+                                                "トリガー設定の読み込みに失敗 (guild={})",
+                                                guild_id
+                                            ));
+                                            None
+                                        }),
+                                    );
                                     match __h_res_16 {
-                                        Ok(__hr) => { __try_ret_14 = __hr; }
-                                        Err(__hp) => { __try_pend_15 = Some(__hp); }
+                                        Ok(__hr) => {
+                                            __try_ret_14 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_15 = Some(__hp);
+                                        }
                                     }
                                 } else {
                                     __try_pend_15 = Some(__payload);
@@ -1384,20 +1677,52 @@ impl VoiceTriggerCog {
     }
     pub fn _save(&self, guild_id: i64) {
         let mut path = self._meta_path(guild_id);
-        let mut tmp = path.with_extension(format!("{}{}", path.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default(), ".tmp").trim_start_matches('.'));
-        { let __s = &serde_json::to_string(&self.triggers.get(&guild_id).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))).unwrap(); std::fs::write(&tmp, __s).unwrap(); __s.chars().count() as i64 };
-        { std::fs::rename(&tmp, &path).unwrap(); std::path::PathBuf::from(&path) };
+        let mut tmp = path.with_extension(
+            format!(
+                "{}{}",
+                path.extension()
+                    .map(|__s| format!(".{}", __s.to_string_lossy()))
+                    .unwrap_or_default(),
+                ".tmp"
+            )
+            .trim_start_matches('.'),
+        );
+        {
+            let __s = &serde_json::to_string(
+                &self
+                    .triggers
+                    .get(&guild_id)
+                    .cloned()
+                    .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
+            )
+            .unwrap();
+            std::fs::write(&tmp, __s).unwrap();
+            __s.chars().count() as i64
+        };
+        {
+            std::fs::rename(&tmp, &path).unwrap();
+            std::path::PathBuf::from(&path)
+        };
     }
     // UNIMPLEMENTED: function `register` has unannotated parameter(s): guild, attachment (core/vc/trigger.py:164:4)
     // UNIMPLEMENTED: function `unregister` has unannotated parameter(s): guild (core/vc/trigger.py:211:4)
     pub fn list_triggers(&self, guild_id: i64) -> Value {
-        serde_json::to_value(&(self.triggers.get(&guild_id).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())))).unwrap_or(serde_json::Value::Null)
+        serde_json::to_value(
+            &(self
+                .triggers
+                .get(&guild_id)
+                .cloned()
+                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))),
+        )
+        .unwrap_or(serde_json::Value::Null)
     }
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): guild (core/vc/trigger.py:226:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/vc/trigger.py:258:4)
 }
 
-pub const _AUDIO_EXTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (".mp3", ".wav", ".m4a", ".ogg", ".flac", ".aac", ".opus", ".webm");
+pub const _AUDIO_EXTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
+    ".mp3", ".wav", ".m4a", ".ogg", ".flac", ".aac", ".opus", ".webm",
+);
 
 // UNIMPLEMENTED: function _scan_recent_audios: return type annotation has no Rust equivalent in v1 (core/vc/trigger.py:275:0)
 

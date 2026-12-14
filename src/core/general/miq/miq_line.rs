@@ -16,7 +16,11 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -146,10 +150,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -170,10 +171,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -201,10 +199,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -215,11 +210,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -227,20 +218,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -255,19 +240,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -279,8 +259,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -319,14 +298,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -336,13 +309,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -353,16 +329,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -378,11 +348,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -404,9 +370,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -457,14 +421,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -472,9 +430,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -513,9 +469,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -527,10 +481,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -567,10 +518,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -617,12 +565,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -632,10 +599,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -668,38 +632,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -823,8 +773,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -865,7 +814,10 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
 }
 
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
-    v.get(k).and_then(|x| x.as_str()).map(|s| s.to_string()).unwrap_or_else(|| default.to_string())
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
 }
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
@@ -888,18 +840,29 @@ fn __truediv(a: f64, b: f64) -> f64 {
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
     }
     let r = a % b;
-    if r != 0 && ((r < 0) != (b < 0)) { r + b } else { r }
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -925,7 +888,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -934,17 +900,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -954,7 +932,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -964,8 +945,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -980,10 +962,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -1011,32 +1001,115 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     }
     __chars[__i as usize].to_string()
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1060,40 +1133,62 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
-struct __XlateMt19937 { mt: [u32; 624], index: usize }
+struct __XlateMt19937 {
+    mt: [u32; 624],
+    index: usize,
+}
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
         let mut mt = [0u32; 624];
         mt[0] = 19650218u32;
         for i in 1..624 {
-            mt[i] = 1812433253u32.wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_add(i as u32);
+            mt[i] = 1812433253u32
+                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
+                .wrapping_add(i as u32);
         }
         let mut i: usize = 1;
         let mut j: usize = 0;
         let k = if 624 > key.len() { 624 } else { key.len() };
         for _ in 0..k {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
-                .wrapping_add(key[j]).wrapping_add(j as u32);
-            i += 1; j += 1;
-            if i >= 624 { mt[0] = mt[623]; i = 1; }
-            if j >= key.len() { j = 0; }
+                .wrapping_add(key[j])
+                .wrapping_add(j as u32);
+            i += 1;
+            j += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+            if j >= key.len() {
+                j = 0;
+            }
         }
         for _ in 0..623 {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
                 .wrapping_sub(i as u32);
             i += 1;
-            if i >= 624 { mt[0] = mt[623]; i = 1; }
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
         }
         mt[0] = 0x80000000u32;
         Self { mt, index: 624 }
     }
     fn from_u128(mut v: u128) -> Self {
         let mut key = Vec::new();
-        while v > 0 { key.push((v & 0xffffffff) as u32); v >>= 32; }
-        if key.is_empty() { key.push(0); }
+        while v > 0 {
+            key.push((v & 0xffffffff) as u32);
+            v >>= 32;
+        }
+        if key.is_empty() {
+            key.push(0);
+        }
         Self::from_seed_words(&key)
     }
-    fn from_i64(seed: i64) -> Self { Self::from_u128(seed.unsigned_abs() as u128) }
+    fn from_i64(seed: i64) -> Self {
+        Self::from_u128(seed.unsigned_abs() as u128)
+    }
     fn genrand_u32(&mut self) -> u32 {
         const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
         if self.index >= 624 {
@@ -1123,7 +1218,9 @@ impl __XlateMt19937 {
         (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
     }
     fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
-        if k == 0 { return 0; }
+        if k == 0 {
+            return 0;
+        }
         let mut res: u128 = 0;
         let mut shift: u32 = 0;
         while k > 32 {
@@ -1135,43 +1232,73 @@ impl __XlateMt19937 {
         res
     }
     fn randbelow_u128(&mut self, n: u128) -> u128 {
-        if n <= 1 { return 0; }
+        if n <= 1 {
+            return 0;
+        }
         let k = 128 - n.leading_zeros();
         loop {
             let r = self.getrandbits_u128(k);
-            if r < n { return r; }
+            if r < n {
+                return r;
+            }
         }
     }
-    fn randbelow(&mut self, n: u64) -> u64 { self.randbelow_u128(n as u128) as u64 }
+    fn randbelow(&mut self, n: u64) -> u64 {
+        self.randbelow_u128(n as u128) as u64
+    }
 }
 fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
     static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
     RNG.get_or_init(|| {
-        let ns = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as i64).unwrap_or(0);
+        let ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos() as i64)
+            .unwrap_or(0);
         std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
     })
 }
-fn __xlate_rand_seed(seed: i64) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed); }
-fn __xlate_rand_seed_u128(seed: u128) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed); }
-fn __xlate_rand_random() -> f64 { __xlate_rng().lock().unwrap().genrand_res53() }
-fn __xlate_rand_uniform(a: f64, b: f64) -> f64 { a + (b - a) * __xlate_rand_random() }
+fn __xlate_rand_seed(seed: i64) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
+}
+fn __xlate_rand_seed_u128(seed: u128) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
+}
+fn __xlate_rand_random() -> f64 {
+    __xlate_rng().lock().unwrap().genrand_res53()
+}
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
+    a + (b - a) * __xlate_rand_random()
+}
 fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
-    if a > b { __xlate_raise("ValueError", "empty range for randrange()".to_string()); }
+    if a > b {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    }
     let span: u128 = (b as i128 - a as i128 + 1) as u128;
     let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
     (a as i128 + r as i128) as i64
 }
 fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
-    if step == 0 { __xlate_raise("ValueError", "zero step for randrange()".to_string()); }
+    if step == 0 {
+        __xlate_raise("ValueError", "zero step for randrange()".to_string());
+    }
     let width = stop as i128 - start as i128;
-    let n = if step > 0 && width > 0 { (width + step as i128 - 1) / step as i128 }
-            else if step < 0 && width < 0 { (width + step as i128 + 1) / step as i128 }
-            else { __xlate_raise("ValueError", "empty range for randrange()".to_string()); };
+    let n = if step > 0 && width > 0 {
+        (width + step as i128 - 1) / step as i128
+    } else if step < 0 && width < 0 {
+        (width + step as i128 + 1) / step as i128
+    } else {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    };
     let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
     (start as i128 + (step as i128) * (r as i128)) as i64
 }
 fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
-    if xs.is_empty() { __xlate_raise("IndexError", "Cannot choose from an empty sequence".to_string()); }
+    if xs.is_empty() {
+        __xlate_raise(
+            "IndexError",
+            "Cannot choose from an empty sequence".to_string(),
+        );
+    }
     let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
     xs[idx].clone()
 }
@@ -1197,9 +1324,7 @@ impl std::fmt::Debug for __XlateRandom {
 impl __XlateRandom {
     fn new_seeded(__seed: i64) -> Self {
         Self {
-            mt: std::rc::Rc::new(std::cell::RefCell::new(
-                __XlateMt19937::from_i64(__seed),
-            )),
+            mt: std::rc::Rc::new(std::cell::RefCell::new(__XlateMt19937::from_i64(__seed))),
             gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
         }
     }
@@ -1212,10 +1337,8 @@ impl __XlateRandom {
     }
     fn reseed_unseeded(&self) {
         let __fresh = Self::new_unseeded();
-        *self.mt.borrow_mut() = std::mem::replace(
-            &mut *__fresh.mt.borrow_mut(),
-            __XlateMt19937::from_i64(0),
-        );
+        *self.mt.borrow_mut() =
+            std::mem::replace(&mut *__fresh.mt.borrow_mut(), __XlateMt19937::from_i64(0));
         *self.gauss_next.borrow_mut() = None;
     }
     fn seed(&self, __seed: i64) {
@@ -1255,10 +1378,7 @@ impl __XlateRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            );
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
         }
         let __span: u128 = (__b as i128 - __a as i128 + 1) as u128;
         let __r = self.mt.borrow_mut().randbelow_u128(__span);
@@ -1274,10 +1394,7 @@ impl __XlateRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            )
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
         };
         let __r = self.mt.borrow_mut().randbelow_u128(__n as u128);
         (__start as i128 + (__step as i128) * (__r as i128)) as i64
@@ -1340,12 +1457,7 @@ impl __XlateRandom {
         }
         __result
     }
-    fn sample_counts<T: Clone>(
-        &self,
-        __pop: &[T],
-        __k: i64,
-        __counts: &[i64],
-    ) -> Vec<T> {
+    fn sample_counts<T: Clone>(&self, __pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
         if __counts.len() != __pop.len() {
             __xlate_raise(
                 "ValueError",
@@ -1429,10 +1541,7 @@ impl __XlateRandom {
             );
         }
         if !__total.is_finite() {
-            __xlate_raise(
-                "ValueError",
-                "Total of weights must be finite".to_string(),
-            );
+            __xlate_raise("ValueError", "Total of weights must be finite".to_string());
         }
         (0..__k)
             .map(|_| {
@@ -1498,10 +1607,7 @@ impl __XlateSystemRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            );
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
         }
         let __span = (__b as i128 - __a as i128 + 1) as u64;
         __a + self.randbelow(__span) as i64
@@ -1516,10 +1622,7 @@ impl __XlateSystemRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise(
-                "ValueError",
-                "empty range for randrange()".to_string(),
-            )
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
         };
         __start + __step * self.randbelow(__n as u64) as i64
     }
@@ -1585,11 +1688,7 @@ fn __xlate_rand_sample<T: Clone>(__pop: &[T], __k: i64) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample(__pop, __k))
 }
 #[allow(dead_code)]
-fn __xlate_rand_sample_counts<T: Clone>(
-    __pop: &[T],
-    __k: i64,
-    __counts: &[i64],
-) -> Vec<T> {
+fn __xlate_rand_sample_counts<T: Clone>(__pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample_counts(__pop, __k, __counts))
 }
 #[allow(dead_code)]
@@ -1619,8 +1718,6 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
-
-
 #[derive(Clone, Debug)]
 enum __XlatePilColor {
     Int(i64),
@@ -1640,7 +1737,11 @@ struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
 impl std::fmt::Debug for __XlateImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let im = self.0.borrow();
-        write!(f, "<PIL.Image.Image mode={} size={}x{} px={:?}>", im.mode, im.w, im.h, im.px)
+        write!(
+            f,
+            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
+            im.mode, im.w, im.h, im.px
+        )
     }
 }
 #[derive(Clone, Debug)]
@@ -1664,7 +1765,11 @@ fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
     if let Some(hex) = lower.strip_prefix('#') {
         if hex.len() == 6 {
             if let Ok(v) = u32::from_str_radix(hex, 16) {
-                return Some((((v >> 16) & 255) as u8, ((v >> 8) & 255) as u8, (v & 255) as u8));
+                return Some((
+                    ((v >> 16) & 255) as u8,
+                    ((v >> 8) & 255) as u8,
+                    (v & 255) as u8,
+                ));
             }
         }
         if hex.len() == 3 {
@@ -1708,7 +1813,9 @@ impl __XlatePilColor {
             __XlatePilColor::Name(name) => {
                 let (r, g, b) = match __pil_named_color(name) {
                     Some(c) => c,
-                    None => __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name)),
+                    None => {
+                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
+                    }
                 };
                 match mode {
                     "L" => vec![__pil_l_of(r, g, b)],
@@ -1722,7 +1829,13 @@ impl __XlatePilColor {
                 // value, clamped per channel by masking.
                 let bytes = (*v as u32).to_le_bytes();
                 match mode {
-                    "L" => vec![if *v > 255 { 255 } else if *v < 0 { 0 } else { *v as u8 }],
+                    "L" => vec![if *v > 255 {
+                        255
+                    } else if *v < 0 {
+                        0
+                    } else {
+                        *v as u8
+                    }],
                     _ => bytes[..ch].to_vec(),
                 }
             }
@@ -1733,7 +1846,10 @@ impl __XlatePilColor {
                     _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
                 };
                 if !ok {
-                    __xlate_raise("TypeError", "color must be int or tuple of matching length".to_string());
+                    __xlate_raise(
+                        "TypeError",
+                        "color must be int or tuple of matching length".to_string(),
+                    );
                 }
                 let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
                 if mode == "RGBA" && out.len() == 3 {
@@ -1759,22 +1875,26 @@ impl __XlateImage {
         for _ in 0..(w * h) {
             px.extend_from_slice(&px0);
         }
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn mode(&self) -> String {
         self.0.borrow().mode.clone()
@@ -1856,7 +1976,10 @@ impl __XlateImage {
                 }
                 "RGB" => out.extend_from_slice(&[r, g, b]),
                 "RGBA" => out.extend_from_slice(&[r, g, b, a]),
-                _ => __xlate_raise("ValueError", format!("conversion from {} to {} not supported", im.mode, mode)),
+                _ => __xlate_raise(
+                    "ValueError",
+                    format!("conversion from {} to {} not supported", im.mode, mode),
+                ),
             }
         }
         __XlateImage::from_inner(mode, im.w, im.h, out)
@@ -1884,7 +2007,11 @@ impl __XlateImage {
         // source must already match, except L/RGB/RGBA promotion
         // through convert is pixel-identical for the proven modes).
         let dst_mode = self.mode();
-        let src_c = if src.mode() == dst_mode { src.copy() } else { src.convert(&dst_mode) };
+        let src_c = if src.mode() == dst_mode {
+            src.copy()
+        } else {
+            src.convert(&dst_mode)
+        };
         let (sw, sh) = src_c.size();
         if let Some(m) = mask {
             if m.size() != (sw, sh) {
@@ -1913,7 +2040,11 @@ impl __XlateImage {
                     Some((mw, _mh, mpx, mch)) => {
                         // Mask value: L band, or alpha band of LA/RGBA.
                         let mi = ((sy * mw + sx) as usize) * mch;
-                        let mv = if *mch == 1 { mpx[mi] } else { mpx[mi + mch - 1] } as u32;
+                        let mv = if *mch == 1 {
+                            mpx[mi]
+                        } else {
+                            mpx[mi + mch - 1]
+                        } as u32;
                         for c in 0..ch {
                             let s = src_px[si + c] as u32;
                             let d = im.px[di + c] as u32;
@@ -2022,7 +2153,11 @@ impl __XlateImage {
             for &byte in data {
                 crc ^= byte as u32;
                 for _ in 0..8 {
-                    crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb88320 } else { crc >> 1 };
+                    crc = if crc & 1 != 0 {
+                        (crc >> 1) ^ 0xedb88320
+                    } else {
+                        crc >> 1
+                    };
                 }
             }
             !crc
@@ -2070,7 +2205,10 @@ fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
         __xlate_raise("ValueError", "band count does not match mode".to_string());
     }
     let (w, h) = bands[0].size();
-    let band_px: Vec<Vec<u8>> = bands.iter().map(|b| b.convert("L").0.borrow().px.clone()).collect();
+    let band_px: Vec<Vec<u8>> = bands
+        .iter()
+        .map(|b| b.convert("L").0.borrow().px.clone())
+        .collect();
     let mut px = vec![0u8; (w * h) as usize * ch];
     for n in 0..(w * h) as usize {
         for c in 0..ch {
@@ -2084,7 +2222,12 @@ fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
     if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
         __xlate_raise("ValueError", "images do not match".to_string());
     }
-    let px: Vec<u8> = ai.px.iter().zip(bi.px.iter()).map(|(&x, &y)| x.abs_diff(y)).collect();
+    let px: Vec<u8> = ai
+        .px
+        .iter()
+        .zip(bi.px.iter())
+        .map(|(&x, &y)| x.abs_diff(y))
+        .collect();
     __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
 }
 fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
@@ -2131,12 +2274,27 @@ impl __XlateImageDraw {
         let i = ((y * im.w + x) as usize) * ch;
         im.px[i..i + ch].copy_from_slice(color);
     }
-    fn rectangle(&self, x0: i64, y0: i64, x1: i64, y1: i64, fill: Option<__XlatePilColor>, outline: Option<__XlatePilColor>, width: i64) {
+    fn rectangle(
+        &self,
+        x0: i64,
+        y0: i64,
+        x1: i64,
+        y1: i64,
+        fill: Option<__XlatePilColor>,
+        outline: Option<__XlatePilColor>,
+        width: i64,
+    ) {
         if x1 < x0 {
-            __xlate_raise("ValueError", "x1 must be greater than or equal to x0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "x1 must be greater than or equal to x0".to_string(),
+            );
         }
         if y1 < y0 {
-            __xlate_raise("ValueError", "y1 must be greater than or equal to y0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "y1 must be greater than or equal to y0".to_string(),
+            );
         }
         let mode = self.img.mode();
         if let Some(f) = &fill {
@@ -2201,7 +2359,6 @@ impl __XlateImageDraw {
         }
     }
 }
-
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
@@ -2273,113 +2430,254 @@ macro_rules! __xlate_flag_type {
         }
     };
 }
-__xlate_flag_type!(__XlatePermissions, "permission",
-    ("create_instant_invite", 1), ("kick_members", 2), ("ban_members", 4),
-    ("administrator", 8), ("manage_channels", 16), ("manage_guild", 32),
-    ("add_reactions", 64), ("view_audit_log", 128), ("priority_speaker", 256),
-    ("stream", 512), ("read_messages", 1024), ("view_channel", 1024),
-    ("send_messages", 2048), ("send_tts_messages", 4096), ("manage_messages", 8192),
-    ("embed_links", 16384), ("attach_files", 32768), ("read_message_history", 65536),
-    ("mention_everyone", 131072), ("external_emojis", 262144),
-    ("use_external_emojis", 262144), ("view_guild_insights", 524288),
-    ("connect", 1048576), ("speak", 2097152), ("mute_members", 4194304),
-    ("deafen_members", 8388608), ("move_members", 16777216),
-    ("use_voice_activation", 33554432), ("change_nickname", 67108864),
-    ("manage_nicknames", 134217728), ("manage_roles", 268435456),
-    ("manage_permissions", 268435456), ("manage_webhooks", 536870912),
-    ("manage_expressions", 1073741824), ("manage_emojis", 1073741824),
-    ("manage_emojis_and_stickers", 1073741824), ("use_application_commands", 2147483648),
-    ("request_to_speak", 4294967296), ("manage_events", 8589934592),
-    ("manage_threads", 17179869184), ("create_public_threads", 34359738368),
-    ("create_private_threads", 68719476736), ("external_stickers", 137438953472),
-    ("use_external_stickers", 137438953472), ("send_messages_in_threads", 274877906944),
-    ("use_embedded_activities", 549755813888), ("moderate_members", 1099511627776),
+__xlate_flag_type!(
+    __XlatePermissions,
+    "permission",
+    ("create_instant_invite", 1),
+    ("kick_members", 2),
+    ("ban_members", 4),
+    ("administrator", 8),
+    ("manage_channels", 16),
+    ("manage_guild", 32),
+    ("add_reactions", 64),
+    ("view_audit_log", 128),
+    ("priority_speaker", 256),
+    ("stream", 512),
+    ("read_messages", 1024),
+    ("view_channel", 1024),
+    ("send_messages", 2048),
+    ("send_tts_messages", 4096),
+    ("manage_messages", 8192),
+    ("embed_links", 16384),
+    ("attach_files", 32768),
+    ("read_message_history", 65536),
+    ("mention_everyone", 131072),
+    ("external_emojis", 262144),
+    ("use_external_emojis", 262144),
+    ("view_guild_insights", 524288),
+    ("connect", 1048576),
+    ("speak", 2097152),
+    ("mute_members", 4194304),
+    ("deafen_members", 8388608),
+    ("move_members", 16777216),
+    ("use_voice_activation", 33554432),
+    ("change_nickname", 67108864),
+    ("manage_nicknames", 134217728),
+    ("manage_roles", 268435456),
+    ("manage_permissions", 268435456),
+    ("manage_webhooks", 536870912),
+    ("manage_expressions", 1073741824),
+    ("manage_emojis", 1073741824),
+    ("manage_emojis_and_stickers", 1073741824),
+    ("use_application_commands", 2147483648),
+    ("request_to_speak", 4294967296),
+    ("manage_events", 8589934592),
+    ("manage_threads", 17179869184),
+    ("create_public_threads", 34359738368),
+    ("create_private_threads", 68719476736),
+    ("external_stickers", 137438953472),
+    ("use_external_stickers", 137438953472),
+    ("send_messages_in_threads", 274877906944),
+    ("use_embedded_activities", 549755813888),
+    ("moderate_members", 1099511627776),
     ("view_creator_monetization_analytics", 2199023255552),
-    ("use_soundboard", 4398046511104), ("create_expressions", 8796093022208),
-    ("create_events", 17592186044416), ("use_external_sounds", 35184372088832),
-    ("send_voice_messages", 70368744177664), ("set_voice_channel_status", 281474976710656),
-    ("send_polls", 562949953421312), ("create_polls", 562949953421312),
-    ("use_external_apps", 1125899906842624), ("pin_messages", 2251799813685248),
-    ("bypass_slowmode", 4503599627370496));
+    ("use_soundboard", 4398046511104),
+    ("create_expressions", 8796093022208),
+    ("create_events", 17592186044416),
+    ("use_external_sounds", 35184372088832),
+    ("send_voice_messages", 70368744177664),
+    ("set_voice_channel_status", 281474976710656),
+    ("send_polls", 562949953421312),
+    ("create_polls", 562949953421312),
+    ("use_external_apps", 1125899906842624),
+    ("pin_messages", 2251799813685248),
+    ("bypass_slowmode", 4503599627370496)
+);
 impl __XlatePermissions {
-    fn all() -> Self { Self::new(8866461766385663) }
-    fn none() -> Self { Self::new(0) }
-    fn general() -> Self { Self::new(10996995851440) }
-    fn membership() -> Self { Self::new(1099712954375) }
-    fn text() -> Self { Self::new(8515152769448000) }
-    fn voice() -> Self { Self::new(321607217185536) }
-    fn stage() -> Self { Self::new(4294967296) }
-    fn stage_moderator() -> Self { Self::new(20971536) }
-    fn elevated() -> Self { Self::new(1118570553406) }
-    fn apps() -> Self { Self::new(1126451810140160) }
-    fn events() -> Self { Self::new(17600775979008) }
-    fn advanced() -> Self { Self::new(8) }
-    fn all_channel() -> Self { Self::new(8555290110197585) }
-    fn is_subset(&self, __o: Self) -> bool { self.value & __o.value == self.value }
-    fn is_superset(&self, __o: Self) -> bool { self.value & __o.value == __o.value }
-    fn is_strict_subset(&self, __o: Self) -> bool { self.is_subset(__o) && self.value != __o.value }
-    fn is_strict_superset(&self, __o: Self) -> bool { self.is_superset(__o) && self.value != __o.value }
-    fn update(&mut self, __flags: Vec<(&str, bool)>) { *self = self.with_flags(__flags); }
+    fn all() -> Self {
+        Self::new(8866461766385663)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
+    fn general() -> Self {
+        Self::new(10996995851440)
+    }
+    fn membership() -> Self {
+        Self::new(1099712954375)
+    }
+    fn text() -> Self {
+        Self::new(8515152769448000)
+    }
+    fn voice() -> Self {
+        Self::new(321607217185536)
+    }
+    fn stage() -> Self {
+        Self::new(4294967296)
+    }
+    fn stage_moderator() -> Self {
+        Self::new(20971536)
+    }
+    fn elevated() -> Self {
+        Self::new(1118570553406)
+    }
+    fn apps() -> Self {
+        Self::new(1126451810140160)
+    }
+    fn events() -> Self {
+        Self::new(17600775979008)
+    }
+    fn advanced() -> Self {
+        Self::new(8)
+    }
+    fn all_channel() -> Self {
+        Self::new(8555290110197585)
+    }
+    fn is_subset(&self, __o: Self) -> bool {
+        self.value & __o.value == self.value
+    }
+    fn is_superset(&self, __o: Self) -> bool {
+        self.value & __o.value == __o.value
+    }
+    fn is_strict_subset(&self, __o: Self) -> bool {
+        self.is_subset(__o) && self.value != __o.value
+    }
+    fn is_strict_superset(&self, __o: Self) -> bool {
+        self.is_superset(__o) && self.value != __o.value
+    }
+    fn update(&mut self, __flags: Vec<(&str, bool)>) {
+        *self = self.with_flags(__flags);
+    }
     fn handle_overwrite(&mut self, __allow: i64, __deny: i64) {
         self.value = (self.value & !__deny) | __allow;
     }
 }
-__xlate_flag_type!(__XlateIntents, "flag",
-    ("guilds", 1), ("members", 2), ("moderation", 4), ("bans", 4),
-    ("emojis", 8), ("emojis_and_stickers", 8), ("expressions", 8),
-    ("integrations", 16), ("webhooks", 32), ("invites", 64),
-    ("voice_states", 128), ("presences", 256), ("messages", 4608),
-    ("guild_messages", 512), ("dm_messages", 4096), ("reactions", 9216),
-    ("guild_reactions", 1024), ("dm_reactions", 8192), ("typing", 18432),
-    ("guild_typing", 2048), ("dm_typing", 16384), ("message_content", 32768),
-    ("guild_scheduled_events", 65536), ("auto_moderation", 3145728),
-    ("auto_moderation_configuration", 1048576), ("auto_moderation_execution", 2097152),
-    ("polls", 50331648), ("guild_polls", 16777216), ("dm_polls", 33554432));
+__xlate_flag_type!(
+    __XlateIntents,
+    "flag",
+    ("guilds", 1),
+    ("members", 2),
+    ("moderation", 4),
+    ("bans", 4),
+    ("emojis", 8),
+    ("emojis_and_stickers", 8),
+    ("expressions", 8),
+    ("integrations", 16),
+    ("webhooks", 32),
+    ("invites", 64),
+    ("voice_states", 128),
+    ("presences", 256),
+    ("messages", 4608),
+    ("guild_messages", 512),
+    ("dm_messages", 4096),
+    ("reactions", 9216),
+    ("guild_reactions", 1024),
+    ("dm_reactions", 8192),
+    ("typing", 18432),
+    ("guild_typing", 2048),
+    ("dm_typing", 16384),
+    ("message_content", 32768),
+    ("guild_scheduled_events", 65536),
+    ("auto_moderation", 3145728),
+    ("auto_moderation_configuration", 1048576),
+    ("auto_moderation_execution", 2097152),
+    ("polls", 50331648),
+    ("guild_polls", 16777216),
+    ("dm_polls", 33554432)
+);
 impl __XlateIntents {
-    fn all() -> Self { Self::new(53608447) }
-    fn default_intents() -> Self { Self::new(53575421) }
-    fn none() -> Self { Self::new(0) }
+    fn all() -> Self {
+        Self::new(53608447)
+    }
+    fn default_intents() -> Self {
+        Self::new(53575421)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
 }
-__xlate_flag_type!(__XlateMessageFlags, "flag",
-    ("crossposted", 1), ("is_crossposted", 2), ("suppress_embeds", 4),
-    ("source_message_deleted", 8), ("urgent", 16), ("has_thread", 32),
-    ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
-    ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
-    ("forwarded", 16384), ("components_v2", 32768));
+__xlate_flag_type!(
+    __XlateMessageFlags,
+    "flag",
+    ("crossposted", 1),
+    ("is_crossposted", 2),
+    ("suppress_embeds", 4),
+    ("source_message_deleted", 8),
+    ("urgent", 16),
+    ("has_thread", 32),
+    ("ephemeral", 64),
+    ("loading", 128),
+    ("failed_to_mention_some_roles_in_thread", 256),
+    ("suppress_notifications", 4096),
+    ("silent", 4096),
+    ("voice", 8192),
+    ("forwarded", 16384),
+    ("components_v2", 32768)
+);
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
-struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
+struct __XlatePermissionOverwrite {
+    allow: i64,
+    deny: i64,
+}
 impl __XlatePermissionOverwrite {
-    fn new() -> Self { Self { allow: 0, deny: 0 } }
+    fn new() -> Self {
+        Self { allow: 0, deny: 0 }
+    }
     fn from_flags(__flags: Vec<(&str, Option<bool>)>) -> Self {
         let mut __s = Self::new();
         __s.update(__flags);
         __s
     }
     fn from_pair(__allow: __XlatePermissions, __deny: __XlatePermissions) -> Self {
-        Self { allow: __allow.value, deny: __deny.value }
+        Self {
+            allow: __allow.value,
+            deny: __deny.value,
+        }
     }
     fn pair(&self) -> (__XlatePermissions, __XlatePermissions) {
-        (__XlatePermissions::new(self.allow), __XlatePermissions::new(self.deny))
+        (
+            __XlatePermissions::new(self.allow),
+            __XlatePermissions::new(self.deny),
+        )
     }
-    fn is_empty(&self) -> bool { self.allow == 0 && self.deny == 0 }
+    fn is_empty(&self) -> bool {
+        self.allow == 0 && self.deny == 0
+    }
     fn get_flag(&self, __n: &str) -> Option<bool> {
         let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
-        if self.allow & __bit != 0 { Some(true) }
-        else if self.deny & __bit != 0 { Some(false) }
-        else { None }
+        if self.allow & __bit != 0 {
+            Some(true)
+        } else if self.deny & __bit != 0 {
+            Some(false)
+        } else {
+            None
+        }
     }
     fn set_flag(&mut self, __n: &str, __v: Option<bool>) {
         let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
         match __v {
-            Some(true) => { self.allow |= __bit; self.deny &= !__bit; }
-            Some(false) => { self.deny |= __bit; self.allow &= !__bit; }
-            None => { self.allow &= !__bit; self.deny &= !__bit; }
+            Some(true) => {
+                self.allow |= __bit;
+                self.deny &= !__bit;
+            }
+            Some(false) => {
+                self.deny |= __bit;
+                self.allow &= !__bit;
+            }
+            None => {
+                self.allow &= !__bit;
+                self.deny &= !__bit;
+            }
         }
     }
     fn update(&mut self, __flags: Vec<(&str, Option<bool>)>) {
         for (__n, __v) in __flags {
             // PermissionOverwrite raises ValueError for unknown names.
-            if __XlatePermissions::new(0).flag_items().iter().all(|(__f, _)| __f != __n) {
+            if __XlatePermissions::new(0)
+                .flag_items()
+                .iter()
+                .all(|(__f, _)| __f != __n)
+            {
                 __xlate_raise("ValueError", format!("no permission called {}.", __n));
             }
             self.set_flag(__n, __v);
@@ -2388,22 +2686,41 @@ impl __XlatePermissionOverwrite {
 }
 impl std::fmt::Display for __XlatePermissionOverwrite {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
+        write!(
+            __f,
+            "<PermissionOverwrite allow={} deny={}>",
+            self.allow, self.deny
+        )
     }
 }
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-struct __XlateDiscordObject { id: i64 }
+struct __XlateDiscordObject {
+    id: i64,
+}
 impl __XlateDiscordObject {
-    fn new(id: i64) -> Self { Self { id } }
-    fn get_id(&self) -> i64 { self.id }
+    fn new(id: i64) -> Self {
+        Self { id }
+    }
+    fn get_id(&self) -> i64 {
+        self.id
+    }
 }
 impl std::fmt::Display for __XlateDiscordObject {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "<Object id={} type=<class 'discord.object.Object'>>", self.id)
+        write!(
+            __f,
+            "<Object id={} type=<class 'discord.object.Object'>>",
+            self.id
+        )
     }
 }
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
-enum __XlateMentionSet { Default, All, None_, Ids(Vec<i64>) }
+enum __XlateMentionSet {
+    Default,
+    All,
+    None_,
+    Ids(Vec<i64>),
+}
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
@@ -2412,41 +2729,97 @@ struct __XlateAllowedMentions {
     replied_user: Option<bool>,
 }
 impl __XlateAllowedMentions {
-    fn new(everyone: Option<bool>, users: __XlateMentionSet, roles: __XlateMentionSet, replied_user: Option<bool>) -> Self {
-        Self { everyone, users, roles, replied_user }
+    fn new(
+        everyone: Option<bool>,
+        users: __XlateMentionSet,
+        roles: __XlateMentionSet,
+        replied_user: Option<bool>,
+    ) -> Self {
+        Self {
+            everyone,
+            users,
+            roles,
+            replied_user,
+        }
     }
     fn all() -> Self {
-        Self::new(Some(true), __XlateMentionSet::All, __XlateMentionSet::All, Some(true))
+        Self::new(
+            Some(true),
+            __XlateMentionSet::All,
+            __XlateMentionSet::All,
+            Some(true),
+        )
     }
     fn none() -> Self {
-        Self::new(Some(false), __XlateMentionSet::None_, __XlateMentionSet::None_, Some(false))
+        Self::new(
+            Some(false),
+            __XlateMentionSet::None_,
+            __XlateMentionSet::None_,
+            Some(false),
+        )
     }
-    fn get_everyone(&self) -> bool { self.everyone.unwrap_or(true) }
-    fn get_replied_user(&self) -> bool { self.replied_user.unwrap_or(true) }
+    fn get_everyone(&self) -> bool {
+        self.everyone.unwrap_or(true)
+    }
+    fn get_replied_user(&self) -> bool {
+        self.replied_user.unwrap_or(true)
+    }
     fn merge(&self, __o: Self) -> Self {
         Self {
-            everyone: if __o.everyone.is_none() { self.everyone } else { __o.everyone },
-            users: if __o.users == __XlateMentionSet::Default { self.users.clone() } else { __o.users },
-            roles: if __o.roles == __XlateMentionSet::Default { self.roles.clone() } else { __o.roles },
-            replied_user: if __o.replied_user.is_none() { self.replied_user } else { __o.replied_user },
+            everyone: if __o.everyone.is_none() {
+                self.everyone
+            } else {
+                __o.everyone
+            },
+            users: if __o.users == __XlateMentionSet::Default {
+                self.users.clone()
+            } else {
+                __o.users
+            },
+            roles: if __o.roles == __XlateMentionSet::Default {
+                self.roles.clone()
+            } else {
+                __o.roles
+            },
+            replied_user: if __o.replied_user.is_none() {
+                self.replied_user
+            } else {
+                __o.replied_user
+            },
         }
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut __parse: Vec<serde_json::Value> = Vec::new();
         let mut __m = serde_json::Map::new();
-        if self.get_everyone() { __parse.push(serde_json::json!("everyone")); }
+        if self.get_everyone() {
+            __parse.push(serde_json::json!("everyone"));
+        }
         match &self.users {
-            __XlateMentionSet::Default | __XlateMentionSet::All => __parse.push(serde_json::json!("users")),
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("users"))
+            }
             __XlateMentionSet::None_ => {}
             __XlateMentionSet::Ids(__ids) => {
-                __m.insert("users".to_string(), serde_json::Value::Array(__ids.iter().map(|__i| serde_json::json!(__i)).collect()));
+                __m.insert(
+                    "users".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
             }
         }
         match &self.roles {
-            __XlateMentionSet::Default | __XlateMentionSet::All => __parse.push(serde_json::json!("roles")),
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("roles"))
+            }
             __XlateMentionSet::None_ => {}
             __XlateMentionSet::Ids(__ids) => {
-                __m.insert("roles".to_string(), serde_json::Value::Array(__ids.iter().map(|__i| serde_json::json!(__i)).collect()));
+                __m.insert(
+                    "roles".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
             }
         }
         if self.get_replied_user() {
@@ -2458,7 +2831,12 @@ impl __XlateAllowedMentions {
 }
 impl std::fmt::Display for __XlateAllowedMentions {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
+        write!(
+            __f,
+            "AllowedMentions(everyone={}, replied_user={})",
+            self.get_everyone(),
+            self.get_replied_user()
+        )
     }
 }
 #[derive(Clone, Debug, PartialEq)]
@@ -2470,10 +2848,19 @@ struct __XlateDiscordFile {
     original_pos: usize,
 }
 impl __XlateDiscordFile {
-    fn __finish(__data: Vec<u8>, __filename: Option<String>, __default_name: String, __spoiler: Option<bool>, __description: Option<String>, __pos: usize) -> Self {
+    fn __finish(
+        __data: Vec<u8>,
+        __filename: Option<String>,
+        __default_name: String,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+        __pos: usize,
+    ) -> Self {
         let __name = __filename.unwrap_or(__default_name);
         let mut __stripped = __name.as_str();
-        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") { __stripped = __rest; }
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
         let __filename_spoiler = __stripped != __name;
         Self {
             data: __data,
@@ -2483,37 +2870,70 @@ impl __XlateDiscordFile {
             original_pos: __pos,
         }
     }
-    fn from_bytesio(__fp: __XlateBytesIO, __filename: Option<String>, __spoiler: Option<bool>, __description: Option<String>) -> Self {
+    fn from_bytesio(
+        __fp: __XlateBytesIO,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
         let __pos = __fp.pos;
-        Self::__finish(__fp.buf, __filename, "untitled".to_string(), __spoiler, __description, __pos)
+        Self::__finish(
+            __fp.buf,
+            __filename,
+            "untitled".to_string(),
+            __spoiler,
+            __description,
+            __pos,
+        )
     }
-    fn from_path(__path: String, __filename: Option<String>, __spoiler: Option<bool>, __description: Option<String>) -> Self {
+    fn from_path(
+        __path: String,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
         let __data = match std::fs::read(&__path) {
             Ok(__d) => __d,
-            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => {
-                __xlate_raise("FileNotFoundError", format!("[Errno 2] No such file or directory: '{}'", __path))
-            }
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => __xlate_raise(
+                "FileNotFoundError",
+                format!("[Errno 2] No such file or directory: '{}'", __path),
+            ),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         };
         let __default = __path.rsplit('/').next().unwrap_or(&__path).to_string();
         Self::__finish(__data, __filename, __default, __spoiler, __description, 0)
     }
     fn get_filename(&self) -> String {
-        if self.spoiler { format!("SPOILER_{}", self.filename) } else { self.filename.clone() }
+        if self.spoiler {
+            format!("SPOILER_{}", self.filename)
+        } else {
+            self.filename.clone()
+        }
     }
     fn set_filename(&mut self, __v: String) {
         let mut __stripped = __v.as_str();
-        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") { __stripped = __rest; }
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
         self.spoiler = __stripped != __v;
         self.filename = __stripped.to_string();
     }
-    fn get_uri(&self) -> String { format!("attachment://{}", self.get_filename()) }
-    fn get_spoiler(&self) -> bool { self.spoiler }
-    fn get_description(&self) -> Option<String> { self.description.clone() }
+    fn get_uri(&self) -> String {
+        format!("attachment://{}", self.get_filename())
+    }
+    fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
     fn to_dict(&self, __index: i64) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
         __m.insert("id".to_string(), serde_json::json!(__index));
-        __m.insert("filename".to_string(), serde_json::json!(self.get_filename()));
+        __m.insert(
+            "filename".to_string(),
+            serde_json::json!(self.get_filename()),
+        );
         if let Some(__d) = &self.description {
             __m.insert("description".to_string(), serde_json::json!(__d));
         }
@@ -2536,14 +2956,36 @@ struct __XlateClientTimeout {
     ceil_threshold: f64,
 }
 impl __XlateClientTimeout {
-    fn new(total: Option<f64>, connect: Option<f64>, sock_read: Option<f64>, sock_connect: Option<f64>, ceil_threshold: f64) -> Self {
-        Self { total, connect, sock_read, sock_connect, ceil_threshold }
+    fn new(
+        total: Option<f64>,
+        connect: Option<f64>,
+        sock_read: Option<f64>,
+        sock_connect: Option<f64>,
+        ceil_threshold: f64,
+    ) -> Self {
+        Self {
+            total,
+            connect,
+            sock_read,
+            sock_connect,
+            ceil_threshold,
+        }
     }
-    fn get_total(&self) -> Option<f64> { self.total }
-    fn get_connect(&self) -> Option<f64> { self.connect }
-    fn get_sock_read(&self) -> Option<f64> { self.sock_read }
-    fn get_sock_connect(&self) -> Option<f64> { self.sock_connect }
-    fn get_ceil_threshold(&self) -> f64 { self.ceil_threshold }
+    fn get_total(&self) -> Option<f64> {
+        self.total
+    }
+    fn get_connect(&self) -> Option<f64> {
+        self.connect
+    }
+    fn get_sock_read(&self) -> Option<f64> {
+        self.sock_read
+    }
+    fn get_sock_connect(&self) -> Option<f64> {
+        self.sock_connect
+    }
+    fn get_ceil_threshold(&self) -> f64 {
+        self.ceil_threshold
+    }
 }
 impl std::fmt::Display for __XlateClientTimeout {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2553,94 +2995,165 @@ impl std::fmt::Display for __XlateClientTimeout {
 }
 
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO { buf: Vec<char>, pos: usize }
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
         for ch in &chars {
-            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String { self.buf.iter().collect() }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() { return String::new(); }
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
         for &byte in b {
-            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() { return Vec::new(); }
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
 fn __xlate_repr_str(__s: &str) -> String {
-    let __quote = if __s.contains('\'') && !__s.contains('"') { '"' } else { '\'' };
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
     let mut __out = String::new();
     __out.push(__quote);
     for __c in __s.chars() {
@@ -2796,7 +3309,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -2816,11 +3333,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -2840,11 +3358,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -2899,7 +3418,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -2937,7 +3459,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -2962,7 +3487,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -3015,8 +3542,7 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated)
-                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -3116,7 +3642,9 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re.replace_all(__text, __translated.as_str()).into_owned()
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -3127,9 +3655,6 @@ impl __XlatePattern {
 
 pub use crate::core::general::common::*;
 
-pub use crate::core::general::miq::miq::MIQ_LINE_MAX_IMAGES;
-pub use crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES;
-pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
 pub use crate::core::general::miq::miq::_miq_clean_text;
 pub use crate::core::general::miq::miq::_miq_display_text;
 pub use crate::core::general::miq::miq::_miq_emoji_font_path;
@@ -3146,6 +3671,9 @@ pub use crate::core::general::miq::miq::_miq_units_width;
 pub use crate::core::general::miq::miq::miq_is_refusing;
 pub use crate::core::general::miq::miq::miq_resolve_format;
 pub use crate::core::general::miq::miq::render_miq_png;
+pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
+pub use crate::core::general::miq::miq::MIQ_LINE_MAX_IMAGES;
+pub use crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES;
 // UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_width, _miq_wrap, miq_render_options (core/general/miq/miq_line.py:6:0)
 
 // project import `meme` resolved via crate::
@@ -3176,12 +3704,100 @@ pub use crate::core::general::miq::miq_cards::render_miq_ticket_png;
 
 pub fn __data__MIQ_FORMAT_RENDERERS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("manga").to_string(), serde_json::to_value(&(render_miq_manga_png)).unwrap()), (("music").to_string(), serde_json::to_value(&(render_miq_music_png)).unwrap()), (("news").to_string(), serde_json::to_value(&(render_miq_news_png)).unwrap()), (("xpost").to_string(), serde_json::to_value(&(render_miq_xpost_png)).unwrap()), (("rpg").to_string(), serde_json::to_value(&(render_miq_rpg_png)).unwrap()), (("blueprint").to_string(), serde_json::to_value(&(render_miq_blueprint_png)).unwrap()), (("pixel").to_string(), serde_json::to_value(&(render_miq_pixel_png)).unwrap()), (("card").to_string(), serde_json::to_value(&(render_miq_card_png)).unwrap()), (("neon").to_string(), serde_json::to_value(&(render_miq_neon_png)).unwrap()), (("dark").to_string(), serde_json::to_value(&(render_miq_dark_png)).unwrap()), (("pop").to_string(), serde_json::to_value(&(render_miq_pop_png)).unwrap()), (("pastel").to_string(), serde_json::to_value(&(render_miq_pastel_png)).unwrap()), (("ticket").to_string(), serde_json::to_value(&(render_miq_ticket_png)).unwrap()), (("note").to_string(), serde_json::to_value(&(render_miq_note_png)).unwrap()), (("luxury").to_string(), serde_json::to_value(&(render_miq_luxury_png)).unwrap()), (("tate").to_string(), serde_json::to_value(&(render_miq_tate_png)).unwrap()), (("novel").to_string(), serde_json::to_value(&(render_miq_novel_png)).unwrap()), (("glass").to_string(), serde_json::to_value(&(render_miq_glass_png)).unwrap())].into_iter().collect()))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("manga").to_string(),
+                    serde_json::to_value(&(render_miq_manga_png)).unwrap(),
+                ),
+                (
+                    ("music").to_string(),
+                    serde_json::to_value(&(render_miq_music_png)).unwrap(),
+                ),
+                (
+                    ("news").to_string(),
+                    serde_json::to_value(&(render_miq_news_png)).unwrap(),
+                ),
+                (
+                    ("xpost").to_string(),
+                    serde_json::to_value(&(render_miq_xpost_png)).unwrap(),
+                ),
+                (
+                    ("rpg").to_string(),
+                    serde_json::to_value(&(render_miq_rpg_png)).unwrap(),
+                ),
+                (
+                    ("blueprint").to_string(),
+                    serde_json::to_value(&(render_miq_blueprint_png)).unwrap(),
+                ),
+                (
+                    ("pixel").to_string(),
+                    serde_json::to_value(&(render_miq_pixel_png)).unwrap(),
+                ),
+                (
+                    ("card").to_string(),
+                    serde_json::to_value(&(render_miq_card_png)).unwrap(),
+                ),
+                (
+                    ("neon").to_string(),
+                    serde_json::to_value(&(render_miq_neon_png)).unwrap(),
+                ),
+                (
+                    ("dark").to_string(),
+                    serde_json::to_value(&(render_miq_dark_png)).unwrap(),
+                ),
+                (
+                    ("pop").to_string(),
+                    serde_json::to_value(&(render_miq_pop_png)).unwrap(),
+                ),
+                (
+                    ("pastel").to_string(),
+                    serde_json::to_value(&(render_miq_pastel_png)).unwrap(),
+                ),
+                (
+                    ("ticket").to_string(),
+                    serde_json::to_value(&(render_miq_ticket_png)).unwrap(),
+                ),
+                (
+                    ("note").to_string(),
+                    serde_json::to_value(&(render_miq_note_png)).unwrap(),
+                ),
+                (
+                    ("luxury").to_string(),
+                    serde_json::to_value(&(render_miq_luxury_png)).unwrap(),
+                ),
+                (
+                    ("tate").to_string(),
+                    serde_json::to_value(&(render_miq_tate_png)).unwrap(),
+                ),
+                (
+                    ("novel").to_string(),
+                    serde_json::to_value(&(render_miq_novel_png)).unwrap(),
+                ),
+                (
+                    ("glass").to_string(),
+                    serde_json::to_value(&(render_miq_glass_png)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub fn __data__MIQ_DATED_FORMATS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::from(["blueprint".to_string(), "card".to_string(), "ticket".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([
+            "blueprint".to_string(),
+            "card".to_string(),
+            "ticket".to_string(),
+        ])
+        .iter()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+    })
 }
 
 pub const MIQ_AGO_RARE_RATE: f64 = 0.02;
@@ -3192,7 +3808,8 @@ pub fn __data__MIQ_AGO_DIR() -> &'static PathBuf {
 }
 
 pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<Option<Vec<Value>>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Vec<Value>>>> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Vec<Value>>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
@@ -3208,10 +3825,11 @@ pub fn _miq_ago_images() -> Vec<Value> {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<Vec<Value>> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
-                // UNIMPLEMENTED: `with` context manager is unsupported (core/general/miq/miq_line.py:80:12)
-                None
-            }));
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                    // UNIMPLEMENTED: `with` context manager is unsupported (core/general/miq/miq_line.py:80:12)
+                    None
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3223,13 +3841,22 @@ pub fn _miq_ago_images() -> Vec<Value> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
-                                crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: アゴアセットの読み込みに失敗しました"));
-                                None
-                            }));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<Value>> {
+                                    crate::core::general::common::__data_logger().debug(&format!(
+                                        "{}",
+                                        "MIQ: アゴアセットの読み込みに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
                             match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -3266,9 +3893,41 @@ pub struct MiqLineEntry {
     pub stickers: Option<Value>,
 }
 impl MiqLineEntry {
-    pub fn __xlate_placeholder() -> Self { Self { name: String::new(), text: String::new(), created_at: None, avatar_bytes: None, avatar_image: None, author_key: None, segments: None, images: None, stickers: None } }
-    pub fn new(name: String, text: String, created_at: Value, avatar_bytes: Option<Vec<u8>>, avatar_image: Value, author_key: Value, segments: Value, images: Value, stickers: Value) -> Self {
-        let mut __this = Self { name: String::new(), text: String::new(), created_at: None, avatar_bytes: None, avatar_image: None, author_key: None, segments: None, images: None, stickers: None };
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            text: String::new(),
+            created_at: None,
+            avatar_bytes: None,
+            avatar_image: None,
+            author_key: None,
+            segments: None,
+            images: None,
+            stickers: None,
+        }
+    }
+    pub fn new(
+        name: String,
+        text: String,
+        created_at: Value,
+        avatar_bytes: Option<Vec<u8>>,
+        avatar_image: Value,
+        author_key: Value,
+        segments: Value,
+        images: Value,
+        stickers: Value,
+    ) -> Self {
+        let mut __this = Self {
+            name: String::new(),
+            text: String::new(),
+            created_at: None,
+            avatar_bytes: None,
+            avatar_image: None,
+            author_key: None,
+            segments: None,
+            images: None,
+            stickers: None,
+        };
         __this.name = name;
         __this.text = text;
         __this.created_at = Some(created_at);
@@ -3281,7 +3940,12 @@ impl MiqLineEntry {
         __this
     }
     pub fn __repr__(&mut self) -> String {
-        format!("MiqLineEntry(name={}, text={}, author_key={})", __xlate_repr_str(&self.name), __xlate_repr_str(&self.text), format!("{:?}", self.author_key))
+        format!(
+            "MiqLineEntry(name={}, text={}, author_key={})",
+            __xlate_repr_str(&self.name),
+            __xlate_repr_str(&self.text),
+            format!("{:?}", self.author_key)
+        )
     }
 }
 
@@ -3297,28 +3961,49 @@ pub fn __global__MIQ_UNICODE_EMOJI_SUPPORTED() -> &'static std::sync::Mutex<()> 
 }
 
 pub fn _miq_unicode_emoji_supported() -> bool {
-    if __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone().is_some() {
-        return __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone();
+    if __global__MIQ_UNICODE_EMOJI_SUPPORTED()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_some()
+    {
+        return __global__MIQ_UNICODE_EMOJI_SUPPORTED()
+            .lock()
+            .unwrap()
+            .clone();
     }
     *__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap() = false;
     let mut path = _miq_emoji_font_path();
     if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_MIQ_UNICODE_EMOJI_SUPPORTED) escape into enclosing scope (core/general/miq/miq_line.py:212:8)
     }
-    __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone()
+    __global__MIQ_UNICODE_EMOJI_SUPPORTED()
+        .lock()
+        .unwrap()
+        .clone()
 }
 
 // UNIMPLEMENTED: function `_miq_line_media_image` has unannotated parameter(s): value (core/general/miq/miq_line.py:225:0)
 
 // UNIMPLEMENTED: function `_miq_line_entry_atoms` has unannotated parameter(s): entry (core/general/miq/miq_line.py:252:0)
 
-pub fn _miq_line_atom_width(atom: String, draw: __XlateImageDraw, chain: Vec<String>, size: i64, emoji_path: Option<String>) -> f64 {
+pub fn _miq_line_atom_width(
+    atom: String,
+    draw: __XlateImageDraw,
+    chain: Vec<String>,
+    size: i64,
+    emoji_path: Option<String>,
+) -> f64 {
     let (mut kind, mut payload) = atom;
     if kind.as_str() == "cemoji" {
         return ((size) as f64);
     }
     if kind.as_str() == "uemoji" {
-        return if (emoji_path).as_ref().is_some_and(|__x| !__x.is_empty()) { _miq_emoji_width(payload, size, emoji_path.clone().unwrap()) } else { ((size) as f64) };
+        return if (emoji_path).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            _miq_emoji_width(payload, size, emoji_path.clone().unwrap())
+        } else {
+            ((size) as f64)
+        };
     }
     if kind.as_str() == "newline" {
         return 0.0;
@@ -3326,7 +4011,14 @@ pub fn _miq_line_atom_width(atom: String, draw: __XlateImageDraw, chain: Vec<Str
     _miq_unit_width(payload, draw, chain, size, emoji_path)
 }
 
-pub fn _miq_line_wrap_atoms(atoms: String, draw: __XlateImageDraw, chain: Vec<String>, size: i64, emoji_path: Option<String>, max_w: f64) -> Vec<Value> {
+pub fn _miq_line_wrap_atoms(
+    atoms: String,
+    draw: __XlateImageDraw,
+    chain: Vec<String>,
+    size: i64,
+    emoji_path: Option<String>,
+    max_w: f64,
+) -> Vec<Value> {
     let mut lines: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut line: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut line_w = 0.0;
@@ -3337,7 +4029,16 @@ pub fn _miq_line_wrap_atoms(atoms: String, draw: __XlateImageDraw, chain: Vec<St
             continue;
         }
         let mut w = _miq_line_atom_width(atom, draw, chain, size, emoji_path);
-        if __truthy(&({ let __v = (line).clone(); if !(__v).is_empty() { serde_json::to_value(&(line_w + w > max_w)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if __truthy(
+            &({
+                let __v = (line).clone();
+                if !(__v).is_empty() {
+                    serde_json::to_value(&(line_w + w > max_w)).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             lines.push(serde_json::to_value(&(line.clone())).unwrap());
             let (mut line, mut line_w) = (vec![], 0.0);
         }
@@ -3352,12 +4053,18 @@ pub fn _miq_line_wrap_atoms(atoms: String, draw: __XlateImageDraw, chain: Vec<St
 
 pub fn _miq_line_fit_media(image: String, max_w: i64, max_h: i64, scale: f64) -> (i64, i64) {
     let mut w = std::cmp::min(max_w, image.width);
-    let mut h = __truediv((image.height * w as f64), (std::cmp::max(1, image.width) as f64));
+    let mut h = __truediv(
+        (image.height * w as f64),
+        (std::cmp::max(1, image.width) as f64),
+    );
     if h > max_h {
         w = ((__truediv((w * max_h as f64), (h as f64))) as i64);
         h = max_h;
     }
-    (std::cmp::max(1, ((w * scale) as i64)), std::cmp::max(1, ((h * scale) as i64)))
+    (
+        std::cmp::max(1, ((w * scale) as i64)),
+        std::cmp::max(1, ((h * scale) as i64)),
+    )
 }
 
 // UNIMPLEMENTED: function `render_miq_line_png` has unannotated parameter(s): entries (core/general/miq/miq_line.py:362:0)
@@ -3365,20 +4072,55 @@ pub fn _miq_line_fit_media(image: String, max_w: i64, max_h: i64, scale: f64) ->
 pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Vec<u8> {
     // PIL import (subset mapped)
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
-    let mut items = __xlate_slice_vec(&{ let __v = (entries).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned().collect::<Vec<_>>(), Some(-2 as i64), None, None);
+    let mut items = __xlate_slice_vec(
+        &{
+            let __v = (entries).clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            }
+        }
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>(),
+        Some(-2 as i64),
+        None,
+        None,
+    );
     let mut grad = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     for yy in 0..H {
         todo!("UNIMPLEMENTED: PIL Image.putpixel is unsupported (color shape not proven)");
     }
     let mut img = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)");
-    let mut seed_text = (items.iter().cloned().map(|e| format!("{}", _miq_line_field(e, "text".to_string(), ()) || !("").is_empty()))).collect::<Vec<_>>().join("");
+    let mut seed_text = (items.iter().cloned().map(|e| {
+        format!(
+            "{}",
+            _miq_line_field(e, "text".to_string(), ()) || !("").is_empty()
+        )
+    }))
+    .collect::<Vec<_>>()
+    .join("");
     let mut hearts = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
-    let mut hd = __XlateImageDraw { img: (hearts).clone() };
+    let mut hd = __XlateImageDraw {
+        img: (hearts).clone(),
+    };
     let mut hrng = _miq_rng(seed_text, "pair-hearts".to_string());
     for _ in 0..30 {
         let (mut hx, mut hy) = (hrng.randrange(20, W - 20, 1), hrng.randrange(16, H - 16, 1));
         let mut hs = hrng.choice(&vec![13, 18, 24, 30]);
-        let mut hc = hrng.choice(&vec![(244, 114, 182, 110), (249, 168, 212, 130), (236, 72, 153, 80), (255, 255, 255, 120)]);
+        let mut hc = hrng.choice(&vec![
+            (244, 114, 182, 110),
+            (249, 168, 212, 130),
+            (236, 72, 153, 80),
+            (255, 255, 255, 120),
+        ]);
         _miq_heart(hd, serde_json::to_value(&(hx)).unwrap(), hy, hs, hc);
     }
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
@@ -3390,7 +4132,10 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
     // UNIMPLEMENTED: return type of `draw_heart` cannot be determined uniquely from its return statements (core/general/miq/miq_line.py:613:4)
     // UNIMPLEMENTED: function `draw_bubble` has unannotated parameter(s): box, entry (core/general/miq/miq_line.py:626:4)
     if ((items).len() as i64) >= 2 {
-        let (mut left, mut right) = (__xlate_index(&items, 0 as i64), __xlate_index(&items, 1 as i64));
+        let (mut left, mut right) = (
+            __xlate_index(&items, 0 as i64),
+            __xlate_index(&items, 1 as i64),
+        );
         draw_person(300, 196, 190, left);
         draw_person(900, 196, 190, right);
         img = draw_heart(600, 208, 235);
@@ -3410,13 +4155,44 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
 pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> Vec<u8> {
     // PIL import (subset mapped)
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
-    let mut items = __xlate_slice_vec(&{ let __v = (entries).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned().collect::<Vec<_>>(), Some(-2 as i64), None, None);
+    let mut items = __xlate_slice_vec(
+        &{
+            let __v = (entries).clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            }
+        }
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>(),
+        Some(-2 as i64),
+        None,
+        None,
+    );
     let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     let mut d = __XlateImageDraw { img: (img).clone() };
     todo!("UNIMPLEMENTED: PIL ImageDraw.rectangle is unsupported (box shape not proven)");
-    let mut seed_text = (items.iter().cloned().map(|e| format!("{}", _miq_line_field(e, "text".to_string(), ()) || !("").is_empty()))).collect::<Vec<_>>().join("");
-    let mut lines_layer = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
-    let mut ld = __XlateImageDraw { img: (lines_layer).clone() };
+    let mut seed_text = (items.iter().cloned().map(|e| {
+        format!(
+            "{}",
+            _miq_line_field(e, "text".to_string(), ()) || !("").is_empty()
+        )
+    }))
+    .collect::<Vec<_>>()
+    .join("");
+    let mut lines_layer =
+        todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+    let mut ld = __XlateImageDraw {
+        img: (lines_layer).clone(),
+    };
     let mut lrng = _miq_rng(seed_text, "versus-lines".to_string());
     let (mut cx, mut cy) = (__floordiv(W, 2), __floordiv(H, 2));
     for deg in (0..360).step_by(9 as usize) {
@@ -3424,20 +4200,62 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
         let mut rad = ((deg as f64) + jitter as f64).to_radians();
         let mut r0 = lrng.uniform((120 as f64), (210 as f64));
         let (mut x0, mut y0) = (cx + r0 * (rad as f64).cos(), cy + r0 * (rad as f64).sin());
-        let (mut x1, mut y1) = (cx + 900.0 * (rad as f64).cos(), cy + 900.0 * (rad as f64).sin());
+        let (mut x1, mut y1) = (
+            cx + 900.0 * (rad as f64).cos(),
+            cy + 900.0 * (rad as f64).sin(),
+        );
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
     d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut bolt_pts = vec![];
     let mut step = 84;
-    for (i, yy) in { let __start = -20; let __stop = H + step; let __step = step; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+    for (i, yy) in {
+        let __start = -20;
+        let __stop = H + step;
+        let __step = step;
+        if __step == 0 {
+            __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
+        }
+        let mut __v = Vec::new();
+        let mut __i = __start;
+        while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
+            __v.push(__i);
+            __i += __step;
+        }
+        __v
+    }
+    .iter()
+    .cloned()
+    .enumerate()
+    .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
         bolt_pts.push((cx + (if __pymod(i, 2) == 0 { -26 } else { 30 }), yy));
     }
-    let mut bolt = bolt_pts.iter().filter_map(|__comp_item| { let (x, y) = __comp_item.clone(); Some((x - 21, y)) }).collect::<Vec<_>>() + { let mut __v = bolt_pts.clone(); __v.reverse(); __v }.iter().filter_map(|__comp_item| { let (x, y) = __comp_item.clone(); Some((x + 21, y)) }).collect::<Vec<_>>();
-    let mut glow_layer = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+    let mut bolt = bolt_pts
+        .iter()
+        .filter_map(|__comp_item| {
+            let (x, y) = __comp_item.clone();
+            Some((x - 21, y))
+        })
+        .collect::<Vec<_>>()
+        + {
+            let mut __v = bolt_pts.clone();
+            __v.reverse();
+            __v
+        }
+        .iter()
+        .filter_map(|__comp_item| {
+            let (x, y) = __comp_item.clone();
+            Some((x + 21, y))
+        })
+        .collect::<Vec<_>>();
+    let mut glow_layer =
+        todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
-    let mut glow = todo!("UNIMPLEMENTED: PIL Image.filter is unsupported (operation is not proven pixel-identical)");
+    let mut glow = todo!(
+        "UNIMPLEMENTED: PIL Image.filter is unsupported (operation is not proven pixel-identical)"
+    );
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
     d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
@@ -3446,8 +4264,22 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
     // UNIMPLEMENTED: function `draw_avatar_square` has unannotated parameter(s): entry (core/general/miq/miq_line.py:710:4)
     // UNIMPLEMENTED: function `draw_name` has unannotated parameter(s): entry (core/general/miq/miq_line.py:722:4)
     // UNIMPLEMENTED: function `draw_bubble` has unannotated parameter(s): entry (core/general/miq/miq_line.py:735:4)
-    let mut left = if !(items).is_empty() { Some(__xlate_index(&items, 0 as i64)) } else { { let _ = (()); None } };
-    let mut right = if ((items).len() as i64) >= 2 { Some(__xlate_index(&items, 1 as i64)) } else { { let _ = (()); None } };
+    let mut left = if !(items).is_empty() {
+        Some(__xlate_index(&items, 0 as i64))
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    };
+    let mut right = if ((items).len() as i64) >= 2 {
+        Some(__xlate_index(&items, 1 as i64))
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    };
     if left.is_some() {
         draw_avatar_square(48, 48, 150, left.clone().unwrap());
         draw_name(224, 66, left.clone().unwrap());
@@ -3469,44 +4301,135 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
 }
 
 pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Value> {
-    raw = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } };
+    raw = {
+        let __v = (raw).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "".to_string()
+        }
+    };
     let mut segments: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut pos = 0;
     for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(raw) {
         if m.start() > pos {
-            segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(__xlate_slice_str(&raw, Some(pos as i64), Some(m.start() as i64), None))).unwrap())].into_iter().collect()));
+            segments.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("text")).unwrap(),
+                    ),
+                    (
+                        ("text").to_string(),
+                        serde_json::to_value(
+                            &(__xlate_slice_str(
+                                &raw,
+                                Some(pos as i64),
+                                Some(m.start() as i64),
+                                None,
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         }
         let mut eid = ((m.group(3)) as i64);
-        let mut img = __get(&{ let __v = (emoji_images).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, eid);
+        let mut img = __get(
+            &{
+                let __v = (emoji_images).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            },
+            eid,
+        );
         if __truthy(&(img)) {
-            segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("emoji")).unwrap()), (("name").to_string(), serde_json::to_value(&(m.group(2))).unwrap()), (("image").to_string(), (img).clone())].into_iter().collect()));
+            segments.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("emoji")).unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&(m.group(2))).unwrap(),
+                    ),
+                    (("image").to_string(), (img).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         } else {
-            segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(format!(":{}:", m.group(2)))).unwrap())].into_iter().collect()));
+            segments.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("text")).unwrap(),
+                    ),
+                    (
+                        ("text").to_string(),
+                        serde_json::to_value(&(format!(":{}:", m.group(2)))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         }
         pos = m.end();
     }
     if pos < ((raw).chars().count() as i64) {
-        segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(__xlate_slice_str(&raw, Some(pos as i64), None, None))).unwrap())].into_iter().collect()));
+        segments.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(&("text")).unwrap(),
+                ),
+                (
+                    ("text").to_string(),
+                    serde_json::to_value(&(__xlate_slice_str(&raw, Some(pos as i64), None, None)))
+                        .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
     }
     segments
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
-pub struct MiqLineMixin {
-}
+pub struct MiqLineMixin {}
 impl MiqLineMixin {
-    pub fn __xlate_placeholder() -> Self { Self {  } }
-    pub async fn _miq_render_line_file(&self, entries: Vec<Value>, prefs: &Value) -> Option<__XlateDiscordFile> {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
+    pub async fn _miq_render_line_file(
+        &self,
+        entries: Vec<Value>,
+        prefs: &Value,
+    ) -> Option<__XlateDiscordFile> {
         let mut opts = miq_render_options(prefs, self.bot.user);
         {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<Option<__XlateDiscordFile>> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:878:12)
-                return Some(Some(__XlateDiscordFile::from_bytesio(io.BytesIO(data), Some("quote-line.png".to_string()), None, None)));
-                None
-            }));
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<__XlateDiscordFile>> {
+                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:878:12)
+                    return Some(Some(__XlateDiscordFile::from_bytesio(
+                        io.BytesIO(data),
+                        Some("quote-line.png".to_string()),
+                        None,
+                        None,
+                    )));
+                    None
+                },
+            ));
             match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3518,22 +4441,36 @@ impl MiqLineMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ImportError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                                self._miq_pillow_missing();
-                                None
-                            }));
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<__XlateDiscordFile>> {
+                                    self._miq_pillow_missing();
+                                    None
+                                },
+                            ));
                             match __h_res_7 {
-                                Ok(__hr) => { __try_ret_5 = __hr; }
-                                Err(__hp) => { __try_pend_6 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                                crate::core::general::common::__data_logger().exception(&format!("{}", "MIQ: LINE風引用画像の生成に失敗しました"));
-                                None
-                            }));
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<__XlateDiscordFile>> {
+                                    crate::core::general::common::__data_logger().exception(
+                                        &format!("{}", "MIQ: LINE風引用画像の生成に失敗しました"),
+                                    );
+                                    None
+                                },
+                            ));
                             match __h_res_8 {
-                                Ok(__hr) => { __try_ret_5 = __hr; }
-                                Err(__hp) => { __try_pend_6 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_6 = Some(__payload);
@@ -3550,19 +4487,32 @@ impl MiqLineMixin {
                 return __v;
             }
         }
-        { None }
+        {
+            None
+        }
     }
-    pub async fn _miq_render_pair_file(&self, entries: Vec<Value>, prefs: &Value) -> Option<__XlateDiscordFile> {
+    pub async fn _miq_render_pair_file(
+        &self,
+        entries: Vec<Value>,
+        prefs: &Value,
+    ) -> Option<__XlateDiscordFile> {
         let mut opts = miq_render_options(prefs, self.bot.user);
         {
             __xlate_install_exc_hook();
             let mut __try_ret_10: Option<Option<__XlateDiscordFile>> = None;
             let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:893:12)
-                return Some(Some(__XlateDiscordFile::from_bytesio(io.BytesIO(data), Some("quote-pair.png".to_string()), None, None)));
-                None
-            }));
+            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<__XlateDiscordFile>> {
+                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:893:12)
+                    return Some(Some(__XlateDiscordFile::from_bytesio(
+                        io.BytesIO(data),
+                        Some("quote-pair.png".to_string()),
+                        None,
+                        None,
+                    )));
+                    None
+                },
+            ));
             match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3574,22 +4524,41 @@ impl MiqLineMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ImportError") {
-                            let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                                self._miq_pillow_missing();
-                                None
-                            }));
+                            let __h_res_12 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        self._miq_pillow_missing();
+                                        None
+                                    },
+                                ));
                             match __h_res_12 {
-                                Ok(__hr) => { __try_ret_10 = __hr; }
-                                Err(__hp) => { __try_pend_11 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_10 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_11 = Some(__hp);
+                                }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                                crate::core::general::common::__data_logger().exception(&format!("{}", "MIQ: ペアハート風引用画像の生成に失敗しました"));
-                                None
-                            }));
+                            let __h_res_13 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        crate::core::general::common::__data_logger().exception(
+                                            &format!(
+                                                "{}",
+                                                "MIQ: ペアハート風引用画像の生成に失敗しました"
+                                            ),
+                                        );
+                                        None
+                                    },
+                                ));
                             match __h_res_13 {
-                                Ok(__hr) => { __try_ret_10 = __hr; }
-                                Err(__hp) => { __try_pend_11 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_10 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_11 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_11 = Some(__payload);
@@ -3606,19 +4575,32 @@ impl MiqLineMixin {
                 return __v;
             }
         }
-        { None }
+        {
+            None
+        }
     }
-    pub async fn _miq_render_versus_file(&self, entries: Vec<Value>, prefs: &Value) -> Option<__XlateDiscordFile> {
+    pub async fn _miq_render_versus_file(
+        &self,
+        entries: Vec<Value>,
+        prefs: &Value,
+    ) -> Option<__XlateDiscordFile> {
         let mut opts = miq_render_options(prefs, self.bot.user);
         {
             __xlate_install_exc_hook();
             let mut __try_ret_15: Option<Option<__XlateDiscordFile>> = None;
             let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:908:12)
-                return Some(Some(__XlateDiscordFile::from_bytesio(io.BytesIO(data), Some("quote-versus.png".to_string()), None, None)));
-                None
-            }));
+            let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<__XlateDiscordFile>> {
+                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:908:12)
+                    return Some(Some(__XlateDiscordFile::from_bytesio(
+                        io.BytesIO(data),
+                        Some("quote-versus.png".to_string()),
+                        None,
+                        None,
+                    )));
+                    None
+                },
+            ));
             match __try_res_14 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3630,22 +4612,41 @@ impl MiqLineMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ImportError") {
-                            let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                                self._miq_pillow_missing();
-                                None
-                            }));
+                            let __h_res_17 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        self._miq_pillow_missing();
+                                        None
+                                    },
+                                ));
                             match __h_res_17 {
-                                Ok(__hr) => { __try_ret_15 = __hr; }
-                                Err(__hp) => { __try_pend_16 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_15 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_16 = Some(__hp);
+                                }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<__XlateDiscordFile>> {
-                                crate::core::general::common::__data_logger().exception(&format!("{}", "MIQ: VS対決風引用画像の生成に失敗しました"));
-                                None
-                            }));
+                            let __h_res_18 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        crate::core::general::common::__data_logger().exception(
+                                            &format!(
+                                                "{}",
+                                                "MIQ: VS対決風引用画像の生成に失敗しました"
+                                            ),
+                                        );
+                                        None
+                                    },
+                                ));
                             match __h_res_18 {
-                                Ok(__hr) => { __try_ret_15 = __hr; }
-                                Err(__hp) => { __try_pend_16 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_15 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_16 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_16 = Some(__payload);
@@ -3662,35 +4663,170 @@ impl MiqLineMixin {
                 return __v;
             }
         }
-        { None }
-    }
-    pub async fn _miq_line_segments_for(&self, msg: &Value, mut emoji_cache: &Value, limit: i64) -> Vec<Value> {
-        let mut raw = { let __v = (msg.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if !(__v).is_empty() { __v } else { "" } };
-        for user in { let __v = (msg.get("mentions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if { let _ = (__v); false } { __v } else { vec![] } } {
-            let mut uname = { let __v = ({ let _ = &user; () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &user; "" }).clone(); if !(__v).is_empty() { __v } else { "" } } } };
-            raw = raw.replace(&format!("<@{}>", user.id), &format!("@{}", uname)).replace(&format!("<@!{}>", user.id), &format!("@{}", uname));
+        {
+            None
         }
-        raw = __XlatePattern::new(&"<@&?\\d+>").sub(&"", &raw);
-        raw = __XlatePattern::new(&"<#\\d+>").sub(&"", &raw);
+    }
+    pub async fn _miq_line_segments_for(
+        &self,
+        msg: &Value,
+        mut emoji_cache: &Value,
+        limit: i64,
+    ) -> Vec<Value> {
+        let mut raw = {
+            let __v = (msg
+                .get("content")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("")).unwrap()))
+            .clone();
+            if __truthy(&(__v)) {
+                __v
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        };
+        for user in {
+            let __v = ({
+                let __v = (msg
+                    .get("mentions")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                .clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    serde_json::Value::Array(vec![])
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            let mut uname = {
+                let __v = (user
+                    .get("display_name")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                .clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    {
+                        let __v = (user
+                            .get("name")
+                            .cloned()
+                            .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                        .clone();
+                        if __truthy(&(__v)) {
+                            __v
+                        } else {
+                            serde_json::Value::String(("").to_string())
+                        }
+                    }
+                }
+            };
+            raw = raw
+                .replace(
+                    format!(
+                        "<@{}>",
+                        __str_of(&user.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                    ),
+                    format!("@{}", __str_of(&uname)),
+                )
+                .replace(
+                    format!(
+                        "<@!{}>",
+                        __str_of(&user.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                    ),
+                    format!("@{}", __str_of(&uname)),
+                );
+        }
+        raw = serde_json::to_value(&(__XlatePattern::new(&"<@&?\\d+>").sub(&"", &raw))).unwrap();
+        raw = serde_json::to_value(&(__XlatePattern::new(&"<#\\d+>").sub(&"", &raw))).unwrap();
         for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(raw) {
             let mut eid = ((m.group(3)) as i64);
-            if __xlate_value_compare("not-in", &serde_json::to_value(&(eid)).unwrap(), &(emoji_cache).clone()) {
+            if __xlate_value_compare(
+                "not-in",
+                &serde_json::to_value(&(eid)).unwrap(),
+                &(emoji_cache).clone(),
+            ) {
                 let mut ext = if m.group(1) { "gif" } else { "png" };
-                emoji_cache[eid] = serde_json::to_value(&((self._meme_fetch_url_image(format!("https://cdn.discordapp.com/emojis/{}.{}?size=64", eid, ext), limit)).await)).unwrap();
+                emoji_cache[eid] = serde_json::to_value(
+                    &((self._meme_fetch_url_image(
+                        format!("https://cdn.discordapp.com/emojis/{}.{}?size=64", eid, ext),
+                        limit,
+                    ))
+                    .await),
+                )
+                .unwrap();
             }
         }
-        _miq_line_split_segments(raw.to_string(), emoji_cache)
+        _miq_line_split_segments(__str_of(&(raw)), emoji_cache)
     }
     pub async fn _miq_line_image_bytes_for(&self, msg: &Value, limit: i64) -> Vec<Value> {
         let mut out: Vec<Value> = Vec::<serde_json::Value>::new();
-        for att in { let __v = (msg.get("attachments").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if { let _ = (__v); false } { __v } else { vec![] } } {
+        for att in {
+            let __v = ({
+                let __v = (msg
+                    .get("attachments")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                .clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    serde_json::Value::Array(vec![])
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
             if ((out).len() as i64) >= MIQ_LINE_MAX_IMAGES {
                 break;
             }
-            if !(_miq_is_image_attachment(att)) {
+            if !(_miq_is_image_attachment(__str_of(&(att)))) {
                 continue;
             }
-            if ({ let __v = ({ let _ = &att; 0 }).clone(); if (__v != 0) { ((att.size > limit) as i64) } else { __v } } != 0) {
+            if __truthy(
+                &({
+                    let __v = (att
+                        .get("size")
+                        .cloned()
+                        .unwrap_or(serde_json::to_value(&(0)).unwrap()))
+                    .clone();
+                    if __truthy(&(__v)) {
+                        serde_json::to_value(
+                            &(__xlate_value_compare(
+                                ">",
+                                &att.get("size").cloned().unwrap_or(serde_json::Value::Null),
+                                &serde_json::to_value(&(limit)).unwrap(),
+                            )),
+                        )
+                        .unwrap()
+                    } else {
+                        __v
+                    }
+                }),
+            ) {
                 continue;
             }
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/general/miq/miq_line.py:952:12)
@@ -3702,12 +4838,40 @@ impl MiqLineMixin {
     }
     pub async fn _miq_line_sticker_bytes_for(&self, msg: &Value, limit: i64) -> Vec<Value> {
         let mut out: Vec<Value> = Vec::<serde_json::Value>::new();
-        for sticker in { let __v = (msg.get("stickers").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if { let _ = (__v); false } { __v } else { vec![] } } {
-            if !(_miq_sticker_renderable(sticker)) {
+        for sticker in {
+            let __v = ({
+                let __v = (msg
+                    .get("stickers")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                .clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    serde_json::Value::Array(vec![])
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if !(_miq_sticker_renderable(__str_of(&(sticker)))) {
                 continue;
             }
-            let mut url = { let _ = &sticker; () };
-            if !({ let _ = (url); false }) {
+            let mut url = sticker
+                .get("url")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            if !(__truthy(&(url))) {
                 continue;
             }
             let mut data = (self._meme_fetch_url_image(url, limit)).await;
@@ -3717,8 +4881,23 @@ impl MiqLineMixin {
         }
         out
     }
-    pub async fn _miq_build_line_file(&self, chain_messages: Vec<Value>, prefs: &Value, size_limit: Option<i64>) -> Option<__XlateDiscordFile> {
-        let mut limit = std::cmp::min((({ let __v = (size_limit).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES() } }) as i64), crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES());
+    pub async fn _miq_build_line_file(
+        &self,
+        chain_messages: Vec<Value>,
+        prefs: &Value,
+        size_limit: Option<i64>,
+    ) -> Option<__XlateDiscordFile> {
+        let mut limit = std::cmp::min(
+            (({
+                let __v = (size_limit).clone();
+                if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
+                    __v.unwrap()
+                } else {
+                    crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
+                }
+            }) as i64),
+            crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
+        );
         let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
@@ -3726,37 +4905,282 @@ impl MiqLineMixin {
             let mut segments = (self._miq_line_segments_for(&(msg), &(emoji_cache), limit)).await;
             let mut images = (self._miq_line_image_bytes_for(&(msg), limit)).await;
             let mut stickers = (self._miq_line_sticker_bytes_for(&(msg), limit)).await;
-            let mut text = _miq_clean_text(Some((segments.iter().cloned().map(|seg| if __xlate_value_compare("==", &(__get(&seg, "type")).clone(), &serde_json::to_value(&("text")).unwrap()) { __get_str(&seg, "text", "") } else { format!(":{}:", __str_of(&{ let __v = (__get(&seg, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("emoji").to_string()) } })) })).collect::<Vec<_>>().join("")));
-            let mut has_emoji_image = segments.iter().any(|seg| __truthy(&({ let __v = (__xlate_value_compare("==", &(__get(&(*seg), "type")).clone(), &serde_json::to_value(&("emoji")).unwrap())).clone(); if __v { (__get(&(*seg), "image")).clone() } else { serde_json::to_value(&(__v)).unwrap() } })));
-            if !(!(text).is_empty()) && !(has_emoji_image) && !(!(images).is_empty()) && !(!(stickers).is_empty()) {
+            let mut text = _miq_clean_text(Some(
+                (segments.iter().cloned().map(|seg| {
+                    if __xlate_value_compare(
+                        "==",
+                        &(__get(&seg, "type")).clone(),
+                        &serde_json::to_value(&("text")).unwrap(),
+                    ) {
+                        __get_str(&seg, "text", "")
+                    } else {
+                        format!(
+                            ":{}:",
+                            __str_of(&{
+                                let __v = (__get(&seg, "name")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("emoji").to_string())
+                                }
+                            })
+                        )
+                    }
+                }))
+                .collect::<Vec<_>>()
+                .join(""),
+            ));
+            let mut has_emoji_image = segments.iter().any(|seg| {
+                __truthy(
+                    &({
+                        let __v = (__xlate_value_compare(
+                            "==",
+                            &(__get(&(*seg), "type")).clone(),
+                            &serde_json::to_value(&("emoji")).unwrap(),
+                        ))
+                        .clone();
+                        if __v {
+                            (__get(&(*seg), "image")).clone()
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
+                    }),
+                )
+            });
+            if !(!(text).is_empty())
+                && !(has_emoji_image)
+                && !(!(images).is_empty())
+                && !(!(stickers).is_empty())
+            {
                 continue;
             }
-            let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-            let mut author_key = { let _ = &author; () };
-            if __xlate_value_compare("not-in", &{ let _ = (author_key); serde_json::Value::Null }, &avatar_cache) {
-                avatar_cache[author_key] = serde_json::to_value(&(if author.is_some() { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap();
+            let mut author = msg
+                .get("author")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut author_key = author
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            if __xlate_value_compare("not-in", &author_key, &avatar_cache) {
+                avatar_cache[author_key] = serde_json::to_value(
+                    &(if __xlate_value_compare("is-not", &author, &{
+                        let _ = (());
+                        serde_json::Value::Null
+                    }) {
+                        (self._miq_fetch_avatar_bytes(author)).await
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap();
             }
-            entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&({ let __v = ({ let _ = &author; () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &author; "" }).clone(); if !(__v).is_empty() { __v } else { "" } } } })).unwrap()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("created_at").to_string(), serde_json::to_value(&(msg.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))).unwrap()), (("avatar_bytes").to_string(), ((avatar_cache).get(((author_key)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone()), (("author_key").to_string(), serde_json::to_value(&(author_key)).unwrap()), (("segments").to_string(), serde_json::to_value(&(segments)).unwrap()), (("images").to_string(), serde_json::to_value(&(images)).unwrap()), (("stickers").to_string(), serde_json::to_value(&(stickers)).unwrap())].into_iter().collect()));
+            entries.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        ({
+                            let __v = (author
+                                .get("display_name")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                            .clone();
+                            if __truthy(&(__v)) {
+                                __v
+                            } else {
+                                {
+                                    let __v = (author
+                                        .get("name")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                                    .clone();
+                                    if __truthy(&(__v)) {
+                                        __v
+                                    } else {
+                                        serde_json::Value::String(("").to_string())
+                                    }
+                                }
+                            }
+                        })
+                        .clone(),
+                    ),
+                    (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+                    (
+                        ("created_at").to_string(),
+                        (msg.get("created_at")
+                            .cloned()
+                            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                        .clone(),
+                    ),
+                    (
+                        ("avatar_bytes").to_string(),
+                        ((avatar_cache)
+                            .get((author_key).as_str().unwrap_or(""))
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", author_key))
+                            })
+                            .clone())
+                        .clone(),
+                    ),
+                    (("author_key").to_string(), (author_key).clone()),
+                    (
+                        ("segments").to_string(),
+                        serde_json::to_value(&(segments)).unwrap(),
+                    ),
+                    (
+                        ("images").to_string(),
+                        serde_json::to_value(&(images)).unwrap(),
+                    ),
+                    (
+                        ("stickers").to_string(),
+                        serde_json::to_value(&(stickers)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         }
         if !(!(entries).is_empty()) {
             return { None };
         }
         (self._miq_render_line_file(entries, prefs)).await
     }
-    pub async fn _miq_build_pair_file(&self, chain_messages: Vec<Value>, prefs: &Value, size_limit: Option<i64>) -> Option<__XlateDiscordFile> {
+    pub async fn _miq_build_pair_file(
+        &self,
+        chain_messages: Vec<Value>,
+        prefs: &Value,
+        size_limit: Option<i64>,
+    ) -> Option<__XlateDiscordFile> {
         let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
-        let mut limit = std::cmp::min((({ let __v = (size_limit).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES() } }) as i64), crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES());
+        let mut limit = std::cmp::min(
+            (({
+                let __v = (size_limit).clone();
+                if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
+                    __v.unwrap()
+                } else {
+                    crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
+                }
+            }) as i64),
+            crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
+        );
         for msg in chain_messages {
             let mut segments = (self._miq_line_segments_for(&(msg), &(emoji_cache), limit)).await;
-            let mut text = _miq_clean_text(Some((segments.iter().cloned().map(|seg| if __xlate_value_compare("==", &(__get(&seg, "type")).clone(), &serde_json::to_value(&("text")).unwrap()) { __get_str(&seg, "text", "") } else { format!(":{}:", __str_of(&{ let __v = (__get(&seg, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("emoji").to_string()) } })) })).collect::<Vec<_>>().join("")));
-            let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-            let mut author_key = { let _ = &author; () };
-            if __xlate_value_compare("not-in", &{ let _ = (author_key); serde_json::Value::Null }, &avatar_cache) {
-                avatar_cache[author_key] = serde_json::to_value(&(if author.is_some() { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap();
+            let mut text = _miq_clean_text(Some(
+                (segments.iter().cloned().map(|seg| {
+                    if __xlate_value_compare(
+                        "==",
+                        &(__get(&seg, "type")).clone(),
+                        &serde_json::to_value(&("text")).unwrap(),
+                    ) {
+                        __get_str(&seg, "text", "")
+                    } else {
+                        format!(
+                            ":{}:",
+                            __str_of(&{
+                                let __v = (__get(&seg, "name")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("emoji").to_string())
+                                }
+                            })
+                        )
+                    }
+                }))
+                .collect::<Vec<_>>()
+                .join(""),
+            ));
+            let mut author = msg
+                .get("author")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut author_key = author
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            if __xlate_value_compare("not-in", &author_key, &avatar_cache) {
+                avatar_cache[author_key] = serde_json::to_value(
+                    &(if __xlate_value_compare("is-not", &author, &{
+                        let _ = (());
+                        serde_json::Value::Null
+                    }) {
+                        (self._miq_fetch_avatar_bytes(author)).await
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap();
             }
-            entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&({ let __v = ({ let _ = &author; () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &author; "" }).clone(); if !(__v).is_empty() { __v } else { "" } } } })).unwrap()), (("username").to_string(), serde_json::to_value(&({ let __v = ({ let _ = &author; "" }).clone(); if !(__v).is_empty() { __v } else { "" } })).unwrap()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("created_at").to_string(), serde_json::to_value(&(msg.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))).unwrap()), (("avatar_bytes").to_string(), ((avatar_cache).get(((author_key)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone()), (("author_key").to_string(), serde_json::to_value(&(author_key)).unwrap())].into_iter().collect()));
+            entries.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        ({
+                            let __v = (author
+                                .get("display_name")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                            .clone();
+                            if __truthy(&(__v)) {
+                                __v
+                            } else {
+                                {
+                                    let __v = (author
+                                        .get("name")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                                    .clone();
+                                    if __truthy(&(__v)) {
+                                        __v
+                                    } else {
+                                        serde_json::Value::String(("").to_string())
+                                    }
+                                }
+                            }
+                        })
+                        .clone(),
+                    ),
+                    (
+                        ("username").to_string(),
+                        ({
+                            let __v = (author
+                                .get("name")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                            .clone();
+                            if __truthy(&(__v)) {
+                                __v
+                            } else {
+                                serde_json::Value::String(("").to_string())
+                            }
+                        })
+                        .clone(),
+                    ),
+                    (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+                    (
+                        ("created_at").to_string(),
+                        (msg.get("created_at")
+                            .cloned()
+                            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                        .clone(),
+                    ),
+                    (
+                        ("avatar_bytes").to_string(),
+                        ((avatar_cache)
+                            .get((author_key).as_str().unwrap_or(""))
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", author_key))
+                            })
+                            .clone())
+                        .clone(),
+                    ),
+                    (("author_key").to_string(), (author_key).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         }
         entries = __xlate_slice_vec(&entries, Some(-2 as i64), None, None);
         if !(!(entries).is_empty()) {
@@ -3764,20 +5188,142 @@ impl MiqLineMixin {
         }
         (self._miq_render_pair_file(entries, prefs)).await
     }
-    pub async fn _miq_build_versus_file(&self, chain_messages: Vec<Value>, prefs: &Value, size_limit: Option<i64>) -> Option<__XlateDiscordFile> {
+    pub async fn _miq_build_versus_file(
+        &self,
+        chain_messages: Vec<Value>,
+        prefs: &Value,
+        size_limit: Option<i64>,
+    ) -> Option<__XlateDiscordFile> {
         let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
-        let mut limit = std::cmp::min((({ let __v = (size_limit).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES() } }) as i64), crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES());
+        let mut limit = std::cmp::min(
+            (({
+                let __v = (size_limit).clone();
+                if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
+                    __v.unwrap()
+                } else {
+                    crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
+                }
+            }) as i64),
+            crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
+        );
         for msg in chain_messages {
             let mut segments = (self._miq_line_segments_for(&(msg), &(emoji_cache), limit)).await;
-            let mut text = _miq_clean_text(Some((segments.iter().cloned().map(|seg| if __xlate_value_compare("==", &(__get(&seg, "type")).clone(), &serde_json::to_value(&("text")).unwrap()) { __get_str(&seg, "text", "") } else { format!(":{}:", __str_of(&{ let __v = (__get(&seg, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("emoji").to_string()) } })) })).collect::<Vec<_>>().join("")));
-            let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-            let mut author_key = { let _ = &author; () };
-            if __xlate_value_compare("not-in", &{ let _ = (author_key); serde_json::Value::Null }, &avatar_cache) {
-                avatar_cache[author_key] = serde_json::to_value(&(if author.is_some() { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap();
+            let mut text = _miq_clean_text(Some(
+                (segments.iter().cloned().map(|seg| {
+                    if __xlate_value_compare(
+                        "==",
+                        &(__get(&seg, "type")).clone(),
+                        &serde_json::to_value(&("text")).unwrap(),
+                    ) {
+                        __get_str(&seg, "text", "")
+                    } else {
+                        format!(
+                            ":{}:",
+                            __str_of(&{
+                                let __v = (__get(&seg, "name")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("emoji").to_string())
+                                }
+                            })
+                        )
+                    }
+                }))
+                .collect::<Vec<_>>()
+                .join(""),
+            ));
+            let mut author = msg
+                .get("author")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut author_key = author
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            if __xlate_value_compare("not-in", &author_key, &avatar_cache) {
+                avatar_cache[author_key] = serde_json::to_value(
+                    &(if __xlate_value_compare("is-not", &author, &{
+                        let _ = (());
+                        serde_json::Value::Null
+                    }) {
+                        (self._miq_fetch_avatar_bytes(author)).await
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap();
             }
-            entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&({ let __v = ({ let _ = &author; () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &author; "" }).clone(); if !(__v).is_empty() { __v } else { "" } } } })).unwrap()), (("username").to_string(), serde_json::to_value(&({ let __v = ({ let _ = &author; "" }).clone(); if !(__v).is_empty() { __v } else { "" } })).unwrap()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("created_at").to_string(), serde_json::to_value(&(msg.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))).unwrap()), (("avatar_bytes").to_string(), ((avatar_cache).get(((author_key)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone()), (("author_key").to_string(), serde_json::to_value(&(author_key)).unwrap())].into_iter().collect()));
+            entries.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        ({
+                            let __v = (author
+                                .get("display_name")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                            .clone();
+                            if __truthy(&(__v)) {
+                                __v
+                            } else {
+                                {
+                                    let __v = (author
+                                        .get("name")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                                    .clone();
+                                    if __truthy(&(__v)) {
+                                        __v
+                                    } else {
+                                        serde_json::Value::String(("").to_string())
+                                    }
+                                }
+                            }
+                        })
+                        .clone(),
+                    ),
+                    (
+                        ("username").to_string(),
+                        ({
+                            let __v = (author
+                                .get("name")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&("")).unwrap()))
+                            .clone();
+                            if __truthy(&(__v)) {
+                                __v
+                            } else {
+                                serde_json::Value::String(("").to_string())
+                            }
+                        })
+                        .clone(),
+                    ),
+                    (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+                    (
+                        ("created_at").to_string(),
+                        (msg.get("created_at")
+                            .cloned()
+                            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+                        .clone(),
+                    ),
+                    (
+                        ("avatar_bytes").to_string(),
+                        ((avatar_cache)
+                            .get((author_key).as_str().unwrap_or(""))
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", author_key))
+                            })
+                            .clone())
+                        .clone(),
+                    ),
+                    (("author_key").to_string(), (author_key).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         }
         entries = __xlate_slice_vec(&entries, Some(-2 as i64), None, None);
         if !(!(entries).is_empty()) {

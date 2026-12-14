@@ -79,7 +79,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -88,17 +91,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -108,7 +123,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -118,8 +136,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -134,10 +153,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -148,7 +175,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -161,9 +190,12 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> 
     .await
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -173,14 +205,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -193,9 +238,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -211,22 +271,42 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_repr_str(__s: &str) -> String {
-    let __quote = if __s.contains('\'') && !__s.contains('"') { '"' } else { '\'' };
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
     let mut __out = String::new();
     __out.push(__quote);
     for __c in __s.chars() {
@@ -320,17 +400,33 @@ struct __XlateCog {
 }
 #[allow(dead_code)]
 impl __XlateCog {
-    fn new(meta: serde_json::Value) -> Self { Self { meta } }
-    fn placeholder() -> Self { Self { meta: serde_json::Value::Null } }
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
     fn get_qualified_name(&self) -> String {
-        self.meta.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
     fn get_description(&self) -> String {
-        self.meta.get("description").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
 }
 impl PartialEq for __XlateCog {
-    fn eq(&self, __other: &Self) -> bool { self.meta == __other.meta }
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
 }
 impl std::fmt::Display for __XlateCog {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -357,9 +453,15 @@ fn __xlate_cog_meta_merge(
         }
         if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
             for __item in __arr {
-                let __name = __item.get("name").and_then(|__v| __v.as_str()).unwrap_or_default();
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
                 if let Some(__pos) = __out.iter().position(|__e| {
-                    __e.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
                 }) {
                     __out[__pos] = __item.clone();
                 } else {
@@ -379,29 +481,43 @@ fn __xlate_cog_meta_merge(
     let mut __m = serde_json::Map::new();
     __m.insert(
         "qualified_name".to_string(),
-        __own.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert(
         "description".to_string(),
-        __own.get("description").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert("commands".to_string(), __merge_named("commands"));
     __m.insert("app_commands".to_string(), __merge_named("app_commands"));
-    __m.insert("listeners".to_string(), serde_json::Value::Array(__listeners));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
     serde_json::Value::Object(__m)
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-struct __XlateCommandTree(
-    std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
-);
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
 #[allow(dead_code)]
 impl __XlateCommandTree {
     fn add_command(&self, __meta: serde_json::Value) {
-        let __name = __meta.get("name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string();
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
         let mut __cmds = self.0.borrow_mut();
         if __cmds.iter().any(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             drop(__cmds);
             __xlate_raise(
@@ -414,20 +530,29 @@ impl __XlateCommandTree {
     fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __cmds = self.0.borrow_mut();
         if let Some(__pos) = __cmds.iter().position(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             Some(__cmds.remove(__pos))
         } else {
             None
         }
     }
-    fn get_commands(&self) -> Vec<serde_json::Value> { self.0.borrow().clone() }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
 }
 impl PartialEq for __XlateCommandTree {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateCommandTree {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateCommandTree {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -455,22 +580,22 @@ impl __XlateBot {
             let mut __m = serde_json::Map::new();
             __m.insert("name".to_string(), serde_json::json!("help"));
             __m.insert("aliases".to_string(), serde_json::json!([]));
-            __m.insert(
-                "help".to_string(),
-                serde_json::json!("Shows this message"),
-            );
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
             __m.insert("brief".to_string(), serde_json::Value::Null);
             __m.insert("description".to_string(), serde_json::json!(""));
             __m.insert("usage".to_string(), serde_json::Value::Null);
             __m.insert("hidden".to_string(), serde_json::json!(false));
             __m.insert("enabled".to_string(), serde_json::json!(true));
-            __m.insert("params".to_string(), serde_json::json!([{
-                "name": "command",
-                "annotation": "Optional[str]",
-                "required": false,
-                "has_default": true,
-                "default": null,
-            }]));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
             __commands.push(serde_json::Value::Object(__m));
         }
         Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
@@ -481,7 +606,9 @@ impl __XlateBot {
             listeners: Vec::new(),
         })))
     }
-    fn placeholder() -> Self { Self::new(serde_json::Value::Null, false) }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
     fn add_cog(&self, __meta: serde_json::Value) {
         let __name = __meta
             .get("qualified_name")
@@ -490,7 +617,9 @@ impl __XlateBot {
             .to_string();
         let mut __b = self.0.borrow_mut();
         if __b.cogs.iter().any(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         }) {
             drop(__b);
@@ -518,7 +647,9 @@ impl __XlateBot {
     fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __b = self.0.borrow_mut();
         let __pos = __b.cogs.iter().position(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         })?;
         let __meta = __b.cogs.remove(__pos);
@@ -526,7 +657,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.commands.retain(|__c| {
@@ -542,7 +675,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.app_commands.borrow_mut().retain(|__c| {
@@ -555,7 +690,10 @@ impl __XlateBot {
             });
         }
         __b.listeners.retain(|__l| {
-            __l.get("cog").and_then(|__v| __v.as_str()).unwrap_or_default() != __name
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
         });
         Some(__meta)
     }
@@ -565,7 +703,9 @@ impl __XlateBot {
             .cogs
             .iter()
             .find(|__c| {
-                __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
                     == __name
             })
             .cloned()
@@ -599,7 +739,9 @@ impl __XlateBot {
                 __b.cogs
                     .iter()
                     .map(|__c| {
-                        __c.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null)
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
                     })
                     .collect(),
             ),
@@ -620,10 +762,14 @@ impl __XlateBot {
     }
 }
 impl PartialEq for __XlateBot {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateBot {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateBot {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -649,7 +795,6 @@ impl std::fmt::Display for __XlateInteraction {
     }
 }
 
-
 // from __future__ import annotations (compile-time only)
 
 // UNIMPLEMENTED: import `importlib` has no Rust mapping (cogs/general.py:57:0)
@@ -664,25 +809,99 @@ pub fn __data_logger() -> &'static __XlateLogger {
 }
 
 pub fn __global_FAILED_FEATURES() -> &'static std::sync::Mutex<HashMap<String, String>> {
-    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> = std::sync::OnceLock::new();
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<String, String>>> =
+        std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub use crate::core::general::wallet::cog::COIN_SETTER_USER_ID;
-pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
-pub use crate::core::general::wallet::cog::BALANCE_UPDATE_ATTEMPTS;
-pub use crate::core::general::wallet::cog::COIN_FILENAME;
-pub use crate::core::general::wallet::cog::COIN_COLOR;
 pub use crate::core::general::wallet::cog::coin_embed;
 pub use crate::core::general::wallet::cog::WalletCog;
+pub use crate::core::general::wallet::cog::BALANCE_UPDATE_ATTEMPTS;
+pub use crate::core::general::wallet::cog::COIN_COLOR;
+pub use crate::core::general::wallet::cog::COIN_FILENAME;
+pub use crate::core::general::wallet::cog::COIN_SETTER_USER_ID;
+pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
 // UNIMPLEMENTED: project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, COIN_PATH (cogs/general.py:72:0)
 
 pub use crate::core::general::entry::*;
 
-pub const _FEATURE_MODULES: ((&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str), (&str, &str)) = (("ai", "core.general.ai.cog"), ("circulation", "core.general.circulation.cog"), ("commentgacha", "core.general.commentgacha.cog"), ("d1_test", "core.general.d1_test.cog"), ("gauge", "core.general.gauge.cog"), ("garden", "core.general.garden.cog"), ("general", "core.general.entry"), ("ggrks", "core.general.ggrks.cog"), ("imakita", "core.general.imakita.cog"), ("items", "core.general.items.cog"), ("judge_comment", "core.general.judge_comment.cog"), ("judgement", "core.general.judgement.cog"), ("market", "core.general.market.cog"), ("money_panel", "core.general.money_panel.cog"), ("mood", "core.general.mood.cog"), ("news", "core.general.news.cog"), ("omikuji", "core.general.omikuji.cog"), ("role_shop", "core.general.role_shop.cog"), ("wallet", "core.general.wallet.cog"), ("weather", "core.general.weather.cog"), ("whisper", "core.general.whisper.cog"), ("workshop", "core.general.workshop.cog"));
+pub const _FEATURE_MODULES: (
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+    (&str, &str),
+) = (
+    ("ai", "core.general.ai.cog"),
+    ("circulation", "core.general.circulation.cog"),
+    ("commentgacha", "core.general.commentgacha.cog"),
+    ("d1_test", "core.general.d1_test.cog"),
+    ("gauge", "core.general.gauge.cog"),
+    ("garden", "core.general.garden.cog"),
+    ("general", "core.general.entry"),
+    ("ggrks", "core.general.ggrks.cog"),
+    ("imakita", "core.general.imakita.cog"),
+    ("items", "core.general.items.cog"),
+    ("judge_comment", "core.general.judge_comment.cog"),
+    ("judgement", "core.general.judgement.cog"),
+    ("market", "core.general.market.cog"),
+    ("money_panel", "core.general.money_panel.cog"),
+    ("mood", "core.general.mood.cog"),
+    ("news", "core.general.news.cog"),
+    ("omikuji", "core.general.omikuji.cog"),
+    ("role_shop", "core.general.role_shop.cog"),
+    ("wallet", "core.general.wallet.cog"),
+    ("weather", "core.general.weather.cog"),
+    ("whisper", "core.general.whisper.cog"),
+    ("workshop", "core.general.workshop.cog"),
+);
 
 pub async fn setup(bot: __XlateBot) {
-    for (_label, _module_path) in { let __t = (_FEATURE_MODULES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone(), __t.11.clone(), __t.12.clone(), __t.13.clone(), __t.14.clone(), __t.15.clone(), __t.16.clone(), __t.17.clone(), __t.18.clone(), __t.19.clone(), __t.20.clone(), __t.21.clone()].into_iter() } {
+    for (_label, _module_path) in {
+        let __t = (_FEATURE_MODULES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+            __t.7.clone(),
+            __t.8.clone(),
+            __t.9.clone(),
+            __t.10.clone(),
+            __t.11.clone(),
+            __t.12.clone(),
+            __t.13.clone(),
+            __t.14.clone(),
+            __t.15.clone(),
+            __t.16.clone(),
+            __t.17.clone(),
+            __t.18.clone(),
+            __t.19.clone(),
+            __t.20.clone(),
+            __t.21.clone(),
+        ]
+        .into_iter()
+    } {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -691,7 +910,8 @@ pub async fn setup(bot: __XlateBot) {
                 let mut _module = importlib.import_module(_module_path);
                 (_module.setup(bot)).await;
                 None
-            })()).await;
+            })())
+            .await;
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -703,15 +923,28 @@ pub async fn setup(bot: __XlateBot) {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                let _exc: String = __exc.msg.clone();
-                                { let __k = _label.to_string(); let __v = format!("{}: {}", "str".to_string(), _exc); __global_FAILED_FEATURES().lock().unwrap().insert(__k, __v); }
-                                __data_logger().exception(&format!("general 機能の読み込みに失敗しました: {}", _label));
-                                None
-                            }));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let _exc: String = __exc.msg.clone();
+                                    {
+                                        let __k = _label.to_string();
+                                        let __v = format!("{}: {}", "str".to_string(), _exc);
+                                        __global_FAILED_FEATURES().lock().unwrap().insert(__k, __v);
+                                    }
+                                    __data_logger().exception(&format!(
+                                        "general 機能の読み込みに失敗しました: {}",
+                                        _label
+                                    ));
+                                    None
+                                },
+                            ));
                             match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -731,15 +964,166 @@ pub async fn setup(bot: __XlateBot) {
     }
 }
 
-pub const _LAZY_FEATURE_MODULES: &[(&str, &str)] = &[("AICog", "core.general.ai.cog"), ("BALANCE_UPDATE_ATTEMPTS", "core.general.wallet.cog"), ("BOX_ID", "core.general.items.cog"), ("BuyLotteryView", "core.general.circulation.cog"), ("BuyMachineView", "core.general.workshop.cog"), ("CATEGORIES", "core.general.money_panel.cog"), ("CHART_FONT_PATH", "core.general.market.cog"), ("CHART_PATH", "core.general.market.cog"), ("CATEGORY_LABELS", "core.general.money_panel.cog"), ("CHART_FILENAME", "core.general.market.cog"), ("CIRCULATION_COLOR", "core.general.circulation.cog"), ("COIN_COLOR", "core.general.wallet.cog"), ("COIN_FILENAME", "core.general.wallet.cog"), ("COIN_PATH", "core.general.wallet.cog"), ("COIN_SETTER_USER_ID", "core.general.wallet.cog"), ("COOLDOWN_SECONDS", "core.general.imakita.cog"), ("COUNTER_SECONDS", "core.general.gauge.cog"), ("CirculationCog", "core.general.circulation.cog"), ("CommentGachaCog", "core.general.commentgacha.cog"), ("CraftView", "core.general.workshop.cog"), ("D1TestCog", "core.general.d1_test.cog"), ("DEFAULT_D1_ENDPOINT", "core.general.d1_test.cog"), ("DeleteProductView", "core.general.role_shop.cog"), ("FAILURE_MESSAGE", "core.general.imakita.cog"), ("GAME_ID", "core.general.gauge.cog"), ("GUESS_SECONDS", "core.general.gauge.cog"), ("GamePanelView", "core.general.gauge.cog"), ("GardenCog", "core.general.garden.cog"), ("GeneralCog", "core.general.entry"), ("GeneralGenreSelect", "core.general.panel"), ("GeneralHistorySelect", "core.general.panel"), ("GeneralPanel", "core.general.panel"), ("Gauge", "core.general.gauge.cog"), ("GaugeGame", "core.general.gauge.cog"), ("GoogleSearch", "core.general.ggrks.cog"), ("HINT_SECONDS", "core.general.gauge.cog"), ("HISTORY_AUTO_DEFAULT", "core.general.ai.cog"), ("HISTORY_AUTO_MAX", "core.general.ai.cog"), ("HISTORY_JUDGE_PROMPT", "core.general.ai.cog"), ("HISTORY_LIMIT", "core.general.imakita.cog"), ("HintModal", "core.general.gauge.cog"), ("INSUFFICIENT", "core.general.wallet.cog"), ("ITEMS_COLOR", "core.general.items.cog"), ("ITEM_INVALID_INPUT", "core.general.items.cog"), ("ITEM_NOT_FOUND", "core.general.items.cog"), ("ImakitaSummaryCog", "core.general.imakita.cog"), ("ItemAmountModal", "core.general.items.cog"), ("ItemPickView", "core.general.items.cog"), ("ItemQuantityModal", "core.general.items.cog"), ("ItemsCog", "core.general.items.cog"), ("ItemsView", "core.general.items.cog"), ("JUDGE_TYPES", "core.general.judgement.cog"), ("JudgeCog", "core.general.judgement.cog"), ("JudgeCommentCog", "core.general.judge_comment.cog"), ("LEVELS", "core.general.judgement.cog"), ("LEVEL_SCORES", "core.general.judgement.cog"), ("LOTTERY_ID", "core.general.circulation.cog"), ("LotteryView", "core.general.circulation.cog"), ("MARKET_COLOR", "core.general.market.cog"), ("MARKET_INVALID_AMOUNT", "core.general.market.cog"), ("MAX_HISTORY_CHARS", "core.general.imakita.cog"), ("MAX_HISTORY_MESSAGES", "core.general.imakita.cog"), ("MAX_PLAYERS", "core.general.gauge.cog"), ("MINING_ID", "core.general.circulation.cog"), ("MIN_PLAYERS", "core.general.gauge.cog"), ("MODEL", "core.general.imakita.cog"), ("MONEY_PANEL_COLOR", "core.general.money_panel.cog"), ("MarketCog", "core.general.market.cog"), ("MarketView", "core.general.market.cog"), ("MiningView", "core.general.circulation.cog"), ("MoneyPanelCog", "core.general.money_panel.cog"), ("MoneyPanelView", "core.general.money_panel.cog"), ("MoodAnalysis", "core.general.mood.cog"), ("OmikujiCog", "core.general.omikuji.cog"), ("NEW_USER_BALANCE", "core.general.wallet.cog"), ("RECRUIT_SECONDS", "core.general.gauge.cog"), ("RankingsView", "core.general.entry"), ("RegisterModal", "core.general.role_shop.cog"), ("RegisterRoleView", "core.general.role_shop.cog"), ("RoleShopCog", "core.general.role_shop.cog"), ("RoleShopView", "core.general.role_shop.cog"), ("SCALE", "core.general.gauge.cog"), ("SHORTCUT_ROOTS", "core.general.entry"), ("SHOP_COLOR", "core.general.role_shop.cog"), ("ShortcutManagerView", "core.general.shortcuts"), ("ShortcutMessageInteraction", "core.general.shortcuts"), ("ShortcutRootPanel", "core.general.shortcuts"), ("SHOP_ID", "core.general.items.cog"), ("StealTargetSelect", "core.general.circulation.cog"), ("StealView", "core.general.circulation.cog"), ("TARGET_SCORE", "core.general.gauge.cog"), ("TRIGGER_PHRASE", "core.general.imakita.cog"), ("TradeModal", "core.general.market.cog"), ("WORKSHOP_COLOR", "core.general.workshop.cog"), ("WORKSHOP_ID", "core.general.workshop.cog"), ("WeatherCog", "core.general.weather.cog"), ("WhisperCog", "core.general.whisper.cog"), ("WhisperModal", "core.general.whisper.cog"), ("WhisperView", "core.general.whisper.cog"), ("WorkshopCog", "core.general.workshop.cog"), ("WorkshopView", "core.general.workshop.cog"), ("_SESSION_LABELS", "core.general.money_panel.cog"), ("_build_rating_model", "core.general.judgement.cog"), ("_craft_embed", "core.general.workshop.cog"), ("_fmt_minutes", "core.general.circulation.cog"), ("_fmt_tokens", "core.general.market.cog"), ("_item_name", "core.general.circulation.cog"), ("_item_pick_options", "core.general.items.cog"), ("_items_embed", "core.general.items.cog"), ("_judge_history", "core.general.ai.cog"), ("_lottery_embed", "core.general.circulation.cog"), ("_market_embed", "core.general.market.cog"), ("_mining_embed", "core.general.circulation.cog"), ("_parse_history_decision", "core.general.ai.cog"), ("_render_chart", "core.general.market.cog"), ("_reply_without_localization", "core.general.ai.cog"), ("_send_item_pick", "core.general.items.cog"), ("_shop_lines", "core.general.items.cog"), ("_steal_embed", "core.general.circulation.cog"), ("_tier_lines", "core.general.workshop.cog"), ("_with_history", "core.general.ai.cog"), ("_workshop_embed", "core.general.workshop.cog"), ("as_panel_v2", "core.general.circulation.cog"), ("circulation_action_failed", "core.general.circulation.cog"), ("coin_embed", "core.general.wallet.cog"), ("craft_action_failed", "core.general.workshop.cog"), ("edit_message_v2", "core.general.money_panel.cog"), ("edit_panel_v2", "core.general.circulation.cog"), ("gauge_panel", "core.general.gauge.cog"), ("guild_locale", "core.general.imakita.cog"), ("item_action_failed", "core.general.items.cog"), ("market_trade_failed", "core.general.market.cog"), ("render_gauge", "core.general.gauge.cog"), ("shop_embed", "core.general.role_shop.cog"), ("status_embed", "core.general.money_panel.cog"), ("text_panel", "core.general.gauge.cog"), ("workshop_action_failed", "core.general.workshop.cog")];
+pub const _LAZY_FEATURE_MODULES: &[(&str, &str)] = &[
+    ("AICog", "core.general.ai.cog"),
+    ("BALANCE_UPDATE_ATTEMPTS", "core.general.wallet.cog"),
+    ("BOX_ID", "core.general.items.cog"),
+    ("BuyLotteryView", "core.general.circulation.cog"),
+    ("BuyMachineView", "core.general.workshop.cog"),
+    ("CATEGORIES", "core.general.money_panel.cog"),
+    ("CHART_FONT_PATH", "core.general.market.cog"),
+    ("CHART_PATH", "core.general.market.cog"),
+    ("CATEGORY_LABELS", "core.general.money_panel.cog"),
+    ("CHART_FILENAME", "core.general.market.cog"),
+    ("CIRCULATION_COLOR", "core.general.circulation.cog"),
+    ("COIN_COLOR", "core.general.wallet.cog"),
+    ("COIN_FILENAME", "core.general.wallet.cog"),
+    ("COIN_PATH", "core.general.wallet.cog"),
+    ("COIN_SETTER_USER_ID", "core.general.wallet.cog"),
+    ("COOLDOWN_SECONDS", "core.general.imakita.cog"),
+    ("COUNTER_SECONDS", "core.general.gauge.cog"),
+    ("CirculationCog", "core.general.circulation.cog"),
+    ("CommentGachaCog", "core.general.commentgacha.cog"),
+    ("CraftView", "core.general.workshop.cog"),
+    ("D1TestCog", "core.general.d1_test.cog"),
+    ("DEFAULT_D1_ENDPOINT", "core.general.d1_test.cog"),
+    ("DeleteProductView", "core.general.role_shop.cog"),
+    ("FAILURE_MESSAGE", "core.general.imakita.cog"),
+    ("GAME_ID", "core.general.gauge.cog"),
+    ("GUESS_SECONDS", "core.general.gauge.cog"),
+    ("GamePanelView", "core.general.gauge.cog"),
+    ("GardenCog", "core.general.garden.cog"),
+    ("GeneralCog", "core.general.entry"),
+    ("GeneralGenreSelect", "core.general.panel"),
+    ("GeneralHistorySelect", "core.general.panel"),
+    ("GeneralPanel", "core.general.panel"),
+    ("Gauge", "core.general.gauge.cog"),
+    ("GaugeGame", "core.general.gauge.cog"),
+    ("GoogleSearch", "core.general.ggrks.cog"),
+    ("HINT_SECONDS", "core.general.gauge.cog"),
+    ("HISTORY_AUTO_DEFAULT", "core.general.ai.cog"),
+    ("HISTORY_AUTO_MAX", "core.general.ai.cog"),
+    ("HISTORY_JUDGE_PROMPT", "core.general.ai.cog"),
+    ("HISTORY_LIMIT", "core.general.imakita.cog"),
+    ("HintModal", "core.general.gauge.cog"),
+    ("INSUFFICIENT", "core.general.wallet.cog"),
+    ("ITEMS_COLOR", "core.general.items.cog"),
+    ("ITEM_INVALID_INPUT", "core.general.items.cog"),
+    ("ITEM_NOT_FOUND", "core.general.items.cog"),
+    ("ImakitaSummaryCog", "core.general.imakita.cog"),
+    ("ItemAmountModal", "core.general.items.cog"),
+    ("ItemPickView", "core.general.items.cog"),
+    ("ItemQuantityModal", "core.general.items.cog"),
+    ("ItemsCog", "core.general.items.cog"),
+    ("ItemsView", "core.general.items.cog"),
+    ("JUDGE_TYPES", "core.general.judgement.cog"),
+    ("JudgeCog", "core.general.judgement.cog"),
+    ("JudgeCommentCog", "core.general.judge_comment.cog"),
+    ("LEVELS", "core.general.judgement.cog"),
+    ("LEVEL_SCORES", "core.general.judgement.cog"),
+    ("LOTTERY_ID", "core.general.circulation.cog"),
+    ("LotteryView", "core.general.circulation.cog"),
+    ("MARKET_COLOR", "core.general.market.cog"),
+    ("MARKET_INVALID_AMOUNT", "core.general.market.cog"),
+    ("MAX_HISTORY_CHARS", "core.general.imakita.cog"),
+    ("MAX_HISTORY_MESSAGES", "core.general.imakita.cog"),
+    ("MAX_PLAYERS", "core.general.gauge.cog"),
+    ("MINING_ID", "core.general.circulation.cog"),
+    ("MIN_PLAYERS", "core.general.gauge.cog"),
+    ("MODEL", "core.general.imakita.cog"),
+    ("MONEY_PANEL_COLOR", "core.general.money_panel.cog"),
+    ("MarketCog", "core.general.market.cog"),
+    ("MarketView", "core.general.market.cog"),
+    ("MiningView", "core.general.circulation.cog"),
+    ("MoneyPanelCog", "core.general.money_panel.cog"),
+    ("MoneyPanelView", "core.general.money_panel.cog"),
+    ("MoodAnalysis", "core.general.mood.cog"),
+    ("OmikujiCog", "core.general.omikuji.cog"),
+    ("NEW_USER_BALANCE", "core.general.wallet.cog"),
+    ("RECRUIT_SECONDS", "core.general.gauge.cog"),
+    ("RankingsView", "core.general.entry"),
+    ("RegisterModal", "core.general.role_shop.cog"),
+    ("RegisterRoleView", "core.general.role_shop.cog"),
+    ("RoleShopCog", "core.general.role_shop.cog"),
+    ("RoleShopView", "core.general.role_shop.cog"),
+    ("SCALE", "core.general.gauge.cog"),
+    ("SHORTCUT_ROOTS", "core.general.entry"),
+    ("SHOP_COLOR", "core.general.role_shop.cog"),
+    ("ShortcutManagerView", "core.general.shortcuts"),
+    ("ShortcutMessageInteraction", "core.general.shortcuts"),
+    ("ShortcutRootPanel", "core.general.shortcuts"),
+    ("SHOP_ID", "core.general.items.cog"),
+    ("StealTargetSelect", "core.general.circulation.cog"),
+    ("StealView", "core.general.circulation.cog"),
+    ("TARGET_SCORE", "core.general.gauge.cog"),
+    ("TRIGGER_PHRASE", "core.general.imakita.cog"),
+    ("TradeModal", "core.general.market.cog"),
+    ("WORKSHOP_COLOR", "core.general.workshop.cog"),
+    ("WORKSHOP_ID", "core.general.workshop.cog"),
+    ("WeatherCog", "core.general.weather.cog"),
+    ("WhisperCog", "core.general.whisper.cog"),
+    ("WhisperModal", "core.general.whisper.cog"),
+    ("WhisperView", "core.general.whisper.cog"),
+    ("WorkshopCog", "core.general.workshop.cog"),
+    ("WorkshopView", "core.general.workshop.cog"),
+    ("_SESSION_LABELS", "core.general.money_panel.cog"),
+    ("_build_rating_model", "core.general.judgement.cog"),
+    ("_craft_embed", "core.general.workshop.cog"),
+    ("_fmt_minutes", "core.general.circulation.cog"),
+    ("_fmt_tokens", "core.general.market.cog"),
+    ("_item_name", "core.general.circulation.cog"),
+    ("_item_pick_options", "core.general.items.cog"),
+    ("_items_embed", "core.general.items.cog"),
+    ("_judge_history", "core.general.ai.cog"),
+    ("_lottery_embed", "core.general.circulation.cog"),
+    ("_market_embed", "core.general.market.cog"),
+    ("_mining_embed", "core.general.circulation.cog"),
+    ("_parse_history_decision", "core.general.ai.cog"),
+    ("_render_chart", "core.general.market.cog"),
+    ("_reply_without_localization", "core.general.ai.cog"),
+    ("_send_item_pick", "core.general.items.cog"),
+    ("_shop_lines", "core.general.items.cog"),
+    ("_steal_embed", "core.general.circulation.cog"),
+    ("_tier_lines", "core.general.workshop.cog"),
+    ("_with_history", "core.general.ai.cog"),
+    ("_workshop_embed", "core.general.workshop.cog"),
+    ("as_panel_v2", "core.general.circulation.cog"),
+    ("circulation_action_failed", "core.general.circulation.cog"),
+    ("coin_embed", "core.general.wallet.cog"),
+    ("craft_action_failed", "core.general.workshop.cog"),
+    ("edit_message_v2", "core.general.money_panel.cog"),
+    ("edit_panel_v2", "core.general.circulation.cog"),
+    ("gauge_panel", "core.general.gauge.cog"),
+    ("guild_locale", "core.general.imakita.cog"),
+    ("item_action_failed", "core.general.items.cog"),
+    ("market_trade_failed", "core.general.market.cog"),
+    ("render_gauge", "core.general.gauge.cog"),
+    ("shop_embed", "core.general.role_shop.cog"),
+    ("status_embed", "core.general.money_panel.cog"),
+    ("text_panel", "core.general.gauge.cog"),
+    ("workshop_action_failed", "core.general.workshop.cog"),
+];
 
 pub fn __getattr__(name: String) -> Value {
-    let mut _module_path = _LAZY_FEATURE_MODULES.iter().find(|(__k, _)| *__k == name).map(|(_, __v)| *__v);
+    let mut _module_path = _LAZY_FEATURE_MODULES
+        .iter()
+        .find(|(__k, _)| *__k == name)
+        .map(|(_, __v)| *__v);
     if _module_path.is_some() {
         let mut _module = importlib.import_module(_module_path);
         return getattr(_module, name);
     }
-    __xlate_raise("AttributeError", format!("{}", format!("module {} has no attribute {}", __xlate_repr_str(&"cogs.general".to_string()), __xlate_repr_str(&name))));
+    __xlate_raise(
+        "AttributeError",
+        format!(
+            "{}",
+            format!(
+                "module {} has no attribute {}",
+                __xlate_repr_str(&"cogs.general".to_string()),
+                __xlate_repr_str(&name)
+            )
+        ),
+    );
 }
 
 fn main() {}

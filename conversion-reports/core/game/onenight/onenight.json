@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/onenight/onenight.py",
- "dotted": "core.game.onenight.onenight",
- "coverage": {
   "source": "core/game/onenight/onenight.py",
   "from": "python",
   "to": "rust",
@@ -9,31 +6,30 @@
   "full": 52,
   "partial": 2,
   "unsupported": [
-   {
-    "src": "core/game/onenight/onenight.py:41:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
-   }
+    {
+      "src": "core/game/onenight/onenight.py:41:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/onenight/onenight.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/onenight/onenight.py:22:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `ROLE_INFO` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   }
+    {
+      "src": "core/game/onenight/onenight.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/onenight/onenight.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROLE_INFO` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

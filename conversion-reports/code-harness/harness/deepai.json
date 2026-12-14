@@ -1,7 +1,4 @@
 {
- "rel_path": "code-harness/harness/deepai.py",
- "dotted": "code-harness.harness.deepai",
- "coverage": {
   "source": "code-harness/harness/deepai.py",
   "from": "python",
   "to": "rust",
@@ -9,254 +6,253 @@
   "full": 767,
   "partial": 26,
   "unsupported": [
-   {
-    "src": "code-harness/harness/deepai.py:27:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `urllib.error` has no Rust mapping"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:28:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `urllib.request` has no Rust mapping"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:46:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from urllib.request.HTTPRedirectHandler is not supported in v1"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:82:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_load_surrogate_helper` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:98:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_header` has no rule"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:101:12",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:101:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_surrogate_to_request` has no rule"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:123:14",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:123:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Request` has no rule"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:127:8",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (body) escape into enclosing scope"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:299:14",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:299:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Request` has no rule"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:306:12",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:309:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `read` has no rule"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:309:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:309:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `decode` has no rule"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:309:18",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:321:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:321:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Request` has no rule"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:324:12",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "`with` context manager is unsupported"
-   }
+    {
+      "src": "code-harness/harness/deepai.py:27:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `urllib.error` has no Rust mapping"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:28:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `urllib.request` has no Rust mapping"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:46:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from urllib.request.HTTPRedirectHandler is not supported in v1"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:82:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_load_surrogate_helper` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:98:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_header` has no rule"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:101:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:101:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_surrogate_to_request` has no rule"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:123:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:123:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Request` has no rule"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:127:8",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (body) escape into enclosing scope"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:299:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:299:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Request` has no rule"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:306:12",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:309:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `read` has no rule"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:309:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:309:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decode` has no rule"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:309:18",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:321:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:321:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Request` has no rule"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:324:12",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "code-harness/harness/deepai.py:21:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:22:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:23:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:24:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:25:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:26:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:29:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:52:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:54:20",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:62:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_is_free` inferred from same-module call sites/defaults: value: Value"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:69:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:71:35",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:71:76",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "os.environ values are modelled as UTF-8 strings"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:147:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:187:28",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:192:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:201:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:213:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:284:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "code-harness/harness/deepai.py:330:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "code-harness/harness/deepai.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:26:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:29:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:52:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:54:20",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:62:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_is_free` inferred from same-module call sites/defaults: value: Value"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:69:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:71:35",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:71:76",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:147:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:187:28",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:192:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:201:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:213:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:284:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "code-harness/harness/deepai.py:330:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

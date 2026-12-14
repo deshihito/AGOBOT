@@ -4,13 +4,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
-
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -140,10 +143,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -164,10 +164,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -195,10 +192,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -209,11 +203,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -221,20 +211,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -249,19 +233,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -273,8 +252,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -313,14 +291,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -330,13 +302,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -347,16 +322,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -372,11 +341,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -398,9 +363,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -451,14 +414,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -466,9 +423,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -507,9 +462,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -521,10 +474,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -561,10 +511,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -611,12 +558,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -626,10 +592,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -662,38 +625,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -817,8 +766,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -900,7 +848,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -909,17 +860,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -929,7 +892,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -939,8 +905,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -955,10 +922,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -974,10 +949,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1003,7 +986,9 @@ fn __xlate_fmt_f64(__v: f64) -> String {
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
-    unsafe fn clone(_: *const ()) -> RawWaker { raw() }
+    unsafe fn clone(_: *const ()) -> RawWaker {
+        raw()
+    }
     unsafe fn wake(_: *const ()) {}
     unsafe fn wake_by_ref(_: *const ()) {}
     unsafe fn drop(_: *const ()) {}
@@ -1092,7 +1077,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1112,11 +1101,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1136,11 +1126,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1195,7 +1186,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1233,7 +1227,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -1258,7 +1255,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1286,9 +1285,19 @@ pub struct FakeKV {
     pub set_calls: Vec<Value>,
 }
 impl FakeKV {
-    pub fn __xlate_placeholder() -> Self { Self { records: None, deleted: Vec::new(), set_calls: Vec::new() } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            records: None,
+            deleted: Vec::new(),
+            set_calls: Vec::new(),
+        }
+    }
     pub fn new(records: Value) -> Self {
-        let mut __this = Self { records: None, deleted: Vec::new(), set_calls: Vec::new() };
+        let mut __this = Self {
+            records: None,
+            deleted: Vec::new(),
+            set_calls: Vec::new(),
+        };
         __this.records = Some(serde_json::to_value(&(records)).unwrap_or(serde_json::Value::Null));
         __this.deleted = Vec::<serde_json::Value>::new();
         __this.set_calls = Vec::<serde_json::Value>::new();
@@ -1307,156 +1316,677 @@ impl FakeKV {
 }
 
 pub fn entry(over: HashMap<String, Value>) -> Value {
-    let mut now_ms = ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() * 1000.0) as i64);
-    let mut base = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("m1")).unwrap()), (("channelId").to_string(), serde_json::to_value(&("123456789012345678")).unwrap()), (("name").to_string(), serde_json::to_value(&("でし")).unwrap()), (("text").to_string(), serde_json::to_value(&("こんにちは")).unwrap()), (("at").to_string(), serde_json::to_value(&(now_ms)).unwrap()), (("status").to_string(), serde_json::to_value(&("pending")).unwrap())].into_iter().collect());
-    { let __src = serde_json::to_value(&(over)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (base).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
+    let mut now_ms = ((std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        * 1000.0) as i64);
+    let mut base = serde_json::Value::Object(
+        vec![
+            (("id").to_string(), serde_json::to_value(&("m1")).unwrap()),
+            (
+                ("channelId").to_string(),
+                serde_json::to_value(&("123456789012345678")).unwrap(),
+            ),
+            (
+                ("name").to_string(),
+                serde_json::to_value(&("でし")).unwrap(),
+            ),
+            (
+                ("text").to_string(),
+                serde_json::to_value(&("こんにちは")).unwrap(),
+            ),
+            (("at").to_string(), serde_json::to_value(&(now_ms)).unwrap()),
+            (
+                ("status").to_string(),
+                serde_json::to_value(&("pending")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    {
+        let __src = serde_json::to_value(&(over)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (base)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     base
 }
 
 pub fn test_parse_valid_and_invalid() {
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(entry(HashMap::new()))).is_some()) { __xlate_raise("AssertionError", String::new()); }
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(entry(HashMap::from([("channelId".to_string(), serde_json::Value::String(("abc").to_string()))])))).is_none()) { __xlate_raise("AssertionError", String::new()); }
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(entry(HashMap::from([("text".to_string(), serde_json::Value::String(("").to_string()))])))).is_none()) { __xlate_raise("AssertionError", String::new()); }
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(entry(HashMap::from([("status".to_string(), serde_json::Value::String(("sent").to_string()))])))).is_none()) { __xlate_raise("AssertionError", String::new()); }
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(serde_json::Value::String(("not json").to_string()))).is_none()) { __xlate_raise("AssertionError", String::new()); }
-    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry({ let _ = (()); &serde_json::Value::Null }).is_none()) { __xlate_raise("AssertionError", String::new()); }
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(entry(HashMap::new())),
+    )
+    .is_some())
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(entry(HashMap::from([(
+            "channelId".to_string(),
+            serde_json::Value::String(("abc").to_string()),
+        )]))),
+    )
+    .is_none())
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(entry(HashMap::from([(
+            "text".to_string(),
+            serde_json::Value::String(("").to_string()),
+        )]))),
+    )
+    .is_none())
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(entry(HashMap::from([(
+            "status".to_string(),
+            serde_json::Value::String(("sent").to_string()),
+        )]))),
+    )
+    .is_none())
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(serde_json::Value::String(("not json").to_string())),
+    )
+    .is_none())
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(crate::core::general::circulation::worldbox_chat::parse_outbox_entry({
+        let _ = (());
+        &serde_json::Value::Null
+    })
+    .is_none())
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_sends_and_deletes() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:56:4)
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::new())).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        sender,
+        (),
+    );
     let mut handled = __xlate_block_on(worker.poll_once());
-    if !(handled == 1) { __xlate_raise("AssertionError", String::new()); }
-    if !(sent == vec![("123456789012345678".to_string(), "でし".to_string(), "こんにちは".to_string())]) { __xlate_raise("AssertionError", String::new()); }
-    if !(kv.deleted == vec!["m1".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    if !(handled == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent
+        == vec![(
+            "123456789012345678".to_string(),
+            "でし".to_string(),
+            "こんにちは".to_string(),
+        )])
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_keeps_failed_for_retry() {
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:69:4)
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::new())).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        sender,
+        (),
+    );
     let mut handled = __xlate_block_on(worker.poll_once());
-    if !(handled == 0) { __xlate_raise("AssertionError", String::new()); }
-    if !(kv.deleted == vec![]) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
+    if !(handled == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "in",
+        &serde_json::to_value(&("m1")).unwrap(),
+        &(kv.records).unwrap_or(serde_json::Value::Null),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_cleans_broken_and_expired() {
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:81:4)
-    let mut old_ms = (((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - (crate::core::general::circulation::worldbox_chat::__data_ENTRY_MAX_AGE_SECONDS() as f64) - 60.0) * 1000.0) as i64);
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("broken").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(123)).unwrap())].into_iter().collect())).clone()), (("expired").to_string(), (entry(HashMap::from([("id".to_string(), serde_json::Value::String(("m2").to_string())), ("at".to_string(), serde_json::to_value(&(old_ms)).unwrap())]))).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
+    let mut old_ms = (((std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        - (crate::core::general::circulation::worldbox_chat::__data_ENTRY_MAX_AGE_SECONDS()
+            as f64)
+        - 60.0)
+        * 1000.0) as i64);
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![
+            (
+                ("broken").to_string(),
+                (serde_json::Value::Object(
+                    vec![(("id").to_string(), serde_json::to_value(&(123)).unwrap())]
+                        .into_iter()
+                        .collect(),
+                ))
+                .clone(),
+            ),
+            (
+                ("expired").to_string(),
+                (entry(HashMap::from([
+                    (
+                        "id".to_string(),
+                        serde_json::Value::String(("m2").to_string()),
+                    ),
+                    ("at".to_string(), serde_json::to_value(&(old_ms)).unwrap()),
+                ])))
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        sender,
+        (),
+    );
     let mut handled = __xlate_block_on(worker.poll_once());
-    if !(handled == 2) { __xlate_raise("AssertionError", String::new()); }
-    if !({ let mut __v = kv.deleted.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } == vec!["broken".to_string(), "expired".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    if !(handled == 2) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !({
+        let mut __v = kv.deleted.clone();
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __v
+    } == vec!["broken".to_string(), "expired".to_string()])
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_kv_failure_returns_zero() {
     #[derive(Clone, Debug, serde::Serialize)]
-    pub struct DownKV {
-    }
+    pub struct DownKV {}
     impl DownKV {
-        pub fn __xlate_placeholder() -> Self { Self {  } }
+        pub fn __xlate_placeholder() -> Self {
+            Self {}
+        }
         pub async fn load_all(&self) {
             __xlate_raise("RuntimeError", format!("{}", "down"));
         }
     }
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:100:4)
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(DownKV(), sender, ());
-    if !(__xlate_block_on(worker.poll_once()) == 0) { __xlate_raise("AssertionError", String::new()); }
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        DownKV(),
+        sender,
+        (),
+    );
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_claims_before_send() {
     let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:113:4)
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::new())).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
-    if !(__xlate_block_on(worker.poll_once()) == 1) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("==", &(seen).get("status").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status"))).clone(), &serde_json::to_value(&("sending")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
-    if !(__truthy(&({ let __v = (({ let __v = &((seen).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()); (__v.is_object()) })).clone(); if __v { ((seen).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()).get("token").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token"))).clone() } else { serde_json::to_value(&(__v)).unwrap() } }))) { __xlate_raise("AssertionError", String::new()); }
-    if !(kv.deleted == vec!["m1".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        sender,
+        (),
+    );
+    if !(__xlate_block_on(worker.poll_once()) == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "==",
+        &(seen)
+            .get("status")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+            .clone(),
+        &serde_json::to_value(&("sending")).unwrap(),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__truthy(
+        &({
+            let __v = ({
+                let __v = &((seen)
+                    .get("claim")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+                    .clone());
+                (__v.is_object())
+            })
+            .clone();
+            if __v {
+                ((seen)
+                    .get("claim")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+                    .clone())
+                .get("token")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token")))
+                .clone()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_no_resend_when_delete_fails() {
     // UNIMPLEMENTED: class DeleteFailsKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:128:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:134:4)
-    let mut kv = DeleteFailsKV(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::new())).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
+    let mut kv = DeleteFailsKV(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     __xlate_block_on(worker.poll_once());
-    if !(sent == vec!["こんにちは".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    if !(sent == vec!["こんにちは".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
     __xlate_block_on(worker.poll_once());
-    if !(sent == vec!["こんにちは".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    if !(sent == vec!["こんにちは".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_drops_stale_claim_without_resend() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:151:4)
-    let mut old_ms = (((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - crate::core::general::circulation::worldbox_chat::CLAIM_STALE_SECONDS - 10.0) * 1000.0) as i64);
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::from([("status".to_string(), serde_json::Value::String(("sending").to_string())), ("claim".to_string(), serde_json::Value::Object(vec![(("token").to_string(), serde_json::to_value(&("old")).unwrap()), (("at").to_string(), serde_json::to_value(&(old_ms)).unwrap())].into_iter().collect()))]))).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
-    if !(__xlate_block_on(worker.poll_once()) == 1) { __xlate_raise("AssertionError", String::new()); }
-    if !(sent == vec![]) { __xlate_raise("AssertionError", String::new()); }
-    if !(kv.deleted == vec!["m1".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    let mut old_ms = (((std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        - crate::core::general::circulation::worldbox_chat::CLAIM_STALE_SECONDS
+        - 10.0)
+        * 1000.0) as i64);
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(
+            ("m1").to_string(),
+            (entry(HashMap::from([
+                (
+                    "status".to_string(),
+                    serde_json::Value::String(("sending").to_string()),
+                ),
+                (
+                    "claim".to_string(),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("token").to_string(),
+                                serde_json::to_value(&("old")).unwrap(),
+                            ),
+                            (("at").to_string(), serde_json::to_value(&(old_ms)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ])))
+            .clone(),
+        )]
+        .into_iter()
+        .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        sender,
+        (),
+    );
+    if !(__xlate_block_on(worker.poll_once()) == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_skips_fresh_claim_from_other_worker() {
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:167:4)
-    let mut now_ms = ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() * 1000.0) as i64);
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::from([("status".to_string(), serde_json::Value::String(("sending").to_string())), ("claim".to_string(), serde_json::Value::Object(vec![(("token").to_string(), serde_json::to_value(&("other")).unwrap()), (("at").to_string(), serde_json::to_value(&(now_ms)).unwrap())].into_iter().collect()))]))).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
-    if !(__xlate_block_on(worker.poll_once()) == 0) { __xlate_raise("AssertionError", String::new()); }
-    if !(sent == vec![]) { __xlate_raise("AssertionError", String::new()); }
-    if !(kv.deleted == vec![]) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
+    let mut now_ms = ((std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        * 1000.0) as i64);
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(
+            ("m1").to_string(),
+            (entry(HashMap::from([
+                (
+                    "status".to_string(),
+                    serde_json::Value::String(("sending").to_string()),
+                ),
+                (
+                    "claim".to_string(),
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("token").to_string(),
+                                serde_json::to_value(&("other")).unwrap(),
+                            ),
+                            (("at").to_string(), serde_json::to_value(&(now_ms)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ])))
+            .clone(),
+        )]
+        .into_iter()
+        .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        sender,
+        (),
+    );
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "in",
+        &serde_json::to_value(&("m1")).unwrap(),
+        &(kv.records).unwrap_or(serde_json::Value::Null),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_releases_claim_on_send_failure() {
-    let mut calls = serde_json::Value::Object(vec![(("n").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
+    let mut calls = serde_json::Value::Object(
+        vec![(("n").to_string(), serde_json::to_value(&(0)).unwrap())]
+            .into_iter()
+            .collect(),
+    );
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:184:4)
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::new())).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
-    if !(__xlate_block_on(worker.poll_once()) == 0) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("==", &crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(kv.records["m1"]))["status"], &serde_json::to_value(&("pending")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("is", &crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(kv.records["m1"]))["claim"], &{ let _ = (()); serde_json::Value::Null })) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_block_on(worker.poll_once()) == 1) { __xlate_raise("AssertionError", String::new()); }
-    if !(kv.deleted == vec!["m1".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        sender,
+        (),
+    );
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "in",
+        &serde_json::to_value(&("m1")).unwrap(),
+        &(kv.records).unwrap_or(serde_json::Value::Null),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "==",
+        &crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(kv.records["m1"]))
+            ["status"],
+        &serde_json::to_value(&("pending")).unwrap(),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "is",
+        &crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(kv.records["m1"]))
+            ["claim"],
+        &{
+            let _ = (());
+            serde_json::Value::Null
+        },
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_block_on(worker.poll_once()) == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_poll_claim_lost_race_skips_send() {
     // UNIMPLEMENTED: class RaceLostKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:202:4)
     let mut sent = vec![];
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:210:4)
-    let mut kv = RaceLostKV(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::new())).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
-    if !(__xlate_block_on(worker.poll_once()) == 0) { __xlate_raise("AssertionError", String::new()); }
-    if !(sent == vec![]) { __xlate_raise("AssertionError", String::new()); }
+    let mut kv = RaceLostKV(serde_json::Value::Object(
+        vec![(("m1").to_string(), (entry(HashMap::new())).clone())]
+            .into_iter()
+            .collect(),
+    ));
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 pub fn test_event_entry_length_and_event_sender_dispatch() {
-    let mut long_text = ("x").repeat(((crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT + 20)).max(0) as usize);
-    let mut parsed_event = crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(entry(HashMap::from([("kind".to_string(), serde_json::Value::String(("event").to_string())), ("text".to_string(), serde_json::to_value(&(long_text)).unwrap())]))));
-    if !(parsed_event.is_some()) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("==", &(parsed_event.clone().unwrap()).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &serde_json::to_value(&("event")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
-    if !(__len(&(parsed_event.clone().unwrap()).get("text").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text"))).clone()) == crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT) { __xlate_raise("AssertionError", String::new()); }
-    let mut parsed_chat = crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(entry(HashMap::from([("text".to_string(), serde_json::to_value(&(long_text)).unwrap())]))));
-    if !(parsed_chat.is_some()) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("==", &(parsed_chat.clone().unwrap()).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &serde_json::to_value(&("chat")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
-    if !(__len(&(parsed_chat.clone().unwrap()).get("text").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text"))).clone()) == crate::core::general::circulation::worldbox_chat::TEXT_MAX_CHAT) { __xlate_raise("AssertionError", String::new()); }
+    let mut long_text = ("x").repeat(
+        (crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT + 20).max(0) as usize,
+    );
+    let mut parsed_event = crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(entry(HashMap::from([
+            (
+                "kind".to_string(),
+                serde_json::Value::String(("event").to_string()),
+            ),
+            (
+                "text".to_string(),
+                serde_json::to_value(&(long_text)).unwrap(),
+            ),
+        ]))),
+    );
+    if !(parsed_event.is_some()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "==",
+        &(parsed_event.clone().unwrap())
+            .get("kind")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+            .clone(),
+        &serde_json::to_value(&("event")).unwrap(),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__len(
+        &(parsed_event.clone().unwrap())
+            .get("text")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+            .clone(),
+    ) == crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT)
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    let mut parsed_chat = crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+        &(entry(HashMap::from([(
+            "text".to_string(),
+            serde_json::to_value(&(long_text)).unwrap(),
+        )]))),
+    );
+    if !(parsed_chat.is_some()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_value_compare(
+        "==",
+        &(parsed_chat.clone().unwrap())
+            .get("kind")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+            .clone(),
+        &serde_json::to_value(&("chat")).unwrap(),
+    )) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__len(
+        &(parsed_chat.clone().unwrap())
+            .get("text")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+            .clone(),
+    ) == crate::core::general::circulation::worldbox_chat::TEXT_MAX_CHAT)
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
     let mut chats = vec![];
     let mut events = vec![];
     // UNIMPLEMENTED: function `chat_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:235:4)
     // UNIMPLEMENTED: function `event_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:239:4)
-    let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("c1").to_string(), (entry(HashMap::from([("id".to_string(), serde_json::Value::String(("c1").to_string())), ("text".to_string(), serde_json::Value::String(("会話").to_string()))]))).clone()), (("e1").to_string(), (entry(HashMap::from([("id".to_string(), serde_json::Value::String(("e1").to_string())), ("kind".to_string(), serde_json::Value::String(("event").to_string())), ("name".to_string(), serde_json::Value::String(("戦争").to_string())), ("text".to_string(), serde_json::Value::String(("宣戦布告").to_string())), ("at".to_string(), serde_json::to_value(&(((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() * 1000.0) as i64) + 1)).unwrap())]))).clone())].into_iter().collect()));
-    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), chat_sender, event_sender);
-    if !(__xlate_block_on(worker.poll_once()) == 2) { __xlate_raise("AssertionError", String::new()); }
-    if !(chats == vec![("123456789012345678".to_string(), "でし".to_string(), "会話".to_string())]) { __xlate_raise("AssertionError", String::new()); }
-    if !(events == vec![("123456789012345678".to_string(), "戦争".to_string(), "宣戦布告".to_string())]) { __xlate_raise("AssertionError", String::new()); }
-    if !({ let mut __v = kv.deleted.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } == vec!["c1".to_string(), "e1".to_string()]) { __xlate_raise("AssertionError", String::new()); }
+    let mut kv = FakeKV::new(serde_json::Value::Object(
+        vec![
+            (
+                ("c1").to_string(),
+                (entry(HashMap::from([
+                    (
+                        "id".to_string(),
+                        serde_json::Value::String(("c1").to_string()),
+                    ),
+                    (
+                        "text".to_string(),
+                        serde_json::Value::String(("会話").to_string()),
+                    ),
+                ])))
+                .clone(),
+            ),
+            (
+                ("e1").to_string(),
+                (entry(HashMap::from([
+                    (
+                        "id".to_string(),
+                        serde_json::Value::String(("e1").to_string()),
+                    ),
+                    (
+                        "kind".to_string(),
+                        serde_json::Value::String(("event").to_string()),
+                    ),
+                    (
+                        "name".to_string(),
+                        serde_json::Value::String(("戦争").to_string()),
+                    ),
+                    (
+                        "text".to_string(),
+                        serde_json::Value::String(("宣戦布告").to_string()),
+                    ),
+                    (
+                        "at".to_string(),
+                        serde_json::to_value(
+                            &(((std::time::SystemTime::now()
+                                .duration_since(std::time::UNIX_EPOCH)
+                                .unwrap()
+                                .as_secs_f64()
+                                * 1000.0) as i64)
+                                + 1),
+                        )
+                        .unwrap(),
+                    ),
+                ])))
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ));
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        &(serde_json::to_value(&(kv)).unwrap()),
+        chat_sender,
+        event_sender,
+    );
+    if !(__xlate_block_on(worker.poll_once()) == 2) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chats
+        == vec![(
+            "123456789012345678".to_string(),
+            "でし".to_string(),
+            "会話".to_string(),
+        )])
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(events
+        == vec![(
+            "123456789012345678".to_string(),
+            "戦争".to_string(),
+            "宣戦布告".to_string(),
+        )])
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !({
+        let mut __v = kv.deleted.clone();
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __v
+    } == vec!["c1".to_string(), "e1".to_string()])
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 fn main() {}
