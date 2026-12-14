@@ -1,0 +1,99 @@
+{
+ "rel_path": "cogs/game.py",
+ "dotted": "cogs.game",
+ "coverage": {
+  "source": "cogs/game.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1473,
+  "full": 1459,
+  "partial": 9,
+  "unsupported": [
+   {
+    "src": "cogs/game.py:81:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `importlib` has no Rust mapping"
+   },
+   {
+    "src": "cogs/game.py:159:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `importlib.import_module` has no rule"
+   },
+   {
+    "src": "cogs/game.py:160:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `setup` has no rule"
+   },
+   {
+    "src": "cogs/game.py:828:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `importlib.import_module` has no rule"
+   },
+   {
+    "src": "cogs/game.py:829:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "cogs/game.py:82:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "cogs/game.py:84:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "cogs/game.py:86:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "cogs/game.py:90:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "cogs/game.py:90:34",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "cogs/game.py:157:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "cogs/game.py:163:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "cogs/game.py:825:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `__getattr__` inferred as `Value`"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

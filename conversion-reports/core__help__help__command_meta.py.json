@@ -1,0 +1,39 @@
+{
+ "rel_path": "core/help/help/command_meta.py",
+ "dotted": "core.help.help.command_meta",
+ "coverage": {
+  "source": "core/help/help/command_meta.py",
+  "from": "python",
+  "to": "rust",
+  "total": 310,
+  "full": 307,
+  "partial": 2,
+  "unsupported": [
+   {
+    "src": "core/help/help/command_meta.py:165:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/help/help/command_meta.py:19:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `CATEGORIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/help/help/command_meta.py:103:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `COMMAND_META` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

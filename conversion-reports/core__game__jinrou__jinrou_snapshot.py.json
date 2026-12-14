@@ -1,0 +1,63 @@
+{
+ "rel_path": "core/game/jinrou/jinrou_snapshot.py",
+ "dotted": "core.game.jinrou.jinrou_snapshot",
+ "coverage": {
+  "source": "core/game/jinrou/jinrou_snapshot.py",
+  "from": "python",
+  "to": "rust",
+  "total": 27,
+  "full": 20,
+  "partial": 2,
+  "unsupported": [
+   {
+    "src": "core/game/jinrou/jinrou_snapshot.py:41:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_member_id` has unannotated parameter(s): member"
+   },
+   {
+    "src": "core/game/jinrou/jinrou_snapshot.py:45:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `build_state` has unannotated parameter(s): game"
+   },
+   {
+    "src": "core/game/jinrou/jinrou_snapshot.py:97:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `save_boundary_safely` has unannotated parameter(s): game"
+   },
+   {
+    "src": "core/game/jinrou/jinrou_snapshot.py:115:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `clear_safely` has unannotated parameter(s): game"
+   },
+   {
+    "src": "core/game/jinrou/jinrou_snapshot.py:127:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `apply_state` has unannotated parameter(s): game, resolve_member"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/jinrou/jinrou_snapshot.py:28:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/jinrou_snapshot.py:31:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

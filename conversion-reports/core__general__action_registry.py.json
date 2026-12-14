@@ -1,0 +1,635 @@
+{
+ "rel_path": "core/general/action_registry.py",
+ "dotted": "core.general.action_registry",
+ "coverage": {
+  "source": "core/general/action_registry.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1440,
+  "full": 1333,
+  "partial": 88,
+  "unsupported": [
+   {
+    "src": "core/general/action_registry.py:184:4",
+    "node": "AnnAssign",
+    "rule": "py-dataclass-field",
+    "reason": "dataclass field with non-literal default or unsupported annotation"
+   },
+   {
+    "src": "core/general/action_registry.py:222:4",
+    "node": "AnnAssign",
+    "rule": "py-dataclass-field",
+    "reason": "dataclass field with non-literal default or unsupported annotation"
+   },
+   {
+    "src": "core/general/action_registry.py:223:4",
+    "node": "AnnAssign",
+    "rule": "py-dataclass-field",
+    "reason": "dataclass field with non-literal default or unsupported annotation"
+   },
+   {
+    "src": "core/general/action_registry.py:226:4",
+    "node": "AnnAssign",
+    "rule": "py-dataclass-field",
+    "reason": "dataclass field with non-literal default or unsupported annotation"
+   },
+   {
+    "src": "core/general/action_registry.py:253:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/action_registry.py:253:38",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/action_registry.py:254:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/action_registry.py:255:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/action_registry.py:262:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
+   },
+   {
+    "src": "core/general/action_registry.py:311:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/action_registry.py:318:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_validate_param_value` has unannotated parameter(s): param"
+   },
+   {
+    "src": "core/general/action_registry.py:349:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_check_param_range` has unannotated parameter(s): param"
+   },
+   {
+    "src": "core/general/action_registry.py:371:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/action_registry.py:382:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `register_many` has no rule"
+   },
+   {
+    "src": "core/general/action_registry.py:434:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/action_registry.py:577:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/action_registry.py:618:11",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `startswith` has no rule"
+   },
+   {
+    "src": "core/general/action_registry.py:633:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/action_registry.py:653:4",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/action_registry.py:26:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/action_registry.py:29:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `PARAM_TYPES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:29:14",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:29:24",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:33:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `SURFACE_NAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:33:16",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:33:26",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:34:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `RISK_LEVELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:34:14",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:34:24",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:45:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ALL_SURFACES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:45:15",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:45:25",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:53:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `AI_BLOCKED_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:53:17",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:53:27",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:113:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `MESSAGE_SHORTCUT_BLOCKED_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:113:31",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:113:41",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:138:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `AI_CONFIRM_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:138:17",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:138:27",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:151:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `SUPPORT_AI_EXCLUDED_VALUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:151:29",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:151:39",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:192:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/general/action_registry.py:193:30",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:204:28",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:234:18",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:239:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/general/action_registry.py:240:29",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:244:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `convert_param_input` inferred from same-module call sites/defaults: param: ParamSpec"
+   },
+   {
+    "src": "core/general/action_registry.py:250:4",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/action_registry.py:272:16",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:279:22",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:281:22",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:285:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:289:16",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:308:14",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/general/action_registry.py:310:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:366:19",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:368:29",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:381:45",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/general/action_registry.py:391:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:395:15",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/general/action_registry.py:395:21",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/general/action_registry.py:410:15",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/general/action_registry.py:410:38",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/general/action_registry.py:413:15",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/general/action_registry.py:413:38",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/general/action_registry.py:423:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:425:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:429:37",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:429:47",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:433:37",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:433:47",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:442:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `VC_SHORTCUT_ACTIONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:482:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `VC_FORM_ACTION_VALUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:482:24",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:482:34",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:495:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_CHANGER_PARAMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:504:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `VC_ACTION_PARAMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/action_registry.py:573:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:576:33",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:576:43",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:583:12",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/general/action_registry.py:585:36",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/general/action_registry.py:603:21",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/general/action_registry.py:610:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:617:33",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:617:43",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:624:33",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:624:43",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:628:38",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/general/action_registry.py:641:33",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:641:43",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/action_registry.py:665:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/general/action_registry.py:680:31",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/general/action_registry.py:681:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/action_registry.py:684:11",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

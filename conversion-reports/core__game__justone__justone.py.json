@@ -1,0 +1,88 @@
+{
+ "rel_path": "core/game/justone/justone.py",
+ "dotted": "core.game.justone.justone",
+ "coverage": {
+  "source": "core/game/justone/justone.py",
+  "from": "python",
+  "to": "rust",
+  "total": 381,
+  "full": 369,
+  "partial": 12,
+  "unsupported": [],
+  "partial_notes": [
+   {
+    "src": "core/game/justone/justone.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/justone/justone.py:37:11",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+   },
+   {
+    "src": "core/game/justone/justone.py:45:30",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/game/justone/justone.py:46:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/justone/justone.py:48:11",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "core/game/justone/justone.py:49:14",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/justone/justone.py:49:37",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/justone/justone.py:54:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "core/game/justone/justone.py:64:37",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/game/justone/justone.py:81:21",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/game/justone/justone.py:94:15",
+    "node": "Call",
+    "rule": "py-str-method",
+    "reason": "unicode character classes may differ in rare codepoints"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+   "unicode-normalization = \"0.1\""
+  ]
+ }
+}

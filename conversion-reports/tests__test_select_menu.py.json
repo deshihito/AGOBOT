@@ -1,0 +1,137 @@
+{
+ "rel_path": "tests/test_select_menu.py",
+ "dotted": "tests.test_select_menu",
+ "coverage": {
+  "source": "tests/test_select_menu.py",
+  "from": "python",
+  "to": "rust",
+  "total": 136,
+  "full": 117,
+  "partial": 8,
+  "unsupported": [
+   {
+    "src": "tests/test_select_menu.py:4:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): ChessMoveView"
+   },
+   {
+    "src": "tests/test_select_menu.py:5:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): OthelloMoveView"
+   },
+   {
+    "src": "tests/test_select_menu.py:6:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.othello.cog` has unresolved symbol(s): WHITE, legal_moves, new_board"
+   },
+   {
+    "src": "tests/test_select_menu.py:7:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): ShogiMoveView"
+   },
+   {
+    "src": "tests/test_select_menu.py:16:47",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_select_menu.py:16:59",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `new_board` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_select_menu.py:17:28",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `endswith` has no rule"
+   },
+   {
+    "src": "tests/test_select_menu.py:28:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_select_menu.py:29:87",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `walk_children` has no rule"
+   },
+   {
+    "src": "tests/test_select_menu.py:29:87",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `walk_children` has no rule"
+   },
+   {
+    "src": "tests/test_select_menu.py:29:48",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_select_menu.py:2:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_select_menu.py:12:35",
+    "node": "Call",
+    "rule": "py-builtin-object",
+    "reason": "object() sentinel with identity equality; repr address differs"
+   },
+   {
+    "src": "tests/test_select_menu.py:13:25",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_select_menu.py:16:37",
+    "node": "Call",
+    "rule": "py-builtin-object",
+    "reason": "object() sentinel with identity equality; repr address differs"
+   },
+   {
+    "src": "tests/test_select_menu.py:20:35",
+    "node": "Call",
+    "rule": "py-builtin-object",
+    "reason": "object() sentinel with identity equality; repr address differs"
+   },
+   {
+    "src": "tests/test_select_menu.py:24:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_select_menu.py:25:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_select_menu.py:29:47",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

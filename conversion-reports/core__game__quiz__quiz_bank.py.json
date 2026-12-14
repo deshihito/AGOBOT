@@ -1,0 +1,40 @@
+{
+ "rel_path": "core/game/quiz/quiz_bank.py",
+ "dotted": "core.game.quiz.quiz_bank",
+ "coverage": {
+  "source": "core/game/quiz/quiz_bank.py",
+  "from": "python",
+  "to": "rust",
+  "total": 459,
+  "full": 456,
+  "partial": 2,
+  "unsupported": [
+   {
+    "src": "core/game/quiz/quiz_bank.py:69:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from QuizSource is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/quiz/quiz_bank.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/quiz/quiz_bank.py:59:20",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

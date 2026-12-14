@@ -1,0 +1,268 @@
+{
+ "rel_path": "core/game/gambling/cog.py",
+ "dotted": "core.game.gambling.cog",
+ "coverage": {
+  "source": "core/game/gambling/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 881,
+  "full": 840,
+  "partial": 17,
+  "unsupported": [
+   {
+    "src": "core/game/gambling/cog.py:43:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name"
+   },
+   {
+    "src": "core/game/gambling/cog.py:44:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes"
+   },
+   {
+    "src": "core/game/gambling/cog.py:54:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
+   },
+   {
+    "src": "core/game/gambling/cog.py:55:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, edit_panel_v2, wrap_panel_view"
+   },
+   {
+    "src": "core/game/gambling/cog.py:188:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_sync` has no rule"
+   },
+   {
+    "src": "core/game/gambling/cog.py:191:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/gambling/cog.py:191:22",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `edit` has no rule"
+   },
+   {
+    "src": "core/game/gambling/cog.py:195:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/gambling/cog.py:195:22",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `edit` has no rule"
+   },
+   {
+    "src": "core/game/gambling/cog.py:199:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `render_interaction` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/gambling/cog.py:219:15",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "core/game/gambling/cog.py:225:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_sync` has no rule"
+   },
+   {
+    "src": "core/game/gambling/cog.py:228:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/gambling/cog.py:228:26",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `edit` has no rule"
+   },
+   {
+    "src": "core/game/gambling/cog.py:274:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:306:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:435:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:465:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:553:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:720:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:753:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:831:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:858:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/game/gambling/cog.py:963:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from commands.Cog is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/gambling/cog.py:30:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/gambling/cog.py:31:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/gambling/cog.py:32:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/gambling/cog.py:33:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/gambling/cog.py:36:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/gambling/cog.py:37:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/gambling/cog.py:58:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/gambling/cog.py:85:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `GAMBLING_RULES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/gambling/cog.py:148:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+   },
+   {
+    "src": "core/game/gambling/cog.py:149:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+   },
+   {
+    "src": "core/game/gambling/cog.py:153:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+   },
+   {
+    "src": "core/game/gambling/cog.py:154:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+   },
+   {
+    "src": "core/game/gambling/cog.py:197:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/game/gambling/cog.py:218:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/gambling/cog.py:255:31",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/game/gambling/cog.py:802:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/gambling/cog.py:814:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

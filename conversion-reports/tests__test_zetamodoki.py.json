@@ -1,0 +1,191 @@
+{
+ "rel_path": "tests/test_zetamodoki.py",
+ "dotted": "tests.test_zetamodoki",
+ "coverage": {
+  "source": "tests/test_zetamodoki.py",
+  "from": "python",
+  "to": "rust",
+  "total": 371,
+  "full": 343,
+  "partial": 2,
+  "unsupported": [
+   {
+    "src": "tests/test_zetamodoki.py:4:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ZetaModoki"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:15:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:20:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `collect_delta` has unannotated parameter(s): delta"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:23:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:28:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:47:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:56:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:66:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:69:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:81:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:84:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:96:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:97:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:98:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:99:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:105:63",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:106:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:110:28",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:116:8",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:124:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `FakeWebhook` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:125:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:129:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:130:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:133:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `clear` has no rule"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:134:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:147:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_zetamodoki.py:63:8",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `empty_chat` inferred as `String`"
+   },
+   {
+    "src": "tests/test_zetamodoki.py:105:23",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

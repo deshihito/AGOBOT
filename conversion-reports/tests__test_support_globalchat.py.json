@@ -1,0 +1,383 @@
+{
+ "rel_path": "tests/test_support_globalchat.py",
+ "dotted": "tests.test_support_globalchat",
+ "coverage": {
+  "source": "tests/test_support_globalchat.py",
+  "from": "python",
+  "to": "rust",
+  "total": 405,
+  "full": 326,
+  "partial": 61,
+  "unsupported": [
+   {
+    "src": "tests/test_support_globalchat.py:24:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.common` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:25:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:28:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_gc_cog` has unannotated parameter(s): channels"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:57:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:60:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:69:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_called_once` has no rule"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:81:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:83:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:96:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `_view` has unannotated parameter `channels`"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:121:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_called_once` has no rule"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:135:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited` has no rule"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:145:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .refresh attribute is unsupported"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:147:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI ._value attribute is unsupported"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:148:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI ._value attribute is unsupported"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:149:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI ._value attribute is unsupported"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:166:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `__new__` has no rule"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:170:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:174:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_support_globalchat.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:11:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:16:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:32:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_guild` inferred from same-module call sites/defaults: channel_ids: (i64)"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:32:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_guild` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:33:12",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:34:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:34:15",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:37:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:38:14",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:38:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:39:40",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:48:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:50:36",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:75:21",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:80:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:82:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:82:58",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:88:14",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:106:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:112:22",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:113:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:114:34",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:115:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:126:22",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:127:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:128:34",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:129:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:143:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:143:40",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:150:22",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:151:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:152:34",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:153:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:167:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:169:22",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:169:62",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:17:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_support_globalchat.py:18:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

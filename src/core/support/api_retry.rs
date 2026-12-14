@@ -12,12 +12,7 @@ use std::collections::HashSet;
 
 pub fn __data_TRANSIENT_CODES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from(["API_UNAVAILABLE".to_string()])
-            .iter()
-            .cloned()
-            .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["API_UNAVAILABLE".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub const DEFAULT_DELAYS: (f64, f64, f64) = (0.5, 1.0, 2.0);

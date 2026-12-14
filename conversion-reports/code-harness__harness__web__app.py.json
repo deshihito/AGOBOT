@@ -1,0 +1,742 @@
+{
+ "rel_path": "code-harness/harness/web/app.py",
+ "dotted": "code-harness.harness.web.app",
+ "coverage": {
+  "source": "code-harness/harness/web/app.py",
+  "from": "python",
+  "to": "rust",
+  "total": 2074,
+  "full": 1926,
+  "partial": 120,
+  "unsupported": [
+   {
+    "src": "code-harness/harness/web/app.py:33:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `urllib.parse` has no Rust mapping"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:34:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `urllib.request` has no Rust mapping"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:36:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `http.server` has no Rust mapping"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:92:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `urlencode` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:92:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `encode` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:94:10",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:94:10",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `Request` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:96:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "`with` context manager is unsupported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:99:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `read` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:99:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:99:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `decode` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:103:37",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:167:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `combine` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:167:20",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `timestamp` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:179:41",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `exists` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:246:17",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `open` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:247:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:247:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `subprocess.Popen` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:255:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `poll` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:323:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `exists` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:396:66",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `quote` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:460:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `split` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:486:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `make_handler` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:804:4",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:804:4",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `threading.Thread` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:804:4",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `start` has no rule"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:805:13",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `ThreadingHTTPServer` (no rule; not defined in this module)"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:812:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `serve_forever` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "code-harness/harness/web/app.py:24:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:25:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:26:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:27:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:28:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:29:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:30:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:31:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:32:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:35:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:37:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:46:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:47:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `SECRET_PATTERNS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:48:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:49:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:50:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:51:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:62:23",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:76:19",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:112:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:115:25",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:116:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:117:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:118:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:121:24",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:122:13",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:124:30",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:129:51",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:130:39",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:131:47",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:151:34",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:152:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:155:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:158:16",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:167:37",
+    "node": "MethodCall",
+    "rule": "py-stdlib-datetime",
+    "reason": "naive now() modelled in UTC"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:167:37",
+    "node": "MethodCall",
+    "rule": "py-stdlib-datetime",
+    "reason": "naive now() modelled in UTC"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:176:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:179:20",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:179:42",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:186:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:190:23",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:192:20",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:199:16",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:211:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:214:24",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:242:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:243:23",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:248:13",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.executable modelled as the current executable path"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:248:13",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.executable modelled as the current executable path"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:254:30",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:254:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:265:40",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:288:50",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:289:46",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:290:49",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:297:20",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:301:20",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:323:20",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:345:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:349:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:357:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:358:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:360:20",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:396:85",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:416:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:420:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:424:49",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a dynamic Value (array/string only)"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:453:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:458:20",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:466:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:469:66",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a dynamic Value (array/string only)"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:807:44",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:808:40",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:810:36",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:821:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:829:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:831:19",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:852:12",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:853:29",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:854:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:863:12",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:868:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "code-harness/harness/web/app.py:870:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

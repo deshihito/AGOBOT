@@ -1,0 +1,191 @@
+{
+ "rel_path": "tests/test_clan.py",
+ "dotted": "tests.test_clan",
+ "coverage": {
+  "source": "tests/test_clan.py",
+  "from": "python",
+  "to": "rust",
+  "total": 440,
+  "full": 403,
+  "partial": 35,
+  "unsupported": [
+   {
+    "src": "tests/test_clan.py:80:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `_change_balance` has unannotated parameter `user_id`"
+   },
+   {
+    "src": "tests/test_clan.py:102:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `get_cog` has unannotated parameter `name`"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_clan.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_clan.py:12:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_clan.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_clan.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_clan.py:21:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_store` inferred from same-module call sites/defaults: tmp: String"
+   },
+   {
+    "src": "tests/test_clan.py:21:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_store` inferred as `ClanStore`"
+   },
+   {
+    "src": "tests/test_clan.py:25:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_clan.py:25:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_clan.py:51:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_clan.py:51:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_clan.py:60:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_clan.py:60:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_clan.py:69:29",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_clan.py:76:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_clan.py:98:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_clan.py:107:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: tmp: String, wallet: _Wallet"
+   },
+   {
+    "src": "tests/test_clan.py:107:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_cog` inferred as `ClanCog`"
+   },
+   {
+    "src": "tests/test_clan.py:115:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_clan.py:115:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_clan.py:129:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_clan.py:129:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_clan.py:137:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_clan.py:137:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_clan.py:148:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_clan.py:148:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_clan.py:17:0",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

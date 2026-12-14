@@ -1,0 +1,159 @@
+{
+ "rel_path": "core/game/trpg/gm.py",
+ "dotted": "core.game.trpg.gm",
+ "coverage": {
+  "source": "core/game/trpg/gm.py",
+  "from": "python",
+  "to": "rust",
+  "total": 552,
+  "full": 526,
+  "partial": 26,
+  "unsupported": [],
+  "partial_notes": [
+   {
+    "src": "core/game/trpg/gm.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/trpg/gm.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/trpg/gm.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/trpg/gm.py:19:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/trpg/gm.py:32:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/game/trpg/gm.py:34:10",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/trpg/gm.py:35:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/gm.py:50:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/game/trpg/gm.py:81:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/trpg/gm.py:82:12",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/game/trpg/gm.py:82:12",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/trpg/gm.py:103:8",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict mutation on a Value receiver is not aliased"
+   },
+   {
+    "src": "core/game/trpg/gm.py:104:8",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict mutation on a Value receiver is not aliased"
+   },
+   {
+    "src": "core/game/trpg/gm.py:113:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `build_resolve_messages` inferred from same-module call sites/defaults: session: Option<TrpgSession>"
+   },
+   {
+    "src": "core/game/trpg/gm.py:117:21",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/trpg/gm.py:118:19",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/trpg/gm.py:120:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/gm.py:124:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/gm.py:133:8",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/game/trpg/gm.py:148:33",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/trpg/gm.py:165:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `fallback_resolution` inferred from same-module call sites/defaults: session: Option<TrpgSession>"
+   },
+   {
+    "src": "core/game/trpg/gm.py:182:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `resolve_turn` inferred from same-module call sites/defaults: session: Option<TrpgSession>"
+   },
+   {
+    "src": "core/game/trpg/gm.py:188:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

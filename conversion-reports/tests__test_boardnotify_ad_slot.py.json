@@ -1,0 +1,353 @@
+{
+ "rel_path": "tests/test_boardnotify_ad_slot.py",
+ "dotted": "tests.test_boardnotify_ad_slot",
+ "coverage": {
+  "source": "tests/test_boardnotify_ad_slot.py",
+  "from": "python",
+  "to": "rust",
+  "total": 445,
+  "full": 378,
+  "partial": 44,
+  "unsupported": [
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:31:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:35:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:54:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `get` has unannotated parameter `guild_id`"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:57:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `update` has unannotated parameter `guild_id`"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:63:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `section` has unannotated parameter `guild_id`"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:70:4",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "addCleanup setattr on a non-mock target is unsupported"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:74:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `ad_fields` has unannotated parameter(s): embed"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:83:8",
+    "node": "Assign",
+    "rule": "py-global",
+    "reason": "assignment to a shared data global is unsupported"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:84:8",
+    "node": "Assign",
+    "rule": "py-global",
+    "reason": "assignment to a shared data global is unsupported"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:85:8",
+    "node": "Assign",
+    "rule": "py-global",
+    "reason": "assignment to a shared data global is unsupported"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:88:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `monotonic` has no rule"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:99:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:113:8",
+    "node": "Assign",
+    "rule": "py-global",
+    "reason": "assignment to a shared data global is unsupported"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:114:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "addCleanup setattr on a non-mock target is unsupported"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:127:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:128:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:144:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:145:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:160:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `use_store` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:188:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:189:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `BumpRtaSettingsView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:194:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `BumpRtaSettingsView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:195:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:12:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `itertools` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:15:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:21:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:38:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `T0` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:45:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:49:25",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:51:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `ensure_loaded` inferred as `()`"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:67:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `use_ads_store` inferred from same-module call sites/defaults: case: BumpRecordAdTest, store: AdsFakeStore"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:67:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `use_ads_store` inferred as `AdsFakeStore`"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:83:28",
+    "node": "Call",
+    "rule": "py-stdlib-itertools",
+    "reason": "itertools.count modelled with i64 counter"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:84:29",
+    "node": "Call",
+    "rule": "py-stdlib-itertools",
+    "reason": "itertools.count modelled with i64 counter"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:85:31",
+    "node": "Call",
+    "rule": "py-stdlib-itertools",
+    "reason": "itertools.count modelled with i64 counter"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:97:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:102:15",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:107:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:132:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `record` inferred from same-module call sites/defaults: cog: BumpRta, db: FakeDb"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:159:18",
+    "node": "MethodCall",
+    "rule": "py-stdlib-datetime",
+    "reason": "naive now() modelled in UTC"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:166:23",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:167:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:168:22",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:172:26",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:179:8",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict mutation on a Value receiver is not aliased"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:180:26",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:190:21",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:22:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:23:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:25:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_boardnotify_ad_slot.py:26:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

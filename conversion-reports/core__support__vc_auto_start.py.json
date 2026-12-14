@@ -1,0 +1,58 @@
+{
+ "rel_path": "core/support/vc_auto_start.py",
+ "dotted": "core.support.vc_auto_start",
+ "coverage": {
+  "source": "core/support/vc_auto_start.py",
+  "from": "python",
+  "to": "rust",
+  "total": 11,
+  "full": 5,
+  "partial": 1,
+  "unsupported": [
+   {
+    "src": "core/support/vc_auto_start.py:14:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/vc_auto_start.py:33:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/support/vc_auto_start.py:53:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/support/vc_auto_start.py:62:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+   },
+   {
+    "src": "core/support/vc_auto_start.py:144:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `show_vc_auto_start_settings` has unannotated parameter(s): interaction"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/vc_auto_start.py:5:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

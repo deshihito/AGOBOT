@@ -1,0 +1,395 @@
+{
+ "rel_path": "tests/test_nav_opt_game.py",
+ "dotted": "tests.test_nav_opt_game",
+ "coverage": {
+  "source": "tests/test_nav_opt_game.py",
+  "from": "python",
+  "to": "rust",
+  "total": 553,
+  "full": 479,
+  "partial": 38,
+  "unsupported": [
+   {
+    "src": "tests/test_nav_opt_game.py:12:47",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:13:46",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:22:54",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:25:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:33:47",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:37:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:43:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): GAME_GENRE_BY_GAME"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:47:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `values` has no rule"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:50:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:51:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:52:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:59:46",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:61:16",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:124:14",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method callback has no rule"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:129:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:130:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:131:50",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:132:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:142:14",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method callback has no rule"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:144:50",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:145:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:148:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:153:50",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:155:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:156:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI ._values attribute is unsupported"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:158:14",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method callback has no rule"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:162:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:163:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:164:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:167:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:173:30",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:175:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `callback` has no rule"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:179:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:180:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:181:49",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:182:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_nav_opt_game.py:12:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:13:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:19:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:22:21",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:33:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:35:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:47:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:48:28",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:59:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:59:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:60:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:62:17",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:71:14",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:76:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:80:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_done` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:87:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `fake_interaction` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:88:4",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:89:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:93:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `pager_buttons` inferred from same-module call sites/defaults: view: GameHubView"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:93:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `pager_buttons` inferred as `HashMap<Option<String>, __XlateUiItem>`"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:95:16",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:131:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:144:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:153:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:172:22",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_nav_opt_game.py:181:17",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

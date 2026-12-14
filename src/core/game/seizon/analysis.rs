@@ -55,10 +55,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -67,29 +64,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -99,10 +84,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -112,9 +94,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -129,18 +110,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -179,11 +152,7 @@ struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
 impl std::fmt::Debug for __XlateImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let im = self.0.borrow();
-        write!(
-            f,
-            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
-            im.mode, im.w, im.h, im.px
-        )
+        write!(f, "<PIL.Image.Image mode={} size={}x{} px={:?}>", im.mode, im.w, im.h, im.px)
     }
 }
 #[derive(Clone, Debug)]
@@ -207,11 +176,7 @@ fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
     if let Some(hex) = lower.strip_prefix('#') {
         if hex.len() == 6 {
             if let Ok(v) = u32::from_str_radix(hex, 16) {
-                return Some((
-                    ((v >> 16) & 255) as u8,
-                    ((v >> 8) & 255) as u8,
-                    (v & 255) as u8,
-                ));
+                return Some((((v >> 16) & 255) as u8, ((v >> 8) & 255) as u8, (v & 255) as u8));
             }
         }
         if hex.len() == 3 {
@@ -255,9 +220,7 @@ impl __XlatePilColor {
             __XlatePilColor::Name(name) => {
                 let (r, g, b) = match __pil_named_color(name) {
                     Some(c) => c,
-                    None => {
-                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
-                    }
+                    None => __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name)),
                 };
                 match mode {
                     "L" => vec![__pil_l_of(r, g, b)],
@@ -271,13 +234,7 @@ impl __XlatePilColor {
                 // value, clamped per channel by masking.
                 let bytes = (*v as u32).to_le_bytes();
                 match mode {
-                    "L" => vec![if *v > 255 {
-                        255
-                    } else if *v < 0 {
-                        0
-                    } else {
-                        *v as u8
-                    }],
+                    "L" => vec![if *v > 255 { 255 } else if *v < 0 { 0 } else { *v as u8 }],
                     _ => bytes[..ch].to_vec(),
                 }
             }
@@ -288,10 +245,7 @@ impl __XlatePilColor {
                     _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
                 };
                 if !ok {
-                    __xlate_raise(
-                        "TypeError",
-                        "color must be int or tuple of matching length".to_string(),
-                    );
+                    __xlate_raise("TypeError", "color must be int or tuple of matching length".to_string());
                 }
                 let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
                 if mode == "RGBA" && out.len() == 3 {
@@ -317,26 +271,22 @@ impl __XlateImage {
         for _ in 0..(w * h) {
             px.extend_from_slice(&px0);
         }
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateImageInner {
-                mode: mode.to_string(),
-                w,
-                h,
-                px,
-                format: None,
-            },
-        )))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
+            mode: mode.to_string(),
+            w,
+            h,
+            px,
+            format: None,
+        })))
     }
     fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateImageInner {
-                mode: mode.to_string(),
-                w,
-                h,
-                px,
-                format: None,
-            },
-        )))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
+            mode: mode.to_string(),
+            w,
+            h,
+            px,
+            format: None,
+        })))
     }
     fn mode(&self) -> String {
         self.0.borrow().mode.clone()
@@ -418,10 +368,7 @@ impl __XlateImage {
                 }
                 "RGB" => out.extend_from_slice(&[r, g, b]),
                 "RGBA" => out.extend_from_slice(&[r, g, b, a]),
-                _ => __xlate_raise(
-                    "ValueError",
-                    format!("conversion from {} to {} not supported", im.mode, mode),
-                ),
+                _ => __xlate_raise("ValueError", format!("conversion from {} to {} not supported", im.mode, mode)),
             }
         }
         __XlateImage::from_inner(mode, im.w, im.h, out)
@@ -449,11 +396,7 @@ impl __XlateImage {
         // source must already match, except L/RGB/RGBA promotion
         // through convert is pixel-identical for the proven modes).
         let dst_mode = self.mode();
-        let src_c = if src.mode() == dst_mode {
-            src.copy()
-        } else {
-            src.convert(&dst_mode)
-        };
+        let src_c = if src.mode() == dst_mode { src.copy() } else { src.convert(&dst_mode) };
         let (sw, sh) = src_c.size();
         if let Some(m) = mask {
             if m.size() != (sw, sh) {
@@ -482,11 +425,7 @@ impl __XlateImage {
                     Some((mw, _mh, mpx, mch)) => {
                         // Mask value: L band, or alpha band of LA/RGBA.
                         let mi = ((sy * mw + sx) as usize) * mch;
-                        let mv = if *mch == 1 {
-                            mpx[mi]
-                        } else {
-                            mpx[mi + mch - 1]
-                        } as u32;
+                        let mv = if *mch == 1 { mpx[mi] } else { mpx[mi + mch - 1] } as u32;
                         for c in 0..ch {
                             let s = src_px[si + c] as u32;
                             let d = im.px[di + c] as u32;
@@ -595,11 +534,7 @@ impl __XlateImage {
             for &byte in data {
                 crc ^= byte as u32;
                 for _ in 0..8 {
-                    crc = if crc & 1 != 0 {
-                        (crc >> 1) ^ 0xedb88320
-                    } else {
-                        crc >> 1
-                    };
+                    crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb88320 } else { crc >> 1 };
                 }
             }
             !crc
@@ -647,10 +582,7 @@ fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
         __xlate_raise("ValueError", "band count does not match mode".to_string());
     }
     let (w, h) = bands[0].size();
-    let band_px: Vec<Vec<u8>> = bands
-        .iter()
-        .map(|b| b.convert("L").0.borrow().px.clone())
-        .collect();
+    let band_px: Vec<Vec<u8>> = bands.iter().map(|b| b.convert("L").0.borrow().px.clone()).collect();
     let mut px = vec![0u8; (w * h) as usize * ch];
     for n in 0..(w * h) as usize {
         for c in 0..ch {
@@ -664,12 +596,7 @@ fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
     if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
         __xlate_raise("ValueError", "images do not match".to_string());
     }
-    let px: Vec<u8> = ai
-        .px
-        .iter()
-        .zip(bi.px.iter())
-        .map(|(&x, &y)| x.abs_diff(y))
-        .collect();
+    let px: Vec<u8> = ai.px.iter().zip(bi.px.iter()).map(|(&x, &y)| x.abs_diff(y)).collect();
     __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
 }
 fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
@@ -716,27 +643,12 @@ impl __XlateImageDraw {
         let i = ((y * im.w + x) as usize) * ch;
         im.px[i..i + ch].copy_from_slice(color);
     }
-    fn rectangle(
-        &self,
-        x0: i64,
-        y0: i64,
-        x1: i64,
-        y1: i64,
-        fill: Option<__XlatePilColor>,
-        outline: Option<__XlatePilColor>,
-        width: i64,
-    ) {
+    fn rectangle(&self, x0: i64, y0: i64, x1: i64, y1: i64, fill: Option<__XlatePilColor>, outline: Option<__XlatePilColor>, width: i64) {
         if x1 < x0 {
-            __xlate_raise(
-                "ValueError",
-                "x1 must be greater than or equal to x0".to_string(),
-            );
+            __xlate_raise("ValueError", "x1 must be greater than or equal to x0".to_string());
         }
         if y1 < y0 {
-            __xlate_raise(
-                "ValueError",
-                "y1 must be greater than or equal to y0".to_string(),
-            );
+            __xlate_raise("ValueError", "y1 must be greater than or equal to y0".to_string());
         }
         let mode = self.img.mode();
         if let Some(f) = &fill {
@@ -803,252 +715,122 @@ impl __XlateImageDraw {
 }
 
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
+struct __XlateStringIO { buf: Vec<char>, pos: usize }
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
+    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
+        if chars.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
         for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
+    fn getvalue(&self) -> String { self.buf.iter().collect() }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if self.pos >= self.buf.len() { return String::new(); }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
+struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
+    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
+        if b.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
         for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
+    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if self.pos >= self.buf.len() { return Vec::new(); }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateTimedelta {
-    pub total_us: i128,
-}
+pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
-        Self {
-            total_us: (days as i128) * 86_400_000_000
-                + (seconds as i128) * 1_000_000
-                + (microseconds as i128),
-        }
+        Self { total_us: (days as i128) * 86_400_000_000 + (seconds as i128) * 1_000_000 + (microseconds as i128) }
     }
-    pub fn from_parts(
-        days: i64,
-        seconds: i64,
-        microseconds: i64,
-        milliseconds: i64,
-        minutes: i64,
-        hours: i64,
-        weeks: i64,
-    ) -> Self {
-        Self {
-            total_us: (weeks as i128) * 604_800_000_000
-                + (days as i128) * 86_400_000_000
-                + (hours as i128) * 3_600_000_000
-                + (minutes as i128) * 60_000_000
-                + (seconds as i128) * 1_000_000
-                + (milliseconds as i128) * 1_000
-                + (microseconds as i128),
-        }
+    pub fn from_parts(days: i64, seconds: i64, microseconds: i64, milliseconds: i64, minutes: i64, hours: i64, weeks: i64) -> Self {
+        Self { total_us: (weeks as i128) * 604_800_000_000 + (days as i128) * 86_400_000_000 + (hours as i128) * 3_600_000_000 + (minutes as i128) * 60_000_000 + (seconds as i128) * 1_000_000 + (milliseconds as i128) * 1_000 + (microseconds as i128) }
     }
-    pub fn from_parts_f64(
-        days: f64,
-        seconds: f64,
-        microseconds: f64,
-        milliseconds: f64,
-        minutes: f64,
-        hours: f64,
-        weeks: f64,
-    ) -> Self {
-        let total_us = weeks * 604_800_000_000.0
-            + days * 86_400_000_000.0
-            + hours * 3_600_000_000.0
-            + minutes * 60_000_000.0
-            + seconds * 1_000_000.0
-            + milliseconds * 1_000.0
-            + microseconds;
-        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
-            __xlate_raise(
-                "OverflowError",
-                "days=999999999; seconds=0; microseconds=0".to_string(),
-            );
-        }
-        Self {
-            total_us: total_us.round_ties_even() as i128,
-        }
+    pub fn from_parts_f64(days: f64, seconds: f64, microseconds: f64, milliseconds: f64, minutes: f64, hours: f64, weeks: f64) -> Self {
+        let total_us = weeks * 604_800_000_000.0 + days * 86_400_000_000.0 + hours * 3_600_000_000.0 + minutes * 60_000_000.0 + seconds * 1_000_000.0 + milliseconds * 1_000.0 + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 { __xlate_raise("OverflowError", "days=999999999; seconds=0; microseconds=0".to_string()); }
+        Self { total_us: total_us.round_ties_even() as i128 }
     }
-    pub fn total_seconds(&self) -> f64 {
-        (self.total_us as f64) / 1_000_000.0
-    }
-    pub fn days(&self) -> i64 {
-        self.total_us.div_euclid(86_400_000_000) as i64
-    }
-    pub fn seconds(&self) -> i64 {
-        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
-    }
-    pub fn microseconds(&self) -> i64 {
-        (self.total_us.rem_euclid(1_000_000)) as i64
-    }
+    pub fn total_seconds(&self) -> f64 { (self.total_us as f64) / 1_000_000.0 }
+    pub fn days(&self) -> i64 { self.total_us.div_euclid(86_400_000_000) as i64 }
+    pub fn seconds(&self) -> i64 { (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64 }
+    pub fn microseconds(&self) -> i64 { (self.total_us.rem_euclid(1_000_000)) as i64 }
 }
 impl std::ops::Add for __XlateTimedelta {
     type Output = Self;
-    fn add(self, rhs: Self) -> Self {
-        Self {
-            total_us: self.total_us + rhs.total_us,
-        }
-    }
+    fn add(self, rhs: Self) -> Self { Self { total_us: self.total_us + rhs.total_us } }
 }
 impl std::ops::Sub for __XlateTimedelta {
     type Output = Self;
-    fn sub(self, rhs: Self) -> Self {
-        Self {
-            total_us: self.total_us - rhs.total_us,
-        }
-    }
+    fn sub(self, rhs: Self) -> Self { Self { total_us: self.total_us - rhs.total_us } }
 }
 impl std::ops::Neg for __XlateTimedelta {
     type Output = Self;
-    fn neg(self) -> Self {
-        Self {
-            total_us: -self.total_us,
-        }
-    }
+    fn neg(self) -> Self { Self { total_us: -self.total_us } }
 }
 impl std::fmt::Display for __XlateTimedelta {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1061,11 +843,8 @@ impl std::fmt::Display for __XlateTimedelta {
         let ss = secs % 60;
         if d != 0 {
             let unit = if d == 1 || d == -1 { "day" } else { "days" };
-            if us != 0 {
-                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
-            } else {
-                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
-            }
+            if us != 0 { write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us) }
+            else { write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss) }
         } else if us != 0 {
             write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
         } else {
@@ -1074,40 +853,17 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateDate {
-    pub year: i64,
-    pub month: i64,
-    pub day: i64,
-}
+pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
-        if year < 1 || year > 9999 || month < 1 || month > 12 {
-            __xlate_raise("ValueError", "date out of range".to_string());
-        }
+        if year < 1 || year > 9999 || month < 1 || month > 12 { __xlate_raise("ValueError", "date out of range".to_string()); }
         let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
-        let dim = match month {
-            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
-            4 | 6 | 9 | 11 => 30,
-            2 => {
-                if leap {
-                    29
-                } else {
-                    28
-                }
-            }
-            _ => 0,
-        };
-        if day < 1 || day > dim {
-            __xlate_raise("ValueError", "day is out of range for month".to_string());
-        }
+        let dim = match month { 1|3|5|7|8|10|12 => 31, 4|6|9|11 => 30, 2 => if leap { 29 } else { 28 }, _ => 0 };
+        if day < 1 || day > dim { __xlate_raise("ValueError", "day is out of range for month".to_string()); }
         Self { year, month, day }
     }
-    pub fn isoformat(&self) -> String {
-        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
-    }
-    pub fn strftime(&self, fmt: &str) -> String {
-        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
-    }
+    pub fn isoformat(&self) -> String { format!("{:04}-{:02}-{:02}", self.year, self.month, self.day) }
+    pub fn strftime(&self, fmt: &str) -> String { __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt) }
     pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1117,9 +873,7 @@ impl __XlateDate {
         era * 146097 + doe - 305
     }
     pub fn from_ordinal(ord: i64) -> Self {
-        if ord < 1 || ord > 3652059 {
-            __xlate_raise("OverflowError", "date value out of range".to_string());
-        }
+        if ord < 1 || ord > 3652059 { __xlate_raise("OverflowError", "date value out of range".to_string()); }
         let z = ord + 305;
         let era = z.div_euclid(146097);
         let doe = z - era * 146097;
@@ -1130,44 +884,28 @@ impl __XlateDate {
         let d = doy - (153 * mp + 2) / 5 + 1;
         let m = mp + if mp < 10 { 3 } else { -9 };
         let y = y + if m <= 2 { 1 } else { 0 };
-        Self {
-            year: y,
-            month: m,
-            day: d,
-        }
+        Self { year: y, month: m, day: d }
     }
 }
 impl std::ops::Sub<__XlateDate> for __XlateDate {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
-        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
-    }
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta { __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0) }
 }
 impl std::ops::Add<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
-        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
-    }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() + rhs.days()) }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
-        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
-    }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() - rhs.days()) }
 }
 impl std::fmt::Display for __XlateDate {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct __XlateTimezone {
-    pub offset_min: i64,
-}
+pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
-    pub fn utc() -> Self {
-        Self { offset_min: 0 }
-    }
+    pub fn utc() -> Self { Self { offset_min: 0 } }
     pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
@@ -1186,42 +924,21 @@ pub struct __XlateDatetime {
     pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    pub fn new(
-        year: i64,
-        month: i64,
-        day: i64,
-        hour: i64,
-        minute: i64,
-        second: i64,
-        microsecond: i64,
-        tz: Option<__XlateTimezone>,
-    ) -> Self {
-        if !(0..24).contains(&hour)
-            || !(0..60).contains(&minute)
-            || !(0..60).contains(&second)
-            || !(0..1_000_000).contains(&microsecond)
-        {
+    pub fn new(year: i64, month: i64, day: i64, hour: i64, minute: i64, second: i64, microsecond: i64, tz: Option<__XlateTimezone>) -> Self {
+        if !(0..24).contains(&hour) || !(0..60).contains(&minute) || !(0..60).contains(&second) || !(0..1_000_000).contains(&microsecond) {
             __xlate_raise("ValueError", "datetime component out of range".to_string());
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour,
-            minute,
-            second,
-            microsecond,
+            hour, minute, second, microsecond,
             offset_min: tz.map(|t| t.offset_min),
         }
     }
     pub fn isoformat(&self) -> String {
-        let base = format!(
-            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
-            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
-        );
+        let base = format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}", self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second);
         let base = if self.microsecond != 0 {
             format!("{}.{:06}", base, self.microsecond)
-        } else {
-            base
-        };
+        } else { base };
         match self.offset_min {
             Some(off) => {
                 let sign = if off < 0 { '-' } else { '+' };
@@ -1232,64 +949,58 @@ impl __XlateDatetime {
         }
     }
     pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+
         let time = match timespec {
+
             "hours" => format!("{:02}", self.hour),
 
             "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
 
             "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
 
-            "milliseconds" => format!(
-                "{:02}:{:02}:{:02}.{:03}",
-                self.hour,
-                self.minute,
-                self.second,
-                self.microsecond / 1000
-            ),
+            "milliseconds" => format!("{:02}:{:02}:{:02}.{:03}", self.hour, self.minute, self.second, self.microsecond / 1000),
 
-            "microseconds" => format!(
-                "{:02}:{:02}:{:02}.{:06}",
-                self.hour, self.minute, self.second, self.microsecond
-            ),
+            "microseconds" => format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond),
 
             "auto" => {
+
                 if self.microsecond != 0 {
-                    format!(
-                        "{:02}:{:02}:{:02}.{:06}",
-                        self.hour, self.minute, self.second, self.microsecond
-                    )
+
+                    format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond)
+
                 } else {
+
                     format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+
                 }
+
             }
 
-            _ => __xlate_raise(
-                "ValueError",
-                format!("Unknown timespec value: {}", timespec),
-            ),
+            _ => __xlate_raise("ValueError", format!("Unknown timespec value: {}", timespec)),
+
         };
 
-        let base = format!(
-            "{:04}-{:02}-{:02}{}{}",
-            self.date.year, self.date.month, self.date.day, sep, time
-        );
+        let base = format!("{:04}-{:02}-{:02}{}{}", self.date.year, self.date.month, self.date.day, sep, time);
 
         match self.offset_min {
+
             Some(off) => {
+
                 let sign = if off < 0 { '-' } else { '+' };
 
                 let a = off.abs();
 
                 format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+
             }
 
             None => base,
+
         }
+
     }
 
-    pub fn date(&self) -> __XlateDate {
-        self.date
-    }
+    pub fn date(&self) -> __XlateDate { self.date }
     pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
@@ -1306,14 +1017,7 @@ impl __XlateDatetime {
         let minute = ((rem % 3600.0) / 60.0) as i64;
         let second = (rem % 60.0) as i64;
         let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
-        Self {
-            date,
-            hour,
-            minute,
-            second,
-            microsecond,
-            offset_min: tz.map(|t| t.offset_min),
-        }
+        Self { date, hour, minute, second, microsecond, offset_min: tz.map(|t| t.offset_min) }
     }
     pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
@@ -1323,17 +1027,14 @@ impl __XlateDatetime {
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
     pub fn fromisoformat(s: &str) -> Self {
-        let bad =
-            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let bad = || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
         let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
             Some((d, r)) => (d, Some(r)),
             None => (t, None),
         };
         let dp: Vec<&str> = date_part.split('-').collect();
-        if dp.len() != 3 {
-            bad();
-        }
+        if dp.len() != 3 { bad(); }
         let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
         let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
         let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
@@ -1351,19 +1052,13 @@ impl __XlateDatetime {
                     let off = &off[1..];
                     let parts: Vec<&str> = off.split(':').collect();
                     let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
-                    let om: i64 = if parts.len() > 1 {
-                        parts[1].parse().unwrap_or_else(|_| bad())
-                    } else {
-                        0
-                    };
+                    let om: i64 = if parts.len() > 1 { parts[1].parse().unwrap_or_else(|_| bad()) } else { 0 };
                     offset_min = Some(sign * (oh * 60 + om));
                     time_part = tp;
                 }
             }
             let tp: Vec<&str> = time_part.split(':').collect();
-            if tp.len() < 2 || tp.len() > 3 {
-                bad();
-            }
+            if tp.len() < 2 || tp.len() > 3 { bad(); }
             hour = tp[0].parse().unwrap_or_else(|_| bad());
             minute = tp[1].parse().unwrap_or_else(|_| bad());
             if tp.len() == 3 {
@@ -1374,20 +1069,14 @@ impl __XlateDatetime {
                 second = sec.parse().unwrap_or_else(|_| bad());
                 if let Some(frac) = frac {
                     let mut f = frac.to_string();
-                    while f.len() < 6 {
-                        f.push('0');
-                    }
+                    while f.len() < 6 { f.push('0'); }
                     microsecond = f[..6].parse().unwrap_or_else(|_| bad());
                 }
             }
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour,
-            minute,
-            second,
-            microsecond,
-            offset_min,
+            hour, minute, second, microsecond, offset_min,
         }
     }
     pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
@@ -1437,20 +1126,14 @@ impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn add(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() + rhs.total_seconds();
-        Self::from_timestamp(
-            ts,
-            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
-        )
+        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
     }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn sub(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() - rhs.total_seconds();
-        Self::from_timestamp(
-            ts,
-            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
-        )
+        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
     }
 }
 impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
@@ -1462,33 +1145,23 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
 }
 impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
-        *self + rhs
-    }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self + rhs }
 }
 impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
-        *self - rhs
-    }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self - rhs }
 }
 impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
-        *self - rhs
-    }
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta { *self - rhs }
 }
 impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
-        self - *rhs
-    }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { self - *rhs }
 }
 impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
-        *self - *rhs
-    }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { *self - *rhs }
 }
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1566,11 +1239,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1590,12 +1259,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1615,12 +1283,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1675,10 +1342,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1716,10 +1380,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1744,9 +1405,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1775,9 +1434,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 pub fn __data_JST() -> __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
-    *DATA.get_or_init(|| {
-        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
-    })
+    *DATA.get_or_init(|| __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0)))
 }
 
 pub const ANALYSIS_WINDOW_DAYS: i64 = 30;
@@ -1808,26 +1465,15 @@ pub fn _record_dt(record: &Value) -> Option<__XlateDatetime> {
         return if dt.tzinfo { dt } else { dt.replace() };
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return if raw
-            .get("tzinfo")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null)
-        {
-            raw
-        } else {
-            raw.replace()
-        };
+        return if raw.get("tzinfo").cloned().unwrap_or(serde_json::Value::Null) { raw } else { raw.replace() };
     }
-    {
-        None
-    }
+    { None }
 }
 
 pub fn analysis_window(now: __XlateDatetime) -> (__XlateDate, __XlateDate) {
     let mut today = now.astimezone(__data_JST()).date();
-    let mut end = ((today) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)));
-    let mut start =
-        ((end) - (__XlateTimedelta::from_parts(ANALYSIS_WINDOW_DAYS - 1, 0, 0, 0, 0, 0, 0)));
+    let mut end = ((today ) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)));
+    let mut start = ((end ) - (__XlateTimedelta::from_parts(ANALYSIS_WINDOW_DAYS - 1, 0, 0, 0, 0, 0, 0)));
     (start, end)
 }
 
@@ -1858,32 +1504,9 @@ impl std::fmt::Display for HourlyProfile {
     }
 }
 impl HourlyProfile {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            averages: Vec::new(),
-            days: 0i64,
-            total: 0i64,
-            peak_hour: 0i64,
-            window_start: __XlateDate::new(1970, 1, 1),
-            window_end: __XlateDate::new(1970, 1, 1),
-        }
-    }
-    pub fn new(
-        averages: Vec<f64>,
-        days: i64,
-        total: i64,
-        peak_hour: i64,
-        window_start: __XlateDate,
-        window_end: __XlateDate,
-    ) -> Self {
-        Self {
-            averages,
-            days,
-            total,
-            peak_hour,
-            window_start,
-            window_end,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { averages: Vec::new(), days: 0i64, total: 0i64, peak_hour: 0i64, window_start: __XlateDate::new(1970, 1, 1), window_end: __XlateDate::new(1970, 1, 1) } }
+    pub fn new(averages: Vec<f64>, days: i64, total: i64, peak_hour: i64, window_start: __XlateDate, window_end: __XlateDate) -> Self {
+        Self { averages, days, total, peak_hour, window_start, window_end }
     }
 }
 
@@ -1901,19 +1524,7 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
         if day < start || day > end {
             continue;
         }
-        let mut counts = daily
-            .entry(day)
-            .or_insert({
-                let __seq = (vec![0]);
-                let __n = (24).max(0) as usize;
-                __seq
-                    .iter()
-                    .cloned()
-                    .cycle()
-                    .take(__seq.len() * __n)
-                    .collect::<Vec<_>>()
-            })
-            .clone();
+        let mut counts = daily.entry(day).or_insert({ let __seq = (vec![0]); let __n = ((24)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }).clone();
         __xlate_index(&counts, local.hour as i64) += 1;
         total += 1;
     }
@@ -1921,48 +1532,9 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
     if days < ANALYSIS_MIN_DAYS {
         return { None };
     }
-    let mut averages = (0..24)
-        .collect::<Vec<i64>>()
-        .iter()
-        .cloned()
-        .map(|hour| {
-            __truediv(
-                (daily
-                    .values()
-                    .cloned()
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .map(|counts| __xlate_index(&counts, hour as i64))
-                    .sum::<i64>() as f64),
-                (days as f64),
-            )
-        })
-        .collect::<Vec<_>>();
-    let mut peak_hour = {
-        let __kf = |__xlate_elem: i64| {
-            let h = __xlate_elem;
-            averages[(h) as usize]
-        };
-        (0..24)
-            .collect::<Vec<i64>>()
-            .iter()
-            .cloned()
-            .map(|__x| (__kf(__x.clone()), __x))
-            .reduce(|__a, __b| {
-                if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) {
-                    __b
-                } else {
-                    __a
-                }
-            })
-            .map(|__p| __p.1)
-            .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
-            })
-    };
-    Some(HourlyProfile::new(
-        averages, days, total, peak_hour, start, end,
-    ))
+    let mut averages = (0..24).collect::<Vec<i64>>().iter().cloned().map(|hour| __truediv((daily.values().cloned().collect::<Vec<_>>().iter().map(|counts| __xlate_index(&counts, hour as i64)).sum::<i64>() as f64), (days as f64))).collect::<Vec<_>>();
+    let mut peak_hour = { let __kf = |__xlate_elem: i64| { let h = __xlate_elem; averages[(h) as usize] }; (0..24).collect::<Vec<i64>>().iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) };
+    Some(HourlyProfile::new(averages, days, total, peak_hour, start, end))
 }
 
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/game/seizon/analysis.py:111:0)
@@ -1975,56 +1547,19 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
     let mut plot_w = width - margin_left - margin_right;
     let mut plot_h = height - margin_top - margin_bottom;
     let mut base_y = margin_top + plot_h;
-    let mut img = __XlateImage::new("RGB", (width), (height), {
-        let __pilcol_0 = _BG;
-        __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
-    });
+    let mut img = __XlateImage::new("RGB", (width), (height), { let __pilcol_0 = _BG; __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut title_font = _font(30);
     let mut label_font = _font(20);
     let mut small_font = _font(17);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut sub = format!(
-        "{} 〜 {}（検知のあった {} 日の平均）",
-        profile.window_start.isoformat(),
-        profile.window_end.isoformat(),
-        profile.days
-    );
+    let mut sub = format!("{} 〜 {}（検知のあった {} 日の平均）", profile.window_start.isoformat(), profile.window_end.isoformat(), profile.days);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut max_avg = if !(profile.averages).is_empty() {
-        profile
-            .averages
-            .iter()
-            .cloned()
-            .reduce(|__a: f64, __b: f64| {
-                if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
-                    __b
-                } else {
-                    __a
-                }
-            })
-            .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
-            })
-    } else {
-        0.0
-    };
+    let mut max_avg = if !(profile.averages).is_empty() { profile.averages.iter().cloned().reduce(|__a: f64, __b: f64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) } else { 0.0 };
     let mut y_max = (max_avg * 1.15).max(0.5);
-    for frac in {
-        let __t = ((0.0, 0.5, 1.0));
-        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-    } {
+    for frac in { let __t = ((0.0, 0.5, 1.0)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
         let mut y = (base_y as f64) - (plot_h as f64) * frac;
-        (draw).line(
-            &vec![
-                ((margin_left), ((y) as i64)),
-                ((width - margin_right), ((y) as i64)),
-            ],
-            {
-                let __pilcol_1 = _GRID;
-                __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2])
-            },
-        );
+        (draw).line(&vec![((margin_left), ((y) as i64)), ((width - margin_right), ((y) as i64))], { let __pilcol_1 = _GRID; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) });
         let mut label = format!("{}", __xlate_pyformat_f64(y_max * frac, ".1f"));
         let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2032,38 +1567,13 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut slot = __truediv((plot_w as f64), 24.0);
     let mut bar_w = slot * 0.68;
-    for (hour, avg) in profile
-        .averages
-        .iter()
-        .cloned()
-        .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
-    {
+    for (hour, avg) in profile.averages.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let mut x0 = (margin_left as f64) + slot * (hour as f64) + __truediv(slot - bar_w, 2.0);
         let mut x1 = x0 + bar_w;
-        let mut bar_h = if avg > 0.0 {
-            (plot_h as f64) * __truediv(avg, y_max)
-        } else {
-            0.0
-        };
-        let mut color = if hour == profile.peak_hour {
-            _BAR_PEAK
-        } else {
-            _BAR
-        };
+        let mut bar_h = if avg > 0.0 { (plot_h as f64) * __truediv(avg, y_max) } else { 0.0 };
+        let mut color = if hour == profile.peak_hour { _BAR_PEAK } else { _BAR };
         if bar_h > 0.0 {
-            (draw).rectangle(
-                ((x0) as i64),
-                (((base_y as f64) - bar_h) as i64),
-                ((x1) as i64),
-                (base_y),
-                Some({
-                    let __pilcol_2 = color;
-                    __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2])
-                }),
-                None,
-                1,
-            );
+            (draw).rectangle(((x0) as i64), (((base_y as f64) - bar_h) as i64), ((x1) as i64), (base_y), Some({ let __pilcol_2 = color; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) }), None, 1);
             let mut value = format!("{}", __xlate_pyformat_f64(avg, ".1f"));
             let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2074,10 +1584,7 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut buf = __XlateBytesIO::new(Vec::new());
-    {
-        let __pil_png = (img).png_bytes();
-        (buf).write(&__pil_png);
-    };
+    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
     buf.getvalue()
 }
 

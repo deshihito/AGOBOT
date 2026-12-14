@@ -1,0 +1,371 @@
+{
+ "rel_path": "core/game/rta/worker.py",
+ "dotted": "core.game.rta.worker",
+ "coverage": {
+  "source": "core/game/rta/worker.py",
+  "from": "python",
+  "to": "rust",
+  "total": 328,
+  "full": 269,
+  "partial": 17,
+  "unsupported": [
+   {
+    "src": "core/game/rta/worker.py:12:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord` has no Rust mapping"
+   },
+   {
+    "src": "core/game/rta/worker.py:16:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
+   },
+   {
+    "src": "core/game/rta/worker.py:21:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _parse_dt, _snowflake_datetime"
+   },
+   {
+    "src": "core/game/rta/worker.py:29:4",
+    "node": "Decorator",
+    "rule": "py-decorator",
+    "reason": "decorator `@tasks.loop(seconds=RECONCILE_SECONDS)` is unsupported by default"
+   },
+   {
+    "src": "core/game/rta/worker.py:46:4",
+    "node": "Decorator",
+    "rule": "py-decorator",
+    "reason": "decorator `@reminder_worker.before_loop` is unsupported by default"
+   },
+   {
+    "src": "core/game/rta/worker.py:47:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `wait_until_ready` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:53:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_mark_sent` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:56:17",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `now` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:57:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/rta/worker.py:57:17",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `fromtimestamp` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:59:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `table` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:60:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `utcnow` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:60:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `isoformat` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:59:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `update` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:59:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `is_` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:59:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `lt` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:59:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:59:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_call` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:62:40",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `table` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:62:40",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:62:40",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `is_` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:62:40",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `order` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:62:40",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `limit` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:62:40",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:62:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_call` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:70:12",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (rem) escape into enclosing scope"
+   },
+   {
+    "src": "core/game/rta/worker.py:93:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_register` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:95:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/rta/worker.py:95:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_cancel` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:98:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `add` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:100:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_mark_sent` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:105:69",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `done` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:108:25",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/game/rta/worker.py:112:15",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/game/rta/worker.py:113:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (delay, offset) escape into enclosing scope"
+   },
+   {
+    "src": "core/game/rta/worker.py:131:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `snapshot` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:133:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fmt` has unannotated parameter(s): value"
+   },
+   {
+    "src": "core/game/rta/worker.py:138:28",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fmt` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/game/rta/worker.py:138:62",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fmt` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/game/rta/worker.py:139:29",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_send_lead` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:136:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `info` has no rule"
+   },
+   {
+    "src": "core/game/rta/worker.py:142:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `warning` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/rta/worker.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/rta/worker.py:2:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/rta/worker.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/rta/worker.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/rta/worker.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/rta/worker.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/rta/worker.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/rta/worker.py:13:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/rta/worker.py:14:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/rta/worker.py:18:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   },
+   {
+    "src": "core/game/rta/worker.py:24:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/rta/worker.py:42:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/game/rta/worker.py:66:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/rta/worker.py:87:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/rta/worker.py:91:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/rta/worker.py:97:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

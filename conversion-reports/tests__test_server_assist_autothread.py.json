@@ -1,0 +1,293 @@
+{
+ "rel_path": "tests/test_server_assist_autothread.py",
+ "dotted": "tests.test_server_assist_autothread",
+ "coverage": {
+  "source": "tests/test_server_assist_autothread.py",
+  "from": "python",
+  "to": "rust",
+  "total": 645,
+  "full": 595,
+  "partial": 40,
+  "unsupported": [
+   {
+    "src": "tests/test_server_assist_autothread.py:40:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `permissions_for` has unannotated parameter(s): member"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:159:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "addCleanup setattr on a non-mock target is unsupported"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:171:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "addCleanup setattr on a non-mock target is unsupported"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:175:15",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:178:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `wait` has no rule"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:181:30",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:184:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:189:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:213:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI ._values attribute is unsupported"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:222:14",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method callback has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_server_assist_autothread.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:7:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:16:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:31:33",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:47:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:51:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:56:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:69:19",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:80:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:121:25",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:163:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:194:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:194:40",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:197:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:202:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:205:17",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:209:18",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:214:22",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:216:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:13:15",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_server_assist_autothread.py:14:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

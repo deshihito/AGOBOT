@@ -1,0 +1,503 @@
+{
+ "rel_path": "core/general/web_search.py",
+ "dotted": "core.general.web_search",
+ "coverage": {
+  "source": "core/general/web_search.py",
+  "from": "python",
+  "to": "rust",
+  "total": 478,
+  "full": 396,
+  "partial": 15,
+  "unsupported": [
+   {
+    "src": "core/general/web_search.py:6:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `ipaddress` has no Rust mapping"
+   },
+   {
+    "src": "core/general/web_search.py:8:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `socket` has no Rust mapping"
+   },
+   {
+    "src": "core/general/web_search.py:10:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `urllib.parse` has no Rust mapping"
+   },
+   {
+    "src": "core/general/web_search.py:12:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `aiohttp` has no Rust mapping"
+   },
+   {
+    "src": "core/general/web_search.py:13:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `aiohttp.abc` has no Rust mapping"
+   },
+   {
+    "src": "core/general/web_search.py:14:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `aiohttp.resolver` has no Rust mapping"
+   },
+   {
+    "src": "core/general/web_search.py:15:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `bs4` has no Rust mapping"
+   },
+   {
+    "src": "core/general/web_search.py:32:4",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (ip) escape into enclosing scope"
+   },
+   {
+    "src": "core/general/web_search.py:40:13",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `urlparse` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:45:4",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (port) escape into enclosing scope"
+   },
+   {
+    "src": "core/general/web_search.py:51:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `lower` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:51:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `rstrip` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:52:61",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `endswith` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:54:4",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (addresses) escape into enclosing scope"
+   },
+   {
+    "src": "core/general/web_search.py:61:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from AbstractResolver is not supported in v1"
+   },
+   {
+    "src": "core/general/web_search.py:78:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:78:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `aiohttp.TCPConnector` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:79:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:79:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `aiohttp.ClientSession` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:83:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `urljoin` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:84:13",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `urlparse` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:85:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `parse_qs` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:86:7",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:87:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `unquote` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:91:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:92:7",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `startswith` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:94:21",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/general/web_search.py:94:47",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/general/web_search.py:108:8",
+    "node": "AsyncWith",
+    "rule": null,
+    "reason": "statement AsyncWith is not supported in v1"
+   },
+   {
+    "src": "core/general/web_search.py:154:49",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `quote_plus` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:155:4",
+    "node": "AsyncWith",
+    "rule": null,
+    "reason": "statement AsyncWith is not supported in v1"
+   },
+   {
+    "src": "core/general/web_search.py:157:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `BeautifulSoup` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:159:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:160:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select_one` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:161:27",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:166:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select_one` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:168:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:168:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_text` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:168:21",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/general/web_search.py:170:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:170:23",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_text` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:170:23",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/general/web_search.py:178:48",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `quote_plus` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:179:4",
+    "node": "AsyncWith",
+    "rule": null,
+    "reason": "statement AsyncWith is not supported in v1"
+   },
+   {
+    "src": "core/general/web_search.py:181:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `BeautifulSoup` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:182:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:183:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select_one` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:184:27",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:189:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select_one` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:189:55",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select_one` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:191:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:191:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_text` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:191:21",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/general/web_search.py:193:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:193:23",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_text` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:193:23",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/general/web_search.py:201:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `BeautifulSoup` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:202:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:202:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_text` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:203:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `soup` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/web_search.py:204:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `decompose` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:205:11",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `find` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:205:32",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `find` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:206:31",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/web_search.py:206:31",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_text` has no rule"
+   },
+   {
+    "src": "core/general/web_search.py:207:11",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/general/web_search.py:214:4",
+    "node": "AsyncWith",
+    "rule": null,
+    "reason": "statement AsyncWith is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/web_search.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/web_search.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `base64` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/web_search.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/web_search.py:23:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `BODY_CHUNK_SIZE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/web_search.py:24:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ALLOWED_PORTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/web_search.py:24:16",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/web_search.py:41:28",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/web_search.py:52:19",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/web_search.py:95:22",
+    "node": "Call",
+    "rule": "py-stdlib-base64",
+    "reason": "invalid base64 input is not rejected like CPython"
+   },
+   {
+    "src": "core/general/web_search.py:159:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/web_search.py:182:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/web_search.py:203:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/web_search.py:234:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

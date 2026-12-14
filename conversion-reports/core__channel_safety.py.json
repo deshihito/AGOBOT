@@ -1,0 +1,30 @@
+{
+ "rel_path": "core/channel_safety.py",
+ "dotted": "core.channel_safety",
+ "coverage": {
+  "source": "core/channel_safety.py",
+  "from": "python",
+  "to": "rust",
+  "total": 8,
+  "full": 6,
+  "partial": 0,
+  "unsupported": [
+   {
+    "src": "core/channel_safety.py:21:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `is_hidden_channel` has unannotated parameter(s): channel"
+   },
+   {
+    "src": "core/channel_safety.py:29:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `channel_display_name` has unannotated parameter(s): channel"
+   }
+  ],
+  "partial_notes": [],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": []
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "rel_path": "core/general/circulation/worldbox_discord.py",
+ "dotted": "core.general.circulation.worldbox_discord",
+ "coverage": {
+  "source": "core/general/circulation/worldbox_discord.py",
+  "from": "python",
+  "to": "rust",
+  "total": 502,
+  "full": 465,
+  "partial": 35,
+  "unsupported": [
+   {
+    "src": "core/general/circulation/worldbox_discord.py:101:55",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `isdigit` has no rule"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:216:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "field `_guild_channels_provider` has no usable type annotation (from the __init__ parameter)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/circulation/worldbox_discord.py:23:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:24:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:25:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:26:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:27:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:30:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:41:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `BOARD_TTL_MS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:47:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_CHANNEL_ID_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:47:17",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:48:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_RELAY_FORMAT_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:48:19",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:49:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_MENTION_PATTERNS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:50:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:51:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:52:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:54:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_CONTROL_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:54:14",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:77:21",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:79:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:97:15",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:100:15",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:101:11",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:157:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:171:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:209:13",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/general/circulation/worldbox_discord.py:211:12",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

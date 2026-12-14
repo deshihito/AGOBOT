@@ -1,0 +1,375 @@
+{
+ "rel_path": "core/game/trpg/cog.py",
+ "dotted": "core.game.trpg.cog",
+ "coverage": {
+  "source": "core/game/trpg/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 547,
+  "full": 488,
+  "partial": 10,
+  "unsupported": [
+   {
+    "src": "core/game/trpg/cog.py:25:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
+   },
+   {
+    "src": "core/game/trpg/cog.py:47:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:60:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:63:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:66:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_save` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:74:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_cancel` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:97:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:106:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:112:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:116:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:127:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_check_owner` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:133:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_occupation` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:139:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_interests` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:145:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_reroll` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:159:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_create` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:166:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `finish` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:193:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:205:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:208:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:211:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_delete` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:219:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_cancel` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:238:12",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:242:12",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:245:12",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:248:12",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:256:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_check_owner` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:262:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_create` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:269:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_edit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:276:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_delete` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:285:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `apply_edit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:311:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:392:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_start_session` has unannotated parameter(s): interaction, channel"
+   },
+   {
+    "src": "core/game/trpg/cog.py:436:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:438:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:440:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:442:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:444:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .trpg_session_key attribute is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:447:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_session_for` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:455:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_message` has unannotated parameter(s): message"
+   },
+   {
+    "src": "core/game/trpg/cog.py:462:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_resolve` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:517:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_roll` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:528:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_status` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:538:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_end` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/trpg/cog.py:566:30",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .get_channel() is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:568:40",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .fetch_channel() is unsupported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:571:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:571:26",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   },
+   {
+    "src": "core/game/trpg/cog.py:572:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/trpg/cog.py:572:26",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/trpg/cog.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/trpg/cog.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/trpg/cog.py:16:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/trpg/cog.py:17:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/trpg/cog.py:27:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/trpg/cog.py:95:20",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/trpg/cog.py:104:20",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/trpg/cog.py:306:19",
+    "node": "Call",
+    "rule": "py-stdlib-random",
+    "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+   },
+   {
+    "src": "core/game/trpg/cog.py:561:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/trpg/cog.py:575:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

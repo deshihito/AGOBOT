@@ -1,0 +1,99 @@
+{
+ "rel_path": "core/general/judgement/cog.py",
+ "dotted": "core.general.judgement.cog",
+ "coverage": {
+  "source": "core/general/judgement/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 101,
+  "full": 88,
+  "partial": 7,
+  "unsupported": [
+   {
+    "src": "core/general/judgement/cog.py:4:0",
+    "node": "Import",
+    "rule": "py-import-typing",
+    "reason": "import `typing` has runtime use (Literal) and is not erased"
+   },
+   {
+    "src": "core/general/judgement/cog.py:9:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `pydantic` has no Rust mapping"
+   },
+   {
+    "src": "core/general/judgement/cog.py:22:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel"
+   },
+   {
+    "src": "core/general/judgement/cog.py:81:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_build_rating_model` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/general/judgement/cog.py:98:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from commands.Cog is not supported in v1"
+   },
+   {
+    "src": "core/general/judgement/cog.py:12:4",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `needle` has no Rust mapping"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/judgement/cog.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/judgement/cog.py:2:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/judgement/cog.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/judgement/cog.py:6:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/general/judgement/cog.py:7:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/general/judgement/cog.py:8:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/general/judgement/cog.py:24:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

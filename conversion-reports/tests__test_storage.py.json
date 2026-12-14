@@ -1,0 +1,365 @@
+{
+ "rel_path": "tests/test_storage.py",
+ "dotted": "tests.test_storage",
+ "coverage": {
+  "source": "tests/test_storage.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1145,
+  "full": 1079,
+  "partial": 30,
+  "unsupported": [
+   {
+    "src": "tests/test_storage.py:30:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `json.load` has no rule"
+   },
+   {
+    "src": "tests/test_storage.py:39:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:40:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:47:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:48:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:55:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:56:15",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:57:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:60:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:67:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:68:15",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:69:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:72:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:79:15",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:80:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:83:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:100:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:112:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:122:18",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:125:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:126:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:135:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:136:14",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:137:17",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:140:18",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:143:18",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "tests/test_storage.py:147:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:155:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:161:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:193:8",
+    "node": "With",
+    "rule": "py-stdlib-unittest",
+    "reason": "variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope"
+   },
+   {
+    "src": "tests/test_storage.py:197:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:200:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:212:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_storage.py:222:41",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `Exception` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_storage.py:223:42",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `Exception` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_storage.py:240:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_storage.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_storage.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_storage.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_storage.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_storage.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_storage.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_storage.py:11:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_storage.py:21:19",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_storage.py:25:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `store` inferred from same-module call sites/defaults: client: Option<FakeKVSupabase>"
+   },
+   {
+    "src": "tests/test_storage.py:25:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `store` inferred as `KVStore`"
+   },
+   {
+    "src": "tests/test_storage.py:28:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `local` inferred as `Value`"
+   },
+   {
+    "src": "tests/test_storage.py:29:8",
+    "node": "With",
+    "rule": "py-with-open",
+    "reason": "with open(..., 'r') lowered to std::fs file handle"
+   },
+   {
+    "src": "tests/test_storage.py:180:33",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_storage.py:198:19",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_storage.py:215:8",
+    "node": "With",
+    "rule": "py-with-open",
+    "reason": "with open(..., 'w') lowered to std::fs file handle"
+   },
+   {
+    "src": "tests/test_storage.py:226:14",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_storage.py:227:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_storage.py:233:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `store` inferred from same-module call sites/defaults: client: FakeKVSupabase"
+   },
+   {
+    "src": "tests/test_storage.py:233:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `store` inferred as `KVStore`"
+   },
+   {
+    "src": "tests/test_storage.py:12:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_storage.py:13:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

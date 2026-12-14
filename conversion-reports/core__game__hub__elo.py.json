@@ -1,0 +1,165 @@
+{
+ "rel_path": "core/game/hub/elo.py",
+ "dotted": "core.game.hub.elo",
+ "coverage": {
+  "source": "core/game/hub/elo.py",
+  "from": "python",
+  "to": "rust",
+  "total": 220,
+  "full": 186,
+  "partial": 24,
+  "unsupported": [
+   {
+    "src": "core/game/hub/elo.py:48:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function match_changes: return type annotation has no Rust equivalent in v1"
+   },
+   {
+    "src": "core/game/hub/elo.py:54:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function draw_changes: return type annotation has no Rust equivalent in v1"
+   },
+   {
+    "src": "core/game/hub/elo.py:101:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `_key` has unannotated parameter `user_id`"
+   },
+   {
+    "src": "core/game/hub/elo.py:109:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `record_match` has unannotated parameter `guild_id`"
+   },
+   {
+    "src": "core/game/hub/elo.py:126:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `record_draw` has unannotated parameter `guild_id`"
+   },
+   {
+    "src": "core/game/hub/elo.py:141:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `top` has unannotated parameter `guild_id`"
+   },
+   {
+    "src": "core/game/hub/elo.py:163:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `record_match_safely` has unannotated parameter(s): guild_id, winner_id, loser_id"
+   },
+   {
+    "src": "core/game/hub/elo.py:171:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `record_draw_safely` has unannotated parameter(s): guild_id, user_a, user_b"
+   },
+   {
+    "src": "core/game/hub/elo.py:179:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `format_draw_line` has unannotated parameter(s): player_a, player_b"
+   },
+   {
+    "src": "core/game/hub/elo.py:187:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `format_match_line` has unannotated parameter(s): winner, loser"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/hub/elo.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `copy` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/elo.py:19:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/elo.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/elo.py:21:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/elo.py:22:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/elo.py:23:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/elo.py:28:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/hub/elo.py:41:16",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   },
+   {
+    "src": "core/game/hub/elo.py:72:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "core/game/hub/elo.py:84:15",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "core/game/hub/elo.py:95:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "mkdir mode/permissions are not modelled"
+   },
+   {
+    "src": "core/game/hub/elo.py:97:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+   },
+   {
+    "src": "core/game/hub/elo.py:104:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `get` inferred from same-module call sites/defaults: guild_id: i64, user_id: i64"
+   },
+   {
+    "src": "core/game/hub/elo.py:153:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "rel_path": "core/game/ruins/cog.py",
+ "dotted": "core.game.ruins.cog",
+ "coverage": {
+  "source": "core/game/ruins/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 223,
+  "full": 210,
+  "partial": 9,
+  "unsupported": [
+   {
+    "src": "core/game/ruins/cog.py:72:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/ruins/cog.py:108:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_run` has unannotated parameter(s): channel"
+   },
+   {
+    "src": "core/game/ruins/cog.py:126:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_play` has unannotated parameter(s): channel"
+   },
+   {
+    "src": "core/game/ruins/cog.py:162:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_decision_phase` has unannotated parameter(s): channel"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/ruins/cog.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/ruins/cog.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/ruins/cog.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/ruins/cog.py:13:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/ruins/cog.py:14:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/ruins/cog.py:21:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/ruins/cog.py:38:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/ruins/cog.py:45:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

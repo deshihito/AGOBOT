@@ -1,0 +1,322 @@
+{
+ "rel_path": "core/support/panel_v2.py",
+ "dotted": "core.support.panel_v2",
+ "coverage": {
+  "source": "core/support/panel_v2.py",
+  "from": "python",
+  "to": "rust",
+  "total": 488,
+  "full": 432,
+  "partial": 24,
+  "unsupported": [
+   {
+    "src": "core/support/panel_v2.py:5:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `inspect` has no Rust mapping"
+   },
+   {
+    "src": "core/support/panel_v2.py:7:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `traceback` has no Rust mapping"
+   },
+   {
+    "src": "core/support/panel_v2.py:46:7",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:47:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:72:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:72:50",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:72:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:72:50",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:93:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:128:8",
+    "node": "Yield",
+    "rule": null,
+    "reason": "expression Yield is not supported in v1"
+   },
+   {
+    "src": "core/support/panel_v2.py:146:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:150:34",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `type` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:150:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:150:34",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `type` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/panel_v2.py:180:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `delete` has no rule"
+   },
+   {
+    "src": "core/support/panel_v2.py:193:4",
+    "node": "Assign",
+    "rule": "py-class-var",
+    "reason": "class variable `_OWN_NAMES` has no determinable type"
+   },
+   {
+    "src": "core/support/panel_v2.py:195:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `__setattr__` has unannotated parameter(s): name, value"
+   },
+   {
+    "src": "core/support/panel_v2.py:207:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `__getattr__` has unannotated parameter(s): name"
+   },
+   {
+    "src": "core/support/panel_v2.py:218:23",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method embed has no rule"
+   },
+   {
+    "src": "core/support/panel_v2.py:226:20",
+    "node": "Call",
+    "rule": "py-discord-ui",
+    "reason": "discord.ui.Container argument types are not provable"
+   },
+   {
+    "src": "core/support/panel_v2.py:238:21",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method interaction_check has no rule"
+   },
+   {
+    "src": "core/support/panel_v2.py:240:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_error` has unannotated parameter(s): item"
+   },
+   {
+    "src": "core/support/panel_v2.py:261:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `refresh` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/support/panel_v2.py:297:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `show` has unannotated parameter(s): interaction, category_id, page"
+   },
+   {
+    "src": "core/support/panel_v2.py:324:12",
+    "node": "Call",
+    "rule": "py-discord-ui",
+    "reason": "discord.ui.Container argument types are not provable"
+   },
+   {
+    "src": "core/support/panel_v2.py:335:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `edit_panel_v2` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/panel_v2.py:363:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `edit_message_v2` has unannotated parameter(s): message"
+   },
+   {
+    "src": "core/support/panel_v2.py:374:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `track_panel_message` has unannotated parameter(s): panel, message"
+   },
+   {
+    "src": "core/support/panel_v2.py:384:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `track_panel_from_interaction` has unannotated parameter(s): panel, interaction"
+   },
+   {
+    "src": "core/support/panel_v2.py:403:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `wrap_panel_view` has unannotated parameter(s): view"
+   },
+   {
+    "src": "core/support/panel_v2.py:409:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `edit_panel_view` has unannotated parameter(s): interaction, button"
+   },
+   {
+    "src": "core/support/panel_v2.py:423:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `edit_panel_with_files` has unannotated parameter(s): interaction, view"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/panel_v2.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/panel_v2.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/panel_v2.py:9:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/panel_v2.py:11:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/panel_v2.py:42:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/panel_v2.py:50:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/panel_v2.py:53:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/panel_v2.py:72:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/panel_v2.py:79:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/panel_v2.py:90:49",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/panel_v2.py:92:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/panel_v2.py:99:13",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/panel_v2.py:105:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/panel_v2.py:106:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/panel_v2.py:158:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `track_message` inferred from same-module call sites/defaults: message: __XlateNamespace"
+   },
+   {
+    "src": "core/support/panel_v2.py:182:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/support/panel_v2.py:232:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `interaction_check` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+   },
+   {
+    "src": "core/support/panel_v2.py:293:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `embed` inferred as `()`"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

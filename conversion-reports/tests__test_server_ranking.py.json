@@ -1,0 +1,287 @@
+{
+ "rel_path": "tests/test_server_ranking.py",
+ "dotted": "tests.test_server_ranking",
+ "coverage": {
+  "source": "tests/test_server_ranking.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1016,
+  "full": 971,
+  "partial": 34,
+  "unsupported": [
+   {
+    "src": "tests/test_server_ranking.py:16:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.server_ranking.board` has unresolved symbol(s): render_board_png"
+   },
+   {
+    "src": "tests/test_server_ranking.py:24:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `dict` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:25:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `dict` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:184:8",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "field `_section` has no usable type annotation (from the __init__ parameter)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:192:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `FakeSettings` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:194:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `FakeSettings` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:196:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `FakeSettings` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:204:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.server_analytics.store` has unresolved symbol(s): ServerAnalyticsStore"
+   },
+   {
+    "src": "tests/test_server_ranking.py:212:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `today` has no rule"
+   },
+   {
+    "src": "tests/test_server_ranking.py:212:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `isoformat` has no rule"
+   },
+   {
+    "src": "tests/test_server_ranking.py:299:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_server_ranking.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_server_ranking.py:18:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `TODAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_server_ranking.py:21:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_day` inferred from same-module call sites/defaults: messages: i64, users: Option<HashMap<i64, i64>>, vc_seconds: Option<HashMap<i64, i64>>"
+   },
+   {
+    "src": "tests/test_server_ranking.py:21:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_day` inferred as `Value`"
+   },
+   {
+    "src": "tests/test_server_ranking.py:34:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_snapshot` inferred from same-module call sites/defaults: days: Value"
+   },
+   {
+    "src": "tests/test_server_ranking.py:34:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_snapshot` inferred as `Value`"
+   },
+   {
+    "src": "tests/test_server_ranking.py:45:49",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:46:70",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:72:32",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:73:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:82:18",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:83:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:102:36",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:103:56",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:113:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_snapshots` inferred as `Value`"
+   },
+   {
+    "src": "tests/test_server_ranking.py:115:65",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:116:65",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:117:66",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:126:25",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_server_ranking.py:127:25",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_server_ranking.py:131:57",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_server_ranking.py:132:25",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_server_ranking.py:201:8",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_server_ranking.py:202:8",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_server_ranking.py:206:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_server_ranking.py:206:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_server_ranking.py:216:16",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_server_ranking.py:232:16",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:235:50",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:261:38",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:276:38",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:286:38",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_server_ranking.py:287:48",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "rel_path": "tests/test_auto_defer.py",
+ "dotted": "tests.test_auto_defer",
+ "coverage": {
+  "source": "tests/test_auto_defer.py",
+  "from": "python",
+  "to": "rust",
+  "total": 428,
+  "full": 359,
+  "partial": 35,
+  "unsupported": [
+   {
+    "src": "tests/test_auto_defer.py:24:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): auto_defer_exempt, defer_if_not_done, send_or_followup"
+   },
+   {
+    "src": "tests/test_auto_defer.py:49:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `discord.InteractionResponded` has no rule"
+   },
+   {
+    "src": "tests/test_auto_defer.py:49:47",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_holder` has no rule"
+   },
+   {
+    "src": "tests/test_auto_defer.py:55:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `discord.InteractionResponded` has no rule"
+   },
+   {
+    "src": "tests/test_auto_defer.py:55:47",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_holder` has no rule"
+   },
+   {
+    "src": "tests/test_auto_defer.py:61:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `discord.InteractionResponded` has no rule"
+   },
+   {
+    "src": "tests/test_auto_defer.py:61:47",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `_holder` has no rule"
+   },
+   {
+    "src": "tests/test_auto_defer.py:75:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fake_interaction` has unannotated parameter(s): interaction_type"
+   },
+   {
+    "src": "tests/test_auto_defer.py:94:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `make_view` has unannotated parameter(s): callback"
+   },
+   {
+    "src": "tests/test_auto_defer.py:107:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_error` has unannotated parameter(s): interaction, error, item"
+   },
+   {
+    "src": "tests/test_auto_defer.py:120:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `dispatch` has unannotated parameter `view`"
+   },
+   {
+    "src": "tests/test_auto_defer.py:125:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:127:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `slow` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "tests/test_auto_defer.py:137:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .on_error attribute is unsupported"
+   },
+   {
+    "src": "tests/test_auto_defer.py:147:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:149:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fast` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "tests/test_auto_defer.py:158:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:160:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `respond_then_work` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "tests/test_auto_defer.py:171:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `slow` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "tests/test_auto_defer.py:179:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:181:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `slow` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "tests/test_auto_defer.py:185:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .auto_defer attribute is unsupported"
+   },
+   {
+    "src": "tests/test_auto_defer.py:190:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:193:8",
+    "node": "Decorator",
+    "rule": "py-decorator",
+    "reason": "decorator `@auto_defer_exempt` is unsupported by default"
+   },
+   {
+    "src": "tests/test_auto_defer.py:193:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `slow_modal_opener` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "tests/test_auto_defer.py:210:8",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "tests/test_auto_defer.py:216:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SlowModal` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_auto_defer.py:217:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_auto_defer.py:229:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:235:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:256:30",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:258:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `discord.InteractionResponded` has no rule"
+   },
+   {
+    "src": "tests/test_auto_defer.py:265:22",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tests/test_auto_defer.py:267:41",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_auto_defer.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_auto_defer.py:17:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_auto_defer.py:21:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_auto_defer.py:36:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_auto_defer.py:44:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_done` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_auto_defer.py:66:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_auto_defer.py:70:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `send` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_auto_defer.py:72:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_auto_defer.py:247:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `make_view` inferred as `GamePanelView`"
+   },
+   {
+    "src": "tests/test_auto_defer.py:254:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

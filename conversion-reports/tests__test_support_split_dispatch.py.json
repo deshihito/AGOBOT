@@ -1,0 +1,527 @@
+{
+ "rel_path": "tests/test_support_split_dispatch.py",
+ "dotted": "tests.test_support_split_dispatch",
+ "coverage": {
+  "source": "tests/test_support_split_dispatch.py",
+  "from": "python",
+  "to": "rust",
+  "total": 758,
+  "full": 646,
+  "partial": 75,
+  "unsupported": [
+   {
+    "src": "tests/test_support_split_dispatch.py:13:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:48:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:71:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:87:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:89:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:96:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:98:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:105:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:107:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:119:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_not_awaited` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:120:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:122:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:123:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:126:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:138:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:146:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_not_awaited` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:147:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:149:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:150:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:158:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:159:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:166:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:166:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once_with` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:167:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `reset_mock` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:169:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:169:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once_with` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:170:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `reset_mock` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:172:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once_with` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:179:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:179:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once_with` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:181:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `reset_mock` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:183:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:183:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once_with` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:193:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once_with` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:197:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once_with` has no rule"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:202:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:227:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyPanel"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_support_split_dispatch.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:4:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:9:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:15:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `NEW_VALUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:15:13",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:26:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `REMOVED_VALUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:26:17",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:30:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:31:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:32:13",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:34:30",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:39:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:40:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:41:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:42:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:46:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `make_cog` inferred from same-module call sites/defaults: cogs: HashMap<String, __XlateNamespace>"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:46:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `make_cog` inferred as `SupportCog`"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:47:10",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:54:17",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:59:17",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:65:19",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:70:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:72:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:83:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:84:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:92:19",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:93:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:101:19",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:102:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:110:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:116:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:128:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:134:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:141:20",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:143:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:153:20",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:155:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:162:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:175:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:187:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:190:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:222:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:240:25",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:243:25",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:10:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_support_split_dispatch.py:11:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

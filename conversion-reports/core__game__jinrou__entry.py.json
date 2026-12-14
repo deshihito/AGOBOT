@@ -1,0 +1,249 @@
+{
+ "rel_path": "core/game/jinrou/entry.py",
+ "dotted": "core.game.jinrou.entry",
+ "coverage": {
+  "source": "core/game/jinrou/entry.py",
+  "from": "python",
+  "to": "rust",
+  "total": 186,
+  "full": 148,
+  "partial": 14,
+  "unsupported": [
+   {
+    "src": "core/game/jinrou/entry.py:9:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.user_names` has unresolved symbol(s): fallback_name, resolve_display_names"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:20:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): _is_wolf_side"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:23:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.jinrou.helpers` has unresolved symbol(s): _guide_role_lookup, _get_display_role, _check_and_reveal_ura_yakushoku"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:25:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.jinrou.ratings` has unresolved symbol(s): calculate_elo_change, can_end_game"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:27:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:28:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:40:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:40:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `eq` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:40:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:42:25",
+    "node": "Subscript",
+    "rule": "py-try-untyped-subscript",
+    "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:42:25",
+    "node": "Subscript",
+    "rule": "py-try-untyped-subscript",
+    "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:53:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:53:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `eq` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:53:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:54:14",
+    "node": "Subscript",
+    "rule": "py-try-untyped-subscript",
+    "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:57:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:58:35",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:59:41",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:62:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `eq` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:62:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:64:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:69:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `get_top_ratings` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:79:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from LifecycleMixin, GameLoopMixin, AutoplayMixin, ResultsMixin, commands.Cog is not supported in v1"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:181:10",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .add_cog() is unsupported"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/jinrou/entry.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:7:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:12:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:13:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `math` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:34:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:46:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/game/jinrou/entry.py:66:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

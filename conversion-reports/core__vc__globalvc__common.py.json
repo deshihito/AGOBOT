@@ -1,0 +1,148 @@
+{
+ "rel_path": "core/vc/globalvc/common.py",
+ "dotted": "core.vc.globalvc.common",
+ "coverage": {
+  "source": "core/vc/globalvc/common.py",
+  "from": "python",
+  "to": "rust",
+  "total": 66,
+  "full": 45,
+  "partial": 16,
+  "unsupported": [
+   {
+    "src": "core/vc/globalvc/common.py:16:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.opus` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:18:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ext` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:22:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:25:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:28:4",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `numpy` has no Rust mapping"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/vc/globalvc/common.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:15:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:17:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:32:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:37:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `FRAME_SIZE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:39:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `FRAME_BYTE_SIZE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:51:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `GLOBAL_MUSIC_SOURCE_NAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:51:28",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/vc/globalvc/common.py:51:38",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

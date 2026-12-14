@@ -1,0 +1,238 @@
+{
+ "rel_path": "core/vc/music/ui.py",
+ "dotted": "core.vc.music.ui",
+ "coverage": {
+  "source": "core/vc/music/ui.py",
+  "from": "python",
+  "to": "rust",
+  "total": 47,
+  "full": 11,
+  "partial": 17,
+  "unsupported": [
+   {
+    "src": "core/vc/music/ui.py:2:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
+   },
+   {
+    "src": "core/vc/music/ui.py:16:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `yt_dlp` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/music/ui.py:19:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.ext` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/music/ui.py:22:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `numpy` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/music/ui.py:23:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `scipy` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/music/ui.py:24:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `numpy` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/music/ui.py:27:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord.opus` has no Rust mapping"
+   },
+   {
+    "src": "core/vc/music/ui.py:29:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+   },
+   {
+    "src": "core/vc/music/ui.py:30:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
+   },
+   {
+    "src": "core/vc/music/ui.py:40:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_require_same_vc` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/vc/music/ui.py:64:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/vc/music/ui.py:133:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/vc/music/ui.py:177:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/vc/music/ui.py:386:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/vc/music/ui.py:412:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Button is not supported in v1"
+   },
+   {
+    "src": "core/vc/music/ui.py:432:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/vc/music/ui.py:457:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `build_music_panel_layout` has unannotated parameter(s): cog"
+   },
+   {
+    "src": "core/vc/music/ui.py:509:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/vc/music/ui.py:524:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/vc/music/ui.py:1:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/music/ui.py:3:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/music/ui.py:4:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/vc/music/ui.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:12:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `math` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:21:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:25:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/vc/music/ui.py:35:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   },
+   {
+    "src": "core/vc/music/ui.py:37:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "rel_path": "core/general/role_shop/cog.py",
+ "dotted": "core.general.role_shop.cog",
+ "coverage": {
+  "source": "core/general/role_shop/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 384,
+  "full": 334,
+  "partial": 15,
+  "unsupported": [
+   {
+    "src": "core/general/role_shop/cog.py:30:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.economy_image` has unresolved symbol(s): render_panel_png"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:35:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, wrap_panel_view"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:55:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `strftime` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:67:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:67:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:92:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:210:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:243:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:274:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:307:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:362:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `is_running` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:363:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `start` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:365:8",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:365:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `create_task` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:368:11",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `is_running` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:369:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `cancel` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:374:18",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .wait_until_ready() is unsupported"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:393:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `snapshot` has unannotated parameter(s): guild"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:408:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `show_shop` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:427:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `open_manage` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:449:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_bot_can_manage` has unannotated parameter(s): guild, role"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:460:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_operator_can_manage` has unannotated parameter(s): operator"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:465:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `register_product` has unannotated parameter(s): guild, role, operator"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:484:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `unregister_product` has unannotated parameter(s): guild, operator"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:505:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `buy` has unannotated parameter(s): guild, member"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:549:4",
+    "node": "Decorator",
+    "rule": "py-decorator",
+    "reason": "decorator `@tasks.loop(minutes=10)` is unsupported by default"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:552:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `maybe_flush` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:557:4",
+    "node": "Decorator",
+    "rule": "py-decorator",
+    "reason": "decorator `@sweep_loop.before_loop` is unsupported by default"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:558:14",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .wait_until_ready() is unsupported"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:565:20",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .get_guild() is unsupported"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:570:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_role` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:571:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_member` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:574:35",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `fetch_member` has no rule"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:579:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:579:26",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `remove_roles` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/role_shop/cog.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:21:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:22:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:23:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:25:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:26:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:38:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:51:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:84:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:377:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:498:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_wallet` inferred as `Option<Value>`"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:554:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:562:21",
+    "node": "MethodCall",
+    "rule": "py-stdlib-datetime",
+    "reason": "naive now() modelled in UTC"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:564:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/general/role_shop/cog.py:581:20",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

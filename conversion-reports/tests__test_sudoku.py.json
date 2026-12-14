@@ -1,0 +1,113 @@
+{
+ "rel_path": "tests/test_sudoku.py",
+ "dotted": "tests.test_sudoku",
+ "coverage": {
+  "source": "tests/test_sudoku.py",
+  "from": "python",
+  "to": "rust",
+  "total": 143,
+  "full": 128,
+  "partial": 6,
+  "unsupported": [
+   {
+    "src": "tests/test_sudoku.py:6:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.sudoku.sudoku` has unresolved symbol(s): is_complete_and_valid, solve"
+   },
+   {
+    "src": "tests/test_sudoku.py:9:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `givens_count` has unannotated parameter(s): grid"
+   },
+   {
+    "src": "tests/test_sudoku.py:18:16",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_sudoku.py:19:32",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `is_complete_and_valid` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_sudoku.py:34:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `solve` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_sudoku.py:35:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_sudoku.py:47:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_sudoku.py:56:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `is_complete_and_valid` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_sudoku.py:59:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `is_complete_and_valid` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_sudoku.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_sudoku.py:15:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_sudoku.py:27:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_sudoku.py:34:23",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_sudoku.py:54:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_sudoku.py:57:21",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

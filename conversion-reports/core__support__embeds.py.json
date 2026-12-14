@@ -1,0 +1,26 @@
+{
+ "rel_path": "core/support/embeds.py",
+ "dotted": "core.support.embeds",
+ "coverage": {
+  "source": "core/support/embeds.py",
+  "from": "python",
+  "to": "rust",
+  "total": 12,
+  "full": 11,
+  "partial": 1,
+  "unsupported": [],
+  "partial_notes": [
+   {
+    "src": "core/support/embeds.py:10:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

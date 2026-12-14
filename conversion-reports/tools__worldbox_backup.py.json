@@ -1,0 +1,123 @@
+{
+ "rel_path": "tools/worldbox_backup.py",
+ "dotted": "tools.worldbox_backup",
+ "coverage": {
+  "source": "tools/worldbox_backup.py",
+  "from": "python",
+  "to": "rust",
+  "total": 208,
+  "full": 182,
+  "partial": 24,
+  "unsupported": [
+   {
+    "src": "tools/worldbox_backup.py:78:16",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "tools/worldbox_backup.py:92:16",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tools/worldbox_backup.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tools/worldbox_backup.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tools/worldbox_backup.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tools/worldbox_backup.py:19:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tools/worldbox_backup.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tools/worldbox_backup.py:77:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tools/worldbox_backup.py:85:29",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tools/worldbox_backup.py:86:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tools/worldbox_backup.py:94:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tools/worldbox_backup.py:97:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tools/worldbox_backup.py:22:0",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tools/worldbox_backup.py:110:11",
+    "node": "Call",
+    "rule": "py-stdlib-argparse",
+    "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+   },
+   {
+    "src": "tools/worldbox_backup.py:114:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+   },
+   {
+    "src": "tools/worldbox_backup.py:118:26",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tools/worldbox_backup.py:120:20",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

@@ -1,0 +1,383 @@
+{
+ "rel_path": "tests/test_poker_table.py",
+ "dotted": "tests.test_poker_table",
+ "coverage": {
+  "source": "tests/test_poker_table.py",
+  "from": "python",
+  "to": "rust",
+  "total": 985,
+  "full": 918,
+  "partial": 53,
+  "unsupported": [
+   {
+    "src": "tests/test_poker_table.py:20:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): distribute_pot, settle_hand"
+   },
+   {
+    "src": "tests/test_poker_table.py:83:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_poker_table.py:90:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_poker_table.py:99:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_poker_table.py:109:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_poker_table.py:125:28",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `distribute_pot` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_poker_table.py:136:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `settle_hand` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_poker_table.py:146:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `_change_balance` has unannotated parameter `user_id`"
+   },
+   {
+    "src": "tests/test_poker_table.py:173:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
+   },
+   {
+    "src": "tests/test_poker_table.py:188:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_poker_table.py:218:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_poker_table.py:226:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_poker_table.py:234:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_poker_table.py:251:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_poker_table.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_poker_table.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_poker_table.py:11:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_poker_table.py:12:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_poker_table.py:14:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_poker_table.py:24:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `user` inferred from same-module call sites/defaults: uid: i64"
+   },
+   {
+    "src": "tests/test_poker_table.py:24:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `user` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_poker_table.py:25:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_poker_table.py:30:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:32:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_poker_table.py:39:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:50:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:61:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:68:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:83:39",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:83:62",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_poker_table.py:89:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:90:39",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:90:62",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_poker_table.py:98:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:99:39",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:99:62",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_poker_table.py:108:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:109:39",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:109:54",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_poker_table.py:118:28",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_poker_table.py:119:19",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_poker_table.py:121:21",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_poker_table.py:123:16",
+    "node": "Call",
+    "rule": "py-set-method",
+    "reason": "set pop returns an arbitrary element"
+   },
+   {
+    "src": "tests/test_poker_table.py:124:21",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_poker_table.py:127:58",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_poker_table.py:128:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_poker_table.py:132:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:133:24",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:134:17",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:135:21",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_poker_table.py:135:44",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "tests/test_poker_table.py:136:59",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_poker_table.py:141:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_poker_table.py:143:24",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "tests/test_poker_table.py:167:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_poker_table.py:177:29",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_poker_table.py:243:8",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_poker_table.py:244:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_poker_table.py:244:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_poker_table.py:15:0",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

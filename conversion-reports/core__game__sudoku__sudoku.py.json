@@ -1,0 +1,129 @@
+{
+ "rel_path": "core/game/sudoku/sudoku.py",
+ "dotted": "core.game.sudoku.sudoku",
+ "coverage": {
+  "source": "core/game/sudoku/sudoku.py",
+  "from": "python",
+  "to": "rust",
+  "total": 161,
+  "full": 143,
+  "partial": 10,
+  "unsupported": [
+   {
+    "src": "core/game/sudoku/sudoku.py:24:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_candidates` has unannotated parameter(s): grid"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:31:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_find_empty_mrv` has unannotated parameter(s): grid"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:45:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `count_solutions` has unannotated parameter(s): grid"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:68:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `solve` has unannotated parameter(s): grid"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:94:8",
+    "node": "Assign",
+    "rule": "py-assign-target",
+    "reason": "assignment target is unsupported"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:96:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `shuffle` has no rule"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:136:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `is_complete_and_valid` has unannotated parameter(s): board"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:152:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `board_text` has unannotated parameter(s): board, givens"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/sudoku/sudoku.py:12:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:87:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_full_solution` inferred as `Vec<Vec<i64>>`"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:88:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:97:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:108:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `generate` inferred as `(Vec<Vec<i64>>, Vec<Vec<i64>>)`"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:112:13",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:113:12",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:116:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/sudoku/sudoku.py:132:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `daily_puzzle` inferred as `(Vec<Vec<i64>>, Vec<Vec<i64>>)`"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

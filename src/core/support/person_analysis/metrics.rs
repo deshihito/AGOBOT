@@ -17,16 +17,13 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -156,7 +153,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -177,7 +177,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -205,7 +208,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -216,7 +222,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -224,14 +234,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -246,14 +262,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -265,7 +286,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -304,8 +326,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -315,16 +343,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -335,10 +360,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -354,7 +385,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -376,7 +411,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -427,8 +464,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -436,7 +479,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -475,7 +520,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -487,7 +534,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -524,7 +574,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -571,31 +624,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -605,7 +639,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -638,24 +675,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -779,7 +830,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -849,10 +901,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -861,29 +910,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -893,10 +930,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -906,9 +940,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -923,18 +956,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -953,115 +978,32 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1099,10 +1041,7 @@ impl<T> __XlateDeque<T> {
                 __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
             }
         }
-        Self {
-            items: std::collections::VecDeque::new(),
-            maxlen,
-        }
+        Self { items: std::collections::VecDeque::new(), maxlen }
     }
     pub fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
         let mut __d = Self::new(maxlen);
@@ -1228,11 +1167,7 @@ impl<T: PartialEq> __XlateDeque<T> {
     }
     pub fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
         let __len = self.items.len() as i64;
-        let mut __s = if __start < 0 {
-            __len + __start
-        } else {
-            __start
-        };
+        let mut __s = if __start < 0 { __len + __start } else { __start };
         if __s < 0 {
             __s = 0;
         }
@@ -1264,9 +1199,15 @@ impl<T: std::fmt::Debug> std::fmt::Display for __XlateDeque<T> {
         // CPython repr: deque([1, 2]) / deque([1, 2], maxlen=3).
         // Element Debug matches repr for the modelled scalar
         // and container element types.
-        let __items: Vec<String> = self.items.iter().map(|__x| format!("{:?}", __x)).collect();
+        let __items: Vec<String> =
+            self.items.iter().map(|__x| format!("{:?}", __x)).collect();
         match self.maxlen {
-            Some(__m) => write!(__f, "deque([{}], maxlen={})", __items.join(", "), __m),
+            Some(__m) => write!(
+                __f,
+                "deque([{}], maxlen={})",
+                __items.join(", "),
+                __m
+            ),
             None => write!(__f, "deque([{}])", __items.join(", ")),
         }
     }
@@ -1277,7 +1218,10 @@ impl<T: PartialEq> PartialEq for __XlateDeque<T> {
     }
 }
 impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
-    fn serialize<S: serde::Serializer>(&self, __serializer: S) -> Result<S::Ok, S::Error> {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        __serializer: S,
+    ) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeSeq;
         let mut __seq = __serializer.serialize_seq(Some(self.items.len()))?;
         for __x in &self.items {
@@ -1358,11 +1302,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1382,12 +1322,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1407,12 +1346,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1467,10 +1405,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1508,10 +1443,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1536,9 +1468,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1564,13 +1494,7 @@ pub const DAMPING: f64 = 0.85;
 pub const BETWEENNESS_MAX_NODES: i64 = 2000;
 
 pub fn nodes_of(edges: HashMap<i64, HashMap<i64, i64>>) -> HashSet<i64> {
-    let mut nodes: HashSet<i64> = (edges)
-        .keys()
-        .cloned()
-        .collect::<Vec<_>>()
-        .into_iter()
-        .copied()
-        .collect::<std::collections::HashSet<_>>();
+    let mut nodes: HashSet<i64> = (edges).keys().cloned().collect::<Vec<_>>().into_iter().copied().collect::<std::collections::HashSet<_>>();
     for outs in edges.values().cloned().collect::<Vec<_>>() {
         nodes.extend(outs.iter().cloned());
     }
@@ -1578,123 +1502,36 @@ pub fn nodes_of(edges: HashMap<i64, HashMap<i64, i64>>) -> HashSet<i64> {
 }
 
 pub fn out_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
-    edges
-        .get(&user_id)
-        .cloned()
-        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-        .values()
-        .into_iter()
-        .sum::<i64>()
+    edges.get(&user_id).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).values().into_iter().sum::<i64>()
 }
 
 pub fn in_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
-    edges
-        .values()
-        .cloned()
-        .collect::<Vec<_>>()
-        .iter()
-        .map(|outs| outs.get(&user_id).cloned().unwrap_or(0))
-        .sum::<i64>()
+    edges.values().cloned().collect::<Vec<_>>().iter().map(|outs| outs.get(&user_id).cloned().unwrap_or(0)).sum::<i64>()
 }
 
-pub fn pagerank(
-    edges: HashMap<i64, HashMap<i64, i64>>,
-    damping: f64,
-    tol: f64,
-    max_iter: i64,
-) -> HashMap<i64, f64> {
-    let mut nodes = {
-        let mut __v = nodes_of(edges).iter().cloned().collect::<Vec<_>>();
-        let __rev = false;
-        __v.sort_by(|__a, __b| {
-            let __o = __a.cmp(__b);
-            if __rev {
-                __o.reverse()
-            } else {
-                __o
-            }
-        });
-        __v
-    };
+pub fn pagerank(edges: HashMap<i64, HashMap<i64, i64>>, damping: f64, tol: f64, max_iter: i64) -> HashMap<i64, f64> {
+    let mut nodes = { let mut __v = nodes_of(edges).iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
     let mut n = ((nodes).len() as i64);
     if n == 0 {
         return HashMap::new();
     }
-    let mut out_weight = nodes
-        .iter()
-        .map(|u| {
-            (
-                (*u),
-                edges
-                    .get(&(*u))
-                    .cloned()
-                    .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-                    .values()
-                    .into_iter()
-                    .sum::<i64>(),
-            )
-        })
-        .collect::<std::collections::HashMap<_, _>>();
-    let mut rank = nodes
-        .iter()
-        .map(|u| ((*u), __truediv(1.0, (n as f64))))
-        .collect::<std::collections::HashMap<_, _>>();
+    let mut out_weight = nodes.iter().map(|u| ((*u), edges.get(&(*u)).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).values().into_iter().sum::<i64>())).collect::<std::collections::HashMap<_, _>>();
+    let mut rank = nodes.iter().map(|u| ((*u), __truediv(1.0, (n as f64)))).collect::<std::collections::HashMap<_, _>>();
     let mut base = __truediv(1.0 - damping, (n as f64));
     for _ in 0..max_iter {
-        let mut dangling = nodes
-            .iter()
-            .filter(|u| out_weight[(**u) as usize] == 0)
-            .map(|u| {
-                rank.get(&(*u))
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u))))
-                    .clone()
-            })
-            .sum::<i64>();
-        let mut new = nodes
-            .iter()
-            .map(|v| ((*v), base + __truediv(damping * dangling, (n as f64))))
-            .collect::<std::collections::HashMap<_, _>>();
+        let mut dangling = nodes.iter().filter(|u| out_weight[((**u)) as usize] == 0).map(|u| rank.get(&(*u)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u)))).clone()).sum::<i64>();
+        let mut new = nodes.iter().map(|v| ((*v), base + __truediv(damping * dangling, (n as f64)))).collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
             let mut weight = out_weight[(u) as usize];
             if weight == 0 {
                 continue;
             }
-            let mut share = __truediv(
-                damping
-                    * rank
-                        .get(&u)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
-                        .clone(),
-                (weight as f64),
-            );
-            for (v, w) in edges
-                .get(&u)
-                .cloned()
-                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-                .iter()
-            {
-                {
-                    let __v = share * w;
-                    let __slot = new
-                        .get_mut(&v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
-                    *__slot += __v;
-                }
+            let mut share = __truediv(damping * rank.get(&u).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u))).clone(), (weight as f64));
+            for (v, w) in edges.get(&u).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter() {
+                { let __v = share * w; let __slot = new.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
         }
-        let mut delta = nodes
-            .iter()
-            .map(|v| {
-                (new.get(&(*v))
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v))))
-                    .clone()
-                    - rank
-                        .get(&(*v))
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v))))
-                        .clone())
-                .abs()
-            })
-            .sum::<i64>();
+        let mut delta = nodes.iter().map(|v| (new.get(&(*v)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v)))).clone() - rank.get(&(*v)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v)))).clone()).abs()).sum::<i64>();
         rank = new;
         if delta < tol {
             break;
@@ -1703,179 +1540,50 @@ pub fn pagerank(
     rank
 }
 
-pub fn betweenness(
-    edges: HashMap<i64, HashMap<i64, i64>>,
-    max_nodes: i64,
-) -> Option<HashMap<i64, f64>> {
+pub fn betweenness(edges: HashMap<i64, HashMap<i64, i64>>, max_nodes: i64) -> Option<HashMap<i64, f64>> {
     let mut nodes = nodes_of(edges);
     if ((nodes).len() as i64) > max_nodes {
         return { None };
     }
-    let mut adjacency = nodes
-        .iter()
-        .map(|u| {
-            ((*u), {
-                let mut __v = edges
-                    .get(&(*u))
-                    .cloned()
-                    .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-                    .clone();
-                let __rev = false;
-                __v.sort_by(|__a, __b| {
-                    let __o = __a.cmp(__b);
-                    if __rev {
-                        __o.reverse()
-                    } else {
-                        __o
-                    }
-                });
-                __v
-            })
-        })
-        .collect::<std::collections::HashMap<_, _>>();
-    let mut centrality = nodes
-        .iter()
-        .map(|v| ((*v), 0.0))
-        .collect::<std::collections::HashMap<_, _>>();
-    for s in {
-        let mut __v = nodes.iter().cloned().collect::<Vec<_>>();
-        let __rev = false;
-        __v.sort_by(|__a, __b| {
-            let __o = __a.cmp(__b);
-            if __rev {
-                __o.reverse()
-            } else {
-                __o
-            }
-        });
-        __v
-    } {
+    let mut adjacency = nodes.iter().map(|u| ((*u), { let mut __v = edges.get(&(*u)).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })).collect::<std::collections::HashMap<_, _>>();
+    let mut centrality = nodes.iter().map(|v| ((*v), 0.0)).collect::<std::collections::HashMap<_, _>>();
+    for s in { let mut __v = nodes.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
         let mut stack: Vec<i64> = Vec::<i64>::new();
-        let mut predecessors: HashMap<i64, Vec<i64>> = nodes
-            .iter()
-            .map(|w| ((*w), vec![]))
-            .collect::<std::collections::HashMap<_, _>>(
-        );
-        let mut sigma = nodes
-            .iter()
-            .cloned()
-            .map(|__k| (__k.clone(), (0).clone()))
-            .collect::<std::collections::HashMap<i64, i64>>();
+        let mut predecessors: HashMap<i64, Vec<i64>> = nodes.iter().map(|w| ((*w), vec![])).collect::<std::collections::HashMap<_, _>>();
+        let mut sigma = nodes.iter().cloned().map(|__k| (__k.clone(), (0).clone())).collect::<std::collections::HashMap<i64, i64>>();
         sigma.insert(s, 1);
-        let mut dist = nodes
-            .iter()
-            .cloned()
-            .map(|__k| (__k.clone(), (-1).clone()))
-            .collect::<std::collections::HashMap<i64, i64>>();
+        let mut dist = nodes.iter().cloned().map(|__k| (__k.clone(), (-1).clone())).collect::<std::collections::HashMap<i64, i64>>();
         dist.insert(s, 0);
         let mut queue = __XlateDeque::from_vec(vec![s].iter().cloned().collect::<Vec<i64>>(), None);
         while !(queue).is_empty() {
             let mut v = (queue).popleft();
             stack.push(v);
             for w in adjacency.get(v, ()) {
-                if dist
-                    .get(&w)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                    .clone()
-                    < 0
-                {
+                if dist.get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone() < 0 {
                     queue.push(w);
-                    dist.insert(
-                        w,
-                        dist.get(&v)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                            .clone()
-                            + 1,
-                    );
+                    dist.insert(w, dist.get(&v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v))).clone() + 1);
                 }
-                if dist
-                    .get(&w)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                    .clone()
-                    == dist
-                        .get(&v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                        .clone()
-                        + 1
-                {
-                    {
-                        let __v = sigma
-                            .get(&v)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                            .clone();
-                        let __slot = sigma.get_mut(&w).unwrap_or_else(|| {
-                            __xlate_raise("KeyError", "key not found".to_string())
-                        });
-                        *__slot += __v;
-                    }
-                    predecessors
-                        .get(&w)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                        .clone()
-                        .push(v);
+                if dist.get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone() == dist.get(&v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v))).clone() + 1 {
+                    { let __v = sigma.get(&v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v))).clone(); let __slot = sigma.get_mut(&w).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
+                    predecessors.get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone().push(v);
                 }
             }
         }
-        let mut delta = nodes
-            .iter()
-            .cloned()
-            .map(|__k| (__k.clone(), (0.0).clone()))
-            .collect::<std::collections::HashMap<i64, f64>>();
+        let mut delta = nodes.iter().cloned().map(|__k| (__k.clone(), (0.0).clone())).collect::<std::collections::HashMap<i64, f64>>();
         while !(stack).is_empty() {
             let mut w = stack.pop().unwrap();
-            for v in predecessors
-                .get(&w)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                .clone()
-            {
-                {
-                    let __v = __truediv(
-                        (sigma
-                            .get(&v)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                            .clone() as f64),
-                        (sigma
-                            .get(&w)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                            .clone() as f64),
-                    ) * (1.0
-                        + delta
-                            .get(&w)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                            .clone());
-                    let __slot = delta
-                        .get_mut(&v)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
-                    *__slot += __v;
-                }
+            for v in predecessors.get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone() {
+                { let __v = __truediv((sigma.get(&v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v))).clone() as f64), (sigma.get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone() as f64)) * (1.0 + delta.get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone()); let __slot = delta.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
             if w != s {
-                {
-                    let __v = delta
-                        .get(&w)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
-                        .clone();
-                    let __slot = centrality
-                        .get_mut(&w)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
-                    *__slot += __v;
-                }
+                { let __v = delta.get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone(); let __slot = centrality.get_mut(&w).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
         }
     }
     let mut n = ((nodes).len() as i64);
     if n > 2 {
         let mut scale = __truediv(1.0, ((n - 1) * (n - 2) as f64));
-        centrality = centrality
-            .iter()
-            .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<_>>()
-            .iter()
-            .filter_map(|__comp_item| {
-                let (v, c) = __comp_item.clone();
-                Some((v, c * scale))
-            })
-            .collect::<std::collections::HashMap<_, _>>();
+        centrality = centrality.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (v, c) = __comp_item.clone(); Some((v, c * scale)) }).collect::<std::collections::HashMap<_, _>>();
     }
     Some(centrality)
 }
@@ -1883,124 +1591,37 @@ pub fn betweenness(
 pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i64)> {
     let mut undirected: HashMap<i64, HashSet<i64>> = HashMap::new();
     for (src, outs) in edges.iter() {
-        undirected
-            .entry(src)
-            .or_insert({
-                let __src: HashSet<Value> = (std::collections::HashSet::new());
-                __src
-                    .into_iter()
-                    .map(|__x| (__x).as_i64().unwrap())
-                    .collect::<HashSet<i64>>()
-            })
-            .clone();
+        undirected.entry(src).or_insert({ let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() }).clone();
         for dst in (outs).keys().cloned().collect::<Vec<_>>().into_iter() {
-            undirected
-                .entry(dst)
-                .or_insert({
-                    let __src: HashSet<Value> = (std::collections::HashSet::new());
-                    __src
-                        .into_iter()
-                        .map(|__x| (__x).as_i64().unwrap())
-                        .collect::<HashSet<i64>>()
-                })
-                .clone();
-            {
-                undirected
-                    .get(&src)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", src)))
-                    .clone()
-                    .insert(dst);
-            };
-            {
-                undirected
-                    .get(&dst)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", dst)))
-                    .clone()
-                    .insert(src);
-            };
+            undirected.entry(dst).or_insert({ let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() }).clone();
+            { undirected.get(&src).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", src))).clone().insert(dst); };
+            { undirected.get(&dst).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", dst))).clone().insert(src); };
         }
     }
-    let mut seen: HashSet<i64> = {
-        let __src: HashSet<Value> = (std::collections::HashSet::new());
-        __src
-            .into_iter()
-            .map(|__x| (__x).as_i64().unwrap())
-            .collect::<HashSet<i64>>()
-    };
+    let mut seen: HashSet<i64> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() };
     let mut groups: Vec<HashSet<i64>> = Vec::<HashSet<i64>>::new();
-    for start in {
-        let mut __v = undirected.clone();
-        let __rev = false;
-        __v.sort_by(|__a, __b| {
-            let __o = __a.cmp(__b);
-            if __rev {
-                __o.reverse()
-            } else {
-                __o
-            }
-        });
-        __v
-    } {
+    for start in { let mut __v = undirected.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
         if seen.contains(&start) {
             continue;
         }
-        let mut group: HashSet<i64> = {
-            let __src: HashSet<Value> = (std::collections::HashSet::new());
-            __src
-                .into_iter()
-                .map(|__x| (__x).as_i64().unwrap())
-                .collect::<HashSet<i64>>()
-        };
+        let mut group: HashSet<i64> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() };
         let mut stack = vec![start];
-        {
-            seen.insert(start);
-        };
+        { seen.insert(start); };
         while !(stack).is_empty() {
             let mut current = stack.pop().unwrap();
-            {
-                group.insert(current);
-            };
-            for neighbor in undirected
-                .get(&current)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", current)))
-                .clone()
-                .iter()
-                .cloned()
-            {
+            { group.insert(current); };
+            for neighbor in undirected.get(&current).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", current))).clone().iter().cloned() {
                 if !seen.contains(&neighbor) {
-                    {
-                        seen.insert(neighbor);
-                    };
+                    { seen.insert(neighbor); };
                     stack.push(neighbor);
                 }
             }
         }
         groups.push(group.clone());
     }
-    groups.sort_by_cached_key(|g| {
-        (
-            -((*g).len() as i64),
-            (*g).iter()
-                .cloned()
-                .reduce(|__a: i64, __b: i64| {
-                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) {
-                        __b
-                    } else {
-                        __a
-                    }
-                })
-                .unwrap_or_else(|| {
-                    __xlate_raise("ValueError", "min() iterable argument is empty".to_string())
-                }),
-        )
-    });
+    groups.sort_by_cached_key(|g| (-(((*g)).len() as i64), (*g).iter().cloned().reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "min() iterable argument is empty".to_string()))));
     let mut result: HashMap<i64, (String, i64)> = HashMap::new();
-    for (index, group) in groups
-        .iter()
-        .cloned()
-        .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 1, __x))
-    {
+    for (index, group) in groups.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
         for user_id in group.iter().cloned() {
             result.insert(user_id, (format!("C{}", index), ((group).len() as i64)));
         }
@@ -2008,18 +1629,9 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
     result
 }
 
-pub fn top_partners(
-    edges: HashMap<i64, HashMap<i64, i64>>,
-    user_id: i64,
-    limit: i64,
-) -> Vec<(i64, i64, i64)> {
+pub fn top_partners(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64, limit: i64) -> Vec<(i64, i64, i64)> {
     let mut partners: HashMap<i64, Vec<i64>> = HashMap::new();
-    for (other, sent) in edges
-        .get(&user_id)
-        .cloned()
-        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-        .iter()
-    {
+    for (other, sent) in edges.get(&user_id).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter() {
         if other != user_id {
             partners.entry(other).or_insert(vec![0, 0]).clone()[0 as usize] = sent;
         }
@@ -2033,67 +1645,15 @@ pub fn top_partners(
             partners.entry(other).or_insert(vec![0, 0]).clone()[1 as usize] = received;
         }
     }
-    let mut rows = partners
-        .iter()
-        .map(|(__k, __v)| (__k.clone(), __v.clone()))
-        .collect::<Vec<_>>()
-        .iter()
-        .filter_map(|__comp_item| {
-            let (other, counts) = __comp_item.clone();
-            Some((
-                other,
-                __xlate_index(&counts, 0 as i64),
-                __xlate_index(&counts, 1 as i64),
-            ))
-        })
-        .collect::<Vec<_>>();
-    rows.sort_by_cached_key(|row| (-((*row).1 + (*row).2), -(*row).1, (*row).0));
+    let mut rows = partners.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (other, counts) = __comp_item.clone(); Some((other, __xlate_index(&counts, 0 as i64), __xlate_index(&counts, 1 as i64))) }).collect::<Vec<_>>();
+    rows.sort_by_cached_key(|row| (-(((*row)).1 + ((*row)).2), -((*row)).1, ((*row)).0));
     __xlate_slice_vec(&rows, None, Some(limit as i64), None)
 }
 
 pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
-    let mut indexed = {
-        let __v = (hist).clone();
-        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            {
-                let __src: Vec<i64> = (__v.unwrap());
-                __src
-                    .into_iter()
-                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                    .collect::<Vec<Value>>()
-            }
-        } else {
-            {
-                let __src: Vec<String> = (vec![]);
-                __src
-                    .into_iter()
-                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                    .collect::<Vec<Value>>()
-            }
-        }
-    }
-    .iter()
-    .enumerate()
-    .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
-    .collect::<Vec<_>>()
-    .iter()
-    .filter_map(|__comp_item| {
-        let (hour, count) = __comp_item.clone();
-        if __xlate_value_compare(">", &count, &serde_json::to_value(&(0)).unwrap()) {
-            Some((count, hour))
-        } else {
-            None
-        }
-    })
-    .collect::<Vec<_>>();
-    indexed.sort_by_cached_key(|item| (__xlate_value_unary("-", &(*item).0), (*item).1));
-    __xlate_slice_vec(&indexed, None, Some(limit as i64), None)
-        .iter()
-        .filter_map(|__comp_item| {
-            let (_count, hour) = __comp_item.clone();
-            Some(hour)
-        })
-        .collect::<Vec<_>>()
+    let mut indexed = { let __v = (hist).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { { let __src: Vec<i64> = (__v.unwrap()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (hour, count) = __comp_item.clone(); if __xlate_value_compare(">", &count, &serde_json::to_value(&(0)).unwrap()) { Some((count, hour)) } else { None } }).collect::<Vec<_>>();
+    indexed.sort_by_cached_key(|item| (__xlate_value_unary("-", &((*item)).0), ((*item)).1));
+    __xlate_slice_vec(&indexed, None, Some(limit as i64), None).iter().filter_map(|__comp_item| { let (_count, hour) = __comp_item.clone(); Some(hour) }).collect::<Vec<_>>()
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
@@ -2126,35 +1686,9 @@ impl std::fmt::Display for PersonMetrics {
     }
 }
 impl PersonMetrics {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            sent: 0i64,
-            received: 0i64,
-            pagerank: 0.0f64,
-            betweenness: None,
-            cluster_label: None,
-            cluster_size: 0i64,
-            partners: Vec::new(),
-        }
-    }
-    pub fn new(
-        sent: i64,
-        received: i64,
-        pagerank: f64,
-        betweenness: Option<f64>,
-        cluster_label: Option<String>,
-        cluster_size: i64,
-        partners: Vec<(i64, i64, i64)>,
-    ) -> Self {
-        Self {
-            sent,
-            received,
-            pagerank,
-            betweenness,
-            cluster_label,
-            cluster_size,
-            partners,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { sent: 0i64, received: 0i64, pagerank: 0.0f64, betweenness: None, cluster_label: None, cluster_size: 0i64, partners: Vec::new() } }
+    pub fn new(sent: i64, received: i64, pagerank: f64, betweenness: Option<f64>, cluster_label: Option<String>, cluster_size: i64, partners: Vec<(i64, i64, i64)>) -> Self {
+        Self { sent, received, pagerank, betweenness, cluster_label, cluster_size, partners }
     }
 }
 
@@ -2162,46 +1696,8 @@ pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMe
     let mut ranks = pagerank(edges, 0.85, 0.000001, 100);
     let mut centrality = betweenness(edges, 2000);
     let mut clusters = components(edges);
-    let (mut label, mut size) = clusters
-        .get(&user_id)
-        .cloned()
-        .map(|__v| {
-            let __t = (__v);
-            (Some(__t.0), __t.1)
-        })
-        .unwrap_or({
-            let __t = (((), 0));
-            (
-                {
-                    let _ = (__t.0);
-                    None
-                },
-                __t.1,
-            )
-        });
-    PersonMetrics::new(
-        out_total(edges, user_id),
-        in_total(edges, user_id),
-        ranks.get(&user_id).cloned().unwrap_or(0.0),
-        if centrality.is_some() {
-            Some(
-                centrality
-                    .clone()
-                    .unwrap()
-                    .get(&user_id)
-                    .cloned()
-                    .unwrap_or(0.0),
-            )
-        } else {
-            {
-                let _ = (());
-                None
-            }
-        },
-        label,
-        size,
-        top_partners(edges, user_id, 6),
-    )
+    let (mut label, mut size) = clusters.get(&user_id).cloned().map(|__v| { let __t = (__v); (Some(__t.0), __t.1) }).unwrap_or({ let __t = (((), 0)); ({ let _ = (__t.0); None }, __t.1) });
+    PersonMetrics::new(out_total(edges, user_id), in_total(edges, user_id), ranks.get(&user_id).cloned().unwrap_or(0.0), if centrality.is_some() { Some(centrality.clone().unwrap().get(&user_id).cloned().unwrap_or(0.0)) } else { { let _ = (()); None } }, label, size, top_partners(edges, user_id, 6))
 }
 
 fn main() {}

@@ -1,0 +1,351 @@
+{
+ "rel_path": "core/support/public_ranking/snapshot.py",
+ "dotted": "core.support.public_ranking.snapshot",
+ "coverage": {
+  "source": "core/support/public_ranking/snapshot.py",
+  "from": "python",
+  "to": "rust",
+  "total": 728,
+  "full": 673,
+  "partial": 31,
+  "unsupported": [
+   {
+    "src": "core/support/public_ranking/snapshot.py:209:17",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `now` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:260:22",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `isoformat` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:275:4",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.exp.exp_board` has unresolved symbol(s): build_rows"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:276:4",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:279:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `build_rows` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:285:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:285:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:285:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `order` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:285:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `limit` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:285:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:293:22",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:304:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `select` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:304:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `eq` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:304:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:304:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `order` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:304:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `order` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:304:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `range` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:304:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `execute` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:324:36",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:338:15",
+    "node": "Slice",
+    "rule": "py-slice",
+    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:339:32",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:341:32",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:353:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_collect_server_boards` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:414:18",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/public_ranking/snapshot.py:22:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:23:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:28:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:58:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:78:40",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:79:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:91:16",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:105:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:106:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:118:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `sort_key` inferred as `(i64, String, i64)`"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:135:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:160:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:212:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:225:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:233:62",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:234:62",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:235:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:253:14",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:272:4",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:319:61",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:320:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:321:50",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:322:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:328:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:338:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:340:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:342:18",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:342:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:343:20",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:343:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/public_ranking/snapshot.py:344:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

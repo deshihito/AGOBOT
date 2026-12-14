@@ -1,0 +1,196 @@
+{
+ "rel_path": "tests/test_support_worldbox_state.py",
+ "dotted": "tests.test_support_worldbox_state",
+ "coverage": {
+  "source": "tests/test_support_worldbox_state.py",
+  "from": "python",
+  "to": "rust",
+  "total": 185,
+  "full": 152,
+  "partial": 20,
+  "unsupported": [
+   {
+    "src": "tests/test_support_worldbox_state.py:5:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `ast` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:6:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `importlib.util` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:13:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_load_state_module` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:23:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `ast.parse` has no rule"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:25:11",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:27:19",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:28:27",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `ast.literal_eval` has no rule"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:35:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:35:12",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `build_state_lines` has no rule"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:59:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:59:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `build_state_lines` has no rule"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:71:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:71:16",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `build_state_lines` has no rule"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_support_worldbox_state.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:10:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:23:21",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:24:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:26:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:88:34",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:91:16",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:92:15",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:93:13",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:93:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:94:42",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:94:8",
+    "node": "Call",
+    "rule": "py-set-method",
+    "reason": "set update lowered to HashSet extend"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:96:26",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:95:4",
+    "node": "Call",
+    "rule": "py-set-method",
+    "reason": "set update lowered to HashSet extend"
+   },
+   {
+    "src": "tests/test_support_worldbox_state.py:99:32",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "rel_path": "core/support/person_analysis/render.py",
+ "dotted": "core.support.person_analysis.render",
+ "coverage": {
+  "source": "core/support/person_analysis/render.py",
+  "from": "python",
+  "to": "rust",
+  "total": 723,
+  "full": 663,
+  "partial": 16,
+  "unsupported": [
+   {
+    "src": "core/support/person_analysis/render.py:23:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:24:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fit_text, fmt_int"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:36:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:97:11",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:127:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:128:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fit_text` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:129:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:131:22",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:132:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fit_text` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:133:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:135:20",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:137:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_text_w` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:140:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:142:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:144:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:150:43",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:151:37",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:157:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:158:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:164:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:165:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:170:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:171:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:175:20",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:177:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:179:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:191:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:199:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_darken` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:200:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:203:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:207:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:214:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:215:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:219:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:222:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:223:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_font` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:232:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fit_text` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:233:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:235:27",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:236:31",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:237:17",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_text_w` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:238:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_text_w` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:242:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:244:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/person_analysis/render.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:19:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:21:0",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:38:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ACCENT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:82:26",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:82:45",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:83:8",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:85:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:117:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:159:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:193:17",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:194:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:204:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/person_analysis/render.py:224:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

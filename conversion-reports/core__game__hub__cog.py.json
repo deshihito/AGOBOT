@@ -1,0 +1,465 @@
+{
+ "rel_path": "core/game/hub/cog.py",
+ "dotted": "core.game.hub.cog",
+ "coverage": {
+  "source": "core/game/hub/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1007,
+  "full": 933,
+  "partial": 30,
+  "unsupported": [
+   {
+    "src": "core/game/hub/cog.py:29:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
+   },
+   {
+    "src": "core/game/hub/cog.py:30:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_message"
+   },
+   {
+    "src": "core/game/hub/cog.py:31:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.public_share` has unresolved symbol(s): PublicShareView"
+   },
+   {
+    "src": "core/game/hub/cog.py:32:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
+   },
+   {
+    "src": "core/game/hub/cog.py:33:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
+   },
+   {
+    "src": "core/game/hub/cog.py:127:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_send_preview_notice` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:188:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `monthly_board` has unannotated parameter(s): guild_id, bot"
+   },
+   {
+    "src": "core/game/hub/cog.py:221:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `monthly_embed` has unannotated parameter(s): guild_id, bot"
+   },
+   {
+    "src": "core/game/hub/cog.py:227:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `ranking_board` has unannotated parameter(s): guild_id, bot"
+   },
+   {
+    "src": "core/game/hub/cog.py:271:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `ranking_embed` has unannotated parameter(s): bot"
+   },
+   {
+    "src": "core/game/hub/cog.py:283:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:338:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:347:0",
+    "node": "Call",
+    "rule": "py-discord-ui",
+    "reason": "discord.ui.Button keyword 'label' type is not provable"
+   },
+   {
+    "src": "core/game/hub/cog.py:366:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:378:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Select is not supported in v1"
+   },
+   {
+    "src": "core/game/hub/cog.py:427:16",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI add_item argument type is not a provable item"
+   },
+   {
+    "src": "core/game/hub/cog.py:455:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/game/hub/cog.py:458:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.panel_warps` has unresolved symbol(s): make_warp_button"
+   },
+   {
+    "src": "core/game/hub/cog.py:461:12",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI add_item argument type is not a provable item"
+   },
+   {
+    "src": "core/game/hub/cog.py:466:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_monthly_callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:483:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:495:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:512:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:525:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:541:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:558:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:573:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:592:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:612:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:625:0",
+    "node": "Call",
+    "rule": "py-discord-ui",
+    "reason": "discord.ui.Select keyword 'options' type is not provable"
+   },
+   {
+    "src": "core/game/hub/cog.py:632:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/game/hub/cog.py:639:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/game/hub/cog.py:789:14",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .response is unsupported"
+   },
+   {
+    "src": "core/game/hub/cog.py:789:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/hub/cog.py:789:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `defer` has no rule"
+   },
+   {
+    "src": "core/game/hub/cog.py:791:11",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .guild_id is unsupported"
+   },
+   {
+    "src": "core/game/hub/cog.py:797:23",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .guild_id is unsupported"
+   },
+   {
+    "src": "core/game/hub/cog.py:797:45",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .user is unsupported"
+   },
+   {
+    "src": "core/game/hub/cog.py:798:42",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .user is unsupported"
+   },
+   {
+    "src": "core/game/hub/cog.py:801:24",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .followup is unsupported"
+   },
+   {
+    "src": "core/game/hub/cog.py:801:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/hub/cog.py:801:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `send` has no rule"
+   },
+   {
+    "src": "core/game/hub/cog.py:802:8",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `track_panel_message` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/game/hub/cog.py:804:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `start_game` has unannotated parameter(s): interaction"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/hub/cog.py:8:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/cog.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/cog.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/hub/cog.py:12:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/hub/cog.py:13:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/hub/cog.py:14:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/hub/cog.py:37:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/hub/cog.py:94:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `RANKED_GAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/hub/cog.py:94:15",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/game/hub/cog.py:278:88",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:307:10",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:308:11",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:317:16",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/hub/cog.py:324:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:334:68",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "core/game/hub/cog.py:460:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/hub/cog.py:475:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `shortcut_action` inferred as `()`"
+   },
+   {
+    "src": "core/game/hub/cog.py:478:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `embed` inferred as `__XlateEmbed`"
+   },
+   {
+    "src": "core/game/hub/cog.py:491:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:508:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:521:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:537:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:549:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ENDABLE_GAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/hub/cog.py:549:16",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/game/hub/cog.py:554:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:588:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/game/hub/cog.py:110:6",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/hub/cog.py:111:6",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/hub/cog.py:112:6",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/hub/cog.py:113:6",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

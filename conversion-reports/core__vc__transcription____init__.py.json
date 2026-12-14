@@ -1,0 +1,17 @@
+{
+ "rel_path": "core/vc/transcription/__init__.py",
+ "dotted": "core.vc.transcription",
+ "coverage": {
+  "source": "core/vc/transcription/__init__.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1,
+  "full": 1,
+  "partial": 0,
+  "unsupported": [],
+  "partial_notes": [],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": []
+ }
+}

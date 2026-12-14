@@ -1,0 +1,39 @@
+{
+ "rel_path": "core/game/twochoice/twochoice.py",
+ "dotted": "core.game.twochoice.twochoice",
+ "coverage": {
+  "source": "core/game/twochoice/twochoice.py",
+  "from": "python",
+  "to": "rust",
+  "total": 104,
+  "full": 101,
+  "partial": 2,
+  "unsupported": [
+   {
+    "src": "core/game/twochoice/twochoice.py:58:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function tally: return type annotation has no Rust equivalent in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/twochoice/twochoice.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/twochoice/twochoice.py:64:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `minority_side` inferred as `Option<String>`"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

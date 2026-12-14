@@ -20,29 +20,18 @@ use std::collections::HashMap;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
+        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) {
-        q - 1
-    } else {
-        q
-    }
+    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
 }
 fn __pymod_f64(__a: f64, __b: f64) -> f64 {
     if __b == 0.0 {
         __xlate_raise("ZeroDivisionError", "float modulo".to_string());
     }
     let __r = __a % __b;
-    if __r != 0.0 && ((__r < 0.0) != (__b < 0.0)) {
-        __r + __b
-    } else {
-        __r
-    }
+    if __r != 0.0 && ((__r < 0.0) != (__b < 0.0)) { __r + __b } else { __r }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -68,10 +57,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -80,29 +66,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -112,10 +86,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -125,9 +96,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -142,18 +112,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -181,97 +143,22 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     }
     __chars[__i as usize].to_string()
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 
 #[derive(Clone, Debug)]
@@ -293,11 +180,7 @@ struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
 impl std::fmt::Debug for __XlateImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let im = self.0.borrow();
-        write!(
-            f,
-            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
-            im.mode, im.w, im.h, im.px
-        )
+        write!(f, "<PIL.Image.Image mode={} size={}x{} px={:?}>", im.mode, im.w, im.h, im.px)
     }
 }
 #[derive(Clone, Debug)]
@@ -321,11 +204,7 @@ fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
     if let Some(hex) = lower.strip_prefix('#') {
         if hex.len() == 6 {
             if let Ok(v) = u32::from_str_radix(hex, 16) {
-                return Some((
-                    ((v >> 16) & 255) as u8,
-                    ((v >> 8) & 255) as u8,
-                    (v & 255) as u8,
-                ));
+                return Some((((v >> 16) & 255) as u8, ((v >> 8) & 255) as u8, (v & 255) as u8));
             }
         }
         if hex.len() == 3 {
@@ -369,9 +248,7 @@ impl __XlatePilColor {
             __XlatePilColor::Name(name) => {
                 let (r, g, b) = match __pil_named_color(name) {
                     Some(c) => c,
-                    None => {
-                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
-                    }
+                    None => __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name)),
                 };
                 match mode {
                     "L" => vec![__pil_l_of(r, g, b)],
@@ -385,13 +262,7 @@ impl __XlatePilColor {
                 // value, clamped per channel by masking.
                 let bytes = (*v as u32).to_le_bytes();
                 match mode {
-                    "L" => vec![if *v > 255 {
-                        255
-                    } else if *v < 0 {
-                        0
-                    } else {
-                        *v as u8
-                    }],
+                    "L" => vec![if *v > 255 { 255 } else if *v < 0 { 0 } else { *v as u8 }],
                     _ => bytes[..ch].to_vec(),
                 }
             }
@@ -402,10 +273,7 @@ impl __XlatePilColor {
                     _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
                 };
                 if !ok {
-                    __xlate_raise(
-                        "TypeError",
-                        "color must be int or tuple of matching length".to_string(),
-                    );
+                    __xlate_raise("TypeError", "color must be int or tuple of matching length".to_string());
                 }
                 let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
                 if mode == "RGBA" && out.len() == 3 {
@@ -431,26 +299,22 @@ impl __XlateImage {
         for _ in 0..(w * h) {
             px.extend_from_slice(&px0);
         }
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateImageInner {
-                mode: mode.to_string(),
-                w,
-                h,
-                px,
-                format: None,
-            },
-        )))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
+            mode: mode.to_string(),
+            w,
+            h,
+            px,
+            format: None,
+        })))
     }
     fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
-            __XlateImageInner {
-                mode: mode.to_string(),
-                w,
-                h,
-                px,
-                format: None,
-            },
-        )))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
+            mode: mode.to_string(),
+            w,
+            h,
+            px,
+            format: None,
+        })))
     }
     fn mode(&self) -> String {
         self.0.borrow().mode.clone()
@@ -532,10 +396,7 @@ impl __XlateImage {
                 }
                 "RGB" => out.extend_from_slice(&[r, g, b]),
                 "RGBA" => out.extend_from_slice(&[r, g, b, a]),
-                _ => __xlate_raise(
-                    "ValueError",
-                    format!("conversion from {} to {} not supported", im.mode, mode),
-                ),
+                _ => __xlate_raise("ValueError", format!("conversion from {} to {} not supported", im.mode, mode)),
             }
         }
         __XlateImage::from_inner(mode, im.w, im.h, out)
@@ -563,11 +424,7 @@ impl __XlateImage {
         // source must already match, except L/RGB/RGBA promotion
         // through convert is pixel-identical for the proven modes).
         let dst_mode = self.mode();
-        let src_c = if src.mode() == dst_mode {
-            src.copy()
-        } else {
-            src.convert(&dst_mode)
-        };
+        let src_c = if src.mode() == dst_mode { src.copy() } else { src.convert(&dst_mode) };
         let (sw, sh) = src_c.size();
         if let Some(m) = mask {
             if m.size() != (sw, sh) {
@@ -596,11 +453,7 @@ impl __XlateImage {
                     Some((mw, _mh, mpx, mch)) => {
                         // Mask value: L band, or alpha band of LA/RGBA.
                         let mi = ((sy * mw + sx) as usize) * mch;
-                        let mv = if *mch == 1 {
-                            mpx[mi]
-                        } else {
-                            mpx[mi + mch - 1]
-                        } as u32;
+                        let mv = if *mch == 1 { mpx[mi] } else { mpx[mi + mch - 1] } as u32;
                         for c in 0..ch {
                             let s = src_px[si + c] as u32;
                             let d = im.px[di + c] as u32;
@@ -709,11 +562,7 @@ impl __XlateImage {
             for &byte in data {
                 crc ^= byte as u32;
                 for _ in 0..8 {
-                    crc = if crc & 1 != 0 {
-                        (crc >> 1) ^ 0xedb88320
-                    } else {
-                        crc >> 1
-                    };
+                    crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb88320 } else { crc >> 1 };
                 }
             }
             !crc
@@ -761,10 +610,7 @@ fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
         __xlate_raise("ValueError", "band count does not match mode".to_string());
     }
     let (w, h) = bands[0].size();
-    let band_px: Vec<Vec<u8>> = bands
-        .iter()
-        .map(|b| b.convert("L").0.borrow().px.clone())
-        .collect();
+    let band_px: Vec<Vec<u8>> = bands.iter().map(|b| b.convert("L").0.borrow().px.clone()).collect();
     let mut px = vec![0u8; (w * h) as usize * ch];
     for n in 0..(w * h) as usize {
         for c in 0..ch {
@@ -778,12 +624,7 @@ fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
     if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
         __xlate_raise("ValueError", "images do not match".to_string());
     }
-    let px: Vec<u8> = ai
-        .px
-        .iter()
-        .zip(bi.px.iter())
-        .map(|(&x, &y)| x.abs_diff(y))
-        .collect();
+    let px: Vec<u8> = ai.px.iter().zip(bi.px.iter()).map(|(&x, &y)| x.abs_diff(y)).collect();
     __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
 }
 fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
@@ -830,27 +671,12 @@ impl __XlateImageDraw {
         let i = ((y * im.w + x) as usize) * ch;
         im.px[i..i + ch].copy_from_slice(color);
     }
-    fn rectangle(
-        &self,
-        x0: i64,
-        y0: i64,
-        x1: i64,
-        y1: i64,
-        fill: Option<__XlatePilColor>,
-        outline: Option<__XlatePilColor>,
-        width: i64,
-    ) {
+    fn rectangle(&self, x0: i64, y0: i64, x1: i64, y1: i64, fill: Option<__XlatePilColor>, outline: Option<__XlatePilColor>, width: i64) {
         if x1 < x0 {
-            __xlate_raise(
-                "ValueError",
-                "x1 must be greater than or equal to x0".to_string(),
-            );
+            __xlate_raise("ValueError", "x1 must be greater than or equal to x0".to_string());
         }
         if y1 < y0 {
-            __xlate_raise(
-                "ValueError",
-                "y1 must be greater than or equal to y0".to_string(),
-            );
+            __xlate_raise("ValueError", "y1 must be greater than or equal to y0".to_string());
         }
         let mode = self.img.mode();
         if let Some(f) = &fill {
@@ -917,12 +743,9 @@ impl __XlateImageDraw {
 }
 
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -932,27 +755,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -965,24 +775,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -998,187 +793,104 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
+struct __XlateStringIO { buf: Vec<char>, pos: usize }
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
+    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
+        if chars.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
         for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
+    fn getvalue(&self) -> String { self.buf.iter().collect() }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if self.pos >= self.buf.len() { return String::new(); }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
+struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
+    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
+        if b.is_empty() { return 0; }
+        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
         for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
+            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
+    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if self.pos >= self.buf.len() { return Vec::new(); }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
+        if n < 0 { return self.read(); }
+        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
+        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
+    fn tell(&self) -> i64 { self.pos as i64 }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
+            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
             None => self.pos,
         };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
+        if target < self.buf.len() { self.buf.truncate(target); }
         target as i64
     }
 }
@@ -1206,10 +918,7 @@ fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
 }
 fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
     if __b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
+        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
     }
     let __q = __floordiv(__a, __b);
     (__q, __a - __q * __b)
@@ -1220,19 +929,12 @@ fn __xlate_ord(__s: &str) -> i64 {
         (Some(__c), None) => __c as i64,
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "ord() expected a character, but string of length {} found",
-                __s.chars().count()
-            ),
+            format!("ord() expected a character, but string of length {} found", __s.chars().count()),
         ),
     }
 }
 fn __xlate_chr(__n: i64) -> String {
-    match if (0..0x110000).contains(&__n) {
-        char::from_u32(__n as u32)
-    } else {
-        None
-    } {
+    match if (0..0x110000).contains(&__n) { char::from_u32(__n as u32) } else { None } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
     }
@@ -1284,11 +986,7 @@ impl std::fmt::Display for _Theme {
         write!(__f, ", ")?;
         write!(__f, "watermark_tint={:?}", self.watermark_tint)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "header='{}'",
-            self.header.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "header='{}'", self.header.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "frame_outer_w={}", self.frame_outer_w)?;
         write!(__f, ", ")?;
@@ -1297,35 +995,9 @@ impl std::fmt::Display for _Theme {
     }
 }
 impl _Theme {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            paper: (0i64, 0i64, 0i64),
-            ink: (0i64, 0i64, 0i64),
-            accent: (0i64, 0i64, 0i64),
-            watermark_tint: (0i64, 0i64, 0i64),
-            header: String::new(),
-            frame_outer_w: 0i64,
-            frame_inner_w: 0i64,
-        }
-    }
-    pub fn new(
-        paper: (i64, i64, i64),
-        ink: (i64, i64, i64),
-        accent: (i64, i64, i64),
-        watermark_tint: (i64, i64, i64),
-        header: String,
-        frame_outer_w: i64,
-        frame_inner_w: i64,
-    ) -> Self {
-        Self {
-            paper,
-            ink,
-            accent,
-            watermark_tint,
-            header,
-            frame_outer_w,
-            frame_inner_w,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { paper: (0i64, 0i64, 0i64), ink: (0i64, 0i64, 0i64), accent: (0i64, 0i64, 0i64), watermark_tint: (0i64, 0i64, 0i64), header: String::new(), frame_outer_w: 0i64, frame_inner_w: 0i64 } }
+    pub fn new(paper: (i64, i64, i64), ink: (i64, i64, i64), accent: (i64, i64, i64), watermark_tint: (i64, i64, i64), header: String, frame_outer_w: i64, frame_inner_w: i64) -> Self {
+        Self { paper, ink, accent, watermark_tint, header, frame_outer_w, frame_inner_w }
     }
 }
 
@@ -1355,16 +1027,8 @@ pub const _SMALL_KANA: &str = "ぁぃぅぇぉっゃゅょゎァィゥェォッ�
 pub const _KANJI_DIGITS: &str = "一二三四五六七八九";
 
 pub fn _font_path() -> Option<String> {
-    let mut path =
-        crate::core::general::miq::miq::__data__MIQ_ASSET_FONTS().join("ZenOldMincho-Regular.ttf");
-    if path.exists() {
-        Some(path.to_string_lossy().into_owned())
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    let mut path = crate::core::general::miq::miq::__data__MIQ_ASSET_FONTS().join("ZenOldMincho-Regular.ttf");
+    if path.exists() { Some(path.to_string_lossy().into_owned()) } else { { let _ = (()); None } }
 }
 
 pub fn kanji_number(number: i64) -> String {
@@ -1374,15 +1038,7 @@ pub fn kanji_number(number: i64) -> String {
     let (mut tens, mut ones) = __xlate_divmod_i64(number, 10);
     let mut out = "";
     if (tens != 0) {
-        out += format!(
-            "{}{}",
-            if tens > 1 {
-                __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64)
-            } else {
-                "".to_string()
-            },
-            "十"
-        );
+        out += format!("{}{}", if tens > 1 { __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64) } else { "".to_string() }, "十");
     }
     if (ones != 0) {
         out += __xlate_str_index(&_KANJI_DIGITS, ones - 1 as i64);
@@ -1398,40 +1054,16 @@ pub fn _split_columns(mut text: String, max_columns: i64) -> Vec<String> {
         return Vec::<String>::new();
     }
     let mut chunk = -(__floordiv(-((text).chars().count() as i64), max_columns));
-    {
-        let __start = 0;
-        let __stop = ((text).chars().count() as i64);
-        let __step = chunk;
-        if __step == 0 {
-            __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
-        }
-        let mut __v = Vec::new();
-        let mut __i = __start;
-        while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
-            __v.push(__i);
-            __i += __step;
-        }
-        __v
-    }
-    .iter()
-    .map(|i| __xlate_slice_str(&text, Some((*i) as i64), Some((*i) + chunk as i64), None))
-    .collect::<Vec<_>>()
+    { let __start = 0; let __stop = ((text).chars().count() as i64); let __step = chunk; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().map(|i| __xlate_slice_str(&text, Some((*i) as i64), Some((*i) + chunk as i64), None)).collect::<Vec<_>>()
 }
 
 pub fn _apply_watermark(img: __XlateImage, tint_color: (i64, i64, i64)) {
     // PIL import (subset mapped)
-    let mut path = crate::core::support::data_paths::repo_root()
-        .join("web")
-        .join("public")
-        .join("img")
-        .join("nomal.png");
+    let mut path = crate::core::support::data_paths::repo_root().join("web").join("public").join("img").join("nomal.png");
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (icon) escape into enclosing scope (core/general/omikuji/render.py:156:4)
     let mut icon = icon.resize((_WATERMARK_SIZE, _WATERMARK_SIZE), Image.LANCZOS);
     let mut alpha = icon.point(|v| ((v * _WATERMARK_OPACITY) as i64));
-    let mut tint = __XlateImage::new("RGB", (_WATERMARK_SIZE), (_WATERMARK_SIZE), {
-        let __pilcol_0 = tint_color;
-        __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
-    });
+    let mut tint = __XlateImage::new("RGB", (_WATERMARK_SIZE), (_WATERMARK_SIZE), { let __pilcol_0 = tint_color; __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2]) });
     let mut x = __floordiv(CANVAS_W, 2) - __floordiv(_WATERMARK_SIZE, 2);
     let mut y = __floordiv(CANVAS_H, 2) - __floordiv(_WATERMARK_SIZE, 2);
     todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (mask type not proven)");
@@ -1439,138 +1071,44 @@ pub fn _apply_watermark(img: __XlateImage, tint_color: (i64, i64, i64)) {
 
 // UNIMPLEMENTED: return type of `_font_loader` cannot be determined uniquely from its return statements (core/general/omikuji/render.py:169:0)
 
-pub fn _draw_base(
-    fortune: crate::core::general::omikuji::fortunes::Fortune,
-    theme: _Theme,
-) -> __XlateImage {
+pub fn _draw_base(fortune: crate::core::general::omikuji::fortunes::Fortune, theme: _Theme) -> __XlateImage {
     // PIL import (subset mapped)
-    let mut img = __XlateImage::new("RGB", (CANVAS_W), (CANVAS_H), {
-        let __pilcol_1 = theme.paper;
-        __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2])
-    });
+    let mut img = __XlateImage::new("RGB", (CANVAS_W), (CANVAS_H), { let __pilcol_1 = theme.paper; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) });
     _apply_watermark(img, theme.watermark_tint);
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut font = _font_loader();
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut rank_font = font(if ((fortune.rank).chars().count() as i64) <= 2 {
-        168
-    } else {
-        148
-    });
+    let mut rank_font = font(if ((fortune.rank).chars().count() as i64) <= 2 { 168 } else { 148 });
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut body_top = 452;
     let (mut kami, mut shimo) = fortune.waka;
     let mut waka_font = font(40);
-    _draw_vertical(
-        draw,
-        796,
-        body_top,
-        kami,
-        waka_font,
-        serde_json::to_value(&(theme.ink)).unwrap(),
-        46,
-    );
-    _draw_vertical(
-        draw,
-        704,
-        body_top,
-        shimo,
-        waka_font,
-        serde_json::to_value(&(theme.ink)).unwrap(),
-        46,
-    );
+    _draw_vertical(draw, 796, body_top, kami, waka_font, serde_json::to_value(&(theme.ink)).unwrap(), 46);
+    _draw_vertical(draw, 704, body_top, shimo, waka_font, serde_json::to_value(&(theme.ink)).unwrap(), 46);
     let mut summary_font = font(31);
-    for (i, column) in _split_columns(fortune.summary, 3)
-        .iter()
-        .cloned()
-        .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
-    {
-        _draw_vertical(
-            draw,
-            566 - i * 68,
-            body_top,
-            column,
-            summary_font,
-            serde_json::to_value(&(theme.ink)).unwrap(),
-            38,
-        );
+    for (i, column) in _split_columns(fortune.summary, 3).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+        _draw_vertical(draw, 566 - i * 68, body_top, column, summary_font, serde_json::to_value(&(theme.ink)).unwrap(), 38);
     }
     let mut items_top = 1276;
     let mut text_font = font(29);
-    for (i, (_name, text)) in fortune
-        .items
-        .iter()
-        .cloned()
-        .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
-    {
+    for (i, (_name, text)) in fortune.items.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let mut cx = 828 - i * 80;
-        _draw_vertical(
-            draw,
-            cx,
-            items_top + 100,
-            text,
-            text_font,
-            serde_json::to_value(&(theme.ink)).unwrap(),
-            34,
-        );
+        _draw_vertical(draw, cx, items_top + 100, text, text_font, serde_json::to_value(&(theme.ink)).unwrap(), 34);
     }
     img
 }
 
-pub fn _accent_layer(
-    fortune: crate::core::general::omikuji::fortunes::Fortune,
-    theme: _Theme,
-) -> __XlateImage {
+pub fn _accent_layer(fortune: crate::core::general::omikuji::fortunes::Fortune, theme: _Theme) -> __XlateImage {
     // PIL import (subset mapped)
-    let mut layer = __XlateImage::new(
-        "RGBA",
-        (CANVAS_W),
-        (CANVAS_H),
-        __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
-    );
-    let mut draw = __XlateImageDraw {
-        img: (layer).clone(),
-    };
+    let mut layer = __XlateImage::new("RGBA", (CANVAS_W), (CANVAS_H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
+    let mut draw = __XlateImageDraw { img: (layer).clone() };
     let mut font = _font_loader();
     let mut white = (255, 255, 255, 255);
-    (draw).rectangle(
-        (_FRAME_OUTER),
-        (_FRAME_OUTER),
-        (CANVAS_W - _FRAME_OUTER),
-        (CANVAS_H - _FRAME_OUTER),
-        None,
-        Some({
-            let __pilcol_2 = white;
-            __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2, __pilcol_2.3])
-        }),
-        (theme.frame_outer_w),
-    );
-    (draw).rectangle(
-        (_FRAME_INNER),
-        (_FRAME_INNER),
-        (CANVAS_W - _FRAME_INNER),
-        (CANVAS_H - _FRAME_INNER),
-        None,
-        Some({
-            let __pilcol_3 = white;
-            __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2, __pilcol_3.3])
-        }),
-        (theme.frame_inner_w),
-    );
+    (draw).rectangle((_FRAME_OUTER), (_FRAME_OUTER), (CANVAS_W - _FRAME_OUTER), (CANVAS_H - _FRAME_OUTER), None, Some({ let __pilcol_2 = white; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2, __pilcol_2.3]) }), (theme.frame_outer_w));
+    (draw).rectangle((_FRAME_INNER), (_FRAME_INNER), (CANVAS_W - _FRAME_INNER), (CANVAS_H - _FRAME_INNER), None, Some({ let __pilcol_3 = white; __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2, __pilcol_3.3]) }), (theme.frame_inner_w));
     let mut divider = |y: i64| {
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
-        (draw).line(
-            &vec![
-                ((_FRAME_INNER + 24), (y + 8)),
-                ((CANVAS_W - _FRAME_INNER - 24), (y + 8)),
-            ],
-            {
-                let __pilcol_4 = white;
-                __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2, __pilcol_4.3])
-            },
-        );
+        (draw).line(&vec![((_FRAME_INNER + 24), (y + 8)), ((CANVAS_W - _FRAME_INNER - 24), (y + 8))], { let __pilcol_4 = white; __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2, __pilcol_4.3]) });
     };
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     divider(196);
@@ -1578,23 +1116,9 @@ pub fn _accent_layer(
     divider(1236);
     let mut items_top = 1276;
     let mut label_font = font(36);
-    for (i, (name, _text)) in fortune
-        .items
-        .iter()
-        .cloned()
-        .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
-    {
+    for (i, (name, _text)) in fortune.items.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let mut cx = 828 - i * 80;
-        _draw_vertical(
-            draw,
-            cx,
-            items_top,
-            name,
-            label_font,
-            serde_json::to_value(&(white)).unwrap(),
-            45,
-        );
+        _draw_vertical(draw, cx, items_top, name, label_font, serde_json::to_value(&(white)).unwrap(), 45);
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     layer
@@ -1603,71 +1127,31 @@ pub fn _accent_layer(
 pub fn _compose(base: __XlateImage, layer: __XlateImage, accent: (i64, i64, i64)) -> __XlateImage {
     // PIL import (subset mapped)
     let mut img = (base).copy();
-    let mut overlay = __XlateImage::new(
-        "RGB",
-        {
-            let __pilpt_5 = (base).size();
-            __pilpt_5.0
-        },
-        {
-            let __pilpt_5 = (base).size();
-            __pilpt_5.1
-        },
-        {
-            let __pilcol_6 = accent;
-            __XlatePilColor::Tuple(vec![__pilcol_6.0, __pilcol_6.1, __pilcol_6.2])
-        },
-    );
-    (img).paste(
-        &(overlay),
-        (0),
-        (0),
-        Some(&(__xlate_index(&(layer).split(), 3 as i64))),
-    );
+    let mut overlay = __XlateImage::new("RGB", { let __pilpt_5 = (base).size(); __pilpt_5.0 }, { let __pilpt_5 = (base).size(); __pilpt_5.1 }, { let __pilcol_6 = accent; __XlatePilColor::Tuple(vec![__pilcol_6.0, __pilcol_6.1, __pilcol_6.2]) });
+    (img).paste(&(overlay), (0), (0), Some(&(__xlate_index(&(layer).split(), 3 as i64))));
     img
 }
 
 pub fn render_omikuji_png(fortune: crate::core::general::omikuji::fortunes::Fortune) -> Vec<u8> {
-    let mut theme = _THEMES.get(&fortune.format).cloned().unwrap_or(
-        _THEMES
-            .get("normal")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
-            .clone(),
-    );
-    let mut img = _compose(
-        _draw_base(fortune, theme),
-        _accent_layer(fortune, theme),
-        theme.accent,
-    );
+    let mut theme = _THEMES.get(&fortune.format).cloned().unwrap_or(_THEMES.get("normal").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal"))).clone());
+    let mut img = _compose(_draw_base(fortune, theme), _accent_layer(fortune, theme), theme.accent);
     let mut buf = __XlateBytesIO::new(Vec::new());
-    {
-        let __pil_png = (img).png_bytes();
-        (buf).write(&__pil_png);
-    };
+    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
     buf.getvalue()
 }
 
 pub fn render_omikuji_gif(fortune: crate::core::general::omikuji::fortunes::Fortune) -> Vec<u8> {
     // PIL import (subset mapped)
-    let mut theme = _THEMES
-        .get("gaming")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gaming")))
-        .clone();
+    let mut theme = _THEMES.get("gaming").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gaming"))).clone();
     let mut base = _draw_base(fortune, theme);
     let mut layer = _accent_layer(fortune, theme);
-    let mut frames = (0..GAMING_FRAMES)
-        .collect::<Vec<i64>>()
-        .iter()
-        .map(|i| todo!("UNIMPLEMENTED: PIL Image.quantize is unsupported (no proven rule)"))
-        .collect::<Vec<_>>();
+    let mut frames = (0..GAMING_FRAMES).collect::<Vec<i64>>().iter().map(|i| todo!("UNIMPLEMENTED: PIL Image.quantize is unsupported (no proven rule)")).collect::<Vec<_>>();
     let mut buf = __XlateBytesIO::new(Vec::new());
     frames[(0) as usize].save(buf, "GIF");
     buf.getvalue()
 }
 
-pub fn render_omikuji_image(
-    fortune: crate::core::general::omikuji::fortunes::Fortune,
-) -> (Vec<u8>, String) {
+pub fn render_omikuji_image(fortune: crate::core::general::omikuji::fortunes::Fortune) -> (Vec<u8>, String) {
     if fortune.format.as_str() == "gaming" {
         return (render_omikuji_gif(fortune), "omikuji.gif".to_string());
     }
@@ -1677,56 +1161,7 @@ pub fn render_omikuji_image(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _THEMES: HashMap<String, _Theme> = HashMap::from([
-            (
-                "normal".to_string(),
-                _Theme::new(
-                    (247, 242, 231),
-                    (43, 39, 34),
-                    (176, 54, 42),
-                    (208, 196, 175),
-                    "おみくじ".to_string(),
-                    7,
-                    2,
-                ),
-            ),
-            (
-                "luxury".to_string(),
-                _Theme::new(
-                    (36, 28, 20),
-                    (238, 210, 140),
-                    (205, 164, 74),
-                    (96, 79, 50),
-                    "黄金おみくじ".to_string(),
-                    9,
-                    2,
-                ),
-            ),
-            (
-                "spicy".to_string(),
-                _Theme::new(
-                    (252, 252, 250),
-                    (38, 36, 33),
-                    (38, 36, 33),
-                    (229, 229, 225),
-                    "おみくじ".to_string(),
-                    4,
-                    1,
-                ),
-            ),
-            (
-                "gaming".to_string(),
-                _Theme::new(
-                    (247, 242, 231),
-                    (43, 39, 34),
-                    _rainbow_color(0.0),
-                    (208, 196, 175),
-                    "ゲーミングおみくじ".to_string(),
-                    7,
-                    2,
-                ),
-            ),
-        ]);
+        let mut _THEMES: HashMap<String, _Theme> = HashMap::from([("normal".to_string(), _Theme::new((247, 242, 231), (43, 39, 34), (176, 54, 42), (208, 196, 175), "おみくじ".to_string(), 7, 2)), ("luxury".to_string(), _Theme::new((36, 28, 20), (238, 210, 140), (205, 164, 74), (96, 79, 50), "黄金おみくじ".to_string(), 9, 2)), ("spicy".to_string(), _Theme::new((252, 252, 250), (38, 36, 33), (38, 36, 33), (229, 229, 225), "おみくじ".to_string(), 4, 1)), ("gaming".to_string(), _Theme::new((247, 242, 231), (43, 39, 34), _rainbow_color(0.0), (208, 196, 175), "ゲーミングおみくじ".to_string(), 7, 2))]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

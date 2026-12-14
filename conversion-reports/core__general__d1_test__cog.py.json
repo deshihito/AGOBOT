@@ -1,0 +1,93 @@
+{
+ "rel_path": "core/general/d1_test/cog.py",
+ "dotted": "core.general.d1_test.cog",
+ "coverage": {
+  "source": "core/general/d1_test/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 96,
+  "full": 84,
+  "partial": 4,
+  "unsupported": [
+   {
+    "src": "core/general/d1_test/cog.py:29:12",
+    "node": "AsyncWith",
+    "rule": null,
+    "reason": "statement AsyncWith is not supported in v1"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:44:21",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:49:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `communicate` has no rule"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:55:11",
+    "node": "Attribute",
+    "rule": "py-discord-cog",
+    "reason": "discord transport attribute .author is unsupported"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:59:18",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .send() is unsupported"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:61:14",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .send() is unsupported"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:63:18",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .send() is unsupported"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:65:18",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .send() is unsupported"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/general/d1_test/cog.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `time` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:2:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:3:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/general/d1_test/cog.py:4:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "rel_path": "tests/test_nav_opt_gambling.py",
+ "dotted": "tests.test_nav_opt_gambling",
+ "coverage": {
+  "source": "tests/test_nav_opt_gambling.py",
+  "from": "python",
+  "to": "rust",
+  "total": 161,
+  "full": 141,
+  "partial": 8,
+  "unsupported": [
+   {
+    "src": "tests/test_nav_opt_gambling.py:8:4",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:39:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): BlackjackView, DiceView, DoubleView, SlotView"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:42:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SlotView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:42:39",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `DoubleView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:43:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `BlackjackView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:43:44",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `DiceView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:42:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SlotView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:42:39",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `DoubleView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:43:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `BlackjackView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:43:44",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `DiceView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:45:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:46:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_nav_opt_gambling.py:3:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:7:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_cog` inferred as `GamblingCog`"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:10:23",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:18:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:35:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:42:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_nav_opt_gambling.py:44:21",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

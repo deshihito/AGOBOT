@@ -1,0 +1,286 @@
+{
+ "rel_path": "core/support/person_analysis/cog.py",
+ "dotted": "core.support.person_analysis.cog",
+ "coverage": {
+  "source": "core/support/person_analysis/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 524,
+  "full": 480,
+  "partial": 11,
+  "unsupported": [
+   {
+    "src": "core/support/person_analysis/cog.py:22:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:23:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:26:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:27:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:36:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `message_targets` has unannotated parameter(s): message"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:64:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_can_manage` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:88:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:113:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:140:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:164:30",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:172:38",
+    "node": "Starred",
+    "rule": "py-starred",
+    "reason": "starred unpacking expression is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:173:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fetch_avatar_bytes` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:197:26",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:202:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_compute` has unannotated parameter(s): edges, hours, center_id"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:208:16",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .get_guild() is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:209:17",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_member` has no rule"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:212:23",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .get_user() is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:213:52",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:215:33",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .fetch_user() is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:224:19",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:264:28",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `io.BytesIO` has no rule"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:279:12",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:282:21",
+    "node": "Call",
+    "rule": "py-discord-ui",
+    "reason": "discord.ui.Button keyword 'style' type is not provable"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:289:12",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:297:8",
+    "node": "Assign",
+    "rule": "py-discord-ui",
+    "reason": "assignment to discord UI .callback attribute is unsupported"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:303:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_edit` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:309:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `change_center` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:317:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `select_partner` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:325:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_center_button` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:331:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_toggle` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:349:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_on_close` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:371:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_message` has unannotated parameter(s): message"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:391:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `show_person_analysis` has unannotated parameter(s): interaction"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/person_analysis/cog.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:18:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:19:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:31:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:101:20",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:170:22",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:186:21",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "core/support/person_analysis/cog.py:193:32",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

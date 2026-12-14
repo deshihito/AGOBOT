@@ -1,0 +1,257 @@
+{
+ "rel_path": "tests/test_periodic_api_error_logging.py",
+ "dotted": "tests.test_periodic_api_error_logging",
+ "coverage": {
+  "source": "tests/test_periodic_api_error_logging.py",
+  "from": "python",
+  "to": "rust",
+  "total": 270,
+  "full": 231,
+  "partial": 9,
+  "unsupported": [
+   {
+    "src": "tests/test_periodic_api_error_logging.py:15:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.seizon.cog` has unresolved symbol(s): FujoSurvival"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:24:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_single_record` has unannotated parameter(s): cm"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:38:45",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:39:45",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `ConnectionRefusedError` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:44:45",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `Fake` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:54:24",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:65:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:66:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:67:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:74:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:75:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:78:30",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:82:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:83:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:91:24",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:101:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:102:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:105:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:109:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:110:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:117:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:118:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:125:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:126:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:137:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:147:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:148:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:151:34",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:153:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:154:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_periodic_api_error_logging.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:10:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:20:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `CONN_ERROR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:21:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `OTHER_API_ERROR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:87:10",
+    "node": "Call",
+    "rule": "py-class-new",
+    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:88:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:131:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:134:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_run_loop` inferred as `()`"
+   },
+   {
+    "src": "tests/test_periodic_api_error_logging.py:136:19",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

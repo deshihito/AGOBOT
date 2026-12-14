@@ -1,0 +1,107 @@
+{
+ "rel_path": "tests/test_admin_prefix.py",
+ "dotted": "tests.test_admin_prefix",
+ "coverage": {
+  "source": "tests/test_admin_prefix.py",
+  "from": "python",
+  "to": "rust",
+  "total": 98,
+  "full": 78,
+  "partial": 19,
+  "unsupported": [
+   {
+    "src": "tests/test_admin_prefix.py:26:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `run_cmd` has unannotated parameter `command`"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_admin_prefix.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:5:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:10:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:21:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `ctx` inferred from same-module call sites/defaults: author_id: i64"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:21:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `ctx` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:22:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:22:40",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:37:14",
+    "node": "Call",
+    "rule": "py-class-new",
+    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:11:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:12:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_admin_prefix.py:18:8",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

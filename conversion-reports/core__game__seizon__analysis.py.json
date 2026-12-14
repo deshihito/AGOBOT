@@ -1,0 +1,213 @@
+{
+ "rel_path": "core/game/seizon/analysis.py",
+ "dotted": "core.game.seizon.analysis",
+ "coverage": {
+  "source": "core/game/seizon/analysis.py",
+  "from": "python",
+  "to": "rust",
+  "total": 399,
+  "full": 366,
+  "partial": 16,
+  "unsupported": [
+   {
+    "src": "core/game/seizon/analysis.py:45:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (dt) escape into enclosing scope"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:49:36",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:49:36",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `replace` has no rule"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:50:7",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:51:38",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:51:38",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `replace` has no rule"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:111:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_font` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:137:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:142:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:152:15",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:153:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:154:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:166:19",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:167:12",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:172:15",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:173:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:177:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/seizon/analysis.py:21:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:22:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:23:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:24:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:27:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:32:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:73:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `average_hourly_profile` inferred from same-module call sites/defaults: records: Vec<Value>"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:81:35",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:83:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:97:15",
+    "node": "Call",
+    "rule": "py-builtin-tuple",
+    "reason": "tuple() lowered to Vec"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:98:39",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict values lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:122:4",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:148:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:158:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/seizon/analysis.py:180:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

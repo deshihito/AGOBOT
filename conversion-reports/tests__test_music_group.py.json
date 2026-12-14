@@ -1,0 +1,239 @@
+{
+ "rel_path": "tests/test_music_group.py",
+ "dotted": "tests.test_music_group",
+ "coverage": {
+  "source": "tests/test_music_group.py",
+  "from": "python",
+  "to": "rust",
+  "total": 189,
+  "full": 145,
+  "partial": 29,
+  "unsupported": [
+   {
+    "src": "tests/test_music_group.py:22:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `inspect` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_music_group.py:47:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_world"
+   },
+   {
+    "src": "tests/test_music_group.py:50:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_view_text` has unannotated parameter(s): view"
+   },
+   {
+    "src": "tests/test_music_group.py:66:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `sent_text` has unannotated parameter(s): content, kwargs"
+   },
+   {
+    "src": "tests/test_music_group.py:91:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `send_message` has unannotated parameter `content`"
+   },
+   {
+    "src": "tests/test_music_group.py:95:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `send_modal` has unannotated parameter `modal`"
+   },
+   {
+    "src": "tests/test_music_group.py:109:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `_followup` has unannotated parameter `content`"
+   },
+   {
+    "src": "tests/test_music_group.py:127:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `voice_client` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_music_group.py:130:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `send` has unannotated parameter `content`"
+   },
+   {
+    "src": "tests/test_music_group.py:138:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `choice` has unannotated parameter(s): value"
+   },
+   {
+    "src": "tests/test_music_group.py:142:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   },
+   {
+    "src": "tests/test_music_group.py:169:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from Base is not supported in v1"
+   },
+   {
+    "src": "tests/test_music_group.py:271:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from Base is not supported in v1"
+   },
+   {
+    "src": "tests/test_music_group.py:290:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from Base is not supported in v1"
+   },
+   {
+    "src": "tests/test_music_group.py:391:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from Base is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_music_group.py:23:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_music_group.py:24:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_music_group.py:25:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_music_group.py:26:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_music_group.py:28:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_music_group.py:31:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_music_group.py:38:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_music_group.py:80:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_music_group.py:85:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_done` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_music_group.py:100:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_music_group.py:107:24",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_music_group.py:113:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `original_response` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_music_group.py:114:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_music_group.py:116:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `texts` inferred as `String`"
+   },
+   {
+    "src": "tests/test_music_group.py:120:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_music_group.py:123:23",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_music_group.py:134:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `texts` inferred as `String`"
+   },
+   {
+    "src": "tests/test_music_group.py:32:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_music_group.py:33:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_music_group.py:35:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_music_group.py:36:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

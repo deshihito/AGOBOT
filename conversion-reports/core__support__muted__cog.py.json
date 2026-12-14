@@ -1,0 +1,345 @@
+{
+ "rel_path": "core/support/muted/cog.py",
+ "dotted": "core.support.muted.cog",
+ "coverage": {
+  "source": "core/support/muted/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 423,
+  "full": 369,
+  "partial": 25,
+  "unsupported": [
+   {
+    "src": "core/support/muted/cog.py:3:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord` has no Rust mapping"
+   },
+   {
+    "src": "core/support/muted/cog.py:7:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel"
+   },
+   {
+    "src": "core/support/muted/cog.py:8:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view"
+   },
+   {
+    "src": "core/support/muted/cog.py:16:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `parse_guild` has unannotated parameter(s): value"
+   },
+   {
+    "src": "core/support/muted/cog.py:43:30",
+    "node": "Call",
+    "rule": "py-call-default",
+    "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   },
+   {
+    "src": "core/support/muted/cog.py:49:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `start` has no rule"
+   },
+   {
+    "src": "core/support/muted/cog.py:52:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `cancel` has no rule"
+   },
+   {
+    "src": "core/support/muted/cog.py:70:27",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `isoformat` has no rule"
+   },
+   {
+    "src": "core/support/muted/cog.py:104:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `is_admin_role` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/muted/cog.py:115:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `get_or_create_muted_role` has unannotated parameter(s): guild"
+   },
+   {
+    "src": "core/support/muted/cog.py:122:4",
+    "node": "Decorator",
+    "rule": "py-decorator",
+    "reason": "decorator `@tasks.loop(minutes=1)` is unsupported by default"
+   },
+   {
+    "src": "core/support/muted/cog.py:130:4",
+    "node": "Decorator",
+    "rule": "py-decorator",
+    "reason": "decorator `@check_mute_expiry.before_loop` is unsupported by default"
+   },
+   {
+    "src": "core/support/muted/cog.py:131:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/muted/cog.py:133:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `wait` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/muted/cog.py:148:38",
+    "node": "Starred",
+    "rule": "py-starred",
+    "reason": "starred unpacking expression is unsupported"
+   },
+   {
+    "src": "core/support/muted/cog.py:151:94",
+    "node": "Starred",
+    "rule": "py-starred",
+    "reason": "starred unpacking expression is unsupported"
+   },
+   {
+    "src": "core/support/muted/cog.py:162:16",
+    "node": "MethodCall",
+    "rule": "py-discord-cog",
+    "reason": "discord transport method .get_guild() is unsupported"
+   },
+   {
+    "src": "core/support/muted/cog.py:165:23",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/muted/cog.py:166:37",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `is_ready` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/muted/cog.py:167:17",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_member` has no rule"
+   },
+   {
+    "src": "core/support/muted/cog.py:172:27",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/muted/cog.py:175:35",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `fetch_member` (no rule; not defined in this module)"
+   },
+   {
+    "src": "core/support/muted/cog.py:182:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/muted/cog.py:182:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "core/support/muted/cog.py:186:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/muted/cog.py:186:18",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `remove_roles` has no rule"
+   },
+   {
+    "src": "core/support/muted/cog.py:197:4",
+    "node": "Stmt",
+    "rule": null,
+    "reason": "class-level statements other than methods are not supported in v1"
+   },
+   {
+    "src": "core/support/muted/cog.py:260:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `show_muted_settings` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/muted/cog.py:272:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `muted_setting` has unannotated parameter(s): isolation_channel"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/muted/cog.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/muted/cog.py:4:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/support/muted/cog.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/muted/cog.py:11:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/muted/cog.py:58:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/muted/cog.py:64:12",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/muted/cog.py:70:79",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/support/muted/cog.py:70:16",
+    "node": "DictComp",
+    "rule": "py-dictcomp",
+    "reason": "dict comprehension lowered to serde_json::Value object"
+   },
+   {
+    "src": "core/support/muted/cog.py:88:23",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/muted/cog.py:88:61",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/muted/cog.py:91:24",
+    "node": "Call",
+    "rule": "py-builtin-set",
+    "reason": "set lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/muted/cog.py:92:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/muted/cog.py:97:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/muted/cog.py:100:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/muted/cog.py:127:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/support/muted/cog.py:137:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/support/muted/cog.py:141:21",
+    "node": "MethodCall",
+    "rule": "py-stdlib-datetime",
+    "reason": "naive now() modelled in UTC"
+   },
+   {
+    "src": "core/support/muted/cog.py:144:37",
+    "node": "Call",
+    "rule": "py-dict-method",
+    "reason": "dict items lowered to Vec (insertion order not preserved)"
+   },
+   {
+    "src": "core/support/muted/cog.py:144:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/muted/cog.py:151:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/muted/cog.py:156:31",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "core/support/muted/cog.py:156:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/muted/cog.py:179:20",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/muted/cog.py:188:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/muted/cog.py:191:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

@@ -1,0 +1,249 @@
+{
+ "rel_path": "core/game/sokunuke_rta/cog.py",
+ "dotted": "core.game.sokunuke_rta.cog",
+ "coverage": {
+  "source": "core/game/sokunuke_rta/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 331,
+  "full": 291,
+  "partial": 18,
+  "unsupported": [
+   {
+    "src": "core/game/sokunuke_rta/cog.py:17:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:18:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:19:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:20:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:50:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_resolve_notify_channel` has unannotated parameter(s): guild"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:135:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_elapsed_or_none` has unannotated parameter(s): row"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:152:27",
+    "node": "NamedExpr",
+    "rule": null,
+    "reason": "expression NamedExpr is not supported in v1"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:154:23",
+    "node": "NamedExpr",
+    "rule": null,
+    "reason": "expression NamedExpr is not supported in v1"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:157:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_human_voice_states` has unannotated parameter(s): guild"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:184:48",
+    "node": "Call",
+    "rule": "py-asyncio-runtime",
+    "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:192:21",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:195:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_member_join` has unannotated parameter(s): member"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:207:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_member_remove` has unannotated parameter(s): member"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:244:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_announce_record` has unannotated parameter(s): member"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:282:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `on_voice_state_update` has unannotated parameter(s): member, before, after"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:307:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `build_board` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:361:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `leaderboard` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:372:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `show_settings` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:380:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `sokunuke_command` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:405:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:427:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:543:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.View is not supported in v1"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/sokunuke_rta/cog.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:9:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:10:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:11:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:27:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:29:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `LIMIT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:32:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:88:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:91:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:115:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:118:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:144:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_rank_of` inferred from same-module call sites/defaults: rows: Vec<Value>"
+   },
+   {
+    "src": "core/game/sokunuke_rta/cog.py:191:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_save` inferred as `Value`"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

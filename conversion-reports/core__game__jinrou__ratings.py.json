@@ -1,0 +1,111 @@
+{
+ "rel_path": "core/game/jinrou/ratings.py",
+ "dotted": "core.game.jinrou.ratings",
+ "coverage": {
+  "source": "core/game/jinrou/ratings.py",
+  "from": "python",
+  "to": "rust",
+  "total": 25,
+  "full": 10,
+  "partial": 11,
+  "unsupported": [
+   {
+    "src": "core/game/jinrou/ratings.py:20:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): _is_wolf_side"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:25:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `calculate_elo_change` has unannotated parameter(s): winner_rating, loser_rating"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:35:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `can_end_game` has unannotated parameter(s): user"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:43:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `surrender_winner_is_wolf` has unannotated parameter(s): game, user_id"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/game/jinrou/ratings.py:1:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:7:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:11:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:12:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `math` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:19:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+   },
+   {
+    "src": "core/game/jinrou/ratings.py:22:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

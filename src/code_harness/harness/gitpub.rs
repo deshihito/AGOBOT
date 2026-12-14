@@ -26,11 +26,7 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -160,7 +156,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -181,7 +180,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -209,7 +211,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -220,7 +225,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -228,14 +237,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -250,14 +265,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -269,7 +289,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -308,8 +329,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -319,16 +346,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -339,10 +363,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -358,7 +388,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -380,7 +414,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -431,8 +467,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -440,7 +482,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -479,7 +523,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -491,7 +537,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -528,7 +577,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -575,31 +627,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -609,7 +642,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -642,24 +678,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -783,7 +833,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -860,10 +911,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -872,29 +920,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -904,10 +940,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -917,9 +950,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -934,18 +966,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -956,115 +980,32 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1090,17 +1031,9 @@ fn __xlate_fmt_f64(__v: f64) -> String {
 }
 
 #[derive(Clone, Debug)]
-struct __XlateCompletedProcess {
-    returncode: i64,
-    stdout: String,
-    stderr: String,
-}
+struct __XlateCompletedProcess { returncode: i64, stdout: String, stderr: String }
 #[derive(Clone, Debug)]
-struct __XlateCompletedProcessNone {
-    returncode: i64,
-    stdout: Option<String>,
-    stderr: Option<String>,
-}
+struct __XlateCompletedProcessNone { returncode: i64, stdout: Option<String>, stderr: Option<String> }
 fn __xlate_subprocess_io_err(__e: std::io::Error) -> ! {
     match __e.kind() {
         std::io::ErrorKind::NotFound => __xlate_raise("FileNotFoundError", __e.to_string()),
@@ -1162,8 +1095,9 @@ fn __xlate_subprocess_run(
             __buf
         })
     });
-    let __deadline = __timeout
-        .map(|__t| std::time::Instant::now() + std::time::Duration::from_secs_f64(__t.max(0.0)));
+    let __deadline = __timeout.map(|__t| {
+        std::time::Instant::now() + std::time::Duration::from_secs_f64(__t.max(0.0))
+    });
     let __status = loop {
         match __child.try_wait() {
             Ok(Some(__s)) => break __s,
@@ -1202,11 +1136,7 @@ fn __xlate_subprocess_run(
             format!("Command returned non-zero exit status {}", __rc),
         );
     }
-    __XlateCompletedProcess {
-        returncode: __rc,
-        stdout: __out,
-        stderr: __err,
-    }
+    __XlateCompletedProcess { returncode: __rc, stdout: __out, stderr: __err }
 }
 #[allow(dead_code)]
 fn __xlate_subprocess_run_uncaptured(
@@ -1231,8 +1161,7 @@ fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __chars = __s.chars().peekable();
     while let Some(__c) = __chars.next() {
         match __c {
-            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
-            | '\u{2029}' => {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}' | '\u{2029}' => {
                 __out.push(std::mem::take(&mut __cur));
             }
             '\r' => {
@@ -1284,11 +1213,7 @@ fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> Strin
         "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
         "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
         "zfill" => {
-            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
-                1
-            } else {
-                0
-            };
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') { 1 } else { 0 };
             format!(
                 "{}{}{}",
                 &__s[..__sign_len],
@@ -1312,11 +1237,7 @@ fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, 
     if __sep.is_empty() {
         __xlate_raise("ValueError", "empty separator".to_string());
     }
-    let __pos = if __right {
-        __s.rfind(__sep)
-    } else {
-        __s.find(__sep)
-    };
+    let __pos = if __right { __s.rfind(__sep) } else { __s.find(__sep) };
     match __pos {
         Some(__b) => (
             __s[..__b].to_string(),
@@ -1419,11 +1340,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1443,12 +1360,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1468,12 +1384,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1528,10 +1443,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1569,10 +1481,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1597,9 +1506,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1628,12 +1535,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // import pathlib (mapped)
 
-pub const GIT_IDENTITY: &[&str] = &[
-    "-c",
-    "user.email=harness@agobot.app",
-    "-c",
-    "user.name=AGO CODE HARNESS",
-];
+pub const GIT_IDENTITY: &[&str] = &["-c", "user.email=harness@agobot.app", "-c", "user.name=AGO CODE HARNESS"];
 
 pub const DEFAULT_MESSAGE: &str = "AGO CODE HARNESS changes";
 
@@ -1642,30 +1544,11 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<(i64, String)> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, String)> {
-                let mut proc = __xlate_subprocess_run(
-                    &{
-                        let mut __star_3: Vec<String> = Vec::new();
-                        __star_3.push("git".to_string());
-                        __star_3.push("-C".to_string());
-                        __star_3.push(d.to_string_lossy().into_owned());
-                        __star_3.extend(args.iter().cloned());
-                        __star_3
-                    },
-                    true,
-                    false,
-                    None,
-                    Some((timeout) as f64),
-                    None,
-                    None,
-                );
-                return Some((
-                    proc.returncode,
-                    format!("{}{}", proc.stdout, proc.stderr).trim().to_string(),
-                ));
-                None
-            }));
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, String)> {
+            let mut proc = __xlate_subprocess_run(&{ let mut __star_3: Vec<String> = Vec::new(); __star_3.push("git".to_string()); __star_3.push("-C".to_string()); __star_3.push(d.to_string_lossy().into_owned()); __star_3.extend(args.iter().cloned()); __star_3 }, true, false, None, Some((timeout) as f64), None, None);
+            return Some((proc.returncode, format!("{}{}", proc.stdout, proc.stderr).trim().to_string()));
+            None
+        }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1677,34 +1560,22 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<(i64, String)> {
-                                return Some((127, ("git not found").to_string()));
-                                None
-                            },
-                        ));
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, String)> {
+                            return Some((127, ("git not found").to_string()));
+                            None
+                        }));
                         match __h_res_4 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_1 = __hr; }
+                            Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
                     } else if __xlate_exc_matches(&__exc, "subprocess.TimeoutExpired") {
-                        let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<(i64, String)> {
-                                return Some((124, ("git command timed out").to_string()));
-                                None
-                            },
-                        ));
+                        let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, String)> {
+                            return Some((124, ("git command timed out").to_string()));
+                            None
+                        }));
                         match __h_res_5 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_1 = __hr; }
+                            Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -1725,35 +1596,22 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
 }
 
 pub fn _is_repo(d: &PathBuf) -> bool {
-    let (mut code, _) = _git(
-        d,
-        vec!["rev-parse".to_string(), "--git-dir".to_string()],
-        15,
-    );
+    let (mut code, _) = _git(d, vec!["rev-parse".to_string(), "--git-dir".to_string()], 15);
     code == 0
 }
 
 // UNIMPLEMENTED: function _resolve_repo: return type annotation has no Rust equivalent in v1 (code-harness/harness/gitpub.py:45:0)
 
 pub fn _current_branch(d: &PathBuf) -> String {
-    let (mut code, mut out) = _git(
-        d,
-        vec!["branch".to_string(), "--show-current".to_string()],
-        15,
-    );
-    if code == 0 {
-        out.trim().to_string()
-    } else {
-        "".to_string()
-    }
+    let (mut code, mut out) = _git(d, vec!["branch".to_string(), "--show-current".to_string()], 15);
+    if code == 0 { out.trim().to_string() } else { "".to_string() }
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
-pub struct LocalGitBackend {}
+pub struct LocalGitBackend {
+}
 impl LocalGitBackend {
-    pub fn __xlate_placeholder() -> Self {
-        Self {}
-    }
+    pub fn __xlate_placeholder() -> Self { Self {  } }
     pub fn push(&self, root: &PathBuf, message: Option<String>, repo: Option<String>) -> String {
         let mut d = _resolve_repo(&(std::path::PathBuf::from(root)), repo);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
@@ -1763,87 +1621,24 @@ impl LocalGitBackend {
         if !(!(branch).is_empty()) {
             return ("ERROR: not on a branch (detached HEAD); nothing to push").to_string();
         }
-        let (mut code, mut status) = _git(
-            d,
-            vec!["status".to_string(), "--porcelain".to_string()],
-            120,
-        );
-        let mut dirty = __xlate_splitlines(&status)
-            .iter()
-            .filter(|ln| {
-                __truthy(
-                    &({
-                        let __v = ((**ln).trim().to_string()).clone();
-                        if !(__v).is_empty() {
-                            serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap()
-                        } else {
-                            serde_json::to_value(&(__v)).unwrap()
-                        }
-                    }),
-                )
-            })
-            .map(|ln| (*ln).clone())
-            .collect::<Vec<_>>();
+        let (mut code, mut status) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 120);
+        let mut dirty = __xlate_splitlines(&status).iter().filter(|ln| __truthy(&({ let __v = ((**ln).trim().to_string()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>();
         let mut committed = "";
         if !(dirty).is_empty() {
-            _git(
-                d,
-                vec![
-                    "add".to_string(),
-                    "-A".to_string(),
-                    "--".to_string(),
-                    ".".to_string(),
-                    ":(exclude).ago-harness".to_string(),
-                ],
-                120,
-            );
-            let (mut code, mut out) = _git(
-                d,
-                todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-                "commit",
-                "-q",
-                "-m",
-                {
-                    let __v = (message).clone();
-                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                        __v.unwrap()
-                    } else {
-                        DEFAULT_MESSAGE.to_string()
-                    }
-                },
-            );
+            _git(d, vec!["add".to_string(), "-A".to_string(), "--".to_string(), ".".to_string(), ":(exclude).ago-harness".to_string()], 120);
+            let (mut code, mut out) = _git(d, todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"), "commit", "-q", "-m", { let __v = (message).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { DEFAULT_MESSAGE.to_string() } });
             if code != 0 {
-                return format!(
-                    "ERROR: commit failed: {}",
-                    __xlate_slice_str(&out, None, Some(300 as i64), None)
-                );
+                return format!("ERROR: commit failed: {}", __xlate_slice_str(&out, None, Some(300 as i64), None));
             }
             committed = " (committed pending changes first)";
         }
-        let (mut code, mut out) = _git(
-            d,
-            vec![
-                "push".to_string(),
-                "origin".to_string(),
-                format!("HEAD:refs/heads/{}", branch),
-            ],
-            120,
-        );
+        let (mut code, mut out) = _git(d, vec!["push".to_string(), "origin".to_string(), format!("HEAD:refs/heads/{}", branch)], 120);
         if code != 0 {
-            return format!(
-                "ERROR: push failed: {}",
-                __xlate_slice_str(&out, None, Some(300 as i64), None)
-            );
+            return format!("ERROR: push failed: {}", __xlate_slice_str(&out, None, Some(300 as i64), None));
         }
         format!("OK: pushed branch {} to origin{}", branch, committed)
     }
-    pub fn pull_request(
-        &self,
-        root: &PathBuf,
-        mut title: Option<String>,
-        body: Option<String>,
-        repo: Option<String>,
-    ) -> String {
+    pub fn pull_request(&self, root: &PathBuf, mut title: Option<String>, body: Option<String>, repo: Option<String>) -> String {
         let mut d = _resolve_repo(&(std::path::PathBuf::from(root)), repo);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             return d;
@@ -1854,36 +1649,15 @@ impl LocalGitBackend {
         }
         let mut branch = _current_branch(d);
         if !((title).as_ref().is_some_and(|__x| !__x.is_empty())) {
-            let (_, mut subject) = _git(
-                d,
-                vec![
-                    "log".to_string(),
-                    "-1".to_string(),
-                    "--pretty=%s".to_string(),
-                ],
-                15,
-            );
-            title = Some({
-                let __v = (subject.trim().to_string()).clone();
-                if !(__v).is_empty() {
-                    __v
-                } else {
-                    DEFAULT_MESSAGE.to_string()
-                }
-            });
+            let (_, mut subject) = _git(d, vec!["log".to_string(), "-1".to_string(), "--pretty=%s".to_string()], 15);
+            title = Some({ let __v = (subject.trim().to_string()).clone(); if !(__v).is_empty() { __v } else { DEFAULT_MESSAGE.to_string() } });
         }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (code-harness/harness/gitpub.py:116:8)
         let mut out = proc.stdout + proc.stderr.strip();
         if proc.returncode != 0 {
             return format!("ERROR: gh pr create failed: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
         }
-        let mut url = out
-            .splitlines()
-            .into_iter()
-            .filter(|ln| ln.strip().startswith("http"))
-            .map(|ln| ln.strip())
-            .next()
-            .unwrap_or("");
+        let mut url = out.splitlines().into_iter().filter(|ln| ln.strip().startswith("http")).map(|ln| ln.strip()).next().unwrap_or("");
         format!("OK: pull request created: {}", url || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))
     }
 }
@@ -1895,25 +1669,10 @@ pub struct GatewayGitBackend {
     pub timeout: f64,
 }
 impl GatewayGitBackend {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            base_url: String::new(),
-            token: String::new(),
-            timeout: 0.0f64,
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { base_url: String::new(), token: String::new(), timeout: 0.0f64 } }
     pub fn new(base_url: String, token: String, timeout: f64) -> Self {
-        let mut __this = Self {
-            base_url: String::new(),
-            token: String::new(),
-            timeout: 0.0f64,
-        };
-        __this.base_url = {
-            let __chars = "/";
-            base_url
-                .trim_end_matches(|__c: char| __chars.contains(__c))
-                .to_string()
-        };
+        let mut __this = Self { base_url: String::new(), token: String::new(), timeout: 0.0f64 };
+        __this.base_url = { let __chars = "/"; base_url.trim_end_matches(|__c: char| __chars.contains(__c)).to_string() };
         __this.token = token;
         __this.timeout = timeout;
         __this
@@ -1924,12 +1683,10 @@ impl GatewayGitBackend {
             __xlate_install_exc_hook();
             let mut __try_ret_7: Option<(i64, Value)> = None;
             let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<(i64, Value)> {
-                    // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/gitpub.py:154:12)
-                    None
-                },
-            ));
+            let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/gitpub.py:154:12)
+                None
+            }));
             match __try_res_6 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1941,119 +1698,66 @@ impl GatewayGitBackend {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
-                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<(i64, Value)> {
-                                    let exc: String = __exc.msg.clone();
-                                    let mut raw = exc.read().decode("utf-8");
-                                    {
-                                        __xlate_install_exc_hook();
-                                        let mut __try_ret_11: Option<(i64, Value)> = None;
-                                        let mut __try_pend_12: Option<
-                                            Box<dyn std::any::Any + Send>,
-                                        > = None;
-                                        let __try_res_10 =
-                                            std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                                || -> Option<(i64, Value)> {
-                                                    return Some((
-                                                        exc.code,
-                                                        serde_json::from_str::<serde_json::Value>(
-                                                            &raw || !("{}").is_empty(),
-                                                        )
-                                                        .unwrap(),
-                                                    ));
-                                                    None
-                                                },
-                                            ));
-                                        match __try_res_10 {
-                                            Ok(__r) => {
-                                                if __r.is_some() {
-                                                    __try_ret_11 = __r;
-                                                } else {
-                                                }
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                let exc: String = __exc.msg.clone();
+                                let mut raw = exc.read().decode("utf-8");
+                                {
+                                    __xlate_install_exc_hook();
+                                    let mut __try_ret_11: Option<(i64, Value)> = None;
+                                    let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+                                    let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                        return Some((exc.code, serde_json::from_str::<serde_json::Value>(&raw || !("{}").is_empty()).unwrap()));
+                                        None
+                                    }));
+                                    match __try_res_10 {
+                                        Ok(__r) => {
+                                            if __r.is_some() {
+                                                __try_ret_11 = __r;
+                                            } else {
                                             }
-                                            Err(__payload) => {
-                                                if let Some(__exc) =
-                                                    __payload.downcast_ref::<__XlateExc>()
-                                                {
-                                                    let __exc = __exc.clone();
-                                                    if __xlate_exc_matches(
-                                                        &__exc,
-                                                        "json.JSONDecodeError",
-                                                    ) {
-                                                        let __h_res_13 = std::panic::catch_unwind(
-                                                            std::panic::AssertUnwindSafe(
-                                                                || -> Option<(i64, Value)> {
-                                                                    return Some((exc.code, serde_json::Value::Object(vec![(("error").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })].into_iter().collect())));
-                                                                    None
-                                                                },
-                                                            ),
-                                                        );
-                                                        match __h_res_13 {
-                                                            Ok(__hr) => {
-                                                                __try_ret_11 = __hr;
-                                                            }
-                                                            Err(__hp) => {
-                                                                __try_pend_12 = Some(__hp);
-                                                            }
-                                                        }
-                                                    } else {
-                                                        __try_pend_12 = Some(__payload);
+                                        }
+                                        Err(__payload) => {
+                                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                                let __exc = __exc.clone();
+                                                if __xlate_exc_matches(&__exc, "json.JSONDecodeError") {
+                                                    let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                                        return Some((exc.code, serde_json::Value::Object(vec![(("error").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })].into_iter().collect())));
+                                                        None
+                                                    }));
+                                                    match __h_res_13 {
+                                                        Ok(__hr) => { __try_ret_11 = __hr; }
+                                                        Err(__hp) => { __try_pend_12 = Some(__hp); }
                                                     }
                                                 } else {
                                                     __try_pend_12 = Some(__payload);
                                                 }
+                                            } else {
+                                                __try_pend_12 = Some(__payload);
                                             }
                                         }
-                                        if let Some(__p) = __try_pend_12 {
-                                            std::panic::resume_unwind(__p);
-                                        }
-                                        if let Some(__v) = __try_ret_11 {
-                                            return Some(__v);
-                                        }
                                     }
-                                    None
-                                },
-                            ));
+                                    if let Some(__p) = __try_pend_12 {
+                                        std::panic::resume_unwind(__p);
+                                    }
+                                    if let Some(__v) = __try_ret_11 {
+                                        return Some(__v);
+                                    }
+                                }
+                                None
+                            }));
                             match __h_res_9 {
-                                Ok(__hr) => {
-                                    __try_ret_7 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_8 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_7 = __hr; }
+                                Err(__hp) => { __try_pend_8 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_14 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                                    let exc: String = __exc.msg.clone();
-                                    return Some((
-                                        0,
-                                        serde_json::Value::Object(
-                                            vec![(
-                                                ("error").to_string(),
-                                                serde_json::to_value(
-                                                    &(format!(
-                                                        "git gateway unreachable: {}: {}",
-                                                        "str".to_string(),
-                                                        exc
-                                                    )),
-                                                )
-                                                .unwrap(),
-                                            )]
-                                            .into_iter()
-                                            .collect(),
-                                        ),
-                                    ));
-                                    None
-                                }),
-                            );
+                            let __h_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                let exc: String = __exc.msg.clone();
+                                return Some((0, serde_json::Value::Object(vec![(("error").to_string(), serde_json::to_value(&(format!("git gateway unreachable: {}: {}", "str".to_string(), exc))).unwrap())].into_iter().collect())));
+                                None
+                            }));
                             match __h_res_14 {
-                                Ok(__hr) => {
-                                    __try_ret_7 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_8 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_7 = __hr; }
+                                Err(__hp) => { __try_pend_8 = Some(__hp); }
                             }
                         } else {
                             __try_pend_8 = Some(__payload);
@@ -2072,105 +1776,20 @@ impl GatewayGitBackend {
         }
         unreachable!();
     }
-    pub fn push(
-        &mut self,
-        root: &PathBuf,
-        message: Option<String>,
-        repo: Option<String>,
-    ) -> String {
-        let (mut code, mut body) = self._post(
-            "/internal/git/push".to_string(),
-            &(serde_json::Value::Object(
-                vec![
-                    (
-                        ("message").to_string(),
-                        serde_json::to_value(&(message)).unwrap(),
-                    ),
-                    (("repo").to_string(), serde_json::to_value(&(repo)).unwrap()),
-                ]
-                .into_iter()
-                .collect(),
-            )),
-        );
+    pub fn push(&mut self, root: &PathBuf, message: Option<String>, repo: Option<String>) -> String {
+        let (mut code, mut body) = self._post("/internal/git/push".to_string(), &(serde_json::Value::Object(vec![(("message").to_string(), serde_json::to_value(&(message)).unwrap()), (("repo").to_string(), serde_json::to_value(&(repo)).unwrap())].into_iter().collect())));
         if code != 200 {
-            return format!(
-                "ERROR: {}",
-                __str_of(&{
-                    let __v = (__get(&body, "error")).clone();
-                    if __truthy(&(__v)) {
-                        (__v).clone()
-                    } else {
-                        serde_json::to_value(&(format!("push failed (HTTP {})", code))).unwrap()
-                    }
-                })
-            );
+            return format!("ERROR: {}", __str_of(&{ let __v = (__get(&body, "error")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("push failed (HTTP {})", code))).unwrap() } }));
         }
-        format!(
-            "OK: pushed branch {} ({})",
-            __str_of(&__get(&body, "branch")),
-            {
-                let __v = (__get(&body, "pushed")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::Value::Array(vec![])
-                }
-            }
-            .join(", ")
-        )
+        format!("OK: pushed branch {} ({})", __str_of(&__get(&body, "branch")), { let __v = (__get(&body, "pushed")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }.join(", "))
     }
-    pub fn pull_request(
-        &mut self,
-        root: &PathBuf,
-        title: Option<String>,
-        body: Option<String>,
-        repo: Option<String>,
-    ) -> String {
-        let (mut code, mut resp) = self._post(
-            "/internal/git/pull-request".to_string(),
-            &(serde_json::Value::Object(
-                vec![
-                    (
-                        ("title").to_string(),
-                        serde_json::to_value(&(title)).unwrap(),
-                    ),
-                    (("body").to_string(), serde_json::to_value(&(body)).unwrap()),
-                    (("repo").to_string(), serde_json::to_value(&(repo)).unwrap()),
-                ]
-                .into_iter()
-                .collect(),
-            )),
-        );
+    pub fn pull_request(&mut self, root: &PathBuf, title: Option<String>, body: Option<String>, repo: Option<String>) -> String {
+        let (mut code, mut resp) = self._post("/internal/git/pull-request".to_string(), &(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(title)).unwrap()), (("body").to_string(), serde_json::to_value(&(body)).unwrap()), (("repo").to_string(), serde_json::to_value(&(repo)).unwrap())].into_iter().collect())));
         if code != 200 {
-            return format!(
-                "ERROR: {}",
-                __str_of(&{
-                    let __v = (__get(&resp, "error")).clone();
-                    if __truthy(&(__v)) {
-                        (__v).clone()
-                    } else {
-                        serde_json::to_value(&(format!("PR creation failed (HTTP {})", code)))
-                            .unwrap()
-                    }
-                })
-            );
+            return format!("ERROR: {}", __str_of(&{ let __v = (__get(&resp, "error")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("PR creation failed (HTTP {})", code))).unwrap() } }));
         }
-        let mut urls = {
-            let __v = (__get(&resp, "pr_urls")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::Array(vec![])
-            }
-        };
-        format!("{}{}", "OK: pull request created: ", {
-            let __v = (urls.join(", ")).clone();
-            if !(__v).is_empty() {
-                __v
-            } else {
-                ("(no url returned)").to_string()
-            }
-        })
+        let mut urls = { let __v = (__get(&resp, "pr_urls")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
+        format!("{}{}", "OK: pull request created: ", { let __v = (urls.join(", ")).clone(); if !(__v).is_empty() { __v } else { ("(no url returned)").to_string() } })
     }
 }
 

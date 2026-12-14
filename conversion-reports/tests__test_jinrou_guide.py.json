@@ -1,0 +1,509 @@
+{
+ "rel_path": "tests/test_jinrou_guide.py",
+ "dotted": "tests.test_jinrou_guide",
+ "coverage": {
+  "source": "tests/test_jinrou_guide.py",
+  "from": "python",
+  "to": "rust",
+  "total": 742,
+  "full": 642,
+  "partial": 67,
+  "unsupported": [
+   {
+    "src": "tests/test_jinrou_guide.py:20:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `view_text` has unannotated parameter(s): view"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:43:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:44:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:49:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:58:8",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `urllib.parse` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:60:48",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `re.search` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:60:48",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `re.search` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:62:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:71:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:72:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:110:14",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method callback has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:111:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_awaited_once` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:113:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:124:14",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method callback has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:141:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:152:55",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:154:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `__new__` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:158:8",
+    "node": "Try",
+    "rule": "py-try-await",
+    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:162:61",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:162:84",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `walk_children` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:162:84",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `walk_children` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:162:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:166:42",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method walk_children has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:166:42",
+    "node": "MethodCall",
+    "rule": "py-discord-ui",
+    "reason": "discord UI method walk_children has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:166:67",
+    "node": "Call",
+    "rule": "py-isinstance",
+    "reason": "isinstance target/class is not statically known"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:167:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:178:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get` has no rule"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:187:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:201:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `cog` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:217:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:220:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:226:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:228:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_jinrou_guide.py:2:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `re` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:3:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:4:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:9:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:15:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:26:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `SLUG` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:26:7",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:29:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `interaction` inferred from same-module call sites/defaults: uid: i64"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:29:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `interaction` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:30:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:30:38",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:31:39",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:32:42",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:37:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:38:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:42:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:57:8",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:59:15",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:60:19",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:61:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:69:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:98:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `game` inferred from same-module call sites/defaults: roles: HashMap<i64, String>"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:98:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `game` inferred as `JinrouGame`"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:105:25",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:120:25",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:134:21",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:135:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:152:28",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:155:8",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:162:17",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:166:24",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:175:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `assert_victory_embed` inferred from same-module call sites/defaults: game: JinrouGame, text: String"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:177:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:191:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `game` inferred from same-module call sites/defaults: roles: HashMap<i64, String>, alive: Option<HashSet<i64>>"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:191:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `game` inferred as `JinrouGame`"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:193:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:193:19",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:195:29",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:198:28",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:198:74",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:208:25",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:215:25",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:224:25",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:224:94",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:10:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:11:21",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_jinrou_guide.py:12:8",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

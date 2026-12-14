@@ -1,0 +1,412 @@
+{
+ "rel_path": "core/support/server_assist/features/welcome.py",
+ "dotted": "core.support.server_assist.features.welcome",
+ "coverage": {
+  "source": "core/support/server_assist/features/welcome.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1079,
+  "full": 996,
+  "partial": 43,
+  "unsupported": [
+   {
+    "src": "core/support/server_assist/features/welcome.py:11:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `discord` has no Rust mapping"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:15:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:80:8",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `fontTools.ttLib` has no Rust mapping"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:84:8",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:115:12",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:134:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_card_font` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:187:10",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.new is unsupported (size shape not proven)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:189:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:197:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:201:21",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:201:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `convert` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:201:21",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `resize` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:207:13",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:208:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:209:8",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:211:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:212:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.paste is unsupported (source type not proven)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:222:38",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:224:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:227:38",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:229:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:235:37",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:237:4",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:239:10",
+    "node": "Call",
+    "rule": "py-pil",
+    "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:241:4",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:241:4",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `save` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:286:22",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `utcnow` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:299:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:312:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:338:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `callback` has unannotated parameter(s): interaction"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:352:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:382:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from AssistFeatureView is not supported in v1"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:434:33",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:434:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `replace` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:434:33",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `read` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:437:4",
+    "node": "Try",
+    "rule": "py-try-var-escape",
+    "reason": "variable(s) assigned inside `try`/`except` (png) escape into enclosing scope"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:449:24",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `io.BytesIO` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:461:14",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `get_channel` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:473:19",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `permissions_for` has no rule"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:494:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "core/support/server_assist/features/welcome.py:4:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:5:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `io` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:6:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:7:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:18:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:25:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:36:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `CARD_THEMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:54:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `_FONT_CANDIDATES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:95:0",
+    "node": "AnnAssign",
+    "rule": "py-global",
+    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:107:4",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:111:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:126:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:151:4",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:171:4",
+    "node": "Import",
+    "rule": "py-pil",
+    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:180:9",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:181:10",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:182:11",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:183:13",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:184:11",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:185:11",
+    "node": "TupleLit",
+    "rule": "py-tuple",
+    "reason": "starred tuple display lowered to Vec"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:203:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:436:12",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging exc_info traceback is not reproduced"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:465:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:474:16",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   },
+   {
+    "src": "core/support/server_assist/features/welcome.py:498:8",
+    "node": "MethodCall",
+    "rule": "py-stdlib-logging",
+    "reason": "logging % args modelled with format!"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

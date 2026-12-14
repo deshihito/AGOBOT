@@ -1,0 +1,185 @@
+{
+ "rel_path": "tests/test_voice_media.py",
+ "dotted": "tests.test_voice_media",
+ "coverage": {
+  "source": "tests/test_voice_media.py",
+  "from": "python",
+  "to": "rust",
+  "total": 328,
+  "full": 301,
+  "partial": 6,
+  "unsupported": [
+   {
+    "src": "tests/test_voice_media.py:1:0",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `array` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_voice_media.py:4:0",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): SharedAudioSource, SharedReceiveSink, add_audio_source, remove_audio_source"
+   },
+   {
+    "src": "tests/test_voice_media.py:10:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "field `frames` has no usable type annotation (from the __init__ parameter)"
+   },
+   {
+    "src": "tests/test_voice_media.py:34:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `play` has unannotated parameter `source`"
+   },
+   {
+    "src": "tests/test_voice_media.py:48:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `write` has unannotated parameter `user`"
+   },
+   {
+    "src": "tests/test_voice_media.py:55:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `pcm` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_voice_media.py:62:25",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SharedAudioSource` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_voice_media.py:65:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `array.array` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:66:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `frombytes` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:70:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `array.array` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:71:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `frombytes` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:75:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SharedAudioSource` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_voice_media.py:86:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_voice_media.py:91:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SharedAudioSource` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_voice_media.py:108:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `array.array` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:109:24",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `read` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:109:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `frombytes` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:112:20",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `array.array` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:113:28",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `read` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:113:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `frombytes` has no rule"
+   },
+   {
+    "src": "tests/test_voice_media.py:118:14",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SharedReceiveSink` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_voice_media.py:25:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_voice_media.py:31:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `is_playing` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_voice_media.py:40:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_voice_media.py:45:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `wants_opus` inferred as `bool`"
+   },
+   {
+    "src": "tests/test_voice_media.py:122:17",
+    "node": "Call",
+    "rule": "py-builtin-object",
+    "reason": "object() sentinel with identity equality; repr address differs"
+   },
+   {
+    "src": "tests/test_voice_media.py:123:15",
+    "node": "Call",
+    "rule": "py-builtin-object",
+    "reason": "object() sentinel with identity equality; repr address differs"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

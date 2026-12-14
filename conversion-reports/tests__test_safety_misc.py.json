@@ -1,0 +1,1109 @@
+{
+ "rel_path": "tests/test_safety_misc.py",
+ "dotted": "tests.test_safety_misc",
+ "coverage": {
+  "source": "tests/test_safety_misc.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1288,
+  "full": 1079,
+  "partial": 132,
+  "unsupported": [
+   {
+    "src": "tests/test_safety_misc.py:59:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): SystemStatsCog"
+   },
+   {
+    "src": "tests/test_safety_misc.py:69:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:81:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink"
+   },
+   {
+    "src": "tests/test_safety_misc.py:83:15",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `__new__` has no rule"
+   },
+   {
+    "src": "tests/test_safety_misc.py:181:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.music.common` has unresolved symbol(s): is_same_voice_channel"
+   },
+   {
+    "src": "tests/test_safety_misc.py:184:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:185:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:186:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:187:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:188:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:192:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.music.common` has unresolved symbol(s): is_same_voice_channel"
+   },
+   {
+    "src": "tests/test_safety_misc.py:202:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:203:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:219:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `_kwargs_text` has unannotated parameter(s): kwargs"
+   },
+   {
+    "src": "tests/test_safety_misc.py:265:8",
+    "node": "Import",
+    "rule": "py-import-external",
+    "reason": "import `queue` has no Rust mapping"
+   },
+   {
+    "src": "tests/test_safety_misc.py:271:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "module function `queue_module.Queue` has no rule"
+   },
+   {
+    "src": "tests/test_safety_misc.py:272:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `put` has no rule"
+   },
+   {
+    "src": "tests/test_safety_misc.py:284:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:293:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `tests.test_role_shop` has unresolved symbol(s): _Guild"
+   },
+   {
+    "src": "tests/test_safety_misc.py:328:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.general` has unresolved symbol(s): DeleteProductView, RegisterRoleView"
+   },
+   {
+    "src": "tests/test_safety_misc.py:332:28",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `RegisterRoleView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:339:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:340:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:342:26",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `DeleteProductView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:344:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:345:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:353:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.giveaway.cog` has unresolved symbol(s): RUNNING"
+   },
+   {
+    "src": "tests/test_safety_misc.py:357:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `interaction` has unannotated parameter(s): user_id, manage_guild"
+   },
+   {
+    "src": "tests/test_safety_misc.py:365:53",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:367:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "keyword arguments are not supported"
+   },
+   {
+    "src": "tests/test_safety_misc.py:367:12",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:368:54",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:374:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_block_only` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_safety_misc.py:386:4",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "return type of `_make` cannot be determined uniquely from its return statements"
+   },
+   {
+    "src": "tests/test_safety_misc.py:406:12",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:437:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:440:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:458:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:462:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:478:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:480:8",
+    "node": "MethodCall",
+    "rule": null,
+    "reason": "method `assert_not_awaited` has no rule"
+   },
+   {
+    "src": "tests/test_safety_misc.py:516:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.lottery` has unresolved symbol(s): LotteryStore"
+   },
+   {
+    "src": "tests/test_safety_misc.py:520:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:523:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:526:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `cogs.game` has unresolved symbol(s): GachaCog"
+   },
+   {
+    "src": "tests/test_safety_misc.py:532:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:535:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:548:4",
+    "node": "Function",
+    "rule": "py-class-data",
+    "reason": "method `_change_balance` has unannotated parameter `user_id`"
+   },
+   {
+    "src": "tests/test_safety_misc.py:587:12",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fail_add` has unannotated parameter(s): uid, tier_id"
+   },
+   {
+    "src": "tests/test_safety_misc.py:591:12",
+    "node": "With",
+    "rule": "py-stdlib-unittest",
+    "reason": "variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope"
+   },
+   {
+    "src": "tests/test_safety_misc.py:593:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:594:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:607:12",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `fail_create` has unannotated parameter(s): uid, name"
+   },
+   {
+    "src": "tests/test_safety_misc.py:611:12",
+    "node": "With",
+    "rule": "py-stdlib-unittest",
+    "reason": "variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope"
+   },
+   {
+    "src": "tests/test_safety_misc.py:613:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:614:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:618:4",
+    "node": "Function",
+    "rule": "py-stdlib-unittest",
+    "reason": "method `_cog` has unannotated parameter `rng`"
+   },
+   {
+    "src": "tests/test_safety_misc.py:629:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `tests.test_gacha` has unresolved symbol(s): _FixedRandom"
+   },
+   {
+    "src": "tests/test_safety_misc.py:633:41",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `_FixedRandom` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:638:12",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `flaky` has unannotated parameter(s): user_id, delta"
+   },
+   {
+    "src": "tests/test_safety_misc.py:644:12",
+    "node": "With",
+    "rule": "py-stdlib-unittest",
+    "reason": "variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope"
+   },
+   {
+    "src": "tests/test_safety_misc.py:646:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:647:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:648:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:653:8",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "inheritance from random.Random is not supported in v1"
+   },
+   {
+    "src": "tests/test_safety_misc.py:659:41",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `ExplodingRandom` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:661:12",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_safety_misc.py:684:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `interaction` has unannotated parameter(s): user_id"
+   },
+   {
+    "src": "tests/test_safety_misc.py:689:54",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:690:55",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:691:54",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:694:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.game.minesweeper.cog` has unresolved symbol(s): DifficultyPanel"
+   },
+   {
+    "src": "tests/test_safety_misc.py:697:16",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `DifficultyPanel` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:699:8",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `interaction` has unannotated parameter(s): user_id"
+   },
+   {
+    "src": "tests/test_safety_misc.py:704:55",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:705:54",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:707:55",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `interaction` (no rule; not defined in this module)"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_safety_misc.py:14:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_safety_misc.py:15:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `json` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_safety_misc.py:16:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_safety_misc.py:17:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `random` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_safety_misc.py:18:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_safety_misc.py:19:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_safety_misc.py:20:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `threading` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_safety_misc.py:21:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_safety_misc.py:23:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": ":0:0",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_safety_misc.py:62:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:63:19",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:63:44",
+    "node": "Call",
+    "rule": "py-builtin-next",
+    "reason": "next() modelled on a cloned iterator snapshot"
+   },
+   {
+    "src": "tests/test_safety_misc.py:64:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:65:19",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:77:17",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_safety_misc.py:85:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_safety_misc.py:86:22",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_safety_misc.py:100:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:100:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:102:18",
+    "node": "Call",
+    "rule": "py-class-new",
+    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+   },
+   {
+    "src": "tests/test_safety_misc.py:107:27",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_safety_misc.py:114:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:114:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:116:18",
+    "node": "Call",
+    "rule": "py-class-new",
+    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+   },
+   {
+    "src": "tests/test_safety_misc.py:118:34",
+    "node": "SetLit",
+    "rule": "py-set",
+    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:121:31",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_safety_misc.py:127:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:127:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:129:12",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+   },
+   {
+    "src": "tests/test_safety_misc.py:130:18",
+    "node": "Call",
+    "rule": "py-class-new",
+    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+   },
+   {
+    "src": "tests/test_safety_misc.py:137:29",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_safety_misc.py:147:14",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_safety_misc.py:164:17",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+   },
+   {
+    "src": "tests/test_safety_misc.py:173:0",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_vc` inferred from same-module call sites/defaults: member_ids: Vec<i64>"
+   },
+   {
+    "src": "tests/test_safety_misc.py:173:0",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_vc` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_safety_misc.py:174:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:175:24",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_safety_misc.py:175:25",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:176:11",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:183:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:194:13",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:195:20",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:196:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:197:24",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:198:24",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:199:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:200:24",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:201:24",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:206:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_safety_misc.py:211:21",
+    "node": "Call",
+    "rule": "py-class-new",
+    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+   },
+   {
+    "src": "tests/test_safety_misc.py:236:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_interaction` inferred from same-module call sites/defaults: user_id: i64, vc: __XlateNamespace"
+   },
+   {
+    "src": "tests/test_safety_misc.py:236:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_interaction` inferred as `__XlateNamespace`"
+   },
+   {
+    "src": "tests/test_safety_misc.py:237:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:238:15",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:240:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:241:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:275:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:281:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:282:32",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:292:4",
+    "node": "Function",
+    "rule": "param-type-inference",
+    "reason": "parameter type(s) of `_setup_cog` inferred from same-module call sites/defaults: tmp: String"
+   },
+   {
+    "src": "tests/test_safety_misc.py:292:4",
+    "node": "Function",
+    "rule": "return-type-inference",
+    "reason": "return type of `_setup_cog` inferred as `(RoleShopCog, _Guild, _Role)`"
+   },
+   {
+    "src": "tests/test_safety_misc.py:304:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:304:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:330:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:330:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:333:20",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:334:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:335:25",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:336:20",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:337:21",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:338:25",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:355:26",
+    "node": "Call",
+    "rule": "py-builtin-object",
+    "reason": "object() sentinel with identity equality; repr address differs"
+   },
+   {
+    "src": "tests/test_safety_misc.py:404:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:404:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:436:23",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:453:23",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:469:17",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:471:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:476:23",
+    "node": "DictLit",
+    "rule": "py-dict",
+    "reason": "dict literal lowered to HashMap"
+   },
+   {
+    "src": "tests/test_safety_misc.py:476:27",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:477:27",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:492:21",
+    "node": "SetComp",
+    "rule": "py-setcomp",
+    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:499:8",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_safety_misc.py:518:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:518:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:528:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:528:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:530:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:541:0",
+    "node": "Class",
+    "rule": "py-class-data",
+    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+   },
+   {
+    "src": "tests/test_safety_misc.py:575:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:575:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:577:45",
+    "node": "BinOp",
+    "rule": "py-binop-value",
+    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   },
+   {
+    "src": "tests/test_safety_misc.py:578:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:600:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:600:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:602:18",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:631:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:631:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:657:8",
+    "node": "Call",
+    "rule": "py-stdlib-tempfile",
+    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+   },
+   {
+    "src": "tests/test_safety_misc.py:657:8",
+    "node": "With",
+    "rule": "py-with",
+    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+   },
+   {
+    "src": "tests/test_safety_misc.py:696:16",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_safety_misc.py:26:0",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_safety_misc.py:27:0",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}

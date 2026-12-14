@@ -26,10 +26,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -38,29 +35,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -70,10 +55,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -83,9 +65,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -100,18 +81,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -122,62 +95,40 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-struct __XlateMt19937 {
-    mt: [u32; 624],
-    index: usize,
-}
+struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
         let mut mt = [0u32; 624];
         mt[0] = 19650218u32;
         for i in 1..624 {
-            mt[i] = 1812433253u32
-                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
-                .wrapping_add(i as u32);
+            mt[i] = 1812433253u32.wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_add(i as u32);
         }
         let mut i: usize = 1;
         let mut j: usize = 0;
         let k = if 624 > key.len() { 624 } else { key.len() };
         for _ in 0..k {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
-                .wrapping_add(key[j])
-                .wrapping_add(j as u32);
-            i += 1;
-            j += 1;
-            if i >= 624 {
-                mt[0] = mt[623];
-                i = 1;
-            }
-            if j >= key.len() {
-                j = 0;
-            }
+                .wrapping_add(key[j]).wrapping_add(j as u32);
+            i += 1; j += 1;
+            if i >= 624 { mt[0] = mt[623]; i = 1; }
+            if j >= key.len() { j = 0; }
         }
         for _ in 0..623 {
             mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
                 .wrapping_sub(i as u32);
             i += 1;
-            if i >= 624 {
-                mt[0] = mt[623];
-                i = 1;
-            }
+            if i >= 624 { mt[0] = mt[623]; i = 1; }
         }
         mt[0] = 0x80000000u32;
         Self { mt, index: 624 }
     }
     fn from_u128(mut v: u128) -> Self {
         let mut key = Vec::new();
-        while v > 0 {
-            key.push((v & 0xffffffff) as u32);
-            v >>= 32;
-        }
-        if key.is_empty() {
-            key.push(0);
-        }
+        while v > 0 { key.push((v & 0xffffffff) as u32); v >>= 32; }
+        if key.is_empty() { key.push(0); }
         Self::from_seed_words(&key)
     }
-    fn from_i64(seed: i64) -> Self {
-        Self::from_u128(seed.unsigned_abs() as u128)
-    }
+    fn from_i64(seed: i64) -> Self { Self::from_u128(seed.unsigned_abs() as u128) }
     fn genrand_u32(&mut self) -> u32 {
         const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
         if self.index >= 624 {
@@ -207,9 +158,7 @@ impl __XlateMt19937 {
         (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
     }
     fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
-        if k == 0 {
-            return 0;
-        }
+        if k == 0 { return 0; }
         let mut res: u128 = 0;
         let mut shift: u32 = 0;
         while k > 32 {
@@ -221,73 +170,43 @@ impl __XlateMt19937 {
         res
     }
     fn randbelow_u128(&mut self, n: u128) -> u128 {
-        if n <= 1 {
-            return 0;
-        }
+        if n <= 1 { return 0; }
         let k = 128 - n.leading_zeros();
         loop {
             let r = self.getrandbits_u128(k);
-            if r < n {
-                return r;
-            }
+            if r < n { return r; }
         }
     }
-    fn randbelow(&mut self, n: u64) -> u64 {
-        self.randbelow_u128(n as u128) as u64
-    }
+    fn randbelow(&mut self, n: u64) -> u64 { self.randbelow_u128(n as u128) as u64 }
 }
 fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
     static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
     RNG.get_or_init(|| {
-        let ns = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos() as i64)
-            .unwrap_or(0);
+        let ns = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as i64).unwrap_or(0);
         std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
     })
 }
-fn __xlate_rand_seed(seed: i64) {
-    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
-}
-fn __xlate_rand_seed_u128(seed: u128) {
-    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
-}
-fn __xlate_rand_random() -> f64 {
-    __xlate_rng().lock().unwrap().genrand_res53()
-}
-fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
-    a + (b - a) * __xlate_rand_random()
-}
+fn __xlate_rand_seed(seed: i64) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed); }
+fn __xlate_rand_seed_u128(seed: u128) { *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed); }
+fn __xlate_rand_random() -> f64 { __xlate_rng().lock().unwrap().genrand_res53() }
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 { a + (b - a) * __xlate_rand_random() }
 fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
-    if a > b {
-        __xlate_raise("ValueError", "empty range for randrange()".to_string());
-    }
+    if a > b { __xlate_raise("ValueError", "empty range for randrange()".to_string()); }
     let span: u128 = (b as i128 - a as i128 + 1) as u128;
     let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
     (a as i128 + r as i128) as i64
 }
 fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
-    if step == 0 {
-        __xlate_raise("ValueError", "zero step for randrange()".to_string());
-    }
+    if step == 0 { __xlate_raise("ValueError", "zero step for randrange()".to_string()); }
     let width = stop as i128 - start as i128;
-    let n = if step > 0 && width > 0 {
-        (width + step as i128 - 1) / step as i128
-    } else if step < 0 && width < 0 {
-        (width + step as i128 + 1) / step as i128
-    } else {
-        __xlate_raise("ValueError", "empty range for randrange()".to_string());
-    };
+    let n = if step > 0 && width > 0 { (width + step as i128 - 1) / step as i128 }
+            else if step < 0 && width < 0 { (width + step as i128 + 1) / step as i128 }
+            else { __xlate_raise("ValueError", "empty range for randrange()".to_string()); };
     let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
     (start as i128 + (step as i128) * (r as i128)) as i64
 }
 fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
-    if xs.is_empty() {
-        __xlate_raise(
-            "IndexError",
-            "Cannot choose from an empty sequence".to_string(),
-        );
-    }
+    if xs.is_empty() { __xlate_raise("IndexError", "Cannot choose from an empty sequence".to_string()); }
     let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
     xs[idx].clone()
 }
@@ -313,7 +232,9 @@ impl std::fmt::Debug for __XlateRandom {
 impl __XlateRandom {
     fn new_seeded(__seed: i64) -> Self {
         Self {
-            mt: std::rc::Rc::new(std::cell::RefCell::new(__XlateMt19937::from_i64(__seed))),
+            mt: std::rc::Rc::new(std::cell::RefCell::new(
+                __XlateMt19937::from_i64(__seed),
+            )),
             gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
         }
     }
@@ -326,8 +247,10 @@ impl __XlateRandom {
     }
     fn reseed_unseeded(&self) {
         let __fresh = Self::new_unseeded();
-        *self.mt.borrow_mut() =
-            std::mem::replace(&mut *__fresh.mt.borrow_mut(), __XlateMt19937::from_i64(0));
+        *self.mt.borrow_mut() = std::mem::replace(
+            &mut *__fresh.mt.borrow_mut(),
+            __XlateMt19937::from_i64(0),
+        );
         *self.gauss_next.borrow_mut() = None;
     }
     fn seed(&self, __seed: i64) {
@@ -367,7 +290,10 @@ impl __XlateRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            );
         }
         let __span: u128 = (__b as i128 - __a as i128 + 1) as u128;
         let __r = self.mt.borrow_mut().randbelow_u128(__span);
@@ -383,7 +309,10 @@ impl __XlateRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            )
         };
         let __r = self.mt.borrow_mut().randbelow_u128(__n as u128);
         (__start as i128 + (__step as i128) * (__r as i128)) as i64
@@ -446,7 +375,12 @@ impl __XlateRandom {
         }
         __result
     }
-    fn sample_counts<T: Clone>(&self, __pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+    fn sample_counts<T: Clone>(
+        &self,
+        __pop: &[T],
+        __k: i64,
+        __counts: &[i64],
+    ) -> Vec<T> {
         if __counts.len() != __pop.len() {
             __xlate_raise(
                 "ValueError",
@@ -530,7 +464,10 @@ impl __XlateRandom {
             );
         }
         if !__total.is_finite() {
-            __xlate_raise("ValueError", "Total of weights must be finite".to_string());
+            __xlate_raise(
+                "ValueError",
+                "Total of weights must be finite".to_string(),
+            );
         }
         (0..__k)
             .map(|_| {
@@ -596,7 +533,10 @@ impl __XlateSystemRandom {
     }
     fn randint(&self, __a: i64, __b: i64) -> i64 {
         if __a > __b {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            );
         }
         let __span = (__b as i128 - __a as i128 + 1) as u64;
         __a + self.randbelow(__span) as i64
@@ -611,7 +551,10 @@ impl __XlateSystemRandom {
         } else if __step < 0 && __width < 0 {
             (__width + __step as i128 + 1) / __step as i128
         } else {
-            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+            __xlate_raise(
+                "ValueError",
+                "empty range for randrange()".to_string(),
+            )
         };
         __start + __step * self.randbelow(__n as u64) as i64
     }
@@ -677,7 +620,11 @@ fn __xlate_rand_sample<T: Clone>(__pop: &[T], __k: i64) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample(__pop, __k))
 }
 #[allow(dead_code)]
-fn __xlate_rand_sample_counts<T: Clone>(__pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+fn __xlate_rand_sample_counts<T: Clone>(
+    __pop: &[T],
+    __k: i64,
+    __counts: &[i64],
+) -> Vec<T> {
     __xlate_with_global_random(|__r| __r.sample_counts(__pop, __k, __counts))
 }
 #[allow(dead_code)]
@@ -707,13 +654,11 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
+
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -723,27 +668,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -756,24 +688,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -789,35 +706,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -918,194 +819,17 @@ pub const HISTORY_FUTURE_TOLERANCE: i64 = 60;
 
 pub const EXP_STORE_KEY: &str = "exp";
 
-pub const GENERAL_GENRES: &[(&str, (&str, &str))] = &[
-    ("money", ("マネー", "")),
-    ("trade_craft", ("取引・生産", "")),
-    ("play", ("あそぶ", "")),
-    ("rta", ("ランキング", "")),
-    ("boardnotify_rta", ("boardNotify RTA", "")),
-    ("exp", ("EXP・レベル", "チャット・VC・generalのEXPとレベル")),
-    ("survival", ("fujo status", "メンバーの安否・不在の検知")),
-    ("garden", ("栽培", "")),
-    ("fortune", ("占い", "")),
-    ("utility", ("ユーティリティ", "")),
-    ("custom", ("設定・AI", "")),
-    ("zeta", ("ZetaModoki", "ロールプレイ会話")),
-    ("make_image", ("画像作成", "")),
-];
+pub const GENERAL_GENRES: &[(&str, (&str, &str))] = &[("money", ("マネー", "")), ("trade_craft", ("取引・生産", "")), ("play", ("あそぶ", "")), ("rta", ("ランキング", "")), ("boardnotify_rta", ("boardNotify RTA", "")), ("exp", ("EXP・レベル", "チャット・VC・generalのEXPとレベル")), ("survival", ("fujo status", "メンバーの安否・不在の検知")), ("garden", ("栽培", "")), ("fortune", ("占い", "")), ("utility", ("ユーティリティ", "")), ("custom", ("設定・AI", "")), ("zeta", ("ZetaModoki", "ロールプレイ会話")), ("make_image", ("画像作成", ""))];
 
-pub const GENERAL_GENRE_ALIASES: &[(&str, &str)] = &[
-    ("translation", "custom"),
-    ("miq", "make_image"),
-    ("meme", "make_image"),
-];
+pub const GENERAL_GENRE_ALIASES: &[(&str, &str)] = &[("translation", "custom"), ("miq", "make_image"), ("meme", "make_image")];
 
 pub fn __data_MONEY_PRISON_BLOCKED_VALUES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "pay".to_string(),
-            "token_buy".to_string(),
-            "token_sell".to_string(),
-            "item_buy".to_string(),
-            "item_use".to_string(),
-            "item_sell".to_string(),
-            "box_open".to_string(),
-            "machine_buy".to_string(),
-            "workshop_claim".to_string(),
-            "craft".to_string(),
-            "craft_commission".to_string(),
-            "mining".to_string(),
-            "lottery_buy".to_string(),
-            "steal".to_string(),
-            "slot".to_string(),
-            "double".to_string(),
-            "blackjack".to_string(),
-            "dice".to_string(),
-            "bj_duel".to_string(),
-            "gacha".to_string(),
-            "starter_claim".to_string(),
-            "daily_bonus_claim".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["pay".to_string(), "token_buy".to_string(), "token_sell".to_string(), "item_buy".to_string(), "item_use".to_string(), "item_sell".to_string(), "box_open".to_string(), "machine_buy".to_string(), "workshop_claim".to_string(), "craft".to_string(), "craft_commission".to_string(), "mining".to_string(), "lottery_buy".to_string(), "steal".to_string(), "slot".to_string(), "double".to_string(), "blackjack".to_string(), "dice".to_string(), "bj_duel".to_string(), "gacha".to_string(), "starter_claim".to_string(), "daily_bonus_claim".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
-pub const MONEY_PANEL_CATEGORY_VALUES: &[(&str, &str)] = &[
-    ("money_panel", "home"),
-    ("money_panel_market", "market"),
-    ("money_panel_items", "items"),
-    ("money_panel_craft", "craft"),
-    ("money_panel_play", "play"),
-    ("money_panel_more", "more"),
-];
+pub const MONEY_PANEL_CATEGORY_VALUES: &[(&str, &str)] = &[("money_panel", "home"), ("money_panel_market", "market"), ("money_panel_items", "items"), ("money_panel_craft", "craft"), ("money_panel_play", "play"), ("money_panel_more", "more")];
 
-pub const GENERAL_ACTIONS: &[(&str, &[(&str, &str)])] = &[
-    (
-        "money",
-        &[
-            ("マネーパネル", "money_panel"),
-            ("プレイヤー状況", "status"),
-            ("コイン送金", "pay"),
-            ("コイン保有ランキング", "coin_leaderboard"),
-            ("日報DM", "daily_report"),
-            ("スターター受取", "starter_claim"),
-            ("デイリーボーナス受取", "daily_bonus_claim"),
-            ("脱獄試行", "jailbreak"),
-            ("クラン", "clan"),
-            ("クラン管理", "clan_manage"),
-        ],
-    ),
-    (
-        "trade_craft",
-        &[
-            ("市場", "market"),
-            ("アゴトークンを買う", "token_buy"),
-            ("アゴトークンを売る", "token_sell"),
-            ("アイテム", "items"),
-            ("アイテムを買う", "item_buy"),
-            ("アイテムを使う", "item_use"),
-            ("アイテムを売る", "item_sell"),
-            ("宝箱を開ける", "box_open"),
-            ("ロールショップ", "role_shop"),
-            ("ロールショップ商品管理", "role_shop_manage"),
-            ("工房", "workshop"),
-            ("加工機を買う", "machine_buy"),
-            ("生産物を受け取る", "workshop_claim"),
-            ("合成する", "craft"),
-            ("委託加工", "craft_commission"),
-        ],
-    ),
-    (
-        "play",
-        &[
-            ("採掘する", "mining"),
-            ("宝くじ", "lottery"),
-            ("宝くじを買う", "lottery_buy"),
-            ("盗む", "steal"),
-            ("スロット", "slot"),
-            ("ダブルアップ", "double"),
-            ("ブラックジャック", "blackjack"),
-            ("ブラックジャック対決", "bj_duel"),
-            ("ダイスベット", "dice"),
-            ("ガチャ", "gacha"),
-            ("ガチャ編成", "gacha_party"),
-        ],
-    ),
-    (
-        "rta",
-        &[
-            ("ランキング一覧", "rankings"),
-            ("総合資産ランキング", "asset_leaderboard"),
-            ("即抜けRTAランキング", "sokunuke_board"),
-        ],
-    ),
-    (
-        "boardnotify_rta",
-        &[
-            ("RTAランキング", "rta_board"),
-            ("ぬるぽRTA", "nurupo_board"),
-        ],
-    ),
-    (
-        "survival",
-        &[
-            ("追跡登録・解除", "fujo_register"),
-            ("現在の高度", "fujo_hindo"),
-            ("fujo分析", "fujo_analysis"),
-            ("fujo statusランキング", "fujo_ranking"),
-            ("フリーズ", "fujo_freeze"),
-            ("失踪警報解除", "fujo_panic_disable"),
-            ("生存ステータス", "fujo_status"),
-        ],
-    ),
-    ("garden", &[("grass simulator", "garden")]),
-    ("fortune", &[("おみくじ", "omikuji")]),
-    ("utility", &[("天気", "weather")]),
-    (
-        "exp",
-        &[
-            ("自分のEXP状況", "exp_status"),
-            ("EXPランキング", "exp_ranking"),
-            ("サーバー対抗ランキング", "server_ranking"),
-            ("サーバー活動ボード", "activity_board"),
-        ],
-    ),
-    (
-        "custom",
-        &[
-            ("ショートカットを管理", "shortcut_manage"),
-            ("チャットAIモデルを設定", "ai_default"),
-            ("AI思考強度を設定", "reasoning_default"),
-            ("自動翻訳を設定", "translation_settings"),
-            ("オプトアウト設定", "optout_settings"),
-            ("AIチャット（!ai）", "ai_chat"),
-        ],
-    ),
-    (
-        "zeta",
-        &[
-            ("ZetaModokiと会話", "zetamodoki"),
-            ("ZetaModoki会話をリセット", "zeta_reset"),
-            ("シチュエーション・キャラクターを登録", "zeta_register"),
-            ("登録を管理（編集・削除）", "zeta_manage"),
-        ],
-    ),
-    (
-        "make_image",
-        &[
-            ("54字の物語", "story54"),
-            ("fastHTML", "fast_html"),
-            ("背景透過・絵文字/スタンプ化", "bg_cutout"),
-            ("memeを作成", "meme_create"),
-            ("使い方", "meme_help"),
-            ("MIQ設定（見た目・引用拒否）", "miq_settings"),
-            ("MIQ引用拒否設定", "miq_refuse"),
-            ("MIQ（メッセージ画像化）", "miq_create"),
-        ],
-    ),
-];
+pub const GENERAL_ACTIONS: &[(&str, &[(&str, &str)])] = &[("money", &[("マネーパネル", "money_panel"), ("プレイヤー状況", "status"), ("コイン送金", "pay"), ("コイン保有ランキング", "coin_leaderboard"), ("日報DM", "daily_report"), ("スターター受取", "starter_claim"), ("デイリーボーナス受取", "daily_bonus_claim"), ("脱獄試行", "jailbreak"), ("クラン", "clan"), ("クラン管理", "clan_manage")]), ("trade_craft", &[("市場", "market"), ("アゴトークンを買う", "token_buy"), ("アゴトークンを売る", "token_sell"), ("アイテム", "items"), ("アイテムを買う", "item_buy"), ("アイテムを使う", "item_use"), ("アイテムを売る", "item_sell"), ("宝箱を開ける", "box_open"), ("ロールショップ", "role_shop"), ("ロールショップ商品管理", "role_shop_manage"), ("工房", "workshop"), ("加工機を買う", "machine_buy"), ("生産物を受け取る", "workshop_claim"), ("合成する", "craft"), ("委託加工", "craft_commission")]), ("play", &[("採掘する", "mining"), ("宝くじ", "lottery"), ("宝くじを買う", "lottery_buy"), ("盗む", "steal"), ("スロット", "slot"), ("ダブルアップ", "double"), ("ブラックジャック", "blackjack"), ("ブラックジャック対決", "bj_duel"), ("ダイスベット", "dice"), ("ガチャ", "gacha"), ("ガチャ編成", "gacha_party")]), ("rta", &[("ランキング一覧", "rankings"), ("総合資産ランキング", "asset_leaderboard"), ("即抜けRTAランキング", "sokunuke_board")]), ("boardnotify_rta", &[("RTAランキング", "rta_board"), ("ぬるぽRTA", "nurupo_board")]), ("survival", &[("追跡登録・解除", "fujo_register"), ("現在の高度", "fujo_hindo"), ("fujo分析", "fujo_analysis"), ("fujo statusランキング", "fujo_ranking"), ("フリーズ", "fujo_freeze"), ("失踪警報解除", "fujo_panic_disable"), ("生存ステータス", "fujo_status")]), ("garden", &[("grass simulator", "garden")]), ("fortune", &[("おみくじ", "omikuji")]), ("utility", &[("天気", "weather")]), ("exp", &[("自分のEXP状況", "exp_status"), ("EXPランキング", "exp_ranking"), ("サーバー対抗ランキング", "server_ranking"), ("サーバー活動ボード", "activity_board")]), ("custom", &[("ショートカットを管理", "shortcut_manage"), ("チャットAIモデルを設定", "ai_default"), ("AI思考強度を設定", "reasoning_default"), ("自動翻訳を設定", "translation_settings"), ("オプトアウト設定", "optout_settings"), ("AIチャット（!ai）", "ai_chat")]), ("zeta", &[("ZetaModokiと会話", "zetamodoki"), ("ZetaModoki会話をリセット", "zeta_reset"), ("シチュエーション・キャラクターを登録", "zeta_register"), ("登録を管理（編集・削除）", "zeta_manage")]), ("make_image", &[("54字の物語", "story54"), ("fastHTML", "fast_html"), ("背景透過・絵文字/スタンプ化", "bg_cutout"), ("memeを作成", "meme_create"), ("使い方", "meme_help"), ("MIQ設定（見た目・引用拒否）", "miq_settings"), ("MIQ引用拒否設定", "miq_refuse"), ("MIQ（メッセージ画像化）", "miq_create")])];
 
 fn main() {}

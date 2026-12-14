@@ -1,0 +1,263 @@
+{
+ "rel_path": "tests/test_vc_components_v2.py",
+ "dotted": "tests.test_vc_components_v2",
+ "coverage": {
+  "source": "tests/test_vc_components_v2.py",
+  "from": "python",
+  "to": "rust",
+  "total": 220,
+  "full": 178,
+  "partial": 22,
+  "unsupported": [
+   {
+    "src": "tests/test_vc_components_v2.py:25:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `walk` has unannotated parameter(s): item"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:31:0",
+    "node": "Function",
+    "rule": "py-fn-def",
+    "reason": "function `all_items` has unannotated parameter(s): view"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:44:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:57:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:62:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:66:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "attribute `SearchView` of class `SearchMixin` is not a proven associated item (nested classes are not emitted as Rust types)"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:69:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `wrap_panel_view` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:70:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:71:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:72:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:76:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.music.ui` has unresolved symbol(s): PlaylistLibraryView"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:78:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `PlaylistLibraryView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:81:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:84:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:85:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.music.spatial` has unresolved symbol(s): SpatialControlView"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:88:15",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `SpatialControlView` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:91:18",
+    "node": "Call",
+    "rule": null,
+    "reason": "unknown function `wrap_panel_view` (no rule; not defined in this module)"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:92:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:97:8",
+    "node": "Import",
+    "rule": "project-import",
+    "reason": "project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:101:8",
+    "node": "Call",
+    "rule": "py-stdlib-unittest",
+    "reason": "argument type cannot be proven for assertion comparison"
+   }
+  ],
+  "partial_notes": [
+   {
+    "src": "tests/test_vc_components_v2.py:9:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `os` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:10:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:11:0",
+    "node": "Import",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:13:0",
+    "node": "Import",
+    "rule": "py-import-stdlib",
+    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:15:0",
+    "node": "AnnAssign",
+    "rule": "module-data-static",
+    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:22:0",
+    "node": "Import",
+    "rule": "py-discord-data",
+    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:45:16",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:54:20",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:56:15",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:67:12",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:67:40",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:78:35",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:87:14",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:100:35",
+    "node": "Call",
+    "rule": "py-import-types",
+    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:102:21",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:104:18",
+    "node": "ListComp",
+    "rule": "py-listcomp",
+    "reason": "list comprehension lowered to iterator chain"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:16:20",
+    "node": "Attribute",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path modelled as empty under static import resolution"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:17:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "sys.path.insert has no effect under static import resolution"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:19:0",
+    "node": "For",
+    "rule": "py-for-iter",
+    "reason": "for-loop over iterable lowered to Rust for-in"
+   },
+   {
+    "src": "tests/test_vc_components_v2.py:20:4",
+    "node": "Call",
+    "rule": "py-import-stdlib",
+    "reason": "os.environ values are modelled as UTF-8 strings"
+   }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+   "regex = \"1\"",
+   "serde = { version = \"1.0\", features = [\"derive\"] }",
+   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+ }
+}
