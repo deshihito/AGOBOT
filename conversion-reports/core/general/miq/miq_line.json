@@ -1,0 +1,829 @@
+{
+  "source": "core/general/miq/miq_line.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1515,
+  "full": 1338,
+  "partial": 82,
+  "unsupported": [
+    {
+      "src": "core/general/miq/miq_line.py:6:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `miq` has unresolved symbol(s): _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_width, _miq_wrap, miq_render_options"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:73:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (paths) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:80:12",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:88:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `apply_ago_overlay` has unannotated parameter(s): rng"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:156:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_field` has unannotated parameter(s): entry, default"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:162:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_time_str` has unannotated parameter(s): created_at"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:183:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_avatar_image` has unannotated parameter(s): entry"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:212:8",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (_MIQ_UNICODE_EMOJI_SUPPORTED) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:225:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_media_image` has unannotated parameter(s): value"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:252:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_entry_atoms` has unannotated parameter(s): entry"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:302:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_unit_width` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:325:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_draw_atoms` has unannotated parameter(s): img, line_atoms"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:362:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `render_miq_line_png` has unannotated parameter(s): entries"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:577:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.putpixel is unsupported (color shape not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:578:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:590:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:590:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:591:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:597:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `draw_person` has unannotated parameter(s): entry"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:613:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `draw_heart` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:626:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `draw_bubble` has unannotated parameter(s): box, entry"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:645:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_person` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:646:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_person` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:647:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_heart` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:648:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:649:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_bubble` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:650:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_bubble` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:653:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_person` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:654:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_heart` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:655:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:656:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_bubble` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:657:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:690:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:691:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:691:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:692:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:701:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:702:11",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.filter is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:703:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:703:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:704:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:705:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:710:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `draw_avatar_square` has unannotated parameter(s): entry"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:722:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `draw_name` has unannotated parameter(s): entry"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:735:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `draw_bubble` has unannotated parameter(s): entry"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:766:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_avatar_square` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:767:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:767:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_name` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:769:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_avatar_square` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:770:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:770:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_name` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:772:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_bubble` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:773:4",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_bubble` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:776:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:777:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:779:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:782:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `miq_collect_line_chain` has unannotated parameter(s): message, channel_resolver"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:851:13",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `finditer` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:852:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `start` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:853:61",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `start` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:854:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:857:54",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:859:57",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:860:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `end` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:876:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `miq_render_options` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:878:12",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:881:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `BytesIO` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:883:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_miq_pillow_missing` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:891:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `miq_render_options` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:893:12",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:896:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `BytesIO` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:898:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_miq_pillow_missing` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:906:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `miq_render_options` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:908:12",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:911:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `BytesIO` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:913:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_miq_pillow_missing` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:929:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `replace` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:929:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `replace` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:932:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `finditer` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:933:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:935:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `group` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:936:41",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_meme_fetch_url_image` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:952:12",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:971:25",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_meme_fetch_url_image` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1006:26",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1006:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_miq_fetch_avatar_bytes` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1045:26",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1045:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_miq_fetch_avatar_bytes` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1084:26",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1084:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_miq_fetch_avatar_bytes` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1100:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_build_file` has unannotated parameter(s): author, created_at"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1191:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_channel_resolver` has unannotated parameter(s): channel_id"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1202:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_file_for` has unannotated parameter(s): target"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1221:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_pair_file_for` has unannotated parameter(s): target"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1240:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_versus_file_for` has unannotated parameter(s): target"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/general/miq/miq_line.py:5:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:32:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_MIQ_FORMAT_RENDERERS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:54:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_MIQ_DATED_FORMATS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:54:21",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:54:31",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:61:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_MIQ_AGO_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:62:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:70:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:78:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:83:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:130:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:197:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:294:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_line_atom_width` inferred from same-module call sites/defaults: atom: String, draw: __XlateImageDraw, chain: Vec<String>, emoji_path: Option<String>"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:305:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_line_wrap_atoms` inferred from same-module call sites/defaults: atoms: String, draw: __XlateImageDraw, chain: Vec<String>, emoji_path: Option<String>"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:310:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:352:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_line_fit_media` inferred from same-module call sites/defaults: image: String"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:352:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_miq_line_fit_media` inferred as `(i64, i64)`"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:561:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `render_miq_pair_png` inferred from same-module call sites/defaults: entries: Vec<Value>"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:569:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:660:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `render_miq_versus_png` inferred from same-module call sites/defaults: entries: Vec<Value>"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:668:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:697:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:699:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:699:48",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:839:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_MIQ_CUSTOM_EMOJI_TOKEN` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:839:26",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:851:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:885:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:900:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:915:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:919:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_line_segments_for` inferred from same-module call sites/defaults: msg: Value"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:927:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:932:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:942:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_line_image_bytes_for` inferred from same-module call sites/defaults: msg: Value"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:945:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:962:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_line_sticker_bytes_for` inferred from same-module call sites/defaults: msg: Value"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:965:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:989:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1035:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_line.py:1074:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

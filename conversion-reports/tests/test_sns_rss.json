@@ -1,0 +1,61 @@
+{
+  "source": "tests/test_sns_rss.py",
+  "from": "python",
+  "to": "rust",
+  "total": 180,
+  "full": 170,
+  "partial": 9,
+  "unsupported": [
+    {
+      "src": "tests/test_sns_rss.py:90:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get` has unannotated parameter `guild_id`"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_sns_rss.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_sns_rss.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_sns_rss.py:60:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_sns_rss.py:86:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_sns_rss.py:9:15",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_sns_rss.py:10:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

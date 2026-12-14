@@ -1,0 +1,127 @@
+{
+  "source": "tests/test_janken_flow.py",
+  "from": "python",
+  "to": "rust",
+  "total": 268,
+  "full": 245,
+  "partial": 12,
+  "unsupported": [
+    {
+      "src": "tests/test_janken_flow.py:8:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, press, real_sleep"
+    },
+    {
+      "src": "tests/test_janken_flow.py:39:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "method `start` has unannotated parameter `joiners`"
+    },
+    {
+      "src": "tests/test_janken_flow.py:53:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_janken_flow.py:56:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tests/test_janken_flow.py:67:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tests/test_janken_flow.py:92:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_janken_flow.py:99:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tests/test_janken_flow.py:105:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_janken_flow.py:109:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "`with` context manager is unsupported"
+    },
+    {
+      "src": "tests/test_janken_flow.py:124:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_janken_flow.py:125:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_janken_flow.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_janken_flow.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_janken_flow.py:5:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_janken_flow.py:36:23",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_janken_flow.py:37:28",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_janken_flow.py:48:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `hand_view` inferred from same-module call sites/defaults: round_no: i64"
+    },
+    {
+      "src": "tests/test_janken_flow.py:48:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `hand_view` inferred as `(Value, Value)`"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

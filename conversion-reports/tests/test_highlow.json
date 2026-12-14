@@ -1,0 +1,42 @@
+{
+  "source": "tests/test_highlow.py",
+  "from": "python",
+  "to": "rust",
+  "total": 262,
+  "full": 258,
+  "partial": 4,
+  "unsupported": [],
+  "partial_notes": [
+    {
+      "src": "tests/test_highlow.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_highlow.py:22:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `make` inferred from same-module call sites/defaults: current_rank: i64, next_ranks: Vec<i64>"
+    },
+    {
+      "src": "tests/test_highlow.py:22:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make` inferred as `HighLowGame`"
+    },
+    {
+      "src": "tests/test_highlow.py:25:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "source": "tests/test_connect4.py",
+  "from": "python",
+  "to": "rust",
+  "total": 215,
+  "full": 200,
+  "partial": 5,
+  "unsupported": [
+    {
+      "src": "tests/test_connect4.py:5:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.connect4.connect4` has unresolved symbol(s): choose_ai_move, is_full, legal_moves, winner"
+    },
+    {
+      "src": "tests/test_connect4.py:31:28",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_connect4.py:37:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_connect4.py:41:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_connect4.py:47:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_connect4.py:51:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_connect4.py:52:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `is_full` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_connect4.py:58:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_connect4.py:62:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_connect4.py:67:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_connect4.py:7:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `R` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_connect4.py:7:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `Y` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_connect4.py:10:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `drop_many` inferred from same-module call sites/defaults: board: Vec<Vec<String>>, cols: Vec<i64>, players: (String, String)"
+    },
+    {
+      "src": "tests/test_connect4.py:10:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `drop_many` inferred as `Vec<Vec<String>>`"
+    },
+    {
+      "src": "tests/test_connect4.py:12:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

@@ -1,0 +1,823 @@
+{
+  "source": "tests/test_seizon.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1516,
+  "full": 1376,
+  "partial": 62,
+  "unsupported": [
+    {
+      "src": "tests/test_seizon.py:13:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.game` has unresolved symbol(s): FujoSurvival, altitude_boost, compute_altitude"
+    },
+    {
+      "src": "tests/test_seizon.py:28:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_named_exception` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_seizon.py:46:48",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `ValueError` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:53:44",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `Exception` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:54:44",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `Exception` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:57:45",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `ValueError` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:58:45",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `KeyError` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:91:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:96:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:100:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:104:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:108:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:117:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fake_update` has unannotated parameter(s): user_id, values"
+    },
+    {
+      "src": "tests/test_seizon.py:164:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tests/test_seizon.py:189:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `close` has no rule"
+    },
+    {
+      "src": "tests/test_seizon.py:193:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "method `_embed_for_age_hours` has unannotated parameter `hours`"
+    },
+    {
+      "src": "tests/test_seizon.py:242:31",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:243:31",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:244:31",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:247:27",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `altitude_boost` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:247:52",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `altitude_boost` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:248:27",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `altitude_boost` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:248:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `altitude_boost` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:250:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `altitude_boost` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:251:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `altitude_boost` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:255:31",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:257:31",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:261:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:264:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:268:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:272:31",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `compute_altitude` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_seizon.py:298:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, view"
+    },
+    {
+      "src": "tests/test_seizon.py:318:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:319:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:320:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:322:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:323:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:324:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:342:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, file"
+    },
+    {
+      "src": "tests/test_seizon.py:351:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `spy_render` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_seizon.py:355:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "addCleanup setattr on a non-mock target is unsupported"
+    },
+    {
+      "src": "tests/test_seizon.py:363:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:365:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:366:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:397:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `average_hourly_profile` has no rule"
+    },
+    {
+      "src": "tests/test_seizon.py:398:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:399:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:400:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:402:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:403:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:404:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:405:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:406:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:407:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:415:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `average_hourly_profile` has no rule"
+    },
+    {
+      "src": "tests/test_seizon.py:416:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:417:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:418:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:426:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `average_hourly_profile` has no rule"
+    },
+    {
+      "src": "tests/test_seizon.py:427:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:428:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:429:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:430:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:436:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:442:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:443:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:451:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `average_hourly_profile` has no rule"
+    },
+    {
+      "src": "tests/test_seizon.py:452:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_seizon.py:452:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `render_hourly_chart` has no rule"
+    },
+    {
+      "src": "tests/test_seizon.py:453:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:463:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fake_reply` has unannotated parameter(s): interaction, embed, ephemeral, view"
+    },
+    {
+      "src": "tests/test_seizon.py:475:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:476:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:477:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:489:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fake_reply_view` has unannotated parameter(s): interaction, view, file"
+    },
+    {
+      "src": "tests/test_seizon.py:507:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:508:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_seizon.py:509:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_seizon.py:7:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_seizon.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_seizon.py:15:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_seizon.py:49:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_seizon.py:70:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: users: Value"
+    },
+    {
+      "src": "tests/test_seizon.py:70:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_cog` inferred as `FujoSurvival`"
+    },
+    {
+      "src": "tests/test_seizon.py:71:10",
+      "node": "Call",
+      "rule": "py-class-new",
+      "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+    },
+    {
+      "src": "tests/test_seizon.py:72:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:76:20",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_seizon.py:80:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_record` inferred from same-module call sites/defaults: signal: String"
+    },
+    {
+      "src": "tests/test_seizon.py:80:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_record` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_seizon.py:95:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:99:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:99:68",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:103:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:103:70",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:107:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:112:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run` inferred from same-module call sites/defaults: user_row: Value"
+    },
+    {
+      "src": "tests/test_seizon.py:112:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_run` inferred as `(Value, Vec<String>)`"
+    },
+    {
+      "src": "tests/test_seizon.py:122:14",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tests/test_seizon.py:177:30",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tests/test_seizon.py:214:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_seizon.py:216:21",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_seizon.py:221:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:222:54",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:228:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:229:54",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:292:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run_hindo` inferred from same-module call sites/defaults: records: Vec<Value>"
+    },
+    {
+      "src": "tests/test_seizon.py:292:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_run_hindo` inferred as `Vec<String>`"
+    },
+    {
+      "src": "tests/test_seizon.py:302:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:304:27",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:306:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:311:14",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tests/test_seizon.py:317:17",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_seizon.py:334:14",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tests/test_seizon.py:357:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:359:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:368:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:371:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:385:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_rec` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_seizon.py:411:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:412:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:424:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_seizon.py:434:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:435:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:440:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:441:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_seizon.py:448:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_seizon.py:467:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:468:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:470:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:481:14",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tests/test_seizon.py:483:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_seizon.py:494:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:495:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_seizon.py:497:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

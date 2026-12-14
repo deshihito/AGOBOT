@@ -1,0 +1,143 @@
+{
+  "source": "tools/coin_distribution.py",
+  "from": "python",
+  "to": "rust",
+  "total": 406,
+  "full": 363,
+  "partial": 39,
+  "unsupported": [
+    {
+      "src": "tools/coin_distribution.py:97:20",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `select` has no rule"
+    },
+    {
+      "src": "tools/coin_distribution.py:97:20",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `range` has no rule"
+    },
+    {
+      "src": "tools/coin_distribution.py:97:20",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `execute` has no rule"
+    },
+    {
+      "src": "tools/coin_distribution.py:101:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tools/coin_distribution.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/coin_distribution.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/coin_distribution.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/coin_distribution.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/coin_distribution.py:26:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/coin_distribution.py:29:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tools/coin_distribution.py:100:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/coin_distribution.py:110:25",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tools/coin_distribution.py:112:15",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tools/coin_distribution.py:115:15",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tools/coin_distribution.py:116:11",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tools/coin_distribution.py:129:11",
+      "node": "Call",
+      "rule": "py-stdlib-argparse",
+      "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+    },
+    {
+      "src": "tools/coin_distribution.py:134:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tools/coin_distribution.py:134:46",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "tools/coin_distribution.py:30:20",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tools/coin_distribution.py:31:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tools/coin_distribution.py:164:4",
+      "node": "Raise",
+      "rule": "py-raise",
+      "reason": "SystemExit exits via process::exit; it cannot be caught"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

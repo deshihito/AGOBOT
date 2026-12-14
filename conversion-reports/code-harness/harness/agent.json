@@ -1,0 +1,114 @@
+{
+  "source": "code-harness/harness/agent.py",
+  "from": "python",
+  "to": "rust",
+  "total": 491,
+  "full": 469,
+  "partial": 20,
+  "unsupported": [
+    {
+      "src": "code-harness/harness/agent.py:9:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `concurrent.futures` has no Rust mapping"
+    },
+    {
+      "src": "code-harness/harness/agent.py:89:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "code-harness/harness/agent.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/agent.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/agent.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/agent.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/agent.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/agent.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/agent.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/agent.py:67:29",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "directory iteration order is OS-dependent in both languages"
+    },
+    {
+      "src": "code-harness/harness/agent.py:74:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/agent.py:544:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "code-harness/harness/agent.py:545:10",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "code-harness/harness/agent.py:545:87",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "code-harness/harness/agent.py:547:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/agent.py:614:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

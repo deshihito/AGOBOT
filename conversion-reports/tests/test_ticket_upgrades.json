@@ -1,0 +1,175 @@
+{
+  "source": "tests/test_ticket_upgrades.py",
+  "from": "python",
+  "to": "rust",
+  "total": 379,
+  "full": 353,
+  "partial": 21,
+  "unsupported": [
+    {
+      "src": "tests/test_ticket_upgrades.py:10:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.support` has unresolved symbol(s): get_ticket_settings"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:25:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get` has unannotated parameter `guild_id`"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:30:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `get_ticket_settings` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:128:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once_with` has no rule"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:134:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once_with` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_ticket_upgrades.py:3:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:8:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:21:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:29:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_settings` inferred from same-module call sites/defaults: raw: Value"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:29:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_settings` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:36:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:75:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_message` inferred from same-module call sites/defaults: name: String, content: String, attachments: Vec<String>"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:75:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_message` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:76:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:78:19",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:80:24",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:80:25",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:96:14",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:100:14",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:105:21",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:110:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_cog` inferred as `TicketCog`"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:111:14",
+      "node": "Call",
+      "rule": "py-class-new",
+      "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:120:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_interaction` inferred from same-module call sites/defaults: custom_id: String"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:120:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_interaction` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_ticket_upgrades.py:121:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

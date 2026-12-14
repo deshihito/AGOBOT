@@ -1,0 +1,1129 @@
+{
+  "source": "tests/test_miq_formats.py",
+  "from": "python",
+  "to": "rust",
+  "total": 3262,
+  "full": 3033,
+  "partial": 123,
+  "unsupported": [
+    {
+      "src": "tests/test_miq_formats.py:31:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_avatar_bytes` has unannotated parameter(s): color"
+    },
+    {
+      "src": "tests/test_miq_formats.py:46:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_entry` has unannotated parameter(s): avatar"
+    },
+    {
+      "src": "tests/test_miq_formats.py:61:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_check_png` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_miq_formats.py:98:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:98:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `tobytes` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:101:28",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "tests/test_miq_formats.py:245:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_check_png` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_miq_formats.py:257:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:257:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `tobytes` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:259:28",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "tests/test_miq_formats.py:292:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_check_png` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_miq_formats.py:396:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_check_png` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_miq_formats.py:449:13",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:450:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `getpixel` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:451:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:452:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:453:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `getpixel` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:454:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:455:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:557:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:569:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:582:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:604:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "decorator `@_needs_ago_assets` on method `test_assets_are_five_transparent_pngs` is unsupported (mock patching is not modelled)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:613:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "decorator `@_needs_ago_assets` on method `test_force_overlay_changes_image` is unsupported (mock patching is not modelled)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:625:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `choice` has unannotated parameter(s): seq"
+    },
+    {
+      "src": "tests/test_miq_formats.py:628:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `uniform` has unannotated parameter(s): a, b"
+    },
+    {
+      "src": "tests/test_miq_formats.py:631:60",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_MissRng` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:637:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "decorator `@_needs_ago_assets` on method `test_hit_ratio_roughly_matches_rate` is unsupported (mock patching is not modelled)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:665:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.new is unsupported (color shape not proven)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:671:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_has_color` has unannotated parameter(s): img"
+    },
+    {
+      "src": "tests/test_miq_formats.py:681:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_check_png` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_miq_formats.py:737:8",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `format_type` has no usable type annotation (from the __init__ parameter)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:741:50",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_S` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:742:50",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_S` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:743:50",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_S` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:744:51",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_S` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:747:8",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `content_type` has no usable type annotation (from the __init__ parameter)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:752:8",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `attachments` has no usable type annotation (from the __init__ parameter)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:758:55",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_Msg` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:759:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_miq_formats.py:759:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_Msg` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:760:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_miq_formats.py:760:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_Msg` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:761:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_Msg` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:762:55",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_miq_formats.py:762:55",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_Msg` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:829:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fetch_message` has unannotated parameter(s): message_id"
+    },
+    {
+      "src": "tests/test_miq_formats.py:840:22",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_Channel` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:901:12",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:924:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_bundled` has unannotated parameter(s): paths"
+    },
+    {
+      "src": "tests/test_miq_formats.py:928:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_bundled` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:939:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "method `_dark_pixels` has unannotated parameter `img`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:948:16",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:957:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:964:14",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:964:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:965:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:979:14",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:980:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:998:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_build_file` has unannotated parameter(s): author, text, prefs, size_limit, created_at"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1002:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_line_file_for` has unannotated parameter(s): target, requester_id, prefs, size_limit"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1006:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_pair_file_for` has unannotated parameter(s): target, requester_id, prefs, size_limit"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1010:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_versus_file_for` has unannotated parameter(s): target, requester_id, prefs, size_limit"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1033:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_regen` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1038:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1039:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1040:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1041:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1045:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1046:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1047:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1051:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1052:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1053:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1057:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1058:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1059:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1063:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1064:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1065:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1067:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1075:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1084:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1085:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1093:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1094:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1099:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1100:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1101:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1105:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1106:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1127:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `send_message` has unannotated parameter `content`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1138:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `send` has unannotated parameter `content`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1142:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `message` has no usable type annotation (from the __init__ parameter)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1156:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `fetch_message` has unannotated parameter `message_id`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1166:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get_channel` has unannotated parameter `channel_id`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1178:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `_miq_regenerate_file` has unannotated parameter `target`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1190:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1193:54",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1205:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1208:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1246:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1248:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1269:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1269:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `NotFound` has no rule"
+    },
+    {
+      "src": "tests/test_miq_formats.py:590:20",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.skipUnless() is unsupported"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_miq_formats.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_miq_formats.py:26:0",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:41:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_font_path` inferred as `Option<String>`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:121:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:132:20",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_miq_formats.py:148:8",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_miq_formats.py:162:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:191:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:198:15",
+      "node": "SetComp",
+      "rule": "py-setcomp",
+      "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:222:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:402:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_pair_entry` inferred from same-module call sites/defaults: name: String, username: String, text: String, author_key: i64"
+    },
+    {
+      "src": "tests/test_miq_formats.py:402:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_pair_entry` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:438:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:482:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:542:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:549:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:564:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:572:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:576:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:588:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_AGO_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_miq_formats.py:622:12",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `random` inferred as `f64`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:664:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_solid_bytes` inferred from same-module call sites/defaults: color: (i64, i64, i64), size: (i64, i64)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:667:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+    },
+    {
+      "src": "tests/test_miq_formats.py:770:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:777:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:784:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:796:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_build_chain` inferred from same-module call sites/defaults: count: i64"
+    },
+    {
+      "src": "tests/test_miq_formats.py:796:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_build_chain` inferred as `Vec<_FakeMessage>`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:797:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:807:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:812:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:817:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:842:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_miq_formats.py:888:38",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+    },
+    {
+      "src": "tests/test_miq_formats.py:897:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_miq_formats.py:897:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_miq_formats.py:900:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_miq_formats.py:927:34",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "tests/test_miq_formats.py:946:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_miq_formats.py:955:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_miq_formats.py:983:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_miq_formats.py:986:0",
+      "node": "Class",
+      "rule": "py-class-inherit",
+      "reason": "__init__ without super().__init__(); base placeholder used"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1019:20",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1029:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_target` inferred as `_FakeMessage`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1110:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1122:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1134:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1151:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1162:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1170:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1175:75",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1184:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_view` inferred from same-module call sites/defaults: cog: Option<_FakeCogForOutputView>"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1184:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_view` inferred as `MiqOutputView`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1185:17",
+      "node": "Call",
+      "rule": "py-builtin-dict",
+      "reason": "dict(**kwargs) modelled as serde_json::Value object"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1189:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1192:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_select_of` inferred from same-module call sites/defaults: view: MiqOutputView"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1192:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_select_of` inferred as `__XlateUiItem`"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1193:15",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_miq_formats.py:1232:19",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_miq_formats.py:23:15",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_miq_formats.py:24:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tests/test_miq_formats.py:589:46",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

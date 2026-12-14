@@ -1,0 +1,199 @@
+{
+  "source": "tests/test_coordinate_order.py",
+  "from": "python",
+  "to": "rust",
+  "total": 334,
+  "full": 302,
+  "partial": 10,
+  "unsupported": [
+    {
+      "src": "tests/test_coordinate_order.py:17:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `select_placeholders` has unannotated parameter(s): panel"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:27:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `select_options` has unannotated parameter(s): panel"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:88:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.gomoku.cog` has unresolved symbol(s): MoveView"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:93:30",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `walk_children` has no rule"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:93:30",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `walk_children` has no rule"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:93:54",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:95:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:96:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:97:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `startswith` has no rule"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:98:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `startswith` has no rule"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:103:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.connect4.cog` has unresolved symbol(s): MoveView"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:106:30",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `walk_children` has no rule"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:106:30",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `walk_children` has no rule"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:106:54",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:108:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:109:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `startswith` has no rule"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:114:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.shogi.cog` has unresolved symbol(s): ShogiCoordinateModal"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:115:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:116:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:122:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `legal_destinations` has unannotated parameter(s): r, c"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:129:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `StubGame` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:134:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `cog.handle_coordinate_input` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_coordinate_order.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:11:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:36:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `owner` inferred from same-module call sites/defaults: uid: i64"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:36:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `owner` inferred as `__XlateMock`"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:93:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:106:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:128:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

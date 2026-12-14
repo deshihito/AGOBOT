@@ -1,0 +1,168 @@
+{
+  "source": "core/general/weather/forecast.py",
+  "from": "python",
+  "to": "rust",
+  "total": 804,
+  "full": 779,
+  "partial": 18,
+  "unsupported": [
+    {
+      "src": "core/general/weather/forecast.py:20:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `aiohttp` has no Rust mapping"
+    },
+    {
+      "src": "core/general/weather/forecast.py:290:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/weather/forecast.py:290:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `format` has no rule"
+    },
+    {
+      "src": "core/general/weather/forecast.py:293:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/weather/forecast.py:293:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `aiohttp.ClientSession` has no rule"
+    },
+    {
+      "src": "core/general/weather/forecast.py:295:8",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/weather/forecast.py:305:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `close` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/general/weather/forecast.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/weather/forecast.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/weather/forecast.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/weather/forecast.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/weather/forecast.py:25:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/weather/forecast.py:108:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/weather/forecast.py:118:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/weather/forecast.py:135:47",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/general/weather/forecast.py:142:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/weather/forecast.py:164:29",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/general/weather/forecast.py:168:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/weather/forecast.py:208:21",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/general/weather/forecast.py:213:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/weather/forecast.py:249:13",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/general/weather/forecast.py:250:15",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/general/weather/forecast.py:269:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_at` inferred as `Option<i64>`"
+    },
+    {
+      "src": "core/general/weather/forecast.py:273:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/weather/forecast.py:289:24",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

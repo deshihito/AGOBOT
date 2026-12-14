@@ -1,0 +1,361 @@
+{
+  "source": "tests/test_small_cogs.py",
+  "from": "python",
+  "to": "rust",
+  "total": 329,
+  "full": 267,
+  "partial": 34,
+  "unsupported": [
+    {
+      "src": "tests/test_small_cogs.py:14:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.support` has unresolved symbol(s): FIELD_VALUE_LIMIT, SystemStatsCog, _limit_field_value"
+    },
+    {
+      "src": "tests/test_small_cogs.py:37:4",
+      "node": "Function",
+      "rule": "py-stdlib-unittest",
+      "reason": "method `_tree` has unannotated parameter `root`"
+    },
+    {
+      "src": "tests/test_small_cogs.py:52:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:53:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:54:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:55:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:56:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:57:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:63:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:68:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:72:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:75:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_limit_field_value` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_small_cogs.py:76:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:77:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:97:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `SystemStatsCog` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_small_cogs.py:104:17",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_small_cogs.py:106:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_small_cogs.py:112:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:115:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:116:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:121:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:123:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:124:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:125:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_small_cogs.py:133:17",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_small_cogs.py:135:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_small_cogs.py:135:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_small_cogs.py:137:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_small_cogs.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_small_cogs.py:9:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_small_cogs.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_small_cogs.py:42:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_small_cogs.py:42:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_small_cogs.py:44:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_small_cogs.py:45:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_small_cogs.py:47:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_small_cogs.py:50:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_small_cogs.py:60:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_small_cogs.py:60:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_small_cogs.py:61:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_small_cogs.py:81:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `__aenter__` inferred as `()`"
+    },
+    {
+      "src": "tests/test_small_cogs.py:84:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `__aexit__` inferred as `bool`"
+    },
+    {
+      "src": "tests/test_small_cogs.py:91:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run_all_stats` inferred from same-module call sites/defaults: cog_names: Vec<String>"
+    },
+    {
+      "src": "tests/test_small_cogs.py:91:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_run_all_stats` inferred as `String`"
+    },
+    {
+      "src": "tests/test_small_cogs.py:92:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_small_cogs.py:93:24",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": "tests/test_small_cogs.py:93:17",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_small_cogs.py:99:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_small_cogs.py:101:19",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_small_cogs.py:102:31",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_small_cogs.py:110:42",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_small_cogs.py:111:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_small_cogs.py:113:16",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_small_cogs.py:120:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_small_cogs.py:122:16",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_small_cogs.py:130:27",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_small_cogs.py:132:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

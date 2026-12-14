@@ -1,0 +1,47 @@
+{
+  "source": "core/general/ggrks/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 33,
+  "full": 28,
+  "partial": 2,
+  "unsupported": [
+    {
+      "src": "core/general/ggrks/cog.py:3:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `urllib.parse` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ggrks/cog.py:14:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `quote` has no rule"
+    },
+    {
+      "src": "core/general/ggrks/cog.py:23:14",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .send() is unsupported"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/general/ggrks/cog.py:1:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/ggrks/cog.py:2:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

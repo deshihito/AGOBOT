@@ -1,0 +1,97 @@
+{
+  "source": "tests/test_ai_omnirush.py",
+  "from": "python",
+  "to": "rust",
+  "total": 160,
+  "full": 145,
+  "partial": 10,
+  "unsupported": [
+    {
+      "src": "tests/test_ai_omnirush.py:15:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `chmod` has no rule"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:24:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven)"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:42:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:44:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:53:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_ai_omnirush.py:1:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:10:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `make_cli` inferred from same-module call sites/defaults: source: String"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:10:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_cli` inferred as `String`"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:11:15",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_ai_omnirush.py:14:8",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "source": "core/vc/voice_media.py",
+  "from": "python",
+  "to": "rust",
+  "total": 100,
+  "full": 75,
+  "partial": 6,
+  "unsupported": [
+    {
+      "src": "core/vc/voice_media.py:9:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `array` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voice_media.py:13:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voice_media.py:14:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.ext` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voice_media.py:26:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `array.array` has no rule"
+    },
+    {
+      "src": "core/vc/voice_media.py:28:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `array.array` has no rule"
+    },
+    {
+      "src": "core/vc/voice_media.py:29:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `frombytes` has no rule"
+    },
+    {
+      "src": "core/vc/voice_media.py:34:13",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `array.array` has no rule"
+    },
+    {
+      "src": "core/vc/voice_media.py:35:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `extend` has no rule"
+    },
+    {
+      "src": "core/vc/voice_media.py:36:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `tobytes` has no rule"
+    },
+    {
+      "src": "core/vc/voice_media.py:39:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.AudioSource is not supported in v1"
+    },
+    {
+      "src": "core/vc/voice_media.py:143:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from voice_recv.AudioSink is not supported in v1"
+    },
+    {
+      "src": "core/vc/voice_media.py:192:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_audio_mixer` has unannotated parameter(s): vc"
+    },
+    {
+      "src": "core/vc/voice_media.py:200:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `add_audio_source` has unannotated parameter(s): vc, source, after"
+    },
+    {
+      "src": "core/vc/voice_media.py:208:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `remove_audio_source` has unannotated parameter(s): vc, error"
+    },
+    {
+      "src": "core/vc/voice_media.py:213:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `has_audio_source` has unannotated parameter(s): vc"
+    },
+    {
+      "src": "core/vc/voice_media.py:218:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `add_mixer_tap` has unannotated parameter(s): vc, callback"
+    },
+    {
+      "src": "core/vc/voice_media.py:225:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `remove_mixer_tap` has unannotated parameter(s): vc"
+    },
+    {
+      "src": "core/vc/voice_media.py:230:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `add_receive_sink` has unannotated parameter(s): vc"
+    },
+    {
+      "src": "core/vc/voice_media.py:242:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `remove_receive_sink` has unannotated parameter(s): vc"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/vc/voice_media.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voice_media.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voice_media.py:16:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/voice_media.py:21:13",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/vc/voice_media.py:27:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/vc/voice_media.py:30:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

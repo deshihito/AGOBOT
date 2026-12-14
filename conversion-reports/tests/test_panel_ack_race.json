@@ -1,0 +1,433 @@
+{
+  "source": "tests/test_panel_ack_race.py",
+  "from": "python",
+  "to": "rust",
+  "total": 538,
+  "full": 430,
+  "partial": 70,
+  "unsupported": [
+    {
+      "src": "tests/test_panel_ack_race.py:56:29",
+      "node": "Starred",
+      "rule": "py-starred",
+      "reason": "starred unpacking expression is unsupported"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:56:14",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:71:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `discord.InteractionResponded` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:73:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:74:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:78:46",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:79:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:86:46",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:87:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:95:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.common` has unresolved symbol(s): report_callback_error"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:100:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `discord.InteractionResponded` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:102:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:103:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:106:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.common` has unresolved symbol(s): report_callback_error"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:109:71",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:110:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:133:8",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from MemoryStore is not supported in v1"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:138:46",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `BrokenStore` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:152:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:154:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:169:22",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:171:48",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:180:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `slow_load` has unannotated parameter(s): self"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:184:21",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:185:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:191:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:205:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `__new__` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:220:22",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:225:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:228:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:248:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `discord.InteractionResponded` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:248:47",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_holder` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:253:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `discord.InteractionResponded` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:253:47",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `_holder` has no rule"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:270:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:281:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:285:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `slow_load` has unannotated parameter(s): self"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:298:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_panel_ack_race.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:19:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:23:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:37:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `embed` inferred as `__XlateEmbed`"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:41:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `fake_interaction` inferred from same-module call sites/defaults: done: bool"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:41:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `fake_interaction` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:42:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:43:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:48:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:68:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:97:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:151:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `make_cog_and_interaction` inferred from same-module call sites/defaults: events: Vec<String>"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:151:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_cog_and_interaction` inferred as `(GeneralCog, __XlateNamespace)`"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:155:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:163:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:165:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:166:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:171:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:175:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `run_dispatch` inferred from same-module call sites/defaults: value: String, view_class_name: String"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:215:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:217:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:218:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:223:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:235:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:243:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `is_done` inferred as `bool`"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:258:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:272:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:276:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:282:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:297:12",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_ack_race.py:314:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

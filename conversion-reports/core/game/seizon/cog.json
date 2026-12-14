@@ -1,0 +1,233 @@
+{
+  "source": "core/game/seizon/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 362,
+  "full": 322,
+  "partial": 24,
+  "unsupported": [
+    {
+      "src": "core/game/seizon/cog.py:32:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view"
+    },
+    {
+      "src": "core/game/seizon/cog.py:33:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
+    },
+    {
+      "src": "core/game/seizon/cog.py:39:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name"
+    },
+    {
+      "src": "core/game/seizon/cog.py:40:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
+    },
+    {
+      "src": "core/game/seizon/cog.py:108:31",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/game/seizon/cog.py:123:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:124:47",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `lower` has no rule"
+    },
+    {
+      "src": "core/game/seizon/cog.py:138:7",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:144:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `type` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:200:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `altitude_boost` has unannotated parameter(s): signal_type"
+    },
+    {
+      "src": "core/game/seizon/cog.py:213:7",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/game/seizon/cog.py:214:38",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/game/seizon/cog.py:214:38",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `replace` has no rule"
+    },
+    {
+      "src": "core/game/seizon/cog.py:218:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `compute_altitude` has unannotated parameter(s): records"
+    },
+    {
+      "src": "core/game/seizon/cog.py:254:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
+    },
+    {
+      "src": "core/game/seizon/cog.py:275:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from commands.Cog is not supported in v1"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/game/seizon/cog.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/seizon/cog.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/seizon/cog.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/seizon/cog.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/seizon/cog.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/seizon/cog.py:26:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/seizon/cog.py:28:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:29:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:30:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:59:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/seizon/cog.py:61:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/seizon/cog.py:62:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `RECORD_INTERVAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/seizon/cog.py:74:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/game/seizon/cog.py:82:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_TRANSIENT_EXCEPTION_NAMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/seizon/cog.py:82:45",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:82:55",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/seizon/cog.py:144:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/seizon/cog.py:166:11",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/game/seizon/cog.py:190:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ALTITUDE_BANDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/seizon/cog.py:238:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

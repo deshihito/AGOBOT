@@ -1,0 +1,33 @@
+{
+  "source": "core/support/public_share.py",
+  "from": "python",
+  "to": "rust",
+  "total": 17,
+  "full": 14,
+  "partial": 1,
+  "unsupported": [
+    {
+      "src": "core/support/public_share.py:10:0",
+      "node": "Import",
+      "rule": "py-import-typing",
+      "reason": "import `typing` has runtime use (Callable, Union) and is not erased"
+    },
+    {
+      "src": "core/support/public_share.py:17:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/support/public_share.py:12:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": []
+}

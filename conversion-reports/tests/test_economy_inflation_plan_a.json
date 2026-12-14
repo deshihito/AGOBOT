@@ -1,0 +1,571 @@
+{
+  "source": "tests/test_economy_inflation_plan_a.py",
+  "from": "python",
+  "to": "rust",
+  "total": 1444,
+  "full": 1322,
+  "partial": 108,
+  "unsupported": [
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:33:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:46:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `_change_balance` has unannotated parameter `user_id`"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:61:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, create_with"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:74:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_cog` has unannotated parameter(s): name"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:78:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from random.Random is not supported in v1"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:115:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_cog` has unannotated parameter(s): wallet, rng, item_store"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:200:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `randint` has unannotated parameter(s): a, b"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:206:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `uniform` has unannotated parameter(s): a, b"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:335:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `count` has unannotated parameter(s): uid, item_id"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:338:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `remove` has unannotated parameter(s): uid, item_id, count"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:349:49",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_ItemStore` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:350:23",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_StubRng` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:423:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `fetch_all` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:426:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `set_balance` has unannotated parameter `user_id`"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:42:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:110:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:126:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_total` inferred from same-module call sites/defaults: economy: EconomyPoolStore"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:128:11",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:128:11",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:128:15",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:137:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:137:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:146:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:146:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:157:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:157:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:164:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:164:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:172:31",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:177:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:177:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:179:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:203:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `random` inferred as `f64`"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:211:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_store` inferred from same-module call sites/defaults: rng: _JackpotRng"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:215:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:215:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:222:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:222:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:240:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:240:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:256:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:256:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:257:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:268:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:268:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:269:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:280:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:280:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:281:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:291:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:291:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:292:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:311:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:311:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:312:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:322:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:322:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:342:12",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `random` inferred as `f64`"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:345:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:345:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:346:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:364:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:364:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:365:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:391:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:391:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:392:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:419:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:421:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:435:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_reset_fixture` inferred as `(_FakeUsersIO, PathBuf)`"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:438:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:443:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:458:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:458:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:474:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:474:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:486:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:492:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:498:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:501:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:505:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:505:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:517:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:517:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:527:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tests/test_economy_inflation_plan_a.py:26:0",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

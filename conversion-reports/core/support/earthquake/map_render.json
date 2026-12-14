@@ -1,0 +1,13 @@
+{
+  "source": "core/support/earthquake/map_render.py",
+  "from": "python",
+  "to": "rust",
+  "total": 9,
+  "full": 9,
+  "partial": 0,
+  "unsupported": [],
+  "partial_notes": [],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": []
+}

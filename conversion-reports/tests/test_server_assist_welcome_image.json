@@ -1,0 +1,367 @@
+{
+  "source": "tests/test_server_assist_welcome_image.py",
+  "from": "python",
+  "to": "rust",
+  "total": 838,
+  "full": 767,
+  "partial": 50,
+  "unsupported": [
+    {
+      "src": "tests/test_server_assist_welcome_image.py:21:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `tests.test_server_assist` has unresolved symbol(s): FakeMember"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:107:8",
+      "node": "Assign",
+      "rule": "py-global",
+      "reason": "assignment to a shared data global is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:111:8",
+      "node": "Assign",
+      "rule": "py-global",
+      "reason": "assignment to a shared data global is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:132:8",
+      "node": "Assign",
+      "rule": "py-global",
+      "reason": "assignment to a shared data global is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:153:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:165:18",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:165:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:166:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `crop` has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:166:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `tobytes` has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:176:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_app_command_channel` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:211:8",
+      "node": "Assign",
+      "rule": "py-stdlib-unittest",
+      "reason": "assignment to mock attribute .guild with a value whose type cannot be proven is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:213:8",
+      "node": "Assign",
+      "rule": "py-stdlib-unittest",
+      "reason": "assignment to mock attribute .is_done with a value whose type cannot be proven is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:223:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:230:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._values attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:232:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:241:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._values attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:242:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:252:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._values attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:254:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:264:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI ._values attribute is unsupported"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:265:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_server_assist_welcome_image.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:8:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:26:19",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:57:32",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:59:34",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:80:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:111:35",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:117:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:121:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:149:8",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:162:8",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:194:19",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:203:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_view` inferred from same-module call sites/defaults: guild: FakeGuild"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:203:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_view` inferred as `WelcomeSettingsView`"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:204:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:204:40",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:207:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_interaction` inferred from same-module call sites/defaults: guild: FakeGuild"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:207:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_interaction` inferred as `__XlateMock`"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:217:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_select` inferred from same-module call sites/defaults: view: WelcomeSettingsView, kind: String"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:217:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_select` inferred as `__XlateUiItem`"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:221:15",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:248:45",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:273:19",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:297:52",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:14:15",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_server_assist_welcome_image.py:15:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "code-harness/harness/web/app_main.py",
+  "from": "python",
+  "to": "rust",
+  "total": 16,
+  "full": 13,
+  "partial": 3,
+  "unsupported": [],
+  "partial_notes": [
+    {
+      "src": "code-harness/harness/web/app_main.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

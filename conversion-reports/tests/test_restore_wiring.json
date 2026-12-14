@@ -1,0 +1,277 @@
+{
+  "source": "tests/test_restore_wiring.py",
+  "from": "python",
+  "to": "rust",
+  "total": 234,
+  "full": 189,
+  "partial": 25,
+  "unsupported": [
+    {
+      "src": "tests/test_restore_wiring.py:20:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `ast` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:21:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `importlib` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:22:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `inspect` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:47:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_main_tree` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:54:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ast.walk` has no rule"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:55:11",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:56:23",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ast.walk` has no rule"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:57:19",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:57:48",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:59:27",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:59:61",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:64:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `logged_game_cog_ids` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:82:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `importlib.import_module` has no rule"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:83:41",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `vars` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:83:41",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `values` has no rule"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:83:41",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `vars` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:83:41",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `values` has no rule"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:84:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `inspect.isclass` has no rule"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:84:45",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `issubclass` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:86:21",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_restore_wiring.py:23:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:24:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:26:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:28:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:41:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:51:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `dispatch_cog_names` inferred as `HashSet<Value>`"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:53:12",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:54:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:56:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:58:20",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:77:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `restore_capable_game_cogs` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:81:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:83:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:105:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:116:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:117:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:125:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:128:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:137:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:29:20",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:30:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:33:0",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_restore_wiring.py:39:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "os.environ values are modelled as UTF-8 strings"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "source": "scripts/generate_l10n_catalog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 128,
+  "full": 105,
+  "partial": 14,
+  "unsupported": [
+    {
+      "src": "scripts/generate_l10n_catalog.py:4:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `ast` has no Rust mapping"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:6:7",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `pathlib.Path` has no rule"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:12:8",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (tree) escape into enclosing scope"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:16:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ast.walk` has no rule"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:17:19",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:17:57",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:20:71",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:22:35",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `startswith` has no rule"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:28:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `relative_to` has no rule"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "scripts/generate_l10n_catalog.py:7:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `OUT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:9:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:10:0",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:11:16",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:11:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:16:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:20:19",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:24:20",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:30:0",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "mkdir mode/permissions are not modelled"
+    },
+    {
+      "src": "scripts/generate_l10n_catalog.py:31:0",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

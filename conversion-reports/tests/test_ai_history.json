@@ -1,0 +1,121 @@
+{
+  "source": "tests/test_ai_history.py",
+  "from": "python",
+  "to": "rust",
+  "total": 321,
+  "full": 304,
+  "partial": 12,
+  "unsupported": [
+    {
+      "src": "tests/test_ai_history.py:83:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `ask` has unannotated parameter(s): messages"
+    },
+    {
+      "src": "tests/test_ai_history.py:92:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `ask` has unannotated parameter(s): messages"
+    },
+    {
+      "src": "tests/test_ai_history.py:99:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `ask` has unannotated parameter(s): messages"
+    },
+    {
+      "src": "tests/test_ai_history.py:106:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `ask` has unannotated parameter(s): messages"
+    },
+    {
+      "src": "tests/test_ai_history.py:127:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `history` has unannotated parameter `limit`"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "tests/test_ai_history.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_history.py:6:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_ai_history.py:113:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_message` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_ai_history.py:114:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_ai_history.py:116:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_ai_history.py:123:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_ai_history.py:137:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_ctx` inferred from same-module call sites/defaults: messages: Vec<__XlateNamespace>"
+    },
+    {
+      "src": "tests/test_ai_history.py:137:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_ctx` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_ai_history.py:138:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_ai_history.py:141:20",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_ai_history.py:145:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_history.py:152:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

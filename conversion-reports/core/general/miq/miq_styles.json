@@ -1,0 +1,1247 @@
+{
+  "source": "core/general/miq/miq_styles.py",
+  "from": "python",
+  "to": "rust",
+  "total": 3090,
+  "full": 2880,
+  "partial": 45,
+  "unsupported": [
+    {
+      "src": "core/general/miq/miq_styles.py:6:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `miq` has unresolved symbol(s): _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_wrap"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:20:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:23:27",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageSequence.Iterator is unsupported (no proven rule)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:26:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:26:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `copy` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:27:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:29:21",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:35:13",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:39:17",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `resize` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:42:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `save` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:44:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:44:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `save` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:68:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:69:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:70:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.grayscale is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:71:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:72:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageEnhance.Contrast is unsupported (enhancement rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:72:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `enhance` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:73:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.posterize is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:73:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:74:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:84:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:93:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:94:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:95:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:96:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:107:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_draw_centered` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:112:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:120:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:121:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:129:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:130:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:131:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `resize` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:131:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `getpixel` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:133:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:134:19",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:134:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `filter` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:135:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:135:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `enhance` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:136:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.blend is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:142:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:144:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:146:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:153:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:156:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:159:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:183:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:185:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:186:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:187:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:188:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:193:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:196:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:198:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:201:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:202:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rectangle is unsupported (fill shape not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:203:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rectangle is unsupported (fill shape not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:204:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:212:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:213:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:215:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:216:19",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:216:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `filter` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:217:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:217:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `enhance` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:218:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.blend is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:227:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:228:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:229:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:230:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:231:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:258:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:280:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:282:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:283:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:287:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:311:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:312:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:318:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:319:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:320:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:323:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:324:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:325:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:326:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:329:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:330:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:331:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:336:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:337:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:345:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:346:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:347:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:347:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `enhance` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:348:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.blend is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:361:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:365:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:366:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:369:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:373:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:389:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:390:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:399:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (jst) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:407:78",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:407:78",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `replace` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:410:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strftime` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:415:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `from_bytes` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:416:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Random` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:444:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_miq_circle_avatar` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:455:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_miq_rounded_avatar` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:466:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_star4` has unannotated parameter(s): draw, cx, cy"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:478:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_star5` has unannotated parameter(s): draw, cx, cy"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:488:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_heart` has unannotated parameter(s): draw, cx, cy"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:498:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_glow_lines` has unannotated parameter(s): img, lines, x, y, lh, font, core, glow"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:522:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_glow_lines_units` has unannotated parameter(s): img, lines, y, lh, size"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:553:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_truncate` has unannotated parameter(s): draw, font"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:580:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:580:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `convert` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:581:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:588:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:592:11",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.grayscale is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:594:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `paste` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:595:12",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:596:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `point` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:597:4",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `paste` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:598:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:603:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:604:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:605:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:606:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:618:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:619:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:625:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:637:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:668:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:679:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:689:9",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:690:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `resize` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:690:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `resize` has no rule"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:691:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:706:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:707:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:713:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_vertical_columns` has unannotated parameter(s): font"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:739:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_miq_fit_vertical` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:764:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_miq_draw_vertical` has unannotated parameter(s): columns"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:797:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:798:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.blend is unsupported (image type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:806:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:811:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:812:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:814:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:827:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:835:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:836:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:840:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:861:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:866:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:876:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:880:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:890:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:925:13",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.filter is unsupported (operation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:926:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:928:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (source type not proven)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:932:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:936:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/general/miq/miq_styles.py:5:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:18:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:23:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:33:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:37:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:39:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:61:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:105:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:126:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:169:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:209:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:248:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:263:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:296:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:303:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:314:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:334:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:342:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:382:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:397:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_date_str` inferred from same-module call sites/defaults: created_at: Option<__XlateDatetime>"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:409:13",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:413:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_rng` inferred from same-module call sites/defaults: text: String"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:413:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_miq_rng` inferred as `__XlateRandom`"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:419:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_miq_hash_int` inferred from same-module call sites/defaults: text: String"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:432:25",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "directory iteration order is OS-dependent in both languages"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:434:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:436:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:564:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:621:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:633:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:642:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:659:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:699:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:784:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:804:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:845:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:895:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/miq/miq_styles.py:915:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}

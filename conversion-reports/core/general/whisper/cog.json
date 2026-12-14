@@ -1,0 +1,65 @@
+{
+  "source": "core/general/whisper/cog.py",
+  "from": "python",
+  "to": "rust",
+  "total": 42,
+  "full": 34,
+  "partial": 4,
+  "unsupported": [
+    {
+      "src": "core/general/whisper/cog.py:13:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
+    },
+    {
+      "src": "core/general/whisper/cog.py:57:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `whisper_button` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/general/whisper/cog.py:68:8",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .add_view() is unsupported"
+    },
+    {
+      "src": "core/general/whisper/cog.py:70:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `whisper` has unannotated parameter(s): interaction"
+    }
+  ],
+  "partial_notes": [
+    {
+      "src": "core/general/whisper/cog.py:1:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/whisper/cog.py:2:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/whisper/cog.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/whisper/cog.py:5:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
+  ],
+  "llm_filled": 0,
+  "elapsed_ms": 0.0,
+  "dependencies": [
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  ]
+}
