@@ -31,77 +31,30 @@ pub async fn ensure_loaded() {
 }
 
 pub fn get_model(user_id: i64) -> Option<String> {
-    let mut value = (__get(
-        &__global__store().lock().unwrap().clone().load_local(),
-        &format!("{}", user_id),
-    ))
-    .clone();
-    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty())
-    {
-        Some(value.as_str().unwrap().to_string())
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    let mut value = (__get(&__global__store().lock().unwrap().clone().load_local(), &format!("{}", user_id))).clone();
+    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty()) { Some(value.as_str().unwrap().to_string()) } else { { let _ = (()); None } }
 }
 
 pub async fn set_model(user_id: i64, model: String) {
-    (__global__store().lock().unwrap().clone().set(
-        format!("{}", user_id),
-        &(serde_json::to_value(&(model)).unwrap()),
-        true,
-    ))
-    .await;
+    (__global__store().lock().unwrap().clone().set(format!("{}", user_id), &(serde_json::to_value(&(model)).unwrap()), true)).await;
 }
 
 pub fn get_image_model(user_id: i64) -> Option<String> {
     let mut value = (__get(&__data__image_store().load_local(), &format!("{}", user_id))).clone();
-    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty())
-    {
-        Some(value.as_str().unwrap().to_string())
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty()) { Some(value.as_str().unwrap().to_string()) } else { { let _ = (()); None } }
 }
 
 pub async fn set_image_model(user_id: i64, model: String) {
-    (__data__image_store().set(
-        format!("{}", user_id),
-        &(serde_json::to_value(&(model)).unwrap()),
-        true,
-    ))
-    .await;
+    (__data__image_store().set(format!("{}", user_id), &(serde_json::to_value(&(model)).unwrap()), true)).await;
 }
 
 pub fn get_reasoning_effort(user_id: i64) -> Option<String> {
-    let mut value = (__get(
-        &__data__reasoning_store().load_local(),
-        &format!("{}", user_id),
-    ))
-    .clone();
-    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty())
-    {
-        Some(value.as_str().unwrap().to_string())
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    let mut value = (__get(&__data__reasoning_store().load_local(), &format!("{}", user_id))).clone();
+    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty()) { Some(value.as_str().unwrap().to_string()) } else { { let _ = (()); None } }
 }
 
 pub async fn set_reasoning_effort(user_id: i64, effort: String) {
-    (__data__reasoning_store().set(
-        format!("{}", user_id),
-        &(serde_json::to_value(&(effort)).unwrap()),
-        true,
-    ))
-    .await;
+    (__data__reasoning_store().set(format!("{}", user_id), &(serde_json::to_value(&(effort)).unwrap()), true)).await;
 }
 
 pub async fn clear_reasoning_effort(user_id: i64) {

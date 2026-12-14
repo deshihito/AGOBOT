@@ -5,16 +5,13 @@
 
 use serde_json::Value;
 
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -144,7 +141,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -165,7 +165,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -193,7 +196,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -204,7 +210,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -212,14 +222,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -234,14 +250,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -253,7 +274,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -292,8 +314,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -303,16 +331,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -323,10 +348,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -342,7 +373,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -364,7 +399,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -415,8 +452,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -424,7 +467,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -463,7 +508,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -475,7 +522,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -512,7 +562,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -559,31 +612,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -593,7 +627,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -626,24 +663,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -767,7 +818,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -831,10 +883,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -843,29 +892,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -875,10 +912,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -888,9 +922,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -905,18 +938,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -932,18 +957,10 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -968,12 +985,9 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -983,27 +997,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1016,24 +1017,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1049,35 +1035,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -1150,11 +1120,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1174,12 +1140,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1199,12 +1164,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1259,10 +1223,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1300,10 +1261,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1328,9 +1286,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1353,33 +1309,17 @@ struct __XlateCog {
 }
 #[allow(dead_code)]
 impl __XlateCog {
-    fn new(meta: serde_json::Value) -> Self {
-        Self { meta }
-    }
-    fn placeholder() -> Self {
-        Self {
-            meta: serde_json::Value::Null,
-        }
-    }
+    fn new(meta: serde_json::Value) -> Self { Self { meta } }
+    fn placeholder() -> Self { Self { meta: serde_json::Value::Null } }
     fn get_qualified_name(&self) -> String {
-        self.meta
-            .get("qualified_name")
-            .and_then(|__v| __v.as_str())
-            .unwrap_or_default()
-            .to_string()
+        self.meta.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
     }
     fn get_description(&self) -> String {
-        self.meta
-            .get("description")
-            .and_then(|__v| __v.as_str())
-            .unwrap_or_default()
-            .to_string()
+        self.meta.get("description").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
     }
 }
 impl PartialEq for __XlateCog {
-    fn eq(&self, __other: &Self) -> bool {
-        self.meta == __other.meta
-    }
+    fn eq(&self, __other: &Self) -> bool { self.meta == __other.meta }
 }
 impl std::fmt::Display for __XlateCog {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1406,15 +1346,9 @@ fn __xlate_cog_meta_merge(
         }
         if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
             for __item in __arr {
-                let __name = __item
-                    .get("name")
-                    .and_then(|__v| __v.as_str())
-                    .unwrap_or_default();
+                let __name = __item.get("name").and_then(|__v| __v.as_str()).unwrap_or_default();
                 if let Some(__pos) = __out.iter().position(|__e| {
-                    __e.get("name")
-                        .and_then(|__v| __v.as_str())
-                        .unwrap_or_default()
-                        == __name
+                    __e.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
                 }) {
                     __out[__pos] = __item.clone();
                 } else {
@@ -1434,43 +1368,29 @@ fn __xlate_cog_meta_merge(
     let mut __m = serde_json::Map::new();
     __m.insert(
         "qualified_name".to_string(),
-        __own
-            .get("qualified_name")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null),
+        __own.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null),
     );
     __m.insert(
         "description".to_string(),
-        __own
-            .get("description")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null),
+        __own.get("description").cloned().unwrap_or(serde_json::Value::Null),
     );
     __m.insert("commands".to_string(), __merge_named("commands"));
     __m.insert("app_commands".to_string(), __merge_named("app_commands"));
-    __m.insert(
-        "listeners".to_string(),
-        serde_json::Value::Array(__listeners),
-    );
+    __m.insert("listeners".to_string(), serde_json::Value::Array(__listeners));
     serde_json::Value::Object(__m)
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+struct __XlateCommandTree(
+    std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+);
 #[allow(dead_code)]
 impl __XlateCommandTree {
     fn add_command(&self, __meta: serde_json::Value) {
-        let __name = __meta
-            .get("name")
-            .and_then(|__v| __v.as_str())
-            .unwrap_or_default()
-            .to_string();
+        let __name = __meta.get("name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string();
         let mut __cmds = self.0.borrow_mut();
         if __cmds.iter().any(|__c| {
-            __c.get("name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
-                == __name
+            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
         }) {
             drop(__cmds);
             __xlate_raise(
@@ -1483,29 +1403,20 @@ impl __XlateCommandTree {
     fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __cmds = self.0.borrow_mut();
         if let Some(__pos) = __cmds.iter().position(|__c| {
-            __c.get("name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
-                == __name
+            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
         }) {
             Some(__cmds.remove(__pos))
         } else {
             None
         }
     }
-    fn get_commands(&self) -> Vec<serde_json::Value> {
-        self.0.borrow().clone()
-    }
+    fn get_commands(&self) -> Vec<serde_json::Value> { self.0.borrow().clone() }
 }
 impl PartialEq for __XlateCommandTree {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateCommandTree {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateCommandTree {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1533,22 +1444,22 @@ impl __XlateBot {
             let mut __m = serde_json::Map::new();
             __m.insert("name".to_string(), serde_json::json!("help"));
             __m.insert("aliases".to_string(), serde_json::json!([]));
-            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert(
+                "help".to_string(),
+                serde_json::json!("Shows this message"),
+            );
             __m.insert("brief".to_string(), serde_json::Value::Null);
             __m.insert("description".to_string(), serde_json::json!(""));
             __m.insert("usage".to_string(), serde_json::Value::Null);
             __m.insert("hidden".to_string(), serde_json::json!(false));
             __m.insert("enabled".to_string(), serde_json::json!(true));
-            __m.insert(
-                "params".to_string(),
-                serde_json::json!([{
-                    "name": "command",
-                    "annotation": "Optional[str]",
-                    "required": false,
-                    "has_default": true,
-                    "default": null,
-                }]),
-            );
+            __m.insert("params".to_string(), serde_json::json!([{
+                "name": "command",
+                "annotation": "Optional[str]",
+                "required": false,
+                "has_default": true,
+                "default": null,
+            }]));
             __commands.push(serde_json::Value::Object(__m));
         }
         Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
@@ -1559,9 +1470,7 @@ impl __XlateBot {
             listeners: Vec::new(),
         })))
     }
-    fn placeholder() -> Self {
-        Self::new(serde_json::Value::Null, false)
-    }
+    fn placeholder() -> Self { Self::new(serde_json::Value::Null, false) }
     fn add_cog(&self, __meta: serde_json::Value) {
         let __name = __meta
             .get("qualified_name")
@@ -1570,9 +1479,7 @@ impl __XlateBot {
             .to_string();
         let mut __b = self.0.borrow_mut();
         if __b.cogs.iter().any(|__c| {
-            __c.get("qualified_name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
+            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
                 == __name
         }) {
             drop(__b);
@@ -1600,9 +1507,7 @@ impl __XlateBot {
     fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __b = self.0.borrow_mut();
         let __pos = __b.cogs.iter().position(|__c| {
-            __c.get("qualified_name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
+            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
                 == __name
         })?;
         let __meta = __b.cogs.remove(__pos);
@@ -1610,9 +1515,7 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name")
-                        .and_then(|__v| __v.as_str())
-                        .map(|__s| __s.to_string())
+                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
                 })
                 .collect();
             __b.commands.retain(|__c| {
@@ -1628,9 +1531,7 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name")
-                        .and_then(|__v| __v.as_str())
-                        .map(|__s| __s.to_string())
+                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
                 })
                 .collect();
             __b.app_commands.borrow_mut().retain(|__c| {
@@ -1643,10 +1544,7 @@ impl __XlateBot {
             });
         }
         __b.listeners.retain(|__l| {
-            __l.get("cog")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
-                != __name
+            __l.get("cog").and_then(|__v| __v.as_str()).unwrap_or_default() != __name
         });
         Some(__meta)
     }
@@ -1656,9 +1554,7 @@ impl __XlateBot {
             .cogs
             .iter()
             .find(|__c| {
-                __c.get("qualified_name")
-                    .and_then(|__v| __v.as_str())
-                    .unwrap_or_default()
+                __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
                     == __name
             })
             .cloned()
@@ -1692,9 +1588,7 @@ impl __XlateBot {
                 __b.cogs
                     .iter()
                     .map(|__c| {
-                        __c.get("qualified_name")
-                            .cloned()
-                            .unwrap_or(serde_json::Value::Null)
+                        __c.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null)
                     })
                     .collect(),
             ),
@@ -1715,14 +1609,10 @@ impl __XlateBot {
     }
 }
 impl PartialEq for __XlateBot {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateBot {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateBot {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1748,6 +1638,7 @@ impl std::fmt::Display for __XlateInteraction {
     }
 }
 
+
 // import asyncio (mapped)
 
 // import logging (mapped)
@@ -1760,8 +1651,8 @@ impl std::fmt::Display for __XlateInteraction {
 
 // project import `core.game.hub` resolved via crate::
 
-pub use crate::core::game::hub::game_v2::text_panel;
 pub use crate::core::game::hub::game_v2::GamePanelView;
+pub use crate::core::game::hub::game_v2::text_panel;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView (core/game/thirtyone/cog.py:15:0)
 
 pub use crate::core::game::thirtyone::thirtyone::ThirtyOneGame;
@@ -1781,41 +1672,11 @@ pub const TURN_SECONDS: i64 = 30;
 
 pub const MAX_PLAYERS: i64 = 8;
 
-pub fn state_text(
-    game: crate::core::game::thirtyone::thirtyone::ThirtyOneGame,
-    members: &Value,
-    note: String,
-) -> String {
-    let mut alive = (game.alive.into_iter().map(|pid| {
-        (members)
-            .get((pid) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
-            .get("mention")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null)
-    }))
-    .collect::<Vec<_>>()
-    .join("、");
+pub fn state_text(game: crate::core::game::thirtyone::thirtyone::ThirtyOneGame, members: &Value, note: String) -> String {
+    let mut alive = (game.alive.into_iter().map(|pid| (members).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>().join("、");
     let mut text = format!("現在のカウント: **{}**\n生存: {}\n", game.total, alive);
     if !(game.eliminated).is_empty() {
-        text.push_str(&format!(
-            "{}{}",
-            format!(
-                "{}{}",
-                "脱落: ",
-                (game.eliminated.iter().cloned().map(|pid| (members)
-                    .get((pid).as_str().unwrap_or(""))
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
-                    .clone()
-                    .get("mention")
-                    .cloned()
-                    .unwrap_or(serde_json::Value::Null)))
-                .collect::<Vec<_>>()
-                .join("、")
-            ),
-            "\n"
-        ));
+        text.push_str(&format!("{}{}", format!("{}{}", "脱落: ", (game.eliminated.iter().cloned().map(|pid| (members).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>().join("、")), "\n"));
     }
     if !(note).is_empty() {
         text.push_str(&note);
@@ -1832,67 +1693,24 @@ pub struct ThirtyOne {
     pub sessions: Value,
 }
 impl ThirtyOne {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateCog::new({
-                let mut __m = serde_json::Map::new();
-                __m.insert(
-                    "qualified_name".to_string(),
-                    serde_json::Value::String("ThirtyOne".to_string()),
-                );
-                __m.insert(
-                    "description".to_string(),
-                    serde_json::Value::String("".to_string()),
-                );
-                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
-                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
-                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
-                serde_json::Value::Object(__m)
-            }),
-            bot: __XlateBot::placeholder(),
-            sessions: serde_json::Value::Null,
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("ThirtyOne".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), sessions: serde_json::Value::Null } }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
         __this.sessions = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
-    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
-        self.__base.meta.clone()
-    }
-    pub fn get_qualified_name(&self) -> String {
-        "ThirtyOne".to_string()
-    }
-    pub fn get_description(&self) -> String {
-        "".to_string()
-    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
+    pub fn get_qualified_name(&self) -> String { "ThirtyOne".to_string() }
+    pub fn get_description(&self) -> String { "".to_string() }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/thirtyone/cog.py:73:4)
     // UNIMPLEMENTED: function `_show_turn` has unannotated parameter(s): session (core/game/thirtyone/cog.py:107:4)
     pub async fn _watchdog(&self, session: &Value) {
-        let mut game: ThirtyOneGame = (session)
-            .get("game")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game")))
-            .clone();
+        let mut game: ThirtyOneGame = (session).get("game").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game"))).clone();
         while !(game.finished) {
-            let mut marker = (session)
-                .get("turn_marker")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_marker")))
-                .clone();
+            let mut marker = (session).get("turn_marker").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_marker"))).clone();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if (game.finished
-                || __xlate_value_compare(
-                    "!=",
-                    &(session)
-                        .get("turn_marker")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "turn_marker"))
-                        })
-                        .clone(),
-                    &marker,
-                ))
-            {
+            if (game.finished || __xlate_value_compare("!=", &(session).get("turn_marker").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_marker"))).clone(), &marker)) {
                 continue;
             }
             (self._do_apply(session, 1, true)).await;
@@ -1903,10 +1721,7 @@ impl ThirtyOne {
 }
 
 pub async fn setup(bot: __XlateBot) {
-    {
-        let __bot = bot.clone();
-        __bot.add_cog(ThirtyOne::new(bot).__xlate_cog_meta())
-    };
+    { let __bot = bot.clone(); __bot.add_cog(ThirtyOne::new(bot).__xlate_cog_meta()) };
 }
 
 pub fn main() {

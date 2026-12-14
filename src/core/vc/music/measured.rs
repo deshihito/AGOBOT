@@ -14,10 +14,7 @@ fn __truediv(a: f64, b: f64) -> f64 {
 }
 fn __pypow_f64(__a: f64, __b: f64) -> f64 {
     if __a == 0.0 && __b < 0.0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "0.0 cannot be raised to a negative power".to_string(),
-        );
+        __xlate_raise("ZeroDivisionError", "0.0 cannot be raised to a negative power".to_string());
     }
     __a.powf(__b)
 }
@@ -45,10 +42,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -57,29 +51,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -89,10 +71,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -102,9 +81,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -119,18 +97,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -142,12 +112,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
     })
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -157,27 +124,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -190,24 +144,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -223,35 +162,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -280,62 +203,22 @@ pub fn __global__speaker_cache() -> &'static std::sync::Mutex<()> {
 
 pub fn load_speakers() {
     if __global__speaker_cache().lock().unwrap().clone().is_some() {
-        {
-            let _ = {
-                let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
-                if {
-                    let _ = (__v);
-                    false
-                } {
-                    __v
-                } else {
-                    ()
-                }
-            };
-            return;
-        }
+        { let _ = { let __v = (__global__speaker_cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } }; return; }
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope (core/vc/music/measured.py:31:4)
-    let _ = {
-        let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
-        if {
-            let _ = (__v);
-            false
-        } {
-            __v
-        } else {
-            ()
-        }
-    };
+    let _ = { let __v = (__global__speaker_cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } };
 }
 
 pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
     let mut T = 293.15;
     let mut T0 = 293.15;
     let mut pr = 1.0;
-    let mut psat = __pypow_f64(
-        10.0,
-        -6.8346 * __pypow_f64(__truediv(273.16, T), 1.261) + 4.6151,
-    );
+    let mut psat = __pypow_f64(10.0, -6.8346 * __pypow_f64(__truediv(273.16, T), 1.261) + 4.6151);
     let mut h = __truediv(70.0 * psat, pr);
     let mut fr_o = pr * (24.0 + __truediv(40400.0 * h * (0.02 + h), 0.391 + h));
-    let mut fr_n = pr
-        * __pypow_f64(__truediv(T, T0), -0.5)
-        * (9.0
-            + 280.0
-                * h
-                * (-4.17 * (__pypow_f64(__truediv(T, T0), __truediv(-1.0, 3.0)) - 1.0) as f64)
-                    .exp());
+    let mut fr_n = pr * __pypow_f64(__truediv(T, T0), -0.5) * (9.0 + 280.0 * h * (-4.17 * (__pypow_f64(__truediv(T, T0), __truediv(-1.0, 3.0)) - 1.0) as f64).exp());
     let mut f = ((freq_hz) as f64);
-    let mut term = 0.0000000000184 * __truediv(1.0, pr) * __pypow_f64(__truediv(T, T0), 0.5)
-        + __pypow_f64(__truediv(T, T0), -2.5)
-            * (__truediv(
-                0.01275 * (__truediv(-2239.1, T) as f64).exp(),
-                fr_o + __truediv(f * f, fr_o),
-            ) + __truediv(
-                0.1068 * (__truediv(-3352.0, T) as f64).exp(),
-                fr_n + __truediv(f * f, fr_n),
-            ));
+    let mut term = 0.0000000000184 * __truediv(1.0, pr) * __pypow_f64(__truediv(T, T0), 0.5) + __pypow_f64(__truediv(T, T0), -2.5) * (__truediv(0.01275 * (__truediv(-2239.1, T) as f64).exp(), fr_o + __truediv(f * f, fr_o)) + __truediv(0.1068 * (__truediv(-3352.0, T) as f64).exp(), fr_n + __truediv(f * f, fr_n)));
     8.686 * f * f * term
 }
 
@@ -343,30 +226,19 @@ pub const _BAND_CENTER_HZ: (f64, f64, f64) = (200.0, 1500.0, 9000.0);
 
 pub fn air_absorption_gains(distance_m: f64) -> (f64, f64, f64) {
     let mut d = (0.0).max(((distance_m) as f64));
-    _BAND_ALPHA
-        .into_iter()
-        .map(|alpha| __pypow_f64(10.0, (__truediv((-alpha * d as f64), 20.0) as f64)))
-        .collect::<Vec<_>>()
+    _BAND_ALPHA.into_iter().map(|alpha| __pypow_f64(10.0, (__truediv((-alpha * d as f64), 20.0) as f64))).collect::<Vec<_>>()
 }
 
 pub fn air_absorption_gain(distance_m: f64, freq_hz: f64) -> f64 {
     let mut alpha = _iso9613_alpha_db_per_m(freq_hz);
-    __pypow_f64(
-        10.0,
-        __truediv(-alpha * (0.0).max(((distance_m) as f64)), 20.0),
-    )
+    __pypow_f64(10.0, __truediv(-alpha * (0.0).max(((distance_m) as f64)), 20.0))
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _ASSETS = shared_asset_path(vec!["spatial".to_string()]);
-        let mut _BAND_ALPHA = {
-            let __t = (_BAND_CENTER_HZ);
-            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-        }
-        .map(|f| _iso9613_alpha_db_per_m(f))
-        .collect::<Vec<_>>();
+        let mut _BAND_ALPHA = { let __t = (_BAND_CENTER_HZ); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|f| _iso9613_alpha_db_per_m(f)).collect::<Vec<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

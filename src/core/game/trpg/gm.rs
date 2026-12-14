@@ -21,11 +21,7 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -155,7 +151,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -176,7 +175,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -204,7 +206,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -215,7 +220,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -223,14 +232,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -245,14 +260,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -264,7 +284,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -303,8 +324,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -314,16 +341,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -334,10 +358,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -353,7 +383,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -375,7 +409,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -426,8 +462,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -435,7 +477,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -474,7 +518,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -486,7 +532,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -523,7 +572,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -570,31 +622,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -604,7 +637,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -637,24 +673,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -778,7 +828,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -822,10 +873,7 @@ fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde
     v.get(k).cloned().unwrap_or(default)
 }
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
-    v.get(k)
-        .and_then(|x| x.as_str())
-        .map(|s| s.to_string())
-        .unwrap_or_else(|| default.to_string())
+    v.get(k).and_then(|x| x.as_str()).map(|s| s.to_string()).unwrap_or_else(|| default.to_string())
 }
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
@@ -864,10 +912,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -876,29 +921,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -908,10 +941,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -921,9 +951,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -938,18 +967,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -960,9 +981,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
-    __f: F,
-) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -982,115 +1001,32 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1121,12 +1057,9 @@ fn __xlate_parse_int(s: &str) -> i64 {
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -1136,27 +1069,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1169,24 +1089,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1202,35 +1107,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __out: Vec<String> = Vec::new();
@@ -1238,8 +1127,7 @@ fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __chars = __s.chars().peekable();
     while let Some(__c) = __chars.next() {
         match __c {
-            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
-            | '\u{2029}' => {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}' | '\u{2029}' => {
                 __out.push(std::mem::take(&mut __cur));
             }
             '\r' => {
@@ -1291,11 +1179,7 @@ fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> Strin
         "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
         "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
         "zfill" => {
-            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
-                1
-            } else {
-                0
-            };
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') { 1 } else { 0 };
             format!(
                 "{}{}{}",
                 &__s[..__sign_len],
@@ -1319,11 +1203,7 @@ fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, 
     if __sep.is_empty() {
         __xlate_raise("ValueError", "empty separator".to_string());
     }
-    let __pos = if __right {
-        __s.rfind(__sep)
-    } else {
-        __s.find(__sep)
-    };
+    let __pos = if __right { __s.rfind(__sep) } else { __s.find(__sep) };
     match __pos {
         Some(__b) => (
             __s[..__b].to_string(),
@@ -1426,11 +1306,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1450,12 +1326,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1475,12 +1350,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1535,10 +1409,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1576,10 +1447,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1604,9 +1472,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1659,7 +1525,8 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated)
+                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -1759,9 +1626,7 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re
-            .replace_all(__text, __translated.as_str())
-            .into_owned()
+        self.re.replace_all(__text, __translated.as_str()).into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -1797,8 +1662,7 @@ pub async fn _pick_model() -> Option<String> {
             // project import `core.general.ai` resolved via crate::
             models = (crate::core::general::ai::ai_deepai_code::fetch_models()).await;
             None
-        })())
-        .await;
+        })()).await;
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1810,23 +1674,14 @@ pub async fn _pick_model() -> Option<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<String>> {
-                                __data_logger().debug(&format!(
-                                    "{}",
-                                    "TRPG GM: モデル一覧の取得に失敗しました"
-                                ));
-                                return Some({ None });
-                                None
-                            },
-                        ));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                            __data_logger().debug(&format!("{}", "TRPG GM: モデル一覧の取得に失敗しました"));
+                            return Some({ None });
+                            None
+                        }));
                         match __h_res_3 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_1 = __hr; }
+                            Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -1843,33 +1698,13 @@ pub async fn _pick_model() -> Option<String> {
             return __v;
         }
     }
-    let mut ids = models
-        .iter()
-        .filter(|m| __truthy(&(__get(&(**m), "id"))))
-        .map(|m| {
-            __str_of(&{
-                let __v = (__get(&(*m), "id")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::Value::String(("").to_string())
-                }
-            })
-        })
-        .collect::<Vec<_>>();
+    let mut ids = models.iter().filter(|m| __truthy(&(__get(&(**m), "id")))).map(|m| __str_of(&{ let __v = (__get(&(*m), "id")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).collect::<Vec<_>>();
     for model_id in ids {
         if model_id.contains(_PREFERRED_MODEL_HINT) {
             return Some(model_id);
         }
     }
-    if !(ids).is_empty() {
-        Some(__xlate_index(&(ids), 0 as i64))
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    if !(ids).is_empty() { Some(__xlate_index(&(ids), 0 as i64)) } else { { let _ = (()); None } }
 }
 
 pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
@@ -1883,18 +1718,9 @@ pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = __xlate_catch_future((async || -> Option<Option<String>> {
             // project import `core.general.ai` resolved via crate::
-            return Some(Some(
-                (crate::core::general::ai::ai_deepai_code::chat(
-                    model.clone().unwrap(),
-                    messages,
-                    max_tokens,
-                    { None },
-                ))
-                .await,
-            ));
+            return Some(Some((crate::core::general::ai::ai_deepai_code::chat(model.clone().unwrap(), messages, max_tokens, { None })).await));
             None
-        })())
-        .await;
+        })()).await;
         match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1906,20 +1732,14 @@ pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<String>> {
-                                __data_logger().info(&format!("{}", "TRPG GM: DeepAI Code の呼び出しに失敗したため定型解決に落とします"));
-                                return Some({ None });
-                                None
-                            },
-                        ));
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                            __data_logger().info(&format!("{}", "TRPG GM: DeepAI Code の呼び出しに失敗したため定型解決に落とします"));
+                            return Some({ None });
+                            None
+                        }));
                         match __h_res_7 {
-                            Ok(__hr) => {
-                                __try_ret_5 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_5 = __hr; }
+                            Err(__hp) => { __try_pend_6 = Some(__hp); }
                         }
                     } else {
                         __try_pend_6 = Some(__payload);
@@ -1954,17 +1774,10 @@ pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
         __xlate_install_exc_hook();
         let mut __try_ret_9: Option<Option<Value>> = None;
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                data = serde_json::from_str::<serde_json::Value>(&__xlate_slice_str(
-                    &stripped,
-                    Some(start as i64),
-                    Some(end + 1 as i64),
-                    None,
-                ))
-                .unwrap();
-                None
-            }));
+        let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+            data = serde_json::from_str::<serde_json::Value>(&__xlate_slice_str(&stripped, Some(start as i64), Some(end + 1 as i64), None)).unwrap();
+            None
+        }));
         match __try_res_8 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1976,19 +1789,13 @@ pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<Value>> {
-                                return Some({ None });
-                                None
-                            },
-                        ));
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                            return Some({ None });
+                            None
+                        }));
                         match __h_res_11 {
-                            Ok(__hr) => {
-                                __try_ret_9 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_10 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_9 = __hr; }
+                            Err(__hp) => { __try_pend_10 = Some(__hp); }
                         }
                     } else {
                         __try_pend_10 = Some(__payload);
@@ -2005,658 +1812,65 @@ pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
             return __v;
         }
     }
-    if (data.is_object()) {
-        Some(data)
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
+    if (data.is_object()) { Some(data) } else { { let _ = (()); None } }
 }
 
 pub fn _scenario_context(pack: &Value, include_secrets: bool) -> Value {
-    let mut scenario = (pack)
-        .get("scenario")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario")))
-        .clone();
-    let mut data = serde_json::Value::Object(
-        vec![
-            (
-                ("title").to_string(),
-                ((scenario)
-                    .get("title")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "title")))
-                    .clone())
-                .clone(),
-            ),
-            (
-                ("premise").to_string(),
-                ((scenario)
-                    .get("premise")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "premise")))
-                    .clone())
-                .clone(),
-            ),
-            (
-                ("handout").to_string(),
-                ((scenario)
-                    .get("handout")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "handout")))
-                    .clone())
-                .clone(),
-            ),
-            (
-                ("locations").to_string(),
-                ((scenario)
-                    .get("locations")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locations")))
-                    .clone())
-                .clone(),
-            ),
-            (
-                ("npcs").to_string(),
-                serde_json::to_value(
-                    &({
-                        let __v = ((scenario)
-                            .get("npcs")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "npcs")))
-                            .clone());
-                        let mut __items: Vec<Value> = Vec::new();
-                        if let Some(__o) = __v.as_object() {
-                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                        } else if let Some(__a) = __v.as_array() {
-                            __items = __a.clone();
-                        } else if let Some(__s) = __v.as_str() {
-                            __items = __s
-                                .chars()
-                                .map(|__c| Value::String(__c.to_string()))
-                                .collect();
-                        }
-                        __items.into_iter()
-                    }
-                    .map(|npc| {
-                        __xlate_value_binop(
-                            "|",
-                            &serde_json::to_value(
-                                &({
-                                    let __t = ((
-                                        "name".to_string(),
-                                        "personality".to_string(),
-                                        "knows".to_string(),
-                                    ));
-                                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-                                }
-                                .map(|k| (k, __get_str(&npc, &k, "")))
-                                .collect::<std::collections::HashMap<_, _>>()),
-                            )
-                            .unwrap(),
-                            &if include_secrets {
-                                serde_json::Value::Object(
-                                    vec![(
-                                        ("secret").to_string(),
-                                        serde_json::to_value(&(__get_str(&npc, "secret", "")))
-                                            .unwrap(),
-                                    )]
-                                    .into_iter()
-                                    .collect(),
-                                )
-                            } else {
-                                serde_json::Value::Object(vec![].into_iter().collect())
-                            },
-                        )
-                    })
-                    .collect::<Vec<_>>()),
-                )
-                .unwrap(),
-            ),
-            (
-                ("endings").to_string(),
-                ((scenario)
-                    .get("endings")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "endings")))
-                    .clone())
-                .clone(),
-            ),
-        ]
-        .into_iter()
-        .collect(),
-    );
+    let mut scenario = (pack).get("scenario").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario"))).clone();
+    let mut data = serde_json::Value::Object(vec![(("title").to_string(), ((scenario).get("title").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "title"))).clone()).clone()), (("premise").to_string(), ((scenario).get("premise").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "premise"))).clone()).clone()), (("handout").to_string(), ((scenario).get("handout").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "handout"))).clone()).clone()), (("locations").to_string(), ((scenario).get("locations").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locations"))).clone()).clone()), (("npcs").to_string(), serde_json::to_value(&({ let __v = ((scenario).get("npcs").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "npcs"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|npc| __xlate_value_binop("|", &serde_json::to_value(&({ let __t = (("name".to_string(), "personality".to_string(), "knows".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|k| (k, __get_str(&npc, &k, ""))).collect::<std::collections::HashMap<_, _>>())).unwrap(), &if include_secrets { serde_json::Value::Object(vec![(("secret").to_string(), serde_json::to_value(&(__get_str(&npc, "secret", ""))).unwrap())].into_iter().collect()) } else { serde_json::Value::Object(vec![].into_iter().collect()) })).collect::<Vec<_>>())).unwrap()), (("endings").to_string(), ((scenario).get("endings").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "endings"))).clone()).clone())].into_iter().collect());
     data
 }
 
 pub async fn generate_scenario(pack: &Value) -> Value {
     let mut prompt = format!("あなたは TRPG のシナリオ作者です。テーマ「{}」（{}）で、Discord で60〜90分で遊べる短編シナリオの台本を JSON だけで作ってください。キーは title, premise, handout, locations(3〜5件), npcs([{{name, personality, knows, secret}}]), clues([{{id, text, gate}}]), endings(2件) です。手がかりは2〜3件、秘密は npcs と clues の gate の裏に置き、プレイヤーが知る前提情報は handout にだけ書いてください。", __str_of(&(pack).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __str_of(&(pack).get("tone").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tone"))).clone()));
-    let mut text = (_chat(
-        vec![serde_json::Value::Object(
-            vec![
-                (
-                    ("role").to_string(),
-                    serde_json::to_value(&("user")).unwrap(),
-                ),
-                (
-                    ("content").to_string(),
-                    serde_json::to_value(&(prompt)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )],
-        2000,
-    ))
-    .await;
+    let mut text = (_chat(vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&(prompt)).unwrap())].into_iter().collect())], 2000)).await;
     let mut data = parse_gm_json(text);
-    if ({
-        let __v = (data).clone();
-        if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
-            Some(
-                serde_json::to_value(
-                    &({
-                        let __t = ((
-                            "title".to_string(),
-                            "premise".to_string(),
-                            "locations".to_string(),
-                            "npcs".to_string(),
-                            "endings".to_string(),
-                        ));
-                        vec![
-                            __t.0.clone(),
-                            __t.1.clone(),
-                            __t.2.clone(),
-                            __t.3.clone(),
-                            __t.4.clone(),
-                        ]
-                        .into_iter()
-                    }
-                    .all(|key| {
-                        __xlate_value_compare("in", &serde_json::to_value(&(*key)).unwrap(), &data)
-                    })),
-                )
-                .unwrap(),
-            )
-        } else {
-            __v
-        }
-    })
-    .as_ref()
-    .is_some_and(|__x| __truthy(__x))
-    {
-        (data.as_mut().unwrap())
-            .as_object_mut()
-            .unwrap()
-            .entry(("handout").to_string())
-            .or_insert(serde_json::to_value(&("")).unwrap())
-            .clone();
-        (data.as_mut().unwrap())
-            .as_object_mut()
-            .unwrap()
-            .entry(("clues").to_string())
-            .or_insert(serde_json::Value::Array(vec![]))
-            .clone();
+    if ({ let __v = (data).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(serde_json::to_value(&({ let __t = (("title".to_string(), "premise".to_string(), "locations".to_string(), "npcs".to_string(), "endings".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.all(|key| __xlate_value_compare("in", &serde_json::to_value(&((*key))).unwrap(), &data)))).unwrap()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+        (data.as_mut().unwrap()).as_object_mut().unwrap().entry(("handout").to_string()).or_insert(serde_json::to_value(&("")).unwrap()).clone();
+        (data.as_mut().unwrap()).as_object_mut().unwrap().entry(("clues").to_string()).or_insert(serde_json::Value::Array(vec![])).clone();
         return data.clone().unwrap();
     }
-    (pack)
-        .get("scenario")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario")))
-        .clone()
+    (pack).get("scenario").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario"))).clone()
 }
 
-pub fn build_resolve_messages(
-    session: Option<crate::core::game::trpg::session::TrpgSession>,
-    declarations: Vec<Value>,
-    check_results: Vec<Value>,
-) -> Vec<Value> {
-    let mut pack = get_pack(__str_of(
-        &((session)
-            .as_ref()
-            .expect("NoneType has no attribute")
-            .pack_id
-            .clone()),
-    ));
-    let mut scenario = (session)
-        .as_ref()
-        .expect("NoneType has no attribute")
-        .scenario
-        .clone();
-    let mut revealed_clues = {
-        let __v = (__get_or(&scenario, "clues", serde_json::Value::Array(vec![])));
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    }
-    .filter(|c| {
-        __xlate_value_compare(
-            "in",
-            &(__get(&c, "id")).clone(),
-            &serde_json::to_value(
-                &((session)
-                    .as_ref()
-                    .expect("NoneType has no attribute")
-                    .revealed
-                    .clone()),
-            )
-            .unwrap(),
-        )
-    })
-    .map(|c| c)
-    .collect::<Vec<_>>();
-    let mut locked_clues = {
-        let __v = (__get_or(&scenario, "clues", serde_json::Value::Array(vec![])));
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    }
-    .filter(|c| {
-        __xlate_value_compare(
-            "not-in",
-            &(__get(&c, "id")).clone(),
-            &serde_json::to_value(
-                &((session)
-                    .as_ref()
-                    .expect("NoneType has no attribute")
-                    .revealed
-                    .clone()),
-            )
-            .unwrap(),
-        )
-    })
-    .map(|c| c)
-    .collect::<Vec<_>>();
+pub fn build_resolve_messages(session: Option<crate::core::game::trpg::session::TrpgSession>, declarations: Vec<Value>, check_results: Vec<Value>) -> Vec<Value> {
+    let mut pack = get_pack(__str_of(&((session).as_ref().expect("NoneType has no attribute").pack_id.clone())));
+    let mut scenario = (session).as_ref().expect("NoneType has no attribute").scenario.clone();
+    let mut revealed_clues = { let __v = (__get_or(&scenario, "clues", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __xlate_value_compare("in", &(__get(&c, "id")).clone(), &serde_json::to_value(&((session).as_ref().expect("NoneType has no attribute").revealed.clone())).unwrap())).map(|c| c).collect::<Vec<_>>();
+    let mut locked_clues = { let __v = (__get_or(&scenario, "clues", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __xlate_value_compare("not-in", &(__get(&c, "id")).clone(), &serde_json::to_value(&((session).as_ref().expect("NoneType has no attribute").revealed.clone())).unwrap())).map(|c| c).collect::<Vec<_>>();
     let mut npcs = vec![];
-    for npc in {
-        let __v = (__get_or(&scenario, "npcs", serde_json::Value::Array(vec![])));
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
-        let mut entry = serde_json::Value::Object(
-            vec![
-                (("name").to_string(), (__get(&npc, "name")).clone()),
-                (
-                    ("personality").to_string(),
-                    (__get(&npc, "personality")).clone(),
-                ),
-                (("knows").to_string(), (__get(&npc, "knows")).clone()),
-            ]
-            .into_iter()
-            .collect(),
-        );
+    for npc in { let __v = (__get_or(&scenario, "npcs", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        let mut entry = serde_json::Value::Object(vec![(("name").to_string(), (__get(&npc, "name")).clone()), (("personality").to_string(), (__get(&npc, "personality")).clone()), (("knows").to_string(), (__get(&npc, "knows")).clone())].into_iter().collect());
         npcs.push(entry.clone());
     }
     let mut party: Vec<Value> = Vec::new();
-    for (uid, character) in (session)
-        .as_ref()
-        .expect("NoneType has no attribute")
-        .characters
-        .clone()
-        .as_object()
-        .unwrap()
-        .iter()
-    {
-        party.push({
-            let mut __dict_12 = serde_json::Map::new();
-            __dict_12.insert(
-                ("user_id").to_string(),
-                serde_json::to_value(&(__xlate_parse_int(uid))).unwrap(),
-            );
-            __dict_12.insert(
-                ("name").to_string(),
-                ((character)
-                    .get("name")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                    .clone())
-                .clone(),
-            );
-            __dict_12.insert(
-                ("occupation").to_string(),
-                ((character)
-                    .get("occupation")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "occupation")))
-                    .clone())
-                .clone(),
-            );
-            __dict_12.insert(
-                ("hp").to_string(),
-                ((character)
-                    .get("hp")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hp")))
-                    .clone())
-                .clone(),
-            );
-            __dict_12.insert(
-                ("max_hp").to_string(),
-                ((character)
-                    .get("max_hp")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_hp")))
-                    .clone())
-                .clone(),
-            );
-            __dict_12.insert(
-                ("skills").to_string(),
-                ((character)
-                    .get("skills")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skills")))
-                    .clone())
-                .clone(),
-            );
-            __dict_12.insert(
-                ("abilities").to_string(),
-                ((character)
-                    .get("abilities")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "abilities")))
-                    .clone())
-                .clone(),
-            );
-            __dict_12.insert(
-                ("items").to_string(),
-                ((character)
-                    .get("items")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items")))
-                    .clone())
-                .clone(),
-            );
-            match &(if __xlate_value_compare(
-                "in",
-                &serde_json::to_value(&("mental")).unwrap(),
-                &(character).clone(),
-            ) {
-                serde_json::Value::Object(
-                    vec![(
-                        ("mental").to_string(),
-                        ((character)
-                            .get("mental")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mental")))
-                            .clone())
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )
-            } else {
-                serde_json::Value::Object(vec![].into_iter().collect())
-            }) {
-                serde_json::Value::Object(__dm) => {
-                    for (__dk, __dv) in __dm {
-                        __dict_12.insert(__dk.clone(), __dv.clone());
-                    }
-                }
-                __other => {
-                    __xlate_raise(
-                        "TypeError",
-                        format!(
-                            "'{}' object is not a mapping",
-                            match __other {
-                                serde_json::Value::Null => "NoneType",
-                                serde_json::Value::Bool(_) => "bool",
-                                serde_json::Value::Number(__n) =>
-                                    if __n.is_i64() || __n.is_u64() {
-                                        "int"
-                                    } else {
-                                        "float"
-                                    },
-                                serde_json::Value::String(_) => "str",
-                                serde_json::Value::Array(_) => "list",
-                                serde_json::Value::Object(_) => "dict",
-                            }
-                        ),
-                    );
-                }
-            }
-            serde_json::Value::Object(__dict_12)
-        });
+    for (uid, character) in (session).as_ref().expect("NoneType has no attribute").characters.clone().as_object().unwrap().iter() {
+        party.push({ let mut __dict_12 = serde_json::Map::new(); __dict_12.insert(("user_id").to_string(), serde_json::to_value(&(__xlate_parse_int(uid))).unwrap()); __dict_12.insert(("name").to_string(), ((character).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).clone()); __dict_12.insert(("occupation").to_string(), ((character).get("occupation").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "occupation"))).clone()).clone()); __dict_12.insert(("hp").to_string(), ((character).get("hp").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hp"))).clone()).clone()); __dict_12.insert(("max_hp").to_string(), ((character).get("max_hp").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_hp"))).clone()).clone()); __dict_12.insert(("skills").to_string(), ((character).get("skills").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skills"))).clone()).clone()); __dict_12.insert(("abilities").to_string(), ((character).get("abilities").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "abilities"))).clone()).clone()); __dict_12.insert(("items").to_string(), ((character).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()).clone()); match &(if __xlate_value_compare("in", &serde_json::to_value(&("mental")).unwrap(), &(character).clone()) { serde_json::Value::Object(vec![(("mental").to_string(), ((character).get("mental").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mental"))).clone()).clone())].into_iter().collect()) } else { serde_json::Value::Object(vec![].into_iter().collect()) }) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_12.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } serde_json::Value::Object(__dict_12) });
     }
     let mut system_prompt = format!("{}{}", __str_of(&__xlate_value_binop("+", &serde_json::to_value(&("あなたは TRPG のゲームマスターです。")).unwrap(), &(pack).get("tone").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tone"))).clone())), "プレイヤーの宣言と、コードが確定した判定結果（事実として覆せない）を受けて、場面の結果を語ってください。出力は JSON のみ。キーは narration（描写と結果、1200字以内）, npc_lines（[{name, line}]), check_requests（[{user_id, skill, modifier, require_hard, reason}]、必要な時だけ最大で人数分）, reveals（開示条件を満たした手がかりの id の配列）, deltas（[{type: hp|mental|item|flag|scene, user_id, amount, item, remove, name, value}]、必要な時だけ）, ended（bool）, epilogue（ended の時だけ）。判定の成否は自分で決めず、必ず check_requests でプレイヤーに振らせてください。秘密は、プレイヤーの行動が gate を満たした時だけ reveals に入れてください。");
-    let mut context = serde_json::Value::Object(
-        vec![
-            (
-                ("scenario").to_string(),
-                (serde_json::Value::Object(
-                    vec![
-                        (("title").to_string(), (__get(&scenario, "title")).clone()),
-                        (
-                            ("premise").to_string(),
-                            (__get(&scenario, "premise")).clone(),
-                        ),
-                        (
-                            ("locations").to_string(),
-                            (__get(&scenario, "locations")).clone(),
-                        ),
-                        (("npcs").to_string(), serde_json::to_value(&(npcs)).unwrap()),
-                        (
-                            ("revealed_clues").to_string(),
-                            serde_json::to_value(&(revealed_clues)).unwrap(),
-                        ),
-                        (
-                            ("locked_clue_gates").to_string(),
-                            serde_json::to_value(
-                                &(locked_clues
-                                    .iter()
-                                    .map(|c| {
-                                        serde_json::Value::Object(
-                                            vec![
-                                                (("id").to_string(), (__get(&(*c), "id")).clone()),
-                                                (
-                                                    ("gate").to_string(),
-                                                    (__get(&(*c), "gate")).clone(),
-                                                ),
-                                            ]
-                                            .into_iter()
-                                            .collect(),
-                                        )
-                                    })
-                                    .collect::<Vec<_>>()),
-                            )
-                            .unwrap(),
-                        ),
-                        (
-                            ("endings").to_string(),
-                            (__get(&scenario, "endings")).clone(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            ),
-            (
-                ("scene").to_string(),
-                ((session)
-                    .as_ref()
-                    .expect("NoneType has no attribute")
-                    .scene
-                    .clone())
-                .clone(),
-            ),
-            (
-                ("round").to_string(),
-                serde_json::to_value(
-                    &((session).as_ref().expect("NoneType has no attribute").round),
-                )
-                .unwrap(),
-            ),
-            (
-                ("party").to_string(),
-                serde_json::to_value(&(party)).unwrap(),
-            ),
-            (
-                ("flags").to_string(),
-                serde_json::to_value(
-                    &((session)
-                        .as_ref()
-                        .expect("NoneType has no attribute")
-                        .flags
-                        .clone()),
-                )
-                .unwrap(),
-            ),
-            (
-                ("recent_log").to_string(),
-                serde_json::to_value(
-                    &(__xlate_slice_vec(
-                        &(session)
-                            .as_ref()
-                            .expect("NoneType has no attribute")
-                            .log
-                            .clone(),
-                        Some(-8 as i64),
-                        None,
-                        None,
-                    )),
-                )
-                .unwrap(),
-            ),
-            (
-                ("declarations").to_string(),
-                serde_json::to_value(&(declarations)).unwrap(),
-            ),
-            (
-                ("check_results").to_string(),
-                serde_json::to_value(&(check_results)).unwrap(),
-            ),
-        ]
-        .into_iter()
-        .collect(),
-    );
-    vec![
-        serde_json::Value::Object(
-            vec![
-                (
-                    ("role").to_string(),
-                    serde_json::to_value(&("system")).unwrap(),
-                ),
-                (
-                    ("content").to_string(),
-                    serde_json::to_value(&(system_prompt)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ),
-        serde_json::Value::Object(
-            vec![
-                (
-                    ("role").to_string(),
-                    serde_json::to_value(&("user")).unwrap(),
-                ),
-                (
-                    ("content").to_string(),
-                    serde_json::to_value(&(serde_json::to_string(&context).unwrap())).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ),
-    ]
+    let mut context = serde_json::Value::Object(vec![(("scenario").to_string(), (serde_json::Value::Object(vec![(("title").to_string(), (__get(&scenario, "title")).clone()), (("premise").to_string(), (__get(&scenario, "premise")).clone()), (("locations").to_string(), (__get(&scenario, "locations")).clone()), (("npcs").to_string(), serde_json::to_value(&(npcs)).unwrap()), (("revealed_clues").to_string(), serde_json::to_value(&(revealed_clues)).unwrap()), (("locked_clue_gates").to_string(), serde_json::to_value(&(locked_clues.iter().map(|c| serde_json::Value::Object(vec![(("id").to_string(), (__get(&(*c), "id")).clone()), (("gate").to_string(), (__get(&(*c), "gate")).clone())].into_iter().collect())).collect::<Vec<_>>())).unwrap()), (("endings").to_string(), (__get(&scenario, "endings")).clone())].into_iter().collect())).clone()), (("scene").to_string(), ((session).as_ref().expect("NoneType has no attribute").scene.clone()).clone()), (("round").to_string(), serde_json::to_value(&((session).as_ref().expect("NoneType has no attribute").round)).unwrap()), (("party").to_string(), serde_json::to_value(&(party)).unwrap()), (("flags").to_string(), serde_json::to_value(&((session).as_ref().expect("NoneType has no attribute").flags.clone())).unwrap()), (("recent_log").to_string(), serde_json::to_value(&(__xlate_slice_vec(&(session).as_ref().expect("NoneType has no attribute").log.clone(), Some(-8 as i64), None, None))).unwrap()), (("declarations").to_string(), serde_json::to_value(&(declarations)).unwrap()), (("check_results").to_string(), serde_json::to_value(&(check_results)).unwrap())].into_iter().collect());
+    vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("system")).unwrap()), (("content").to_string(), serde_json::to_value(&(system_prompt)).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&(serde_json::to_string(&context).unwrap())).unwrap())].into_iter().collect())]
 }
 
-pub fn fallback_resolution(
-    session: Option<crate::core::game::trpg::session::TrpgSession>,
-    declarations: Vec<Value>,
-) -> Value {
-    let mut names = {
-        let __v = ((declarations.iter().cloned().map(|d| {
-            (d).get("name")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                .clone()
-        }))
-        .collect::<Vec<_>>()
-        .join("、"))
-        .clone();
-        if !(__v).is_empty() {
-            __v
-        } else {
-            "一行".to_string()
-        }
-    };
-    let mut location = (session)
-        .as_ref()
-        .expect("NoneType has no attribute")
-        .scene
-        .clone();
+pub fn fallback_resolution(session: Option<crate::core::game::trpg::session::TrpgSession>, declarations: Vec<Value>) -> Value {
+    let mut names = { let __v = ((declarations.iter().cloned().map(|d| (d).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())).collect::<Vec<_>>().join("、")).clone(); if !(__v).is_empty() { __v } else { "一行".to_string() } };
+    let mut location = (session).as_ref().expect("NoneType has no attribute").scene.clone();
     serde_json::Value::Object(vec![(("narration").to_string(), serde_json::to_value(&(format!("{}の行動で、{}の状況は少しずつ動き始めた。手がかりはまだ奥にありそうだ。次の行動を宣言してほしい。", names, __str_of(&location)))).unwrap()), (("npc_lines").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("check_requests").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("reveals").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("deltas").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("ended").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())
 }
 
-pub async fn resolve_turn(
-    session: Option<crate::core::game::trpg::session::TrpgSession>,
-    declarations: Vec<Value>,
-    check_results: Vec<Value>,
-) -> Value {
-    let mut text = (_chat(
-        build_resolve_messages(session, declarations, check_results),
-        1800,
-    ))
-    .await;
+pub async fn resolve_turn(session: Option<crate::core::game::trpg::session::TrpgSession>, declarations: Vec<Value>, check_results: Vec<Value>) -> Value {
+    let mut text = (_chat(build_resolve_messages(session, declarations, check_results), 1800)).await;
     let mut data = parse_gm_json(text);
-    if (!((data).as_ref().is_some_and(|__x| __truthy(__x)))
-        || __xlate_value_compare(
-            "not-in",
-            &serde_json::to_value(&("narration")).unwrap(),
-            &data.clone().unwrap(),
-        ))
-    {
+    if (!((data).as_ref().is_some_and(|__x| __truthy(__x))) || __xlate_value_compare("not-in", &serde_json::to_value(&("narration")).unwrap(), &data.clone().unwrap())) {
         return fallback_resolution(session, declarations);
     }
-    data.as_mut().unwrap()["narration"] = serde_json::to_value(
-        &(__xlate_slice_str(
-            &__str_of(&{
-                let __v = (__get(&data.clone().unwrap(), "narration")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::Value::String(("").to_string())
-                }
-            }),
-            None,
-            Some(_MAX_NARRATION as i64),
-            None,
-        )),
-    )
-    .unwrap();
-    for (key, default) in {
-        let __t = ((
-            ("npc_lines".to_string(), vec![]),
-            ("check_requests".to_string(), vec![]),
-            ("reveals".to_string(), vec![]),
-            ("deltas".to_string(), vec![]),
-        ));
-        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
-    } {
-        if !({
-            let __v = &(__get(&data.clone().unwrap(), &key));
-            (__v.is_array())
-        }) {
+    data.as_mut().unwrap()["narration"] = serde_json::to_value(&(__xlate_slice_str(&__str_of(&{ let __v = (__get(&data.clone().unwrap(), "narration")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), None, Some(_MAX_NARRATION as i64), None))).unwrap();
+    for (key, default) in { let __t = ((("npc_lines".to_string(), vec![]), ("check_requests".to_string(), vec![]), ("reveals".to_string(), vec![]), ("deltas".to_string(), vec![]))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
+        if !(({ let __v = &(__get(&data.clone().unwrap(), &key)); (__v.is_array()) })) {
             data.as_mut().unwrap()[key] = serde_json::to_value(&(default.clone())).unwrap();
         }
     }
-    data.as_mut().unwrap()["ended"] =
-        serde_json::to_value(&(__truthy(&(__get(&data.clone().unwrap(), "ended"))))).unwrap();
+    data.as_mut().unwrap()["ended"] = serde_json::to_value(&(__truthy(&(__get(&data.clone().unwrap(), "ended"))))).unwrap();
     data.clone().unwrap()
 }
 

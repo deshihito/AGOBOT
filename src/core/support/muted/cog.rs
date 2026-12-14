@@ -38,10 +38,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -50,29 +47,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -82,10 +67,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -95,9 +77,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -112,18 +93,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -134,9 +107,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
-    __f: F,
-) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -157,19 +128,13 @@ fn __xlate_parse_int(s: &str) -> i64 {
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise(
-            "ValueError",
-            format!("could not convert string to float: '{}'", s),
-        ),
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -179,27 +144,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -212,24 +164,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -245,129 +182,50 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateTimedelta {
-    pub total_us: i128,
-}
+pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
-        Self {
-            total_us: (days as i128) * 86_400_000_000
-                + (seconds as i128) * 1_000_000
-                + (microseconds as i128),
-        }
+        Self { total_us: (days as i128) * 86_400_000_000 + (seconds as i128) * 1_000_000 + (microseconds as i128) }
     }
-    pub fn from_parts(
-        days: i64,
-        seconds: i64,
-        microseconds: i64,
-        milliseconds: i64,
-        minutes: i64,
-        hours: i64,
-        weeks: i64,
-    ) -> Self {
-        Self {
-            total_us: (weeks as i128) * 604_800_000_000
-                + (days as i128) * 86_400_000_000
-                + (hours as i128) * 3_600_000_000
-                + (minutes as i128) * 60_000_000
-                + (seconds as i128) * 1_000_000
-                + (milliseconds as i128) * 1_000
-                + (microseconds as i128),
-        }
+    pub fn from_parts(days: i64, seconds: i64, microseconds: i64, milliseconds: i64, minutes: i64, hours: i64, weeks: i64) -> Self {
+        Self { total_us: (weeks as i128) * 604_800_000_000 + (days as i128) * 86_400_000_000 + (hours as i128) * 3_600_000_000 + (minutes as i128) * 60_000_000 + (seconds as i128) * 1_000_000 + (milliseconds as i128) * 1_000 + (microseconds as i128) }
     }
-    pub fn from_parts_f64(
-        days: f64,
-        seconds: f64,
-        microseconds: f64,
-        milliseconds: f64,
-        minutes: f64,
-        hours: f64,
-        weeks: f64,
-    ) -> Self {
-        let total_us = weeks * 604_800_000_000.0
-            + days * 86_400_000_000.0
-            + hours * 3_600_000_000.0
-            + minutes * 60_000_000.0
-            + seconds * 1_000_000.0
-            + milliseconds * 1_000.0
-            + microseconds;
-        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
-            __xlate_raise(
-                "OverflowError",
-                "days=999999999; seconds=0; microseconds=0".to_string(),
-            );
-        }
-        Self {
-            total_us: total_us.round_ties_even() as i128,
-        }
+    pub fn from_parts_f64(days: f64, seconds: f64, microseconds: f64, milliseconds: f64, minutes: f64, hours: f64, weeks: f64) -> Self {
+        let total_us = weeks * 604_800_000_000.0 + days * 86_400_000_000.0 + hours * 3_600_000_000.0 + minutes * 60_000_000.0 + seconds * 1_000_000.0 + milliseconds * 1_000.0 + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 { __xlate_raise("OverflowError", "days=999999999; seconds=0; microseconds=0".to_string()); }
+        Self { total_us: total_us.round_ties_even() as i128 }
     }
-    pub fn total_seconds(&self) -> f64 {
-        (self.total_us as f64) / 1_000_000.0
-    }
-    pub fn days(&self) -> i64 {
-        self.total_us.div_euclid(86_400_000_000) as i64
-    }
-    pub fn seconds(&self) -> i64 {
-        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
-    }
-    pub fn microseconds(&self) -> i64 {
-        (self.total_us.rem_euclid(1_000_000)) as i64
-    }
+    pub fn total_seconds(&self) -> f64 { (self.total_us as f64) / 1_000_000.0 }
+    pub fn days(&self) -> i64 { self.total_us.div_euclid(86_400_000_000) as i64 }
+    pub fn seconds(&self) -> i64 { (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64 }
+    pub fn microseconds(&self) -> i64 { (self.total_us.rem_euclid(1_000_000)) as i64 }
 }
 impl std::ops::Add for __XlateTimedelta {
     type Output = Self;
-    fn add(self, rhs: Self) -> Self {
-        Self {
-            total_us: self.total_us + rhs.total_us,
-        }
-    }
+    fn add(self, rhs: Self) -> Self { Self { total_us: self.total_us + rhs.total_us } }
 }
 impl std::ops::Sub for __XlateTimedelta {
     type Output = Self;
-    fn sub(self, rhs: Self) -> Self {
-        Self {
-            total_us: self.total_us - rhs.total_us,
-        }
-    }
+    fn sub(self, rhs: Self) -> Self { Self { total_us: self.total_us - rhs.total_us } }
 }
 impl std::ops::Neg for __XlateTimedelta {
     type Output = Self;
-    fn neg(self) -> Self {
-        Self {
-            total_us: -self.total_us,
-        }
-    }
+    fn neg(self) -> Self { Self { total_us: -self.total_us } }
 }
 impl std::fmt::Display for __XlateTimedelta {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -380,11 +238,8 @@ impl std::fmt::Display for __XlateTimedelta {
         let ss = secs % 60;
         if d != 0 {
             let unit = if d == 1 || d == -1 { "day" } else { "days" };
-            if us != 0 {
-                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
-            } else {
-                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
-            }
+            if us != 0 { write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us) }
+            else { write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss) }
         } else if us != 0 {
             write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
         } else {
@@ -393,40 +248,17 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateDate {
-    pub year: i64,
-    pub month: i64,
-    pub day: i64,
-}
+pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
-        if year < 1 || year > 9999 || month < 1 || month > 12 {
-            __xlate_raise("ValueError", "date out of range".to_string());
-        }
+        if year < 1 || year > 9999 || month < 1 || month > 12 { __xlate_raise("ValueError", "date out of range".to_string()); }
         let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
-        let dim = match month {
-            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
-            4 | 6 | 9 | 11 => 30,
-            2 => {
-                if leap {
-                    29
-                } else {
-                    28
-                }
-            }
-            _ => 0,
-        };
-        if day < 1 || day > dim {
-            __xlate_raise("ValueError", "day is out of range for month".to_string());
-        }
+        let dim = match month { 1|3|5|7|8|10|12 => 31, 4|6|9|11 => 30, 2 => if leap { 29 } else { 28 }, _ => 0 };
+        if day < 1 || day > dim { __xlate_raise("ValueError", "day is out of range for month".to_string()); }
         Self { year, month, day }
     }
-    pub fn isoformat(&self) -> String {
-        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
-    }
-    pub fn strftime(&self, fmt: &str) -> String {
-        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
-    }
+    pub fn isoformat(&self) -> String { format!("{:04}-{:02}-{:02}", self.year, self.month, self.day) }
+    pub fn strftime(&self, fmt: &str) -> String { __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt) }
     pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -436,9 +268,7 @@ impl __XlateDate {
         era * 146097 + doe - 305
     }
     pub fn from_ordinal(ord: i64) -> Self {
-        if ord < 1 || ord > 3652059 {
-            __xlate_raise("OverflowError", "date value out of range".to_string());
-        }
+        if ord < 1 || ord > 3652059 { __xlate_raise("OverflowError", "date value out of range".to_string()); }
         let z = ord + 305;
         let era = z.div_euclid(146097);
         let doe = z - era * 146097;
@@ -449,44 +279,28 @@ impl __XlateDate {
         let d = doy - (153 * mp + 2) / 5 + 1;
         let m = mp + if mp < 10 { 3 } else { -9 };
         let y = y + if m <= 2 { 1 } else { 0 };
-        Self {
-            year: y,
-            month: m,
-            day: d,
-        }
+        Self { year: y, month: m, day: d }
     }
 }
 impl std::ops::Sub<__XlateDate> for __XlateDate {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
-        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
-    }
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta { __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0) }
 }
 impl std::ops::Add<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
-        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
-    }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() + rhs.days()) }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
-        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
-    }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() - rhs.days()) }
 }
 impl std::fmt::Display for __XlateDate {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
-    }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct __XlateTimezone {
-    pub offset_min: i64,
-}
+pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
-    pub fn utc() -> Self {
-        Self { offset_min: 0 }
-    }
+    pub fn utc() -> Self { Self { offset_min: 0 } }
     pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
@@ -505,42 +319,21 @@ pub struct __XlateDatetime {
     pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    pub fn new(
-        year: i64,
-        month: i64,
-        day: i64,
-        hour: i64,
-        minute: i64,
-        second: i64,
-        microsecond: i64,
-        tz: Option<__XlateTimezone>,
-    ) -> Self {
-        if !(0..24).contains(&hour)
-            || !(0..60).contains(&minute)
-            || !(0..60).contains(&second)
-            || !(0..1_000_000).contains(&microsecond)
-        {
+    pub fn new(year: i64, month: i64, day: i64, hour: i64, minute: i64, second: i64, microsecond: i64, tz: Option<__XlateTimezone>) -> Self {
+        if !(0..24).contains(&hour) || !(0..60).contains(&minute) || !(0..60).contains(&second) || !(0..1_000_000).contains(&microsecond) {
             __xlate_raise("ValueError", "datetime component out of range".to_string());
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour,
-            minute,
-            second,
-            microsecond,
+            hour, minute, second, microsecond,
             offset_min: tz.map(|t| t.offset_min),
         }
     }
     pub fn isoformat(&self) -> String {
-        let base = format!(
-            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
-            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
-        );
+        let base = format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}", self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second);
         let base = if self.microsecond != 0 {
             format!("{}.{:06}", base, self.microsecond)
-        } else {
-            base
-        };
+        } else { base };
         match self.offset_min {
             Some(off) => {
                 let sign = if off < 0 { '-' } else { '+' };
@@ -551,64 +344,58 @@ impl __XlateDatetime {
         }
     }
     pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+
         let time = match timespec {
+
             "hours" => format!("{:02}", self.hour),
 
             "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
 
             "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
 
-            "milliseconds" => format!(
-                "{:02}:{:02}:{:02}.{:03}",
-                self.hour,
-                self.minute,
-                self.second,
-                self.microsecond / 1000
-            ),
+            "milliseconds" => format!("{:02}:{:02}:{:02}.{:03}", self.hour, self.minute, self.second, self.microsecond / 1000),
 
-            "microseconds" => format!(
-                "{:02}:{:02}:{:02}.{:06}",
-                self.hour, self.minute, self.second, self.microsecond
-            ),
+            "microseconds" => format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond),
 
             "auto" => {
+
                 if self.microsecond != 0 {
-                    format!(
-                        "{:02}:{:02}:{:02}.{:06}",
-                        self.hour, self.minute, self.second, self.microsecond
-                    )
+
+                    format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond)
+
                 } else {
+
                     format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+
                 }
+
             }
 
-            _ => __xlate_raise(
-                "ValueError",
-                format!("Unknown timespec value: {}", timespec),
-            ),
+            _ => __xlate_raise("ValueError", format!("Unknown timespec value: {}", timespec)),
+
         };
 
-        let base = format!(
-            "{:04}-{:02}-{:02}{}{}",
-            self.date.year, self.date.month, self.date.day, sep, time
-        );
+        let base = format!("{:04}-{:02}-{:02}{}{}", self.date.year, self.date.month, self.date.day, sep, time);
 
         match self.offset_min {
+
             Some(off) => {
+
                 let sign = if off < 0 { '-' } else { '+' };
 
                 let a = off.abs();
 
                 format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+
             }
 
             None => base,
+
         }
+
     }
 
-    pub fn date(&self) -> __XlateDate {
-        self.date
-    }
+    pub fn date(&self) -> __XlateDate { self.date }
     pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
@@ -625,14 +412,7 @@ impl __XlateDatetime {
         let minute = ((rem % 3600.0) / 60.0) as i64;
         let second = (rem % 60.0) as i64;
         let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
-        Self {
-            date,
-            hour,
-            minute,
-            second,
-            microsecond,
-            offset_min: tz.map(|t| t.offset_min),
-        }
+        Self { date, hour, minute, second, microsecond, offset_min: tz.map(|t| t.offset_min) }
     }
     pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
@@ -642,17 +422,14 @@ impl __XlateDatetime {
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
     pub fn fromisoformat(s: &str) -> Self {
-        let bad =
-            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let bad = || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
         let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
             Some((d, r)) => (d, Some(r)),
             None => (t, None),
         };
         let dp: Vec<&str> = date_part.split('-').collect();
-        if dp.len() != 3 {
-            bad();
-        }
+        if dp.len() != 3 { bad(); }
         let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
         let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
         let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
@@ -670,19 +447,13 @@ impl __XlateDatetime {
                     let off = &off[1..];
                     let parts: Vec<&str> = off.split(':').collect();
                     let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
-                    let om: i64 = if parts.len() > 1 {
-                        parts[1].parse().unwrap_or_else(|_| bad())
-                    } else {
-                        0
-                    };
+                    let om: i64 = if parts.len() > 1 { parts[1].parse().unwrap_or_else(|_| bad()) } else { 0 };
                     offset_min = Some(sign * (oh * 60 + om));
                     time_part = tp;
                 }
             }
             let tp: Vec<&str> = time_part.split(':').collect();
-            if tp.len() < 2 || tp.len() > 3 {
-                bad();
-            }
+            if tp.len() < 2 || tp.len() > 3 { bad(); }
             hour = tp[0].parse().unwrap_or_else(|_| bad());
             minute = tp[1].parse().unwrap_or_else(|_| bad());
             if tp.len() == 3 {
@@ -693,20 +464,14 @@ impl __XlateDatetime {
                 second = sec.parse().unwrap_or_else(|_| bad());
                 if let Some(frac) = frac {
                     let mut f = frac.to_string();
-                    while f.len() < 6 {
-                        f.push('0');
-                    }
+                    while f.len() < 6 { f.push('0'); }
                     microsecond = f[..6].parse().unwrap_or_else(|_| bad());
                 }
             }
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour,
-            minute,
-            second,
-            microsecond,
-            offset_min,
+            hour, minute, second, microsecond, offset_min,
         }
     }
     pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
@@ -756,20 +521,14 @@ impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn add(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() + rhs.total_seconds();
-        Self::from_timestamp(
-            ts,
-            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
-        )
+        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
     }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn sub(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() - rhs.total_seconds();
-        Self::from_timestamp(
-            ts,
-            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
-        )
+        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
     }
 }
 impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
@@ -781,33 +540,23 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
 }
 impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
-        *self + rhs
-    }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self + rhs }
 }
 impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
-        *self - rhs
-    }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self - rhs }
 }
 impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
-        *self - rhs
-    }
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta { *self - rhs }
 }
 impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
-        self - *rhs
-    }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { self - *rhs }
 }
 impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
-        *self - *rhs
-    }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { *self - *rhs }
 }
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -817,51 +566,21 @@ impl std::fmt::Display for __XlateDatetime {
 fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
     match __v {
         serde_json::Value::Number(__n) => {
-            if let Some(__i) = __n.as_i64() {
-                __i
-            } else if let Some(__f) = __n.as_f64() {
-                __f as i64
-            } else {
-                __xlate_raise(
-                    "ValueError",
-                    "cannot convert JSON number to int".to_string(),
-                )
-            }
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
         }
-        serde_json::Value::Bool(__b) => {
-            if *__b {
-                1
-            } else {
-                0
-            }
-        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
         serde_json::Value::String(__s) => __xlate_parse_int(__s),
-        _ => __xlate_raise(
-            "TypeError",
-            "int() argument must be a string, a bytes-like object or a real number".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
     }
 }
 fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
     match __v {
-        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
-            __xlate_raise(
-                "ValueError",
-                "cannot convert JSON number to float".to_string(),
-            )
-        }),
-        serde_json::Value::Bool(__b) => {
-            if *__b {
-                1.0
-            } else {
-                0.0
-            }
-        }
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
         serde_json::Value::String(__s) => __xlate_parse_float(__s),
-        _ => __xlate_raise(
-            "TypeError",
-            "float() argument must be a string or a real number".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
     }
 }
 
@@ -873,33 +592,17 @@ struct __XlateCog {
 }
 #[allow(dead_code)]
 impl __XlateCog {
-    fn new(meta: serde_json::Value) -> Self {
-        Self { meta }
-    }
-    fn placeholder() -> Self {
-        Self {
-            meta: serde_json::Value::Null,
-        }
-    }
+    fn new(meta: serde_json::Value) -> Self { Self { meta } }
+    fn placeholder() -> Self { Self { meta: serde_json::Value::Null } }
     fn get_qualified_name(&self) -> String {
-        self.meta
-            .get("qualified_name")
-            .and_then(|__v| __v.as_str())
-            .unwrap_or_default()
-            .to_string()
+        self.meta.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
     }
     fn get_description(&self) -> String {
-        self.meta
-            .get("description")
-            .and_then(|__v| __v.as_str())
-            .unwrap_or_default()
-            .to_string()
+        self.meta.get("description").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
     }
 }
 impl PartialEq for __XlateCog {
-    fn eq(&self, __other: &Self) -> bool {
-        self.meta == __other.meta
-    }
+    fn eq(&self, __other: &Self) -> bool { self.meta == __other.meta }
 }
 impl std::fmt::Display for __XlateCog {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -926,15 +629,9 @@ fn __xlate_cog_meta_merge(
         }
         if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
             for __item in __arr {
-                let __name = __item
-                    .get("name")
-                    .and_then(|__v| __v.as_str())
-                    .unwrap_or_default();
+                let __name = __item.get("name").and_then(|__v| __v.as_str()).unwrap_or_default();
                 if let Some(__pos) = __out.iter().position(|__e| {
-                    __e.get("name")
-                        .and_then(|__v| __v.as_str())
-                        .unwrap_or_default()
-                        == __name
+                    __e.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
                 }) {
                     __out[__pos] = __item.clone();
                 } else {
@@ -954,43 +651,29 @@ fn __xlate_cog_meta_merge(
     let mut __m = serde_json::Map::new();
     __m.insert(
         "qualified_name".to_string(),
-        __own
-            .get("qualified_name")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null),
+        __own.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null),
     );
     __m.insert(
         "description".to_string(),
-        __own
-            .get("description")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null),
+        __own.get("description").cloned().unwrap_or(serde_json::Value::Null),
     );
     __m.insert("commands".to_string(), __merge_named("commands"));
     __m.insert("app_commands".to_string(), __merge_named("app_commands"));
-    __m.insert(
-        "listeners".to_string(),
-        serde_json::Value::Array(__listeners),
-    );
+    __m.insert("listeners".to_string(), serde_json::Value::Array(__listeners));
     serde_json::Value::Object(__m)
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+struct __XlateCommandTree(
+    std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+);
 #[allow(dead_code)]
 impl __XlateCommandTree {
     fn add_command(&self, __meta: serde_json::Value) {
-        let __name = __meta
-            .get("name")
-            .and_then(|__v| __v.as_str())
-            .unwrap_or_default()
-            .to_string();
+        let __name = __meta.get("name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string();
         let mut __cmds = self.0.borrow_mut();
         if __cmds.iter().any(|__c| {
-            __c.get("name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
-                == __name
+            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
         }) {
             drop(__cmds);
             __xlate_raise(
@@ -1003,29 +686,20 @@ impl __XlateCommandTree {
     fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __cmds = self.0.borrow_mut();
         if let Some(__pos) = __cmds.iter().position(|__c| {
-            __c.get("name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
-                == __name
+            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
         }) {
             Some(__cmds.remove(__pos))
         } else {
             None
         }
     }
-    fn get_commands(&self) -> Vec<serde_json::Value> {
-        self.0.borrow().clone()
-    }
+    fn get_commands(&self) -> Vec<serde_json::Value> { self.0.borrow().clone() }
 }
 impl PartialEq for __XlateCommandTree {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateCommandTree {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateCommandTree {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1053,22 +727,22 @@ impl __XlateBot {
             let mut __m = serde_json::Map::new();
             __m.insert("name".to_string(), serde_json::json!("help"));
             __m.insert("aliases".to_string(), serde_json::json!([]));
-            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert(
+                "help".to_string(),
+                serde_json::json!("Shows this message"),
+            );
             __m.insert("brief".to_string(), serde_json::Value::Null);
             __m.insert("description".to_string(), serde_json::json!(""));
             __m.insert("usage".to_string(), serde_json::Value::Null);
             __m.insert("hidden".to_string(), serde_json::json!(false));
             __m.insert("enabled".to_string(), serde_json::json!(true));
-            __m.insert(
-                "params".to_string(),
-                serde_json::json!([{
-                    "name": "command",
-                    "annotation": "Optional[str]",
-                    "required": false,
-                    "has_default": true,
-                    "default": null,
-                }]),
-            );
+            __m.insert("params".to_string(), serde_json::json!([{
+                "name": "command",
+                "annotation": "Optional[str]",
+                "required": false,
+                "has_default": true,
+                "default": null,
+            }]));
             __commands.push(serde_json::Value::Object(__m));
         }
         Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
@@ -1079,9 +753,7 @@ impl __XlateBot {
             listeners: Vec::new(),
         })))
     }
-    fn placeholder() -> Self {
-        Self::new(serde_json::Value::Null, false)
-    }
+    fn placeholder() -> Self { Self::new(serde_json::Value::Null, false) }
     fn add_cog(&self, __meta: serde_json::Value) {
         let __name = __meta
             .get("qualified_name")
@@ -1090,9 +762,7 @@ impl __XlateBot {
             .to_string();
         let mut __b = self.0.borrow_mut();
         if __b.cogs.iter().any(|__c| {
-            __c.get("qualified_name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
+            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
                 == __name
         }) {
             drop(__b);
@@ -1120,9 +790,7 @@ impl __XlateBot {
     fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __b = self.0.borrow_mut();
         let __pos = __b.cogs.iter().position(|__c| {
-            __c.get("qualified_name")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
+            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
                 == __name
         })?;
         let __meta = __b.cogs.remove(__pos);
@@ -1130,9 +798,7 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name")
-                        .and_then(|__v| __v.as_str())
-                        .map(|__s| __s.to_string())
+                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
                 })
                 .collect();
             __b.commands.retain(|__c| {
@@ -1148,9 +814,7 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name")
-                        .and_then(|__v| __v.as_str())
-                        .map(|__s| __s.to_string())
+                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
                 })
                 .collect();
             __b.app_commands.borrow_mut().retain(|__c| {
@@ -1163,10 +827,7 @@ impl __XlateBot {
             });
         }
         __b.listeners.retain(|__l| {
-            __l.get("cog")
-                .and_then(|__v| __v.as_str())
-                .unwrap_or_default()
-                != __name
+            __l.get("cog").and_then(|__v| __v.as_str()).unwrap_or_default() != __name
         });
         Some(__meta)
     }
@@ -1176,9 +837,7 @@ impl __XlateBot {
             .cogs
             .iter()
             .find(|__c| {
-                __c.get("qualified_name")
-                    .and_then(|__v| __v.as_str())
-                    .unwrap_or_default()
+                __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
                     == __name
             })
             .cloned()
@@ -1212,9 +871,7 @@ impl __XlateBot {
                 __b.cogs
                     .iter()
                     .map(|__c| {
-                        __c.get("qualified_name")
-                            .cloned()
-                            .unwrap_or(serde_json::Value::Null)
+                        __c.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null)
                     })
                     .collect(),
             ),
@@ -1235,14 +892,10 @@ impl __XlateBot {
     }
 }
 impl PartialEq for __XlateBot {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
+    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
 }
 impl std::fmt::Debug for __XlateBot {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
 }
 impl std::fmt::Display for __XlateBot {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1267,6 +920,7 @@ impl std::fmt::Display for __XlateInteraction {
         write!(__f, "<Interaction>")
     }
 }
+
 
 // import logging (mapped)
 
@@ -1301,38 +955,11 @@ pub struct Muted {
     pub embed_color: i64,
 }
 impl Muted {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateCog::new({
-                let mut __m = serde_json::Map::new();
-                __m.insert(
-                    "qualified_name".to_string(),
-                    serde_json::Value::String("Muted".to_string()),
-                );
-                __m.insert("description".to_string(), serde_json::Value::String("ミュートの期限と管理ロールは core/support/storage.py（Supabase の bot_kv、namespace \"muted\"）に、\nサーバーごとに 1 件 {\"mutes\": {user_id: 期限}, \"admin_role_id\": ロールID} で保存する。".to_string()));
-                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
-                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
-                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
-                serde_json::Value::Object(__m)
-            }),
-            bot: __XlateBot::placeholder(),
-            store: KVStore::__xlate_placeholder(),
-            mute_tasks: std::collections::HashMap::new(),
-            admin_roles: std::collections::HashMap::new(),
-            embed_color: 0i64,
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Muted".to_string())); __m.insert("description".to_string(), serde_json::Value::String("ミュートの期限と管理ロールは core/support/storage.py（Supabase の bot_kv、namespace \"muted\"）に、\nサーバーごとに 1 件 {\"mutes\": {user_id: 期限}, \"admin_role_id\": ロールID} で保存する。".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), store: KVStore::__xlate_placeholder(), mute_tasks: std::collections::HashMap::new(), admin_roles: std::collections::HashMap::new(), embed_color: 0i64 } }
     pub fn new(bot: __XlateBot, store: Option<KVStore>) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
-        __this.store = {
-            let __v = (store).clone();
-            if (__v).as_ref().is_some_and(|__x| true) {
-                __v.unwrap()
-            } else {
-                todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
-            }
-        };
+        __this.store = { let __v = (store).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") } };
         __this.mute_tasks = serde_json::Value::Object(vec![].into_iter().collect());
         __this.admin_roles = serde_json::Value::Object(vec![].into_iter().collect());
         __this._apply(&(__this.store.load_local()), true);
@@ -1340,15 +967,9 @@ impl Muted {
         __this.check_mute_expiry.start();
         __this
     }
-    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
-        self.__base.meta.clone()
-    }
-    pub fn get_qualified_name(&self) -> String {
-        "Muted".to_string()
-    }
-    pub fn get_description(&self) -> String {
-        "ミュートの期限と管理ロールは core/support/storage.py（Supabase の bot_kv、namespace \"muted\"）に、\nサーバーごとに 1 件 {\"mutes\": {user_id: 期限}, \"admin_role_id\": ロールID} で保存する。".to_string()
-    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
+    pub fn get_qualified_name(&self) -> String { "Muted".to_string() }
+    pub fn get_description(&self) -> String { "ミュートの期限と管理ロールは core/support/storage.py（Supabase の bot_kv、namespace \"muted\"）に、\nサーバーごとに 1 件 {\"mutes\": {user_id: 期限}, \"admin_role_id\": ロールID} で保存する。".to_string() }
     pub fn cog_unload(&self) {
         self.check_mute_expiry.cancel();
     }
@@ -1364,11 +985,10 @@ impl Muted {
                 let mut __try_ret_2: Option<()> = None;
                 let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_0: u8 = 0;
-                let __try_res_1 =
-                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                        guild_id = __xlate_parse_int(key);
-                        None
-                    }));
+                let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    guild_id = __xlate_parse_int(key);
+                    None
+                }));
                 match __try_res_1 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -1380,22 +1000,13 @@ impl Muted {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                let __h_res_4 = std::panic::catch_unwind(
-                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                        {
-                                            __try_jump_0 = 2;
-                                            return None;
-                                        }
-                                        None
-                                    }),
-                                );
+                                let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    { __try_jump_0 = 2; return None; }
+                                    None
+                                }));
                                 match __h_res_4 {
-                                    Ok(__hr) => {
-                                        __try_ret_2 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_3 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_2 = __hr; }
+                                    Err(__hp) => { __try_pend_3 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_3 = Some(__payload);
@@ -1411,11 +1022,7 @@ impl Muted {
                 if let Some(__v) = __try_ret_2 {
                     return;
                 }
-                if __try_jump_0 == 1 {
-                    break;
-                } else if __try_jump_0 == 2 {
-                    continue;
-                }
+                if __try_jump_0 == 1 { break; } else if __try_jump_0 == 2 { continue; }
             }
             let (mut mutes, mut role_id) = parse_guild(value);
             for (user_id, expire) in mutes.iter() {
@@ -1427,51 +1034,13 @@ impl Muted {
         }
     }
     pub fn guild_value(&self, guild_id: i64) -> Value {
-        let mut mutes = serde_json::Value::Object(
-            {
-                let mut __v = self
-                    .mute_tasks
-                    .iter()
-                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                    .collect::<Vec<_>>()
-                    .clone();
-                let __rev = false;
-                __v.sort_by(|__a, __b| {
-                    let __o = __a.cmp(__b);
-                    if __rev {
-                        __o.reverse()
-                    } else {
-                        __o
-                    }
-                });
-                __v
-            }
-            .iter()
-            .filter_map(|__comp_item| {
-                let ((gid, uid), expire) = __comp_item.clone();
-                if gid == guild_id {
-                    Some((
-                        format!("{}", uid),
-                        serde_json::to_value(&(expire.isoformat())).unwrap(),
-                    ))
-                } else {
-                    None
-                }
-            })
-            .collect::<serde_json::Map<_, _>>(),
-        );
+        let mut mutes = serde_json::Value::Object({ let mut __v = self.mute_tasks.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().filter_map(|__comp_item| { let ((gid, uid), expire) = __comp_item.clone(); if gid == guild_id { Some((format!("{}", uid), serde_json::to_value(&(expire.isoformat())).unwrap())) } else { None } }).collect::<serde_json::Map<_, _>>());
         let mut value = serde_json::Value::Object(vec![].into_iter().collect());
         if __truthy(&(mutes)) {
             value["mutes"] = serde_json::to_value(&(mutes)).unwrap();
         }
         if self.admin_roles.contains_key(&guild_id) {
-            value["admin_role_id"] = serde_json::to_value(
-                &((self.admin_roles)
-                    .get(&guild_id)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", guild_id)))
-                    .clone()),
-            )
-            .unwrap();
+            value["admin_role_id"] = serde_json::to_value(&((self.admin_roles).get(&guild_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", guild_id))).clone())).unwrap();
         }
         value
     }
@@ -1484,57 +1053,19 @@ impl Muted {
         }
     }
     pub async fn load_remote(&self) {
-        let mut local_guilds = ((self.mute_tasks)
-            .keys()
-            .cloned()
-            .collect::<Vec<_>>()
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (gid, _) = __comp_item.clone();
-                Some(gid)
-            })
-            .collect::<std::collections::HashSet<_>>())
-        .union(
-            &((self.admin_roles)
-                .keys()
-                .cloned()
-                .collect::<Vec<_>>()
-                .into_iter()
-                .copied()
-                .collect::<std::collections::HashSet<_>>()),
-        )
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
+        let mut local_guilds = ((self.mute_tasks).keys().cloned().collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (gid, _) = __comp_item.clone(); Some(gid) }).collect::<std::collections::HashSet<_>>()).union(&((self.admin_roles).keys().cloned().collect::<Vec<_>>().into_iter().copied().collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
         let mut local_only_values = serde_json::Value::Object(vec![].into_iter().collect());
         let mut remote = (self.store.load_all()).await;
         let mut remote_guilds = std::collections::HashSet::new();
-        for key in {
-            let __v = (remote);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        } {
+        for key in { let __v = (remote); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_6: Option<()> = None;
                 let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_5 =
-                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                        {
-                            remote_guilds
-                                .insert(serde_json::to_value(&(__xlate_val_to_i64(&key))).unwrap());
-                        };
-                        None
-                    }));
+                let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    { remote_guilds.insert(serde_json::to_value(&(__xlate_val_to_i64(&key))).unwrap()); };
+                    None
+                }));
                 match __try_res_5 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -1546,16 +1077,12 @@ impl Muted {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                let __h_res_8 = std::panic::catch_unwind(
-                                    std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
-                                );
+                                let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    None
+                                }));
                                 match __h_res_8 {
-                                    Ok(__hr) => {
-                                        __try_ret_6 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_7 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_6 = __hr; }
+                                    Err(__hp) => { __try_pend_7 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_7 = Some(__payload);
@@ -1573,25 +1100,12 @@ impl Muted {
                 }
             }
         }
-        for gid in (local_guilds)
-            .difference(&(remote_guilds))
-            .cloned()
-            .collect::<std::collections::HashSet<_>>()
-            .iter()
-            .cloned()
-        {
+        for gid in (local_guilds).difference(&(remote_guilds)).cloned().collect::<std::collections::HashSet<_>>().iter().cloned() {
             local_only_values[gid] = serde_json::to_value(&(self.guild_value(gid))).unwrap();
         }
         self._apply(&(remote), true);
         for (gid, value) in local_only_values.as_object().unwrap().iter() {
-            self._apply(
-                &(serde_json::Value::Object(
-                    vec![((format!("{}", gid)).to_string(), (value).clone())]
-                        .into_iter()
-                        .collect(),
-                )),
-                false,
-            );
+            self._apply(&(serde_json::Value::Object(vec![((format!("{}", gid)).to_string(), (value).clone())].into_iter().collect())), false);
             (self.save(gid)).await;
         }
     }
@@ -1606,8 +1120,7 @@ impl Muted {
             let __try_res_9 = __xlate_catch_future((async || -> Option<()> {
                 (self.unmute_expired({ None })).await;
                 None
-            })())
-            .await;
+            })()).await;
             match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1619,22 +1132,13 @@ impl Muted {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_12 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    __data_logger().exception(&format!(
-                                        "{}",
-                                        "ミュート解除の確認に失敗しました"
-                                    ));
-                                    None
-                                }),
-                            );
+                            let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                __data_logger().exception(&format!("{}", "ミュート解除の確認に失敗しました"));
+                                None
+                            }));
                             match __h_res_12 {
-                                Ok(__hr) => {
-                                    __try_ret_10 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_11 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_10 = __hr; }
+                                Err(__hp) => { __try_pend_11 = Some(__hp); }
                             }
                         } else {
                             __try_pend_11 = Some(__payload);
@@ -1665,8 +1169,7 @@ impl Muted {
             let __try_res_13 = __xlate_catch_future((async || -> Option<()> {
                 (self.load_remote()).await;
                 None
-            })())
-            .await;
+            })()).await;
             match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1678,19 +1181,13 @@ impl Muted {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_16 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    __data_logger().exception(&format!("{}", "ミュートの保存データを読み直せませんでした（ローカルの控えで続けます）"));
-                                    None
-                                }),
-                            );
+                            let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                __data_logger().exception(&format!("{}", "ミュートの保存データを読み直せませんでした（ローカルの控えで続けます）"));
+                                None
+                            }));
                             match __h_res_16 {
-                                Ok(__hr) => {
-                                    __try_ret_14 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_15 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_14 = __hr; }
+                                Err(__hp) => { __try_pend_15 = Some(__hp); }
                             }
                         } else {
                             __try_pend_15 = Some(__payload);
@@ -1709,24 +1206,9 @@ impl Muted {
         }
     }
     pub async fn unmute_expired(&self, mut now: Option<__XlateDatetime>) -> Vec<(i64, i64)> {
-        now = Some({
-            let __v = (now).clone();
-            if (__v).as_ref().is_some_and(|__x| true) {
-                __v.unwrap()
-            } else {
-                __XlateDatetime::now(Some(__XlateTimezone::utc()))
-            }
-        });
+        now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__XlateTimezone::utc())) } });
         let mut done: Vec<(i64, i64)> = Vec::new();
-        for (key, expire_time) in self
-            .mute_tasks
-            .iter()
-            .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<_>>()
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>()
-        {
+        for (key, expire_time) in self.mute_tasks.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
             if now.clone().unwrap() < expire_time {
                 continue;
             }
@@ -1736,16 +1218,11 @@ impl Muted {
                 let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_17: u8 = 0;
                 let __try_res_18 = __xlate_catch_future((async || -> Option<Vec<(i64, i64)>> {
-                    if (self._unmute(todo!(
-                        "UNIMPLEMENTED: starred unpacking expression is unsupported"
-                    )))
-                    .await
-                    {
+                    if (self._unmute(todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"))).await {
                         done.push(key.clone());
                     }
                     None
-                })())
-                .await;
+                })()).await;
                 match __try_res_18 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -1757,23 +1234,14 @@ impl Muted {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_21 = std::panic::catch_unwind(
-                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<(i64, i64)>> {
-                                        __data_logger().exception(&format!("ミュート解除に失敗しました: guild={} user={}", todo!("UNIMPLEMENTED: starred unpacking expression is unsupported")));
-                                        {
-                                            __try_jump_17 = 2;
-                                            return None;
-                                        }
-                                        None
-                                    }),
-                                );
+                                let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<(i64, i64)>> {
+                                    __data_logger().exception(&format!("ミュート解除に失敗しました: guild={} user={}", todo!("UNIMPLEMENTED: starred unpacking expression is unsupported")));
+                                    { __try_jump_17 = 2; return None; }
+                                    None
+                                }));
                                 match __h_res_21 {
-                                    Ok(__hr) => {
-                                        __try_ret_19 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_20 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_19 = __hr; }
+                                    Err(__hp) => { __try_pend_20 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_20 = Some(__payload);
@@ -1789,64 +1257,27 @@ impl Muted {
                 if let Some(__v) = __try_ret_19 {
                     return __v;
                 }
-                if __try_jump_17 == 1 {
-                    break;
-                } else if __try_jump_17 == 2 {
-                    continue;
-                }
+                if __try_jump_17 == 1 { break; } else if __try_jump_17 == 2 { continue; }
             }
             if (done.contains(&(key)) && self.mute_tasks.get(&key).cloned() == expire_time) {
-                {
-                    let __k = key;
-                    if self.mute_tasks.remove(&__k).is_none() {
-                        __xlate_raise("KeyError", format!("{:?}", __k));
-                    }
-                }
+                { let __k = key; if self.mute_tasks.remove(&__k).is_none() { __xlate_raise("KeyError", format!("{:?}", __k)); } }
             }
         }
-        for guild_id in {
-            let mut __v = done
-                .iter()
-                .filter_map(|__comp_item| {
-                    let (gid, _) = __comp_item.clone();
-                    Some(gid)
-                })
-                .collect::<std::collections::HashSet<_>>()
-                .iter()
-                .cloned()
-                .collect::<Vec<_>>();
-            let __rev = false;
-            __v.sort_by(|__a, __b| {
-                let __o = __a.cmp(__b);
-                if __rev {
-                    __o.reverse()
-                } else {
-                    __o
-                }
-            });
-            __v
-        } {
+        for guild_id in { let mut __v = done.iter().filter_map(|__comp_item| { let (gid, _) = __comp_item.clone(); Some(gid) }).collect::<std::collections::HashSet<_>>().iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
             (self.save(guild_id)).await;
         }
         done
     }
     pub async fn _unmute(&self, guild_id: i64, user_id: i64) -> bool {
-        let mut guild =
-            todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
+        let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
         if guild.is_none() {
             let mut is_ready = getattr(self.bot, "is_ready", ());
-            return ({
-                let _ = (is_ready);
-                false
-            } && is_ready());
+            return ({ let _ = (is_ready); false } && is_ready());
         }
         let mut member = guild.get_member(user_id);
         if member.is_none() {
             let mut fetch_member = getattr(guild, "fetch_member", ());
-            if {
-                let _ = &fetch_member;
-                false
-            } {
+            if { let _ = &fetch_member; false } {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_23: Option<bool> = None;
@@ -1854,8 +1285,7 @@ impl Muted {
                     let __try_res_22 = __xlate_catch_future((async || -> Option<bool> {
                         member = (fetch_member(user_id)).await;
                         None
-                    })())
-                    .await;
+                    })()).await;
                     match __try_res_22 {
                         Ok(__r) => {
                             if __r.is_some() {
@@ -1867,35 +1297,23 @@ impl Muted {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "discord.NotFound") {
-                                    let __h_res_25 = std::panic::catch_unwind(
-                                        std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                            member = ();
-                                            None
-                                        }),
-                                    );
+                                    let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                        member = ();
+                                        None
+                                    }));
                                     match __h_res_25 {
-                                        Ok(__hr) => {
-                                            __try_ret_23 = __hr;
-                                        }
-                                        Err(__hp) => {
-                                            __try_pend_24 = Some(__hp);
-                                        }
+                                        Ok(__hr) => { __try_ret_23 = __hr; }
+                                        Err(__hp) => { __try_pend_24 = Some(__hp); }
                                     }
                                 } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
-                                    let __h_res_26 = std::panic::catch_unwind(
-                                        std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                            __data_logger().warning(&format!("ミュート解除: メンバー取得に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
-                                            return Some(false);
-                                            None
-                                        }),
-                                    );
+                                    let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                        __data_logger().warning(&format!("ミュート解除: メンバー取得に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
+                                        return Some(false);
+                                        None
+                                    }));
                                     match __h_res_26 {
-                                        Ok(__hr) => {
-                                            __try_ret_23 = __hr;
-                                        }
-                                        Err(__hp) => {
-                                            __try_pend_24 = Some(__hp);
-                                        }
+                                        Ok(__hr) => { __try_ret_23 = __hr; }
+                                        Err(__hp) => { __try_pend_24 = Some(__hp); }
                                     }
                                 } else {
                                     __try_pend_24 = Some(__payload);
@@ -1925,8 +1343,7 @@ impl Muted {
             let __try_res_27 = __xlate_catch_future((async || -> Option<bool> {
                 (member.remove_roles(role)).await;
                 None
-            })())
-            .await;
+            })()).await;
             match __try_res_27 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1938,36 +1355,24 @@ impl Muted {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden") {
-                            let __h_res_30 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                    __data_logger().warning(&format!("権限がないためミュートを解除できませんでした: guild={} user={}", guild_id, user_id));
-                                    return Some(true);
-                                    None
-                                }),
-                            );
+                            let __h_res_30 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                __data_logger().warning(&format!("権限がないためミュートを解除できませんでした: guild={} user={}", guild_id, user_id));
+                                return Some(true);
+                                None
+                            }));
                             match __h_res_30 {
-                                Ok(__hr) => {
-                                    __try_ret_28 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_29 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_28 = __hr; }
+                                Err(__hp) => { __try_pend_29 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
-                            let __h_res_31 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                    __data_logger().warning(&format!("ミュート解除に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
-                                    return Some(false);
-                                    None
-                                }),
-                            );
+                            let __h_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                __data_logger().warning(&format!("ミュート解除に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
+                                return Some(false);
+                                None
+                            }));
                             match __h_res_31 {
-                                Ok(__hr) => {
-                                    __try_ret_28 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_29 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_28 = __hr; }
+                                Err(__hp) => { __try_pend_29 = Some(__hp); }
                             }
                         } else {
                             __try_pend_29 = Some(__payload);
@@ -1992,10 +1397,7 @@ impl Muted {
 }
 
 pub async fn setup(bot: __XlateBot) {
-    {
-        let __bot = bot.clone();
-        __bot.add_cog(Muted::new(bot, { None }).__xlate_cog_meta())
-    };
+    { let __bot = bot.clone(); __bot.add_cog(Muted::new(bot, { None }).__xlate_cog_meta()) };
 }
 
 fn main() {}

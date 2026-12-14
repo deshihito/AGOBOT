@@ -60,10 +60,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -72,29 +69,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -104,10 +89,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -117,9 +99,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -134,18 +115,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -161,18 +134,10 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -197,12 +162,9 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -212,27 +174,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -245,24 +194,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -278,35 +212,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -341,96 +259,13 @@ pub const DISCONNECT_GRACE_SECONDS: f64 = 5.0;
 pub const RECONNECT_DELAY_SECONDS: f64 = 1.0;
 
 pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
-    static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> =
-        std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        HashMap::from([
-            (
-                "music".to_string(),
-                (
-                    "音楽再生".to_string(),
-                    ("/vc の音楽操作パネルから停止").to_string(),
-                ),
-            ),
-            (
-                "record".to_string(),
-                ("録音".to_string(), ("/vc のパネルから録音停止").to_string()),
-            ),
-            (
-                "echo".to_string(),
-                (
-                    "やまびこ".to_string(),
-                    ("/vc のパネルからやまびこ停止").to_string(),
-                ),
-            ),
-            (
-                "transcribe".to_string(),
-                (
-                    "文字起こし".to_string(),
-                    ("/vc のパネルから文字起こし停止").to_string(),
-                ),
-            ),
-            (
-                "tts".to_string(),
-                (
-                    "読み上げ".to_string(),
-                    ("/vc のパネルから読み上げ停止").to_string(),
-                ),
-            ),
-            (
-                "karaoke".to_string(),
-                (
-                    "カラオケ".to_string(),
-                    ("/vc のパネルからカラオケ停止").to_string(),
-                ),
-            ),
-            (
-                "changer".to_string(),
-                (
-                    "ボイスチェンジャー".to_string(),
-                    ("/vc のパネルからボイスチェンジャー停止").to_string(),
-                ),
-            ),
-            (
-                "match".to_string(),
-                (
-                    "ランダム通話".to_string(),
-                    ("/vc のパネルからランダム通話退出").to_string(),
-                ),
-            ),
-            (
-                "global".to_string(),
-                (
-                    "グローバルVC".to_string(),
-                    ("/vc のパネルからグローバルVC退出").to_string(),
-                ),
-            ),
-            (
-                "radio".to_string(),
-                (
-                    "ラジオ".to_string(),
-                    ("/vc のラジオパネルから停止").to_string(),
-                ),
-            ),
-        ])
-    })
+    static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::from([("music".to_string(), ("音楽再生".to_string(), ("/vc の音楽操作パネルから停止").to_string())), ("record".to_string(), ("録音".to_string(), ("/vc のパネルから録音停止").to_string())), ("echo".to_string(), ("やまびこ".to_string(), ("/vc のパネルからやまびこ停止").to_string())), ("transcribe".to_string(), ("文字起こし".to_string(), ("/vc のパネルから文字起こし停止").to_string())), ("tts".to_string(), ("読み上げ".to_string(), ("/vc のパネルから読み上げ停止").to_string())), ("karaoke".to_string(), ("カラオケ".to_string(), ("/vc のパネルからカラオケ停止").to_string())), ("changer".to_string(), ("ボイスチェンジャー".to_string(), ("/vc のパネルからボイスチェンジャー停止").to_string())), ("match".to_string(), ("ランダム通話".to_string(), ("/vc のパネルからランダム通話退出").to_string())), ("global".to_string(), ("グローバルVC".to_string(), ("/vc のパネルからグローバルVC退出").to_string())), ("radio".to_string(), ("ラジオ".to_string(), ("/vc のラジオパネルから停止").to_string()))]))
 }
 
 pub fn __data_SHARED_FEATURES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        std::collections::HashSet::from([
-            "music".to_string(),
-            "global".to_string(),
-            "transcribe".to_string(),
-            "tts".to_string(),
-            "match".to_string(),
-            "radio".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>()
-    })
+    DATA.get_or_init(|| std::collections::HashSet::from(["music".to_string(), "global".to_string(), "transcribe".to_string(), "tts".to_string(), "match".to_string(), "radio".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_DEFAULT_NOTICES() -> &'static HashMap<String, Option<String>> {
@@ -439,19 +274,11 @@ pub fn __data_DEFAULT_NOTICES() -> &'static HashMap<String, Option<String>> {
 }
 
 pub fn feature_label(feature: String) -> String {
-    (__data_FEATURES()
-        .get(&feature)
-        .cloned()
-        .unwrap_or((feature, "".to_string())))
-    .0
+    (__data_FEATURES().get(&feature).cloned().unwrap_or((feature, "".to_string()))).0
 }
 
 pub fn stop_hint(feature: String) -> String {
-    (__data_FEATURES()
-        .get(&feature)
-        .cloned()
-        .unwrap_or(("".to_string(), ("/vc のパネルからVC退出").to_string())))
-    .1
+    (__data_FEATURES().get(&feature).cloned().unwrap_or(("".to_string(), ("/vc のパネルからVC退出").to_string()))).1
 }
 
 // UNIMPLEMENTED: function `_display_name` has unannotated parameter(s): user (core/vc/voice_session.py:85:0)
@@ -459,44 +286,8 @@ pub fn stop_hint(feature: String) -> String {
 // UNIMPLEMENTED: function `_is_admin` has unannotated parameter(s): member (core/vc/voice_session.py:89:0)
 
 pub fn _has_humans(channel: Option<Value>) -> bool {
-    let mut members = {
-        let __v = ({
-            let __xlate_default = serde_json::to_value(&(())).unwrap();
-            (channel)
-                .as_ref()
-                .and_then(|__v| __v.get("members").cloned())
-                .unwrap_or(__xlate_default)
-        })
-        .clone();
-        if __truthy(&(__v)) {
-            __v
-        } else {
-            serde_json::Value::Array(vec![])
-        }
-    };
-    {
-        let __v = (members);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    }
-    .any(|m| {
-        !(__truthy(
-            &((*m)
-                .get("bot")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(false)).unwrap())),
-        ))
-    })
+    let mut members = { let __v = ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (channel).as_ref().and_then(|__v| __v.get("members").cloned()).unwrap_or(__xlate_default) }).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } };
+    { let __v = (members); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|m| !(__truthy(&((*m).get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))))
 }
 
 #[derive(Clone, Debug)]
@@ -511,19 +302,11 @@ pub struct VoiceLease {
 impl std::fmt::Display for VoiceLease {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "VoiceLease(")?;
-        write!(
-            __f,
-            "feature='{}'",
-            self.feature.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "feature='{}'", self.feature.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "user_id={}", self.user_id)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "user_name='{}'",
-            self.user_name.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "user_name='{}'", self.user_name.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "started_at={}", __xlate_fmt_f64(self.started_at))?;
         write!(__f, ", ")?;
@@ -534,32 +317,9 @@ impl std::fmt::Display for VoiceLease {
     }
 }
 impl VoiceLease {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            feature: String::new(),
-            user_id: 0i64,
-            user_name: String::new(),
-            started_at: 0.0f64,
-            cleanup: None,
-            text_channel: serde_json::Value::Null,
-        }
-    }
-    pub fn new(
-        feature: String,
-        user_id: i64,
-        user_name: String,
-        started_at: f64,
-        cleanup: Option<Cleanup>,
-        text_channel: &Value,
-    ) -> Self {
-        Self {
-            feature,
-            user_id,
-            user_name,
-            started_at,
-            cleanup,
-            text_channel: (text_channel).clone(),
-        }
+    pub fn __xlate_placeholder() -> Self { Self { feature: String::new(), user_id: 0i64, user_name: String::new(), started_at: 0.0f64, cleanup: None, text_channel: serde_json::Value::Null } }
+    pub fn new(feature: String, user_id: i64, user_name: String, started_at: f64, cleanup: Option<Cleanup>, text_channel: &Value) -> Self {
+        Self { feature, user_id, user_name, started_at, cleanup, text_channel: (text_channel).clone() }
     }
 }
 
@@ -583,19 +343,11 @@ impl std::fmt::Display for VoiceSession {
         write!(__f, "VoiceSession(")?;
         write!(__f, "guild={:?}", self.guild)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "feature='{}'",
-            self.feature.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "feature='{}'", self.feature.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "user_id={}", self.user_id)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "user_name='{}'",
-            self.user_name.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "user_name='{}'", self.user_name.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "channel_id={:?}", self.channel_id)?;
         write!(__f, ", ")?;
@@ -609,70 +361,19 @@ impl std::fmt::Display for VoiceSession {
         write!(__f, ", ")?;
         write!(__f, "idle_task={:?}", self.idle_task)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "idle_exempt={}",
-            if self.idle_exempt { "True" } else { "False" }
-        )?;
+        write!(__f, "idle_exempt={}", if self.idle_exempt { "True" } else { "False" })?;
         write!(__f, ", ")?;
         write!(__f, "shared_leases={:?}", self.shared_leases)?;
         write!(__f, ")")
     }
 }
 impl VoiceSession {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            guild: serde_json::Value::Null,
-            feature: String::new(),
-            user_id: 0i64,
-            user_name: String::new(),
-            channel_id: None,
-            started_at: 0.0f64,
-            cleanup: None,
-            text_channel: serde_json::Value::Null,
-            vc: serde_json::Value::Null,
-            idle_task: None,
-            idle_exempt: false,
-            shared_leases: std::collections::HashMap::new(),
-        }
-    }
-    pub fn new(
-        guild: &Value,
-        feature: String,
-        user_id: i64,
-        user_name: String,
-        channel_id: Option<i64>,
-        started_at: f64,
-        cleanup: Option<Cleanup>,
-        text_channel: &Value,
-        vc: &Value,
-        idle_task: Option<Task>,
-        idle_exempt: bool,
-        shared_leases: HashMap<String, VoiceLease>,
-    ) -> Self {
-        Self {
-            guild: (guild).clone(),
-            feature,
-            user_id,
-            user_name,
-            channel_id,
-            started_at,
-            cleanup,
-            text_channel: (text_channel).clone(),
-            vc: (vc).clone(),
-            idle_task,
-            idle_exempt,
-            shared_leases,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { guild: serde_json::Value::Null, feature: String::new(), user_id: 0i64, user_name: String::new(), channel_id: None, started_at: 0.0f64, cleanup: None, text_channel: serde_json::Value::Null, vc: serde_json::Value::Null, idle_task: None, idle_exempt: false, shared_leases: std::collections::HashMap::new() } }
+    pub fn new(guild: &Value, feature: String, user_id: i64, user_name: String, channel_id: Option<i64>, started_at: f64, cleanup: Option<Cleanup>, text_channel: &Value, vc: &Value, idle_task: Option<Task>, idle_exempt: bool, shared_leases: HashMap<String, VoiceLease>) -> Self {
+        Self { guild: (guild).clone(), feature, user_id, user_name, channel_id, started_at, cleanup, text_channel: (text_channel).clone(), vc: (vc).clone(), idle_task, idle_exempt, shared_leases }
     }
     pub fn guild_id(&self) -> i64 {
-        (self
-            .guild
-            .get("id")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null))
-        .as_i64()
-        .unwrap()
+        (self.guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap()
     }
     pub fn label(&self) -> String {
         feature_label(self.feature)
@@ -684,19 +385,11 @@ pub struct VoiceBusy {
     pub message: String,
 }
 impl VoiceBusy {
-    pub fn new(message: String) -> Self {
-        Self { message }
-    }
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            message: String::new(),
-        }
-    }
+    pub fn new(message: String) -> Self { Self { message } }
+    pub fn __xlate_placeholder() -> Self { Self { message: String::new() } }
 }
 impl std::fmt::Display for VoiceBusy {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(__f, "{}", self.message)
-    }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
 }
 
 // UNIMPLEMENTED: class VoiceSessionManager: field `bot` has no usable type annotation (from the __init__ parameter) (core/vc/voice_session.py:145:0)
@@ -710,11 +403,10 @@ pub fn main() {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    // project import `core.vc` resolved via crate::
-                    None
-                }));
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                // project import `core.vc` resolved via crate::
+                None
+            }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -726,19 +418,13 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
-                                    let mut voice_restore = ();
-                                    None
-                                },
-                            ));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let mut voice_restore = ();
+                                None
+                            }));
                             match __h_res_3 {
-                                Ok(__hr) => {
-                                    __try_ret_1 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_1 = __hr; }
+                                Err(__hp) => { __try_pend_2 = Some(__hp); }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);

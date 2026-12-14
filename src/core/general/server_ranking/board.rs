@@ -9,8 +9,8 @@
 pub use crate::core::leaderboard_image::BoardRow;
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): render_leaderboard_png (core/general/server_ranking/board.py:10:0)
 
-pub use crate::core::general::server_ranking::scoring::format_vc_compact;
 pub use crate::core::general::server_ranking::scoring::PERIOD_LABELS;
+pub use crate::core::general::server_ranking::scoring::format_vc_compact;
 
 pub const ACCENT: (i64, i64, i64) = (32, 145, 178);
 

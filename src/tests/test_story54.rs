@@ -13,18 +13,11 @@ use std::path::PathBuf;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
+        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) {
-        q - 1
-    } else {
-        q
-    }
+    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -50,10 +43,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -62,29 +52,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -94,10 +72,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -107,9 +82,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -124,18 +98,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -146,103 +112,26 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
-    unsafe fn clone(_: *const ()) -> RawWaker {
-        raw()
-    }
+    unsafe fn clone(_: *const ()) -> RawWaker { raw() }
     unsafe fn wake(_: *const ()) {}
     unsafe fn wake_by_ref(_: *const ()) {}
     unsafe fn drop(_: *const ()) {}
@@ -261,12 +150,9 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -276,27 +162,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -309,24 +182,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -342,35 +200,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 fn __xlate_normpath<P: AsRef<std::path::Path>>(__p_in: P) -> String {
     let __p_cow = __p_in.as_ref().to_string_lossy();
@@ -510,13 +352,7 @@ struct __XlateTestCase {
 }
 impl __XlateTestCase {
     fn new() -> Self {
-        Self {
-            cleanups: Vec::new(),
-            sub_failures: Vec::new(),
-            long_message: true,
-            max_diff: None,
-            test_id: String::new(),
-        }
+        Self { cleanups: Vec::new(), sub_failures: Vec::new(), long_message: true, max_diff: None, test_id: String::new() }
     }
 }
 #[allow(dead_code)]
@@ -544,9 +380,7 @@ struct __XlateLogRecord {
     msg: String,
 }
 impl __XlateLogRecord {
-    fn get_message(&self) -> String {
-        self.msg.clone()
-    }
+    fn get_message(&self) -> String { self.msg.clone() }
 }
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -582,9 +416,7 @@ struct __XlateTestSummary {
     skipped: i64,
 }
 impl __XlateTestSummary {
-    fn was_successful(&self) -> bool {
-        self.success
-    }
+    fn was_successful(&self) -> bool { self.success }
 }
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -601,55 +433,24 @@ struct __XlateTestOpts {
     patterns: Vec<String>,
 }
 fn __xlate_py_float_repr(__v: f64) -> String {
-    if __v.is_nan() {
-        return "nan".to_string();
-    }
-    if __v.is_infinite() {
-        return if __v < 0.0 {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
-    }
-    if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
-    }
+    if __v.is_nan() { return "nan".to_string(); }
+    if __v.is_infinite() { return if __v < 0.0 { "-inf".to_string() } else { "inf".to_string() }; }
+    if __v == 0.0 { return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() }; }
     let __a = __v.abs();
     if __a >= 1e16 || __a < 1e-4 {
         let __s = format!("{:e}", __v);
         if let Some((__m, __e)) = __s.split_once('e') {
             let __exp: i64 = __e.parse().unwrap_or(0);
-            let __mant = if __m.contains('.') {
-                __m.to_string()
-            } else {
-                format!("{}.0", __m)
-            };
-            return format!(
-                "{}e{}{:02}",
-                __mant,
-                if __exp < 0 { "-" } else { "+" },
-                __exp.abs()
-            );
+            let __mant = if __m.contains('.') { __m.to_string() } else { format!("{}.0", __m) };
+            return format!("{}e{}{:02}", __mant, if __exp < 0 { "-" } else { "+" }, __exp.abs());
         }
         return __s;
     }
     let __s = format!("{}", __v);
-    if __s.contains('.') || __s.contains('e') {
-        __s
-    } else {
-        format!("{}.0", __s)
-    }
+    if __s.contains('.') || __s.contains('e') { __s } else { format!("{}.0", __s) }
 }
 fn __xlate_py_str_repr(__s: &str) -> String {
-    let __quote = if __s.contains('\'') && !__s.contains('"') {
-        '"'
-    } else {
-        '\''
-    };
+    let __quote = if __s.contains('\'') && !__s.contains('"') { '"' } else { '\'' };
     let mut __out = String::new();
     __out.push(__quote);
     for __c in __s.chars() {
@@ -658,10 +459,7 @@ fn __xlate_py_str_repr(__s: &str) -> String {
             '\n' => __out.push_str("\\n"),
             '\r' => __out.push_str("\\r"),
             '\t' => __out.push_str("\\t"),
-            __c if __c == __quote => {
-                __out.push('\\');
-                __out.push(__c);
-            }
+            __c if __c == __quote => { __out.push('\\'); __out.push(__c); }
             __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
                 __out.push_str(&format!("\\x{:02x}", __c as u32));
             }
@@ -690,58 +488,24 @@ fn __xlate_py_bytes_repr(__b: &[u8]) -> String {
 fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
     match __v {
         __XlatePyVal::Null => "None".to_string(),
-        __XlatePyVal::Bool(__b) => {
-            if *__b {
-                "True".to_string()
-            } else {
-                "False".to_string()
-            }
-        }
+        __XlatePyVal::Bool(__b) => if *__b { "True".to_string() } else { "False".to_string() },
         __XlatePyVal::Int(__n) => format!("{}", __n),
         __XlatePyVal::Float(__f) => __xlate_py_float_repr(*__f),
         __XlatePyVal::Str(__s) => __xlate_py_str_repr(__s),
         __XlatePyVal::Bytes(__b) => __xlate_py_bytes_repr(__b),
-        __XlatePyVal::List(__xs) => format!(
-            "[{}]",
-            __xs.iter()
-                .map(__xlate_py_repr)
-                .collect::<Vec<_>>()
-                .join(", ")
-        ),
+        __XlatePyVal::List(__xs) => format!("[{}]", __xs.iter().map(__xlate_py_repr).collect::<Vec<_>>().join(", ")),
         __XlatePyVal::Tuple(__xs) => {
             if __xs.len() == 1 {
                 format!("({},)", __xlate_py_repr(&__xs[0]))
             } else {
-                format!(
-                    "({})",
-                    __xs.iter()
-                        .map(__xlate_py_repr)
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                )
+                format!("({})", __xs.iter().map(__xlate_py_repr).collect::<Vec<_>>().join(", "))
             }
         }
         __XlatePyVal::Set(__xs) => {
-            if __xs.is_empty() {
-                "set()".to_string()
-            } else {
-                format!(
-                    "{{{}}}",
-                    __xs.iter()
-                        .map(__xlate_py_repr)
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                )
-            }
+            if __xs.is_empty() { "set()".to_string() }
+            else { format!("{{{}}}", __xs.iter().map(__xlate_py_repr).collect::<Vec<_>>().join(", ")) }
         }
-        __XlatePyVal::Dict(__pairs) => format!(
-            "{{{}}}",
-            __pairs
-                .iter()
-                .map(|(__k, __val)| format!("{}: {}", __xlate_py_repr(__k), __xlate_py_repr(__val)))
-                .collect::<Vec<_>>()
-                .join(", ")
-        ),
+        __XlatePyVal::Dict(__pairs) => format!("{{{}}}", __pairs.iter().map(|(__k, __val)| format!("{}: {}", __xlate_py_repr(__k), __xlate_py_repr(__val))).collect::<Vec<_>>().join(", ")),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
         __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
@@ -786,30 +550,19 @@ fn __xlate_py_path_norm(__p: &str) -> String {
         match __part {
             "" | "." => {}
             ".." => {
-                if __parts.last().is_some_and(|__l| *__l != "..") {
-                    __parts.pop();
-                } else if !__abs {
-                    __parts.push("..");
-                }
+                if __parts.last().is_some_and(|__l| *__l != "..") { __parts.pop(); }
+                else if !__abs { __parts.push(".."); }
             }
             __part => __parts.push(__part),
         }
     }
     let __joined = __parts.join("/");
-    if __abs {
-        format!("/{}", __joined)
-    } else if __joined.is_empty() {
-        ".".to_string()
-    } else {
-        __joined
-    }
+    if __abs { format!("/{}", __joined) } else if __joined.is_empty() { ".".to_string() } else { __joined }
 }
 fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
     use __XlatePyVal::*;
     // unittest.mock.ANY compares equal to everything.
-    if matches!(__a, Repr(__r, _) if __r == "<ANY>")
-        || matches!(__b, Repr(__r, _) if __r == "<ANY>")
-    {
+    if matches!(__a, Repr(__r, _) if __r == "<ANY>") || matches!(__b, Repr(__r, _) if __r == "<ANY>") {
         return true;
     }
     match (__a, __b) {
@@ -819,23 +572,16 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         (Str(__x), Str(__y)) => __x == __y,
         (Bytes(__x), Bytes(__y)) => __x == __y,
         (List(__x), List(__y)) | (Tuple(__x), Tuple(__y)) => {
-            __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __w)| __xlate_py_eq(__u, __w))
+            __x.len() == __y.len() && __x.iter().zip(__y.iter()).all(|(__u, __w)| __xlate_py_eq(__u, __w))
         }
         (Set(__x), Set(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)))
+                && __x.iter().all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)))
         }
         (Dict(__x), Dict(__y)) => {
             __x.len() == __y.len()
                 && __x.iter().all(|(__k, __v)| {
-                    __y.iter()
-                        .any(|(__k2, __v2)| __xlate_py_eq(__k, __k2) && __xlate_py_eq(__v, __v2))
+                    __y.iter().any(|(__k2, __v2)| __xlate_py_eq(__k, __k2) && __xlate_py_eq(__v, __v2))
                 })
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
@@ -854,9 +600,7 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         __XlatePyVal::Float(__f) => *__f != 0.0,
         __XlatePyVal::Str(__s) => !__s.is_empty(),
         __XlatePyVal::Bytes(__b) => !__b.is_empty(),
-        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => {
-            !__xs.is_empty()
-        }
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => !__xs.is_empty(),
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
         __XlatePyVal::Object(_, __t, __fields, _) => {
@@ -864,32 +608,26 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
             // is truthy exactly when it carries any content
             // (oracle-measured, discord.py 2.7.1).
             let __field = |__n: &str| {
-                __fields
-                    .iter()
-                    .find(|(__k, _)| __k == __n)
-                    .map(|(_, __v)| __v)
+                __fields.iter().find(|(__k, _)| __k == __n).map(|(_, __v)| __v)
             };
             match __t.as_str() {
                 "Permissions" | "Intents" | "MessageFlags" => {
                     matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
                 }
                 "Embed" => {
-                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __set = |__n: &str| {
+                        matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null))
+                    };
                     let __proxy_set = |__n: &str| match __field(__n) {
-                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
-                            .iter()
-                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => {
+                            __pf.iter().any(|(_, __v)| !matches!(__v, __XlatePyVal::Null))
+                        }
                         _ => false,
                     };
-                    __set("title")
-                        || __set("description")
-                        || __set("url")
-                        || __set("color")
-                        || __set("timestamp")
-                        || __proxy_set("footer")
-                        || __proxy_set("image")
-                        || __proxy_set("thumbnail")
-                        || __proxy_set("author")
+                    __set("title") || __set("description") || __set("url")
+                        || __set("color") || __set("timestamp")
+                        || __proxy_set("footer") || __proxy_set("image")
+                        || __proxy_set("thumbnail") || __proxy_set("author")
                         || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
                 }
                 _ => true,
@@ -931,10 +669,7 @@ fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
             __XlatePyVal::List(__xs.iter().map(__xlate_py_from_json).collect())
         }
         serde_json::Value::Object(__map) => __XlatePyVal::Dict(
-            __map
-                .iter()
-                .map(|(__k, __val)| (__XlatePyVal::Str(__k.clone()), __xlate_py_from_json(__val)))
-                .collect(),
+            __map.iter().map(|(__k, __val)| (__XlatePyVal::Str(__k.clone()), __xlate_py_from_json(__val))).collect(),
         ),
     }
 }
@@ -944,14 +679,8 @@ fn __xlate_py_items(__v: __XlatePyVal) -> Vec<__XlatePyVal> {
     match __v {
         __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => __xs,
         __XlatePyVal::Dict(__pairs) => __pairs.into_iter().map(|(__k, _)| __k).collect(),
-        __XlatePyVal::Str(__s) => __s
-            .chars()
-            .map(|__c| __XlatePyVal::Str(__c.to_string()))
-            .collect(),
-        __XlatePyVal::Bytes(__b) => __b
-            .into_iter()
-            .map(|__x| __XlatePyVal::Int(__x as i128))
-            .collect(),
+        __XlatePyVal::Str(__s) => __s.chars().map(|__c| __XlatePyVal::Str(__c.to_string())).collect(),
+        __XlatePyVal::Bytes(__b) => __b.into_iter().map(|__x| __XlatePyVal::Int(__x as i128)).collect(),
         __other => vec![__other],
     }
 }
@@ -978,10 +707,7 @@ fn __xlate_py_dict_of(__v: __XlatePyVal) -> __XlatePyVal {
             for __item in __xlate_py_items(__other) {
                 let __kv = __xlate_py_items(__item);
                 if __kv.len() == 2 {
-                    if let Some(__slot) = __pairs
-                        .iter_mut()
-                        .find(|(__k, _)| __xlate_py_eq(__k, &__kv[0]))
-                    {
+                    if let Some(__slot) = __pairs.iter_mut().find(|(__k, _)| __xlate_py_eq(__k, &__kv[0])) {
                         __slot.1 = __kv[1].clone();
                     } else {
                         __pairs.push((__kv[0].clone(), __kv[1].clone()));
@@ -1005,10 +731,7 @@ fn __xlate_py_int_val(__v: &__XlatePyVal) -> Option<i128> {
     }
 }
 fn __xlate_py_is_num(__v: &__XlatePyVal) -> bool {
-    matches!(
-        __v,
-        __XlatePyVal::Bool(_) | __XlatePyVal::Int(_) | __XlatePyVal::Float(_)
-    )
+    matches!(__v, __XlatePyVal::Bool(_) | __XlatePyVal::Int(_) | __XlatePyVal::Float(_))
 }
 fn __xlate_py_num_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
     // Exact int/float comparison (CPython semantics): no f64
@@ -1052,11 +775,15 @@ fn __xlate_py_num_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp
         }
     };
     match (__a, __b) {
-        (_, __XlatePyVal::Float(__f)) if __ai.is_some() => __int_float(__ai.unwrap(), *__f),
+        (_, __XlatePyVal::Float(__f)) if __ai.is_some() => {
+            __int_float(__ai.unwrap(), *__f)
+        }
         (__XlatePyVal::Float(__f), _) if __bi.is_some() => {
             __int_float(__bi.unwrap(), *__f).map(|__o| __o.reverse())
         }
-        (__XlatePyVal::Float(__x), __XlatePyVal::Float(__y)) => __x.partial_cmp(__y),
+        (__XlatePyVal::Float(__x), __XlatePyVal::Float(__y)) => {
+            __x.partial_cmp(__y)
+        }
         _ => None,
     }
 }
@@ -1086,12 +813,8 @@ fn __xlate_py_compare(__op: &str, __a: &__XlatePyVal, __b: &__XlatePyVal) -> boo
                         (__XlatePyVal::Set(__x), __XlatePyVal::Set(__y)) => (__x, __y),
                         _ => unreachable!(),
                     };
-                    let __subset = __x
-                        .iter()
-                        .all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)));
-                    let __superset = __y
-                        .iter()
-                        .all(|__u| __x.iter().any(|__w| __xlate_py_eq(__u, __w)));
+                    let __subset = __x.iter().all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)));
+                    let __superset = __y.iter().all(|__u| __x.iter().any(|__w| __xlate_py_eq(__u, __w)));
                     match __op {
                         "<=" => __subset,
                         "<" => __subset && !__superset,
@@ -1160,7 +883,8 @@ fn __xlate_matching_blocks(__a: &[char], __b: &[char]) -> Vec<(usize, usize, usi
         __bhi: usize,
     ) -> (usize, usize, usize) {
         let (mut __besti, mut __bestj, mut __bestsize) = (__alo, __blo, 0usize);
-        let mut __j2len: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
+        let mut __j2len: std::collections::HashMap<usize, usize> =
+            std::collections::HashMap::new();
         for __i in __alo..__ahi {
             let mut __newj2len: std::collections::HashMap<usize, usize> =
                 std::collections::HashMap::new();
@@ -1186,7 +910,10 @@ fn __xlate_matching_blocks(__a: &[char], __b: &[char]) -> Vec<(usize, usize, usi
         // Extend over junk-free equal elements (no junk set:
         // autojunk only removes popular elements from b2j, and
         // difflib still extends matches over them).
-        while __besti > __alo && __bestj > __blo && __a[__besti - 1] == __b[__bestj - 1] {
+        while __besti > __alo
+            && __bestj > __blo
+            && __a[__besti - 1] == __b[__bestj - 1]
+        {
             __besti -= 1;
             __bestj -= 1;
             __bestsize += 1;
@@ -1354,16 +1081,8 @@ fn __xlate_eq_standard_msg(__a: &__XlatePyVal, __b: &__XlatePyVal) -> String {
             }
         }
         (List(__x), List(__y)) | (Tuple(__x), Tuple(__y)) => {
-            let __kind = if matches!(__a, List(_)) {
-                "Lists"
-            } else {
-                "Tuples"
-            };
-            let __singular = if matches!(__a, List(_)) {
-                "list"
-            } else {
-                "tuple"
-            };
+            let __kind = if matches!(__a, List(_)) { "Lists" } else { "Tuples" };
+            let __singular = if matches!(__a, List(_)) { "list" } else { "tuple" };
             let mut __out = format!("{} differ: {} != {}\n", __kind, __ra, __rb);
             let __min = __x.len().min(__y.len());
             let mut __first: Option<usize> = None;
@@ -1405,28 +1124,14 @@ fn __xlate_eq_standard_msg(__a: &__XlatePyVal, __b: &__XlatePyVal) -> String {
             format!("{} != {}\n{}", __ra, __rb, __xlate_ndiff_pair(&__ra, &__rb))
         }
         (Set(__x), Set(__y)) => {
-            let __only_a: Vec<String> = __x
-                .iter()
-                .filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .map(__xlate_py_repr)
-                .collect();
-            let __only_b: Vec<String> = __y
-                .iter()
-                .filter(|__u| !__x.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .map(__xlate_py_repr)
-                .collect();
+            let __only_a: Vec<String> = __x.iter().filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w))).map(__xlate_py_repr).collect();
+            let __only_b: Vec<String> = __y.iter().filter(|__u| !__x.iter().any(|__w| __xlate_py_eq(__u, __w))).map(__xlate_py_repr).collect();
             let mut __parts = Vec::new();
             if !__only_a.is_empty() {
-                __parts.push(format!(
-                    "Items in the first set but not the second:\n{}",
-                    __only_a.join("\n")
-                ));
+                __parts.push(format!("Items in the first set but not the second:\n{}", __only_a.join("\n")));
             }
             if !__only_b.is_empty() {
-                __parts.push(format!(
-                    "Items in the second set but not the first:\n{}",
-                    __only_b.join("\n")
-                ));
+                __parts.push(format!("Items in the second set but not the first:\n{}", __only_b.join("\n")));
             }
             __parts.join("\n")
         }
@@ -1441,29 +1146,17 @@ fn __xlate_assert_eq(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: 
 }
 fn __xlate_assert_ne(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if __xlate_py_eq(&__a, &__b) {
-        __xlate_assert_fail(
-            __long,
-            format!("{} == {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} == {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)), __msg);
     }
 }
 fn __xlate_assert_true(__v: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if !__xlate_py_truthy(&__v) {
-        __xlate_assert_fail(
-            __long,
-            format!("{} is not true", __xlate_py_repr(&__v)),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} is not true", __xlate_py_repr(&__v)), __msg);
     }
 }
 fn __xlate_assert_false(__v: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if __xlate_py_truthy(&__v) {
-        __xlate_assert_fail(
-            __long,
-            format!("{} is not false", __xlate_py_repr(&__v)),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} is not false", __xlate_py_repr(&__v)), __msg);
     }
 }
 fn __xlate_py_contains(__container: &__XlatePyVal, __member: &__XlatePyVal) -> bool {
@@ -1471,85 +1164,32 @@ fn __xlate_py_contains(__container: &__XlatePyVal, __member: &__XlatePyVal) -> b
     match __container {
         Str(__s) => match __member {
             Str(__m) => __s.contains(__m.as_str()),
-            _ => __xlate_raise(
-                "TypeError",
-                format!(
-                    "'in <string>' requires string as left operand, not {}",
-                    __xlate_py_type_name(__member)
-                ),
-            ),
+            _ => __xlate_raise("TypeError", format!("'in <string>' requires string as left operand, not {}", __xlate_py_type_name(__member))),
         },
         Bytes(__b) => match __member {
             Bytes(__m) => {
-                if __m.is_empty() {
-                    true
-                } else {
-                    __b.windows(__m.len()).any(|__w| __w == __m.as_slice())
-                }
+                if __m.is_empty() { true }
+                else { __b.windows(__m.len()).any(|__w| __w == __m.as_slice()) }
             }
             Int(__n) => __n >= &0 && __n <= &255 && __b.contains(&(*__n as u8)),
-            _ => __xlate_raise(
-                "TypeError",
-                format!(
-                    "a bytes-like object is required, not '{}'",
-                    __xlate_py_type_name(__member)
-                ),
-            ),
+            _ => __xlate_raise("TypeError", format!("a bytes-like object is required, not '{}'", __xlate_py_type_name(__member))),
         },
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.iter().any(|__x| __xlate_py_eq(__x, __member)),
         Dict(__pairs) => __pairs.iter().any(|(__k, _)| __xlate_py_eq(__k, __member)),
-        _ => __xlate_raise(
-            "TypeError",
-            format!(
-                "argument of type '{}' is not iterable",
-                __xlate_py_type_name(__container)
-            ),
-        ),
+        _ => __xlate_raise("TypeError", format!("argument of type '{}' is not iterable", __xlate_py_type_name(__container))),
     }
 }
-fn __xlate_assert_in(
-    __member: __XlatePyVal,
-    __container: __XlatePyVal,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_in(__member: __XlatePyVal, __container: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if !__xlate_py_contains(&__container, &__member) {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "{} not found in {}",
-                __xlate_py_repr(&__member),
-                __xlate_py_repr(&__container)
-            ),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} not found in {}", __xlate_py_repr(&__member), __xlate_py_repr(&__container)), __msg);
     }
 }
-fn __xlate_assert_not_in(
-    __member: __XlatePyVal,
-    __container: __XlatePyVal,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_not_in(__member: __XlatePyVal, __container: __XlatePyVal, __long: bool, __msg: Option<String>) {
     if __xlate_py_contains(&__container, &__member) {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "{} unexpectedly found in {}",
-                __xlate_py_repr(&__member),
-                __xlate_py_repr(&__container)
-            ),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} unexpectedly found in {}", __xlate_py_repr(&__member), __xlate_py_repr(&__container)), __msg);
     }
 }
-fn __xlate_assert_cmp(
-    __a: __XlatePyVal,
-    __b: __XlatePyVal,
-    __op: &str,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_cmp(__a: __XlatePyVal, __b: __XlatePyVal, __op: &str, __long: bool, __msg: Option<String>) {
     let __ord = match __xlate_py_cmp(&__a, &__b) {
         Some(__o) => __o,
         None => {
@@ -1563,16 +1203,7 @@ fn __xlate_assert_cmp(
                     "less" => "not less than",
                     _ => "not less than or equal to",
                 };
-                __xlate_assert_fail(
-                    __long,
-                    format!(
-                        "{} {} {}",
-                        __xlate_py_repr(&__a),
-                        __phrase,
-                        __xlate_py_repr(&__b)
-                    ),
-                    __msg,
-                );
+                __xlate_assert_fail(__long, format!("{} {} {}", __xlate_py_repr(&__a), __phrase, __xlate_py_repr(&__b)), __msg);
             }
             if matches!((&__a, &__b), (__XlatePyVal::Set(_), __XlatePyVal::Set(_))) {
                 // Set ordering is subset comparison; neither
@@ -1594,34 +1225,12 @@ fn __xlate_assert_cmp(
                         "less" => "not less than",
                         _ => "not less than or equal to",
                     };
-                    __xlate_assert_fail(
-                        __long,
-                        format!(
-                            "{} {} {}",
-                            __xlate_py_repr(&__a),
-                            __phrase,
-                            __xlate_py_repr(&__b)
-                        ),
-                        __msg,
-                    );
+                    __xlate_assert_fail(__long, format!("{} {} {}", __xlate_py_repr(&__a), __phrase, __xlate_py_repr(&__b)), __msg);
                 }
                 return;
             }
-            let __sym = match __op {
-                "greater" => ">",
-                "greater_equal" => ">=",
-                "less" => "<",
-                _ => "<=",
-            };
-            __xlate_raise(
-                "TypeError",
-                format!(
-                    "'{}' not supported between instances of '{}' and '{}'",
-                    __sym,
-                    __xlate_py_type_name(&__a),
-                    __xlate_py_type_name(&__b)
-                ),
-            );
+            let __sym = match __op { "greater" => ">", "greater_equal" => ">=", "less" => "<", _ => "<=" };
+            __xlate_raise("TypeError", format!("'{}' not supported between instances of '{}' and '{}'", __sym, __xlate_py_type_name(&__a), __xlate_py_type_name(&__b)));
         }
     };
     use std::cmp::Ordering::*;
@@ -1632,40 +1241,19 @@ fn __xlate_assert_cmp(
         _ => (__ord != Greater, "not less than or equal to"),
     };
     if !__ok {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "{} {} {}",
-                __xlate_py_repr(&__a),
-                __phrase,
-                __xlate_py_repr(&__b)
-            ),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("{} {} {}", __xlate_py_repr(&__a), __phrase, __xlate_py_repr(&__b)), __msg);
     }
 }
-fn __xlate_assert_is_instance(
-    __v: __XlatePyVal,
-    __types: &[&str],
-    __negate: bool,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_is_instance(__v: __XlatePyVal, __types: &[&str], __negate: bool, __long: bool, __msg: Option<String>) {
     let __actual = __xlate_py_type_name(&__v);
     let __bases: Vec<String> = match &__v {
         __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
         _ => Vec::new(),
     };
     let __matches = |__expected: &str| -> bool {
-        if __expected == "object" {
-            return true;
-        }
-        if __expected == __actual {
-            return true;
-        }
-        if __bases.iter().any(|__b| __b == __expected) {
-            return true;
-        }
+        if __expected == "object" { return true; }
+        if __expected == __actual { return true; }
+        if __bases.iter().any(|__b| __b == __expected) { return true; }
         match (__actual.as_str(), __expected) {
             ("bool", "int") => true,
             ("PosixPath", "Path" | "PurePath" | "PurePosixPath") => true,
@@ -1676,72 +1264,30 @@ fn __xlate_assert_is_instance(
     let __class_repr = if __types.len() == 1 {
         format!("<class '{}'>", __types[0])
     } else {
-        format!(
-            "({})",
-            __types
-                .iter()
-                .map(|__t| format!("<class '{}'>", __t))
-                .collect::<Vec<_>>()
-                .join(", ")
-        )
+        format!("({})", __types.iter().map(|__t| format!("<class '{}'>", __t)).collect::<Vec<_>>().join(", "))
     };
     if __is == __negate {
         let __standard = if __negate {
-            format!(
-                "{} is an instance of {}",
-                __xlate_py_repr(&__v),
-                __class_repr
-            )
+            format!("{} is an instance of {}", __xlate_py_repr(&__v), __class_repr)
         } else {
-            format!(
-                "{} is not an instance of {}",
-                __xlate_py_repr(&__v),
-                __class_repr
-            )
+            format!("{} is not an instance of {}", __xlate_py_repr(&__v), __class_repr)
         };
         __xlate_assert_fail(__long, __standard, __msg);
     }
 }
-fn __xlate_assert_almost_eq(
-    __a: __XlatePyVal,
-    __b: __XlatePyVal,
-    __places: Option<i64>,
-    __delta: Option<f64>,
-    __negate: bool,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_almost_eq(__a: __XlatePyVal, __b: __XlatePyVal, __places: Option<i64>, __delta: Option<f64>, __negate: bool, __long: bool, __msg: Option<String>) {
     let (__x, __y) = match (__xlate_py_num(&__a), __xlate_py_num(&__b)) {
         (Some(__x), Some(__y)) => (__x, __y),
-        _ => __xlate_raise(
-            "TypeError",
-            "assertAlmostEqual requires numeric arguments".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "assertAlmostEqual requires numeric arguments".to_string()),
     };
     let __diff = (__x - __y).abs();
     if let Some(__d) = __delta {
-        let __ok = if __negate {
-            __diff > __d
-        } else {
-            __diff <= __d
-        };
+        let __ok = if __negate { __diff > __d } else { __diff <= __d };
         if !__ok {
             let __standard = if __negate {
-                format!(
-                    "{} == {} within {} delta ({} difference)",
-                    __xlate_py_repr(&__a),
-                    __xlate_py_repr(&__b),
-                    __xlate_py_float_repr(__d),
-                    __xlate_py_float_repr(__diff)
-                )
+                format!("{} == {} within {} delta ({} difference)", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __xlate_py_float_repr(__d), __xlate_py_float_repr(__diff))
             } else {
-                format!(
-                    "{} != {} within {} delta ({} difference)",
-                    __xlate_py_repr(&__a),
-                    __xlate_py_repr(&__b),
-                    __xlate_py_float_repr(__d),
-                    __xlate_py_float_repr(__diff)
-                )
+                format!("{} != {} within {} delta ({} difference)", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __xlate_py_float_repr(__d), __xlate_py_float_repr(__diff))
             };
             __xlate_assert_fail(__long, __standard, __msg);
         }
@@ -1750,38 +1296,17 @@ fn __xlate_assert_almost_eq(
     let __places = __places.unwrap_or(7);
     let __factor = 10f64.powi(__places as i32);
     let __rounded = (__diff * __factor).round() / __factor;
-    let __ok = if __negate {
-        __rounded != 0.0
-    } else {
-        __rounded == 0.0
-    };
+    let __ok = if __negate { __rounded != 0.0 } else { __rounded == 0.0 };
     if !__ok {
         let __standard = if __negate {
-            format!(
-                "{} == {} within {} places",
-                __xlate_py_repr(&__a),
-                __xlate_py_repr(&__b),
-                __places
-            )
+            format!("{} == {} within {} places", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __places)
         } else {
-            format!(
-                "{} != {} within {} places ({} difference)",
-                __xlate_py_repr(&__a),
-                __xlate_py_repr(&__b),
-                __places,
-                __xlate_py_float_repr(__diff)
-            )
+            format!("{} != {} within {} places ({} difference)", __xlate_py_repr(&__a), __xlate_py_repr(&__b), __places, __xlate_py_float_repr(__diff))
         };
         __xlate_assert_fail(__long, __standard, __msg);
     }
 }
-fn __xlate_assert_regex(
-    __text: String,
-    __pattern: String,
-    __negate: bool,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_regex(__text: String, __pattern: String, __negate: bool, __long: bool, __msg: Option<String>) {
     let __re = match regex::Regex::new(&__pattern) {
         Ok(__r) => __r,
         Err(__e) => __xlate_raise("error", format!("{}", __e)),
@@ -1789,41 +1314,19 @@ fn __xlate_assert_regex(
     match __re.find(&__text) {
         Some(__m) => {
             if __negate {
-                __xlate_assert_fail(
-                    __long,
-                    format!(
-                        "Regex matched: {} matches {} in {}",
-                        __xlate_py_str_repr(&__pattern),
-                        __xlate_py_str_repr(__m.as_str()),
-                        __xlate_py_str_repr(&__text)
-                    ),
-                    __msg,
-                );
+                __xlate_assert_fail(__long, format!("Regex matched: {} matches {} in {}", __xlate_py_str_repr(&__pattern), __xlate_py_str_repr(__m.as_str()), __xlate_py_str_repr(&__text)), __msg);
             }
         }
         None => {
             if !__negate {
-                __xlate_assert_fail(
-                    __long,
-                    format!(
-                        "Regex didn't match: {} not found in {}",
-                        __xlate_py_str_repr(&__pattern),
-                        __xlate_py_str_repr(&__text)
-                    ),
-                    __msg,
-                );
+                __xlate_assert_fail(__long, format!("Regex didn't match: {} not found in {}", __xlate_py_str_repr(&__pattern), __xlate_py_str_repr(&__text)), __msg);
             }
         }
     }
 }
 fn __xlate_exc_payload(__payload: Box<dyn std::any::Any + Send>) -> (String, String) {
     if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-        let __kind = __e
-            .kind
-            .split('|')
-            .next()
-            .unwrap_or("Exception")
-            .to_string();
+        let __kind = __e.kind.split('|').next().unwrap_or("Exception").to_string();
         return (__kind, __e.msg.clone());
     }
     if let Some(__s) = __payload.downcast_ref::<&str>() {
@@ -1848,9 +1351,7 @@ fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
         Err(__payload) => Err(__xlate_exc_payload(__payload)),
     }
 }
-async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(
-    __f: F,
-) -> Result<(), (String, String)> {
+async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(__f: F) -> Result<(), (String, String)> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -1859,8 +1360,7 @@ async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(
             Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
             Err(__payload) => std::task::Poll::Ready(Err(__xlate_exc_payload(__payload))),
         }
-    })
-    .await
+    }).await
 }
 fn __xlate_skip(__reason: String) -> ! {
     __xlate_raise("__XlateSkipTest", __reason)
@@ -1874,10 +1374,7 @@ fn __xlate_exc_body(__kind: &str, __msg: &str) -> String {
     if __msg.is_empty() {
         format!("Traceback (most recent call last):\n{}: \n", __kind)
     } else {
-        format!(
-            "Traceback (most recent call last):\n{}: {}\n",
-            __kind, __msg
-        )
+        format!("Traceback (most recent call last):\n{}: {}\n", __kind, __msg)
     }
 }
 #[allow(dead_code)]
@@ -1907,8 +1404,7 @@ impl __XlateTestResult {
         }
     }
     fn should_stop(&self) -> bool {
-        self.failfast
-            && (!self.failures.is_empty() || !self.errors.is_empty() || !self.unexpected.is_empty())
+        self.failfast && (!self.failures.is_empty() || !self.errors.is_empty() || !self.unexpected.is_empty())
     }
     fn start_test(&self, __display: &str) {
         use std::io::Write;
@@ -1930,16 +1426,7 @@ impl __XlateTestResult {
         }
     }
     // outcome: ok | fail | error | skip | xfail | xpass
-    fn finish_test(
-        &mut self,
-        __display: &str,
-        __id: &str,
-        __outcome: &str,
-        __body: &str,
-        __skip_reason: &str,
-        __sub_failures: &[(String, String, String)],
-        __extra: &[(String, String, String)],
-    ) {
+    fn finish_test(&mut self, __display: &str, __id: &str, __outcome: &str, __body: &str, __skip_reason: &str, __sub_failures: &[(String, String, String)], __extra: &[(String, String, String)]) {
         self.tests_run += 1;
         let mut __sub_failed = false;
         for (__label, __kind, __msg) in __sub_failures {
@@ -1949,8 +1436,7 @@ impl __XlateTestResult {
             } else {
                 format!("{} ({})", __display, __label)
             };
-            self.failures
-                .push((__header, __xlate_exc_body(__kind, __msg)));
+            self.failures.push((__header, __xlate_exc_body(__kind, __msg)));
         }
         // CPython: a passing / expected-failure / unexpected-success
         // outcome is suppressed when tearDown or cleanups error;
@@ -1959,58 +1445,56 @@ impl __XlateTestResult {
             || ((__outcome == "xfail" || __outcome == "xpass")
                 && __extra.iter().any(|(__k, _, _)| __k == "error"));
         if !__suppress_main {
-            match __outcome {
-                "ok" => {
-                    if __sub_failed {
-                        for _ in __sub_failures {
-                            self.dot('F');
-                        }
-                        if self.verbosity > 1 {
-                            eprintln!();
-                            for (__label, _, _) in __sub_failures {
-                                if __label.is_empty() {
-                                    eprintln!("  {} ... FAIL", __display);
-                                } else {
-                                    eprintln!("  {} ({}) ... FAIL", __display, __label);
-                                }
+        match __outcome {
+            "ok" => {
+                if __sub_failed {
+                    for _ in __sub_failures {
+                        self.dot('F');
+                    }
+                    if self.verbosity > 1 {
+                        eprintln!();
+                        for (__label, _, _) in __sub_failures {
+                            if __label.is_empty() {
+                                eprintln!("  {} ... FAIL", __display);
+                            } else {
+                                eprintln!("  {} ({}) ... FAIL", __display, __label);
                             }
                         }
-                    } else {
-                        self.dot('.');
-                        self.verbose_word("ok");
                     }
+                } else {
+                    self.dot('.');
+                    self.verbose_word("ok");
                 }
-                "fail" => {
-                    self.dot('F');
-                    self.verbose_word("FAIL");
-                    self.failures
-                        .push((__display.to_string(), __body.to_string()));
-                }
-                "error" => {
-                    self.dot('E');
-                    self.verbose_word("ERROR");
-                    self.errors
-                        .push((__display.to_string(), __body.to_string()));
-                }
-                "skip" => {
-                    self.dot('s');
-                    self.skipped += 1;
-                    if self.verbosity > 1 {
-                        eprintln!("skipped {}", __xlate_py_str_repr(__skip_reason));
-                    }
-                }
-                "xfail" => {
-                    self.dot('x');
-                    self.expected_failures += 1;
-                    self.verbose_word("expected failure");
-                }
-                "xpass" => {
-                    self.dot('u');
-                    self.verbose_word("unexpected success");
-                    self.unexpected.push(__display.to_string());
-                }
-                _ => {}
             }
+            "fail" => {
+                self.dot('F');
+                self.verbose_word("FAIL");
+                self.failures.push((__display.to_string(), __body.to_string()));
+            }
+            "error" => {
+                self.dot('E');
+                self.verbose_word("ERROR");
+                self.errors.push((__display.to_string(), __body.to_string()));
+            }
+            "skip" => {
+                self.dot('s');
+                self.skipped += 1;
+                if self.verbosity > 1 {
+                    eprintln!("skipped {}", __xlate_py_str_repr(__skip_reason));
+                }
+            }
+            "xfail" => {
+                self.dot('x');
+                self.expected_failures += 1;
+                self.verbose_word("expected failure");
+            }
+            "xpass" => {
+                self.dot('u');
+                self.verbose_word("unexpected success");
+                self.unexpected.push(__display.to_string());
+            }
+            _ => {}
+        }
         }
         for (__i, (__kind, __ebody, __ereason)) in __extra.iter().enumerate() {
             let __word = match __kind.as_str() {
@@ -2051,8 +1535,7 @@ impl __XlateTestResult {
         } else {
             self.dot('E');
         }
-        self.errors
-            .push((__display.to_string(), __xlate_exc_body(__kind, __msg)));
+        self.errors.push((__display.to_string(), __xlate_exc_body(__kind, __msg)));
     }
     fn failed_test(&mut self, __name: &str, __module: &str) {
         self.tests_run += 1;
@@ -2064,10 +1547,7 @@ impl __XlateTestResult {
         }
         self.errors.push((
             __display,
-            format!(
-                "AttributeError: module '{}' has no attribute '{}'\n",
-                __module, __name
-            ),
+            format!("AttributeError: module '{}' has no attribute '{}'\n", __module, __name),
         ));
     }
     fn summary(&mut self) -> bool {
@@ -2099,15 +1579,10 @@ impl __XlateTestResult {
             __elapsed
         );
         eprintln!();
-        let __no_tests = self.tests_run == 0
-            && self.skipped == 0
-            && self.failures.is_empty()
-            && self.errors.is_empty()
+        let __no_tests = self.tests_run == 0 && self.skipped == 0
+            && self.failures.is_empty() && self.errors.is_empty()
             && self.unexpected.is_empty();
-        let __success = !__no_tests
-            && self.failures.is_empty()
-            && self.errors.is_empty()
-            && self.unexpected.is_empty();
+        let __success = !__no_tests && self.failures.is_empty() && self.errors.is_empty() && self.unexpected.is_empty();
         let mut __infos: Vec<String> = Vec::new();
         if !self.failures.is_empty() {
             __infos.push(format!("failures={}", self.failures.len()));
@@ -2144,25 +1619,13 @@ fn __xlate_test_usage(__prog: &str) -> String {
         __prog
     )
 }
-fn __xlate_parse_test_argv(
-    __argv: Option<Vec<String>>,
-    __verbosity: Option<i64>,
-    __failfast: Option<bool>,
-    __buffer: Option<bool>,
-) -> __XlateTestOpts {
+fn __xlate_parse_test_argv(__argv: Option<Vec<String>>, __verbosity: Option<i64>, __failfast: Option<bool>, __buffer: Option<bool>) -> __XlateTestOpts {
     let __raw: Vec<String> = match __argv {
         Some(__a) => __a,
         None => std::env::args().collect(),
     };
-    let __prog_full = __raw
-        .first()
-        .cloned()
-        .unwrap_or_else(|| "unittest".to_string());
-    let __prog = __prog_full
-        .rsplit('/')
-        .next()
-        .unwrap_or(&__prog_full)
-        .to_string();
+    let __prog_full = __raw.first().cloned().unwrap_or_else(|| "unittest".to_string());
+    let __prog = __prog_full.rsplit('/').next().unwrap_or(&__prog_full).to_string();
     let mut __opts = __XlateTestOpts {
         verbosity: __verbosity.unwrap_or(1),
         failfast: __failfast.unwrap_or(false),
@@ -2282,18 +1745,10 @@ fn __xlate_fnmatch(__pattern: &str, __text: &str) -> bool {
     }
     __m(&__p, &__t)
 }
-fn __xlate_test_selected(
-    __opts: &__XlateTestOpts,
-    __module: &str,
-    __class: &str,
-    __method: &str,
-) -> bool {
+fn __xlate_test_selected(__opts: &__XlateTestOpts, __module: &str, __class: &str, __method: &str) -> bool {
     let __id = format!("{}.{}.{}", __module, __class, __method);
     if !__opts.patterns.is_empty()
-        && !__opts
-            .patterns
-            .iter()
-            .any(|__p| __id.contains(__p.as_str()) || __xlate_fnmatch(__p, &__id))
+        && !__opts.patterns.iter().any(|__p| __id.contains(__p.as_str()) || __xlate_fnmatch(__p, &__id))
     {
         return false;
     }
@@ -2308,12 +1763,7 @@ fn __xlate_test_selected(
             || __name == &__id
     })
 }
-fn __xlate_test_name_known(
-    __opts: &__XlateTestOpts,
-    __name: &str,
-    __module: &str,
-    __classes: &[(&str, &[&str])],
-) -> bool {
+fn __xlate_test_name_known(__opts: &__XlateTestOpts, __name: &str, __module: &str, __classes: &[(&str, &[&str])]) -> bool {
     if __name == __module {
         return true;
     }
@@ -2336,10 +1786,7 @@ thread_local! {
     static __XLATE_WARN_CAPTURES: std::cell::RefCell<Vec<Vec<__XlateWarning>>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 fn __xlate_warn(__category: &str, __message: String) {
-    let __warning = __XlateWarning {
-        message: __message,
-        category: __category.to_string(),
-    };
+    let __warning = __XlateWarning { message: __message, category: __category.to_string() };
     let __captured = __XLATE_WARN_CAPTURES.with(|__caps| {
         let mut __caps = __caps.borrow_mut();
         if let Some(__top) = __caps.last_mut() {
@@ -2362,23 +1809,13 @@ fn __xlate_warn_capture_end() -> Vec<__XlateWarning> {
 fn __xlate_warning_matches(__actual: &str, __expected: &str) -> bool {
     __actual == __expected || __expected == "Warning" || __expected == "Exception"
 }
-fn __xlate_check_raises(
-    __res: Result<(), (String, String)>,
-    __match: &str,
-    __display: &str,
-    __regex: Option<String>,
-    __long: bool,
-    __msg: Option<String>,
-) -> __XlateExcContext {
+fn __xlate_check_raises(__res: Result<(), (String, String)>, __match: &str, __display: &str, __regex: Option<String>, __long: bool, __msg: Option<String>) -> __XlateExcContext {
     match __res {
         Ok(()) => {
             __xlate_assert_fail(__long, format!("{} not raised", __display), __msg);
         }
         Err((__kind, __text)) => {
-            let __exc = __XlateExc {
-                kind: __kind.clone(),
-                msg: __text.clone(),
-            };
+            let __exc = __XlateExc { kind: __kind.clone(), msg: __text.clone() };
             if !__xlate_exc_matches(&__exc, __match) {
                 __xlate_raise(&__kind, __text);
             }
@@ -2388,92 +1825,35 @@ fn __xlate_check_raises(
                     Err(__e) => __xlate_raise("error", format!("{}", __e)),
                 };
                 if !__re.is_match(&__text) {
-                    __xlate_assert_fail(
-                        __long,
-                        format!("{:?} does not match {:?}", __pattern, __text),
-                        __msg,
-                    );
+                    __xlate_assert_fail(__long, format!("{:?} does not match {:?}", __pattern, __text), __msg);
                 }
             }
-            __XlateExcContext {
-                exception: __XlateRaisedExc {
-                    kind: __kind,
-                    msg: __text,
-                },
-            }
+            __XlateExcContext { exception: __XlateRaisedExc { kind: __kind, msg: __text } }
         }
     }
 }
-fn __xlate_check_logs(
-    __res: Result<(), (String, String)>,
-    __records: Vec<(i64, String, String)>,
-    __target_name: String,
-    __level: i64,
-    __no_logs: bool,
-    __long: bool,
-) -> __XlateLogsContext {
+fn __xlate_check_logs(__res: Result<(), (String, String)>, __records: Vec<(i64, String, String)>, __target_name: String, __level: i64, __no_logs: bool, __long: bool) -> __XlateLogsContext {
     if let Err((__kind, __msg)) = __res {
         __xlate_raise(&__kind, __msg);
     }
-    let __output: Vec<String> = __records
-        .iter()
-        .map(|(__lvl, __name, __msg)| {
-            format!("{}:{}:{}", __xlate_log_level_name(*__lvl), __name, __msg)
-        })
-        .collect();
+    let __output: Vec<String> = __records.iter().map(|(__lvl, __name, __msg)| format!("{}:{}:{}", __xlate_log_level_name(*__lvl), __name, __msg)).collect();
     if __no_logs {
         if !__records.is_empty() {
-            __xlate_assert_fail(
-                __long,
-                format!(
-                    "Unexpected logs found: [{}]",
-                    __output
-                        .iter()
-                        .map(|__s| __xlate_py_str_repr(__s))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                None,
-            );
+            __xlate_assert_fail(__long, format!("Unexpected logs found: [{}]", __output.iter().map(|__s| __xlate_py_str_repr(__s)).collect::<Vec<_>>().join(", ")), None);
         }
     } else if __records.is_empty() {
-        __xlate_assert_fail(
-            __long,
-            format!(
-                "no logs of level {} or higher triggered on {}",
-                __xlate_log_level_name(__level),
-                __target_name
-            ),
-            None,
-        );
+        __xlate_assert_fail(__long, format!("no logs of level {} or higher triggered on {}", __xlate_log_level_name(__level), __target_name), None);
     }
     __XlateLogsContext {
         output: __output,
-        records: __records
-            .into_iter()
-            .map(|(__lvl, __name, __msg)| __XlateLogRecord {
-                levelno: __lvl,
-                levelname: __xlate_log_level_name(__lvl),
-                name: __name,
-                msg: __msg,
-            })
-            .collect(),
+        records: __records.into_iter().map(|(__lvl, __name, __msg)| __XlateLogRecord { levelno: __lvl, levelname: __xlate_log_level_name(__lvl), name: __name, msg: __msg }).collect(),
     }
 }
-fn __xlate_check_warns(
-    __res: Result<(), (String, String)>,
-    __warnings: Vec<__XlateWarning>,
-    __expected: &str,
-    __regex: Option<String>,
-    __long: bool,
-    __msg: Option<String>,
-) -> __XlateWarnContext {
+fn __xlate_check_warns(__res: Result<(), (String, String)>, __warnings: Vec<__XlateWarning>, __expected: &str, __regex: Option<String>, __long: bool, __msg: Option<String>) -> __XlateWarnContext {
     if let Err((__kind, __text)) = __res {
         __xlate_raise(&__kind, __text);
     }
-    let __found = __warnings
-        .iter()
-        .find(|__w| __xlate_warning_matches(&__w.category, __expected));
+    let __found = __warnings.iter().find(|__w| __xlate_warning_matches(&__w.category, __expected));
     match __found {
         None => {
             __xlate_assert_fail(__long, format!("{} not triggered", __expected), __msg);
@@ -2485,42 +1865,23 @@ fn __xlate_check_warns(
                     Err(__e) => __xlate_raise("error", format!("{}", __e)),
                 };
                 if !__re.is_match(&__w.message) {
-                    __xlate_assert_fail(
-                        __long,
-                        format!("{:?} does not match {:?}", __pattern, __w.message),
-                        __msg,
-                    );
+                    __xlate_assert_fail(__long, format!("{:?} does not match {:?}", __pattern, __w.message), __msg);
                 }
             }
-            __XlateWarnContext {
-                warning: __w.clone(),
-                filename: String::new(),
-                lineno: 0,
-            }
+            __XlateWarnContext { warning: __w.clone(), filename: String::new(), lineno: 0 }
         }
     }
 }
 
-fn __xlate_assert_count_eq(
-    __a: __XlatePyVal,
-    __b: __XlatePyVal,
-    __long: bool,
-    __msg: Option<String>,
-) {
+fn __xlate_assert_count_eq(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: Option<String>) {
     let __xs = match &__a {
         __XlatePyVal::List(__v) | __XlatePyVal::Tuple(__v) | __XlatePyVal::Set(__v) => __v.clone(),
-        __XlatePyVal::Str(__s) => __s
-            .chars()
-            .map(|__c| __XlatePyVal::Str(__c.to_string()))
-            .collect(),
+        __XlatePyVal::Str(__s) => __s.chars().map(|__c| __XlatePyVal::Str(__c.to_string())).collect(),
         _ => vec![__a.clone()],
     };
     let __ys = match &__b {
         __XlatePyVal::List(__v) | __XlatePyVal::Tuple(__v) | __XlatePyVal::Set(__v) => __v.clone(),
-        __XlatePyVal::Str(__s) => __s
-            .chars()
-            .map(|__c| __XlatePyVal::Str(__c.to_string()))
-            .collect(),
+        __XlatePyVal::Str(__s) => __s.chars().map(|__c| __XlatePyVal::Str(__c.to_string())).collect(),
         _ => vec![__b.clone()],
     };
     let mut __distinct: Vec<__XlatePyVal> = Vec::new();
@@ -2534,20 +1895,11 @@ fn __xlate_assert_count_eq(
         let __c1 = __xs.iter().filter(|__x| __xlate_py_eq(__x, __d)).count();
         let __c2 = __ys.iter().filter(|__x| __xlate_py_eq(__x, __d)).count();
         if __c1 != __c2 {
-            __lines.push(format!(
-                "First has {}, Second has {}:  {}",
-                __c1,
-                __c2,
-                __xlate_py_repr(__d)
-            ));
+            __lines.push(format!("First has {}, Second has {}:  {}", __c1, __c2, __xlate_py_repr(__d)));
         }
     }
     if !__lines.is_empty() {
-        __xlate_assert_fail(
-            __long,
-            format!("Element counts were not equal:\n{}", __lines.join("\n")),
-            __msg,
-        );
+        __xlate_assert_fail(__long, format!("Element counts were not equal:\n{}", __lines.join("\n")), __msg);
     }
 }
 // ---- unittest.mock runtime (batch25) ----
@@ -2567,18 +1919,10 @@ struct __XlateCall {
 }
 impl __XlateCall {
     fn new(args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) -> Self {
-        Self {
-            args,
-            kwargs,
-            is_none: false,
-        }
+        Self { args, kwargs, is_none: false }
     }
     fn none() -> Self {
-        Self {
-            args: Vec::new(),
-            kwargs: Vec::new(),
-            is_none: true,
-        }
+        Self { args: Vec::new(), kwargs: Vec::new(), is_none: true }
     }
     fn repr_named(&self, __name: &str) -> String {
         let mut __parts: Vec<String> = self.args.iter().map(__xlate_py_repr).collect();
@@ -2594,40 +1938,24 @@ impl __XlateCall {
         !self.is_none
             && !__other.is_none
             && self.args.len() == __other.args.len()
-            && self
-                .args
-                .iter()
-                .zip(__other.args.iter())
-                .all(|(__a, __b)| __xlate_py_eq(__a, __b))
+            && self.args.iter().zip(__other.args.iter()).all(|(__a, __b)| __xlate_py_eq(__a, __b))
             && self.kwargs.len() == __other.kwargs.len()
             && self.kwargs.iter().all(|(__k, __v)| {
-                __other
-                    .kwargs
-                    .iter()
-                    .any(|(__k2, __v2)| __k == __k2 && __xlate_py_eq(__v, __v2))
+                __other.kwargs.iter().any(|(__k2, __v2)| __k == __k2 && __xlate_py_eq(__v, __v2))
             })
     }
     fn args_pyval(&self) -> __XlatePyVal {
         if self.is_none {
-            __xlate_raise(
-                "AttributeError",
-                "'NoneType' object has no attribute 'args'".to_string(),
-            );
+            __xlate_raise("AttributeError", "'NoneType' object has no attribute 'args'".to_string());
         }
         __XlatePyVal::Tuple(self.args.clone())
     }
     fn kwargs_pyval(&self) -> __XlatePyVal {
         if self.is_none {
-            __xlate_raise(
-                "AttributeError",
-                "'NoneType' object has no attribute 'kwargs'".to_string(),
-            );
+            __xlate_raise("AttributeError", "'NoneType' object has no attribute 'kwargs'".to_string());
         }
         __XlatePyVal::Dict(
-            self.kwargs
-                .iter()
-                .map(|(__k, __v)| (__XlatePyVal::Str(__k.clone()), __v.clone()))
-                .collect(),
+            self.kwargs.iter().map(|(__k, __v)| (__XlatePyVal::Str(__k.clone()), __v.clone())).collect(),
         )
     }
     fn pyval(&self) -> __XlatePyVal {
@@ -2923,8 +2251,7 @@ impl __XlateMock {
         self.record_mock_call(&__call);
         let kind = self.inner.borrow().kind.clone();
         if kind == "AsyncMock" {
-            let __pending =
-                Self::new_named("AsyncMock", &format!("{}()", self.inner.borrow().name));
+            let __pending = Self::new_named("AsyncMock", &format!("{}()", self.inner.borrow().name));
             __pending.inner.borrow_mut().pending = Some((self.clone(), __call));
             __pending
         } else {
@@ -2941,20 +2268,10 @@ impl __XlateMock {
         !self.inner.borrow().calls.is_empty()
     }
     fn call_args(&self) -> __XlateCall {
-        self.inner
-            .borrow()
-            .calls
-            .last()
-            .cloned()
-            .unwrap_or_else(__XlateCall::none)
+        self.inner.borrow().calls.last().cloned().unwrap_or_else(__XlateCall::none)
     }
     fn await_args(&self) -> __XlateCall {
-        self.inner
-            .borrow()
-            .awaits
-            .last()
-            .cloned()
-            .unwrap_or_else(__XlateCall::none)
+        self.inner.borrow().awaits.last().cloned().unwrap_or_else(__XlateCall::none)
     }
     fn call_args_list(&self) -> Vec<__XlateCall> {
         self.inner.borrow().calls.clone()
@@ -2969,7 +2286,8 @@ impl __XlateMock {
             __inner.awaits.clear();
             __inner.mock_calls.clear();
         }
-        let __children: Vec<__XlateMock> = self.inner.borrow().attrs.values().cloned().collect();
+        let __children: Vec<__XlateMock> =
+            self.inner.borrow().attrs.values().cloned().collect();
         for __c in __children {
             __c.reset_mock();
         }
@@ -2982,10 +2300,7 @@ impl __XlateMock {
     }
     fn assert_called(&self) {
         if self.inner.borrow().calls.is_empty() {
-            self.fail(format!(
-                "Expected '{}' to have been called.",
-                self.mock_name()
-            ));
+            self.fail(format!("Expected '{}' to have been called.", self.mock_name()));
         }
     }
     fn assert_called_once(&self) {
@@ -3010,11 +2325,7 @@ impl __XlateMock {
                 "Expected '{}' to not have been called. Called {} times.\nCalls: [{}].",
                 self.mock_name(),
                 __calls.len(),
-                __calls
-                    .iter()
-                    .map(|__c| __c.repr())
-                    .collect::<Vec<_>>()
-                    .join(", ")
+                __calls.iter().map(|__c| __c.repr()).collect::<Vec<_>>().join(", ")
             ));
         }
     }
@@ -3033,11 +2344,7 @@ impl __XlateMock {
             ));
         }
     }
-    fn assert_called_once_with(
-        &self,
-        args: Vec<__XlatePyVal>,
-        kwargs: Vec<(String, __XlatePyVal)>,
-    ) {
+    fn assert_called_once_with(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         let __n = self.call_count();
         if __n != 1 {
             self.fail(format!(
@@ -3050,25 +2357,13 @@ impl __XlateMock {
     }
     fn assert_any_call(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         let __expected = __XlateCall::new(args, kwargs);
-        if !self
-            .inner
-            .borrow()
-            .calls
-            .iter()
-            .any(|__c| __expected.matches(__c))
-        {
-            self.fail(format!(
-                "{} call not found",
-                __expected.repr_named(&self.mock_name())
-            ));
+        if !self.inner.borrow().calls.iter().any(|__c| __expected.matches(__c)) {
+            self.fail(format!("{} call not found", __expected.repr_named(&self.mock_name())));
         }
     }
     fn assert_awaited(&self) {
         if self.inner.borrow().awaits.is_empty() {
-            self.fail(format!(
-                "Expected {} to have been awaited.",
-                self.mock_name()
-            ));
+            self.fail(format!("Expected {} to have been awaited.", self.mock_name()));
         }
     }
     fn assert_awaited_once(&self) {
@@ -3108,54 +2403,32 @@ impl __XlateMock {
             ));
         }
     }
-    fn assert_awaited_once_with(
-        &self,
-        args: Vec<__XlatePyVal>,
-        kwargs: Vec<(String, __XlatePyVal)>,
-    ) {
+    fn assert_awaited_once_with(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         self.assert_awaited_once();
         self.assert_awaited_with(args, kwargs);
     }
     fn assert_any_await(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
         let __expected = __XlateCall::new(args, kwargs);
-        if !self
-            .inner
-            .borrow()
-            .awaits
-            .iter()
-            .any(|__c| __expected.matches(__c))
-        {
-            self.fail(format!(
-                "{} await not found",
-                __expected.repr_named(&self.mock_name())
-            ));
+        if !self.inner.borrow().awaits.iter().any(|__c| __expected.matches(__c)) {
+            self.fail(format!("{} await not found", __expected.repr_named(&self.mock_name())));
         }
     }
     fn assert_has_calls(&self, __expected: Vec<__XlateCall>, __any_order: bool) {
         let __actual = self.inner.borrow().calls.clone();
         let __ok = if __any_order {
             __expected.len() == __actual.len()
-                && __expected
-                    .iter()
-                    .all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
+                && __expected.iter().all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
         } else {
             __expected.len() <= __actual.len()
                 && __actual.windows(__expected.len().max(1)).any(|__w| {
-                    __expected
-                        .iter()
-                        .zip(__w.iter())
-                        .all(|(__e, __a)| __e.matches(__a))
+                    __expected.iter().zip(__w.iter()).all(|(__e, __a)| __e.matches(__a))
                 })
                 && (__expected.is_empty() || __actual.len() >= __expected.len())
         };
         if !__ok {
             self.fail(format!(
                 "Calls not found.\nExpected: [{}]",
-                __expected
-                    .iter()
-                    .map(|__c| __c.repr())
-                    .collect::<Vec<_>>()
-                    .join(", ")
+                __expected.iter().map(|__c| __c.repr()).collect::<Vec<_>>().join(", ")
             ));
         }
     }
@@ -3163,26 +2436,17 @@ impl __XlateMock {
         let __actual = self.inner.borrow().awaits.clone();
         let __ok = if __any_order {
             __expected.len() == __actual.len()
-                && __expected
-                    .iter()
-                    .all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
+                && __expected.iter().all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
         } else {
             !__expected.is_empty()
                 && __actual.windows(__expected.len()).any(|__w| {
-                    __expected
-                        .iter()
-                        .zip(__w.iter())
-                        .all(|(__e, __a)| __e.matches(__a))
+                    __expected.iter().zip(__w.iter()).all(|(__e, __a)| __e.matches(__a))
                 })
         };
         if !__ok {
             self.fail(format!(
                 "Awaits not found.\nExpected: [{}]",
-                __expected
-                    .iter()
-                    .map(|__c| __c.repr())
-                    .collect::<Vec<_>>()
-                    .join(", ")
+                __expected.iter().map(|__c| __c.repr()).collect::<Vec<_>>().join(", ")
             ));
         }
     }
@@ -3390,6 +2654,8 @@ impl Drop for __XlatePatchGuard {
     }
 }
 
+
+
 fn __xlate_py_op_type_error(__op: &str, __a: &__XlatePyVal, __b: &__XlatePyVal) -> ! {
     __xlate_raise(
         "TypeError",
@@ -3448,7 +2714,10 @@ fn __xlate_py_repeat<T: Clone>(__xs: &[T], __n: i128) -> Vec<T> {
             }
             __out
         }
-        _ => __xlate_raise("OverflowError", "repeated sequence is too long".to_string()),
+        _ => __xlate_raise(
+            "OverflowError",
+            "repeated sequence is too long".to_string(),
+        ),
     }
 }
 fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __XlatePyVal {
@@ -3561,10 +2830,7 @@ fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __Xlate
             }
             "//" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float floor division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float floor division by zero".to_string());
                 }
                 Float(__xlate_py_float_floordiv(__x, __y))
             }
@@ -3615,19 +2881,11 @@ fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __Xlate
         }
         ("*", Str(__x), _) if __xlate_py_int_val(&__b).is_some() => {
             let __chars: Vec<char> = __x.chars().collect();
-            return Str(
-                __xlate_py_repeat(&__chars, __xlate_py_int_val(&__b).unwrap())
-                    .into_iter()
-                    .collect(),
-            );
+            return Str(__xlate_py_repeat(&__chars, __xlate_py_int_val(&__b).unwrap()).into_iter().collect());
         }
         ("*", _, Str(__y)) if __xlate_py_int_val(&__a).is_some() => {
             let __chars: Vec<char> = __y.chars().collect();
-            return Str(
-                __xlate_py_repeat(&__chars, __xlate_py_int_val(&__a).unwrap())
-                    .into_iter()
-                    .collect(),
-            );
+            return Str(__xlate_py_repeat(&__chars, __xlate_py_int_val(&__a).unwrap()).into_iter().collect());
         }
         ("*", Bytes(__x), _) if __xlate_py_int_val(&__b).is_some() => {
             return Bytes(__xlate_py_repeat(__x, __xlate_py_int_val(&__b).unwrap()));
@@ -3657,25 +2915,13 @@ fn __xlate_py_binop(__op: &str, __a: __XlatePyVal, __b: __XlatePyVal) -> __Xlate
             return Set(__out);
         }
         ("&", Set(__x), Set(__y)) => {
-            return Set(__x
-                .iter()
-                .filter(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect());
+            return Set(__x.iter().filter(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect());
         }
         ("-", Set(__x), Set(__y)) => {
-            return Set(__x
-                .iter()
-                .filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect());
+            return Set(__x.iter().filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect());
         }
         ("^", Set(__x), Set(__y)) => {
-            let mut __out: Vec<__XlatePyVal> = __x
-                .iter()
-                .filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect();
+            let mut __out: Vec<__XlatePyVal> = __x.iter().filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect();
             for __item in __y {
                 if !__x.iter().any(|__u| __xlate_py_eq(__u, __item)) {
                     __out.push(__item.clone());
@@ -3802,11 +3048,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                     __p.push(__chars[__i]);
                     __i += 1;
                 }
-                __prec = Some(if __p.is_empty() {
-                    0
-                } else {
-                    __p.parse::<i128>().unwrap_or(0)
-                });
+                __prec = Some(if __p.is_empty() { 0 } else { __p.parse::<i128>().unwrap_or(0) });
             }
         }
         if __i >= __chars.len() {
@@ -3816,10 +3058,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
         __i += 1;
         let __val: __XlatePyVal = match &__named {
             Some(__name) => match __arg {
-                __XlatePyVal::Dict(__pairs) => match __pairs
-                    .iter()
-                    .find(|(__k, _)| matches!(__k, __XlatePyVal::Str(__s) if __s == __name))
-                {
+                __XlatePyVal::Dict(__pairs) => match __pairs.iter().find(|(__k, _)| matches!(__k, __XlatePyVal::Str(__s) if __s == __name)) {
                     Some((_, __v)) => __v.clone(),
                     None => __xlate_raise("KeyError", __xlate_py_str_repr(__name)),
                 },
@@ -3830,10 +3069,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                     __ai += 1;
                     __v.clone()
                 }
-                None => __xlate_raise(
-                    "TypeError",
-                    "not enough arguments for format string".to_string(),
-                ),
+                None => __xlate_raise("TypeError", "not enough arguments for format string".to_string()),
             },
         };
         let __left = __flags.contains('-') || __width.is_some_and(|__w| __w < 0);
@@ -3863,14 +3099,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                     Some(__n) => __n,
                     None => match &__val {
                         __XlatePyVal::Float(__f) => *__f as i128,
-                        _ => __xlate_raise(
-                            "TypeError",
-                            format!(
-                                "%{} format: a real number is required, not {}",
-                                __conv,
-                                __xlate_py_type_name(&__val)
-                            ),
-                        ),
+                        _ => __xlate_raise("TypeError", format!("%{} format: a real number is required, not {}", __conv, __xlate_py_type_name(&__val))),
                     },
                 };
                 let __sign = if __n < 0 {
@@ -3899,14 +3128,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
             'x' | 'X' | 'o' => {
                 let __n = match __xlate_py_int_val(&__val) {
                     Some(__n) => __n,
-                    None => __xlate_raise(
-                        "TypeError",
-                        format!(
-                            "%{} format: an integer is required, not {}",
-                            __conv,
-                            __xlate_py_type_name(&__val)
-                        ),
-                    ),
+                    None => __xlate_raise("TypeError", format!("%{} format: an integer is required, not {}", __conv, __xlate_py_type_name(&__val))),
                 };
                 let __digits = match __conv {
                     'x' => format!("{:x}", __n.unsigned_abs()),
@@ -3936,10 +3158,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
             'f' | 'F' | 'e' | 'E' | 'g' | 'G' => {
                 let __x = match __xlate_py_num(&__val) {
                     Some(__x) => __x,
-                    None => __xlate_raise(
-                        "TypeError",
-                        format!("must be real number, not {}", __xlate_py_type_name(&__val)),
-                    ),
+                    None => __xlate_raise("TypeError", format!("must be real number, not {}", __xlate_py_type_name(&__val))),
                 };
                 let __p = __prec.filter(|__p| *__p >= 0).map(|__p| __p as usize);
                 let __s = match __conv {
@@ -3949,20 +3168,11 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                         let __fixed = match __raw.split_once('e') {
                             Some((__m, __e)) => {
                                 let __exp: i64 = __e.parse().unwrap_or(0);
-                                format!(
-                                    "{}e{}{:02}",
-                                    __m,
-                                    if __exp < 0 { "-" } else { "+" },
-                                    __exp.abs()
-                                )
+                                format!("{}e{}{:02}", __m, if __exp < 0 { "-" } else { "+" }, __exp.abs())
                             }
                             None => __raw,
                         };
-                        if __conv == 'E' {
-                            __fixed.to_uppercase()
-                        } else {
-                            __fixed
-                        }
+                        if __conv == 'E' { __fixed.to_uppercase() } else { __fixed }
                     }
                     _ => {
                         // %g: significant digits, strip trailing zeros.
@@ -3977,12 +3187,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                                     Some((__m, __e)) => {
                                         let __m = __m.trim_end_matches('0').trim_end_matches('.');
                                         let __exp2: i64 = __e.parse().unwrap_or(0);
-                                        format!(
-                                            "{}e{}{:02}",
-                                            __m,
-                                            if __exp2 < 0 { "-" } else { "+" },
-                                            __exp2.abs()
-                                        )
+                                        format!("{}e{}{:02}", __m, if __exp2 < 0 { "-" } else { "+" }, __exp2.abs())
                                     }
                                     None => __raw,
                                 }
@@ -3990,10 +3195,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                                 let __dec = (__sig as i64 - 1 - __exp).max(0) as usize;
                                 let __raw = format!("{:.*}", __dec, __x);
                                 if __raw.contains('.') {
-                                    __raw
-                                        .trim_end_matches('0')
-                                        .trim_end_matches('.')
-                                        .to_string()
+                                    __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                                 } else {
                                     __raw
                                 }
@@ -4001,11 +3203,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                         }
                     }
                 };
-                let __s = if __conv == 'G' {
-                    __s.to_uppercase()
-                } else {
-                    __s
-                };
+                let __s = if __conv == 'G' { __s.to_uppercase() } else { __s };
                 if !__s.starts_with('-') && __flags.contains('+') {
                     format!("+{}", __s)
                 } else if !__s.starts_with('-') && __flags.contains(' ') {
@@ -4019,18 +3217,12 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
                 _ => match __xlate_py_int_val(&__val) {
                     Some(__n) if __n >= 0 && __n <= 0x10FFFF => match char::from_u32(__n as u32) {
                         Some(__c) => __c.to_string(),
-                        None => __xlate_raise(
-                            "OverflowError",
-                            "%c arg not in range(0x110000)".to_string(),
-                        ),
+                        None => __xlate_raise("OverflowError", "%c arg not in range(0x110000)".to_string()),
                     },
                     _ => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                 },
             },
-            _ => __xlate_raise(
-                "ValueError",
-                format!("unsupported format character '{}'", __conv),
-            ),
+            _ => __xlate_raise("ValueError", format!("unsupported format character '{}'", __conv)),
         };
         let __pad = __width_abs.saturating_sub(__body.chars().count());
         if __pad == 0 {
@@ -4038,16 +3230,9 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
         } else if __left {
             __out.push_str(&__body);
             __out.push_str(&" ".repeat(__pad));
-        } else if __zero
-            && matches!(
-                __conv,
-                'd' | 'i' | 'u' | 'x' | 'X' | 'o' | 'f' | 'F' | 'e' | 'E' | 'g' | 'G'
-            )
-        {
+        } else if __zero && matches!(__conv, 'd' | 'i' | 'u' | 'x' | 'X' | 'o' | 'f' | 'F' | 'e' | 'E' | 'g' | 'G') {
             // Zero-pad after any sign/prefix.
-            let __split = __body
-                .find(|__c: char| __c.is_ascii_digit() || __c == '.')
-                .unwrap_or(__body.len());
+            let __split = __body.find(|__c: char| __c.is_ascii_digit() || __c == '.').unwrap_or(__body.len());
             let (__head, __tail) = __body.split_at(__split);
             __out.push_str(__head);
             __out.push_str(&"0".repeat(__pad));
@@ -4062,10 +3247,7 @@ fn __xlate_py_percent_format(__fmt: &str, __arg: &__XlatePyVal) -> String {
         // extra tuple items are an error in CPython.
     }
     if matches!(__arg, __XlatePyVal::Tuple(_)) && __ai < __args.len() {
-        __xlate_raise(
-            "TypeError",
-            "not all arguments converted during string formatting".to_string(),
-        );
+        __xlate_raise("TypeError", "not all arguments converted during string formatting".to_string());
     }
     __out
 }
@@ -4077,52 +3259,25 @@ fn __xlate_py_unary(__op: &str, __a: __XlatePyVal) -> __XlatePyVal {
     match __op {
         "not" => Bool(!__xlate_py_truthy(&__a)),
         "-" | "+" => match &__a {
-            Bool(__b) => Int(if __op == "-" {
-                -(*__b as i128)
-            } else {
-                *__b as i128
-            }),
+            Bool(__b) => Int(if __op == "-" { -(*__b as i128) } else { *__b as i128 }),
             Int(__n) => {
                 if __op == "-" {
                     match __n.checked_neg() {
                         Some(__v) => Int(__v),
-                        None => __xlate_raise(
-                            "OverflowError",
-                            "integer result exceeds the modelled range".to_string(),
-                        ),
+                        None => __xlate_raise("OverflowError", "integer result exceeds the modelled range".to_string()),
                     }
                 } else {
                     Int(*__n)
                 }
             }
             Float(__f) => Float(if __op == "-" { -*__f } else { *__f }),
-            _ => __xlate_raise(
-                "TypeError",
-                format!(
-                    "bad operand type for unary {}: '{}'",
-                    __op,
-                    __xlate_py_type_name(&__a)
-                ),
-            ),
+            _ => __xlate_raise("TypeError", format!("bad operand type for unary {}: '{}'", __op, __xlate_py_type_name(&__a))),
         },
         "~" => match __xlate_py_int_val(&__a) {
             Some(__n) => Int(!__n),
-            None => __xlate_raise(
-                "TypeError",
-                format!(
-                    "bad operand type for unary ~: '{}'",
-                    __xlate_py_type_name(&__a)
-                ),
-            ),
+            None => __xlate_raise("TypeError", format!("bad operand type for unary ~: '{}'", __xlate_py_type_name(&__a))),
         },
-        _ => __xlate_raise(
-            "TypeError",
-            format!(
-                "bad operand type for unary {}: '{}'",
-                __op,
-                __xlate_py_type_name(&__a)
-            ),
-        ),
+        _ => __xlate_raise("TypeError", format!("bad operand type for unary {}: '{}'", __op, __xlate_py_type_name(&__a))),
     }
 }
 fn __xlate_py_index_of(__v: &__XlatePyVal, __len: usize, __kind: &str) -> usize {
@@ -4130,11 +3285,7 @@ fn __xlate_py_index_of(__v: &__XlatePyVal, __len: usize, __kind: &str) -> usize 
         Some(__n) => __n,
         None => __xlate_raise(
             "TypeError",
-            format!(
-                "{} indices must be integers or slices, not {}",
-                __kind,
-                __xlate_py_type_name(__v)
-            ),
+            format!("{} indices must be integers or slices, not {}", __kind, __xlate_py_type_name(__v)),
         ),
     };
     let __idx = if __n < 0 { __n + __len as i128 } else { __n };
@@ -4169,10 +3320,7 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         },
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "'{}' object is not subscriptable",
-                __xlate_py_type_name(&__container)
-            ),
+            format!("'{}' object is not subscriptable", __xlate_py_type_name(&__container)),
         ),
     }
 }
@@ -4187,11 +3335,7 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
     let __no_attr = |__recv: &__XlatePyVal| -> ! {
         __xlate_raise(
             "AttributeError",
-            format!(
-                "'{}' object has no attribute '{}'",
-                __xlate_py_type_name(__recv),
-                __name
-            ),
+            format!("'{}' object has no attribute '{}'", __xlate_py_type_name(__recv), __name),
         )
     };
     match &__recv {
@@ -4204,87 +3348,63 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
             }
             if __name == "__dict__" {
                 return Dict(
-                    __fields
-                        .iter()
+                    __fields.iter()
                         .filter(|(__k, _)| !__k.starts_with("__xlate_"))
                         .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
                         .collect(),
                 );
             }
             match __name {
-                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
-                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
-                    format!("<bound method {}.{}>", __t, __name),
-                    "method".to_string(),
-                ),
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset"
+                | "is_strict_subset" | "is_strict_superset" | "is_empty"
+                | "keys" | "values" | "items" | "get" => {
+                    Repr(format!("<bound method {}.{}>", __t, __name), "method".to_string())
+                }
                 _ => __no_attr(&__recv),
             }
         }
         Dict(_) => match __name {
-            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
-                format!("<built-in method {} of dict object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => {
+                Repr(format!("<built-in method {} of dict object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         List(_) => match __name {
-            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
-            | "clear" | "sort" | "reverse" => Repr(
-                format!("<built-in method {} of list object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove" | "clear" | "sort" | "reverse" => {
+                Repr(format!("<built-in method {} of list object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Tuple(_) => match __name {
-            "count" | "index" => Repr(
-                format!("<built-in method {} of tuple object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "count" | "index" => {
+                Repr(format!("<built-in method {} of tuple object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Set(_) => match __name {
-            "union"
-            | "intersection"
-            | "difference"
-            | "symmetric_difference"
-            | "issubset"
-            | "issuperset"
-            | "isdisjoint"
-            | "copy"
-            | "add"
-            | "discard"
-            | "remove"
-            | "clear"
-            | "pop" => Repr(
-                format!("<built-in method {} of set object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "union" | "intersection" | "difference" | "symmetric_difference" | "issubset" | "issuperset" | "isdisjoint" | "copy" | "add" | "discard" | "remove" | "clear" | "pop" => {
+                Repr(format!("<built-in method {} of set object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Str(_) => match __name {
-            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
-            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
-            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
-            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
-            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
-            | "isidentifier" | "casefold" => Repr(
-                format!("<built-in method {} of str object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip" | "rstrip"
+            | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith" | "endswith"
+            | "find" | "rfind" | "index" | "rindex" | "count" | "format" | "encode" | "zfill"
+            | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal" | "isalpha" | "isalnum"
+            | "isspace" | "isupper" | "islower" | "istitle" | "isidentifier" | "casefold" => {
+                Repr(format!("<built-in method {} of str object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
-        Bytes(_) => Repr(
-            format!("<built-in method {} of bytes object>", __name),
-            "builtin_function_or_method".to_string(),
-        ),
+        Bytes(_) => Repr(format!("<built-in method {} of bytes object>", __name), "builtin_function_or_method".to_string()),
         Int(__n) => match __name {
             "real" | "numerator" => Int(*__n),
             "imag" => Int(0),
             "denominator" => Int(1),
-            "bit_length" | "to_bytes" => Repr(
-                format!("<built-in method {} of int object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "bit_length" | "to_bytes" => {
+                Repr(format!("<built-in method {} of int object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Bool(__b) => match __name {
@@ -4296,10 +3416,9 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
         Float(__f) => match __name {
             "real" => Float(*__f),
             "imag" => Float(0.0),
-            "is_integer" | "hex" => Repr(
-                format!("<built-in method {} of float object>", __name),
-                "builtin_function_or_method".to_string(),
-            ),
+            "is_integer" | "hex" => {
+                Repr(format!("<built-in method {} of float object>", __name), "builtin_function_or_method".to_string())
+            }
             _ => __no_attr(&__recv),
         },
         Path(__p) => {
@@ -4325,12 +3444,7 @@ fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
         _ => __no_attr(&__recv),
     }
 }
-fn __xlate_py_slice_indices(
-    __len: i128,
-    __start: Option<i128>,
-    __stop: Option<i128>,
-    __step: i128,
-) -> Vec<usize> {
+fn __xlate_py_slice_indices(__len: i128, __start: Option<i128>, __stop: Option<i128>, __step: i128) -> Vec<usize> {
     // CPython slice index computation.
     let mut __out = Vec::new();
     if __step == 0 {
@@ -4411,12 +3525,10 @@ fn __xlate_py_slice(
         ),
         Str(__s) => {
             let __chars: Vec<char> = __s.chars().collect();
-            Str(
-                __xlate_py_slice_indices(__chars.len() as i128, __start, __stop, __step)
-                    .into_iter()
-                    .map(|__i| __chars[__i])
-                    .collect(),
-            )
+            Str(__xlate_py_slice_indices(__chars.len() as i128, __start, __stop, __step)
+                .into_iter()
+                .map(|__i| __chars[__i])
+                .collect())
         }
         Bytes(__b) => Bytes(
             __xlate_py_slice_indices(__b.len() as i128, __start, __stop, __step)
@@ -4426,10 +3538,7 @@ fn __xlate_py_slice(
         ),
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "'{}' object is not subscriptable",
-                __xlate_py_type_name(&__container)
-            ),
+            format!("'{}' object is not subscriptable", __xlate_py_type_name(&__container)),
         ),
     }
 }
@@ -4449,31 +3558,22 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
                 _ => 0,
             };
             let __field = |__n: &str| {
-                __fields
-                    .iter()
-                    .find(|(__k, _)| __k == __n)
-                    .map(|(_, __v)| __v)
+                __fields.iter().find(|(__k, _)| __k == __n).map(|(_, __v)| __v)
             };
             let __proxy = |__n: &str, __sub: &str| match __field(__n) {
-                Some(Object(_, _, __pf, _)) => __chars(
-                    __pf.iter()
-                        .find(|(__k, _)| __k == __sub)
-                        .map(|(_, __v)| __v),
-                ),
+                Some(Object(_, _, __pf, _)) => {
+                    __chars(__pf.iter().find(|(__k, _)| __k == __sub).map(|(_, __v)| __v))
+                }
                 _ => 0,
             };
-            let mut __total = __chars(__field("title"))
-                + __chars(__field("description"))
-                + __proxy("footer", "text")
-                + __proxy("author", "name");
+            let mut __total = __chars(__field("title")) + __chars(__field("description"))
+                + __proxy("footer", "text") + __proxy("author", "name");
             if let Some(List(__xs)) = __field("fields") {
                 for __f in __xs {
                     if let Object(_, _, __pf, _) = __f {
                         for __sub in ["name", "value"] {
                             __total += __chars(
-                                __pf.iter()
-                                    .find(|(__k, _)| __k == __sub)
-                                    .map(|(_, __v)| __v),
+                                __pf.iter().find(|(__k, _)| __k == __sub).map(|(_, __v)| __v),
                             );
                         }
                     }
@@ -4483,10 +3583,7 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         }
         _ => __xlate_raise(
             "TypeError",
-            format!(
-                "object of type '{}' has no len()",
-                __xlate_py_type_name(__v)
-            ),
+            format!("object of type '{}' has no len()", __xlate_py_type_name(__v)),
         ),
     }
 }
@@ -4497,16 +3594,10 @@ fn __xlate_py_to_int(__v: &__XlatePyVal) -> i128 {
         Int(__n) => *__n,
         Float(__f) => {
             if __f.is_nan() {
-                __xlate_raise(
-                    "ValueError",
-                    "cannot convert float NaN to integer".to_string(),
-                );
+                __xlate_raise("ValueError", "cannot convert float NaN to integer".to_string());
             }
             if __f.is_infinite() {
-                __xlate_raise(
-                    "OverflowError",
-                    "cannot convert float infinity to integer".to_string(),
-                );
+                __xlate_raise("OverflowError", "cannot convert float infinity to integer".to_string());
             }
             *__f as i128
         }
@@ -4522,10 +3613,7 @@ fn __xlate_py_to_int(__v: &__XlatePyVal) -> i128 {
             if __digits.is_empty() || !__digits.chars().all(|__c| __c.is_ascii_digit()) {
                 __xlate_raise(
                     "ValueError",
-                    format!(
-                        "invalid literal for int() with base 10: {}",
-                        __xlate_py_str_repr(__s)
-                    ),
+                    format!("invalid literal for int() with base 10: {}", __xlate_py_str_repr(__s)),
                 );
             }
             match __digits.parse::<i128>() {
@@ -4568,10 +3656,7 @@ fn __xlate_py_to_float(__v: &__XlatePyVal) -> f64 {
                 Ok(__f) => __f,
                 Err(_) => __xlate_raise(
                     "ValueError",
-                    format!(
-                        "could not convert string to float: {}",
-                        __xlate_py_str_repr(__s)
-                    ),
+                    format!("could not convert string to float: {}", __xlate_py_str_repr(__s)),
                 ),
             }
         }
@@ -4594,13 +3679,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
         if __args.len() < __lo || __args.len() > __hi {
             __xlate_raise(
                 "TypeError",
-                format!(
-                    "{}() takes from {} to {} positional arguments but {} were given",
-                    __name,
-                    __lo,
-                    __hi,
-                    __args.len()
-                ),
+                format!("{}() takes from {} to {} positional arguments but {} were given", __name, __lo, __hi, __args.len()),
             );
         }
     };
@@ -4623,10 +3702,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 let __s = match &__args[0] {
                     Str(__s) => __s.trim().replace('_', ""),
                     Bytes(__b) => String::from_utf8_lossy(__b).trim().replace('_', ""),
-                    _ => __xlate_raise(
-                        "TypeError",
-                        "int() can't convert non-string with explicit base".to_string(),
-                    ),
+                    _ => __xlate_raise("TypeError", "int() can't convert non-string with explicit base".to_string()),
                 };
                 if __base == 0 {
                     let __t = __s.trim_start_matches(['+', '-']);
@@ -4642,10 +3718,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     return __xlate_py_builtin("int", vec![Str(__s), Int(__detected)]);
                 }
                 if !(2..=36).contains(&__base) {
-                    __xlate_raise(
-                        "ValueError",
-                        "int() base must be >= 2 and <= 36, or 0".to_string(),
-                    );
+                    __xlate_raise("ValueError", "int() base must be >= 2 and <= 36, or 0".to_string());
                 }
                 let (__sign, __digits) = if let Some(__r) = __s.strip_prefix('-') {
                     (-1i128, __r)
@@ -4655,29 +3728,16 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     (1i128, __s.as_str())
                 };
                 let __digits = match __base {
-                    16 => __digits
-                        .strip_prefix("0x")
-                        .or_else(|| __digits.strip_prefix("0X"))
-                        .unwrap_or(__digits),
-                    8 => __digits
-                        .strip_prefix("0o")
-                        .or_else(|| __digits.strip_prefix("0O"))
-                        .unwrap_or(__digits),
-                    2 => __digits
-                        .strip_prefix("0b")
-                        .or_else(|| __digits.strip_prefix("0B"))
-                        .unwrap_or(__digits),
+                    16 => __digits.strip_prefix("0x").or_else(|| __digits.strip_prefix("0X")).unwrap_or(__digits),
+                    8 => __digits.strip_prefix("0o").or_else(|| __digits.strip_prefix("0O")).unwrap_or(__digits),
+                    2 => __digits.strip_prefix("0b").or_else(|| __digits.strip_prefix("0B")).unwrap_or(__digits),
                     _ => __digits,
                 };
                 return match i128::from_str_radix(__digits, __base as u32) {
                     Ok(__n) => Int(__sign * __n),
                     Err(_) => __xlate_raise(
                         "ValueError",
-                        format!(
-                            "invalid literal for int() with base {}: {}",
-                            __base,
-                            __xlate_py_repr(&__args[0])
-                        ),
+                        format!("invalid literal for int() with base {}: {}", __base, __xlate_py_repr(&__args[0])),
                     ),
                 };
             }
@@ -4707,19 +3767,10 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 Bool(__b) => Int(*__b as i128),
                 Int(__n) => match __n.checked_abs() {
                     Some(__v) => Int(__v),
-                    None => __xlate_raise(
-                        "OverflowError",
-                        "integer result exceeds the modelled range".to_string(),
-                    ),
+                    None => __xlate_raise("OverflowError", "integer result exceeds the modelled range".to_string()),
                 },
                 Float(__f) => Float(__f.abs()),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "bad operand type for abs(): '{}'",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                _ => __xlate_raise("TypeError", format!("bad operand type for abs(): '{}'", __xlate_py_type_name(&__args[0]))),
             }
         }
         "round" => {
@@ -4756,16 +3807,10 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     match __ndigits {
                         None => {
                             if __x.is_nan() {
-                                __xlate_raise(
-                                    "ValueError",
-                                    "cannot convert float NaN to integer".to_string(),
-                                );
+                                __xlate_raise("ValueError", "cannot convert float NaN to integer".to_string());
                             }
                             if __x.is_infinite() {
-                                __xlate_raise(
-                                    "OverflowError",
-                                    "cannot convert float infinity to integer".to_string(),
-                                );
+                                __xlate_raise("OverflowError", "cannot convert float infinity to integer".to_string());
                             }
                             Int(__x.round_ties_even() as i128)
                         }
@@ -4805,50 +3850,27 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 Bytes(__b) if __b.len() == 1 => Int(__b[0] as i128),
                 Str(__s) => __xlate_raise(
                     "TypeError",
-                    format!(
-                        "ord() expected a character, but string of length {} found",
-                        __s.chars().count()
-                    ),
+                    format!("ord() expected a character, but string of length {} found", __s.chars().count()),
                 ),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "ord() expected string of length 1, but {} found",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                _ => __xlate_raise("TypeError", format!("ord() expected string of length 1, but {} found", __xlate_py_type_name(&__args[0]))),
             }
         }
         "hex" | "oct" | "bin" => {
             __arity(1, 1);
             let __n = match __xlate_py_int_val(&__args[0]) {
                 Some(__n) => __n,
-                None => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "'{}' object cannot be interpreted as an integer",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                None => __xlate_raise("TypeError", format!("'{}' object cannot be interpreted as an integer", __xlate_py_type_name(&__args[0]))),
             };
             let (__prefix, __digits) = match __name {
                 "hex" => ("0x", format!("{:x}", __n.unsigned_abs())),
                 "oct" => ("0o", format!("{:o}", __n.unsigned_abs())),
                 _ => ("0b", format!("{:b}", __n.unsigned_abs())),
             };
-            Str(format!(
-                "{}{}{}",
-                if __n < 0 { "-" } else { "" },
-                __prefix,
-                __digits
-            ))
+            Str(format!("{}{}{}", if __n < 0 { "-" } else { "" }, __prefix, __digits))
         }
         "min" | "max" => {
             if __args.is_empty() {
-                __xlate_raise(
-                    "TypeError",
-                    format!("{} expected at least 1 argument, got 0", __name),
-                );
+                __xlate_raise("TypeError", format!("{} expected at least 1 argument, got 0", __name));
             }
             let __items: Vec<__XlatePyVal> = if __args.len() == 1 {
                 __xlate_py_items(__args[0].clone())
@@ -4856,10 +3878,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 __args.clone()
             };
             if __items.is_empty() {
-                __xlate_raise(
-                    "ValueError",
-                    format!("{}() iterable argument is empty", __name),
-                );
+                __xlate_raise("ValueError", format!("{}() iterable argument is empty", __name));
             }
             let mut __best = __items[0].clone();
             for __item in &__items[1..] {
@@ -4909,13 +3928,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                 Bytes(__b) => Bytes(__b.iter().rev().cloned().collect()),
                 List(__xs) | Tuple(__xs) => List(__xs.iter().rev().cloned().collect()),
                 Dict(__pairs) => List(__pairs.iter().rev().map(|(__k, _)| __k.clone()).collect()),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "'{}' object is not reversible",
-                        __xlate_py_type_name(&__args[0])
-                    ),
-                ),
+                _ => __xlate_raise("TypeError", format!("'{}' object is not reversible", __xlate_py_type_name(&__args[0]))),
             }
         }
         "any" | "all" => {
@@ -4946,10 +3959,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
                     for __item in __xlate_py_items(__other.clone()) {
                         match __xlate_py_int_val(&__item) {
                             Some(__n) if (0..=255).contains(&__n) => __out.push(__n as u8),
-                            _ => __xlate_raise(
-                                "ValueError",
-                                "bytes must be in range(0, 256)".to_string(),
-                            ),
+                            _ => __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string()),
                         }
                     }
                     Bytes(__out)
@@ -4959,11 +3969,7 @@ fn __xlate_py_builtin(__name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
         _ => __xlate_raise("NameError", format!("name '{}' is not defined", __name)),
     }
 }
-fn __xlate_py_method(
-    __recv: __XlatePyVal,
-    __name: &str,
-    __args: Vec<__XlatePyVal>,
-) -> __XlatePyVal {
+fn __xlate_py_method(__recv: __XlatePyVal, __name: &str, __args: Vec<__XlatePyVal>) -> __XlatePyVal {
     // Pure methods on modelled values (no mutation: the
     // converter only emits this for methods whose result is a
     // new value, so cloning the receiver is exact).
@@ -4971,71 +3977,36 @@ fn __xlate_py_method(
     let __no_attr = |__recv: &__XlatePyVal| -> ! {
         __xlate_raise(
             "AttributeError",
-            format!(
-                "'{}' object has no attribute '{}'",
-                __xlate_py_type_name(__recv),
-                __name
-            ),
+            format!("'{}' object has no attribute '{}'", __xlate_py_type_name(__recv), __name),
         )
     };
     match (&__recv, __name) {
         (Dict(__pairs), "get") => {
             if __args.is_empty() || __args.len() > 2 {
-                __xlate_raise(
-                    "TypeError",
-                    format!("get expected at most 2 arguments, got {}", __args.len()),
-                );
+                __xlate_raise("TypeError", format!("get expected at most 2 arguments, got {}", __args.len()));
             }
-            match __pairs
-                .iter()
-                .find(|(__k, _)| __xlate_py_eq(__k, &__args[0]))
-            {
+            match __pairs.iter().find(|(__k, _)| __xlate_py_eq(__k, &__args[0])) {
                 Some((_, __v)) => __v.clone(),
                 None => __args.get(1).cloned().unwrap_or(Null),
             }
         }
         (Dict(__pairs), "keys") => List(__pairs.iter().map(|(__k, _)| __k.clone()).collect()),
         (Dict(__pairs), "values") => List(__pairs.iter().map(|(_, __v)| __v.clone()).collect()),
-        (Dict(__pairs), "items") => List(
-            __pairs
-                .iter()
-                .map(|(__k, __v)| Tuple(vec![__k.clone(), __v.clone()]))
-                .collect(),
-        ),
+        (Dict(__pairs), "items") => List(__pairs.iter().map(|(__k, __v)| Tuple(vec![__k.clone(), __v.clone()])).collect()),
         (Dict(_), "copy") => __recv.clone(),
         (List(_), "copy") => __recv.clone(),
         (Set(_), "copy") => __recv.clone(),
         (List(__xs), "count") | (Tuple(__xs), "count") => {
             if __args.len() != 1 {
-                __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "count() takes exactly one argument ({} given)",
-                        __args.len()
-                    ),
-                );
+                __xlate_raise("TypeError", format!("count() takes exactly one argument ({} given)", __args.len()));
             }
-            Int(__xs
-                .iter()
-                .filter(|__x| __xlate_py_eq(__x, &__args[0]))
-                .count() as i128)
+            Int(__xs.iter().filter(|__x| __xlate_py_eq(__x, &__args[0])).count() as i128)
         }
         (List(__xs), "index") | (Tuple(__xs), "index") => {
             let __start = __args.get(1).map(|__v| __xlate_py_to_int(__v)).unwrap_or(0);
-            let __stop = __args
-                .get(2)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(__xs.len() as i128);
-            let __lo = if __start < 0 {
-                (__start + __xs.len() as i128).max(0)
-            } else {
-                __start.min(__xs.len() as i128)
-            };
-            let __hi = if __stop < 0 {
-                (__stop + __xs.len() as i128).max(0)
-            } else {
-                __stop.min(__xs.len() as i128)
-            };
+            let __stop = __args.get(2).map(|__v| __xlate_py_to_int(__v)).unwrap_or(__xs.len() as i128);
+            let __lo = if __start < 0 { (__start + __xs.len() as i128).max(0) } else { __start.min(__xs.len() as i128) };
+            let __hi = if __stop < 0 { (__stop + __xs.len() as i128).max(0) } else { __stop.min(__xs.len() as i128) };
             let mut __i = __lo;
             while __i < __hi {
                 if __xlate_py_eq(&__xs[__i as usize], &__args[0]) {
@@ -5043,10 +4014,7 @@ fn __xlate_py_method(
                 }
                 __i += 1;
             }
-            __xlate_raise(
-                "ValueError",
-                format!("{} is not in list", __xlate_py_repr(&__args[0])),
-            )
+            __xlate_raise("ValueError", format!("{} is not in list", __xlate_py_repr(&__args[0])))
         }
         (Set(__xs), "union") => {
             let mut __out = __xs.clone();
@@ -5077,11 +4045,7 @@ fn __xlate_py_method(
         }
         (Set(__xs), "symmetric_difference") => {
             let __items = __xlate_py_items(__args[0].clone());
-            let mut __out: Vec<__XlatePyVal> = __xs
-                .iter()
-                .filter(|__u| !__items.iter().any(|__w| __xlate_py_eq(__u, __w)))
-                .cloned()
-                .collect();
+            let mut __out: Vec<__XlatePyVal> = __xs.iter().filter(|__u| !__items.iter().any(|__w| __xlate_py_eq(__u, __w))).cloned().collect();
             for __item in __items {
                 if !__xs.iter().any(|__u| __xlate_py_eq(__u, &__item)) {
                     __out.push(__item);
@@ -5091,34 +4055,19 @@ fn __xlate_py_method(
         }
         (Set(__xs), "issubset") => {
             let __items = __xlate_py_items(__args[0].clone());
-            Bool(
-                __xs.iter()
-                    .all(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))),
-            )
+            Bool(__xs.iter().all(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))))
         }
         (Set(__xs), "issuperset") => {
             let __items = __xlate_py_items(__args[0].clone());
-            Bool(
-                __items
-                    .iter()
-                    .all(|__u| __xs.iter().any(|__w| __xlate_py_eq(__u, __w))),
-            )
+            Bool(__items.iter().all(|__u| __xs.iter().any(|__w| __xlate_py_eq(__u, __w))))
         }
         (Set(__xs), "isdisjoint") => {
             let __items = __xlate_py_items(__args[0].clone());
-            Bool(
-                !__xs
-                    .iter()
-                    .any(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))),
-            )
+            Bool(!__xs.iter().any(|__u| __items.iter().any(|__w| __xlate_py_eq(__u, __w))))
         }
         (Str(__s), _) => __xlate_py_str_method(__s, __name, &__args),
         (Bytes(__b), _) => __xlate_py_bytes_method(__b, __name, &__args),
-        (Int(__n), "bit_length") => Int(if *__n == 0 {
-            0
-        } else {
-            128 - __n.unsigned_abs().leading_zeros() as i128
-        }),
+        (Int(__n), "bit_length") => Int(if *__n == 0 { 0 } else { 128 - __n.unsigned_abs().leading_zeros() as i128 }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
         (Object(_, __t, __fields, _), __m) => {
             // Modelled object methods (batch27): the payload
@@ -5128,10 +4077,7 @@ fn __xlate_py_method(
             // the two Permissions objects from the captured
             // allow/deny bitfields.
             let __field = |__n: &str| {
-                __fields
-                    .iter()
-                    .find(|(__k, _)| __k == __n)
-                    .map(|(_, __v)| __v.clone())
+                __fields.iter().find(|(__k, _)| __k == __n).map(|(_, __v)| __v.clone())
             };
             match __m {
                 "to_dict" => match __field("__xlate_dict") {
@@ -5152,10 +4098,7 @@ fn __xlate_py_method(
                             vec!["Permissions".to_string()],
                         )
                     };
-                    Tuple(vec![
-                        __perm(__bits("__xlate_allow")),
-                        __perm(__bits("__xlate_deny")),
-                    ])
+                    Tuple(vec![__perm(__bits("__xlate_allow")), __perm(__bits("__xlate_deny"))])
                 }
                 "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
                     let __mine = match __field("value") {
@@ -5166,9 +4109,7 @@ fn __xlate_py_method(
                         Some(Object(_, _, __of, _)) => {
                             match __of.iter().find(|(__k, _)| __k == "value") {
                                 Some((_, Int(__v))) => *__v,
-                                _ => {
-                                    __xlate_raise("TypeError", "expected a flag object".to_string())
-                                }
+                                _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
                             }
                         }
                         _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
@@ -5191,8 +4132,7 @@ fn __xlate_py_method(
                     // SimpleNamespace-style objects: delegate to
                     // the captured __dict__.
                     let __d = Dict(
-                        __fields
-                            .iter()
+                        __fields.iter()
                             .filter(|(__k, _)| !__k.starts_with("__xlate_"))
                             .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
                             .collect(),
@@ -5210,16 +4150,9 @@ fn __xlate_py_str_arg(__args: &[__XlatePyVal], __i: usize, __name: &str) -> Stri
         Some(__XlatePyVal::Str(__s)) => __s.clone(),
         Some(__other) => __xlate_raise(
             "TypeError",
-            format!(
-                "{} arg must be str, not {}",
-                __name,
-                __xlate_py_type_name(__other)
-            ),
+            format!("{} arg must be str, not {}", __name, __xlate_py_type_name(__other)),
         ),
-        None => __xlate_raise(
-            "TypeError",
-            format!("{} expected at least {} argument(s)", __name, __i + 1),
-        ),
+        None => __xlate_raise("TypeError", format!("{} expected at least {} argument(s)", __name, __i + 1)),
     }
 }
 fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __XlatePyVal {
@@ -5250,9 +4183,10 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let mut __it = __s.chars();
             match __it.next() {
                 None => Str(String::new()),
-                Some(__first) => {
-                    Str(__first.to_uppercase().collect::<String>() + &__it.as_str().to_lowercase())
-                }
+                Some(__first) => Str(
+                    __first.to_uppercase().collect::<String>()
+                        + &__it.as_str().to_lowercase(),
+                ),
             }
         }
         "swapcase" => Str(__s
@@ -5269,13 +4203,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __set: Option<Vec<char>> = match __args.first() {
                 None | Some(Null) => None,
                 Some(Str(__c)) => Some(__c.chars().collect()),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "strip arg must be str or None, not {}",
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("strip arg must be str or None, not {}", __xlate_py_type_name(__other))),
             };
             let __is_stripped = |__c: char| match &__set {
                 None => __c.is_whitespace(),
@@ -5284,19 +4212,12 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __start = if __name == "rstrip" {
                 0
             } else {
-                __chars
-                    .iter()
-                    .position(|__c| !__is_stripped(*__c))
-                    .unwrap_or(__chars.len())
+                __chars.iter().position(|__c| !__is_stripped(*__c)).unwrap_or(__chars.len())
             };
             let __end = if __name == "lstrip" {
                 __chars.len()
             } else {
-                __chars
-                    .iter()
-                    .rposition(|__c| !__is_stripped(*__c))
-                    .map(|__i| __i + 1)
-                    .unwrap_or(0)
+                __chars.iter().rposition(|__c| !__is_stripped(*__c)).map(|__i| __i + 1).unwrap_or(0)
             };
             if __start >= __end {
                 Str(String::new())
@@ -5305,10 +4226,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             }
         }
         "split" | "rsplit" => {
-            let __maxsplit = __args
-                .get(1)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __maxsplit = __args.get(1).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             match __args.first() {
                 None | Some(Null) => {
                     // Whitespace split: runs of whitespace, no empties.
@@ -5350,8 +4268,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                     }
                     if __name == "rsplit" && __maxsplit >= 0 {
                         // Recompute from the right for bounded rsplit.
-                        let __all: Vec<String> =
-                            __s.split_whitespace().map(|__p| __p.to_string()).collect();
+                        let __all: Vec<String> = __s.split_whitespace().map(|__p| __p.to_string()).collect();
                         if (__all.len() as i128) > __maxsplit {
                             let __cut = __all.len() - __maxsplit as usize;
                             let __head = __all[..__cut].join(" ");
@@ -5390,27 +4307,17 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                         __xlate_raise("ValueError", "empty separator".to_string());
                     }
                     let __parts: Vec<String> = if __maxsplit < 0 {
-                        __s.split(__sep.as_str())
-                            .map(|__p| __p.to_string())
-                            .collect()
+                        __s.split(__sep.as_str()).map(|__p| __p.to_string()).collect()
                     } else if __name == "split" {
-                        __s.splitn(__maxsplit as usize + 1, __sep.as_str())
-                            .map(|__p| __p.to_string())
-                            .collect()
+                        __s.splitn(__maxsplit as usize + 1, __sep.as_str()).map(|__p| __p.to_string()).collect()
                     } else {
-                        let mut __rev: Vec<String> = __s
-                            .rsplitn(__maxsplit as usize + 1, __sep.as_str())
-                            .map(|__p| __p.to_string())
-                            .collect();
+                        let mut __rev: Vec<String> = __s.rsplitn(__maxsplit as usize + 1, __sep.as_str()).map(|__p| __p.to_string()).collect();
                         __rev.reverse();
                         __rev
                     };
                     List(__parts.into_iter().map(Str).collect())
                 }
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!("must be str or None, not {}", __xlate_py_type_name(__other)),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("must be str or None, not {}", __xlate_py_type_name(__other))),
             }
         }
         "splitlines" => {
@@ -5446,11 +4353,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                     Str(__p) => __parts.push(__p.clone()),
                     __other => __xlate_raise(
                         "TypeError",
-                        format!(
-                            "sequence item {}: expected str instance, {} found",
-                            __i,
-                            __xlate_py_type_name(__other)
-                        ),
+                        format!("sequence item {}: expected str instance, {} found", __i, __xlate_py_type_name(__other)),
                     ),
                 }
             }
@@ -5459,10 +4362,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
         "replace" => {
             let __old = __xlate_py_str_arg(__args, 0, "replace");
             let __new = __xlate_py_str_arg(__args, 1, "replace");
-            let __count = __args
-                .get(2)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __count = __args.get(2).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             if __count < 0 {
                 Str(__s.replace(&__old, &__new))
             } else {
@@ -5476,28 +4376,11 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
                     .iter()
                     .map(|__x| match __x {
                         Str(__p) => __p.clone(),
-                        __other => __xlate_raise(
-                            "TypeError",
-                            format!(
-                                "tuple for {} must only contain str, not {}",
-                                __name,
-                                __xlate_py_type_name(__other)
-                            ),
-                        ),
+                        __other => __xlate_raise("TypeError", format!("tuple for {} must only contain str, not {}", __name, __xlate_py_type_name(__other))),
                     })
                     .collect(),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "{} first arg must be str or a tuple of str, not {}",
-                        __name,
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
-                None => __xlate_raise(
-                    "TypeError",
-                    format!("{} expected at least 1 argument", __name),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("{} first arg must be str or a tuple of str, not {}", __name, __xlate_py_type_name(__other))),
+                None => __xlate_raise("TypeError", format!("{} expected at least 1 argument", __name)),
             };
             // Optional start/end bounds.
             let __start = __args.get(1).map(|__v| __xlate_py_to_int(__v));
@@ -5546,8 +4429,9 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             } else {
                 __chars[__lo as usize..__hi as usize].iter().collect()
             };
-            let __char_pos =
-                |__byte_pos: usize| -> i128 { __lo + __hay[..__byte_pos].chars().count() as i128 };
+            let __char_pos = |__byte_pos: usize| -> i128 {
+                __lo + __hay[..__byte_pos].chars().count() as i128
+            };
             match __name {
                 "count" => {
                     if __sub.is_empty() {
@@ -5573,14 +4457,8 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
         "isalpha" => Bool(!__s.is_empty() && __s.chars().all(|__c| __c.is_alphabetic())),
         "isalnum" => Bool(!__s.is_empty() && __s.chars().all(|__c| __c.is_alphanumeric())),
         "isspace" => Bool(!__s.is_empty() && __s.chars().all(|__c| __c.is_whitespace())),
-        "isupper" => Bool(
-            __s.chars().any(|__c| __c.is_alphabetic())
-                && !__s.chars().any(|__c| __c.is_lowercase()),
-        ),
-        "islower" => Bool(
-            __s.chars().any(|__c| __c.is_alphabetic())
-                && !__s.chars().any(|__c| __c.is_uppercase()),
-        ),
+        "isupper" => Bool(__s.chars().any(|__c| __c.is_alphabetic()) && !__s.chars().any(|__c| __c.is_lowercase())),
+        "islower" => Bool(__s.chars().any(|__c| __c.is_alphabetic()) && !__s.chars().any(|__c| __c.is_uppercase())),
         "istitle" => {
             let mut __prev_alpha = false;
             let mut __any = false;
@@ -5629,10 +4507,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __fill = match __args.get(1) {
                 None => ' ',
                 Some(Str(__f)) if __f.chars().count() == 1 => __f.chars().next().unwrap(),
-                _ => __xlate_raise(
-                    "TypeError",
-                    "The fill character must be exactly one character long".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "The fill character must be exactly one character long".to_string()),
             };
             let __len = __chars.len() as i128;
             if __width <= __len {
@@ -5659,13 +4534,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             let __enc = match __args.first() {
                 None => "utf-8".to_string(),
                 Some(Str(__e)) => __e.to_lowercase().replace('_', "-"),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "encode() argument 1 must be str, not {}",
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("encode() argument 1 must be str, not {}", __xlate_py_type_name(__other))),
             };
             match __enc.as_str() {
                 "utf-8" | "utf8" => Bytes(__s.as_bytes().to_vec()),
@@ -5683,10 +4552,7 @@ fn __xlate_py_str_method(__s: &str, __name: &str, __args: &[__XlatePyVal]) -> __
             // str.format with positional {} / {0} and attribute /
             // index access is not modelled here; the converter
             // does not emit this method.
-            __xlate_raise(
-                "AttributeError",
-                "'str' object has no attribute 'format'".to_string(),
-            )
+            __xlate_raise("AttributeError", "'str' object has no attribute 'format'".to_string())
         }
         _ => __xlate_raise(
             "AttributeError",
@@ -5701,13 +4567,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
             let __enc = match __args.first() {
                 None => "utf-8".to_string(),
                 Some(Str(__e)) => __e.to_lowercase().replace('_', "-"),
-                Some(__other) => __xlate_raise(
-                    "TypeError",
-                    format!(
-                        "decode() argument 1 must be str, not {}",
-                        __xlate_py_type_name(__other)
-                    ),
-                ),
+                Some(__other) => __xlate_raise("TypeError", format!("decode() argument 1 must be str, not {}", __xlate_py_type_name(__other))),
             };
             let __errors = match __args.get(1) {
                 None => "strict".to_string(),
@@ -5751,20 +4611,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                     .iter()
                     .map(|__x| match __x {
                         Bytes(__p) => __p.clone(),
-                        __other => __xlate_raise(
-                            "TypeError",
-                            format!(
-                                "tuple for {} must only contain bytes, not {}",
-                                __name,
-                                __xlate_py_type_name(__other)
-                            ),
-                        ),
+                        __other => __xlate_raise("TypeError", format!("tuple for {} must only contain bytes, not {}", __name, __xlate_py_type_name(__other))),
                     })
                     .collect(),
-                _ => __xlate_raise(
-                    "TypeError",
-                    format!("{} first arg must be bytes or a tuple of bytes", __name),
-                ),
+                _ => __xlate_raise("TypeError", format!("{} first arg must be bytes or a tuple of bytes", __name)),
             };
             Bool(__prefixes.iter().any(|__p| {
                 if __name == "startswith" {
@@ -5787,17 +4637,12 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
             let __start = if __name == "rstrip" {
                 0
             } else {
-                __b.iter()
-                    .position(|__c| !__is_stripped(*__c))
-                    .unwrap_or(__b.len())
+                __b.iter().position(|__c| !__is_stripped(*__c)).unwrap_or(__b.len())
             };
             let __end = if __name == "lstrip" {
                 __b.len()
             } else {
-                __b.iter()
-                    .rposition(|__c| !__is_stripped(*__c))
-                    .map(|__i| __i + 1)
-                    .unwrap_or(0)
+                __b.iter().rposition(|__c| !__is_stripped(*__c)).map(|__i| __i + 1).unwrap_or(0)
             };
             if __start >= __end {
                 Bytes(Vec::new())
@@ -5808,10 +4653,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
         "lower" => Bytes(__b.to_ascii_lowercase()),
         "upper" => Bytes(__b.to_ascii_uppercase()),
         "split" | "rsplit" => {
-            let __maxsplit = __args
-                .get(1)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __maxsplit = __args.get(1).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             match __args.first() {
                 None | Some(Null) => {
                     let __parts: Vec<__XlatePyVal> = __b
@@ -5833,10 +4675,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                             if __maxsplit >= 0 && __splits >= __maxsplit {
                                 break;
                             }
-                            match __rest
-                                .windows(__sep.len())
-                                .position(|__w| __w == __sep.as_slice())
-                            {
+                            match __rest.windows(__sep.len()).position(|__w| __w == __sep.as_slice()) {
                                 Some(__pos) => {
                                     __parts.push(__rest[..__pos].to_vec());
                                     __rest = &__rest[__pos + __sep.len()..];
@@ -5852,10 +4691,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                             if __maxsplit >= 0 && __splits >= __maxsplit {
                                 break;
                             }
-                            match __rest
-                                .windows(__sep.len())
-                                .rposition(|__w| __w == __sep.as_slice())
-                            {
+                            match __rest.windows(__sep.len()).rposition(|__w| __w == __sep.as_slice()) {
                                 Some(__pos) => {
                                     __rev.push(__rest[__pos + __sep.len()..].to_vec());
                                     __rest = &__rest[..__pos];
@@ -5884,11 +4720,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                     Bytes(__p) => __out.extend_from_slice(__p),
                     __other => __xlate_raise(
                         "TypeError",
-                        format!(
-                            "sequence item {}: expected a bytes-like object, {} found",
-                            __i,
-                            __xlate_py_type_name(__other)
-                        ),
+                        format!("sequence item {}: expected a bytes-like object, {} found", __i, __xlate_py_type_name(__other)),
                     ),
                 }
             }
@@ -5903,10 +4735,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                 Some(Bytes(__v)) => __v.clone(),
                 _ => __xlate_raise("TypeError", "replace arg must be bytes".to_string()),
             };
-            let __count = __args
-                .get(2)
-                .map(|__v| __xlate_py_to_int(__v))
-                .unwrap_or(-1);
+            let __count = __args.get(2).map(|__v| __xlate_py_to_int(__v)).unwrap_or(-1);
             let mut __out: Vec<u8> = Vec::new();
             let mut __rest: &[u8] = __b;
             let mut __done = 0i128;
@@ -5931,10 +4760,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                 if __count >= 0 && __done >= __count {
                     break;
                 }
-                match __rest
-                    .windows(__old.len())
-                    .position(|__w| __w == __old.as_slice())
-                {
+                match __rest.windows(__old.len()).position(|__w| __w == __old.as_slice()) {
                     Some(__pos) => {
                         __out.extend_from_slice(&__rest[..__pos]);
                         __out.extend_from_slice(&__new);
@@ -5952,15 +4778,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
                 Some(Bytes(__v)) => __v.clone(),
                 Some(__other) => match __xlate_py_int_val(__other) {
                     Some(__n) if (0..=255).contains(&__n) => vec![__n as u8],
-                    _ => __xlate_raise(
-                        "TypeError",
-                        "argument should be bytes-like or int".to_string(),
-                    ),
+                    _ => __xlate_raise("TypeError", "argument should be bytes-like or int".to_string()),
                 },
-                None => __xlate_raise(
-                    "TypeError",
-                    format!("{} expected at least 1 argument", __name),
-                ),
+                None => __xlate_raise("TypeError", format!("{} expected at least 1 argument", __name)),
             };
             if __sub.is_empty() {
                 return Int(match __name {
@@ -6007,6 +4827,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
     }
 }
 
+
 // import io (mapped)
 
 // import os (mapped)
@@ -6027,15 +4848,9 @@ pub struct NormalizeTest {
     pub __base: __XlateTestCase,
 }
 impl NormalizeTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6044,141 +4859,42 @@ impl NormalizeTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_sample_is_exactly_54" => __xlate_catch(|| {
-                            self.test_sample_is_exactly_54();
-                        }),
-                        "test_newlines_are_removed" => __xlate_catch(|| {
-                            self.test_newlines_are_removed();
-                        }),
-                        "test_surrounding_whitespace_is_stripped" => __xlate_catch(|| {
-                            self.test_surrounding_whitespace_is_stripped();
-                        }),
-                        "test_inner_space_counts_as_a_char" => __xlate_catch(|| {
-                            self.test_inner_space_counts_as_a_char();
-                        }),
-                        "test_punctuation_counts" => __xlate_catch(|| {
-                            self.test_punctuation_counts();
-                        }),
+                        "test_sample_is_exactly_54" => __xlate_catch(|| { self.test_sample_is_exactly_54(); }),
+                        "test_newlines_are_removed" => __xlate_catch(|| { self.test_newlines_are_removed(); }),
+                        "test_surrounding_whitespace_is_stripped" => __xlate_catch(|| { self.test_surrounding_whitespace_is_stripped(); }),
+                        "test_inner_space_counts_as_a_char" => __xlate_catch(|| { self.test_inner_space_counts_as_a_char(); }),
+                        "test_punctuation_counts" => __xlate_catch(|| { self.test_punctuation_counts(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
         __errs
     }
     pub fn test_sample_is_exactly_54(&mut self) {
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (crate::core::general::story54::story54_char_count(SAMPLE.to_string())) as i128,
-            ),
-            __XlatePyVal::Int((54) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (crate::core::general::story54::normalize_story54_text(SAMPLE.to_string()))
-                    .to_string(),
-            ),
-            __XlatePyVal::Str((SAMPLE).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::general::story54::story54_char_count(SAMPLE.to_string()))) as i128), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::story54::normalize_story54_text(SAMPLE.to_string())).to_string()), __XlatePyVal::Str((SAMPLE).to_string()), self.__base.long_message, None);
     }
     pub fn test_newlines_are_removed(&mut self) {
-        let mut with_breaks = ({
-            let __start = 0;
-            let __stop = 54;
-            let __step = 9;
-            if __step == 0 {
-                __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
-            }
-            let mut __v = Vec::new();
-            let mut __i = __start;
-            while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
-                __v.push(__i);
-                __i += __step;
-            }
-            __v
-        }
-        .iter()
-        .cloned()
-        .map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None)))
-        .collect::<Vec<_>>()
-        .join("\n");
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (crate::core::general::story54::normalize_story54_text(with_breaks)).to_string(),
-            ),
-            __XlatePyVal::Str((SAMPLE).to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (crate::core::general::story54::story54_char_count(with_breaks)) as i128,
-            ),
-            __XlatePyVal::Int((54) as i128),
-            self.__base.long_message,
-            None,
-        );
+        let mut with_breaks = ({ let __start = 0; let __stop = 54; let __step = 9; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None))).collect::<Vec<_>>().join("\n");
+        __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::story54::normalize_story54_text(with_breaks)).to_string()), __XlatePyVal::Str((SAMPLE).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::general::story54::story54_char_count(with_breaks))) as i128), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);
     }
     pub fn test_surrounding_whitespace_is_stripped(&mut self) {
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (crate::core::general::story54::story54_char_count(format!(
-                    "{}{}",
-                    format!("{}{}", "  \n", SAMPLE),
-                    " \n"
-                ))) as i128,
-            ),
-            __XlatePyVal::Int((54) as i128),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::general::story54::story54_char_count(format!("{}{}", format!("{}{}", "  \n", SAMPLE), " \n")))) as i128), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);
     }
     pub fn test_inner_space_counts_as_a_char(&mut self) {
-        let mut spaced = format!(
-            "{}{}",
-            format!(
-                "{}{}",
-                __xlate_slice_str(&SAMPLE, None, Some(10 as i64), None),
-                " "
-            ),
-            __xlate_slice_str(&SAMPLE, Some(11 as i64), None, None)
-        );
-        __xlate_assert_eq(
-            __xlate_py_builtin("len", vec![__XlatePyVal::Str((spaced).to_string())]),
-            __XlatePyVal::Int((54) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((crate::core::general::story54::story54_char_count(spaced)) as i128),
-            __XlatePyVal::Int((54) as i128),
-            self.__base.long_message,
-            None,
-        );
+        let mut spaced = format!("{}{}", format!("{}{}", __xlate_slice_str(&SAMPLE, None, Some(10 as i64), None), " "), __xlate_slice_str(&SAMPLE, Some(11 as i64), None, None));
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Str((spaced).to_string())]), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::general::story54::story54_char_count(spaced))) as i128), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);
     }
     pub fn test_punctuation_counts(&mut self) {
         let mut stripped = SAMPLE.replace("、", "").replace("！", "");
-        __xlate_assert_cmp(
-            __XlatePyVal::Int(
-                (crate::core::general::story54::story54_char_count(stripped)) as i128,
-            ),
-            __XlatePyVal::Int((54) as i128),
-            "less",
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_cmp(__XlatePyVal::Int(((crate::core::general::story54::story54_char_count(stripped))) as i128), __XlatePyVal::Int(((54)) as i128), "less", self.__base.long_message, None);
     }
 }
 
@@ -6186,15 +4902,9 @@ pub struct RenderTest {
     pub __base: __XlateTestCase,
 }
 impl RenderTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6203,28 +4913,16 @@ impl RenderTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_render_returns_png_1080" => __xlate_catch(|| {
-                            self.test_render_returns_png_1080();
-                        }),
-                        "test_render_rejects_53_and_55" => __xlate_catch(|| {
-                            self.test_render_rejects_53_and_55();
-                        }),
-                        "test_render_accepts_newline_separated_input" => __xlate_catch(|| {
-                            self.test_render_accepts_newline_separated_input();
-                        }),
-                        "test_first_and_last_cells_have_ink" => __xlate_catch(|| {
-                            self.test_first_and_last_cells_have_ink();
-                        }),
+                        "test_render_returns_png_1080" => __xlate_catch(|| { self.test_render_returns_png_1080(); }),
+                        "test_render_rejects_53_and_55" => __xlate_catch(|| { self.test_render_rejects_53_and_55(); }),
+                        "test_render_accepts_newline_separated_input" => __xlate_catch(|| { self.test_render_accepts_newline_separated_input(); }),
+                        "test_first_and_last_cells_have_ink" => __xlate_catch(|| { self.test_first_and_last_cells_have_ink(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
@@ -6232,94 +4930,32 @@ impl RenderTest {
     }
     pub fn test_render_returns_png_1080(&mut self) {
         let mut data = crate::core::general::story54::render_story54_png(SAMPLE.to_string());
-        __xlate_assert_true(
-            __xlate_py_method(
-                __XlatePyVal::Bytes((data).clone()),
-                "startswith",
-                vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())],
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((data).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_render_rejects_53_and_55(&mut self) {
         let __ut_res_0 = __xlate_catch(|| {
-            crate::core::general::story54::render_story54_png(__xlate_slice_str(
-                &SAMPLE,
-                None,
-                Some(-1 as i64),
-                None,
-            ));
+            crate::core::general::story54::render_story54_png(__xlate_slice_str(&SAMPLE, None, Some(-1 as i64), None));
         });
-        let _ = __xlate_check_raises(
-            __ut_res_0,
-            "ValueError",
-            "ValueError",
-            None,
-            self.__base.long_message,
-            None,
-        );
+        let _ = __xlate_check_raises(__ut_res_0, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_1 = __xlate_catch(|| {
             crate::core::general::story54::render_story54_png(format!("{}{}", SAMPLE, "あ"));
         });
-        let _ = __xlate_check_raises(
-            __ut_res_1,
-            "ValueError",
-            "ValueError",
-            None,
-            self.__base.long_message,
-            None,
-        );
+        let _ = __xlate_check_raises(__ut_res_1, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_render_accepts_newline_separated_input(&mut self) {
-        let mut with_breaks = ({
-            let __start = 0;
-            let __stop = 54;
-            let __step = 9;
-            if __step == 0 {
-                __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
-            }
-            let mut __v = Vec::new();
-            let mut __i = __start;
-            while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
-                __v.push(__i);
-                __i += __step;
-            }
-            __v
-        }
-        .iter()
-        .cloned()
-        .map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None)))
-        .collect::<Vec<_>>()
-        .join("\n");
+        let mut with_breaks = ({ let __start = 0; let __stop = 54; let __step = 9; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| __xlate_slice_str(&SAMPLE, Some(i as i64), Some(i + 9 as i64), None))).collect::<Vec<_>>().join("\n");
         let mut data = crate::core::general::story54::render_story54_png(with_breaks);
-        __xlate_assert_true(
-            __xlate_py_method(
-                __XlatePyVal::Bytes((data).clone()),
-                "startswith",
-                vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())],
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((data).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
     }
     pub fn test_first_and_last_cells_have_ink(&mut self) {
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
         let mut cell_w = __floordiv(864, 6);
         let mut cell_h = __floordiv(864, 9);
         // UNIMPLEMENTED: function `has_ink` has unannotated parameter(s): cx, cy (tests/test_story54.py:75:8)
-        let mut first = (
-            108 + 5 * cell_w + __floordiv(cell_w, 2),
-            108 + __floordiv(cell_h, 2),
-        );
-        let mut last = (
-            108 + __floordiv(cell_w, 2),
-            108 + 8 * cell_h + __floordiv(cell_h, 2),
-        );
+        let mut first = (108 + 5 * cell_w + __floordiv(cell_w, 2), 108 + __floordiv(cell_h, 2));
+        let mut last = (108 + __floordiv(cell_w, 2), 108 + 8 * cell_h + __floordiv(cell_h, 2));
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -6329,15 +4965,9 @@ pub struct GenreReorgTest {
     pub __base: __XlateTestCase,
 }
 impl GenreReorgTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6346,292 +4976,55 @@ impl GenreReorgTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_make_image_genre_and_actions" => __xlate_catch(|| {
-                            self.test_make_image_genre_and_actions();
-                        }),
-                        "test_old_genres_gone_and_custom_cleaned" => __xlate_catch(|| {
-                            self.test_old_genres_gone_and_custom_cleaned();
-                        }),
-                        "test_aliases_for_saved_shortcuts" => __xlate_catch(|| {
-                            self.test_aliases_for_saved_shortcuts();
-                        }),
+                        "test_make_image_genre_and_actions" => __xlate_catch(|| { self.test_make_image_genre_and_actions(); }),
+                        "test_old_genres_gone_and_custom_cleaned" => __xlate_catch(|| { self.test_old_genres_gone_and_custom_cleaned(); }),
+                        "test_aliases_for_saved_shortcuts" => __xlate_catch(|| { self.test_aliases_for_saved_shortcuts(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
         __errs
     }
     pub fn test_make_image_genre_and_actions(&mut self) {
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __XlatePyVal::List(
-                    (crate::core::general::common::GENERAL_GENRES)
-                        .iter()
-                        .map(|__pyv_8| {
-                            let __pyt_9 = (__pyv_8);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_9.0).to_string()),
-                                {
-                                    let __pyt_10 = (&__pyt_9.1);
-                                    __XlatePyVal::Tuple(vec![
-                                        __XlatePyVal::Str((&__pyt_10.0).to_string()),
-                                        __XlatePyVal::Str((&__pyt_10.1).to_string()),
-                                    ])
-                                },
-                            ])
-                        })
-                        .collect(),
-                ),
-                __XlatePyVal::Str(("make_image").to_string()),
-            ),
-            __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str(("画像作成").to_string()),
-                __XlatePyVal::Str(("").to_string()),
-            ]),
-            self.__base.long_message,
-            None,
-        );
-        let mut values = crate::core::general::common::GENERAL_ACTIONS
-            .iter()
-            .find(|(__k, _)| *__k == "make_image")
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_label, v) = __comp_item.clone();
-                Some(v)
-            })
-            .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        let mut labels = crate::core::general::common::GENERAL_ACTIONS
-            .iter()
-            .find(|(__k, _)| *__k == "make_image")
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (label, v) = __comp_item.clone();
-                Some((v, label))
-            })
-            .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_8| { let __pyt_9 = (__pyv_8); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_9.0).to_string()), { let __pyt_10 = (&__pyt_9.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_10.0).to_string()), __XlatePyVal::Str((&__pyt_10.1).to_string())]) }]) }).collect()), __XlatePyVal::Str(("make_image").to_string())), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("画像作成").to_string()), __XlatePyVal::Str(("").to_string())]), self.__base.long_message, None);
+        let mut values = crate::core::general::common::GENERAL_ACTIONS.iter().find(|(__k, _)| *__k == "make_image").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))).into_iter().filter_map(|__comp_item| { let (_label, v) = __comp_item.clone(); Some(v) }).collect::<Vec<_>>();
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        let mut labels = crate::core::general::common::GENERAL_ACTIONS.iter().find(|(__k, _)| *__k == "make_image").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))).into_iter().filter_map(|__comp_item| { let (label, v) = __comp_item.clone(); Some((v, label)) }).collect::<std::collections::HashMap<_, _>>();
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_old_genres_gone_and_custom_cleaned(&mut self) {
-        __xlate_assert_not_in(
-            __XlatePyVal::Str(("meme").to_string()),
-            __XlatePyVal::List(
-                (crate::core::general::common::GENERAL_GENRES)
-                    .iter()
-                    .map(|__pyv_14| {
-                        let __pyt_15 = (__pyv_14);
-                        __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_15.0).to_string()), {
-                            let __pyt_16 = (&__pyt_15.1);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_16.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_16.1).to_string()),
-                            ])
-                        }])
-                    })
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_not_in(
-            __XlatePyVal::Str(("meme").to_string()),
-            __XlatePyVal::List(
-                (crate::core::general::common::GENERAL_ACTIONS)
-                    .iter()
-                    .map(|__pyv_21| {
-                        let __pyt_22 = (__pyv_21);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_22.0).to_string()),
-                            __XlatePyVal::List(
-                                (&__pyt_22.1)
-                                    .iter()
-                                    .map(|__pyv_23| {
-                                        let __pyt_24 = (__pyv_23);
-                                        __XlatePyVal::Tuple(vec![
-                                            __XlatePyVal::Str((&__pyt_24.0).to_string()),
-                                            __XlatePyVal::Str((&__pyt_24.1).to_string()),
-                                        ])
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_not_in(
-            __XlatePyVal::Str(("miq").to_string()),
-            __XlatePyVal::List(
-                (crate::core::general::common::GENERAL_GENRES)
-                    .iter()
-                    .map(|__pyv_28| {
-                        let __pyt_29 = (__pyv_28);
-                        __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_29.0).to_string()), {
-                            let __pyt_30 = (&__pyt_29.1);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_30.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_30.1).to_string()),
-                            ])
-                        }])
-                    })
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        let mut custom_values = crate::core::general::common::GENERAL_ACTIONS
-            .iter()
-            .find(|(__k, _)| *__k == "custom")
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom")))
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_label, v) = __comp_item.clone();
-                Some(v)
-            })
-            .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __xlate_py_builtin(
-                "len",
-                vec![__XlatePyVal::List(
-                    (crate::core::general::common::GENERAL_GENRES)
-                        .iter()
-                        .map(|__pyv_37| {
-                            let __pyt_38 = (__pyv_37);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_38.0).to_string()),
-                                {
-                                    let __pyt_39 = (&__pyt_38.1);
-                                    __XlatePyVal::Tuple(vec![
-                                        __XlatePyVal::Str((&__pyt_39.0).to_string()),
-                                        __XlatePyVal::Str((&__pyt_39.1).to_string()),
-                                    ])
-                                },
-                            ])
-                        })
-                        .collect(),
-                )],
-            ),
-            __XlatePyVal::Int((13) as i128),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_not_in(__XlatePyVal::Str(("meme").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_14| { let __pyt_15 = (__pyv_14); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_15.0).to_string()), { let __pyt_16 = (&__pyt_15.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_16.0).to_string()), __XlatePyVal::Str((&__pyt_16.1).to_string())]) }]) }).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("meme").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_ACTIONS)).iter().map(|__pyv_21| { let __pyt_22 = (__pyv_21); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_22.0).to_string()), __XlatePyVal::List(((&__pyt_22.1)).iter().map(|__pyv_23| { let __pyt_24 = (__pyv_23); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_24.0).to_string()), __XlatePyVal::Str((&__pyt_24.1).to_string())]) }).collect())]) }).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("miq").to_string()), __XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_28| { let __pyt_29 = (__pyv_28); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_29.0).to_string()), { let __pyt_30 = (&__pyt_29.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_30.0).to_string()), __XlatePyVal::Str((&__pyt_30.1).to_string())]) }]) }).collect()), self.__base.long_message, None);
+        let mut custom_values = crate::core::general::common::GENERAL_ACTIONS.iter().find(|(__k, _)| *__k == "custom").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom"))).into_iter().filter_map(|__comp_item| { let (_label, v) = __comp_item.clone(); Some(v) }).collect::<std::collections::HashSet<_>>();
+        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List(((crate::core::general::common::GENERAL_GENRES)).iter().map(|__pyv_37| { let __pyt_38 = (__pyv_37); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_38.0).to_string()), { let __pyt_39 = (&__pyt_38.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_39.0).to_string()), __XlatePyVal::Str((&__pyt_39.1).to_string())]) }]) }).collect())]), __XlatePyVal::Int(((13)) as i128), self.__base.long_message, None);
     }
     pub fn test_aliases_for_saved_shortcuts(&mut self) {
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __XlatePyVal::List(
-                    (crate::core::general::common::GENERAL_GENRE_ALIASES)
-                        .iter()
-                        .map(|__pyv_44| {
-                            let __pyt_45 = (__pyv_44);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_45.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_45.1).to_string()),
-                            ])
-                        })
-                        .collect(),
-                ),
-                __XlatePyVal::Str(("meme").to_string()),
-            ),
-            __XlatePyVal::Str(("make_image").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __XlatePyVal::List(
-                    (crate::core::general::common::GENERAL_GENRE_ALIASES)
-                        .iter()
-                        .map(|__pyv_50| {
-                            let __pyt_51 = (__pyv_50);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_51.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_51.1).to_string()),
-                            ])
-                        })
-                        .collect(),
-                ),
-                __XlatePyVal::Str(("miq").to_string()),
-            ),
-            __XlatePyVal::Str(("make_image").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __XlatePyVal::List(
-                    (crate::core::general::common::GENERAL_GENRE_ALIASES)
-                        .iter()
-                        .map(|__pyv_56| {
-                            let __pyt_57 = (__pyv_56);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_57.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_57.1).to_string()),
-                            ])
-                        })
-                        .collect(),
-                ),
-                __XlatePyVal::Str(("translation").to_string()),
-            ),
-            __XlatePyVal::Str(("custom").to_string()),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List(((crate::core::general::common::GENERAL_GENRE_ALIASES)).iter().map(|__pyv_44| { let __pyt_45 = (__pyv_44); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_45.0).to_string()), __XlatePyVal::Str((&__pyt_45.1).to_string())]) }).collect()), __XlatePyVal::Str(("meme").to_string())), __XlatePyVal::Str(("make_image").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List(((crate::core::general::common::GENERAL_GENRE_ALIASES)).iter().map(|__pyv_50| { let __pyt_51 = (__pyv_50); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_51.0).to_string()), __XlatePyVal::Str((&__pyt_51.1).to_string())]) }).collect()), __XlatePyVal::Str(("miq").to_string())), __XlatePyVal::Str(("make_image").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List(((crate::core::general::common::GENERAL_GENRE_ALIASES)).iter().map(|__pyv_56| { let __pyt_57 = (__pyv_56); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_57.0).to_string()), __XlatePyVal::Str((&__pyt_57.1).to_string())]) }).collect()), __XlatePyVal::Str(("translation").to_string())), __XlatePyVal::Str(("custom").to_string()), self.__base.long_message, None);
     }
 }
 
 pub fn _ai_candidate_ids() -> HashSet<String> {
     // project import `core.general` resolved via crate::
     let mut registry = crate::core::general::action_registry::default_registry();
-    registry
-        .all()
-        .iter()
-        .filter(|spec| {
-            ((**spec).surfaces.contains(&"aitools")
-                && (**spec).risk.as_str() != "blocked"
-                && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
-                    .contains(&(**spec).id))
-        })
-        .map(|spec| ((*spec).id).clone())
-        .collect::<std::collections::HashSet<_>>()
+    registry.all().iter().filter(|spec| ((**spec).surfaces.contains(&"aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&(**spec).id))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>()
 }
 
 pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateTestCase::new(),
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new() } }
     pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-        };
+        let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6640,25 +5033,15 @@ impl RegistryTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_story54_registered_under_make_image" => __xlate_catch(|| {
-                            self.test_story54_registered_under_make_image();
-                        }),
-                        "test_moved_actions_keep_ids_and_genre" => __xlate_catch(|| {
-                            self.test_moved_actions_keep_ids_and_genre();
-                        }),
-                        "test_story54_blocked_for_ai" => __xlate_catch(|| {
-                            self.test_story54_blocked_for_ai();
-                        }),
+                        "test_story54_registered_under_make_image" => __xlate_catch(|| { self.test_story54_registered_under_make_image(); }),
+                        "test_moved_actions_keep_ids_and_genre" => __xlate_catch(|| { self.test_moved_actions_keep_ids_and_genre(); }),
+                        "test_story54_blocked_for_ai" => __xlate_catch(|| { self.test_story54_blocked_for_ai(); }),
                         _ => Ok(()),
                     };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __res { __errs.push(__e); }
                 }
                 __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) {
-                        __errs.push(__e);
-                    }
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
                 }
             }
         }
@@ -6668,1643 +5051,626 @@ impl RegistryTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut spec = registry.get("general:story54".to_string(), { None });
-        {
-            let __v = match &(spec) {
-                Some(__pyv_61) => {
-                    let __pyo_62 = (__pyv_61);
-                    __XlatePyVal::Object(
-                        format!("{:?}", __pyo_62),
-                        "ActionSpec".to_string(),
-                        vec![
-                            (
-                                "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.id).to_string()),
-                            ),
-                            (
-                                "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.root).to_string()),
-                            ),
-                            (
-                                "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.value).to_string()),
-                            ),
-                            (
-                                "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.label).to_string()),
-                            ),
-                            (
-                                "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.genre).to_string()),
-                            ),
-                            (
-                                "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.genre_label).to_string()),
-                            ),
-                            (
-                                "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.description).to_string()),
-                            ),
-                            (
-                                "permission".to_string(),
-                                match (&__pyo_62.permission) {
-                                    Some(__pyv_63) => __XlatePyVal::Str((__pyv_63).to_string()),
-                                    None => __XlatePyVal::Null,
-                                },
-                            ),
-                            (
-                                "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.risk).to_string()),
-                            ),
-                            (
-                                "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_62.executor).to_string()),
-                            ),
-                        ],
-                        vec!["ActionSpec".to_string()],
-                    )
-                }
-                None => __XlatePyVal::Null,
-            };
-            if matches!(__v, __XlatePyVal::Null) {
-                __xlate_assert_fail(
-                    self.__base.long_message,
-                    "unexpectedly None".to_string(),
-                    None,
-                );
-            }
-        };
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                ((spec)
-                    .as_ref()
-                    .expect("NoneType has no attribute")
-                    .genre
-                    .clone())
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("make_image").to_string()),
-            self.__base.long_message,
-            None,
-        );
+        { let __v = match &(spec) { Some(__pyv_61) => { let __pyo_62 = (__pyv_61); __XlatePyVal::Object(format!("{:?}", __pyo_62), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_62.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_62.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_62.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_62.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_62.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_62.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_62.description).to_string())), ("permission".to_string(), match (&__pyo_62.permission) { Some(__pyv_63) => __XlatePyVal::Str((__pyv_63).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_62.risk).to_string())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_62.executor).to_string()))], vec!["ActionSpec".to_string()]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __xlate_assert_eq(__XlatePyVal::Str(((spec).as_ref().expect("NoneType has no attribute").genre.clone()).to_string()), __XlatePyVal::Str(("make_image").to_string()), self.__base.long_message, None);
     }
     pub fn test_moved_actions_keep_ids_and_genre(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        for value in {
-            let __t = ((
-                "meme_create".to_string(),
-                "meme_help".to_string(),
-                "miq_settings".to_string(),
-            ));
-            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-        } {
+        for value in { let __t = (("meme_create".to_string(), "meme_help".to_string(), "miq_settings".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let mut spec = registry.get(format!("general:{}", value), { None });
-            {
-                let __v = match &(spec) {
-                    Some(__pyv_67) => {
-                        let __pyo_68 = (__pyv_67);
-                        __XlatePyVal::Object(
-                            format!("{:?}", __pyo_68),
-                            "ActionSpec".to_string(),
-                            vec![
-                                (
-                                    "id".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.id).to_string()),
-                                ),
-                                (
-                                    "root".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.root).to_string()),
-                                ),
-                                (
-                                    "value".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.value).to_string()),
-                                ),
-                                (
-                                    "label".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.label).to_string()),
-                                ),
-                                (
-                                    "genre".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.genre).to_string()),
-                                ),
-                                (
-                                    "genre_label".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.genre_label).to_string()),
-                                ),
-                                (
-                                    "description".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.description).to_string()),
-                                ),
-                                (
-                                    "permission".to_string(),
-                                    match (&__pyo_68.permission) {
-                                        Some(__pyv_69) => __XlatePyVal::Str((__pyv_69).to_string()),
-                                        None => __XlatePyVal::Null,
-                                    },
-                                ),
-                                (
-                                    "risk".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.risk).to_string()),
-                                ),
-                                (
-                                    "executor".to_string(),
-                                    __XlatePyVal::Str((&__pyo_68.executor).to_string()),
-                                ),
-                            ],
-                            vec!["ActionSpec".to_string()],
-                        )
-                    }
-                    None => __XlatePyVal::Null,
-                };
-                if matches!(__v, __XlatePyVal::Null) {
-                    __xlate_assert_fail(
-                        self.__base.long_message,
-                        "unexpectedly None".to_string(),
-                        Some(format!("{}", value)),
-                    );
-                }
-            };
-            __xlate_assert_eq(
-                __XlatePyVal::Str(
-                    ((spec)
-                        .as_ref()
-                        .expect("NoneType has no attribute")
-                        .genre
-                        .clone())
-                    .to_string(),
-                ),
-                __XlatePyVal::Str(("make_image").to_string()),
-                self.__base.long_message,
-                Some(format!("{}", value)),
-            );
+            { let __v = match &(spec) { Some(__pyv_67) => { let __pyo_68 = (__pyv_67); __XlatePyVal::Object(format!("{:?}", __pyo_68), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_68.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_68.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_68.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_68.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_68.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_68.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_68.description).to_string())), ("permission".to_string(), match (&__pyo_68.permission) { Some(__pyv_69) => __XlatePyVal::Str((__pyv_69).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_68.risk).to_string())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_68.executor).to_string()))], vec!["ActionSpec".to_string()]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), Some(format!("{}", value))); } };
+            __xlate_assert_eq(__XlatePyVal::Str(((spec).as_ref().expect("NoneType has no attribute").genre.clone()).to_string()), __XlatePyVal::Str(("make_image").to_string()), self.__base.long_message, Some(format!("{}", value)));
         }
     }
     pub fn test_story54_blocked_for_ai(&mut self) {
         // project import `core.general` resolved via crate::
-        __xlate_assert_in(
-            __XlatePyVal::Str(("general:story54").to_string()),
-            __XlatePyVal::Set(
-                (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
-                    .iter()
-                    .map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_not_in(
-            __XlatePyVal::Str(("general:story54").to_string()),
-            __XlatePyVal::Set(
-                (_ai_candidate_ids())
-                    .iter()
-                    .map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string()))
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_in(__XlatePyVal::Str(("general:story54").to_string()), __XlatePyVal::Set((crate::core::general::action_registry::__data_AI_BLOCKED_IDS()).iter().map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("general:story54").to_string()), __XlatePyVal::Set((_ai_candidate_ids()).iter().map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string())).collect()), self.__base.long_message, None);
     }
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROOT = std::path::Path::new(
-            &std::path::Path::new(&__xlate_abspath(&std::path::PathBuf::from(file!())))
-                .parent()
-                .map(|__s| __s.to_string_lossy().into_owned())
-                .unwrap_or_default(),
-        )
-        .parent()
-        .map(|__s| __s.to_string_lossy().into_owned())
-        .unwrap_or_default();
+        let mut ROOT = std::path::Path::new(&std::path::Path::new(&__xlate_abspath(&std::path::PathBuf::from(file!()))).parent().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default()).parent().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default();
         if !Vec::<String>::new().contains(&(ROOT)) {
-            {
-                let _ = 0;
-                let _ = ROOT;
-            };
+            { let _ = 0; let _ = ROOT; };
         }
         {
-            let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
-            let mut __ut_result = __XlateTestResult::new(&__ut_opts);
-            for __ut_name in __ut_opts.names.clone() {
-                if !__xlate_test_name_known(
-                    &__ut_opts,
-                    &__ut_name,
-                    "tests.test_story54",
-                    &[
-                        (
-                            "NormalizeTest",
-                            &[
-                                "test_inner_space_counts_as_a_char",
-                                "test_newlines_are_removed",
-                                "test_punctuation_counts",
-                                "test_sample_is_exactly_54",
-                                "test_surrounding_whitespace_is_stripped",
-                            ],
-                        ),
-                        (
-                            "RenderTest",
-                            &[
-                                "test_first_and_last_cells_have_ink",
-                                "test_render_accepts_newline_separated_input",
-                                "test_render_rejects_53_and_55",
-                                "test_render_returns_png_1080",
-                            ],
-                        ),
-                        (
-                            "GenreReorgTest",
-                            &[
-                                "test_aliases_for_saved_shortcuts",
-                                "test_make_image_genre_and_actions",
-                                "test_old_genres_gone_and_custom_cleaned",
-                            ],
-                        ),
-                        (
-                            "RegistryTest",
-                            &[
-                                "test_moved_actions_keep_ids_and_genre",
-                                "test_story54_blocked_for_ai",
-                                "test_story54_registered_under_make_image",
-                            ],
-                        ),
-                    ],
-                ) {
-                    __ut_result.failed_test(&__ut_name, "tests.test_story54");
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "GenreReorgTest",
-                "test_aliases_for_saved_shortcuts",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "GenreReorgTest",
-                "test_make_image_genre_and_actions",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "GenreReorgTest",
-                "test_old_genres_gone_and_custom_cleaned",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "GenreReorgTest",
-                        "test_aliases_for_saved_shortcuts",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_aliases_for_saved_shortcuts (tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_aliases_for_saved_shortcuts (tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts)", "tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = GenreReorgTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_aliases_for_saved_shortcuts();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_aliases_for_saved_shortcuts (tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts)", "tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "GenreReorgTest",
-                        "test_make_image_genre_and_actions",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_make_image_genre_and_actions (tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_make_image_genre_and_actions (tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions)", "tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = GenreReorgTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_make_image_genre_and_actions();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_make_image_genre_and_actions (tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions)", "tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "GenreReorgTest",
-                        "test_old_genres_gone_and_custom_cleaned",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_old_genres_gone_and_custom_cleaned (tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_old_genres_gone_and_custom_cleaned (tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned)", "tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = GenreReorgTest::new();
-                        __ut_case.__base.test_id = "tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_old_genres_gone_and_custom_cleaned();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_old_genres_gone_and_custom_cleaned (tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned)", "tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "NormalizeTest",
-                "test_inner_space_counts_as_a_char",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "NormalizeTest",
-                "test_newlines_are_removed",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "NormalizeTest",
-                "test_punctuation_counts",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "NormalizeTest",
-                "test_sample_is_exactly_54",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "NormalizeTest",
-                "test_surrounding_whitespace_is_stripped",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "NormalizeTest",
-                        "test_inner_space_counts_as_a_char",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_inner_space_counts_as_a_char (tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_inner_space_counts_as_a_char (tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char)", "tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = NormalizeTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_inner_space_counts_as_a_char();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_inner_space_counts_as_a_char (tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char)", "tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "NormalizeTest",
-                        "test_newlines_are_removed",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_newlines_are_removed (tests.test_story54.NormalizeTest.test_newlines_are_removed)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_newlines_are_removed (tests.test_story54.NormalizeTest.test_newlines_are_removed)", "tests.test_story54.NormalizeTest.test_newlines_are_removed", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = NormalizeTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.NormalizeTest.test_newlines_are_removed"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_newlines_are_removed();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_newlines_are_removed (tests.test_story54.NormalizeTest.test_newlines_are_removed)", "tests.test_story54.NormalizeTest.test_newlines_are_removed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "NormalizeTest",
-                        "test_punctuation_counts",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_punctuation_counts (tests.test_story54.NormalizeTest.test_punctuation_counts)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_punctuation_counts (tests.test_story54.NormalizeTest.test_punctuation_counts)", "tests.test_story54.NormalizeTest.test_punctuation_counts", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = NormalizeTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.NormalizeTest.test_punctuation_counts".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_punctuation_counts();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_punctuation_counts (tests.test_story54.NormalizeTest.test_punctuation_counts)", "tests.test_story54.NormalizeTest.test_punctuation_counts", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "NormalizeTest",
-                        "test_sample_is_exactly_54",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_sample_is_exactly_54 (tests.test_story54.NormalizeTest.test_sample_is_exactly_54)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_sample_is_exactly_54 (tests.test_story54.NormalizeTest.test_sample_is_exactly_54)", "tests.test_story54.NormalizeTest.test_sample_is_exactly_54", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = NormalizeTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.NormalizeTest.test_sample_is_exactly_54"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_sample_is_exactly_54();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_sample_is_exactly_54 (tests.test_story54.NormalizeTest.test_sample_is_exactly_54)", "tests.test_story54.NormalizeTest.test_sample_is_exactly_54", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "NormalizeTest",
-                        "test_surrounding_whitespace_is_stripped",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_surrounding_whitespace_is_stripped (tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_surrounding_whitespace_is_stripped (tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped)", "tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = NormalizeTest::new();
-                        __ut_case.__base.test_id = "tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_surrounding_whitespace_is_stripped();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_surrounding_whitespace_is_stripped (tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped)", "tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "RegistryTest",
-                "test_moved_actions_keep_ids_and_genre",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "RegistryTest",
-                "test_story54_blocked_for_ai",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "RegistryTest",
-                "test_story54_registered_under_make_image",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "RegistryTest",
-                        "test_moved_actions_keep_ids_and_genre",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_moved_actions_keep_ids_and_genre (tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_moved_actions_keep_ids_and_genre (tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre)", "tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = RegistryTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_moved_actions_keep_ids_and_genre();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_moved_actions_keep_ids_and_genre (tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre)", "tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "RegistryTest",
-                        "test_story54_blocked_for_ai",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_story54_blocked_for_ai (tests.test_story54.RegistryTest.test_story54_blocked_for_ai)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_story54_blocked_for_ai (tests.test_story54.RegistryTest.test_story54_blocked_for_ai)", "tests.test_story54.RegistryTest.test_story54_blocked_for_ai", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = RegistryTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.RegistryTest.test_story54_blocked_for_ai"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_story54_blocked_for_ai();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_story54_blocked_for_ai (tests.test_story54.RegistryTest.test_story54_blocked_for_ai)", "tests.test_story54.RegistryTest.test_story54_blocked_for_ai", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "RegistryTest",
-                        "test_story54_registered_under_make_image",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_story54_registered_under_make_image (tests.test_story54.RegistryTest.test_story54_registered_under_make_image)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_story54_registered_under_make_image (tests.test_story54.RegistryTest.test_story54_registered_under_make_image)", "tests.test_story54.RegistryTest.test_story54_registered_under_make_image", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = RegistryTest::new();
-                        __ut_case.__base.test_id = "tests.test_story54.RegistryTest.test_story54_registered_under_make_image".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_story54_registered_under_make_image();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_story54_registered_under_make_image (tests.test_story54.RegistryTest.test_story54_registered_under_make_image)", "tests.test_story54.RegistryTest.test_story54_registered_under_make_image", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "RenderTest",
-                "test_first_and_last_cells_have_ink",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "RenderTest",
-                "test_render_accepts_newline_separated_input",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "RenderTest",
-                "test_render_rejects_53_and_55",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_story54",
-                "RenderTest",
-                "test_render_returns_png_1080",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "RenderTest",
-                        "test_first_and_last_cells_have_ink",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_first_and_last_cells_have_ink (tests.test_story54.RenderTest.test_first_and_last_cells_have_ink)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_first_and_last_cells_have_ink (tests.test_story54.RenderTest.test_first_and_last_cells_have_ink)", "tests.test_story54.RenderTest.test_first_and_last_cells_have_ink", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = RenderTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.RenderTest.test_first_and_last_cells_have_ink"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_first_and_last_cells_have_ink();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_first_and_last_cells_have_ink (tests.test_story54.RenderTest.test_first_and_last_cells_have_ink)", "tests.test_story54.RenderTest.test_first_and_last_cells_have_ink", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "RenderTest",
-                        "test_render_accepts_newline_separated_input",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_render_accepts_newline_separated_input (tests.test_story54.RenderTest.test_render_accepts_newline_separated_input)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_render_accepts_newline_separated_input (tests.test_story54.RenderTest.test_render_accepts_newline_separated_input)", "tests.test_story54.RenderTest.test_render_accepts_newline_separated_input", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = RenderTest::new();
-                        __ut_case.__base.test_id = "tests.test_story54.RenderTest.test_render_accepts_newline_separated_input".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_render_accepts_newline_separated_input();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_render_accepts_newline_separated_input (tests.test_story54.RenderTest.test_render_accepts_newline_separated_input)", "tests.test_story54.RenderTest.test_render_accepts_newline_separated_input", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "RenderTest",
-                        "test_render_rejects_53_and_55",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_render_rejects_53_and_55 (tests.test_story54.RenderTest.test_render_rejects_53_and_55)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_render_rejects_53_and_55 (tests.test_story54.RenderTest.test_render_rejects_53_and_55)", "tests.test_story54.RenderTest.test_render_rejects_53_and_55", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = RenderTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.RenderTest.test_render_rejects_53_and_55"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_render_rejects_53_and_55();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_render_rejects_53_and_55 (tests.test_story54.RenderTest.test_render_rejects_53_and_55)", "tests.test_story54.RenderTest.test_render_rejects_53_and_55", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_story54",
-                        "RenderTest",
-                        "test_render_returns_png_1080",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_render_returns_png_1080 (tests.test_story54.RenderTest.test_render_returns_png_1080)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_render_returns_png_1080 (tests.test_story54.RenderTest.test_render_returns_png_1080)", "tests.test_story54.RenderTest.test_render_returns_png_1080", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = RenderTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_story54.RenderTest.test_render_returns_png_1080"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_render_returns_png_1080();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_render_returns_png_1080 (tests.test_story54.RenderTest.test_render_returns_png_1080)", "tests.test_story54.RenderTest.test_render_returns_png_1080", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            let __ut_success = __ut_result.summary();
-            if true {
-                std::process::exit(
-                    if __ut_result.tests_run == 0
-                        && __ut_result.skipped == 0
-                        && __ut_result.failures.is_empty()
-                        && __ut_result.errors.is_empty()
-                    {
-                        5
-                    } else if __ut_success {
-                        0
-                    } else {
-                        1
-                    },
-                );
-            }
-            __XlateTestProgram {
-                result: __XlateTestSummary {
-                    success: __ut_success,
-                    tests_run: __ut_result.tests_run,
-                    failures: __ut_result.failures.len() as i64,
-                    errors: __ut_result.errors.len() as i64,
-                    skipped: __ut_result.skipped,
-                },
-            }
-        };
+let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
+let mut __ut_result = __XlateTestResult::new(&__ut_opts);
+for __ut_name in __ut_opts.names.clone() { if !__xlate_test_name_known(&__ut_opts, &__ut_name, "tests.test_story54", &[("NormalizeTest", &["test_inner_space_counts_as_a_char", "test_newlines_are_removed", "test_punctuation_counts", "test_sample_is_exactly_54", "test_surrounding_whitespace_is_stripped"]), ("RenderTest", &["test_first_and_last_cells_have_ink", "test_render_accepts_newline_separated_input", "test_render_rejects_53_and_55", "test_render_returns_png_1080"]), ("GenreReorgTest", &["test_aliases_for_saved_shortcuts", "test_make_image_genre_and_actions", "test_old_genres_gone_and_custom_cleaned"]), ("RegistryTest", &["test_moved_actions_keep_ids_and_genre", "test_story54_blocked_for_ai", "test_story54_registered_under_make_image"])]) { __ut_result.failed_test(&__ut_name, "tests.test_story54"); } }
+if (__xlate_test_selected(&__ut_opts, "tests.test_story54", "GenreReorgTest", "test_aliases_for_saved_shortcuts") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "GenreReorgTest", "test_make_image_genre_and_actions") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "GenreReorgTest", "test_old_genres_gone_and_custom_cleaned")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "GenreReorgTest", "test_aliases_for_saved_shortcuts") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_aliases_for_saved_shortcuts (tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_aliases_for_saved_shortcuts (tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts)", "tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = GenreReorgTest::new();
+__ut_case.__base.test_id = "tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_aliases_for_saved_shortcuts(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_aliases_for_saved_shortcuts (tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts)", "tests.test_story54.GenreReorgTest.test_aliases_for_saved_shortcuts", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "GenreReorgTest", "test_make_image_genre_and_actions") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_make_image_genre_and_actions (tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_make_image_genre_and_actions (tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions)", "tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = GenreReorgTest::new();
+__ut_case.__base.test_id = "tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_make_image_genre_and_actions(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_make_image_genre_and_actions (tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions)", "tests.test_story54.GenreReorgTest.test_make_image_genre_and_actions", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "GenreReorgTest", "test_old_genres_gone_and_custom_cleaned") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_old_genres_gone_and_custom_cleaned (tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_old_genres_gone_and_custom_cleaned (tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned)", "tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = GenreReorgTest::new();
+__ut_case.__base.test_id = "tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_old_genres_gone_and_custom_cleaned(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_old_genres_gone_and_custom_cleaned (tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned)", "tests.test_story54.GenreReorgTest.test_old_genres_gone_and_custom_cleaned", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_inner_space_counts_as_a_char") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_newlines_are_removed") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_punctuation_counts") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_sample_is_exactly_54") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_surrounding_whitespace_is_stripped")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_inner_space_counts_as_a_char") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_inner_space_counts_as_a_char (tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_inner_space_counts_as_a_char (tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char)", "tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = NormalizeTest::new();
+__ut_case.__base.test_id = "tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_inner_space_counts_as_a_char(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_inner_space_counts_as_a_char (tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char)", "tests.test_story54.NormalizeTest.test_inner_space_counts_as_a_char", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_newlines_are_removed") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_newlines_are_removed (tests.test_story54.NormalizeTest.test_newlines_are_removed)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_newlines_are_removed (tests.test_story54.NormalizeTest.test_newlines_are_removed)", "tests.test_story54.NormalizeTest.test_newlines_are_removed", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = NormalizeTest::new();
+__ut_case.__base.test_id = "tests.test_story54.NormalizeTest.test_newlines_are_removed".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_newlines_are_removed(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_newlines_are_removed (tests.test_story54.NormalizeTest.test_newlines_are_removed)", "tests.test_story54.NormalizeTest.test_newlines_are_removed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_punctuation_counts") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_punctuation_counts (tests.test_story54.NormalizeTest.test_punctuation_counts)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_punctuation_counts (tests.test_story54.NormalizeTest.test_punctuation_counts)", "tests.test_story54.NormalizeTest.test_punctuation_counts", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = NormalizeTest::new();
+__ut_case.__base.test_id = "tests.test_story54.NormalizeTest.test_punctuation_counts".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_punctuation_counts(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_punctuation_counts (tests.test_story54.NormalizeTest.test_punctuation_counts)", "tests.test_story54.NormalizeTest.test_punctuation_counts", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_sample_is_exactly_54") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_sample_is_exactly_54 (tests.test_story54.NormalizeTest.test_sample_is_exactly_54)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_sample_is_exactly_54 (tests.test_story54.NormalizeTest.test_sample_is_exactly_54)", "tests.test_story54.NormalizeTest.test_sample_is_exactly_54", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = NormalizeTest::new();
+__ut_case.__base.test_id = "tests.test_story54.NormalizeTest.test_sample_is_exactly_54".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_sample_is_exactly_54(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_sample_is_exactly_54 (tests.test_story54.NormalizeTest.test_sample_is_exactly_54)", "tests.test_story54.NormalizeTest.test_sample_is_exactly_54", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "NormalizeTest", "test_surrounding_whitespace_is_stripped") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_surrounding_whitespace_is_stripped (tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_surrounding_whitespace_is_stripped (tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped)", "tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = NormalizeTest::new();
+__ut_case.__base.test_id = "tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_surrounding_whitespace_is_stripped(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_surrounding_whitespace_is_stripped (tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped)", "tests.test_story54.NormalizeTest.test_surrounding_whitespace_is_stripped", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_story54", "RegistryTest", "test_moved_actions_keep_ids_and_genre") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "RegistryTest", "test_story54_blocked_for_ai") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "RegistryTest", "test_story54_registered_under_make_image")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "RegistryTest", "test_moved_actions_keep_ids_and_genre") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_moved_actions_keep_ids_and_genre (tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_moved_actions_keep_ids_and_genre (tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre)", "tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = RegistryTest::new();
+__ut_case.__base.test_id = "tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_moved_actions_keep_ids_and_genre(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_moved_actions_keep_ids_and_genre (tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre)", "tests.test_story54.RegistryTest.test_moved_actions_keep_ids_and_genre", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "RegistryTest", "test_story54_blocked_for_ai") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_story54_blocked_for_ai (tests.test_story54.RegistryTest.test_story54_blocked_for_ai)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_story54_blocked_for_ai (tests.test_story54.RegistryTest.test_story54_blocked_for_ai)", "tests.test_story54.RegistryTest.test_story54_blocked_for_ai", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = RegistryTest::new();
+__ut_case.__base.test_id = "tests.test_story54.RegistryTest.test_story54_blocked_for_ai".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_story54_blocked_for_ai(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_story54_blocked_for_ai (tests.test_story54.RegistryTest.test_story54_blocked_for_ai)", "tests.test_story54.RegistryTest.test_story54_blocked_for_ai", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "RegistryTest", "test_story54_registered_under_make_image") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_story54_registered_under_make_image (tests.test_story54.RegistryTest.test_story54_registered_under_make_image)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_story54_registered_under_make_image (tests.test_story54.RegistryTest.test_story54_registered_under_make_image)", "tests.test_story54.RegistryTest.test_story54_registered_under_make_image", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = RegistryTest::new();
+__ut_case.__base.test_id = "tests.test_story54.RegistryTest.test_story54_registered_under_make_image".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_story54_registered_under_make_image(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_story54_registered_under_make_image (tests.test_story54.RegistryTest.test_story54_registered_under_make_image)", "tests.test_story54.RegistryTest.test_story54_registered_under_make_image", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+if (__xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_first_and_last_cells_have_ink") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_render_accepts_newline_separated_input") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_render_rejects_53_and_55") || __xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_render_returns_png_1080")) && !__ut_result.should_stop() {
+let __ut_class_skip: Option<String> = None;
+let mut __ut_class_ok = true;
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_first_and_last_cells_have_ink") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_first_and_last_cells_have_ink (tests.test_story54.RenderTest.test_first_and_last_cells_have_ink)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_first_and_last_cells_have_ink (tests.test_story54.RenderTest.test_first_and_last_cells_have_ink)", "tests.test_story54.RenderTest.test_first_and_last_cells_have_ink", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = RenderTest::new();
+__ut_case.__base.test_id = "tests.test_story54.RenderTest.test_first_and_last_cells_have_ink".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_first_and_last_cells_have_ink(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_first_and_last_cells_have_ink (tests.test_story54.RenderTest.test_first_and_last_cells_have_ink)", "tests.test_story54.RenderTest.test_first_and_last_cells_have_ink", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_render_accepts_newline_separated_input") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_render_accepts_newline_separated_input (tests.test_story54.RenderTest.test_render_accepts_newline_separated_input)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_render_accepts_newline_separated_input (tests.test_story54.RenderTest.test_render_accepts_newline_separated_input)", "tests.test_story54.RenderTest.test_render_accepts_newline_separated_input", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = RenderTest::new();
+__ut_case.__base.test_id = "tests.test_story54.RenderTest.test_render_accepts_newline_separated_input".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_render_accepts_newline_separated_input(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_render_accepts_newline_separated_input (tests.test_story54.RenderTest.test_render_accepts_newline_separated_input)", "tests.test_story54.RenderTest.test_render_accepts_newline_separated_input", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_render_rejects_53_and_55") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_render_rejects_53_and_55 (tests.test_story54.RenderTest.test_render_rejects_53_and_55)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_render_rejects_53_and_55 (tests.test_story54.RenderTest.test_render_rejects_53_and_55)", "tests.test_story54.RenderTest.test_render_rejects_53_and_55", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = RenderTest::new();
+__ut_case.__base.test_id = "tests.test_story54.RenderTest.test_render_rejects_53_and_55".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_render_rejects_53_and_55(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_render_rejects_53_and_55 (tests.test_story54.RenderTest.test_render_rejects_53_and_55)", "tests.test_story54.RenderTest.test_render_rejects_53_and_55", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+if __ut_class_ok && !__ut_result.should_stop() && __xlate_test_selected(&__ut_opts, "tests.test_story54", "RenderTest", "test_render_returns_png_1080") {
+let __ut_skip: Option<String> = __ut_class_skip.clone();
+__ut_result.start_test("test_render_returns_png_1080 (tests.test_story54.RenderTest.test_render_returns_png_1080)");
+if let Some(__ut_reason) = __ut_skip {
+__ut_result.finish_test("test_render_returns_png_1080 (tests.test_story54.RenderTest.test_render_returns_png_1080)", "tests.test_story54.RenderTest.test_render_returns_png_1080", "skip", "", &__ut_reason, &[], &[]);
+} else {
+let mut __ut_case = RenderTest::new();
+__ut_case.__base.test_id = "tests.test_story54.RenderTest.test_render_returns_png_1080".to_string();
+let mut __ut_outcome: &str = "ok";
+let mut __ut_body = String::new();
+let mut __ut_skip_reason = String::new();
+let mut __ut_setup_ok = true;
+let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+if __ut_setup_ok {
+if __ut_outcome != "ok" { __ut_setup_ok = false; }
+}
+if __ut_setup_ok {
+let __ut_res = __xlate_catch(|| { __ut_case.test_render_returns_png_1080(); });
+if let Err((__kind, __msg)) = __ut_res {
+if __xlate_is_skip(&__kind) { __ut_outcome = "skip"; __ut_skip_reason = __msg; } else if __kind == "AssertionError" { __ut_outcome = "fail"; __ut_body = __xlate_exc_body(&__kind, &__msg); } else { __ut_outcome = "error"; __ut_body = __xlate_exc_body(&__kind, &__msg); }
+}
+}
+if __ut_setup_ok {
+let __ut_saved_outcome = __ut_outcome;
+let __ut_saved_body = __ut_body.clone();
+let __ut_saved_skip = __ut_skip_reason.clone();
+__ut_outcome = "ok"; __ut_body = String::new();
+if __ut_outcome == "ok" {
+}
+if __ut_outcome == "error" { __ut_extra.push(("error".to_string(), __ut_body.clone(), String::new())); } else if __ut_outcome == "skip" { __ut_extra.push(("skip".to_string(), String::new(), __ut_skip_reason.clone())); } __ut_outcome = __ut_saved_outcome; __ut_body = __ut_saved_body; __ut_skip_reason = __ut_saved_skip;
+}
+let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+for (__kind, __msg) in __ut_cleanup_errs { __ut_extra.push(("error".to_string(), __xlate_exc_body(&__kind, &__msg), String::new())); }
+let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+__ut_result.finish_test("test_render_returns_png_1080 (tests.test_story54.RenderTest.test_render_returns_png_1080)", "tests.test_story54.RenderTest.test_render_returns_png_1080", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+}
+}
+}
+let __ut_success = __ut_result.summary();
+if true { std::process::exit(if __ut_result.tests_run == 0 && __ut_result.skipped == 0 && __ut_result.failures.is_empty() && __ut_result.errors.is_empty() { 5 } else if __ut_success { 0 } else { 1 }); }
+__XlateTestProgram { result: __XlateTestSummary { success: __ut_success, tests_run: __ut_result.tests_run, failures: __ut_result.failures.len() as i64, errors: __ut_result.errors.len() as i64, skipped: __ut_result.skipped } }
+};
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -41,10 +41,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -53,29 +50,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -85,10 +70,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -98,9 +80,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -115,18 +96,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -138,12 +111,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
     })
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -153,27 +123,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -186,24 +143,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -219,135 +161,39 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-struct __XlateLock {
-    state: std::sync::Mutex<bool>,
-    cv: std::sync::Condvar,
-}
+struct __XlateLock { state: std::sync::Mutex<bool>, cv: std::sync::Condvar }
 impl __XlateLock {
-    fn new() -> std::sync::Arc<Self> {
-        std::sync::Arc::new(Self {
-            state: std::sync::Mutex::new(false),
-            cv: std::sync::Condvar::new(),
-        })
-    }
-    fn acquire(&self) -> bool {
-        let mut g = self.state.lock().unwrap();
-        while *g {
-            g = self.cv.wait(g).unwrap();
-        }
-        *g = true;
-        true
-    }
-    fn release(&self) {
-        let mut g = self.state.lock().unwrap();
-        if !*g {
-            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
-        }
-        *g = false;
-        self.cv.notify_one();
-    }
-    fn locked(&self) -> bool {
-        *self.state.lock().unwrap()
-    }
+    fn new() -> std::sync::Arc<Self> { std::sync::Arc::new(Self { state: std::sync::Mutex::new(false), cv: std::sync::Condvar::new() }) }
+    fn acquire(&self) -> bool { let mut g = self.state.lock().unwrap(); while *g { g = self.cv.wait(g).unwrap(); } *g = true; true }
+    fn release(&self) { let mut g = self.state.lock().unwrap(); if !*g { __xlate_raise("RuntimeError", "release unlocked lock".to_string()); } *g = false; self.cv.notify_one(); }
+    fn locked(&self) -> bool { *self.state.lock().unwrap() }
 }
-struct __XlateRLock {
-    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
-    cv: std::sync::Condvar,
-}
+struct __XlateRLock { state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>, cv: std::sync::Condvar }
 impl __XlateRLock {
-    fn new() -> std::sync::Arc<Self> {
-        std::sync::Arc::new(Self {
-            state: std::sync::Mutex::new((None, 0)),
-            cv: std::sync::Condvar::new(),
-        })
-    }
-    fn acquire(&self) -> bool {
-        let me = std::thread::current().id();
-        let mut g = self.state.lock().unwrap();
-        loop {
-            match g.0 {
-                None => {
-                    *g = (Some(me), 1);
-                    return true;
-                }
-                Some(owner) if owner == me => {
-                    g.1 += 1;
-                    return true;
-                }
-                _ => {
-                    g = self.cv.wait(g).unwrap();
-                }
-            }
-        }
-    }
-    fn release(&self) {
-        let me = std::thread::current().id();
-        let mut g = self.state.lock().unwrap();
-        if g.0 != Some(me) {
-            __xlate_raise(
-                "RuntimeError",
-                "cannot release un-acquired lock".to_string(),
-            );
-        }
-        g.1 -= 1;
-        if g.1 == 0 {
-            g.0 = None;
-            self.cv.notify_one();
-        }
-    }
-    fn locked(&self) -> bool {
-        self.state.lock().unwrap().0.is_some()
-    }
-    fn _is_owned(&self) -> bool {
-        self.state.lock().unwrap().0 == Some(std::thread::current().id())
-    }
+    fn new() -> std::sync::Arc<Self> { std::sync::Arc::new(Self { state: std::sync::Mutex::new((None, 0)), cv: std::sync::Condvar::new() }) }
+    fn acquire(&self) -> bool { let me = std::thread::current().id(); let mut g = self.state.lock().unwrap(); loop { match g.0 { None => { *g = (Some(me), 1); return true; } Some(owner) if owner == me => { g.1 += 1; return true; } _ => { g = self.cv.wait(g).unwrap(); } } } }
+    fn release(&self) { let me = std::thread::current().id(); let mut g = self.state.lock().unwrap(); if g.0 != Some(me) { __xlate_raise("RuntimeError", "cannot release un-acquired lock".to_string()); } g.1 -= 1; if g.1 == 0 { g.0 = None; self.cv.notify_one(); } }
+    fn locked(&self) -> bool { self.state.lock().unwrap().0.is_some() }
+    fn _is_owned(&self) -> bool { self.state.lock().unwrap().0 == Some(std::thread::current().id()) }
 }
-struct __XlateLockGuard {
-    lock: std::sync::Arc<__XlateLock>,
-}
-impl Drop for __XlateLockGuard {
-    fn drop(&mut self) {
-        self.lock.release();
-    }
-}
-struct __XlateRLockGuard {
-    lock: std::sync::Arc<__XlateRLock>,
-}
-impl Drop for __XlateRLockGuard {
-    fn drop(&mut self) {
-        self.lock.release();
-    }
-}
+struct __XlateLockGuard { lock: std::sync::Arc<__XlateLock> }
+impl Drop for __XlateLockGuard { fn drop(&mut self) { self.lock.release(); } }
+struct __XlateRLockGuard { lock: std::sync::Arc<__XlateRLock> }
+impl Drop for __XlateRLockGuard { fn drop(&mut self) { self.lock.release(); } }
 
 // from __future__ import annotations (compile-time only)
 
@@ -377,14 +223,7 @@ pub const EARTHQUAKE_SECTION: &str = "earthquake";
 pub const DEFAULT_MIN_SCALE: i64 = 30;
 
 pub fn default_path() -> PathBuf {
-    std::path::PathBuf::from({
-        let __v = (std::env::var(&"EARTHQUAKE_FEED_PATH").ok()).clone();
-        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            __v.unwrap()
-        } else {
-            _DEFAULT_PATH
-        }
-    })
+    std::path::PathBuf::from({ let __v = (std::env::var(&"EARTHQUAKE_FEED_PATH").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { _DEFAULT_PATH } })
 }
 
 // UNIMPLEMENTED: function `_support_int` has unannotated parameter(s): value (core/support/earthquake/store.py:38:0)
@@ -398,24 +237,10 @@ pub struct PostedEvents {
     pub _state: Option<Value>,
 }
 impl PostedEvents {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            _path: std::path::PathBuf::new(),
-            _lock: __XlateLock::new(),
-            _state: None,
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { _path: std::path::PathBuf::new(), _lock: __XlateLock::new(), _state: None } }
     pub fn new(path: Option<PathBuf>) -> Self {
-        let mut __this = Self {
-            _path: std::path::PathBuf::new(),
-            _lock: __XlateLock::new(),
-            _state: None,
-        };
-        __this._path = if path.is_some() {
-            std::path::PathBuf::from(path.clone().unwrap())
-        } else {
-            default_path()
-        };
+        let mut __this = Self { _path: std::path::PathBuf::new(), _lock: __XlateLock::new(), _state: None };
+        __this._path = if path.is_some() { std::path::PathBuf::from(path.clone().unwrap()) } else { default_path() };
         __this._lock = __XlateLock::new();
         __this._state = None;
         __this
@@ -424,33 +249,11 @@ impl PostedEvents {
         self._path.clone()
     }
     pub fn load(&mut self) -> Value {
-        let __lock_0 = {
-            let __l = (self._lock).clone();
-            __l.acquire();
-            __XlateLockGuard { lock: __l }
-        };
+        let __lock_0 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         if self._state.is_none() {
             self._state = Some(self._read());
         }
-        return serde_json::Value::Object(
-            (self._state)
-                .as_ref()
-                .expect("NoneType has no attribute 'items'")
-                .as_object()
-                .unwrap()
-                .iter()
-                .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                .collect::<Vec<(String, serde_json::Value)>>()
-                .iter()
-                .filter_map(|__comp_item| {
-                    let (key, value) = __comp_item.clone();
-                    Some((
-                        key,
-                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
-                    ))
-                })
-                .collect::<serde_json::Map<_, _>>(),
-        );
+        return serde_json::Value::Object((self._state).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (key, value) = __comp_item.clone(); Some((key, (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone())) }).collect::<serde_json::Map<_, _>>());
         drop(__lock_0);
     }
     pub fn _read(&mut self) -> Value {
@@ -459,14 +262,10 @@ impl PostedEvents {
             __xlate_install_exc_hook();
             let mut __try_ret_2: Option<Value> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_1 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    raw = serde_json::from_str::<serde_json::Value>(
-                        &std::fs::read_to_string(&self._path).unwrap(),
-                    )
-                    .unwrap();
-                    None
-                }));
+            let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                raw = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&self._path).unwrap()).unwrap();
+                None
+            }));
             match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -478,42 +277,23 @@ impl PostedEvents {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Value> {
-                                    return Some(serde_json::Value::Object(
-                                        vec![].into_iter().collect(),
-                                    ));
-                                    None
-                                },
-                            ));
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                return Some(serde_json::Value::Object(vec![].into_iter().collect()));
+                                None
+                            }));
                             match __h_res_4 {
-                                Ok(__hr) => {
-                                    __try_ret_2 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_3 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_2 = __hr; }
+                                Err(__hp) => { __try_pend_3 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Value> {
-                                    __data_logger().warning(&format!(
-                                        "地震情報の既読状態を読めませんでした: {}",
-                                        self._path
-                                    ));
-                                    return Some(serde_json::Value::Object(
-                                        vec![].into_iter().collect(),
-                                    ));
-                                    None
-                                },
-                            ));
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                __data_logger().warning(&format!("地震情報の既読状態を読めませんでした: {}", self._path));
+                                return Some(serde_json::Value::Object(vec![].into_iter().collect()));
+                                None
+                            }));
                             match __h_res_5 {
-                                Ok(__hr) => {
-                                    __try_ret_2 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_3 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_2 = __hr; }
+                                Err(__hp) => { __try_pend_3 = Some(__hp); }
                             }
                         } else {
                             __try_pend_3 = Some(__payload);
@@ -530,107 +310,29 @@ impl PostedEvents {
                 return __v;
             }
         }
-        if !(raw.is_object()) {
+        if !((raw.is_object())) {
             return serde_json::Value::Object(vec![].into_iter().collect());
         }
         let mut posted = (__get(&raw, "posted")).clone();
-        if !(posted.is_object()) {
+        if !((posted.is_object())) {
             return serde_json::Value::Object(vec![].into_iter().collect());
         }
-        serde_json::Value::Object(
-            posted
-                .as_object()
-                .unwrap()
-                .iter()
-                .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                .collect::<Vec<(String, serde_json::Value)>>()
-                .iter()
-                .filter_map(|__comp_item| {
-                    let (key, value) = __comp_item.clone();
-                    if (value.is_object()) {
-                        Some((format!("{}", key), (value).clone()))
-                    } else {
-                        None
-                    }
-                })
-                .collect::<serde_json::Map<_, _>>(),
-        )
+        serde_json::Value::Object(posted.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (key, value) = __comp_item.clone(); if (value.is_object()) { Some((format!("{}", key), (value).clone())) } else { None } }).collect::<serde_json::Map<_, _>>())
     }
     pub fn save(&mut self, state: &Value) {
-        let __lock_6 = {
-            let __l = (self._lock).clone();
-            __l.acquire();
-            __XlateLockGuard { lock: __l }
-        };
-        self._state = Some(serde_json::Value::Object(
-            state
-                .as_object()
-                .unwrap()
-                .iter()
-                .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                .collect::<Vec<(String, serde_json::Value)>>()
-                .iter()
-                .filter_map(|__comp_item| {
-                    let (key, value) = __comp_item.clone();
-                    Some((
-                        format!("{}", key),
-                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
-                    ))
-                })
-                .collect::<serde_json::Map<_, _>>(),
-        ));
+        let __lock_6 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        self._state = Some(serde_json::Value::Object(state.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (key, value) = __comp_item.clone(); Some((format!("{}", key), (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone())) }).collect::<serde_json::Map<_, _>>()));
         {
             __xlate_install_exc_hook();
             let mut __try_ret_8: Option<()> = None;
             let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_7 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    {
-                        let __r = if true {
-                            std::fs::create_dir_all(
-                                &self
-                                    ._path
-                                    .parent()
-                                    .unwrap_or(std::path::Path::new(""))
-                                    .to_path_buf(),
-                            )
-                        } else {
-                            std::fs::create_dir(
-                                &self
-                                    ._path
-                                    .parent()
-                                    .unwrap_or(std::path::Path::new(""))
-                                    .to_path_buf(),
-                            )
-                        };
-                        match __r {
-                            Ok(()) => (),
-                            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => {
-                                ()
-                            }
-                            Err(__e) => __xlate_raise("OSError", __e.to_string()),
-                        }
-                    };
-                    let mut tmp = self._path.with_extension(".tmp".trim_start_matches('.'));
-                    {
-                        let __s = &serde_json::to_string(&serde_json::Value::Object(
-                            vec![(
-                                ("posted").to_string(),
-                                serde_json::to_value(&(self._state)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))
-                        .unwrap();
-                        std::fs::write(&tmp, __s).unwrap();
-                        __s.chars().count() as i64
-                    };
-                    {
-                        std::fs::rename(&tmp, &self._path).unwrap();
-                        std::path::PathBuf::from(&self._path)
-                    };
-                    None
-                }));
+            let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                { let __r = if true { std::fs::create_dir_all(&self._path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&self._path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
+                let mut tmp = self._path.with_extension(".tmp".trim_start_matches('.'));
+                { let __s = &serde_json::to_string(&serde_json::Value::Object(vec![(("posted").to_string(), serde_json::to_value(&(self._state)).unwrap())].into_iter().collect())).unwrap(); std::fs::write(&tmp, __s).unwrap(); __s.chars().count() as i64 };
+                { std::fs::rename(&tmp, &self._path).unwrap(); std::path::PathBuf::from(&self._path) };
+                None
+            }));
             match __try_res_7 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -642,22 +344,13 @@ impl PostedEvents {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_10 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    __data_logger().warning(&format!(
-                                        "地震情報の既読状態を保存できませんでした: {}",
-                                        self._path
-                                    ));
-                                    None
-                                }),
-                            );
+                            let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                __data_logger().warning(&format!("地震情報の既読状態を保存できませんでした: {}", self._path));
+                                None
+                            }));
                             match __h_res_10 {
-                                Ok(__hr) => {
-                                    __try_ret_8 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_9 = Some(__hp);
-                                }
+                                Ok(__hr) => { __try_ret_8 = __hr; }
+                                Err(__hp) => { __try_pend_9 = Some(__hp); }
                             }
                         } else {
                             __try_pend_9 = Some(__payload);
@@ -681,8 +374,7 @@ impl PostedEvents {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _DEFAULT_PATH =
-            crate::core::support::data_paths::data_path("earthquake_feed.json".to_string());
+        let mut _DEFAULT_PATH = crate::core::support::data_paths::data_path("earthquake_feed.json".to_string());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

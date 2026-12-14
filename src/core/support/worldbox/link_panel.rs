@@ -11,12 +11,9 @@
 //! 連携の実効条件（建国の有無など）はワーカー側の既存解決に委ねる。
 
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -26,27 +23,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -59,24 +43,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -92,35 +61,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 
 // from __future__ import annotations (compile-time only)
@@ -148,13 +101,13 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub use crate::core::support::storage::KVStore;
 
+pub use crate::core::support::worldbox::link::NATIONS_NS;
+pub use crate::core::support::worldbox::link::UNION_SETTINGS_NS;
 pub use crate::core::support::worldbox::link::build_link_status_fields;
 pub use crate::core::support::worldbox::link::build_union_settings_record;
 pub use crate::core::support::worldbox::link::parse_nation_guild_ids;
 pub use crate::core::support::worldbox::link::parse_union_events;
 pub use crate::core::support::worldbox::link::parse_union_link;
-pub use crate::core::support::worldbox::link::NATIONS_NS;
-pub use crate::core::support::worldbox::link::UNION_SETTINGS_NS;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -163,19 +116,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const WORLDBOX_LINK_BOT_PERMISSIONS: (&str, &str) = ("view_channel", "send_messages");
 
-pub const _PERMISSION_LABELS: &[(&str, &str)] = &[
-    ("view_channel", "チャンネルを見る"),
-    ("send_messages", "メッセージを送信"),
-];
+pub const _PERMISSION_LABELS: &[(&str, &str)] = &[("view_channel", "チャンネルを見る"), ("send_messages", "メッセージを送信")];
 
 // UNIMPLEMENTED: function `missing_bot_permissions` has unannotated parameter(s): channel (core/support/worldbox/link_panel.py:51:0)
 
 pub fn _now_ms() -> i64 {
-    ((std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap()
-        .as_secs_f64()
-        * 1000.0) as i64)
+    ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() * 1000.0) as i64)
 }
 
 // UNIMPLEMENTED: class WorldBoxLinkChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/worldbox/link_panel.py:66:0)
@@ -183,11 +129,10 @@ pub fn _now_ms() -> i64 {
 // UNIMPLEMENTED: class WorldBoxLinkSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/worldbox/link_panel.py:88:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
-pub struct WorldBoxLinkSupportMixin {}
+pub struct WorldBoxLinkSupportMixin {
+}
 impl WorldBoxLinkSupportMixin {
-    pub fn __xlate_placeholder() -> Self {
-        Self {}
-    }
+    pub fn __xlate_placeholder() -> Self { Self {  } }
     // UNIMPLEMENTED: function `show_worldbox_link_settings` has unannotated parameter(s): interaction (core/support/worldbox/link_panel.py:246:4)
 }
 

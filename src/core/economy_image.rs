@@ -35,13 +35,13 @@ fn __truthy(v: &serde_json::Value) -> bool {
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/economy_image.py:22:0)
 
-pub use crate::core::leaderboard_image::circle_avatar;
 pub use crate::core::leaderboard_image::BG;
 pub use crate::core::leaderboard_image::CARD;
 pub use crate::core::leaderboard_image::CARD_BORDER;
 pub use crate::core::leaderboard_image::INK;
 pub use crate::core::leaderboard_image::MUTE;
 pub use crate::core::leaderboard_image::TRACK;
+pub use crate::core::leaderboard_image::circle_avatar;
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): draw_bar, fit_text, fmt_int (core/economy_image.py:23:0)
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint (core/economy_image.py:27:0)
@@ -76,44 +76,20 @@ pub struct PanelRow {
 impl std::fmt::Display for PanelRow {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "PanelRow(")?;
-        write!(
-            __f,
-            "label='{}'",
-            self.label.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "label='{}'", self.label.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "value='{}'",
-            self.value.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "value='{}'", self.value.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "sub='{}'",
-            self.sub.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "sub='{}'", self.sub.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "bar={:?}", self.bar)?;
         write!(__f, ")")
     }
 }
 impl PanelRow {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            label: String::new(),
-            value: String::new(),
-            sub: String::new(),
-            bar: None,
-        }
-    }
+    pub fn __xlate_placeholder() -> Self { Self { label: String::new(), value: String::new(), sub: String::new(), bar: None } }
     pub fn new(label: String, value: String, sub: String, bar: Option<f64>) -> Self {
-        Self {
-            label,
-            value,
-            sub,
-            bar,
-        }
+        Self { label, value, sub, bar }
     }
 }
 
@@ -128,58 +104,22 @@ pub struct PanelHero {
 impl std::fmt::Display for PanelHero {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "PanelHero(")?;
-        write!(
-            __f,
-            "label='{}'",
-            self.label.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "label='{}'", self.label.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "value='{}'",
-            self.value.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "value='{}'", self.value.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "sub='{}'",
-            self.sub.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "sub='{}'", self.sub.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
         write!(__f, "user_id={:?}", self.user_id)?;
         write!(__f, ", ")?;
-        write!(
-            __f,
-            "name='{}'",
-            self.name.replace('\\', "\\\\").replace('\'', "\\'")
-        )?;
+        write!(__f, "name='{}'", self.name.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ")")
     }
 }
 impl PanelHero {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            label: String::new(),
-            value: String::new(),
-            sub: String::new(),
-            user_id: None,
-            name: String::new(),
-        }
-    }
-    pub fn new(
-        label: String,
-        value: String,
-        sub: String,
-        user_id: Option<i64>,
-        name: String,
-    ) -> Self {
-        Self {
-            label,
-            value,
-            sub,
-            user_id,
-            name,
-        }
+    pub fn __xlate_placeholder() -> Self { Self { label: String::new(), value: String::new(), sub: String::new(), user_id: None, name: String::new() } }
+    pub fn new(label: String, value: String, sub: String, user_id: Option<i64>, name: String) -> Self {
+        Self { label, value, sub, user_id, name }
     }
 }
 
@@ -205,32 +145,13 @@ pub fn _row_height(sub_lines: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_chart_version` has unannotated parameter(s): stats (core/economy_image.py:308:0)
 
-pub fn render_market_chart_png(
-    buckets: Vec<Value>,
-    ma: Vec<Option<f64>>,
-    token_name: String,
-    mut stats: Option<Value>,
-    cache_namespace: String,
-) -> Option<Vec<u8>> {
+pub fn render_market_chart_png(buckets: Vec<Value>, ma: Vec<Option<f64>>, token_name: String, mut stats: Option<Value>, cache_namespace: String) -> Option<Vec<u8>> {
     if !(!(buckets).is_empty()) {
         return { None };
     }
-    stats = Some({
-        let __v = (stats).clone();
-        if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
-            __v.unwrap()
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        }
-    });
-    let mut key = (
-        cache_namespace,
-        token_name,
-        _chart_version(buckets, ma, stats.clone().unwrap()),
-    );
-    Some(render_cached(key, || {
-        _draw_chart(buckets, ma, token_name, stats)
-    }))
+    stats = Some({ let __v = (stats).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } });
+    let mut key = (cache_namespace, token_name, _chart_version(buckets, ma, stats.clone().unwrap()));
+    Some(render_cached(key, || _draw_chart(buckets, ma, token_name, stats)))
 }
 
 // UNIMPLEMENTED: function `_draw_chart` has unannotated parameter(s): stats (core/economy_image.py:341:0)

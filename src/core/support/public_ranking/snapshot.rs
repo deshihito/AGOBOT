@@ -30,11 +30,7 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() {
-                "float"
-            } else {
-                "int"
-            }
+            if __n.is_f64() { "float" } else { "int" }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -164,7 +160,10 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -185,7 +184,10 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "integer modulo by zero".to_string(),
+                    );
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -213,7 +215,10 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise("ValueError", "negative shift count".to_string());
+                    __xlate_raise(
+                        "ValueError",
+                        "negative shift count".to_string(),
+                    );
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -224,7 +229,11 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
+                return __xlate_value_from_int(if __op == "<<" {
+                    __x << __y
+                } else {
+                    __x >> __y
+                });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -232,14 +241,20 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float division by zero".to_string(),
+                    );
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -254,14 +269,19 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+                    __xlate_raise(
+                        "ZeroDivisionError",
+                        "float modulo".to_string(),
+                    );
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                    __r + __y
-                } else {
-                    __r
-                });
+                return __xlate_value_from_float(
+                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                        __r + __y
+                    } else {
+                        __r
+                    },
+                );
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -273,7 +293,8 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power".to_string(),
+                        "negative number cannot be raised to a fractional power"
+                            .to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -312,8 +333,14 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
-        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
+        if let (Some(__i), Some(__j)) = (
+            __xlate_value_as_int(__a),
+            __xlate_value_as_int(__b),
+        ) {
             return __i == __j;
         }
         return __x == __y;
@@ -323,16 +350,13 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .zip(__y.iter())
-                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x
-                    .iter()
-                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
+                && __x.iter().all(|(__k, __v)| {
+                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
+                })
         }
         _ => false,
     }
@@ -343,10 +367,16 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_int(__a),
+        __xlate_value_as_int(__b),
+    ) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+    if let (Some(__x), Some(__y)) = (
+        __xlate_value_as_float(__a),
+        __xlate_value_as_float(__b),
+    ) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -362,7 +392,11 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
+fn __xlate_value_compare(
+    __op: &str,
+    __a: &serde_json::Value,
+    __b: &serde_json::Value,
+) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -384,7 +418,9 @@ fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
+                V::Array(__xs) => {
+                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
+                }
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -435,8 +471,14 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
-            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
+            V::Array(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'list'".to_string(),
+            ),
+            V::Object(_) => __xlate_raise(
+                "TypeError",
+                "unhashable type: 'dict'".to_string(),
+            ),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -444,7 +486,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
+                        V::Bool(__b) => {
+                            if *__b { "True" } else { "False" }.to_string()
+                        }
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -483,7 +527,9 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
+        V::Bool(__b) => {
+            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
+        }
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -495,7 +541,10 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
+                __xlate_raise(
+                    "ValueError",
+                    "Cannot specify ',' with 's'.".to_string(),
+                );
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -532,7 +581,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise("ValueError", "incomplete format".to_string());
+            __xlate_raise(
+                "ValueError",
+                "incomplete format".to_string(),
+            );
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -579,31 +631,12 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(
-            __ty,
-            's' | 'r'
-                | 'd'
-                | 'i'
-                | 'u'
-                | 'f'
-                | 'F'
-                | 'g'
-                | 'G'
-                | 'e'
-                | 'E'
-                | 'x'
-                | 'X'
-                | 'o'
-                | 'c'
-                | 'a'
-        ) {
+        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty,
-                    __ty as u32,
-                    __start + 1
+                    __ty, __ty as u32, __start + 1
                 ),
             );
         }
@@ -613,7 +646,10 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
+                _ => __xlate_raise(
+                    "TypeError",
+                    "format requires a mapping".to_string(),
+                ),
             }
         } else {
             if __next >= __args.len() {
@@ -646,24 +682,38 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
+                let __spec = format!(
+                    "{}{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width,
+                    ""
+                );
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
+                    V::String(__s) if __s.chars().count() == 1 => {
+                        __s.chars().next().unwrap()
+                    }
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
+                        None => __xlate_raise(
+                            "TypeError",
+                            "%c requires int or char".to_string(),
+                        ),
                     },
                 };
-                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
+                let __spec = format!(
+                    "{}{}",
+                    if __align_left { "<" } else { ">" },
+                    __width
+                );
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val)
-                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
-                else {
+                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
+                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
+                }) else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -787,7 +837,8 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs.iter()
+            __xs
+                .iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -864,10 +915,7 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
+    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -876,29 +924,17 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded"
-        | "LoginFailure"
-        | "ConnectionClosed"
-        | "PrivilegedIntentsRequired"
-        | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed"
-        | "ExtensionNotFound"
-        | "NoEntryPointError"
-        | "ExtensionAlreadyLoaded"
-        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
-            Some("ClientError")
-        }
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -908,10 +944,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -921,9 +954,8 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
+        | "Error" => Some("Exception"),
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -938,18 +970,10 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
             if cur_norm == target_norm {
                 return true;
             }
@@ -960,9 +984,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
-    __f: F,
-) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -974,115 +996,32 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
     })
     .await
 }
-fn __xlate_slice_indices(
-    __len: i64,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<usize> {
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 {
-        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
-    }
-    let (__lower, __upper) = if __step > 0 {
-        (0i64, __len)
-    } else {
-        (-1i64, __len - 1)
-    };
-    let mut __start = match __lo {
-        None => {
-            if __step > 0 {
-                __lower
-            } else {
-                __upper
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
-    let __stop = match __hi {
-        None => {
-            if __step > 0 {
-                __upper
-            } else {
-                __lower
-            }
-        }
-        Some(mut __v) => {
-            if __v < 0 {
-                __v += __len;
-                if __v < __lower {
-                    __v = __lower;
-                }
-            } else if __v > __upper {
-                __v = __upper;
-            }
-            __v
-        }
-    };
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
     let mut __out = Vec::new();
-    if __step > 0 {
-        while __start < __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    } else {
-        while __start > __stop {
-            __out.push(__start as usize);
-            __start += __step;
-        }
-    }
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(
-    __xs: &[T],
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __xs[__i].clone())
-        .collect()
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
 }
-fn __xlate_slice_str(
-    __s: impl AsRef<str>,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> String {
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
-        .into_iter()
-        .map(|__i| __chars[__i])
-        .collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
+        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
+        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1115,19 +1054,13 @@ fn __xlate_parse_int(s: &str) -> i64 {
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise(
-            "ValueError",
-            format!("could not convert string to float: '{}'", s),
-        ),
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger {
-    name: String,
-}
+struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
-        std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -1137,27 +1070,14 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
-        std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .push(__XlateLogCapture {
-            target: __target,
-            level: __level,
-            records: Vec::new(),
-        });
+    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures()
-        .lock()
-        .unwrap()
-        .pop()
-        .map(|__c| __c.records)
-        .unwrap_or_default()
+    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1170,24 +1090,9 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self {
-        Self {
-            name: name.as_ref().to_string(),
-        }
-    }
-    fn set_level(&self, level: i64) {
-        __xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .insert(self.name.clone(), level);
-    }
-    fn eff_level(&self) -> i64 {
-        *__xlate_logger_levels()
-            .lock()
-            .unwrap()
-            .get(&self.name)
-            .unwrap_or(&30)
-    }
+    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
+    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
+    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1203,35 +1108,19 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap
-                            .records
-                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() {
-            eprintln!("{}", msg.as_ref());
-        }
+        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
     }
-    fn debug(&self, msg: impl AsRef<str>) {
-        self.emit(10, msg);
-    }
-    fn info(&self, msg: impl AsRef<str>) {
-        self.emit(20, msg);
-    }
-    fn warning(&self, msg: impl AsRef<str>) {
-        self.emit(30, msg);
-    }
-    fn error(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
-    fn critical(&self, msg: impl AsRef<str>) {
-        self.emit(50, msg);
-    }
-    fn exception(&self, msg: impl AsRef<str>) {
-        self.emit(40, msg);
-    }
+    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
+    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
+    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
+    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
+    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -1304,11 +1193,7 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
+    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1328,12 +1213,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+            1
+        } else {
+            0
+        };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1353,12 +1237,11 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
+            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1413,10 +1296,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
+            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1454,10 +1334,7 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
+                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
                     } else {
                         __raw
                     };
@@ -1482,9 +1359,7 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
+        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1501,51 +1376,21 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
     match __v {
         serde_json::Value::Number(__n) => {
-            if let Some(__i) = __n.as_i64() {
-                __i
-            } else if let Some(__f) = __n.as_f64() {
-                __f as i64
-            } else {
-                __xlate_raise(
-                    "ValueError",
-                    "cannot convert JSON number to int".to_string(),
-                )
-            }
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
         }
-        serde_json::Value::Bool(__b) => {
-            if *__b {
-                1
-            } else {
-                0
-            }
-        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
         serde_json::Value::String(__s) => __xlate_parse_int(__s),
-        _ => __xlate_raise(
-            "TypeError",
-            "int() argument must be a string, a bytes-like object or a real number".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
     }
 }
 fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
     match __v {
-        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
-            __xlate_raise(
-                "ValueError",
-                "cannot convert JSON number to float".to_string(),
-            )
-        }),
-        serde_json::Value::Bool(__b) => {
-            if *__b {
-                1.0
-            } else {
-                0.0
-            }
-        }
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
         serde_json::Value::String(__s) => __xlate_parse_float(__s),
-        _ => __xlate_raise(
-            "TypeError",
-            "float() argument must be a string or a real number".to_string(),
-        ),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
     }
 }
 
@@ -1570,20 +1415,17 @@ pub const SNAPSHOT_KEY: &str = "snapshot";
 
 pub const TOP_N: i64 = 50;
 
-pub const RTA_SERVICE_TYPES: (&str, &str, &str, &str, &str, &str, &str, &str, &str) = (
-    "bump", "up", "vote", "takasumi", "dicoall", "dcafe", "sharkbot", "dsio", "discom",
-);
+pub const RTA_SERVICE_TYPES: (&str, &str, &str, &str, &str, &str, &str, &str, &str) = ("bump", "up", "vote", "takasumi", "dicoall", "dcafe", "sharkbot", "dsio", "discom");
 
 pub fn _as_int(value: &Value) -> i64 {
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<i64> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                return Some(__xlate_val_to_i64(value));
-                None
-            }));
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+            return Some(__xlate_val_to_i64(value));
+            None
+        }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1595,19 +1437,13 @@ pub fn _as_int(value: &Value) -> i64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<i64> {
-                                return Some(0);
-                                None
-                            },
-                        ));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                            return Some(0);
+                            None
+                        }));
                         match __h_res_3 {
-                            Ok(__hr) => {
-                                __try_ret_1 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
-                            }
+                            Ok(__hr) => { __try_ret_1 = __hr; }
+                            Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -1628,68 +1464,8 @@ pub fn _as_int(value: &Value) -> i64 {
 }
 
 pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value> {
-    let mut ordered = __xlate_slice_vec(
-        &{
-            let __v = rows.clone();
-            let __rev = false;
-            let __kf = |__xlate_elem: Value| {
-                let r = __xlate_elem;
-                (
-                    _as_int(__get(&r, "elapsed_ms")),
-                    _as_int(__get(&r, "user_id")),
-                )
-            };
-            let mut __d: Vec<_> = __v
-                .into_iter()
-                .map(|__x| (__kf(__x.clone()), __x))
-                .collect();
-            __d.sort_by(|__a, __b| {
-                let __o = __a
-                    .0
-                    .partial_cmp(&__b.0)
-                    .unwrap_or(std::cmp::Ordering::Equal);
-                if __rev {
-                    __o.reverse()
-                } else {
-                    __o
-                }
-            });
-            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
-        },
-        None,
-        Some(TOP_N as i64),
-        None,
-    );
-    ordered
-        .iter()
-        .map(|r| {
-            serde_json::Value::Object(
-                vec![
-                    (
-                        ("name").to_string(),
-                        serde_json::to_value(
-                            &(format!("{}", {
-                                let __v =
-                                    (names.get(&_as_int(__get(&(*r), "user_id"))).cloned()).clone();
-                                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                                    __v.unwrap()
-                                } else {
-                                    "".to_string()
-                                }
-                            })),
-                        )
-                        .unwrap(),
-                    ),
-                    (
-                        ("value").to_string(),
-                        serde_json::to_value(&(_as_int(__get(&(*r), "elapsed_ms")))).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )
-        })
-        .collect::<Vec<_>>()
+    let mut ordered = __xlate_slice_vec(&{ let __v = rows.clone(); let __rev = false; let __kf = |__xlate_elem: Value| { let r = __xlate_elem; (_as_int(__get(&r, "elapsed_ms")), _as_int(__get(&r, "user_id"))) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(TOP_N as i64), None);
+    ordered.iter().map(|r| serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(format!("{}", { let __v = (names.get(&_as_int(__get(&(*r), "user_id"))).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }))).unwrap()), (("value").to_string(), serde_json::to_value(&(_as_int(__get(&(*r), "elapsed_ms")))).unwrap())].into_iter().collect())).collect::<Vec<_>>()
 }
 
 pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<Value> {
@@ -1700,56 +1476,15 @@ pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<V
             continue;
         }
         let mut completed_at = (__get(&row, "completed_at")).clone();
-        picked.insert(
-            user_id,
-            serde_json::Value::Object(
-                vec![
-                    (
-                        ("user_id").to_string(),
-                        serde_json::to_value(&(user_id)).unwrap(),
-                    ),
-                    (
-                        ("elapsed_ms").to_string(),
-                        serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap(),
-                    ),
-                    (
-                        ("completed_at").to_string(),
-                        serde_json::to_value(
-                            &(if (completed_at.is_string()) {
-                                serde_json::to_value(&(completed_at.as_str().unwrap().to_string()))
-                                    .unwrap()
-                            } else {
-                                {
-                                    let _ = (());
-                                    serde_json::Value::Null
-                                }
-                            }),
-                        )
-                        .unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            ),
-        );
+        picked.insert(user_id, serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("elapsed_ms").to_string(), serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap()), (("completed_at").to_string(), serde_json::to_value(&(if (completed_at.is_string()) { serde_json::to_value(&(completed_at.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect()));
         if ((picked).len() as i64) >= limit {
             break;
         }
     }
-    picked
-        .values()
-        .cloned()
-        .collect::<Vec<_>>()
-        .iter()
-        .cloned()
-        .collect::<Vec<_>>()
+    picked.values().cloned().collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>()
 }
 
-pub fn pool_rta_boards(
-    boards: HashMap<String, Vec<Value>>,
-    slowest: bool,
-    limit: i64,
-) -> Vec<Value> {
+pub fn pool_rta_boards(boards: HashMap<String, Vec<Value>>, slowest: bool, limit: i64) -> Vec<Value> {
     let mut pooled: Vec<Value> = Vec::<serde_json::Value>::new();
     for (service, rows) in boards.iter() {
         for row in rows {
@@ -1758,147 +1493,20 @@ pub fn pool_rta_boards(
                 continue;
             }
             let mut completed_at = (__get(&row, "completed_at")).clone();
-            pooled.push(serde_json::Value::Object(
-                vec![
-                    (
-                        ("user_id").to_string(),
-                        serde_json::to_value(&(user_id)).unwrap(),
-                    ),
-                    (
-                        ("elapsed_ms").to_string(),
-                        serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap(),
-                    ),
-                    (
-                        ("completed_at").to_string(),
-                        serde_json::to_value(
-                            &(if (completed_at.is_string()) {
-                                serde_json::to_value(&(completed_at.as_str().unwrap().to_string()))
-                                    .unwrap()
-                            } else {
-                                {
-                                    let _ = (());
-                                    serde_json::Value::Null
-                                }
-                            }),
-                        )
-                        .unwrap(),
-                    ),
-                    (
-                        ("service").to_string(),
-                        serde_json::to_value(&(service)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            ));
+            pooled.push(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("elapsed_ms").to_string(), serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap()), (("completed_at").to_string(), serde_json::to_value(&(if (completed_at.is_string()) { serde_json::to_value(&(completed_at.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("service").to_string(), serde_json::to_value(&(service)).unwrap())].into_iter().collect()));
         }
     }
     let mut sort_key = |item: &Value| -> (i64, String, i64) {
         let mut elapsed = _as_int(__get(&item, "elapsed_ms"));
-        (
-            if slowest { -elapsed } else { elapsed },
-            __str_of(&{
-                let __v = (__get(&item, "completed_at")).clone();
-                if __truthy(&(__v)) {
-                    (__v).clone()
-                } else {
-                    serde_json::Value::String(("").to_string())
-                }
-            }),
-            _as_int(__get(&item, "user_id")),
-        )
+        (if slowest { -elapsed } else { elapsed }, __str_of(&{ let __v = (__get(&item, "completed_at")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), _as_int(__get(&item, "user_id")))
     };
-    __xlate_slice_vec(
-        &{
-            let __v = pooled.clone();
-            let __rev = false;
-            let __kf = |__xlate_elem: Value| sort_key(&(__xlate_elem));
-            let mut __d: Vec<_> = __v
-                .into_iter()
-                .map(|__x| (__kf(__x.clone()), __x))
-                .collect();
-            __d.sort_by(|__a, __b| {
-                let __o = __a
-                    .0
-                    .partial_cmp(&__b.0)
-                    .unwrap_or(std::cmp::Ordering::Equal);
-                if __rev {
-                    __o.reverse()
-                } else {
-                    __o
-                }
-            });
-            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
-        },
-        None,
-        Some(limit as i64),
-        None,
-    )
+    __xlate_slice_vec(&{ let __v = pooled.clone(); let __rev = false; let __kf = |__xlate_elem: Value| sort_key(&(__xlate_elem)); let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(limit as i64), None)
 }
 
-pub fn _rta_board_entries(
-    rows: Vec<Value>,
-    names: HashMap<i64, String>,
-    service: String,
-) -> Vec<Value> {
+pub fn _rta_board_entries(rows: Vec<Value>, names: HashMap<i64, String>, service: String) -> Vec<Value> {
     let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
     for row in rows {
-        entries.push(serde_json::Value::Object(
-            vec![
-                (
-                    ("name").to_string(),
-                    serde_json::to_value(
-                        &(format!("{}", {
-                            let __v =
-                                (names.get(&_as_int(__get(&row, "user_id"))).cloned()).clone();
-                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                                __v.unwrap()
-                            } else {
-                                "".to_string()
-                            }
-                        })),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("value").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap(),
-                ),
-                (
-                    ("at").to_string(),
-                    serde_json::to_value(
-                        &(if ({
-                            let __v = &(__get(&row, "completed_at"));
-                            (__v.is_string())
-                        }) {
-                            (__get(&row, "completed_at")).clone()
-                        } else {
-                            {
-                                let _ = (());
-                                serde_json::Value::Null
-                            }
-                        }),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("service").to_string(),
-                    serde_json::to_value(
-                        &(__str_of(&{
-                            let __v = (__get(&row, "service")).clone();
-                            if __truthy(&(__v)) {
-                                (__v).clone()
-                            } else {
-                                serde_json::to_value(&(service)).unwrap()
-                            }
-                        })),
-                    )
-                    .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(format!("{}", { let __v = (names.get(&_as_int(__get(&row, "user_id"))).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }))).unwrap()), (("value").to_string(), serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap()), (("at").to_string(), serde_json::to_value(&(if ({ let __v = &(__get(&row, "completed_at")); (__v.is_string()) }) { (__get(&row, "completed_at")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("service").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&row, "service")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(service)).unwrap() } }))).unwrap())].into_iter().collect()));
     }
     entries
 }
@@ -1907,399 +1515,51 @@ pub const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
 
 pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) -> Vec<Value> {
     let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in __xlate_slice_vec(
-        &rows.iter().cloned().collect::<Vec<_>>(),
-        None,
-        Some(TOP_N as i64),
-        None,
-    ) {
-        let mut info = {
-            let __v = (guild_info.get(&_as_int(__get(&row, "guild_id"))).cloned()).clone();
-            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
-                __v.unwrap()
-            } else {
-                serde_json::Value::Object(vec![].into_iter().collect())
-            }
-        };
-        let mut name = __str_of(&{
-            let __v = (__get(&info, "name")).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("").to_string())
-            }
-        });
+    for row in __xlate_slice_vec(&rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None) {
+        let mut info = { let __v = (guild_info.get(&_as_int(__get(&row, "guild_id"))).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
+        let mut name = __str_of(&{ let __v = (__get(&info, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
         if !(!(name).is_empty()) {
             continue;
         }
         let mut icon = (__get(&info, "icon")).clone();
-        entries.push(serde_json::Value::Object(
-            vec![
-                (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
-                (
-                    ("icon").to_string(),
-                    serde_json::to_value(
-                        &(if __truthy(
-                            &({
-                                let __v = (icon.is_string()).clone();
-                                if __v {
-                                    icon.as_str().unwrap().to_string()
-                                } else {
-                                    serde_json::to_value(&(__v)).unwrap()
-                                }
-                            }),
-                        ) {
-                            serde_json::to_value(&(icon.as_str().unwrap().to_string())).unwrap()
-                        } else {
-                            {
-                                let _ = (());
-                                serde_json::Value::Null
-                            }
-                        }),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("points").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "points")))).unwrap(),
-                ),
-                (
-                    ("actives").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "actives")))).unwrap(),
-                ),
-                (
-                    ("messages").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "messages")))).unwrap(),
-                ),
-                (
-                    ("vc_seconds").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "vc_seconds")))).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("icon").to_string(), serde_json::to_value(&(if __truthy(&({ let __v = ((icon.is_string())).clone(); if __v { icon.as_str().unwrap().to_string() } else { serde_json::to_value(&(__v)).unwrap() } })) { serde_json::to_value(&(icon.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("points").to_string(), serde_json::to_value(&(_as_int(__get(&row, "points")))).unwrap()), (("actives").to_string(), serde_json::to_value(&(_as_int(__get(&row, "actives")))).unwrap()), (("messages").to_string(), serde_json::to_value(&(_as_int(__get(&row, "messages")))).unwrap()), (("vc_seconds").to_string(), serde_json::to_value(&(_as_int(__get(&row, "vc_seconds")))).unwrap())].into_iter().collect()));
     }
     entries
 }
 
-pub fn build_snapshot(
-    exp_rows: Vec<Value>,
-    coin_rows: Vec<Value>,
-    names: HashMap<i64, String>,
-    mut now: Option<__XlateDatetime>,
-    bump_rows: Vec<Value>,
-    up_rows: Vec<Value>,
-    rta_boards: Option<HashMap<String, HashMap<String, Vec<Value>>>>,
-    server_boards: Option<HashMap<String, Vec<Value>>>,
-    server_guild_info: Option<HashMap<i64, Value>>,
-) -> Value {
+pub fn build_snapshot(exp_rows: Vec<Value>, coin_rows: Vec<Value>, names: HashMap<i64, String>, mut now: Option<__XlateDatetime>, bump_rows: Vec<Value>, up_rows: Vec<Value>, rta_boards: Option<HashMap<String, HashMap<String, Vec<Value>>>>, server_boards: Option<HashMap<String, Vec<Value>>>, server_guild_info: Option<HashMap<i64, Value>>) -> Value {
     now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc));
     let mut exp_entries: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in __xlate_slice_vec(
-        &exp_rows.iter().cloned().collect::<Vec<_>>(),
-        None,
-        Some(TOP_N as i64),
-        None,
-    ) {
+    for row in __xlate_slice_vec(&exp_rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None) {
         let mut user_id = _as_int(__get(&row, "user_id"));
-        exp_entries.push(serde_json::Value::Object(
-            vec![
-                (
-                    ("name").to_string(),
-                    serde_json::to_value(
-                        &(format!("{}", {
-                            let __v = (names.get(&user_id).cloned()).clone();
-                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                                __v.unwrap()
-                            } else {
-                                "".to_string()
-                            }
-                        })),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("value").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "value")))).unwrap(),
-                ),
-                (
-                    ("level").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "general_level")))).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        exp_entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(format!("{}", { let __v = (names.get(&user_id).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }))).unwrap()), (("value").to_string(), serde_json::to_value(&(_as_int(__get(&row, "value")))).unwrap()), (("level").to_string(), serde_json::to_value(&(_as_int(__get(&row, "general_level")))).unwrap())].into_iter().collect()));
     }
-    let mut coins = __xlate_slice_vec(
-        &{
-            let __v = coin_rows.clone();
-            let __rev = false;
-            let __kf = |__xlate_elem: Value| {
-                let r = __xlate_elem;
-                (
-                    -_as_int(__get(&r, "balance")),
-                    _as_int(__get(&r, "user_id")),
-                )
-            };
-            let mut __d: Vec<_> = __v
-                .into_iter()
-                .map(|__x| (__kf(__x.clone()), __x))
-                .collect();
-            __d.sort_by(|__a, __b| {
-                let __o = __a
-                    .0
-                    .partial_cmp(&__b.0)
-                    .unwrap_or(std::cmp::Ordering::Equal);
-                if __rev {
-                    __o.reverse()
-                } else {
-                    __o
-                }
-            });
-            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
-        },
-        None,
-        Some(TOP_N as i64),
-        None,
-    );
+    let mut coins = __xlate_slice_vec(&{ let __v = coin_rows.clone(); let __rev = false; let __kf = |__xlate_elem: Value| { let r = __xlate_elem; (-_as_int(__get(&r, "balance")), _as_int(__get(&r, "user_id"))) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(TOP_N as i64), None);
     let mut coin_entries: Vec<Value> = Vec::<serde_json::Value>::new();
     for row in coins {
         let mut user_id = _as_int(__get(&row, "user_id"));
-        coin_entries.push(serde_json::Value::Object(
-            vec![
-                (
-                    ("name").to_string(),
-                    serde_json::to_value(
-                        &(format!("{}", {
-                            let __v = (names.get(&user_id).cloned()).clone();
-                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                                __v.unwrap()
-                            } else {
-                                "".to_string()
-                            }
-                        })),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("value").to_string(),
-                    serde_json::to_value(&(_as_int(__get(&row, "balance")))).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        coin_entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(format!("{}", { let __v = (names.get(&user_id).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }))).unwrap()), (("value").to_string(), serde_json::to_value(&(_as_int(__get(&row, "balance")))).unwrap())].into_iter().collect()));
     }
     let mut rta: Value = serde_json::Value::Null;
     if rta_boards.is_some() {
         let mut fast_by_service: HashMap<String, Vec<Value>> = HashMap::new();
         let mut slow_by_service: HashMap<String, Vec<Value>> = HashMap::new();
-        for service in {
-            let __t = (RTA_SERVICE_TYPES);
-            vec![
-                __t.0.clone(),
-                __t.1.clone(),
-                __t.2.clone(),
-                __t.3.clone(),
-                __t.4.clone(),
-                __t.5.clone(),
-                __t.6.clone(),
-                __t.7.clone(),
-                __t.8.clone(),
-            ]
-            .into_iter()
-        } {
-            let mut boards = {
-                let __v = (rta_boards.clone().unwrap().get(service).cloned()).clone();
-                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                    serde_json::to_value(&(__v.unwrap())).unwrap()
-                } else {
-                    serde_json::Value::Object(vec![].into_iter().collect())
-                }
-            };
-            fast_by_service.insert(
-                service.to_string(),
-                {
-                    let __v = ({
-                        let __v = (__get(&boards, "fast")).clone();
-                        if __truthy(&(__v)) {
-                            (__v).clone()
-                        } else {
-                            serde_json::Value::Array(vec![])
-                        }
-                    });
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
-                }
-                .collect::<Vec<_>>(),
-            );
-            slow_by_service.insert(
-                service.to_string(),
-                {
-                    let __v = ({
-                        let __v = (__get(&boards, "slow")).clone();
-                        if __truthy(&(__v)) {
-                            (__v).clone()
-                        } else {
-                            serde_json::Value::Array(vec![])
-                        }
-                    });
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
-                }
-                .collect::<Vec<_>>(),
-            );
+        for service in { let __t = (RTA_SERVICE_TYPES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone()].into_iter() } {
+            let mut boards = { let __v = (rta_boards.clone().unwrap().get(service).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { serde_json::to_value(&(__v.unwrap())).unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
+            fast_by_service.insert(service.to_string(), { let __v = ({ let __v = (__get(&boards, "fast")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>());
+            slow_by_service.insert(service.to_string(), { let __v = ({ let __v = (__get(&boards, "slow")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>());
         }
-        let mut rta: Value = serde_json::Value::Object(
-            vec![
-                (
-                    ("fast").to_string(),
-                    serde_json::to_value(
-                        &(_rta_board_entries(
-                            pool_rta_boards(fast_by_service, false, 50),
-                            names,
-                            "".to_string(),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("slow").to_string(),
-                    serde_json::to_value(
-                        &(_rta_board_entries(
-                            pool_rta_boards(slow_by_service, true, 50),
-                            names,
-                            "".to_string(),
-                        )),
-                    )
-                    .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
-        let mut legacy_bump = (fast_by_service)
-            .get("bump")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bump")))
-            .clone();
-        let mut legacy_up = (fast_by_service)
-            .get("up")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "up")))
-            .clone();
+        let mut rta: Value = serde_json::Value::Object(vec![(("fast").to_string(), serde_json::to_value(&(_rta_board_entries(pool_rta_boards(fast_by_service, false, 50), names, "".to_string()))).unwrap()), (("slow").to_string(), serde_json::to_value(&(_rta_board_entries(pool_rta_boards(slow_by_service, true, 50), names, "".to_string()))).unwrap())].into_iter().collect());
+        let mut legacy_bump = (fast_by_service).get("bump").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bump"))).clone();
+        let mut legacy_up = (fast_by_service).get("up").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "up"))).clone();
     } else {
-        rta = serde_json::Value::Object(
-            vec![
-                (
-                    ("fast").to_string(),
-                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                ),
-                (
-                    ("slow").to_string(),
-                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
+        rta = serde_json::Value::Object(vec![(("fast").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("slow").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect());
         let mut legacy_bump = bump_rows;
         let mut legacy_up = up_rows;
     }
-    let mut guild_info = {
-        let __v = (server_guild_info).clone();
-        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            __v.unwrap()
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        }
-    };
-    let mut servers = {
-        let __t = (SERVER_PERIODS);
-        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-    }
-    .map(|period| {
-        (
-            period.to_string(),
-            _server_board_entries(
-                {
-                    let __v = (__get(
-                        &{
-                            let __v = (server_boards).clone();
-                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                                serde_json::to_value(&(__v.unwrap())).unwrap()
-                            } else {
-                                serde_json::Value::Object(vec![].into_iter().collect())
-                            }
-                        },
-                        period,
-                    ))
-                    .clone();
-                    if __truthy(&(__v)) {
-                        Some((__v).clone())
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    }
-                },
-                guild_info,
-            ),
-        )
-    })
-    .collect::<std::collections::HashMap<_, _>>();
-    serde_json::Value::Object(
-        vec![
-            (
-                ("updated_at").to_string(),
-                serde_json::to_value(&(now.isoformat())).unwrap(),
-            ),
-            (
-                ("exp").to_string(),
-                serde_json::to_value(&(exp_entries)).unwrap(),
-            ),
-            (
-                ("coin").to_string(),
-                serde_json::to_value(&(coin_entries)).unwrap(),
-            ),
-            (
-                ("bump").to_string(),
-                serde_json::to_value(&(_rta_entries(legacy_bump, names))).unwrap(),
-            ),
-            (
-                ("up").to_string(),
-                serde_json::to_value(&(_rta_entries(legacy_up, names))).unwrap(),
-            ),
-            (("rta").to_string(), (rta).clone()),
-            (
-                ("servers").to_string(),
-                serde_json::to_value(&(servers)).unwrap(),
-            ),
-        ]
-        .into_iter()
-        .collect(),
-    )
+    let mut guild_info = { let __v = (server_guild_info).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
+    let mut servers = { let __t = (SERVER_PERIODS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|period| (period.to_string(), _server_board_entries({ let __v = (__get(&{ let __v = (server_boards).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { serde_json::to_value(&(__v.unwrap())).unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, period)).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }, guild_info))).collect::<std::collections::HashMap<_, _>>();
+    serde_json::Value::Object(vec![(("updated_at").to_string(), serde_json::to_value(&(now.isoformat())).unwrap()), (("exp").to_string(), serde_json::to_value(&(exp_entries)).unwrap()), (("coin").to_string(), serde_json::to_value(&(coin_entries)).unwrap()), (("bump").to_string(), serde_json::to_value(&(_rta_entries(legacy_bump, names))).unwrap()), (("up").to_string(), serde_json::to_value(&(_rta_entries(legacy_up, names))).unwrap()), (("rta").to_string(), (rta).clone()), (("servers").to_string(), serde_json::to_value(&(servers)).unwrap())].into_iter().collect())
 }
 
 pub async fn collect_snapshot(bot: &Value) -> Value {
@@ -2311,17 +1571,8 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
     let mut exp_rows = build_rows(exp_data, "general", ());
     // project import `config` resolved via crate::
     fn _fetch_coins() -> Vec<Value> {
-        let mut response = (config.db_api)
-            .as_ref()
-            .expect("NoneType has no attribute")
-            .table("users".to_string())
-            .select("user_id, balance")
-            .order("balance")
-            .limit(TOP_N)
-            .execute();
-        (response.data || !(vec![]).is_empty())
-            .into_iter()
-            .collect::<Vec<_>>()
+        let mut response = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).select("user_id, balance").order("balance").limit(TOP_N).execute();
+        (response.data || !(vec![]).is_empty()).into_iter().collect::<Vec<_>>()
     }
     let mut coin_rows = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     fn _fetch_rta_board(event_type: String, slowest: bool) -> Vec<Value> {
@@ -2329,19 +1580,8 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         let mut events: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut picked: Vec<Value> = Vec::<serde_json::Value>::new();
         for page in 0..3 {
-            let mut response = (config.db_api)
-                .as_ref()
-                .expect("NoneType has no attribute")
-                .table("bump_rta_events".to_string())
-                .select("user_id, elapsed_ms, completed_at")
-                .eq("event_type", event_type)
-                .order("elapsed_ms")
-                .order("completed_at")
-                .range(page * page_size, page * page_size + page_size - 1)
-                .execute();
-            let mut rows = (response.data || !(vec![]).is_empty())
-                .into_iter()
-                .collect::<Vec<_>>();
+            let mut response = (config.db_api).as_ref().expect("NoneType has no attribute").table("bump_rta_events".to_string()).select("user_id, elapsed_ms, completed_at").eq("event_type", event_type).order("elapsed_ms").order("completed_at").range(page * page_size, page * page_size + page_size - 1).execute();
+            let mut rows = (response.data || !(vec![]).is_empty()).into_iter().collect::<Vec<_>>();
             events.extend(rows);
             picked = best_rta_rows(events, slowest, 50);
             if (((picked).len() as i64) >= TOP_N || ((rows).len() as i64) < page_size) {
@@ -2351,26 +1591,9 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         picked
     }
     let mut rta_boards: HashMap<String, HashMap<String, Vec<Value>>> = HashMap::new();
-    for event_type in {
-        let __t = (RTA_SERVICE_TYPES);
-        vec![
-            __t.0.clone(),
-            __t.1.clone(),
-            __t.2.clone(),
-            __t.3.clone(),
-            __t.4.clone(),
-            __t.5.clone(),
-            __t.6.clone(),
-            __t.7.clone(),
-            __t.8.clone(),
-        ]
-        .into_iter()
-    } {
+    for event_type in { let __t = (RTA_SERVICE_TYPES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone()].into_iter() } {
         let mut boards: HashMap<String, Vec<Value>> = HashMap::new();
-        for (slowest, key) in {
-            let __t = (((false, "fast".to_string()), (true, "slow".to_string())));
-            vec![__t.0.clone(), __t.1.clone()].into_iter()
-        } {
+        for (slowest, key) in { let __t = (((false, "fast".to_string()), (true, "slow".to_string()))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_5: Option<Value> = None;
@@ -2390,26 +1613,14 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_7 = std::panic::catch_unwind(
-                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                        __data_logger().warning(&format!("公開ランキング: {} RTA ({}) の取得に失敗しました（空で続行します）", event_type, key));
-                                        boards.insert(key, {
-                                            let __src: Vec<String> = (vec![]);
-                                            __src
-                                                .into_iter()
-                                                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                                                .collect::<Vec<Value>>()
-                                        });
-                                        None
-                                    }),
-                                );
+                                let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    __data_logger().warning(&format!("公開ランキング: {} RTA ({}) の取得に失敗しました（空で続行します）", event_type, key));
+                                    boards.insert(key, { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() });
+                                    None
+                                }));
                                 match __h_res_7 {
-                                    Ok(__hr) => {
-                                        __try_ret_5 = __hr;
-                                    }
-                                    Err(__hp) => {
-                                        __try_pend_6 = Some(__hp);
-                                    }
+                                    Ok(__hr) => { __try_ret_5 = __hr; }
+                                    Err(__hp) => { __try_pend_6 = Some(__hp); }
                                 }
                             } else {
                                 __try_pend_6 = Some(__payload);
@@ -2445,34 +1656,14 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         }
     }
     let mut names = (resolve_display_names(bot, user_ids, ())).await;
-    build_snapshot(
-        exp_rows,
-        coin_rows,
-        names,
-        { None },
-        (),
-        (),
-        Some(rta_boards),
-        server_boards,
-        server_guild_info,
-    )
+    build_snapshot(exp_rows, coin_rows, names, { None }, (), (), Some(rta_boards), server_boards, server_guild_info)
 }
 
 // UNIMPLEMENTED: return type of `_collect_server_boards` cannot be determined uniquely from its return statements (core/support/public_ranking/snapshot.py:353:0)
 
-pub async fn write_snapshot(
-    bot: &Value,
-    kv: Option<crate::core::support::storage::KVStore>,
-) -> Value {
+pub async fn write_snapshot(bot: &Value, kv: Option<crate::core::support::storage::KVStore>) -> Value {
     let mut snapshot = (collect_snapshot(bot)).await;
-    let mut store = {
-        let __v = (kv).clone();
-        if (__v).as_ref().is_some_and(|__x| true) {
-            __v.unwrap()
-        } else {
-            todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
-        }
-    };
+    let mut store = { let __v = (kv).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") } };
     (store.set(SNAPSHOT_KEY.to_string(), &(snapshot), true)).await;
     snapshot
 }
